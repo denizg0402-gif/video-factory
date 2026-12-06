@@ -51,7 +51,7 @@ jobs:
           TAG="long-${{ github.run_number }}"
           TITLE="$(sed -n 2p output/upload_info.txt)"
           gh release create "$TAG" output/* --title "$TITLE" --notes-file output/upload_info.txt
-          gh release list --limit 200 --json tagName -q '.[12:][].tagName' | while read -r t; do
+          gh release list --limit 200 --json tagName -q '[.[] | select(.tagName != "nova-apk")] | .[12:][].tagName' | while read -r t; do
             gh release delete "$t" --cleanup-tag -y || true
           done
 

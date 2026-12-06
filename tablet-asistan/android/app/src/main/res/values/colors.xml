@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="arka">#FF0F0F1A</color>
+    <color name="kart">#FF1C1C2E</color>
+    <color name="vurgu">#FF7C5CFF</color>
+    <color name="vurgu2">#FF22C3FF</color>
+    <color name="yazi">#FFECECF5</color>
+    <color name="soluk">#FF9A9AB5</color>
+</resources>

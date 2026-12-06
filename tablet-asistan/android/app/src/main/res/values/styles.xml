@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/vurgu</item>
+        <item name="android:colorPrimary">@color/vurgu</item>
+        <item name="android:windowBackground">@color/arka</item>
+        <item name="android:statusBarColor">@color/arka</item>
+        <item name="android:navigationBarColor">@color/arka</item>
+        <item name="android:textColor">@color/yazi</item>
+    </style>
+</resources>

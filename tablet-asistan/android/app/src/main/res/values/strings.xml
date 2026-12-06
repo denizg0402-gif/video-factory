@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nova</string>
+    <string name="erisilebilirlik_aciklama">Nova, senin isteğinle tabletini kullanabilmek için ekranı okur, dokunur ve yazar. Banka, ödeme ve şifre uygulamalarına sen izin vermeden erişemez; mesaj gönderme, satın alma ve silme gibi işlemlerden önce her zaman onay ister.</string>
+</resources>
