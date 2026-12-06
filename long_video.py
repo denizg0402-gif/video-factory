@@ -16,7 +16,7 @@ import requests
 
 from main import (FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ass_time,
                   audio_duration, call_gemini, call_groq, call_openrouter,
-                  fake_words, parse_json, run, synth)
+                  clean_scene, fake_words, norm_text, parse_json, run, synth)
 
 W, H = 1280, 720
 N_CHAPTERS = 8
@@ -80,13 +80,30 @@ def chapter_prompt(o, i, titles):
 
 
 def ok_outline(d):
-    return (isinstance(d.get("chapters"), list) and len(d["chapters"]) >= 6
-            and d.get("title") and d.get("topic"))
+    ch = d.get("chapters")
+    if not isinstance(ch, list) or len(ch) < 6 or not all(isinstance(c, dict) for c in ch):
+        return False
+    for k in ("topic", "title", "description", "thumb_text", "thumb_prompt"):
+        d[k] = norm_text(d.get(k)).strip()
+    for c in ch:
+        c["title"] = norm_text(c.get("title")).strip() or "Chapter"
+        kp = c.get("key_points", [])
+        c["key_points"] = [norm_text(x) for x in kp] if isinstance(kp, list) else [norm_text(kp)]
+    tags = d.get("tags", [])
+    d["tags"] = [norm_text(t) for t in tags] if isinstance(tags, list) else []
+    return bool(d["title"] and d["topic"])
 
 
 def ok_chapter(d):
     sc = d.get("scenes")
-    return isinstance(sc, list) and 2 <= len(sc) <= 6 and all(s.get("narration") and s.get("search") for s in sc)
+    if not isinstance(sc, list):
+        return False
+    sc[:] = [s for s in sc if clean_scene(s)]
+    if not 2 <= len(sc) <= 6:
+        return False
+    v = d.get("verify", [])
+    d["verify"] = [norm_text(x) for x in v if x] if isinstance(v, list) else []
+    return True
 
 
 # ---------------------------------------------------------------- Footage
@@ -101,6 +118,7 @@ def download(url, path):
 def scene_clips(query, n, used_ids, idx):
     headers = {"Authorization": os.environ["PEXELS_API_KEY"]}
     pool = []
+    query = norm_text(query).strip() or random.choice(FALLBACK_QUERIES)
     for q in [query, query.split()[0], random.choice(FALLBACK_QUERIES)]:
         r = requests.get("https://api.pexels.com/videos/search", headers=headers, timeout=30,
                          params={"query": q, "orientation": "landscape", "per_page": 20, "size": "medium"})
