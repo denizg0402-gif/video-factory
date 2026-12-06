@@ -2,8 +2,8 @@ name: Shorts
 
 on:
   schedule:
-    # Tue, Thu, Sat at 15:00 UTC (18:00 Turkey time)
-    - cron: "0 15 * * 2,4,6"
+    # Tue, Thu, Sat at 05:00 UTC = 08:00 Turkey time
+    - cron: "0 5 * * 2,4,6"
   workflow_dispatch:
 
 permissions:
@@ -13,6 +13,9 @@ jobs:
   make:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,12 +37,14 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
 
-      - name: Save video
-        uses: actions/upload-artifact@v4
-        with:
-          name: short-${{ github.run_number }}
-          path: output/
-          retention-days: 14
+      - name: Publish download page
+        run: |
+          TAG="short-${{ github.run_number }}"
+          TITLE="$(sed -n 2p output/upload_info.txt)"
+          gh release create "$TAG" output/* --title "$TITLE" --notes-file output/upload_info.txt
+          gh release list --limit 200 --json tagName -q '.[12:][].tagName' | while read -r t; do
+            gh release delete "$t" --cleanup-tag -y || true
+          done
 
       - name: Save topic history
         continue-on-error: true
@@ -51,3 +56,19 @@ jobs:
           git commit -m "update topics"
           git pull --rebase -X theirs
           git push
+
+      - name: Notify tablet (success)
+        if: success()
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then exit 0; fi
+          URL="https://github.com/${{ github.repository }}/releases/tag/short-${{ github.run_number }}"
+          curl -s -H "Title: Short is ready" -H "Click: $URL" -H "Tags: movie_camera" \
+            -d "$(sed -n 2p output/upload_info.txt)" "https://ntfy.sh/$NTFY_TOPIC"
+
+      - name: Notify tablet (failure)
+        if: failure()
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then exit 0; fi
+          curl -s -H "Title: Short FAILED" -H "Tags: warning" \
+            -H "Click: https://github.com/${{ github.repository }}/actions" \
+            -d "Open the run and send the red error text to Claude." "https://ntfy.sh/$NTFY_TOPIC"
