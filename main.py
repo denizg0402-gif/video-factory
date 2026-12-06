@@ -8,6 +8,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import shutil
 import subprocess
 
@@ -19,9 +20,7 @@ WORK = ROOT / "work"
 OUT = ROOT / "output"
 HIST = ROOT / "topics.json"
 
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
 
 VOICES = [
     "en-US-AndrewNeural", "en-US-GuyNeural", "en-US-ChristopherNeural",
@@ -46,24 +45,87 @@ def run(cmd, cwd=None):
 
 
 # ---------------------------------------------------------------- LLM
+def norm_text(x):
+    if isinstance(x, (list, tuple)):
+        return " ".join(str(i) for i in x)
+    return "" if x is None else str(x)
+
+
+def clean_scene(s):
+    if not isinstance(s, dict):
+        return False
+    s["narration"] = norm_text(s.get("narration")).strip()
+    s["search"] = norm_text(s.get("search")).strip()
+    return bool(s["narration"] and s["search"])
+
+
 def parse_json(text):
     a, b = text.find("{"), text.rfind("}")
-    return json.loads(text[a:b + 1])
+    raw = text[a:b + 1]
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return json.loads(re.sub(r",\s*([}\]])", r"\1", raw))
+
+
+def check(r):
+    if not r.ok:
+        raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+    return r
+
+
+_MODELS = {}
+
+
+def groq_model(key):
+    if os.environ.get("GROQ_MODEL"):
+        return os.environ["GROQ_MODEL"]
+    if "groq" not in _MODELS:
+        r = check(requests.get("https://api.groq.com/openai/v1/models",
+                               headers={"Authorization": f"Bearer {key}"}, timeout=30))
+        ids = [m["id"] for m in r.json()["data"]]
+        skip = ("whisper", "tts", "guard", "playai", "orpheus", "distil", "safeguard", "compound")
+        pref = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "openai/gpt-oss-20b",
+                "llama-3.1-70b-versatile", "llama-3.1-8b-instant"]
+        chosen = next((p for p in pref if p in ids), None)
+        if not chosen:
+            chosen = next(i for i in ids if not any(x in i for x in skip))
+        print("Groq model:", chosen)
+        _MODELS["groq"] = chosen
+    return _MODELS["groq"]
+
+
+def openrouter_model():
+    if os.environ.get("OPENROUTER_MODEL"):
+        return os.environ["OPENROUTER_MODEL"]
+    if "or" not in _MODELS:
+        r = check(requests.get("https://openrouter.ai/api/v1/models", timeout=30))
+        ids = [m["id"] for m in r.json()["data"] if m["id"].endswith(":free")]
+        chosen = None
+        for kw in ("llama-3.3-70b", "gpt-oss-120b", "qwen3", "gemma", "llama", "deepseek"):
+            chosen = next((i for i in ids if kw in i), None)
+            if chosen:
+                break
+        chosen = chosen or ids[0]
+        print("OpenRouter model:", chosen)
+        _MODELS["or"] = chosen
+    return _MODELS["or"]
 
 
 def call_groq(prompt):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         raise RuntimeError("GROQ_API_KEY missing")
-    r = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {key}"},
-        json={"model": GROQ_MODEL, "temperature": 0.9,
-              "response_format": {"type": "json_object"},
-              "messages": [{"role": "user", "content": prompt}]},
-        timeout=90)
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"]
+    url = "https://api.groq.com/openai/v1/chat/completions"
+    body = {"model": groq_model(key), "temperature": 0.9,
+            "response_format": {"type": "json_object"},
+            "messages": [{"role": "user", "content": prompt}]}
+    headers = {"Authorization": f"Bearer {key}"}
+    r = requests.post(url, headers=headers, json=body, timeout=90)
+    if r.status_code == 400:
+        body.pop("response_format")
+        r = requests.post(url, headers=headers, json=body, timeout=90)
+    return check(r).json()["choices"][0]["message"]["content"]
 
 
 def call_gemini(prompt):
@@ -76,8 +138,7 @@ def call_gemini(prompt):
         json={"contents": [{"parts": [{"text": prompt}]}],
               "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}},
         timeout=90)
-    r.raise_for_status()
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    return check(r).json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
 def call_openrouter(prompt):
@@ -87,11 +148,10 @@ def call_openrouter(prompt):
     r = requests.post(
         "https://openrouter.ai/api/v1/chat/completions",
         headers={"Authorization": f"Bearer {key}"},
-        json={"model": OPENROUTER_MODEL, "temperature": 0.9,
+        json={"model": openrouter_model(), "temperature": 0.9,
               "messages": [{"role": "user", "content": prompt}]},
         timeout=120)
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"]
+    return check(r).json()["choices"][0]["message"]["content"]
 
 
 def build_prompt(used):
@@ -119,8 +179,12 @@ def generate_script(used):
         for fn in (call_groq, call_gemini, call_openrouter):
             try:
                 data = parse_json(fn(prompt))
-                scenes = data["scenes"]
-                if len(scenes) >= 5 and all(s.get("narration") and s.get("search") for s in scenes):
+                data["title"] = norm_text(data.get("title"))
+                data["topic"] = norm_text(data.get("topic"))
+                data["description"] = norm_text(data.get("description"))
+                scenes = [x for x in data["scenes"] if clean_scene(x)]
+                data["scenes"] = scenes
+                if len(scenes) >= 5 and data["title"]:
                     print(f"Script by {fn.__name__}: {data['title']}")
                     return data
                 print(fn.__name__, "returned an unusable script")
@@ -166,7 +230,8 @@ def fake_words(text, duration):
 # ---------------------------------------------------------------- Footage
 def get_clip(query, used_ids, idx):
     headers = {"Authorization": os.environ["PEXELS_API_KEY"]}
-    queries = [query, query.split()[0], random.choice(FALLBACK_QUERIES)]
+    first = query.split()[0] if query.split() else "business"
+    queries = [query, first, random.choice(FALLBACK_QUERIES)]
     for q in queries:
         r = requests.get("https://api.pexels.com/videos/search", headers=headers, timeout=30,
                          params={"query": q, "orientation": "portrait", "per_page": 15, "size": "medium"})
@@ -278,7 +343,7 @@ def main():
          "-vf", "subtitles=captions.ass", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
          "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(final)], cwd=WORK)
 
-    tags = [t.strip().lstrip("#") for t in data.get("tags", [])][:12]
+    tags = [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])][:12]
     info = (f"TITLE:\n{data['title'][:95]}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"
             f"#Shorts #business #brandstory\n\nTAGS:\n{', '.join(tags)}\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
