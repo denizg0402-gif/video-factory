@@ -450,7 +450,7 @@ class AracYurutucu(private val ctx: Context) {
             if (ad.endsWith(".mp4")) video = v
             if (ad == "upload_info.txt") bilgi = String(githubIndir(v.getString("url")), Charsets.UTF_8)
         }
-        if (video == null) return "HATA: Bu sürümde video dosyası yok."
+        val videoAdresi = video?.getString("url") ?: return "HATA: Bu sürümde video dosyası yok."
         val dosyaAdi = "${surum.optString("tag_name")}.mp4"
         NovaApp.kayit.yaz("İNDİR   $dosyaAdi")
         val degerler = ContentValues().apply {
@@ -462,7 +462,7 @@ class AracYurutucu(private val ctx: Context) {
         val uri = ctx.contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, degerler)
             ?: return "HATA: Video kaydedilemedi."
         ctx.contentResolver.openOutputStream(uri)?.use { cikis ->
-            githubIndirAkis(video.getString("url")) { giris -> giris.copyTo(cikis, 64 * 1024) }
+            githubIndirAkis(videoAdresi) { giris -> giris.copyTo(cikis, 64 * 1024) }
         }
         ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null)
         val no = synchronized(videolar) { videolar.add(uri to dosyaAdi); videolar.size - 1 }

@@ -1,5 +1,9 @@
 # 📱 Tablet Asistanı
 
+> **Yeni: Nova, tablete kurulan gerçek bir uygulama.** Kendi simgesi, sesli görüşme, ekran kontrolü,
+> okul modu ve genişletilmiş güvenlik katmanı var. Kurulum için **[android/README.md](android/README.md)**.
+> Aşağıdaki Python sürümü, tableti bilgisayardan ADB ile yönetmek isteyenler için duruyor.
+
 Claude yapay zekâsıyla çalışan, **Android tabletini kontrol eden** kişisel asistan.
 Türkçe konuşursun, o da tableti senin yerine kullanır.
 
