@@ -1,7 +1,8 @@
-"""Video Factory v2 - fully free YouTube Shorts generator (business & brand stories).
+"""Video Factory v4 - fully free animated YouTube Shorts (business & brand stories).
 
-Pipeline: LLM script -> edge-tts voice -> Pexels footage -> ffmpeg render with captions.
-Output: output/short.mp4 + output/upload_info.txt (title, description, tags).
+Pipeline: LLM script (rotating story angles) -> edge-tts voice (checked for cut-offs)
+-> cartoon AI image per scene with camera motion, or an animated chart, or stock footage as backup
+-> captions, hook text, stat pop-ups, music bed, sound effects -> output/short.mp4 + upload_info.txt
 """
 import asyncio
 import json
@@ -17,6 +18,7 @@ import edge_tts
 import requests
 
 import fx
+import visuals
 
 ROOT = pathlib.Path(__file__).parent.resolve()
 WORK = ROOT / "work"
@@ -56,8 +58,10 @@ def clean_scene(s):
     if not isinstance(s, dict):
         return False
     s["narration"] = norm_text(s.get("narration")).strip()
-    s["search"] = norm_text(s.get("search")).strip()
-    return bool(s["narration"] and s["search"])
+    s["search"] = norm_text(s.get("search")).strip() or random.choice(FALLBACK_QUERIES)
+    s["image_prompt"] = norm_text(s.get("image_prompt")).strip()
+    s["chart"] = visuals.clean_chart(s.get("chart"))
+    return bool(s["narration"])
 
 
 def parse_json(text):
@@ -199,37 +203,66 @@ def call_openrouter(prompt):
     raise RuntimeError(f"all OpenRouter models failed: {last}")
 
 
-def build_prompt(used):
+# Rotating story angles keep the channel from repeating the same kind of video.
+ANGLES = [
+    "THE RISE: how a small start became a giant",
+    "THE COLLAPSE: how a giant fell",
+    "THE COMEBACK: a company that almost died and came back",
+    "THE RIVALRY: two companies fighting for the same customers",
+    "THE GAMBLE: one risky decision that changed everything",
+    "THE BIG MISTAKE: a famous business blunder and what it cost",
+    "THE HIDDEN MACHINE: how a company really makes its money",
+    "THE NUMBERS: how fast a company grew or shrank, year by year",
+    "THE FUTURE: a fast-growing company or industry and where it could go (clearly label predictions as opinions)",
+]
+
+
+def build_prompt(used, angle):
     return (
-        "You write scripts for 'Boardroom Tales', a YouTube Shorts channel about business and brand stories "
-        "(rises, collapses, comebacks, smart decisions, famous mistakes).\n"
-        "Pick ONE topic that is NOT in this list of used topics: " + json.dumps(used[-60:]) + "\n"
+        "You write scripts for 'Boardroom Tales', an animated YouTube Shorts channel about business and brand "
+        "stories, told like a cartoon short.\n"
+        f"Story angle for this video: {angle}.\n"
+        "Pick ONE well-known company or brand story that is NOT in this list of used topics: "
+        + json.dumps(used[-60:]) + "\n"
         "Rules:\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out.\n"
-        "- Total narration 120-150 words, 7-9 scenes, conversational English, short punchy sentences.\n"
+        "- Total narration 120-150 words, 7-9 scenes, conversational English, short punchy sentences, "
+        "told like a story with a clear turning point.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
-        "Include at least 2 concrete numbers or years in the story. The last scene asks viewers a question.\n"
-        "- For each scene give a 'search' query of 2-3 words naming a concrete, filmable thing for stock "
-        "footage (e.g. 'empty store', 'stock chart', 'factory workers'). Never abstract/digital imagery, "
-        "never brand names in 'search'.\n"
-        "- Title max 70 characters, curiosity-driven, no clickbait lies.\n"
+        "Include at least 2 concrete numbers or years. The last scene asks viewers a question.\n"
+        "- character: one short visual description of the recurring cartoon main character (an archetype such "
+        "as 'the founder', NOT a real person's likeness), e.g. 'a man with a round white head, thick black "
+        "mustache, green fedora and blue suit'.\n"
+        "- For each scene:\n"
+        "  * 'image_prompt': one sentence describing a cartoon scene that literally shows what the narration "
+        "says (who is there, what they do, their emotion, the place, props). No text, no logos, no real people.\n"
+        "  * 'search': 2-3 words naming a concrete filmable thing (backup stock footage), no brand names.\n"
+        "- Optionally ONE scene may have a 'chart' if the story has well-known numbers over time: "
+        "{\"type\": \"line\" or \"bar\", \"title\": \"short title\", \"prefix\": \"$ or empty\", "
+        "\"suffix\": \"B, M, % or empty\", \"points\": [[\"label\", number], ...3-6 points]}. "
+        "Only numbers you are sure about.\n"
+        "- Title max 70 characters, curiosity-driven, includes the brand name, no clickbait lies.\n"
         "- hook_text: 2-5 words ALL CAPS shown on screen during the first 3 seconds (e.g. 'THE $1 BILLION MISTAKE').\n"
-        "- verify: every number, date and claim in the script worth double-checking.\n"
+        "- verify: every number, date and claim in the script (including chart numbers).\n"
         "Return ONLY JSON in this shape:\n"
-        '{"topic": "...", "title": "...", "hook_text": "...", "description": "2 sentences", '
-        '"tags": ["..."], "scenes": [{"narration": "...", "search": "..."}], "verify": ["..."]}'
+        '{"topic": "...", "title": "...", "hook_text": "...", "character": "...", "description": "2 sentences", '
+        '"tags": ["..."], "scenes": [{"narration": "...", "image_prompt": "...", "search": "...", "chart": null}], '
+        '"verify": ["..."]}'
     )
 
 
 def generate_script(used):
+    angle = random.choice(ANGLES)
+    print("Story angle:", angle)
     for attempt in range(3):
-        prompt = build_prompt(used)
+        prompt = build_prompt(used, angle)
         for fn in (call_groq, call_gemini, call_openrouter):
             try:
                 data = parse_json(fn(prompt))
-                for k in ("title", "topic", "description", "hook_text"):
+                for k in ("title", "topic", "description", "hook_text", "character"):
                     data[k] = norm_text(data.get(k)).strip()
+                data["angle"] = angle
                 scenes = [x for x in data.get("scenes", []) if clean_scene(x)]
                 data["scenes"] = scenes
                 v = data.get("verify", [])
@@ -276,6 +309,38 @@ def fake_words(text, duration):
         res.append((w, t, t + d))
         t += d
     return res
+
+
+def voice_scene(text, voice, base, tail=0.25):
+    """Text -> clean wav with exact length. Retries when the voice service sends back
+    cut-off audio (one cause of 'the sound stops in some places')."""
+    mp3, wav = WORK / f"{base}.mp3", WORK / f"{base}.wav"
+    expected = max(1, len(text.split()))
+    words, dur = [], 0.0
+    for attempt in range(4):
+        try:
+            words = asyncio.run(synth(text, voice, mp3))
+            run(["ffmpeg", "-y", "-i", str(mp3), "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(wav)])
+            dur = fx.wav_duration(wav)
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            print(f"  voice attempt {attempt + 1} failed: {str(e)[:120]}")
+            time.sleep(3 + attempt * 3)
+            continue
+        too_short = dur < expected * 0.2          # nobody speaks 5 words per second
+        cut = bool(words) and (len(words) < expected * 0.6 or words[-1][2] > dur + 0.3)
+        if not too_short and not cut:
+            break
+        print(f"  voice looked cut off (attempt {attempt + 1}), retrying")
+        time.sleep(2)
+    if dur <= 0:
+        raise SystemExit("voice service failed")
+    if not words:
+        words = fake_words(text, dur)
+    length = dur + tail
+    padded = WORK / f"{base}_p.wav"
+    run(["ffmpeg", "-y", "-i", str(wav), "-af", "apad", "-t", f"{length:.3f}", "-ar", "44100", "-ac", "1",
+         "-c:a", "pcm_s16le", str(padded)])
+    return words, length, padded
 
 
 # ---------------------------------------------------------------- Footage
@@ -330,8 +395,9 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def write_ass(words, path, hook_text=""):
-    stats = fx.find_stats(words, min_gap=5.0, start_after=3.2)
+def write_ass(words, path, hook_text="", skip=()):
+    stats = [st for st in fx.find_stats(words, min_gap=5.0, start_after=3.2)
+             if not any(a - 0.5 <= st[0] <= b for a, b in skip)]  # no pop-ups on top of charts
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n"
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
@@ -373,6 +439,52 @@ def write_ass(words, path, hook_text=""):
 
 
 # ---------------------------------------------------------------- Main
+CARTOON_GRADE = "eq=saturation=1.08:contrast=1.04"
+
+
+def render_scene_visual(scene, i, length, character, imgs, used_ids, w=1080, h=1920):
+    """Returns list of video part paths covering `length` seconds. Order of preference:
+    chart -> new cartoon image -> reuse an earlier cartoon image -> stock footage."""
+    parts = []
+    n = 2 if length > 5.2 else 1
+    sub = length / n
+    if scene.get("chart"):
+        out = WORK / f"scene_{i}_chart.mp4"
+        visuals.chart_segment(scene["chart"], length, out, w, h)
+        return [out], "chart"
+    img = None
+    if visuals.available():
+        data = visuals.ai_image(visuals.scene_prompt(scene.get("image_prompt") or scene["narration"],
+                                                     character, vertical=h > w), w=768, h=1344)
+        if data:
+            img = visuals.save_image(data, WORK / f"img_{i}.jpg", w, h)
+            imgs.append(img)
+    kind = "cartoon"
+    if not img and len(imgs) >= 3:
+        img, kind = imgs[(i * 7) % len(imgs)], "cartoon (reused)"
+    if img:
+        motions = random.sample(visuals.MOTIONS, n)
+        for j in range(n):
+            out = WORK / f"scene_{i}_{j}.mp4"
+            crop = None if j == 0 else random.choice(visuals.ANGLES[1:])
+            visuals.motion_segment(img, sub, out, w, h, motions[j], CARTOON_GRADE, crop)
+            parts.append(out)
+        return parts, kind
+    for j, (clip, cdur) in enumerate(get_clips(scene["search"], n, used_ids, i)):
+        start = random.uniform(0, cdur - sub - 0.1) if cdur > sub + 0.2 else 0
+        vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,fps=30,"
+              + random.choice(GRADES))
+        out = WORK / f"scene_{i}_{j}.mp4"
+        cmd = ["ffmpeg", "-y"]
+        if cdur < sub + 0.2:
+            cmd += ["-stream_loop", "-1"]
+        cmd += ["-ss", f"{start:.2f}", "-i", str(clip), "-t", f"{sub:.3f}", "-vf", vf, "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", str(out)]
+        run(cmd)
+        parts.append(out)
+    return parts, "stock"
+
+
 def main():
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir()
@@ -381,43 +493,20 @@ def main():
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     data = generate_script(used)
     voice = random.choice(VOICES)
-    print("Voice:", voice)
+    print("Voice:", voice, "| Character:", data.get("character") or "-")
 
-    used_ids, all_words, video_parts, audio_parts = set(), [], [], []
+    used_ids, all_words, video_parts, audio_parts, imgs, chart_times = set(), [], [], [], [], []
     offset = 0.0
     for i, scene in enumerate(data["scenes"]):
-        text = scene["narration"].strip()
-        mp3 = WORK / f"voice_{i}.mp3"
-        words = asyncio.run(synth(text, voice, mp3))
-        dur = audio_duration(mp3)
-        if not words:
-            words = fake_words(text, dur)
-        length = dur + 0.15
-
-        wav = WORK / f"voice_{i}.wav"
-        run(["ffmpeg", "-y", "-i", str(mp3), "-af", "apad", "-t", f"{length:.2f}",
-             "-ar", "44100", "-ac", "1", str(wav)])
+        words, length, wav = voice_scene(scene["narration"], voice, f"voice_{i}", tail=0.15)
         audio_parts.append(wav)
-
-        n = 2 if length > 4.5 else 1  # a new shot every ~3s keeps Shorts viewers watching
-        sub = length / n
-        for j, (clip, cdur) in enumerate(get_clips(scene["search"], n, used_ids, i)):
-            start = random.uniform(0, cdur - sub - 0.1) if cdur > sub + 0.2 else 0
-            zoom = random.choice(["", ",scale=iw*1.08:ih*1.08,crop=1080:1920"])
-            vf = ("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920" + zoom +
-                  ",setsar=1,fps=30," + random.choice(GRADES))
-            part = WORK / f"scene_{i}_{j}.mp4"
-            cmd = ["ffmpeg", "-y"]
-            if cdur < sub + 0.2:
-                cmd += ["-stream_loop", "-1"]
-            cmd += ["-ss", f"{start:.2f}", "-i", str(clip), "-t", f"{sub:.3f}", "-vf", vf, "-an",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", str(part)]
-            run(cmd)
-            video_parts.append(part)
-
+        parts, kind = render_scene_visual(scene, i, length, data.get("character", ""), imgs, used_ids)
+        video_parts += parts
+        if kind == "chart":
+            chart_times.append((offset, offset + length))
         all_words += [(w, s + offset, e + offset) for (w, s, e) in words]
         offset += length
-        print(f"Scene {i + 1}/{len(data['scenes'])} done ({length:.1f}s)")
+        print(f"Scene {i + 1}/{len(data['scenes'])} done ({length:.1f}s, {kind})")
 
     for name, parts in (("video", video_parts), ("audio", audio_parts)):
         (WORK / f"{name}.txt").write_text("".join(f"file '{p}'\n" for p in parts))
@@ -426,20 +515,23 @@ def main():
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "audio.txt"),
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
-    stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""))
-    fx.sfx_track([(0.0, "whoosh")] + [(t, "pop") for t, _ in stats], offset, WORK / "sfx.wav", str(WORK))
-    music = fx.music_input(str(WORK))
+    stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""), chart_times)
+    events = [(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times] + [(t, "pop") for t, _ in stats]
+    fx.sfx_track(events, offset, WORK / "sfx.wav")
+    music = fx.music_input(str(WORK), offset)
     final = OUT / "short.mp4"
     fc = f"[0:v]{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{offset:.2f}",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)], cwd=WORK)
 
     tags = [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])][:12]
     info = (f"TITLE:\n{data['title'][:95]}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"
             f"#Shorts #business #brandstory\n\nTAGS:\n{', '.join(tags)}\n\n"
+            f"STORY ANGLE: {data.get('angle', '')}\n"
+            f"AI IMAGES USED: {visuals._state['used']}\n\n"
             "CHECK BEFORE UPLOAD (verify these facts online):\n"
             + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")

@@ -1,13 +1,10 @@
-"""Video Factory - long video generator (9-10 min, 16:9, business & brand stories).
+"""Video Factory v4 - animated long video (9-10 min, 16:9, business & brand stories).
 
-v3: number/brand thumbnails, stat pop-ups, opening title card, sound effects.
-v2: AI scene images with slow zoom + concrete stock footage, highlighted captions,
-chapter labels, ambient music with voice ducking, 2 click-optimised thumbnails, 5 title options.
+Cartoon AI images with camera motion (one image gives several 'camera angles'), animated charts,
+stock footage only as a last resort, highlighted captions, chapter labels, opening title card,
+stat pop-ups, music bed with gentle ducking, sound effects, two click-optimised thumbnails.
 Output in output/: long.mp4, thumbnail_a.jpg, thumbnail_b.jpg, upload_info.txt
 """
-import asyncio
-import base64
-import glob
 import io
 import json
 import math
@@ -21,27 +18,14 @@ import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
 import fx
-from main import (FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ass_time,
-                  audio_duration, call_gemini, call_groq, call_openrouter,
-                  clean_scene, fake_words, norm_text, parse_json, run, synth)
+import visuals
+from main import (ANGLES, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ass_time,
+                  call_gemini, call_groq, call_openrouter, clean_scene, norm_text, parse_json, run,
+                  voice_scene)
 
 W, H = 1280, 720
 N_CHAPTERS = 8
 SEG = 6.5  # seconds per visual segment (a visual change every ~6.5s keeps attention)
-FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
-         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
-BANNED_SLUG = ("abstract", "particle", "hologram", "glitch", "matrix", "binary", "code", "coding",
-               "programming", "neon", "loop", "animation", "motion-graphic", "futuristic", "digital",
-               "vortex", "tunnel", "streaks", "background", "grid", "3d-render")
-
-
-def font(size):
-    for f in FONTS:
-        if os.path.exists(f):
-            return ImageFont.truetype(f, size)
-    return ImageFont.load_default()
-
-
 # ---------------------------------------------------------------- LLM
 def ask(prompt, check):
     for _ in range(3):
@@ -57,10 +41,11 @@ def ask(prompt, check):
     raise SystemExit("All LLM providers failed")
 
 
-def outline_prompt(used):
+def outline_prompt(used, angle):
     return (
-        "You write scripts for 'Boardroom Tales', a YouTube channel telling business and brand stories "
-        "(rises, collapses, comebacks, famous decisions) for a global English-speaking audience.\n"
+        "You write scripts for 'Boardroom Tales', an animated YouTube channel telling business and brand "
+        "stories as cartoon documentaries for a global English-speaking audience.\n"
+        f"Story angle for this video: {angle}.\n"
         "Pick ONE topic that is NOT in this used list: " + json.dumps(used[-60:]) + "\n"
         "Prefer famous brands people instantly recognise, and stories with a dramatic number "
         "(money made or lost, stores, users) and a clear turning point.\n"
@@ -79,18 +64,21 @@ def outline_prompt(used):
         "- thumb_texts: 2 options, each 1-3 words ALL CAPS, emotional (e.g. 'HOW?!', 'TOTAL COLLAPSE', "
         "'THE COMEBACK'). The brand name may be used. Do not just repeat the title.\n"
         "- thumb_badge: 1-2 words ALL CAPS label such as THE FALL, THE RISE, TRUE STORY.\n"
-        "- thumb_prompt and thumb_prompt_b: two DIFFERENT sentences for AI images. Each shows ONE big, "
-        "bright, instantly readable subject related to the story (e.g. a giant coffee cup on fire, a "
-        "smartphone shattering, a stack of cash collapsing), vivid saturated colours, dramatic rim light, "
-        "subject large on the RIGHT half, simple dark background on the left. No text, no logos, "
-        "no recognizable real people.\n"
+        "- thumb_prompt and thumb_prompt_b: two DIFFERENT sentences for CARTOON images. Each shows ONE big, "
+        "bright, instantly readable moment of the story with the main character showing a strong emotion "
+        "(shocked, panicking, triumphant) and one iconic prop (a giant coffee cup on fire, a shattering phone, "
+        "a mountain of cash collapsing). Subject large on the RIGHT half, simple dark background on the left. "
+        "No text, no logos, no real people.\n"
+        "- character: one short visual description of the recurring cartoon main character (an archetype such "
+        "as 'the founder' or 'the CEO', NOT a real person's likeness), e.g. 'a man with a round white head, "
+        "thick black mustache, green fedora and blue suit'.\n"
         "- thumb_query: 2-3 concrete words for a stock photo search.\n"
         "pinned_comment = one engaging question for viewers.\n"
         "verify = every number and claim used in titles, description and thumbnail.\n"
         "Return ONLY JSON: {\"topic\": \"...\", \"brand\": \"brand name\", \"titles\": [\"5 titles\"], "
         "\"best_title\": 0, \"description\": \"3 sentences, first one is a hook\", \"tags\": [\"10 tags\"], "
         "\"thumb_number\": \"...\", \"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", "
-        "\"thumb_prompt\": \"...\", \"thumb_prompt_b\": \"...\", \"thumb_query\": \"...\", "
+        "\"thumb_prompt\": \"...\", \"thumb_prompt_b\": \"...\", \"thumb_query\": \"...\", \"character\": \"...\", "
         "\"pinned_comment\": \"...\", \"verify\": [\"...\"], "
         "\"chapters\": [{\"title\": \"...\", \"key_points\": [\"3-4 short facts\"]}]}"
     )
@@ -117,14 +105,19 @@ def chapter_prompt(o, i, titles):
         "English meant to be spoken aloud, short punchy sentences, no stage directions. Use only the key "
         "points and other facts you are certain about. Never invent numbers or quotes.\n"
         "Each scene gets:\n"
-        "- 'search': 2-3 words naming a concrete, filmable thing for stock footage (e.g. 'mobile phone', "
-        "'factory workers', 'stock exchange floor', 'stressed businessman'). Never abstract, digital, "
-        "code, futuristic or background imagery. No brand names.\n"
-        "- 'image_prompt': one vivid sentence describing a photorealistic cinematic still that literally "
-        "illustrates the scene (objects, place, era). No text, no logos, no recognizable real people.\n"
-        "Also give 'verify': up to 4 specific numbers, dates or claims from this chapter worth double-checking.\n"
-        "Return ONLY JSON: {\"scenes\": [{\"narration\": \"...\", \"search\": \"...\", "
-        "\"image_prompt\": \"...\"}], \"verify\": [\"...\"]}"
+        "- 'image_prompt': one vivid sentence describing a CARTOON scene that literally shows what the narration "
+        "says: who is there, what they are doing, their emotion, the place and era, key props. If the main "
+        f"character appears, call them 'the main character' (they look like: {o.get('character', 'a cartoon founder')}). "
+        "No text, no logos, no real people.\n"
+        "- 'search': 2-3 words naming a concrete filmable thing (backup stock footage), no brand names.\n"
+        "- 'chart' (optional, at most ONE scene in this chapter, only when the chapter has well-known numbers "
+        "over time or a comparison): {\"type\": \"line\" or \"bar\", \"title\": \"short title\", "
+        "\"prefix\": \"$ or empty\", \"suffix\": \"B, M, % or empty\", \"source\": \"where the numbers come from\", "
+        "\"points\": [[\"label\", number], ... 3-7 points]}. Only numbers you are sure about. The narration of "
+        "that scene should talk about those numbers.\n"
+        "Also give 'verify': the specific numbers, dates or claims from this chapter (including chart numbers).\n"
+        "Return ONLY JSON: {\"scenes\": [{\"narration\": \"...\", \"image_prompt\": \"...\", \"search\": \"...\", "
+        "\"chart\": null}], \"verify\": [\"...\"]}"
     )
 
 
@@ -133,7 +126,7 @@ def ok_outline(d):
     if not isinstance(ch, list) or len(ch) < 6 or not all(isinstance(c, dict) for c in ch):
         return False
     for k in ("topic", "brand", "description", "thumb_number", "thumb_badge", "thumb_prompt",
-              "thumb_prompt_b", "thumb_query", "pinned_comment"):
+              "thumb_prompt_b", "thumb_query", "pinned_comment", "character"):
         d[k] = norm_text(d.get(k)).strip()
     titles = d.get("titles")
     if not isinstance(titles, list):
@@ -180,109 +173,7 @@ def ok_chapter(d):
     return True
 
 
-# ---------------------------------------------------------------- Images (AI + stock)
-# Cloudflare's free plan gives a small daily image budget, so thumbnails are made FIRST and
-# only every other scene gets an AI image (MAX_SCENE_IMAGES). Dead providers are skipped for the run.
-MAX_SCENE_IMAGES = 14
-CF_PREFERRED = ["@cf/black-forest-labs/flux-1-schnell", "@cf/leonardo/lucid-origin", "@cf/leonardo/phoenix-1.0",
-                "@cf/black-forest-labs/flux-2-klein", "@cf/stabilityai/stable-diffusion-xl-base-1.0"]
-HF_MODELS = ["black-forest-labs/FLUX.1-schnell", "stabilityai/stable-diffusion-xl-base-1.0"]
-_dead = set()          # providers/models that failed for good this run
-_state = {"fails": 0, "cf_models": None}
-
-
-def valid_image(b):
-    try:
-        Image.open(io.BytesIO(b)).verify()
-        return True
-    except Exception:  # noqa: BLE001
-        return False
-
-
-def cf_models(acc, tok):
-    """Text-to-image models this Cloudflare account can use right now (catalog changes over time)."""
-    if _state["cf_models"] is None:
-        found = []
-        try:
-            r = requests.get(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/models/search",
-                             headers={"Authorization": f"Bearer {tok}"},
-                             params={"task": "Text-to-Image", "per_page": 50}, timeout=30)
-            if r.ok:
-                found = [m["name"] for m in r.json().get("result", []) if m.get("name")]
-        except Exception as e:  # noqa: BLE001
-            print("Cloudflare model list failed:", e)
-        ranked = [m for m in CF_PREFERRED if not found or m in found]
-        ranked += [m for m in found if m not in ranked]
-        _state["cf_models"] = ranked[:4]
-        print("Cloudflare image models:", _state["cf_models"])
-    return [m for m in _state["cf_models"] if m not in _dead]
-
-
-def cf_image(acc, tok, model, prompt):
-    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
-    headers = {"Authorization": f"Bearer {tok}"}
-    # each model accepts different options: try the rich request first, then the bare minimum
-    bodies = [{"prompt": prompt, "steps": 6, "width": 1280, "height": 720},
-              {"prompt": prompt, "steps": 6}, {"prompt": prompt}]
-    if "flux-1-schnell" in model:
-        bodies = bodies[1:]
-    r = None
-    for body in bodies:
-        r = requests.post(url, headers=headers, json=body, timeout=120)
-        if r.status_code == 400 and ("properties" in r.text or "Bad input" in r.text):
-            continue
-        break
-    if r.status_code == 429 or "daily free allocation" in r.text:
-        _dead.add("cloudflare")
-        raise RuntimeError("daily free image budget used up (resets 03:00 Turkey time)")
-    if r.status_code in (400, 404, 410):
-        _dead.add(model)
-        raise RuntimeError(f"{r.status_code} {r.text[:120]}")
-    if not r.ok:
-        raise RuntimeError(f"{r.status_code} {r.text[:120]}")
-    if r.headers.get("content-type", "").startswith("image"):
-        return r.content
-    return base64.b64decode(r.json()["result"]["image"])
-
-
-def ai_image(prompt, important=False):
-    """Returns image bytes or None. Ordinary scene images stop after 3 failures in a row;
-    'important' ones (thumbnails) always try every provider."""
-    if not prompt or (not important and _state["fails"] >= 3):
-        return None
-    prompt = prompt + ", photorealistic, cinematic lighting, vivid colors, highly detailed, no text, no watermark"
-    acc, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
-    if acc and tok and "cloudflare" not in _dead:
-        for model in cf_models(acc, tok):
-            try:
-                data = cf_image(acc, tok, model, prompt)
-                if valid_image(data):
-                    _state["fails"] = 0
-                    return data
-            except Exception as e:  # noqa: BLE001
-                print(f"Cloudflare {model} failed:", e)
-                if "cloudflare" in _dead:
-                    break
-    hf = os.environ.get("HF_TOKEN")
-    if hf:
-        for model in [m for m in HF_MODELS if m not in _dead]:
-            try:
-                r = requests.post(f"https://router.huggingface.co/hf-inference/models/{model}",
-                                  headers={"Authorization": f"Bearer {hf}"}, json={"inputs": prompt},
-                                  timeout=120)
-                if r.status_code in (402, 404, 410):
-                    _dead.add(model)
-                if not r.ok:
-                    raise RuntimeError(f"{r.status_code} {r.text[:120]}")
-                if valid_image(r.content):
-                    _state["fails"] = 0
-                    return r.content
-            except Exception as e:  # noqa: BLE001
-                print(f"HuggingFace {model} failed:", e)
-    _state["fails"] += 1
-    return None
-
-
+# ---------------------------------------------------------------- Stock (backup when AI images run out)
 def stock_photo(query):
     headers = {"Authorization": os.environ["PEXELS_API_KEY"]}
     r = requests.get("https://api.pexels.com/v1/search", headers=headers, timeout=30,
@@ -348,24 +239,6 @@ def enc(out):
     return ["-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p", str(out)]
 
 
-def image_segment(img_path, sub, out):
-    """Still image -> slow zoom / pan (documentary 'Ken Burns' look)."""
-    frames = max(1, int(sub * 30))
-    mode = random.choice(["in", "out", "pan_l", "pan_r"])
-    cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
-    if mode == "in":
-        z, x, y = f"1+0.2*on/{frames}", cx, cy
-    elif mode == "out":
-        z, x, y = f"1.2-0.2*on/{frames}", cx, cy
-    elif mode == "pan_l":
-        z, x, y = "1.18", f"(iw-iw/zoom)*(1-on/{frames})", cy
-    else:
-        z, x, y = "1.18", f"(iw-iw/zoom)*on/{frames}", cy
-    vf = (f"scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,"
-          f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps=30,{random.choice(GRADES)}")
-    run(["ffmpeg", "-y", "-i", str(img_path), "-vf", vf, "-frames:v", str(frames)] + enc(out))
-
-
 def clip_segment(clip, cdur, sub, out):
     start = random.uniform(0, cdur - sub - 0.1) if cdur > sub + 0.2 else 0
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps=30,"
@@ -389,8 +262,9 @@ def clean_tok(t):
     return re.sub(r"[{}\\]", "", t)
 
 
-def write_ass(words, chapters, path, opener=""):
-    stats = fx.find_stats(words, min_gap=7.0, start_after=4.0)
+def write_ass(words, chapters, path, opener="", skip=()):
+    stats = [st for st in fx.find_stats(words, min_gap=7.0, start_after=4.0)
+             if not any(a - 0.5 <= st[0] <= b for a, b in skip)]  # no pop-ups on top of charts
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\n\n"
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
@@ -557,8 +431,10 @@ def thumb_background(data, query, plain_video, name):
 
 def fetch_thumb_images(o):
     """Called first, while the free AI image budget is still available."""
-    a = ai_image(o.get("thumb_prompt"), important=True)
-    b = ai_image(o.get("thumb_prompt_b") or o.get("thumb_prompt"), important=True)
+    ch = o.get("character", "")
+    a = visuals.ai_image(visuals.scene_prompt(o.get("thumb_prompt") or o["topic"], ch), important=True)
+    b = visuals.ai_image(visuals.scene_prompt(o.get("thumb_prompt_b") or o.get("thumb_prompt") or o["topic"], ch),
+                         important=True)
     print("Thumbnail AI images:", int(bool(a)) + int(bool(b)), "of 2")
     return a, b
 
@@ -588,10 +464,13 @@ def main():
     OUT.mkdir(exist_ok=True)
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
-    o = ask(outline_prompt(used), ok_outline)
+    angle = random.choice(ANGLES)
+    print("Story angle:", angle)
+    o = ask(outline_prompt(used, angle), ok_outline)
+    o["angle"] = angle
     o["chapters"] = o["chapters"][:N_CHAPTERS]
     titles = [c["title"] for c in o["chapters"]]
-    print("Topic:", o["topic"], "|", o["title"])
+    print("Topic:", o["topic"], "|", o["title"], "| Character:", o.get("character") or "-")
 
     chapters, verify = [], list(o.get("verify", []))
     for i in range(len(o["chapters"])):
@@ -601,53 +480,76 @@ def main():
         print(f"Chapter {i + 1}/{len(o['chapters'])} written")
         time.sleep(2)
 
-    thumb_imgs = fetch_thumb_images(o)
+    thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
     voice = random.choice(VOICES)
     print("Voice:", voice)
 
+    # decide which scenes get a NEW cartoon image; the rest reuse earlier ones from another angle
+    flat = [sc for scenes in chapters for sc in scenes]
+    picture_scenes = [k for k, sc in enumerate(flat) if not sc.get("chart")]
+    room = visuals.budget_left() if visuals.available() else 0
+    if len(picture_scenes) > room:
+        step = len(picture_scenes) / max(1, room)
+        new_img = {picture_scenes[int(j * step)] for j in range(room)}
+    else:
+        new_img = set(picture_scenes)
+    print(f"Scenes: {len(flat)} | charts: {len(flat) - len(picture_scenes)} | new AI images planned: {len(new_img)}")
+
     used_ids, all_words, video_parts, audio_parts, ch_marks = set(), [], [], [], []
-    offset, n_scene, ai_used = 0.0, 0, 0
+    imgs, chart_times, kinds = [], [], {}
+    offset, n_scene = 0.0, 0
     for ci, scenes in enumerate(chapters):
         ch_marks.append((offset, titles[ci]))
+        ch_imgs = []
         for scene in scenes:
-            text = scene["narration"].strip()
-            mp3 = WORK / f"voice_{n_scene}.mp3"
-            words = asyncio.run(synth(text, voice, mp3))
-            dur = audio_duration(mp3)
-            if not words:
-                words = fake_words(text, dur)
-            words = align_tokens(words, text)
-            length = dur + 0.25
-
-            wav = WORK / f"voice_{n_scene}.wav"
-            run(["ffmpeg", "-y", "-i", str(mp3), "-af", "apad", "-t", f"{length:.2f}",
-                 "-ar", "44100", "-ac", "1", str(wav)])
+            words, length, wav = voice_scene(scene["narration"], voice, f"voice_{n_scene}")
+            words = align_tokens(words, scene["narration"])
             audio_parts.append(wav)
 
             n = max(1, math.ceil(length / SEG))
             sub = length / n
-            img_path = None
-            data = None
-            if n_scene % 2 == 0 and ai_used < MAX_SCENE_IMAGES:
-                data = ai_image(scene.get("image_prompt"))
-                ai_used += 1 if data else 0
-            if data:
-                img_path = WORK / f"img_{n_scene}.jpg"
-                Image.open(io.BytesIO(data)).convert("RGB").save(img_path, quality=92)
-            clips = scene_clips(scene["search"], n - (1 if img_path else 0), used_ids, n_scene)
-            for j in range(n):
-                part = WORK / f"part_{n_scene}_{j}.mp4"
-                if img_path and j == 0:
-                    image_segment(img_path, sub, part)
-                else:
-                    clip, cdur = clips.pop(0)
-                    clip_segment(clip, cdur, sub, part)
+            kind = "stock"
+            if scene.get("chart"):
+                part = WORK / f"part_{n_scene}_chart.mp4"
+                visuals.chart_segment(scene["chart"], length, part, W, H)
                 video_parts.append(part)
-
+                chart_times.append((offset, offset + length))
+                kind = "chart"
+            else:
+                img = None
+                if n_scene in new_img and visuals.available():
+                    data = visuals.ai_image(visuals.scene_prompt(scene.get("image_prompt") or scene["narration"],
+                                                                 o.get("character", "")))
+                    if data:
+                        img = visuals.save_image(data, WORK / f"img_{n_scene}.jpg")
+                        imgs.append(img)
+                        ch_imgs.append(img)
+                        kind = "cartoon"
+                if not img and (ch_imgs or len(imgs) >= 4):
+                    pool = ch_imgs or imgs
+                    img = pool[n_scene % len(pool)]
+                    kind = "cartoon (reused)"
+                if img:
+                    motions = random.sample(visuals.MOTIONS, min(n, len(visuals.MOTIONS)))
+                    angles = [None] + random.sample(visuals.ANGLES[1:], len(visuals.ANGLES) - 1)
+                    if kind == "cartoon (reused)":
+                        angles = random.sample(visuals.ANGLES[1:], len(visuals.ANGLES) - 1) + [None]
+                    for j in range(n):
+                        part = WORK / f"part_{n_scene}_{j}.mp4"
+                        visuals.motion_segment(img, sub, part, W, H, motions[j % len(motions)],
+                                               "eq=saturation=1.08:contrast=1.04", angles[j % len(angles)])
+                        video_parts.append(part)
+                else:
+                    for j, (clip, cdur) in enumerate(scene_clips(scene["search"], n, used_ids, n_scene)):
+                        part = WORK / f"part_{n_scene}_{j}.mp4"
+                        clip_segment(clip, cdur, sub, part)
+                        video_parts.append(part)
+            kinds[kind] = kinds.get(kind, 0) + 1
             all_words += [(w, s + offset, e + offset) for (w, s, e) in words]
             offset += length
             n_scene += 1
         print(f"Chapter {ci + 1} rendered ({mmss(offset)} so far)")
+    print("Scene visuals:", kinds)
 
     for name, parts in (("video", video_parts), ("audio", audio_parts)):
         (WORK / f"{name}.txt").write_text("".join(f"file '{p}'\n" for p in parts))
@@ -657,10 +559,11 @@ def main():
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
     opener = o.get("thumb_number") or o["thumb_texts"][0]
-    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener)
-    events = [(0.0, "whoosh")] + [(t, "whoosh") for t, _ in ch_marks[1:]] + [(t, "pop") for t, _ in stats]
-    fx.sfx_track(events, offset, WORK / "sfx.wav", str(WORK))
-    music = fx.music_input(str(WORK))
+    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times)
+    events = ([(0.0, "whoosh")] + [(t, "whoosh") for t, _ in ch_marks[1:]] + [(a, "whoosh") for a, _ in chart_times]
+              + [(t, "pop") for t, _ in stats])
+    fx.sfx_track(events, offset, WORK / "sfx.wav")
+    music = fx.music_input(str(WORK), offset)
     final = OUT / "long.mp4"
     fc = f"[0:v]{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
@@ -686,6 +589,7 @@ def main():
             f"TAGS:\n{', '.join(tags)}\n\n"
             f"PINNED COMMENT (post it right after upload):\n{o['pinned_comment']}\n\n"
             "THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)\n\n"
+            f"STORY ANGLE: {o.get('angle', '')}\nSCENE VISUALS: {kinds}\n\n"
             "CHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
 

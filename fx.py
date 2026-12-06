@@ -1,11 +1,12 @@
-"""Shared effects: fonts, stat pop-ups, sound effects, music bed."""
-import array
+"""Shared effects: fonts, stat pop-ups, sound effects, music bed, final audio mix."""
 import glob
 import os
 import random
 import re
 import subprocess
 import wave
+
+import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.path.join(ROOT, "fonts")
@@ -50,6 +51,31 @@ def ass_safe(t):
     return re.sub(r"[{}\\]", "", t)
 
 
+# ---------------------------------------------------------------- wav helpers
+def read_wav(path):
+    """Returns float32 array (frames, channels) and sample rate."""
+    with wave.open(str(path), "rb") as w:
+        sr, ch, n = w.getframerate(), w.getnchannels(), w.getnframes()
+        data = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768
+    return data.reshape(-1, ch), sr
+
+
+def write_wav(path, data, sr=SR):
+    data = np.clip(data, -1, 1)
+    if data.ndim == 1:
+        data = data[:, None]
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(data.shape[1])
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((data * 32767).astype(np.int16).tobytes())
+
+
+def wav_duration(path):
+    with wave.open(str(path), "rb") as w:
+        return w.getnframes() / w.getframerate()
+
+
 # ---------------------------------------------------------------- stat pop-ups
 def find_stats(words, min_gap=6.0, start_after=3.0):
     """Find numbers in narration (money, counts, years). words = [(token, start, end)].
@@ -66,7 +92,7 @@ def find_stats(words, min_gap=6.0, start_after=3.0):
         nxt = words[i + 1][0].strip(".,!?;:\"'()").lower() if i + 1 < len(words) else ""
         label = f"{clean} {nxt}" if nxt in UNITS else clean
         digits = re.sub(r"[^\d]", "", clean)
-        money = "$" in clean or nxt in WORD_NUM
+        money = "$" in clean or nxt in WORD_NUM or any(u in clean.lower() for u in WORD_NUM)
         is_year = bool(re.fullmatch(r"(1[89]|20)\d\d", digits or "")) and nxt not in UNITS and not money
         if money or "%" in clean or nxt in ("percent", "%"):
             score = 3
@@ -99,96 +125,103 @@ def stat_events(stats, dur=1.9):
 
 
 # ---------------------------------------------------------------- sound effects
-def _read_mono(path):
-    with wave.open(path, "rb") as w:
-        data = array.array("h", w.readframes(w.getnframes()))
-    return data
+def _noise(n):
+    white = np.random.randn(n).astype(np.float32)
+    low = np.convolve(white, np.ones(25) / 25, mode="same")
+    return low * 3 + white * 0.25
 
 
-def make_sfx(work):
-    whoosh = os.path.join(work, "whoosh.wav")
-    pop = os.path.join(work, "pop.wav")
-    run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"anoisesrc=color=pink:duration=0.7:sample_rate={SR}:amplitude=0.6",
-         "-af", "highpass=f=300,lowpass=f=5000,afade=t=in:d=0.35:curve=exp,afade=t=out:st=0.35:d=0.35,volume=0.9",
-         "-ac", "1", "-c:a", "pcm_s16le", whoosh])
-    run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=1200:duration=0.09:sample_rate={SR}",
-         "-f", "lavfi", "-i", f"sine=frequency=600:duration=0.09:sample_rate={SR}",
-         "-filter_complex", "[0][1]amix=2:normalize=0,afade=t=out:d=0.09,volume=0.5",
-         "-ac", "1", "-c:a", "pcm_s16le", pop])
-    return whoosh, pop
+def make_whoosh(sec=0.7):
+    n = int(sec * SR)
+    t = np.linspace(0, 1, n, dtype=np.float32)
+    env = np.sin(np.pi * t) ** 2
+    sig = _noise(n) * env
+    return (sig / (np.abs(sig).max() + 1e-9) * 0.55).astype(np.float32)
 
 
-def sfx_track(events, duration, path, work):
-    """events = [(time, 'whoosh'|'pop')]. Writes a mono wav of the full duration."""
-    whoosh, pop = make_sfx(work)
-    clips = {"whoosh": _read_mono(whoosh), "pop": _read_mono(pop)}
-    total = int(duration * SR) + SR
-    buf = array.array("h", bytes(2 * total))
+def make_pop(sec=0.11):
+    n = int(sec * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = np.linspace(1300, 500, n)
+    sig = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 38)
+    return sig.astype(np.float32) * 0.5
+
+
+def sfx_track(events, duration, path, work=None):
+    """events = [(time, 'whoosh'|'pop')]. Writes a mono wav covering the whole video."""
+    clips = {"whoosh": make_whoosh(), "pop": make_pop()}
+    buf = np.zeros(int((duration + 1) * SR), dtype=np.float32)
     for t, kind in events:
         clip = clips[kind]
-        start = max(0, int(t * SR))
-        for k, v in enumerate(clip):
-            j = start + k
-            if j >= total:
-                break
-            s = buf[j] + v
-            buf[j] = 32767 if s > 32767 else (-32768 if s < -32768 else s)
-    with wave.open(str(path), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(buf.tobytes())
+        s = max(0, int(t * SR))
+        e = min(len(buf), s + len(clip))
+        buf[s:e] += clip[:e - s]
+    write_wav(path, buf)
 
 
 # ---------------------------------------------------------------- music bed
-def make_bed(path, work, seconds=24):
-    """Soft ambient pad generated with ffmpeg (no downloads, no copyright issues)."""
-    root = random.choice([98.0, 110.0, 123.47, 87.31, 103.83])
-    chords = [(1, [1, 6 / 5, 3 / 2]), (8 / 5, [1, 5 / 4, 3 / 2]), (6 / 5, [1, 5 / 4, 3 / 2]),
-              (9 / 5, [1, 5 / 4, 3 / 2])]
-    random.shuffle(chords)
-    files = []
-    for i, (mult, ratios) in enumerate(chords):
-        cmd = ["ffmpeg", "-y"]
-        n = 0
-        for r in ratios:
-            for det in (1.0, 1.004):
-                f = root * mult * r * det
-                cmd += ["-f", "lavfi", "-i", f"sine=frequency={f:.2f}:duration={seconds}:sample_rate={SR}"]
-                n += 1
-        cmd += ["-f", "lavfi", "-i", f"sine=frequency={root * mult / 2:.2f}:duration={seconds}:sample_rate={SR}"]
-        n += 1
-        ins = "".join(f"[{k}:a]" for k in range(n))
-        fc = (f"{ins}amix=inputs={n}:normalize=0,volume=0.5,lowpass=f=1100,tremolo=f=0.15:d=0.35,"
-              f"aecho=0.8:0.6:700:0.3,afade=t=in:d=4,afade=t=out:st={seconds - 4}:d=4")
-        out = os.path.join(work, f"chord_{i}.wav")
-        run(cmd + ["-filter_complex", fc, "-ac", "2", out])
-        files.append(out)
-    lst = os.path.join(work, "chords.txt")
-    with open(lst, "w") as fh:
-        fh.write("".join(f"file '{p}'\n" for p in files))
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", str(path)])
+def _chord(freqs, sec):
+    n = int(sec * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    sig = np.zeros(n, dtype=np.float32)
+    for f in freqs:
+        for det in (1.0, 1.0035):
+            sig += np.sin(2 * np.pi * f * det * t + random.random() * 6.28).astype(np.float32)
+    sig *= 1 + 0.25 * np.sin(2 * np.pi * 0.12 * t)  # slow movement
+    return sig / len(freqs) / 2
 
 
-def music_input(work):
+def make_bed(path, seconds):
+    """Soft ambient pad that NEVER fades to silence: chords overlap with long crossfades.
+    (The old version faded every chord to zero, which sounded like the audio cutting out.)"""
+    root = random.choice([98.0, 110.0, 123.47, 87.31, 103.83, 116.54])
+    prog = random.choice([[1, 8 / 5, 6 / 5, 9 / 5], [1, 4 / 3, 8 / 5, 3 / 2], [1, 6 / 5, 4 / 3, 3 / 2]])
+    minor = [1, 6 / 5, 3 / 2, 2]
+    major = [1, 5 / 4, 3 / 2, 2]
+    step, xf = 10.0, 4.0
+    total = int((seconds + 2) * SR)
+    out = np.zeros(total, dtype=np.float32)
+    i, pos = 0, 0
+    while pos < total:
+        mult = prog[i % len(prog)]
+        shape = minor if i % len(prog) == 0 else major
+        freqs = [root * mult * r for r in shape] + [root * mult / 2]
+        c = _chord(freqs, step + xf)
+        n = len(c)
+        env = np.ones(n, dtype=np.float32)
+        k = int(xf * SR)
+        env[:k] = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
+        env[-k:] = np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+        if i == 0:
+            env[:k] = np.linspace(0, 1, k)
+        e = min(total, pos + n)
+        out[pos:e] += (c * env)[:e - pos]
+        pos += int(step * SR)
+        i += 1
+    out = np.convolve(out, np.ones(12) / 12, mode="same")  # warm it up a little
+    out = out / (np.abs(out).max() + 1e-9) * 0.5
+    write_wav(path, np.stack([out, np.roll(out, 300)], axis=1))
+
+
+def music_input(work, seconds):
     tracks = sorted(glob.glob(os.path.join(ROOT, "music", "*.mp3")))
     if tracks:
         t = random.choice(tracks)
         print("Music: custom track", os.path.basename(t))
         return t
     bed = os.path.join(work, "bed.wav")
-    make_bed(bed, work)
+    make_bed(bed, seconds)
     print("Music: generated ambient pad")
     return bed
 
 
 def final_audio_filter(total, sfx=True):
-    """Inputs: 1=voice, 2=music, 3=sfx. Returns filter_complex audio part ending in [a]."""
+    """Inputs: 1=voice, 2=music, 3=sfx. Music dips gently under the voice (no pumping)."""
     fc = ("[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[vo][sc];"
-          "[2:a]loudnorm=I=-32:TP=-3:LRA=7,afade=t=in:d=2[bed];"
-          "[bed][sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=600[duck];")
+          "[2:a]loudnorm=I=-28:TP=-3:LRA=7,afade=t=in:d=2[bed];"
+          "[bed][sc]sidechaincompress=threshold=0.05:ratio=3:attack=40:release=1500[duck];")
     if sfx:
-        fc += ("[3:a]volume=0.55[fx];"
+        fc += ("[3:a]volume=0.5[fx];"
                "[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,")
     else:
         fc += "[vo][duck]amix=inputs=2:duration=first:normalize=0,"
