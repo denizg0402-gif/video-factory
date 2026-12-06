@@ -219,10 +219,19 @@ def cf_models(acc, tok):
 
 
 def cf_image(acc, tok, model, prompt):
-    r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}",
-                      headers={"Authorization": f"Bearer {tok}"},
-                      json={"prompt": prompt, "steps": 6, "num_steps": 8, "width": 1280, "height": 720},
-                      timeout=120)
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+    headers = {"Authorization": f"Bearer {tok}"}
+    # each model accepts different options: try the rich request first, then the bare minimum
+    bodies = [{"prompt": prompt, "steps": 6, "width": 1280, "height": 720},
+              {"prompt": prompt, "steps": 6}, {"prompt": prompt}]
+    if "flux-1-schnell" in model:
+        bodies = bodies[1:]
+    r = None
+    for body in bodies:
+        r = requests.post(url, headers=headers, json=body, timeout=120)
+        if r.status_code == 400 and ("properties" in r.text or "Bad input" in r.text):
+            continue
+        break
     if r.status_code == 429 or "daily free allocation" in r.text:
         _dead.add("cloudflare")
         raise RuntimeError("daily free image budget used up (resets 03:00 Turkey time)")
