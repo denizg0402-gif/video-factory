@@ -279,19 +279,6 @@ def ai_image(prompt, important=False):
                     return r.content
             except Exception as e:  # noqa: BLE001
                 print(f"HuggingFace {model} failed:", e)
-    if "pollinations" not in _dead:  # free public image service, no key needed
-        try:
-            r = requests.get("https://image.pollinations.ai/prompt/" + requests.utils.quote(prompt[:400]),
-                             params={"width": 1280, "height": 720, "nologo": "true", "model": "flux",
-                                     "seed": random.randint(1, 10 ** 6)}, timeout=90)
-            if r.ok and valid_image(r.content):
-                _state["fails"] = 0
-                return r.content
-            if r.status_code in (401, 402, 403, 404, 410):
-                _dead.add("pollinations")
-            print("Pollinations failed:", r.status_code)
-        except Exception as e:  # noqa: BLE001
-            print("Pollinations failed:", e)
     _state["fails"] += 1
     return None
 
