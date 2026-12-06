@@ -181,10 +181,14 @@ def ok_chapter(d):
 
 
 # ---------------------------------------------------------------- Images (AI + stock)
-CF_MODELS = [("@cf/black-forest-labs/flux-1-schnell", "json"),
-             ("@cf/bytedance/stable-diffusion-xl-lightning", "bin")]
+# Cloudflare's free plan gives a small daily image budget, so thumbnails are made FIRST and
+# only every other scene gets an AI image (MAX_SCENE_IMAGES). Dead providers are skipped for the run.
+MAX_SCENE_IMAGES = 14
+CF_PREFERRED = ["@cf/black-forest-labs/flux-1-schnell", "@cf/leonardo/lucid-origin", "@cf/leonardo/phoenix-1.0",
+                "@cf/black-forest-labs/flux-2-klein", "@cf/stabilityai/stable-diffusion-xl-base-1.0"]
 HF_MODELS = ["black-forest-labs/FLUX.1-schnell", "stabilityai/stable-diffusion-xl-base-1.0"]
-_ai_fails = 0
+_dead = set()          # providers/models that failed for good this run
+_state = {"fails": 0, "cf_models": None}
 
 
 def valid_image(b):
@@ -195,43 +199,91 @@ def valid_image(b):
         return False
 
 
-def ai_image(prompt):
-    """Returns image bytes or None. Gives up after 3 failed requests in a row (saves time)."""
-    global _ai_fails
-    if _ai_fails >= 3 or not prompt:
+def cf_models(acc, tok):
+    """Text-to-image models this Cloudflare account can use right now (catalog changes over time)."""
+    if _state["cf_models"] is None:
+        found = []
+        try:
+            r = requests.get(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/models/search",
+                             headers={"Authorization": f"Bearer {tok}"},
+                             params={"task": "Text-to-Image", "per_page": 50}, timeout=30)
+            if r.ok:
+                found = [m["name"] for m in r.json().get("result", []) if m.get("name")]
+        except Exception as e:  # noqa: BLE001
+            print("Cloudflare model list failed:", e)
+        ranked = [m for m in CF_PREFERRED if not found or m in found]
+        ranked += [m for m in found if m not in ranked]
+        _state["cf_models"] = ranked[:4]
+        print("Cloudflare image models:", _state["cf_models"])
+    return [m for m in _state["cf_models"] if m not in _dead]
+
+
+def cf_image(acc, tok, model, prompt):
+    r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}",
+                      headers={"Authorization": f"Bearer {tok}"},
+                      json={"prompt": prompt, "steps": 6, "num_steps": 8, "width": 1280, "height": 720},
+                      timeout=120)
+    if r.status_code == 429 or "daily free allocation" in r.text:
+        _dead.add("cloudflare")
+        raise RuntimeError("daily free image budget used up (resets 03:00 Turkey time)")
+    if r.status_code in (400, 404, 410):
+        _dead.add(model)
+        raise RuntimeError(f"{r.status_code} {r.text[:120]}")
+    if not r.ok:
+        raise RuntimeError(f"{r.status_code} {r.text[:120]}")
+    if r.headers.get("content-type", "").startswith("image"):
+        return r.content
+    return base64.b64decode(r.json()["result"]["image"])
+
+
+def ai_image(prompt, important=False):
+    """Returns image bytes or None. Ordinary scene images stop after 3 failures in a row;
+    'important' ones (thumbnails) always try every provider."""
+    if not prompt or (not important and _state["fails"] >= 3):
         return None
-    prompt = prompt + ", photorealistic, cinematic lighting, highly detailed, no text, no watermark"
+    prompt = prompt + ", photorealistic, cinematic lighting, vivid colors, highly detailed, no text, no watermark"
     acc, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
-    if acc and tok:
-        for model, kind in CF_MODELS:
+    if acc and tok and "cloudflare" not in _dead:
+        for model in cf_models(acc, tok):
             try:
-                body = ({"prompt": prompt, "steps": 5} if kind == "json"
-                        else {"prompt": prompt, "num_steps": 8, "width": 1344, "height": 768})
-                r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}",
-                                  headers={"Authorization": f"Bearer {tok}"}, json=body, timeout=120)
-                if not r.ok:
-                    raise RuntimeError(f"{r.status_code} {r.text[:150]}")
-                data = base64.b64decode(r.json()["result"]["image"]) if kind == "json" else r.content
+                data = cf_image(acc, tok, model, prompt)
                 if valid_image(data):
-                    _ai_fails = 0
+                    _state["fails"] = 0
                     return data
             except Exception as e:  # noqa: BLE001
                 print(f"Cloudflare {model} failed:", e)
+                if "cloudflare" in _dead:
+                    break
     hf = os.environ.get("HF_TOKEN")
     if hf:
-        for model in HF_MODELS:
+        for model in [m for m in HF_MODELS if m not in _dead]:
             try:
                 r = requests.post(f"https://router.huggingface.co/hf-inference/models/{model}",
                                   headers={"Authorization": f"Bearer {hf}"}, json={"inputs": prompt},
-                                  timeout=180)
+                                  timeout=120)
+                if r.status_code in (402, 404, 410):
+                    _dead.add(model)
                 if not r.ok:
-                    raise RuntimeError(f"{r.status_code} {r.text[:150]}")
+                    raise RuntimeError(f"{r.status_code} {r.text[:120]}")
                 if valid_image(r.content):
-                    _ai_fails = 0
+                    _state["fails"] = 0
                     return r.content
             except Exception as e:  # noqa: BLE001
                 print(f"HuggingFace {model} failed:", e)
-    _ai_fails += 1
+    if "pollinations" not in _dead:  # free public image service, no key needed
+        try:
+            r = requests.get("https://image.pollinations.ai/prompt/" + requests.utils.quote(prompt[:400]),
+                             params={"width": 1280, "height": 720, "nologo": "true", "model": "flux",
+                                     "seed": random.randint(1, 10 ** 6)}, timeout=90)
+            if r.ok and valid_image(r.content):
+                _state["fails"] = 0
+                return r.content
+            if r.status_code in (401, 402, 403, 404, 410):
+                _dead.add("pollinations")
+            print("Pollinations failed:", r.status_code)
+        except Exception as e:  # noqa: BLE001
+            print("Pollinations failed:", e)
+    _state["fails"] += 1
     return None
 
 
@@ -488,8 +540,7 @@ def make_thumb(bg, big, small, badge, accent, arrow, path):
     img.convert("RGB").save(path, "JPEG", quality=92)
 
 
-def thumb_background(prompt, query, plain_video, name):
-    data = ai_image(prompt)
+def thumb_background(data, query, plain_video, name):
     src = "AI image"
     if not data:
         try:
@@ -508,17 +559,26 @@ def thumb_background(prompt, query, plain_video, name):
     return bg
 
 
-def thumbnails(o, plain_video):
+def fetch_thumb_images(o):
+    """Called first, while the free AI image budget is still available."""
+    a = ai_image(o.get("thumb_prompt"), important=True)
+    b = ai_image(o.get("thumb_prompt_b") or o.get("thumb_prompt"), important=True)
+    print("Thumbnail AI images:", int(bool(a)) + int(bool(b)), "of 2")
+    return a, b
+
+
+def thumbnails(o, plain_video, ai_bgs):
     q = o.get("thumb_query") or o["topic"]
-    bg_a = thumb_background(o.get("thumb_prompt"), q, plain_video, "bg_a")
-    bg_b = thumb_background(o.get("thumb_prompt_b") or o.get("thumb_prompt"), q, plain_video, "bg_b")
+    bg_a = thumb_background(ai_bgs[0], q, plain_video, "bg_a")
+    bg_b = thumb_background(ai_bgs[1] or ai_bgs[0], q, plain_video, "bg_b")
     num = o.get("thumb_number", "")
     t1, t2 = o["thumb_texts"]
     brand = o.get("brand", "")
     # A: big number + emotional words, yellow;  B: brand name + second text, red arrow
     make_thumb(bg_a, num or t1, t1 if num else brand, o["thumb_badge"], (255, 220, 0), False,
                OUT / "thumbnail_a.jpg")
-    make_thumb(bg_b, brand or t2, t2, o["thumb_badge"], (255, 70, 50), True, OUT / "thumbnail_b.jpg")
+    make_thumb(bg_b, brand or t2, t2, o["thumb_badge"], (255, 70, 50), bool(ai_bgs[1] or ai_bgs[0]),
+               OUT / "thumbnail_b.jpg")
 
 
 # ---------------------------------------------------------------- Main
@@ -545,11 +605,12 @@ def main():
         print(f"Chapter {i + 1}/{len(o['chapters'])} written")
         time.sleep(2)
 
+    thumb_imgs = fetch_thumb_images(o)
     voice = random.choice(VOICES)
     print("Voice:", voice)
 
     used_ids, all_words, video_parts, audio_parts, ch_marks = set(), [], [], [], []
-    offset, n_scene = 0.0, 0
+    offset, n_scene, ai_used = 0.0, 0, 0
     for ci, scenes in enumerate(chapters):
         ch_marks.append((offset, titles[ci]))
         for scene in scenes:
@@ -570,7 +631,10 @@ def main():
             n = max(1, math.ceil(length / SEG))
             sub = length / n
             img_path = None
-            data = ai_image(scene.get("image_prompt"))
+            data = None
+            if n_scene % 2 == 0 and ai_used < MAX_SCENE_IMAGES:
+                data = ai_image(scene.get("image_prompt"))
+                ai_used += 1 if data else 0
             if data:
                 img_path = WORK / f"img_{n_scene}.jpg"
                 Image.open(io.BytesIO(data)).convert("RGB").save(img_path, quality=92)
@@ -609,7 +673,7 @@ def main():
          "-t", f"{offset:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)], cwd=WORK)
 
-    thumbnails(o, WORK / "video.mp4")
+    thumbnails(o, WORK / "video.mp4", thumb_imgs)
 
     tags = [t.strip().lstrip("#") for t in o.get("tags", [])][:15]
     chapter_lines = "\n".join(f"{mmss(t)} {title}" for t, title in ch_marks)
