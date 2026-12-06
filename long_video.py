@@ -350,8 +350,8 @@ def write_ass(words, chapters, path, opener=""):
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
         "Style: Default,DejaVu Sans,46,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3.5,1,2,80,80,38,1\n"
         "Style: Chap,DejaVu Sans,30,&H00FFFFFF,&H000000FF,&H00A0561F,&H00000000,-1,0,0,0,100,100,1,0,3,10,0,7,40,40,34,1\n"
-        f"Style: Open,{fx.big_font_name()},104,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,5,60,60,0,1\n"
-        + fx.stat_style(1280, 720, 96) + "\n\n"
+        f"Style: Open,{fx.big_font_name()},150,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,5,60,60,0,1\n"
+        + fx.stat_style(1280, 720, 130) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks, cur = [], []
     for w in words:

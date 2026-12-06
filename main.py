@@ -338,8 +338,8 @@ def write_ass(words, path, hook_text=""):
         "BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,"
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
         "Style: Default,DejaVu Sans,86,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,560,1\n"
-        f"Style: Hook,{fx.big_font_name()},118,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,300,1\n"
-        + fx.stat_style(1080, 1920, 150) + "\n\n"
+        f"Style: Hook,{fx.big_font_name()},172,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,300,1\n"
+        + fx.stat_style(1080, 1920, 210) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks, cur = [], []
     for w in words:

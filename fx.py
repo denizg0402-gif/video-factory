@@ -60,6 +60,9 @@ def find_stats(words, min_gap=6.0, start_after=3.0):
         clean = tok.strip(".,!?;:\"'()")
         if not re.search(r"\d", clean) or s < start_after:
             continue
+        parts = clean.split()  # the voice engine sometimes merges words, e.g. "By 2004"
+        first = next(k for k, p in enumerate(parts) if re.search(r"\d", p))
+        clean = " ".join(parts[first:first + 3]).strip(".,!?;:\"'()")
         nxt = words[i + 1][0].strip(".,!?;:\"'()").lower() if i + 1 < len(words) else ""
         label = f"{clean} {nxt}" if nxt in UNITS else clean
         digits = re.sub(r"[^\d]", "", clean)
