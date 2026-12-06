@@ -1,5 +1,6 @@
 """Video Factory - long video generator (9-10 min, 16:9, business & brand stories).
 
+v3: number/brand thumbnails, stat pop-ups, opening title card, sound effects.
 v2: AI scene images with slow zoom + concrete stock footage, highlighted captions,
 chapter labels, ambient music with voice ducking, 2 click-optimised thumbnails, 5 title options.
 Output in output/: long.mp4, thumbnail_a.jpg, thumbnail_b.jpg, upload_info.txt
@@ -19,7 +20,8 @@ import time
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
-from main import (FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ROOT, ass_time,
+import fx
+from main import (FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ass_time,
                   audio_duration, call_gemini, call_groq, call_openrouter,
                   clean_scene, fake_words, norm_text, parse_json, run, synth)
 
@@ -60,24 +62,36 @@ def outline_prompt(used):
         "You write scripts for 'Boardroom Tales', a YouTube channel telling business and brand stories "
         "(rises, collapses, comebacks, famous decisions) for a global English-speaking audience.\n"
         "Pick ONE topic that is NOT in this used list: " + json.dumps(used[-60:]) + "\n"
+        "Prefer famous brands people instantly recognise, and stories with a dramatic number "
+        "(money made or lost, stores, users) and a clear turning point.\n"
         "Plan a documentary-style video of 9-10 minutes with exactly 8 chapters. The story needs "
         "tension, a clear turning point and a payoff. Chapter 1 opens with a hook and promises what "
         "the viewer will understand by the end.\n"
         "Rules: use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "Key points must be facts you are confident about.\n"
-        "Titles: write 5 different title options (max 70 characters each) using different formulas "
-        "(a surprising number, a question, 'How X built/lost Y', a contrarian claim, a mystery). "
-        "Titles must be honest: the video has to deliver on them. best_title is the index (0-4) of the strongest.\n"
-        "Thumbnail: thumb_texts = 2 options, each 2-3 words ALL CAPS, emotional or curiosity-driven, "
-        "NOT repeating the title's words. thumb_badge = 1-2 words ALL CAPS label such as THE FALL or TRUE STORY. "
-        "thumb_prompt = one sentence for an AI image: one strong iconic subject, dramatic cinematic "
-        "lighting, high contrast, subject on the right side with empty space on the left, no text, "
-        "no logos, no recognizable real people. thumb_query = 2-3 concrete words for a stock photo search.\n"
+        "TITLES: write 5 options (max 65 characters). Each must contain the brand name. Use different "
+        "formulas: a dramatic number, a question, 'How X built/lost Y', a contrarian claim, a mystery. "
+        "Honest: the video must deliver on it. best_title = index (0-4) of the most clickable one; "
+        "prefer one with a concrete number.\n"
+        "THUMBNAIL (most important for clicks):\n"
+        "- thumb_number: the single most dramatic TRUE number of the story, very short, e.g. '$30 BILLION', "
+        "'600 STORES CLOSED', '1 BAD DECISION'. Max 3 words. Must be a fact you are sure about.\n"
+        "- thumb_texts: 2 options, each 1-3 words ALL CAPS, emotional (e.g. 'HOW?!', 'TOTAL COLLAPSE', "
+        "'THE COMEBACK'). The brand name may be used. Do not just repeat the title.\n"
+        "- thumb_badge: 1-2 words ALL CAPS label such as THE FALL, THE RISE, TRUE STORY.\n"
+        "- thumb_prompt and thumb_prompt_b: two DIFFERENT sentences for AI images. Each shows ONE big, "
+        "bright, instantly readable subject related to the story (e.g. a giant coffee cup on fire, a "
+        "smartphone shattering, a stack of cash collapsing), vivid saturated colours, dramatic rim light, "
+        "subject large on the RIGHT half, simple dark background on the left. No text, no logos, "
+        "no recognizable real people.\n"
+        "- thumb_query: 2-3 concrete words for a stock photo search.\n"
         "pinned_comment = one engaging question for viewers.\n"
-        "Return ONLY JSON: {\"topic\": \"...\", \"titles\": [\"5 titles\"], \"best_title\": 0, "
-        "\"description\": \"3 sentences, first one is a hook\", \"tags\": [\"10 tags\"], "
-        "\"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", \"thumb_prompt\": \"...\", "
-        "\"thumb_query\": \"...\", \"pinned_comment\": \"...\", "
+        "verify = every number and claim used in titles, description and thumbnail.\n"
+        "Return ONLY JSON: {\"topic\": \"...\", \"brand\": \"brand name\", \"titles\": [\"5 titles\"], "
+        "\"best_title\": 0, \"description\": \"3 sentences, first one is a hook\", \"tags\": [\"10 tags\"], "
+        "\"thumb_number\": \"...\", \"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", "
+        "\"thumb_prompt\": \"...\", \"thumb_prompt_b\": \"...\", \"thumb_query\": \"...\", "
+        "\"pinned_comment\": \"...\", \"verify\": [\"...\"], "
         "\"chapters\": [{\"title\": \"...\", \"key_points\": [\"3-4 short facts\"]}]}"
     )
 
@@ -118,7 +132,8 @@ def ok_outline(d):
     ch = d.get("chapters")
     if not isinstance(ch, list) or len(ch) < 6 or not all(isinstance(c, dict) for c in ch):
         return False
-    for k in ("topic", "description", "thumb_badge", "thumb_prompt", "thumb_query", "pinned_comment"):
+    for k in ("topic", "brand", "description", "thumb_number", "thumb_badge", "thumb_prompt",
+              "thumb_prompt_b", "thumb_query", "pinned_comment"):
         d[k] = norm_text(d.get(k)).strip()
     titles = d.get("titles")
     if not isinstance(titles, list):
@@ -136,14 +151,18 @@ def ok_outline(d):
     tt = d.get("thumb_texts")
     tt = [norm_text(x).strip() for x in (tt if isinstance(tt, list) else [tt]) if x]
     while len(tt) < 2:
-        tt.append(tt[0] if tt else d["title"].split(":")[0][:20])
+        tt.append(tt[0] if tt else (d["brand"] or d["title"].split(":")[0])[:20])
     d["thumb_texts"] = tt[:2]
+    if len(d["thumb_number"].split()) > 4:
+        d["thumb_number"] = ""
     for c in ch:
         c["title"] = norm_text(c.get("title")).strip() or "Chapter"
         kp = c.get("key_points", [])
         c["key_points"] = [norm_text(x) for x in kp] if isinstance(kp, list) else [norm_text(kp)]
     tags = d.get("tags", [])
     d["tags"] = [norm_text(t) for t in tags] if isinstance(tags, list) else []
+    v = d.get("verify", [])
+    d["verify"] = [norm_text(x) for x in v if x] if isinstance(v, list) else []
     return True
 
 
@@ -322,14 +341,17 @@ def clean_tok(t):
     return re.sub(r"[{}\\]", "", t)
 
 
-def write_ass(words, chapters, path):
+def write_ass(words, chapters, path, opener=""):
+    stats = fx.find_stats(words, min_gap=7.0, start_after=4.0)
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\n\n"
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
         "BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,"
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
         "Style: Default,DejaVu Sans,46,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3.5,1,2,80,80,38,1\n"
-        "Style: Chap,DejaVu Sans,30,&H00FFFFFF,&H000000FF,&H00A0561F,&H00000000,-1,0,0,0,100,100,1,0,3,10,0,7,40,40,34,1\n\n"
+        "Style: Chap,DejaVu Sans,30,&H00FFFFFF,&H000000FF,&H00A0561F,&H00000000,-1,0,0,0,100,100,1,0,3,10,0,7,40,40,34,1\n"
+        f"Style: Open,{fx.big_font_name()},104,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,5,60,60,0,1\n"
+        + fx.stat_style(1280, 720, 96) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks, cur = [], []
     for w in words:
@@ -356,111 +378,147 @@ def write_ass(words, chapters, path):
     for n, (t0, title) in enumerate(chapters):
         label = clean_tok(f"CHAPTER {n + 1}  -  {title.upper()}")
         lines.append(f"Dialogue: 1,{ass_time(t0 + 0.3)},{ass_time(t0 + 4.8)},Chap,,0,0,0,,{{\\fad(300,400)}}{label}")
+    if opener:
+        # opening title card = the thumbnail promise, so the viewer knows they clicked the right video
+        lines.append(f"Dialogue: 2,{ass_time(0.1)},{ass_time(3.3)},Open,,0,0,0,,"
+                     "{\\fad(150,350)\\fscx75\\fscy75\\t(0,220,\\fscx104\\fscy104)\\t(220,400,\\fscx100\\fscy100)}"
+                     + clean_tok(opener.upper()))
+    for t0, t1, text in fx.stat_events(stats, dur=2.0):
+        lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Stat,,0,0,0,,{text}")
     path.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
-
-
-# ---------------------------------------------------------------- Music bed
-def make_bed(path):
-    """Soft ambient pad generated with ffmpeg (no downloads, no copyright issues)."""
-    root = random.choice([98.0, 110.0, 123.47, 87.31, 103.83])
-    chords = [(1, [1, 6 / 5, 3 / 2]), (8 / 5, [1, 5 / 4, 3 / 2]), (6 / 5, [1, 5 / 4, 3 / 2]), (9 / 5, [1, 5 / 4, 3 / 2])]
-    files = []
-    for i, (mult, ratios) in enumerate(chords):
-        cmd = ["ffmpeg", "-y"]
-        n = 0
-        for r in ratios:
-            for det in (1.0, 1.004):
-                f = root * mult * r * det
-                cmd += ["-f", "lavfi", "-i", f"sine=frequency={f:.2f}:duration=24:sample_rate=44100"]
-                n += 1
-        cmd += ["-f", "lavfi", "-i", f"sine=frequency={root * mult / 2:.2f}:duration=24:sample_rate=44100"]
-        n += 1
-        ins = "".join(f"[{k}:a]" for k in range(n))
-        fc = (f"{ins}amix=inputs={n}:normalize=0,volume=0.5,lowpass=f=1100,tremolo=f=0.15:d=0.35,"
-              "aecho=0.8:0.6:700:0.3,afade=t=in:d=4,afade=t=out:st=20:d=4")
-        out = WORK / f"chord_{i}.wav"
-        run(cmd + ["-filter_complex", fc, "-ac", "2", str(out)])
-        files.append(out)
-    (WORK / "chords.txt").write_text("".join(f"file '{p}'\n" for p in files))
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "chords.txt"), "-c", "copy", str(path)])
-
-
-def music_input():
-    tracks = sorted(glob.glob(str(ROOT / "music" / "*.mp3")))
-    if tracks:
-        t = random.choice(tracks)
-        print("Music: custom track", os.path.basename(t))
-        return t
-    bed = WORK / "bed.wav"
-    make_bed(bed)
-    print("Music: generated ambient pad")
-    return str(bed)
+    return stats
 
 
 # ---------------------------------------------------------------- Thumbnails
-def lines_for(text):
-    words = re.sub(r"[^A-Z0-9 $%?!']", "", text.upper()).split()[:4] or ["WATCH"]
-    return words if len(words) <= 3 else [" ".join(words[:2]), " ".join(words[2:])]
+def clean_caps(text):
+    return re.sub(r"[^A-Z0-9 $%?!'&.,+-]", "", text.upper()).strip()
 
 
-def make_thumb(bg, text, badge, accent, flip, path):
-    img = ImageOps.fit(bg, (W, H), Image.LANCZOS, centering=(0.7, 0.5))
-    if flip:
-        img = ImageOps.mirror(img)
-    img = ImageEnhance.Contrast(img).enhance(1.18)
-    img = ImageEnhance.Color(img).enhance(1.3)
-    img = ImageEnhance.Brightness(img).enhance(0.92)
-    # dark gradient on the left so the text pops
+def fit_font(d, text, max_w, max_h, start=260):
+    size = start
+    while size > 40:
+        f = ImageFont.truetype(fx.big_font_path(), size)
+        l, t, r, b = d.textbbox((0, 0), text, font=f)
+        if r - l <= max_w and b - t <= max_h:
+            return f, (l, t, r, b)
+        size -= 6
+    f = ImageFont.truetype(fx.big_font_path(), 40)
+    return f, d.textbbox((0, 0), text, font=f)
+
+
+def draw_text(img, xy, text, f, fill, stroke=12, shadow=10, angle=0):
+    """Text with thick outline + drop shadow, optionally tilted."""
+    d0 = ImageDraw.Draw(img)
+    l, t, r, b = d0.textbbox((0, 0), text, font=f, stroke_width=stroke)
+    w, h = r - l + shadow + 20, b - t + shadow + 20
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.text((10 - l + shadow, 10 - t + shadow), text, font=f, fill=(0, 0, 0, 200), stroke_width=stroke,
+           stroke_fill=(0, 0, 0, 200))
+    d.text((10 - l, 10 - t), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0))
+    if angle:
+        layer = layer.rotate(angle, resample=Image.BICUBIC, expand=True)
+    img.paste(layer, xy, layer)
+    return layer.size
+
+
+def draw_arrow(img, tip, color):
+    """Classic YouTube arrow pointing at the subject."""
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    x, y = tip
+    k = 1.5
+    shaft = [(x - 150 * k, y - 92 * k), (x - 55 * k, y - 30 * k), (x - 75 * k, y - 8 * k), (x - 170 * k, y - 70 * k)]
+    head = [(x, y), (x - 100 * k, y - 5 * k), (x - 30 * k, y - 95 * k)]
+    for poly in (shaft, head):
+        d.polygon([(px + 6, py + 6) for px, py in poly], fill=(0, 0, 0, 160))
+    d.polygon(shaft, fill=color, outline=(0, 0, 0), width=6)
+    d.polygon(head, fill=color, outline=(0, 0, 0), width=6)
+    img.alpha_composite(layer)
+
+
+def make_thumb(bg, big, small, badge, accent, arrow, path):
+    img = ImageOps.fit(bg, (W, H), Image.LANCZOS, centering=(0.65, 0.45))
+    img = ImageEnhance.Brightness(img).enhance(1.12)
+    img = ImageEnhance.Contrast(img).enhance(1.25)
+    img = ImageEnhance.Color(img).enhance(1.45)
+    img = ImageEnhance.Sharpness(img).enhance(1.6)
+    img = img.convert("RGBA")
+    # dark fade on the left 55% only, so the subject on the right stays bright
     grad = Image.new("L", (W, H))
     gd = ImageDraw.Draw(grad)
     for x in range(W):
-        a = int(255 * 0.88 * max(0.0, 1 - x / (W * 0.78)))
-        gd.line([(x, 0), (x, H)], fill=a)
-    img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, grad)
+        gd.line([(x, 0), (x, H)], fill=int(245 * min(1.0, max(0.0, 1.15 - x / (W * 0.62))) ** 1.2))
+    img = Image.composite(Image.new("RGBA", (W, H), (0, 0, 0, 255)), img, grad)
+    # subtle vignette
+    vig = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(vig).rectangle((0, 0, W, H), outline=110, width=60)
+    from PIL import ImageFilter
+    vig = vig.filter(ImageFilter.GaussianBlur(60))
+    img = Image.composite(Image.new("RGBA", (W, H), (0, 0, 0, 255)), img, vig)
+
     d = ImageDraw.Draw(img)
-    lines = lines_for(text)
-    size = 230
-    while size > 80:
-        f = font(size)
-        widths = [d.textlength(line, font=f) for line in lines]
-        lh = int(size * 1.02)
-        if max(widths) <= 720 and lh * len(lines) <= 470:
-            break
-        size -= 6
-    f = font(size)
-    lh = int(size * 1.02)
-    y = int((H - lh * len(lines)) / 2) + 40
-    for i, line in enumerate(lines):
-        fill = (255, 255, 255) if i % 2 == 0 else accent
-        d.text((58, y + 8), line, font=f, fill=(0, 0, 0), stroke_width=14, stroke_fill=(0, 0, 0))
-        d.text((50, y), line, font=f, fill=fill, stroke_width=11, stroke_fill=(0, 0, 0))
-        y += lh
-    bf = font(44)
-    badge = re.sub(r"[^A-Z0-9 $%?!']", "", badge.upper()) or "TRUE STORY"
-    bw = d.textlength(badge, font=bf)
-    d.rounded_rectangle((44, 36, 44 + bw + 44, 36 + 72), radius=14, fill=(215, 25, 25))
-    d.text((66, 44), badge, font=bf, fill=(255, 255, 255))
-    img.save(path, "JPEG", quality=90)
+    big, small = clean_caps(big), clean_caps(small)
+    y, right = 128, 0
+    if big:
+        f, _ = fit_font(d, big, 780, 270, start=300)
+        w, h = draw_text(img, (30, y), big, f, accent, stroke=13, shadow=12, angle=3)
+        y += h - 14
+        right = max(right, 30 + w)
+    if small:
+        words = small.split()
+        half = len(words) // 2 + len(words) % 2
+        lines = [small] if len(small) <= 13 or len(words) == 1 else [" ".join(words[:half]), " ".join(words[half:])]
+        space = max(120, H - y - 30)
+        for line in lines:
+            f, _ = fit_font(d, line, 720, min(170, space // len(lines)), start=190)
+            w, h = draw_text(img, (44, y), line, f, (255, 255, 255), stroke=11, shadow=10)
+            y += h - 20
+            right = max(right, 44 + w)
+    bf = ImageFont.truetype(fx.big_font_path(), 50)
+    badge = clean_caps(badge) or "TRUE STORY"
+    l, t, r, b = d.textbbox((0, 0), badge, font=bf)
+    d.rounded_rectangle((40, 30, 40 + (r - l) + 44, 30 + (b - t) + 30), radius=12, fill=(225, 20, 30),
+                        outline=(255, 255, 255), width=3)
+    d.text((62 - l, 45 - t), badge, font=bf, fill=(255, 255, 255))
+    if arrow:
+        tip_x = min(W - 60, max(right + 290, 960))
+        if tip_x - 255 > right - 10:  # only draw when it does not cover the text
+            draw_arrow(img, (tip_x, 470), (255, 40, 40, 255))
+    img.convert("RGB").save(path, "JPEG", quality=92)
 
 
-def thumbnails(o, plain_video):
-    data = ai_image(o.get("thumb_prompt"))
+def thumb_background(prompt, query, plain_video, name):
+    data = ai_image(prompt)
     src = "AI image"
     if not data:
         try:
-            data = stock_photo(o.get("thumb_query") or o["topic"])
+            data = stock_photo(query)
             src = "stock photo"
         except Exception as e:  # noqa: BLE001
             print("Stock photo failed:", e)
     if data:
         bg = Image.open(io.BytesIO(data)).convert("RGB")
     else:
-        run(["ffmpeg", "-y", "-ss", "60", "-i", str(plain_video), "-frames:v", "1", str(WORK / "bg.jpg")])
-        bg = Image.open(WORK / "bg.jpg").convert("RGB")
+        frame = WORK / f"{name}.jpg"
+        run(["ffmpeg", "-y", "-ss", str(random.randint(30, 120)), "-i", str(plain_video), "-frames:v", "1", str(frame)])
+        bg = Image.open(frame).convert("RGB")
         src = "video frame"
-    print("Thumbnail background:", src)
-    make_thumb(bg, o["thumb_texts"][0], o["thumb_badge"], (255, 214, 0), False, OUT / "thumbnail_a.jpg")
-    make_thumb(bg, o["thumb_texts"][1], o["thumb_badge"], (255, 90, 40), False, OUT / "thumbnail_b.jpg")
+    print(f"Thumbnail {name}: {src}")
+    return bg
+
+
+def thumbnails(o, plain_video):
+    q = o.get("thumb_query") or o["topic"]
+    bg_a = thumb_background(o.get("thumb_prompt"), q, plain_video, "bg_a")
+    bg_b = thumb_background(o.get("thumb_prompt_b") or o.get("thumb_prompt"), q, plain_video, "bg_b")
+    num = o.get("thumb_number", "")
+    t1, t2 = o["thumb_texts"]
+    brand = o.get("brand", "")
+    # A: big number + emotional words, yellow;  B: brand name + second text, red arrow
+    make_thumb(bg_a, num or t1, t1 if num else brand, o["thumb_badge"], (255, 220, 0), False,
+               OUT / "thumbnail_a.jpg")
+    make_thumb(bg_b, brand or t2, t2, o["thumb_badge"], (255, 70, 50), True, OUT / "thumbnail_b.jpg")
 
 
 # ---------------------------------------------------------------- Main
@@ -479,7 +537,7 @@ def main():
     titles = [c["title"] for c in o["chapters"]]
     print("Topic:", o["topic"], "|", o["title"])
 
-    chapters, verify = [], []
+    chapters, verify = [], list(o.get("verify", []))
     for i in range(len(o["chapters"])):
         cd = ask(chapter_prompt(o, i, titles), ok_chapter)
         chapters.append(cd["scenes"])
@@ -538,18 +596,17 @@ def main():
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "audio.txt"),
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
-    write_ass(all_words, ch_marks, WORK / "captions.ass")
-    music = music_input()
+    opener = o.get("thumb_number") or o["thumb_texts"][0]
+    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener)
+    events = [(0.0, "whoosh")] + [(t, "whoosh") for t, _ in ch_marks[1:]] + [(t, "pop") for t, _ in stats]
+    fx.sfx_track(events, offset, WORK / "sfx.wav", str(WORK))
+    music = fx.music_input(str(WORK))
     final = OUT / "long.mp4"
-    fc = ("[0:v]subtitles=captions.ass[v];"
-          "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[vo][sc];"
-          "[2:a]loudnorm=I=-34:TP=-3:LRA=7,afade=t=in:d=3[bed];"
-          "[bed][sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=600[duck];"
-          "[vo][duck]amix=inputs=2:duration=first:normalize=0,afade=t=out:st="
-          f"{max(0.0, offset - 3):.2f}:d=3[a]")
+    fc = f"[0:v]{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
-         "-stream_loop", "-1", "-i", music, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-         "-t", f"{offset:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+         "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
+         "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+         "-t", f"{offset:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)], cwd=WORK)
 
     thumbnails(o, WORK / "video.mp4")

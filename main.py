@@ -1,4 +1,4 @@
-"""Video Factory v1 - fully free YouTube Shorts generator (business & brand stories).
+"""Video Factory v2 - fully free YouTube Shorts generator (business & brand stories).
 
 Pipeline: LLM script -> edge-tts voice -> Pexels footage -> ffmpeg render with captions.
 Output: output/short.mp4 + output/upload_info.txt (title, description, tags).
@@ -11,16 +11,17 @@ import random
 import re
 import shutil
 import subprocess
+import time
 
 import edge_tts
 import requests
+
+import fx
 
 ROOT = pathlib.Path(__file__).parent.resolve()
 WORK = ROOT / "work"
 OUT = ROOT / "output"
 HIST = ROOT / "topics.json"
-
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 
 VOICES = [
     "en-US-AndrewNeural", "en-US-GuyNeural", "en-US-ChristopherNeural",
@@ -68,10 +69,31 @@ def parse_json(text):
         return json.loads(re.sub(r",\s*([}\]])", r"\1", raw))
 
 
+class RateLimited(RuntimeError):
+    pass
+
+
 def check(r):
+    if r.status_code == 429:
+        m = re.search(r"try again in ([\d.]+)(ms|s)", r.text)
+        wait = float(m.group(1)) / (1000 if m and m.group(2) == "ms" else 1) if m else 20.0
+        raise RateLimited(wait, r.text[:160])
     if not r.ok:
         raise RuntimeError(f"{r.status_code} {r.text[:200]}")
     return r
+
+
+def with_retry(fn, tries=3, max_wait=65):
+    """Retries a request when the provider says 'rate limited, try again in Xs'."""
+    for k in range(tries):
+        try:
+            return fn()
+        except RateLimited as e:
+            wait = min(max_wait, e.args[0] + 1.5)
+            if k == tries - 1:
+                raise RuntimeError(f"429 rate limited: {e.args[1]}") from None
+            print(f"  rate limited, waiting {wait:.0f}s")
+            time.sleep(wait)
 
 
 _MODELS = {}
@@ -85,8 +107,8 @@ def groq_model(key):
                                headers={"Authorization": f"Bearer {key}"}, timeout=30))
         ids = [m["id"] for m in r.json()["data"]]
         skip = ("whisper", "tts", "guard", "playai", "orpheus", "distil", "safeguard", "compound")
-        pref = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "openai/gpt-oss-20b",
-                "llama-3.1-70b-versatile", "llama-3.1-8b-instant"]
+        pref = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "moonshotai/kimi-k2-instruct",
+                "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
         chosen = next((p for p in pref if p in ids), None)
         if not chosen:
             chosen = next(i for i in ids if not any(x in i for x in skip))
@@ -95,20 +117,18 @@ def groq_model(key):
     return _MODELS["groq"]
 
 
-def openrouter_model():
+def openrouter_models():
     if os.environ.get("OPENROUTER_MODEL"):
-        return os.environ["OPENROUTER_MODEL"]
+        return [os.environ["OPENROUTER_MODEL"]]
     if "or" not in _MODELS:
         r = check(requests.get("https://openrouter.ai/api/v1/models", timeout=30))
         ids = [m["id"] for m in r.json()["data"] if m["id"].endswith(":free")]
-        chosen = None
-        for kw in ("llama-3.3-70b", "gpt-oss-120b", "qwen3", "gemma", "llama", "deepseek"):
-            chosen = next((i for i in ids if kw in i), None)
-            if chosen:
-                break
-        chosen = chosen or ids[0]
-        print("OpenRouter model:", chosen)
-        _MODELS["or"] = chosen
+        ranked = []
+        for kw in ("llama-3.3-70b", "gpt-oss-120b", "deepseek", "qwen3", "gemma", "mistral", "llama"):
+            ranked += [i for i in ids if kw in i and i not in ranked]
+        ranked = (ranked or ids)[:3]
+        print("OpenRouter models:", ranked)
+        _MODELS["or"] = ranked
     return _MODELS["or"]
 
 
@@ -117,59 +137,88 @@ def call_groq(prompt):
     if not key:
         raise RuntimeError("GROQ_API_KEY missing")
     url = "https://api.groq.com/openai/v1/chat/completions"
-    body = {"model": groq_model(key), "temperature": 0.9,
+    model = groq_model(key)
+    body = {"model": model, "temperature": 0.9,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "user", "content": prompt}]}
+    if "gpt-oss" in model:
+        body["reasoning_effort"] = "low"  # fewer hidden tokens -> fewer rate limits
     headers = {"Authorization": f"Bearer {key}"}
-    r = requests.post(url, headers=headers, json=body, timeout=90)
-    if r.status_code == 400:
-        body.pop("response_format")
-        r = requests.post(url, headers=headers, json=body, timeout=90)
-    return check(r).json()["choices"][0]["message"]["content"]
+
+    def go():
+        r = requests.post(url, headers=headers, json=body, timeout=120)
+        if r.status_code == 400:
+            body.pop("response_format", None)
+            body.pop("reasoning_effort", None)
+            r = requests.post(url, headers=headers, json=body, timeout=120)
+        return check(r).json()["choices"][0]["message"]["content"]
+    return with_retry(go)
+
+
+GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-2.5-flash", "gemini-2.5-flash-lite",
+                             "gemini-2.0-flash"] if m]
 
 
 def call_gemini(prompt):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY missing")
-    r = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
-        headers={"x-goog-api-key": key},
-        json={"contents": [{"parts": [{"text": prompt}]}],
-              "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}},
-        timeout=90)
-    return check(r).json()["candidates"][0]["content"]["parts"][0]["text"]
+    last = None
+    for model in GEMINI_MODELS:
+        try:
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                headers={"x-goog-api-key": key},
+                json={"contents": [{"parts": [{"text": prompt}]}],
+                      "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}},
+                timeout=120)
+            return check(r).json()["candidates"][0]["content"]["parts"][0]["text"]
+        except Exception as e:  # noqa: BLE001  (503 busy / 404 retired / 429 quota -> next model)
+            last = e
+            print(f"  gemini {model}: {str(e)[:90]}")
+    raise RuntimeError(f"all Gemini models failed: {last}")
 
 
 def call_openrouter(prompt):
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         raise RuntimeError("OPENROUTER_API_KEY missing")
-    r = requests.post(
-        "https://openrouter.ai/api/v1/chat/completions",
-        headers={"Authorization": f"Bearer {key}"},
-        json={"model": openrouter_model(), "temperature": 0.9,
-              "messages": [{"role": "user", "content": prompt}]},
-        timeout=120)
-    return check(r).json()["choices"][0]["message"]["content"]
+    last = None
+    for model in openrouter_models():
+        try:
+            r = requests.post(
+                "https://openrouter.ai/api/v1/chat/completions",
+                headers={"Authorization": f"Bearer {key}"},
+                json={"model": model, "temperature": 0.9,
+                      "messages": [{"role": "user", "content": prompt}]},
+                timeout=150)
+            return check(r).json()["choices"][0]["message"]["content"]
+        except Exception as e:  # noqa: BLE001
+            last = e
+            print(f"  openrouter {model}: {str(e)[:90]}")
+    raise RuntimeError(f"all OpenRouter models failed: {last}")
 
 
 def build_prompt(used):
     return (
-        "You write scripts for a YouTube Shorts channel about business and brand stories "
+        "You write scripts for 'Boardroom Tales', a YouTube Shorts channel about business and brand stories "
         "(rises, collapses, comebacks, smart decisions, famous mistakes).\n"
         "Pick ONE topic that is NOT in this list of used topics: " + json.dumps(used[-60:]) + "\n"
         "Rules:\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out.\n"
-        "- Total narration 120-150 words, 7-9 scenes, conversational English.\n"
-        "- Scene 1 is a strong hook (a surprising claim or question). The last scene asks viewers a question.\n"
-        "- For each scene give a 'search' query of 2-3 generic words that works for stock footage "
-        "(e.g. 'empty store', 'stock chart', 'factory workers'). Never use brand names in 'search'.\n"
+        "- Total narration 120-150 words, 7-9 scenes, conversational English, short punchy sentences.\n"
+        "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
+        "Include at least 2 concrete numbers or years in the story. The last scene asks viewers a question.\n"
+        "- For each scene give a 'search' query of 2-3 words naming a concrete, filmable thing for stock "
+        "footage (e.g. 'empty store', 'stock chart', 'factory workers'). Never abstract/digital imagery, "
+        "never brand names in 'search'.\n"
         "- Title max 70 characters, curiosity-driven, no clickbait lies.\n"
+        "- hook_text: 2-5 words ALL CAPS shown on screen during the first 3 seconds (e.g. 'THE $1 BILLION MISTAKE').\n"
+        "- verify: every number, date and claim in the script worth double-checking.\n"
         "Return ONLY JSON in this shape:\n"
-        '{"topic": "...", "title": "...", "description": "2 sentences", '
-        '"tags": ["..."], "scenes": [{"narration": "...", "search": "..."}]}'
+        '{"topic": "...", "title": "...", "hook_text": "...", "description": "2 sentences", '
+        '"tags": ["..."], "scenes": [{"narration": "...", "search": "..."}], "verify": ["..."]}'
     )
 
 
@@ -179,17 +228,19 @@ def generate_script(used):
         for fn in (call_groq, call_gemini, call_openrouter):
             try:
                 data = parse_json(fn(prompt))
-                data["title"] = norm_text(data.get("title"))
-                data["topic"] = norm_text(data.get("topic"))
-                data["description"] = norm_text(data.get("description"))
-                scenes = [x for x in data["scenes"] if clean_scene(x)]
+                for k in ("title", "topic", "description", "hook_text"):
+                    data[k] = norm_text(data.get(k)).strip()
+                scenes = [x for x in data.get("scenes", []) if clean_scene(x)]
                 data["scenes"] = scenes
+                v = data.get("verify", [])
+                data["verify"] = [norm_text(x) for x in v if x] if isinstance(v, list) else []
                 if len(scenes) >= 5 and data["title"]:
                     print(f"Script by {fn.__name__}: {data['title']}")
                     return data
                 print(fn.__name__, "returned an unusable script")
             except Exception as e:  # noqa: BLE001
                 print(fn.__name__, "failed:", e)
+        time.sleep(10)
     raise SystemExit("Could not generate a script with any provider")
 
 
@@ -228,31 +279,49 @@ def fake_words(text, duration):
 
 
 # ---------------------------------------------------------------- Footage
-def get_clip(query, used_ids, idx):
+BANNED_SLUG = ("abstract", "particle", "hologram", "glitch", "matrix", "binary", "code", "coding",
+               "programming", "neon", "loop", "animation", "motion-graphic", "futuristic", "digital",
+               "vortex", "tunnel", "streaks", "background", "grid", "3d-render")
+
+
+def get_clips(query, n, used_ids, idx):
     headers = {"Authorization": os.environ["PEXELS_API_KEY"]}
-    first = query.split()[0] if query.split() else "business"
-    queries = [query, first, random.choice(FALLBACK_QUERIES)]
-    for q in queries:
+    query = norm_text(query).strip() or random.choice(FALLBACK_QUERIES)
+    pool, backup = [], []
+    for q in [query, query.split()[0], random.choice(FALLBACK_QUERIES)]:
         r = requests.get("https://api.pexels.com/videos/search", headers=headers, timeout=30,
-                         params={"query": q, "orientation": "portrait", "per_page": 15, "size": "medium"})
+                         params={"query": q, "orientation": "portrait", "per_page": 20, "size": "medium"})
         r.raise_for_status()
-        vids = [v for v in r.json().get("videos", []) if v["id"] not in used_ids and v["duration"] >= 3]
-        if not vids:
-            continue
-        v = random.choice(vids[:10])
+        have = {p["id"] for p in pool + backup}
+        for v in r.json().get("videos", []):
+            if v["id"] in used_ids or v["id"] in have or v["duration"] < 3:
+                continue
+            slug = (v.get("url") or "").lower()
+            (backup if any(b in slug for b in BANNED_SLUG) else pool).append(v)
+        if len(pool) >= n:
+            break
+    pool = pool or backup
+    if not pool:
+        raise SystemExit(f"No footage found for '{query}'")
+    random.shuffle(pool)
+    chosen = pool[:n]
+    while len(chosen) < n:
+        chosen.append(random.choice(chosen))
+    res = []
+    for j, v in enumerate(chosen):
         files = [f for f in v["video_files"] if f.get("file_type") == "video/mp4" and (f.get("width") or 0) >= 540]
         if not files:
-            continue
-        files.sort(key=lambda f: abs((f["width"] or 0) - 1080))
-        path = WORK / f"clip_{idx}.mp4"
+            files = [f for f in v["video_files"] if f.get("file_type") == "video/mp4"]
+        files.sort(key=lambda f: abs((f.get("width") or 0) - 1080))
+        path = WORK / f"clip_{idx}_{j}.mp4"
         with requests.get(files[0]["link"], stream=True, timeout=120) as resp:
             resp.raise_for_status()
             with open(path, "wb") as fh:
                 for part in resp.iter_content(1 << 20):
                     fh.write(part)
         used_ids.add(v["id"])
-        return path, float(v["duration"])
-    raise SystemExit(f"No footage found for '{query}'")
+        res.append((path, float(v["duration"])))
+    return res
 
 
 # ---------------------------------------------------------------- Captions
@@ -261,13 +330,16 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def write_ass(words, path):
+def write_ass(words, path, hook_text=""):
+    stats = fx.find_stats(words, min_gap=5.0, start_after=3.2)
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n"
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
         "BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,"
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-        "Style: Default,DejaVu Sans,86,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,560,1\n\n"
+        "Style: Default,DejaVu Sans,86,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,560,1\n"
+        f"Style: Hook,{fx.big_font_name()},118,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,300,1\n"
+        + fx.stat_style(1080, 1920, 150) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks, cur = [], []
     for w in words:
@@ -279,11 +351,25 @@ def write_ass(words, path):
         chunks.append(cur)
     lines = []
     for i, ch in enumerate(chunks):
-        start = ch[0][1]
-        end = chunks[i + 1][0][1] if i + 1 < len(chunks) else ch[-1][2] + 0.2
-        text = " ".join(w[0] for w in ch).upper().replace("{", "").replace("}", "")
-        lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{text}")
+        chunk_end = chunks[i + 1][0][1] if i + 1 < len(chunks) else ch[-1][2] + 0.2
+        for k, w in enumerate(ch):
+            start = w[1]
+            end = ch[k + 1][1] if k + 1 < len(ch) else chunk_end
+            if end <= start:
+                end = start + 0.05
+            parts = []
+            for j, t in enumerate(ch):
+                tok = fx.ass_safe(t[0]).upper()
+                parts.append("{\\c&H00FFFF&\\fscx110\\fscy110}" + tok + "{\\c&HFFFFFF&\\fscx100\\fscy100}" if j == k else tok)
+            lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{' '.join(parts)}")
+    if hook_text:
+        hook = fx.ass_safe(hook_text.upper())
+        lines.append(f"Dialogue: 2,{ass_time(0)},{ass_time(2.9)},Hook,,0,0,0,,"
+                     "{\\fad(0,300)\\fscx80\\fscy80\\t(0,180,\\fscx105\\fscy105)\\t(180,320,\\fscx100\\fscy100)}" + hook)
+    for t0, t1, text in fx.stat_events(stats, dur=1.6):
+        lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Stat,,0,0,0,,{text}")
     path.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
+    return stats
 
 
 # ---------------------------------------------------------------- Main
@@ -306,25 +392,28 @@ def main():
         dur = audio_duration(mp3)
         if not words:
             words = fake_words(text, dur)
-        length = dur + 0.2
+        length = dur + 0.15
 
         wav = WORK / f"voice_{i}.wav"
         run(["ffmpeg", "-y", "-i", str(mp3), "-af", "apad", "-t", f"{length:.2f}",
              "-ar", "44100", "-ac", "1", str(wav)])
         audio_parts.append(wav)
 
-        clip, cdur = get_clip(scene["search"], used_ids, i)
-        start = random.uniform(0, cdur - length - 0.1) if cdur > length + 0.2 else 0
-        vf = ("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,"
-              + random.choice(GRADES))
-        part = WORK / f"scene_{i}.mp4"
-        cmd = ["ffmpeg", "-y"]
-        if cdur < length:
-            cmd += ["-stream_loop", "-1"]
-        cmd += ["-ss", f"{start:.2f}", "-i", str(clip), "-t", f"{length:.2f}", "-vf", vf, "-an",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", str(part)]
-        run(cmd)
-        video_parts.append(part)
+        n = 2 if length > 4.5 else 1  # a new shot every ~3s keeps Shorts viewers watching
+        sub = length / n
+        for j, (clip, cdur) in enumerate(get_clips(scene["search"], n, used_ids, i)):
+            start = random.uniform(0, cdur - sub - 0.1) if cdur > sub + 0.2 else 0
+            zoom = random.choice(["", ",scale=iw*1.08:ih*1.08,crop=1080:1920"])
+            vf = ("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920" + zoom +
+                  ",setsar=1,fps=30," + random.choice(GRADES))
+            part = WORK / f"scene_{i}_{j}.mp4"
+            cmd = ["ffmpeg", "-y"]
+            if cdur < sub + 0.2:
+                cmd += ["-stream_loop", "-1"]
+            cmd += ["-ss", f"{start:.2f}", "-i", str(clip), "-t", f"{sub:.3f}", "-vf", vf, "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", str(part)]
+            run(cmd)
+            video_parts.append(part)
 
         all_words += [(w, s + offset, e + offset) for (w, s, e) in words]
         offset += length
@@ -335,20 +424,27 @@ def main():
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "video.txt"),
          "-c", "copy", str(WORK / "video.mp4")])
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "audio.txt"),
-         "-c:a", "aac", "-b:a", "160k", str(WORK / "audio.m4a")])
+         "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
-    write_ass(all_words, WORK / "captions.ass")
+    stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""))
+    fx.sfx_track([(0.0, "whoosh")] + [(t, "pop") for t, _ in stats], offset, WORK / "sfx.wav", str(WORK))
+    music = fx.music_input(str(WORK))
     final = OUT / "short.mp4"
-    run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "audio.m4a"),
-         "-vf", "subtitles=captions.ass", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-         "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(final)], cwd=WORK)
+    fc = f"[0:v]{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
+    run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
+         "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
+         "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{offset:.2f}",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)], cwd=WORK)
 
     tags = [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])][:12]
     info = (f"TITLE:\n{data['title'][:95]}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"
-            f"#Shorts #business #brandstory\n\nTAGS:\n{', '.join(tags)}\n")
+            f"#Shorts #business #brandstory\n\nTAGS:\n{', '.join(tags)}\n\n"
+            "CHECK BEFORE UPLOAD (verify these facts online):\n"
+            + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
 
-    used.append(data.get("topic", data["title"]))
+    used.append(data.get("topic") or data["title"])
     HIST.write_text(json.dumps(used, indent=1))
     print(f"DONE: {final} ({offset:.1f}s)")
 
