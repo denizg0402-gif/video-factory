@@ -390,7 +390,7 @@ class Puppet:
         target = (lu, lf, ru, rf)
         if self.arms is None:
             self.arms = target
-        k = 0.22  # ease toward the new pose (smooth blend between shots)
+        k = 0.45  # snap quickly into the new pose (reference acting: hold, then change sharply)
         self.arms = tuple(a + (b - a) * k for a, b in zip(self.arms, target))
         # eyes look around: a new target every 0.7-2.2 s, quick 'saccade'
         if t >= self.next_eye:

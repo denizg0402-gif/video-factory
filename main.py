@@ -272,7 +272,11 @@ def build_prompt(used, angle):
         "shopping_bag, contract, trophy, briefcase, rocket, lightbulb, box, burger, sneaker, car, crown, bomb, "
         "or none.\n"
         "  * 'effect' for big moments only: money_rain, confetti, sparkles, or none.\n"
-        "  * 'extras': 0-3 background people (staff, customers, investors) when the place would be busy.\n"        "  * 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
+        "  * 'extras': 0-3 background people (staff, customers, investors) when the place would be busy.\n"
+        "  * 'mood': light of the beat: day, warm, gold (success), night, crisis (trouble), cold (collapse). "
+        "Use 3-5 different moods across the video.\n"
+        "  * 'sign_text': optional words on a sign in the place (store name, 'GRAND OPENING', 'CLOSED', 'SALE'), "
+        "max 14 characters, or empty.\n"        "  * 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
         "- ONE scene should have a 'chart' when the story has well-known numbers: "
         "{\"type\": one of \"line\" (growth over years), \"bar\" (a few years compared), \"versus\" "
         "(companies compared, 2-5 names), \"donut\" (market share %), \"counter\" (one shocking number, 1 point), "
@@ -286,8 +290,8 @@ def build_prompt(used, angle):
         '"cast": {"main": {"hat": "fedora", "hair": "none", "mustache": true, "beard": false, "glasses": false, '
         '"suit_color": "#2f5fb3", "hat_color": "#4f6b3a"}, "rival": null}, '
         '"scenes": [{"narration": "...", "emotion": "...", "background": "...", "show_character": true, '
-        '"rival": false, "action": "walk_in", "prop": "none", "effect": "none", "extras": 0, "search": "...", '
-        '"chart": null}], "verify": ["..."]}'
+        '"rival": false, "action": "walk_in", "prop": "none", "effect": "none", "extras": 0, "mood": "day", "sign_text": "", '
+        '"search": "...", "chart": null}], "verify": ["..."]}'
     )
 
 
@@ -320,11 +324,20 @@ def generate_script(used):
 
 
 # ---------------------------------------------------------------- Voice
+# Speaking speed. Top story channels narrate at ~3.5-4 words per second with almost no pauses;
+# the default voice speed is slower, so it is raised a little (more for Shorts).
+VOICE_RATE = {"value": "+12%"}
+
+
 async def synth(text, voice, path):
+    rate = VOICE_RATE["value"]
     try:
-        comm = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+        comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
     except TypeError:
-        comm = edge_tts.Communicate(text, voice)
+        try:
+            comm = edge_tts.Communicate(text, voice, rate=rate)
+        except TypeError:
+            comm = edge_tts.Communicate(text, voice)
     words = []
     with open(path, "wb") as f:
         async for chunk in comm.stream():
@@ -552,11 +565,12 @@ def main():
     print("Voice:", voice, "| Cast:", data.get("cast"))
 
     W_, H_ = 1080, 1920
+    VOICE_RATE["value"] = "+18%"
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
     offset = 0.0
     for i, scene in enumerate(data["scenes"]):
-        words, length, wav = voice_scene(scene["narration"], voice, f"voice_{i}", tail=0.15)
+        words, length, wav = voice_scene(scene["narration"], voice, f"voice_{i}", tail=0.06)
         audio_parts.append(wav)
         out = WORK / f"scene_{i}.mp4"
         if scene.get("chart"):
@@ -567,8 +581,11 @@ def main():
             kind = "chart"
         else:
             bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=i)
+            if i == 0:
+                scene["action"] = "stand"  # the very first frame must already show the character big
             punches, shakes = scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
-                                                    shot_len=2.6, seed=i, flash=(i == 0), whip=(i > 0))
+                                                    shot_len=2.6, seed=i, flash=(i == 0), whip=(i > 0),
+                                                    first_framing="medium" if i == 0 else None)
             if i > 0:
                 chart_sfx.append((offset, "whoosh"))
             chart_sfx.extend((offset + st, "boom") for st in shakes)
@@ -591,7 +608,7 @@ def main():
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(data.get("angle")))
     final = OUT / "short.mp4"
-    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
+    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset, voice_lufs=-14)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{offset:.2f}",

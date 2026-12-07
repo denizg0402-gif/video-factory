@@ -23,7 +23,7 @@ import scene as scene_mod
 import agents
 from main import (ANGLES, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ask, ass_time,
                   call_gemini, call_groq, call_openrouter, clean_scene, make_cast, norm_text, parse_json,
-                  pick_background, run, voice_scene, write_meta)
+                  pick_background, run, voice_scene, write_meta, VOICE_RATE)
 
 W, H = 1280, 720
 N_CHAPTERS = 8
@@ -113,7 +113,11 @@ def chapter_prompt(o, i, titles):
         "shopping_bag, contract, trophy, briefcase, rocket, lightbulb, box, burger, sneaker, car, crown, bomb, "
         "or none.\n"
         "- 'effect' for big moments only: money_rain, confetti, sparkles, or none.\n"
-        "- 'extras': 0-3 background people (staff, customers, investors) when the place would be busy.\n"        "- 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
+        "- 'extras': 0-3 background people (staff, customers, investors) when the place would be busy.\n"
+        "- 'mood': light of the beat: day, warm, gold (success), night, crisis (trouble), cold (collapse). "
+        "Use 3-5 different moods across the video.\n"
+        "- 'sign_text': optional words on a sign in the place (store name, 'GRAND OPENING', 'CLOSED', 'SALE'), "
+        "max 14 characters, or empty.\n"        "- 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
         "- 'chart' (at most ONE scene in this chapter, when the chapter has well-known numbers): "
         "{\"type\": one of \"line\" (growth over years), \"bar\" (a few years compared), \"versus\" (companies "
         "compared, 2-5 names), \"donut\" (market share %), \"counter\" (one shocking number, 1 point), "
@@ -127,7 +131,8 @@ def chapter_prompt(o, i, titles):
         "Also give 'verify': the specific numbers, dates or claims from this chapter (including chart numbers).\n"
         "Return ONLY JSON: {\"scenes\": [{\"narration\": \"...\", \"emotion\": \"...\", \"background\": \"...\", "
         "\"show_character\": true, \"rival\": false, \"action\": \"stand\", \"prop\": \"none\", "
-        "\"effect\": \"none\", \"extras\": 0, \"search\": \"...\", \"chart\": null}], \"fact_box\": \"...\", \"cliffhanger\": \"...\", \"verify\": [\"...\"]}"
+        "\"effect\": \"none\", \"extras\": 0, \"mood\": \"day\", \"sign_text\": \"\", \"search\": \"...\", "
+        "\"chart\": null}], \"fact_box\": \"...\", \"cliffhanger\": \"...\", \"verify\": [\"...\"]}"
     )
 
 
@@ -556,6 +561,7 @@ def main():
     print("Voice:", voice)
 
     cast = make_cast(o, H)
+    VOICE_RATE["value"] = "+10%"
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
     pool, chart_times, kinds, places, chart_sfx = [], [], {}, {}, []
     offset, n_scene = 0.0, 0
@@ -576,7 +582,7 @@ def main():
         ch_start = offset
         last_bg = None
         for si, scene in enumerate(scenes):
-            words, length, wav = voice_scene(scene["narration"], voice, f"voice_{n_scene}")
+            words, length, wav = voice_scene(scene["narration"], voice, f"voice_{n_scene}", tail=0.12)
             words = align_tokens(words, scene["narration"])
             audio_parts.append(wav)
             part = WORK / f"part_{n_scene}.mp4"

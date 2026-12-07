@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import rig
 
 FPS = 30
+MOVE_SEC = 0.45  # camera move between framings (reference channels hold ~80% and move in bursts)
 SHAKE_WORDS = ("crash", "collapse", "bankrupt", "fail", "disaster", "lost", "plunge", "fired", "scandal",
                "panic", "dead", "destroy", "sank", "sunk", "broke", "shut", "fell", "fall", "ruin")
 
@@ -170,14 +171,17 @@ def theme_for(text, fallback_seed=None):
 
 
 # ---------------------------------------------------------------- shot planning
-def plan_shots(sec, shot_len, has_char, rnd, first_wide=False):
+def plan_shots(sec, shot_len, has_char, rnd, first_wide=False, first=None):
     """Splits a scene into shots with different framings (a new 'camera angle' every few seconds)."""
     n = max(1, int(round(sec / shot_len)))
     frames = ["wide", "medium", "close"] if has_char else ["wide", "left", "right"]
     shots, last = [], None
     for k in range(n):
         opts = [f for f in frames if f != last]
-        f = "wide" if k == 0 and (first_wide or rnd.random() < 0.5) else rnd.choice(opts)
+        if k == 0 and first:
+            f = first
+        else:
+            f = "wide" if k == 0 and (first_wide or rnd.random() < 0.5) else rnd.choice(opts)
         shots.append((k * sec / n, (k + 1) * sec / n, f))
         last = f
     return shots
@@ -186,7 +190,7 @@ def plan_shots(sec, shot_len, has_char, rnd, first_wide=False):
 def _camera(framing, w, h, char_box, p):
     """Returns (zoom, centre_x, centre_y) in world pixels; p = 0..1 progress inside the shot."""
     cx0, cy_head, cy_body = char_box
-    drift = 1 + 0.05 * p
+    drift = 1 + 0.02 * p  # the camera mostly holds still; moves come in short bursts
     if framing == "medium" and cx0 is not None:
         return 1.35 * drift, cx0, cy_body
     if framing == "close" and cx0 is not None:
@@ -201,7 +205,7 @@ def _camera(framing, w, h, char_box, p):
 # ---------------------------------------------------------------- rendering
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
                  punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None, whip=False,
-                 prop=None, effect=None, extras=()):
+                 prop=None, effect=None, extras=(), first_framing=None):
     """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
     walk=(x_from, x_to, t_from, t_to) optional}. voice: mono samples of the narration (drives the mouth).
     prop: name from props.PROPS shown next to the main character; effect: money_rain/confetti/sparkles;
@@ -213,19 +217,22 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
     world_soft = world.filter(ImageFilter.GaussianBlur(3))  # depth of field for medium / close shots
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
     walking_start = any(c.get("walk") for c in cast)
-    shots = plan_shots(sec, shot_len, bool(cast), rnd, first_wide=flash_at_start or walking_start)
+    shots = plan_shots(sec, shot_len, bool(cast), rnd, first_wide=flash_at_start or walking_start,
+                       first=None if walking_start else first_framing)
     vertical = h > w
     # character placement in world pixels
     placed = []
     for c in cast:
-        size = h * (0.58 if vertical else 0.92)
-        feet_y = h * (0.88 if vertical else 1.0)
+        size = h * (0.66 if vertical else 0.92)  # reference Shorts: main character >= half the frame height
+        feet_y = h * (0.9 if vertical else 1.0)
         placed.append((c, c.get("x", 0.68 if not vertical else 0.5) * w, feet_y, size))
     main = placed[0] if placed else None
     prop_img = None
     if prop and main:
         psz = h * (0.22 if vertical else 0.3)
         prop_img = props_mod.draw_prop(prop, psz)
+        prop_shadow = Image.new("RGBA", (int(psz), int(psz * 0.12)), (0, 0, 0, 0))
+        ImageDraw.Draw(prop_shadow).ellipse((psz * 0.1, 0, psz * 0.9, psz * 0.12), fill=(0, 0, 0, 80))
         side = -1 if (main[1] > w * 0.5 or vertical) else 1
         prop_x = main[1] + side * w * (0.2 if vertical else 0.16)
         if len(placed) > 1:
@@ -256,6 +263,11 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             s0, s1, framing = shots[s_idx]
             p = (t - s0) / max(0.01, s1 - s0)
             z, cx, cy = _camera(framing, w, h, char_box, p)
+            if s_idx > 0 and t - s0 < MOVE_SEC:
+                # instead of a hard cut, the camera glides to the new framing in a quick ease-out burst
+                pz, pcx, pcy = _camera(shots[s_idx - 1][2], w, h, char_box, 1.0)
+                q = 1 - (1 - (t - s0) / MOVE_SEC) ** 3
+                z, cx, cy = pz + (z - pz) * q, pcx + (cx - pcx) * q, pcy + (cy - pcy) * q
             for pt in punch_times:  # quick zoom punch on big numbers
                 dt = t - pt
                 if 0 <= dt < 0.45:
@@ -289,6 +301,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                 paste_world(pup.act(t + k, emo_c, "down", 0, pup.blink_at(t + k)), cxw, fyw, csz)
             if prop_img is not None:
                 bob = math.sin(t * 2.2) * h * 0.006
+                paste_world(prop_shadow, prop_x, main[2] - h * 0.005, prop_shadow.size[1])
                 paste_world(prop_img, prop_x, main[2] - h * 0.02 + bob, prop_img.size[1])
             for k, (c, wx, wy, size) in enumerate(placed):
                 pup = c["puppet"]
@@ -346,7 +359,66 @@ def scene_effect_times(words):
     return punches[:3], shakes[:2]
 
 
-def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, flash=False, whip=False):
+MOODS = ("day", "warm", "gold", "night", "crisis", "cold")
+
+
+def apply_mood(img, mood):
+    """Light mood per story beat (reference shorts use 3-5 moods per video): success = gold/warm,
+    trouble = crisis red, collapse = night/cold. Applied to the background only."""
+    from PIL import ImageEnhance
+    mood = (mood or "").lower()
+    if mood not in MOODS or mood == "day":
+        return img
+    tint = {"warm": (255, 170, 90), "gold": (255, 205, 80), "night": (40, 50, 110), "crisis": (200, 40, 40),
+            "cold": (90, 140, 200)}[mood]
+    amount = {"warm": 0.16, "gold": 0.2, "night": 0.35, "crisis": 0.25, "cold": 0.25}[mood]
+    out = Image.blend(img, Image.new("RGB", img.size, tint), amount)
+    if mood in ("night", "crisis", "cold"):
+        out = ImageEnhance.Brightness(out).enhance(0.72 if mood == "night" else 0.85)
+        out = ImageEnhance.Color(out).enhance(0.8)
+    else:
+        out = ImageEnhance.Brightness(out).enhance(1.05)
+    if mood == "night":  # a pool of light behind the character, like a lamp
+        glow = Image.new("L", img.size, 0)
+        gw, gh = img.size
+        ImageDraw.Draw(glow).ellipse((gw * 0.45, gh * 0.15, gw * 0.95, gh * 1.1), fill=120)
+        glow = glow.filter(ImageFilter.GaussianBlur(gw // 12))
+        out = Image.composite(Image.blend(out, Image.new("RGB", img.size, (255, 220, 150)), 0.3), out, glow)
+    return out
+
+
+def add_sign(img, text, seed=0):
+    """A board with lettering on the wall (store name, 'CLOSED', 'SALE'...): set dressing with words."""
+    import fx
+    from PIL import ImageFont
+    text = "".join(ch for ch in str(text or "").upper() if ch.isalnum() or ch in " $%!&-.'")[:16].strip()
+    if not text:
+        return img
+    img = img.copy()
+    w, h = img.size
+    d = ImageDraw.Draw(img)
+    size = int(h * (0.075 if w > h else 0.05))
+    f = ImageFont.truetype(fx.big_font_path(), size)
+    while d.textlength(text, font=f) > w * (0.36 if w > h else 0.7) and size > 12:
+        size -= 2
+        f = ImageFont.truetype(fx.big_font_path(), size)
+    tw = d.textlength(text, font=f)
+    vertical = h > w
+    x0 = w * (0.08 if not vertical else 0.5 - 0.0) - (tw / 2 + size * 0.6 if vertical else 0)
+    y0 = h * (0.08 if not vertical else 0.24)
+    rnd = random.Random(seed)
+    col = rnd.choice([(230, 72, 51), (36, 123, 160), (40, 40, 50), (91, 120, 70), (120, 60, 140)])
+    box = (x0, y0, x0 + tw + size * 1.2, y0 + size * 1.6)
+    d.rounded_rectangle((box[0] + 8, box[1] + 8, box[2] + 8, box[3] + 8), radius=size // 4, fill=(0, 0, 0))
+    d.rounded_rectangle(box, radius=size // 4, fill=col, outline=(25, 20, 25), width=max(3, size // 10))
+    d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), text, font=f, fill=(255, 245, 220), anchor="mm")
+    for xx in (box[0] + size * 0.4, box[2] - size * 0.4):  # hanging strings
+        d.line((xx, box[1], xx + (box[2] - box[0]) * 0.0, max(0, box[1] - size * 0.8)), fill=(25, 20, 25), width=3)
+    return img
+
+
+def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, flash=False, whip=False,
+                first_framing=None):
     """scene: dict with emotion/show_character/rival; cast: {'main': Puppet, 'rival': Puppet|None};
     bg: PIL image for this scene."""
     import fx
@@ -386,6 +458,10 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
         look = rig.clean_look({}, seed * 7 + k)
         extras.append(rig.Puppet(look, int(h * (0.5 if not vertical else 0.34)), seed * 7 + k,
                                  facing=rnd.choice([-1, 1])))
+    bg = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
+    bg = apply_mood(bg, scene.get("mood"))
+    if scene.get("sign_text"):
+        bg = add_sign(bg, scene["sign_text"], seed)
     samples = None
     if voice_wav:
         data, sr = fx.read_wav(voice_wav)
@@ -393,7 +469,7 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     punches, shakes = scene_effect_times(words)
     render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
                  punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
-                 prop=prop, effect=effect, extras=extras)
+                 prop=prop, effect=effect, extras=extras, first_framing=first_framing)
     return punches, shakes
 
 

@@ -273,10 +273,11 @@ def music_input(work, seconds, mood="neutral"):
     return bed
 
 
-def final_audio_filter(total, sfx=True):
-    """Inputs: 1=voice, 2=music, 3=sfx. Music dips gently under the voice (no pumping)."""
-    fc = ("[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[vo][sc];"
-          "[2:a]loudnorm=I=-28:TP=-3:LRA=7,afade=t=in:d=2[bed];"
+def final_audio_filter(total, sfx=True, voice_lufs=-16):
+    """Inputs: 1=voice, 2=music, 3=sfx. Music dips gently under the voice (no pumping).
+    Shorts use -14 LUFS like top story channels; music sits well under the voice."""
+    fc = (f"[1:a]loudnorm=I={voice_lufs}:TP=-1.5:LRA=11,asplit=2[vo][sc];"
+          f"[2:a]loudnorm=I={voice_lufs - 12}:TP=-3:LRA=7,afade=t=in:d=2[bed];"
           "[bed][sc]sidechaincompress=threshold=0.05:ratio=3:attack=40:release=1500[duck];")
     if sfx:
         fc += ("[3:a]volume=0.5[fx];"
