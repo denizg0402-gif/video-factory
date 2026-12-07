@@ -293,7 +293,7 @@ class KontrolServisi : AccessibilityService() {
         okulModuMu()?.let { return it }
         val n = findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: return "HATA: Odakta yazı alanı yok."
         val paket = n.packageName?.toString()
-        Guvenlik.uygula(Guvenlik.dokunmaKontrol(paket, "enter " + hedefMetni(n), ekranMetni()), "Enter ($paket)")
+        Guvenlik.uygula(Guvenlik.enterKontrol(paket, hedefMetni(n), ekranMetni()), "Enter ($paket)")
             ?.let { return it }
         if (Build.VERSION.SDK_INT < 30) return "HATA: Bu Android sürümünde desteklenmiyor; ekrandaki ara/gönder düğmesine dokun."
         val tamam = imeEnter(n)

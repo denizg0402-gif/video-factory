@@ -384,7 +384,7 @@ class AracYurutucu(private val ctx: Context) {
 
     private fun notKaydet(not: String): String {
         if (not.isBlank()) return "HATA: Not boş."
-        if (Gizle.hassasMi(not) || Regex("(?iU)(şifre|sifre|parola|password|pin kodu|cvv|kart numara)").containsMatchIn(not)) {
+        if (!GuvenlikKurallari.hafizayaUygunMu(not)) {
             return "GÜVENLİK: Gizli bilgi içerebileceği için not kaydedilmedi."
         }
         val liste = NovaApp.ayarlar.notlar(); liste.add(not.take(400))

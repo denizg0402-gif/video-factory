@@ -116,6 +116,11 @@ class IslemKaydi(private val dosya: File) {
         }
     }
 
+    fun hata(baslik: String, e: Throwable) {
+        yaz("HATA    $baslik: ${e.javaClass.simpleName}: ${e.message}")
+        android.util.Log.e("Nova", baslik, e)
+    }
+
     @Synchronized
     fun son(n: Int): String =
         if (dosya.exists()) dosya.readLines().takeLast(n).joinToString("\n") else "Henüz kayıt yok."

@@ -44,14 +44,6 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
             if (NovaApp.ayarlar.okulModu) return
             ctx.startForegroundService(Intent(ctx, AsistanServisi::class.java))
         }
-
-        // Sadece doğrudan komutlar; "okul modu nedir" gibi sorular yapay zekâya gider.
-        private val OKUL_IFADESI = Regex(
-            "(?iU)^\\s*(nova\\W*)?(okul modu(nu)?( aç| açılsın| lütfen)?|okul moduna (geç|gir|al)\\w*|okul moduna geçiyorum)\\W*$"
-        )
-        private val VEDA_IFADESI = Regex("(?iU)^(görüşürüz|görüşmeyi (bitir|kapat)|sesli görüşmeyi (bitir|kapat)|tamam bu kadar|kapat|sus|teşekkürler bu kadar)[.!]?$")
-        private val EVET = Regex("(?iU)\\b(evet|olur|tamam|onaylıyorum|izin veriyorum|gönder|yap|tabii|peki)\\b")
-        private val HAYIR = Regex("(?iU)\\b(hayır|iptal|vazgeç|dur|yapma|gönderme|istemiyorum)\\b")
     }
 
     lateinit var ajan: Ajan
@@ -67,6 +59,7 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
     private var konusmaSonrasi: (() -> Unit)? = null
     private var onayBekleniyor = false
     private var kapaniyor = false
+    private var onPlanHatasi: String? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -75,7 +68,9 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
         ornek = this
         ajan = Ajan(this, this)
         ses = SesYoneticisi(this, this)
-        onPlanaGec()
+        if (!onPlanaGec()) {
+            yayinla("sistem", "⚠️ Nova arka planda başlatılamadı ($onPlanHatasi). Uygulama açıkken yine kullanabilirsin.")
+        }
         KontrolServisi.ornek?.balonuGoster()
         NovaApp.kayit.yaz("BAŞLADI Nova")
     }
@@ -105,7 +100,7 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
     }
 
     /** Ön plan servisi bildirimini (mikrofon izni varsa mikrofon türüyle) gösterir. */
-    fun onPlanaGec() {
+    fun onPlanaGec(): Boolean {
         val acIntent = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
@@ -134,8 +129,13 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
                 startForeground(BILDIRIM_NO, bildirim)
             }
         } catch (e: Exception) {
-            NovaApp.kayit.yaz("HATA    ön plan servisi: ${e.message}")
+            // Ön plana geçemezsek sistem servisi birkaç saniye içinde öldürür ve uygulama çöker.
+            // Bunun yerine servisi sessizce kapatıp hatayı kullanıcıya gösteriyoruz.
+            NovaApp.kayit.hata("Ön plan servisi başlatılamadı", e)
+            onPlanHatasi = e.message ?: e.javaClass.simpleName
+            return false
         }
+        return true
     }
 
     // ------------------------------------------------------------------ kullanıcıdan gelenler
@@ -144,11 +144,11 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
         if (NovaApp.ayarlar.okulModu || kapaniyor) return
         val temiz = metin.trim()
         if (temiz.isEmpty()) return
-        if (OKUL_IFADESI.matches(temiz)) {
+        if (Komutlar.okulModu(temiz)) {
             yayinla("kullanici", temiz)
             okulModunaGir(); return
         }
-        if (sesli && sesliGorusme && VEDA_IFADESI.matches(temiz)) {
+        if (sesli && sesliGorusme && Komutlar.veda(temiz)) {
             yayinla("kullanici", temiz)
             sesliGorusmeBitir("Görüşürüz!"); return
         }
@@ -249,11 +249,7 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
         }
         konusmaSonrasi = {
             ses.tekSeferlik = { duyulan ->
-                when {
-                    duyulan == null -> {}
-                    HAYIR.containsMatchIn(duyulan) -> cevap(false)
-                    EVET.containsMatchIn(duyulan) -> cevap(true)
-                }
+                Komutlar.sesliCevap(duyulan)?.let(cevap)
             }
             ses.dinle()
         }

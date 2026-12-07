@@ -92,13 +92,13 @@ jobs:
           name: Nova-Asistan
       - name: Publish update (Nova downloads it automatically)
         run: |
-          KOD=${{ needs.build.outputs.surum || github.run_number }}
+          KOD=${{ github.run_number }}
           SHA=$(sha256sum Nova-Asistan.apk | cut -d' ' -f1)
           NOT=$(git log -1 --pretty=%s | head -c 300)
-          python3 -c "import json,sys; print(json.dumps({'versionCode': int(sys.argv[1]), 'versionName': '1.0.'+sys.argv[1], 'sha256': sys.argv[2], 'notlar': sys.argv[3]}, ensure_ascii=False))" "$KOD" "$SHA" "$NOT" > nova-surum.json
+          python3 -c "import json,sys; print(json.dumps({'versionCode': int(sys.argv[1]), 'versionName': '2.0.'+sys.argv[1], 'sha256': sys.argv[2], 'notlar': sys.argv[3]}, ensure_ascii=False))" "$KOD" "$SHA" "$NOT" > nova-surum.json
           cat nova-surum.json
           gh release delete nova-apk --cleanup-tag -y || true
           gh release create nova-apk Nova-Asistan.apk nova-surum.json \
             --target "$GITHUB_SHA" \
-            --title "📱 Nova Asistan (sürüm 1.0.$KOD)" \
+            --title "📱 Nova Asistan (sürüm 2.0.$KOD)" \
             --notes "Tablette bu sayfayı aç, **Nova-Asistan.apk** dosyasına dokun ve yükle. Bu sürümden sonra Nova kendini otomatik günceller. Kurulum: tablet-asistan/android/README.md"
