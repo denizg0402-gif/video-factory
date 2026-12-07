@@ -60,14 +60,14 @@ def _apply(scenes, new, min_ratio=0.6, max_ratio=1.6):
     return changed
 
 
-def edit_for_retention(ask, scenes, context):
+def edit_for_retention(ask, scenes, context, max_ratio=1.25, length_rule=""):
     """Retention editor. scenes: flat list of scene dicts (narration is updated in place)."""
-    prompt = (EDITOR_RULES + f"\nVideo: {context}\n"
+    prompt = (EDITOR_RULES + length_rule + f"\nVideo: {context}\n"
               "Scenes (JSON):\n" + json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
               "\nReturn ONLY JSON: {\"scenes\": [{\"i\": 0, \"narration\": \"...\"}, ...]} with ALL scenes.")
     try:
         data = ask(prompt, lambda d: isinstance(d.get("scenes"), list) and len(d["scenes"]) >= len(scenes) * 0.8)
-        n = _apply(scenes, data["scenes"])
+        n = _apply(scenes, data["scenes"], max_ratio=max_ratio)
         print(f"Agent 'retention editor': improved {n} of {len(scenes)} scenes")
         return n
     except (Exception, SystemExit) as e:  # noqa: BLE001

@@ -250,7 +250,7 @@ def build_prompt(used, angle):
         "Rules:\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
-        "- Total narration 120-150 words, 7-9 scenes, conversational English, short punchy sentences, "
+        "- Total narration 105-130 words (about 45 seconds), 7-9 scenes, conversational English, short punchy sentences, "
         "told like a story with a clear turning point and one surprising detail. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
@@ -526,7 +526,8 @@ def main():
     data = generate_script(used)
     # ---- agent team: retention editor -> fact checker -> packager
     context = f"{data.get('topic')} | {data['title']} | YouTube Short, 40-55 seconds"
-    agents.edit_for_retention(ask, data["scenes"], context)
+    agents.edit_for_retention(ask, data["scenes"], context, max_ratio=1.05,
+                              length_rule="- this is a Short: make every scene SHORTER or equal, never longer.\n")
     notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []))
     data["verify"] = still + data.get("verify", [])
     data["agent_notes"] = notes
