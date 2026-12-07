@@ -107,6 +107,9 @@ def chapter_prompt(o, i, titles):
         f"All chapters: {json.dumps(titles)}\n"
         f"Now write chapter {i + 1} of {last + 1}: {ch['title']}\n"
         f"Key points: {json.dumps(ch.get('key_points', []))}\n{pos}\n"
+        "Storytelling style: concrete moments (a date, a room, a decision), mix short punchy sentences with "
+        "longer ones, show cause and effect, one surprising detail per scene. Avoid filler and clichés such as "
+        "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
         "Write the narration as exactly 4 scenes. Each scene narration is 50-60 words, conversational "
         "English meant to be spoken aloud, short punchy sentences, no stage directions. Use only the key "
         "points and other facts you are certain about. Never invent numbers or quotes.\n"
@@ -535,7 +538,7 @@ def main():
                         places[place] = pool[-1]
                         last_bg = pool[-1]
                 scene_mod.build_scene(part, W, H, length, scene, words, str(wav), cast, bg, shot_len=SEG,
-                                      seed=n_scene, flash=(n_scene == 0))
+                                      seed=n_scene, flash=(scene is scenes[0]))  # flash cut on each chapter
             video_parts.append(part)
             kinds[kind] = kinds.get(kind, 0) + 1
             all_words += [(w, s + offset, e + offset) for (w, s, e) in words]
@@ -558,7 +561,7 @@ def main():
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(o.get("angle")))
     final = OUT / "long.mp4"
-    fc = f"[0:v]{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
+    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]",

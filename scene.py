@@ -200,12 +200,13 @@ def _camera(framing, w, h, char_box, p):
 
 # ---------------------------------------------------------------- rendering
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
-                 punch_times=(), shake_times=(), flash_at_start=False, crf=21):
+                 punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None):
     """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks}.
     voice: mono float samples of this scene's narration (drives the mouth)."""
     rnd = random.Random(seed)
     frames = max(2, int(round(sec * FPS)))
     world = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
+    world_soft = world.filter(ImageFilter.GaussianBlur(3))  # depth of field for medium / close shots
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
     shots = plan_shots(sec, shot_len, bool(cast), rnd, first_wide=flash_at_start)
     vertical = h > w
@@ -216,6 +217,10 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         feet_y = h * (0.88 if vertical else 1.0)
         placed.append((c, c.get("x", 0.68 if not vertical else 0.5) * w, feet_y, size))
     main = placed[0] if placed else None
+    # each shot gets its own pose, so the character keeps 'acting' through the scene
+    shot_poses = []
+    for k, _ in enumerate(shots):
+        shot_poses.append([c["pose"] if k == 0 else rig.pick_pose(c["emotion"], rnd) for c in cast])
     char_box = ((main[1], main[2] - main[3] * 0.667, main[2] - main[3] * 0.45) if main else (None, None, None))
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-frames:v", str(frames),
@@ -242,13 +247,19 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             vw, vh = w / z, h / z
             x0 = min(max(0, cx - vw / 2 + ox / z), w - vw)
             y0 = min(max(0, cy - vh / 2 + oy / z), h - vh)
-            frame = world.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((w, h), Image.BILINEAR)
+            # parallax: the background moves a little less than the characters -> depth
+            bx0 = min(max(0, w / 2 + (x0 + vw / 2 - w / 2) * 0.82 - vw / 2), w - vw)
+            src = world_soft if (framing in ("medium", "close") and placed) else world
+            frame = src.crop((int(bx0), int(y0), int(bx0 + vw), int(y0 + vh))).resize((w, h), Image.BILINEAR)
+            emph = any(0 <= t - pt < 0.7 for pt in punch_times) or any(0 <= t - st < 0.9 for st in shake_times)
             for k, (c, wx, wy, size) in enumerate(placed):
                 pup = c["puppet"]
                 talking = c.get("talks", k == 0)
                 m = mouths[fi] if talking else 0
-                phase = (t * (1.6 if talking and m else 0.5) + k * 0.37) % 1.0
-                spr = pup.sprite(c["emotion"], c["pose"], m, pup.blink_at(t), phase)
+                emo = c["emotion"]
+                if emph and k == 0 and emo not in ("shocked", "excited"):
+                    emo = "shocked" if any(0 <= t - st < 0.9 for st in shake_times) else "excited"
+                spr = pup.act(t + k * 0.37, emo, shot_poses[s_idx][k], m, pup.blink_at(t))
                 scale = z * size / spr.size[1]
                 sw, sh = max(1, int(spr.size[0] * scale)), max(1, int(spr.size[1] * scale))
                 sx = int((wx - x0) * z - sw / 2)
@@ -257,7 +268,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                     continue
                 spr2 = spr.resize((sw, sh), Image.BILINEAR) if (sw, sh) != spr.size else spr
                 frame.paste(spr2, (sx, sy), spr2)
-            if flash_at_start and fi < 2:
+            if (flash_at_start if flash is None else flash) and fi < 2:
                 frame = Image.blend(frame, Image.new("RGB", (w, h), (255, 255, 255)), 0.7 if fi == 0 else 0.35)
             proc.stdin.write(frame.tobytes())
     finally:

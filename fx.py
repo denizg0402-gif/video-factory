@@ -41,6 +41,10 @@ def big_bold():
     return "0" if os.path.exists(ANTON) else "-1"
 
 
+# cinematic finish applied to the whole video (before captions): gentle contrast, vignette, film grain
+CINEMA = "eq=contrast=1.05:saturation=1.06,vignette=PI/6,noise=alls=4:allf=t"
+
+
 def subtitles_filter(ass_name="captions.ass"):
     if os.path.isdir(FONT_DIR):
         return f"subtitles={ass_name}:fontsdir={FONT_DIR}"

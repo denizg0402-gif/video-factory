@@ -235,7 +235,8 @@ def build_prompt(used, angle):
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
         "- Total narration 120-150 words, 7-9 scenes, conversational English, short punchy sentences, "
-        "told like a story with a clear turning point.\n"
+        "told like a story with a clear turning point and one surprising detail. Avoid clichés such as "
+        "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
         "Include at least 2 concrete numbers or years. The last scene asks viewers a question.\n"
         "- cast: the main cartoon character (an archetype like 'the founder' or 'the CEO', NOT a real person's "
@@ -484,7 +485,10 @@ def pick_background(scene, idx, w, h, pool, allow_new=True, seed=0):
         "drawn background"
 
 
-def make_cast(data, h):
+def make_cast(data, h, w=None):
+    """Puppets are drawn at about their on-screen size (bigger = slower, not sharper)."""
+    if w is not None and h > w:
+        h = int(h * 0.62)
     looks = data.get("cast") or {}
     seed = sum(map(ord, data.get("topic", "x")))
     main_look = rig.clean_look(looks.get("main"), seed)
@@ -505,7 +509,7 @@ def main():
     print("Voice:", voice, "| Cast:", data.get("cast"))
 
     W_, H_ = 1080, 1920
-    cast = make_cast(data, H_)
+    cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds = [], [], [], [], [], {}
     offset = 0.0
     for i, scene in enumerate(data["scenes"]):
@@ -538,7 +542,7 @@ def main():
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(data.get("angle")))
     final = OUT / "short.mp4"
-    fc = f"[0:v]{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
+    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{offset:.2f}",

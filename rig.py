@@ -162,7 +162,7 @@ def _hat(pen, look, hx, top):
 def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
     ex = 0.36 * r
     ey = hy - 0.06 * r
-    dx = look_dx * r * 0.08
+    dx = look_dx * r * 0.11
     if emotion == "thinking":
         ey -= 0.05 * r
     # eyes
@@ -233,16 +233,21 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
 
 
 def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, phase=0.0, size=600,
-                   facing=1):
-    """Returns an RGBA sprite (feet at the bottom centre). size = total canvas height in px."""
+                   facing=1, arms=None, look_dx=None, sway=0.0):
+    """Returns an RGBA sprite (feet at the bottom centre). size = total canvas height in px.
+    arms = (left_upper, left_fore, right_upper, right_fore) in degrees overrides the pose;
+    look_dx = -1..1 eye direction; sway = -1..1 sideways lean of the upper body."""
     ss = 2  # draw at 2x, then shrink -> smooth outlines
     s = size / CH * ss
     img = Image.new("RGBA", (int(CW * s), int(CH * s)), (0, 0, 0, 0))
     pen = _Pen(ImageDraw.Draw(img), s)
     bob = 0.006 * math.sin(phase * 2 * math.pi)
-    hx, hy, r = CX, 0.44 + bob, 0.235  # big head = more expressive
+    lean = 0.018 * sway
+    hx, hy, r = CX + lean * 1.6, 0.44 + bob, 0.235  # big head = more expressive
     suit, tie = look["suit"], look["tie"]
     sleeve = tuple(max(0, int(c * 0.85)) for c in suit[:3]) + (255,)
+    # soft floor shadow grounds the character in the scene
+    pen.ell(CX, 1.285, 0.24, 0.03, (0, 0, 0, 70), w=0)
     # legs + shoes
     for sx in (-1, 1):
         pen.rrect(CX + sx * 0.075 - 0.045, 1.0, CX + sx * 0.075 + 0.045, 1.25, 0.02, (45, 45, 58, 255))
@@ -251,16 +256,19 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
     (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
     wig = 6 * math.sin(phase * 2 * math.pi)
     # body
-    pen.poly([(CX - 0.15, 0.66 + bob), (CX + 0.15, 0.66 + bob), (CX + 0.19, 1.03), (CX - 0.19, 1.03)], suit)
+    pen.poly([(CX - 0.15 + lean, 0.66 + bob), (CX + 0.15 + lean, 0.66 + bob), (CX + 0.19, 1.03), (CX - 0.19, 1.03)],
+             suit)
     pen.poly([(CX - 0.05, 0.665 + bob), (CX + 0.05, 0.665 + bob), (CX, 0.77 + bob)], WHITE, w=0.008)
     pen.poly([(CX - 0.025, 0.69 + bob), (CX + 0.025, 0.69 + bob), (CX + 0.035, 0.9), (CX, 0.94),
               (CX - 0.035, 0.9)], tie, w=0.008)
     shoulder_y = 0.7 + bob
     left = (lu + (wig if pose in ("wave", "shrug", "arms_up") else 0), lf + wig * 0.5)
     right = (ru + (wig if pose in ("wave", "point", "arms_up", "shrug") else 0), rf + wig)
+    if arms is not None:
+        left, right = (arms[0], arms[1]), (arms[2], arms[3])
     side_r = facing
-    _arm(pen, CX - 0.14 * side_r, shoulder_y, -side_r, left[0], left[1], sleeve)
-    _arm(pen, CX + 0.14 * side_r, shoulder_y, side_r, right[0], right[1], sleeve)
+    _arm(pen, CX - 0.14 * side_r + lean, shoulder_y, -side_r, left[0], left[1], sleeve)
+    _arm(pen, CX + 0.14 * side_r + lean, shoulder_y, side_r, right[0], right[1], sleeve)
     # neck + head
     pen.rrect(CX - 0.04, hy + r * 0.85, CX + 0.04, 0.69 + bob, 0.01, WHITE, w=0.01)
     if look["hair"] == "bun" and look["hat"] == "none":
@@ -278,7 +286,7 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
         elif look["hair"] == "side":
             pen.d.chord(tuple(v * pen.s for v in (hx - r * 1.02, hy - r * 1.02, hx + r * 1.02, hy + r * 0.7)),
                         190, 350, fill=(60, 45, 35, 255), outline=INK, width=max(1, int(0.012 * s)))
-    _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.6 * facing)
+    _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=(0.6 * facing if look_dx is None else look_dx))
     if look["hat"] != "none":
         _hat(pen, look, hx, hy - r - 0.02)
     out = img.resize((int(CW * size / CH), int(size)), Image.LANCZOS)
@@ -286,8 +294,14 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
 
 
 # ---------------------------------------------------------------- animation helpers
+def _q(v, step):
+    return int(round(v / step)) * step
+
+
 class Puppet:
-    """Animated character: caches drawn states so long videos render fast."""
+    """Animated character with continuous 'acting': arms move with the speech, poses blend smoothly
+    from shot to shot, the eyes look around, the body sways and breathes, the eyes blink.
+    Drawn states are cached (angles are rounded) so long videos still render fast."""
 
     def __init__(self, look, size_px, seed=0, facing=1):
         self.look, self.size, self.facing = look, int(size_px), facing
@@ -295,15 +309,54 @@ class Puppet:
         self.rnd = random.Random(seed)
         self.next_blink = self.rnd.uniform(1.0, 3.5)
         self.blink_until = -1.0
+        self.arms = None            # current (lu, lf, ru, rf)
+        self.eye, self.eye_target, self.next_eye = 0.6 * facing, 0.6 * facing, 0.0
+        self.talk = 0.0             # smoothed speaking energy
+
+    def _draw(self, key):
+        if key not in self.cache:
+            if len(self.cache) > 400:
+                self.cache.clear()
+            emotion, mouth, blink, lu, lf, ru, rf, eye, bob, sway = key
+            self.cache[key] = draw_character(self.look, emotion, "down", mouth, blink, bob / 8.0, self.size,
+                                             self.facing, arms=(lu, lf, ru, rf), look_dx=eye, sway=sway)
+        return self.cache[key]
 
     def sprite(self, emotion, pose, mouth, blink, phase):
-        key = (emotion, pose, mouth, blink, int(phase * 8) % 8)
-        if key not in self.cache:
-            if len(self.cache) > 120:
-                self.cache.clear()
-            self.cache[key] = draw_character(self.look, emotion, pose, mouth, blink, (key[4] / 8.0),
-                                             self.size, self.facing)
-        return self.cache[key]
+        """Old simple interface (static pose)."""
+        (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
+        return self._draw((emotion, mouth, blink, lu, lf, ru, rf, _q(0.6 * self.facing, 0.25),
+                           int(phase * 8) % 8, 0.0))
+
+    def act(self, t, emotion, pose, mouth, blink, dt=1 / 30):
+        """Sprite for time t with natural motion. Call once per frame, in order."""
+        (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
+        self.talk += ((mouth / 2.0) - self.talk) * 0.25
+        e = self.talk
+        # speech 'beat' gestures: the free hand moves with the voice, the other a little
+        g1 = math.sin(t * 2 * math.pi * 1.15) * (6 + 22 * e)
+        g2 = math.sin(t * 2 * math.pi * 0.8 + 1.3) * (4 + 10 * e)
+        if pose in ("down", "point", "thinking"):
+            ru, rf = ru + max(0, g1) * 1.4 + 10 * e, rf + g1 * 1.6 + 30 * e
+            lu, lf = lu + max(0, g2) * 0.6, lf + g2 * 0.8
+        elif pose in ("wave", "arms_up"):
+            rf, lf = rf + g1, lf + g2
+        else:
+            ru, lu = ru + g2 * 0.5, lu - g2 * 0.5
+        target = (lu, lf, ru, rf)
+        if self.arms is None:
+            self.arms = target
+        k = 0.22  # ease toward the new pose (smooth blend between shots)
+        self.arms = tuple(a + (b - a) * k for a, b in zip(self.arms, target))
+        # eyes look around: a new target every 0.7-2.2 s, quick 'saccade'
+        if t >= self.next_eye:
+            self.eye_target = self.rnd.choice([-0.9, -0.4, 0.0, 0.4, 0.9, 0.6 * self.facing])
+            self.next_eye = t + self.rnd.uniform(0.7, 2.2)
+        self.eye += (self.eye_target - self.eye) * 0.45
+        sway = math.sin(t * 2 * math.pi * 0.23) * (0.6 + 0.6 * e)
+        bob = int(((t * (1.6 if e > 0.15 else 0.45)) % 1.0) * 8) % 8
+        lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
+        return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(self.eye, 0.3), bob, _q(sway, 0.5)))
 
     def blink_at(self, t):
         if t >= self.next_blink:
