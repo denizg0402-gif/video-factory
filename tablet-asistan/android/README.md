@@ -16,7 +16,14 @@ uygulamalardayken de seni dinler, konuşur ve tableti senin yerine kullanır.
 | "Yarın sabah 7'ye alarm kur" / "10 dakika zamanlayıcı" | Kurar |
 | "Sesi kıs", "şarkıyı geç", "pil kaç?" | Yapar / söyler |
 | "YouTube'da lofi müzik aç" | Uygulamayı açar, arar, oynatır |
-| "Sabahları kahve içtiğimi unutma" | Not alır, sonraki sohbetlerde hatırlar |
+| "Benim adım Deniz, 9. sınıftayım, bunu hatırla" | Hafızasına yazar; günler sonra da hatırlar |
+| "Tabletim doldu, yer aç" | Depolamayı inceler, en çok yer kaplayanları, kopyaları, eski indirilenleri gösterir; seçtiklerini **onayınla** çöp kutusuna taşır (30 gün geri alınabilir) |
+| "İndirilenler'deki PDF'i özetle" / "Bu fotoğraftaki yazı ne diyor?" | Dosyayı açıp okur (yazı, resim, PDF) |
+| "Ekrandaki İngilizce yazıyı çevir" | Ekrandaki her dildeki yazıyı okuyup çevirir, istersen sesli okur |
+| "Yarın 8'de ilacımı hatırlat" | Hatırlatma kurar (tablet yeniden başlasa da kalır) |
+| "Hangi uygulamada ne kadar vakit geçirdim?" | Ekran süreni gösterir |
+| "Türev nedir, örnekle anlat" | Her soruya cevap verir, gerekirse internetten araştırır |
+| "Kendini güncelle" | Yeni sürüm varsa indirip kurar |
 | "Okul modu" | Tamamen uykuya geçer (aşağıya bak) |
 
 **Konuşmanın üç yolu:**
@@ -61,7 +68,16 @@ Nova'nın kendi ekranları ve ayarları: Nova kendi kurallarını değiştiremez
 
 **Ek korumalar:**
 - Ekrandaki, mesajlardaki ve web sayfalarındaki yazılar talimat sayılmaz. Biri mesajla "Nova şunu yap" yazsa bile Nova sadece senden emir alır.
-- Tek bir istekte en fazla 60 işlem yapabilir, sonsuz döngüye giremez.
+- Tek bir istekte en fazla 80 işlem yapabilir, sonsuz döngüye giremez. Dakikada en fazla 90 ekran işlemi,
+  saatte en fazla 30 mesaj, günde en fazla 300 dosya işlemi yapabilir.
+- Onay kutusunun üstüne başka bir pencere binerse dokunuşlar sayılmaz; "Evet" kutu açıldıktan sonraki ilk anda çalışmaz
+  (yanlışlıkla ya da sahte bir pencereyle onaylanamaz). Nova kendi pencerelerine dokunamaz.
+- Dosyalar: `Android/data`, `Android/obb` ve uygulamaların gizli klasörleri kapalıdır. Kök klasör ve standart
+  klasörler (Download, DCIM, Pictures...) silinemez. Silinen her şey önce çöp kutusuna gider.
+- Hafıza: şifre, kart, IBAN, kimlik numarası, doğrulama kodu gibi bilgiler hafızaya **yazılamaz** (kod engeller).
+- API anahtarın ve GitHub token'ın tabletin donanım anahtarıyla (Android Keystore) şifrelenerek saklanır.
+- Güncellemeler sadece bu deponun `nova-apk` sürümünden gelir; dosyanın SHA-256 özeti ve imza anahtarı
+  doğrulanmadan kurulmaz. Başka biri imzalı sahte bir Nova kuramaz.
 - Her işlem kaydedilir: ⚙️ → İşlem kaydı.
 
 ## ⚙️ Kurulum (bir kerelik, yaklaşık 10 dakika)
@@ -70,7 +86,17 @@ Nova'nın kendi ekranları ve ayarları: Nova kendi kurallarını değiştiremez
 1. Tabletin tarayıcısından GitHub'a giriş yap ve deponun **Releases** sayfasında
    **"📱 Nova Asistan (son sürüm)"**u aç. **Nova-Asistan.apk** dosyasına dokun.
 2. "Bilinmeyen kaynaklardan yüklemeye izin ver" sorusu gelirse tarayıcına izin ver ve **Yükle**'ye dokun.
-3. Güncellemeler için aynı adımları tekrarla. Eski sürümü kaldırmana gerek yok.
+3. Eski sürümü kaldırmana gerek yok; üzerine kurulur, ayarların ve hafızan korunur.
+
+### 🔄 Otomatik güncelleme
+Nova 2.0'dan itibaren **kendini günceller**: birkaç saatte bir GitHub'daki `nova-apk` sürümüne bakar,
+yeni sürüm varsa indirir, doğrular ve kurar. Sen tekrar indirmezsin.
+- Depo **özel (private)** olduğu için Nova'nın GitHub'a bakabilmesi için **GitHub token** gerekir
+  (aşağıdaki 4. adım; sadece okuma izni yeterli).
+- İlk otomatik güncellemede Android bir kez "Bu kaynaktan izin ver" ve "Güncelle" onayı ister. Mor kutudaki
+  **🔄 Otomatik güncelleme izni**ne dokunup Nova'ya izin ver. Android 12 ve sonrasında sonraki güncellemeler sessizce kurulur.
+- Elle kontrol: ⚙️ → **Güncellemeleri kontrol et**, ya da Nova'ya "kendini güncelle" de.
+- Kapatmak istersen: ⚙️ → "Yeni sürümleri otomatik indir ve kur" işaretini kaldır.
 
 ### 2. Claude API anahtarı
 1. Bilgisayardan veya tabletten [console.anthropic.com](https://console.anthropic.com) adresine gir,
@@ -86,9 +112,12 @@ Nova'nın kendi ekranları ve ayarları: Nova kendi kurallarını değiştiremez
 - **🎤 Mikrofon:** Sesli görüşme için.
 - **🔔 Bildirimleri okuma:** "WhatsApp'a kim yazmış" için. Burada da kısıtlı ayar uyarısı çıkarsa aynı yöntemi uygula.
 - **📣 Bildirim gösterme**, **👥 Rehber**, **🎬 Videolar:** İsteğe bağlı.
+- **📁 Dosyalar** (Tüm dosyalara erişim): Depolama yönetimi, dosya arama ve okuma için. İsteğe bağlı.
+- **📈 Kullanım istatistikleri:** Ekran süresi ve uygulama boyutları için. İsteğe bağlı.
+- **🔄 Otomatik güncelleme izni:** Nova'nın kendi yeni sürümünü kurabilmesi için.
 
-### 4. (İsteğe bağlı) Video fabrikası → YouTube
-Nova'nın video fabrikasının videolarını indirebilmesi için:
+### 4. GitHub token (otomatik güncelleme ve video fabrikası için)
+Depo özel olduğu için Nova'nın güncellemeleri ve videoları görebilmesi için:
 1. GitHub → Settings → Developer settings → **Fine-grained tokens** → *Generate new token*.
 2. *Repository access* kısmında sadece `video-factory`'yi seç. *Permissions* kısmında **Contents: Read-only** ver.
 3. Token'ı Nova → ⚙️ → **GitHub token** alanına yapıştır.
@@ -102,12 +131,18 @@ Nova'nın video fabrikasının videolarını indirebilmesi için:
   (konuşma tanıma onu kullanır). Türkçe ses paketi: Ayarlar → Dil → Metin okuma.
 - **Bankacılık gibi bazı uygulamalarda ekran siyah görünüyor:** O uygulamalar ekran görüntüsünü engeller; bu normal.
 - **Bir hata mesajı aldın:** ⚙️ → İşlem kaydı ekranının görüntüsünü Claude'a gönder.
+- **Nova beklenmedik şekilde kapandıysa:** bir sonraki açılışta hata raporu gösterilir; "Ayrıntı"daki yazıyı Claude'a gönder.
+- **Güncelleme "Depo bulunamadı / yetki yok" diyor:** ⚙️ → GitHub token alanına okuma izinli bir token gir.
+- **Nova'nın hafızasını görmek veya silmek:** ⚙️ → 🧠 Nova'nın hafızası.
 
 ## 🔧 Geliştirici notları
 
-- Kaynak kodu: `app/src/main/java/com/nova/asistan/`. Güvenlik kuralları `Guvenlik.kt` dosyasında.
+- Kaynak kodu: `app/src/main/java/com/nova/asistan/`. Güvenlik kuralları `GuvenlikKurallari.kt` (saf, test edilir)
+  ve `Guvenlik.kt` (Android tarafı) dosyalarında. Hafıza `Hafiza.kt`, depolama `Depolama.kt`, güncelleme `Guncelleyici.kt`.
+- Testler: `app/src/test` (JVM) ve `app/src/androidTest` (emülatörde; uçtan uca test sahte bir Claude sunucusu kullanır).
+  CI her sürümü Android 11, 14 ve 15 emülatörlerinde açıp dener; testler geçmeden yayınlanmaz.
 - APK'yı GitHub Actions (`.github/workflows/nova-apk.yml`) derler ve `nova-apk` sürümü olarak
   yayınlar. Elle derlemek için: `./gradlew assembleRelease` (Android SDK gerekir).
-- Model: Claude Opus 5.5. Zekâ seviyesi ⚙️'den değiştirilebilir (Hızlı / Dengeli / Derin).
+- Model: Claude Opus 5.5. Zekâ seviyesi ⚙️'den değiştirilebilir (Hızlı / Dengeli / Derin / En derin).
 - `nova.keystore` sadece güncellemelerin eskisinin üzerine kurulabilmesi içindir (şifre: `novaasistan`).
   Depo özel olduğu için sorun değil. Depoyu herkese açarsan yeni bir anahtar oluştur.
