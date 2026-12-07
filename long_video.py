@@ -20,28 +20,16 @@ import fx
 import visuals
 import rig
 import scene as scene_mod
-from main import (ANGLES, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ass_time,
+import agents
+from main import (ANGLES, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ask, ass_time,
                   call_gemini, call_groq, call_openrouter, clean_scene, make_cast, norm_text, parse_json,
                   pick_background, run, voice_scene, write_meta)
 
 W, H = 1280, 720
 N_CHAPTERS = 8
 SEG = 4.5  # seconds per shot: a new camera framing every ~4.5s keeps attention
+CARD_SEC = 1.7  # full-screen chapter card between chapters
 # ---------------------------------------------------------------- LLM
-def ask(prompt, check):
-    for _ in range(3):
-        for fn in (call_groq, call_gemini, call_openrouter):
-            try:
-                data = parse_json(fn(prompt))
-                if check(data):
-                    return data
-                print(fn.__name__, "returned unusable data")
-            except Exception as e:  # noqa: BLE001
-                print(fn.__name__, "failed:", e)
-        time.sleep(15)
-    raise SystemExit("All LLM providers failed")
-
-
 def outline_prompt(used, angle):
     return (
         "You write scripts for 'Boardroom Tales', an animated YouTube channel telling business and brand "
@@ -121,14 +109,19 @@ def chapter_prompt(o, i, titles):
         "- 'show_character': false only for scenes that should show just the place; 'rival': true when the "
         "rival should appear too" + (" (this story has a rival)" if o.get("cast", {}).get("rival") else "") + ".\n"
         "- 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
-        "- 'chart' (optional, at most ONE scene in this chapter, only when the chapter has well-known numbers "
-        "over time or a comparison): {\"type\": \"line\" or \"bar\", \"title\": \"short title\", "
+        "- 'chart' (at most ONE scene in this chapter, when the chapter has well-known numbers): "
+        "{\"type\": one of \"line\" (growth over years), \"bar\" (a few years compared), \"versus\" (companies "
+        "compared, 2-5 names), \"donut\" (market share %), \"counter\" (one shocking number, 1 point), "
+        "\"title\": \"short title\", "
         "\"prefix\": \"$ or empty\", \"suffix\": \"B, M, % or empty\", \"source\": \"where the numbers come from\", "
-        "\"points\": [[\"label\", number], ... 3-7 points]}. Only numbers you are sure about. The narration of "
+        "\"points\": [[\"label\", number], ...] (1 point for counter, 2-5 for versus/donut, 3-7 otherwise)}. Only numbers you are sure about. The narration of "
         "that scene should talk about those numbers.\n"
+        "Also give 'fact_box': ONE surprising, true 'did you know' fact related to this chapter, max 12 words "
+        "(shown on screen), and 'cliffhanger': a short open question (max 8 words) that the NEXT chapter "
+        "answers, e.g. 'So why did they say no?'.\n"
         "Also give 'verify': the specific numbers, dates or claims from this chapter (including chart numbers).\n"
         "Return ONLY JSON: {\"scenes\": [{\"narration\": \"...\", \"emotion\": \"...\", \"background\": \"...\", "
-        "\"show_character\": true, \"rival\": false, \"search\": \"...\", \"chart\": null}], \"verify\": [\"...\"]}"
+        "\"show_character\": true, \"rival\": false, \"search\": \"...\", \"chart\": null}], \"fact_box\": \"...\", \"cliffhanger\": \"...\", \"verify\": [\"...\"]}"
     )
 
 
@@ -276,9 +269,24 @@ def clean_tok(t):
     return re.sub(r"[{}\\]", "", t)
 
 
-def write_ass(words, chapters, path, opener="", skip=()):
+def wrap(text, width):
+    out, cur = [], ""
+    for wd in text.split():
+        if len(cur) + len(wd) + 1 > width and cur:
+            out.append(cur)
+            cur = wd
+        else:
+            cur = (cur + " " + wd).strip()
+    if cur:
+        out.append(cur)
+    return "\\N".join(out)
+
+
+def write_ass(words, chapters, path, opener="", skip=(), extras=()):
+    """extras: [(start, end, 'Fact'|'Question', text)] on-screen boxes."""
+    busy = list(skip) + [(a, b) for a, b, kind, _ in extras if kind == "Question"]
     stats = [st for st in fx.find_stats(words, min_gap=7.0, start_after=4.0)
-             if not any(a - 0.5 <= st[0] <= b for a, b in skip)]  # no pop-ups on top of charts
+             if not any(a - 0.5 <= st[0] <= b for a, b in busy)]  # no pop-ups on top of charts/questions
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\n\n"
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
@@ -287,7 +295,9 @@ def write_ass(words, chapters, path, opener="", skip=()):
         "Style: Default,DejaVu Sans,46,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3.5,1,2,80,80,38,1\n"
         "Style: Chap,DejaVu Sans,30,&H00FFFFFF,&H000000FF,&H00A0561F,&H00000000,-1,0,0,0,100,100,1,0,3,10,0,7,40,40,34,1\n"
         f"Style: Open,{fx.big_font_name()},140,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,4,60,60,0,1\n"
-        + fx.stat_style(1280, 720, 110, align=4) + "\n\n"
+        + fx.stat_style(1280, 720, 110, align=4) + "\n"
+        "Style: Fact,DejaVu Sans,30,&H001E1E1E,&H000000FF,&H0040D4FF,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,7,40,40,90,1\n"
+        f"Style: Question,{fx.big_font_name()},66,&H00FFFFFF,&H000000FF,&H003040E0,&H00000000,{fx.big_bold()},0,0,0,100,100,1,0,3,18,0,4,50,50,0,1\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks, cur = [], []
     for w in words:
@@ -300,7 +310,7 @@ def write_ass(words, chapters, path, opener="", skip=()):
     lines = []
     for ci, ch in enumerate(chunks):
         chunk_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ch[-1][2] + 0.25
-        chunk_end = min(chunk_end, ch[-1][2] + 0.4)
+        chunk_end = min(chunk_end, ch[-1][2] + 0.25)
         for k, w in enumerate(ch):
             start = w[1]
             end = ch[k + 1][1] if k + 1 < len(ch) else chunk_end
@@ -319,6 +329,13 @@ def write_ass(words, chapters, path, opener="", skip=()):
         lines.append(f"Dialogue: 2,{ass_time(0.1)},{ass_time(3.3)},Open,,0,0,0,,"
                      "{\\fad(150,350)\\fscx75\\fscy75\\t(0,220,\\fscx104\\fscy104)\\t(220,400,\\fscx100\\fscy100)}"
                      + clean_tok(opener.upper()))
+    for t0, t1, kind, text in extras:
+        if kind == "Fact":
+            body = "{\\fad(200,300)\\fs24\\c&H2050C0&}DID YOU KNOW?\\N{\\fs30\\c&H1E1E1E&}" + wrap(clean_tok(text), 30)
+        else:
+            body = ("{\\fad(150,200)\\fscx70\\fscy70\\t(0,200,\\fscx105\\fscy105)\\t(200,350,\\fscx100\\fscy100)}"
+                    + wrap(clean_tok(text.upper()), 18))
+        lines.append(f"Dialogue: 3,{ass_time(t0)},{ass_time(t1)},{kind},,0,0,0,,{body}")
     for t0, t1, text in fx.stat_events(stats, dur=2.0):
         lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Stat,,0,0,0,,{text}")
     path.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
@@ -502,9 +519,29 @@ def main():
     for i in range(len(o["chapters"])):
         cd = ask(chapter_prompt(o, i, titles), ok_chapter)
         chapters.append(cd["scenes"])
+        o["chapters"][i]["fact_box"] = norm_text(cd.get("fact_box"))[:90]
+        o["chapters"][i]["cliffhanger"] = norm_text(cd.get("cliffhanger"))[:70]
         verify += cd.get("verify", [])
         print(f"Chapter {i + 1}/{len(o['chapters'])} written")
         time.sleep(2)
+
+    # ---- agent team: retention editor -> fact checker -> packager
+    context = f"{o['topic']} | {o['title']} | angle: {angle}"
+    flat = [sc for scenes in chapters for sc in scenes]
+    half = len(flat) // 2
+    for part_scenes in (flat[:half], flat[half:]):  # two halves keep each request small
+        agents.edit_for_retention(ask, part_scenes, context)
+    notes, still = agents.fact_check(ask, flat, context, verify)
+    verify = still + verify
+    script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
+    pk = agents.package(ask, script_text, o.get("brand", ""))
+    if pk:
+        merged = dict(o, **{k: v for k, v in pk.items() if v})
+        merged["chapters"] = o["chapters"]
+        if ok_outline(merged):
+            o = merged
+            print("Packaged title:", o["title"])
+    o["agent_notes"] = notes
 
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
     voice = random.choice(VOICES)
@@ -512,18 +549,33 @@ def main():
 
     cast = make_cast(o, H)
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
-    pool, chart_times, kinds, places = [], [], {}, {}
+    pool, chart_times, kinds, places, chart_sfx = [], [], {}, {}, []
     offset, n_scene = 0.0, 0
+    extras, fx_events = [], []   # on-screen boxes/cards and their sound effects
     for ci, scenes in enumerate(chapters):
+        if ci > 0:
+            # full-screen chapter card: a clear 'new part' moment that resets attention
+            card = WORK / f"card_{ci}.mp4"
+            scene_mod.chapter_card(card, W, H, ci + 1, titles[ci], CARD_SEC, seed=ci)
+            silence = WORK / f"card_{ci}.wav"
+            run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{CARD_SEC:.3f}",
+                 "-c:a", "pcm_s16le", str(silence)])
+            video_parts.append(card)
+            audio_parts.append(silence)
+            fx_events += [(offset, "whoosh"), (offset + 0.15, "boom")]
+            offset += CARD_SEC
         ch_marks.append((offset, titles[ci]))
+        ch_start = offset
         last_bg = None
-        for scene in scenes:
+        for si, scene in enumerate(scenes):
             words, length, wav = voice_scene(scene["narration"], voice, f"voice_{n_scene}")
             words = align_tokens(words, scene["narration"])
             audio_parts.append(wav)
             part = WORK / f"part_{n_scene}.mp4"
             if scene.get("chart"):
-                visuals.chart_segment(scene["chart"], length, part, W, H)
+                samples = fx.read_wav(wav)[0][:, 0]
+                for et, ek in visuals.chart_segment(scene["chart"], length, part, W, H, cast["chart"], samples):
+                    chart_sfx.append((offset + et, ek))
                 chart_times.append((offset, offset + length))
                 kind = "chart"
             else:
@@ -537,13 +589,27 @@ def main():
                     if kind == "ai background":
                         places[place] = pool[-1]
                         last_bg = pool[-1]
-                scene_mod.build_scene(part, W, H, length, scene, words, str(wav), cast, bg, shot_len=SEG,
-                                      seed=n_scene, flash=(scene is scenes[0]))  # flash cut on each chapter
+                punches, shakes = scene_mod.build_scene(part, W, H, length, scene, words, str(wav), cast, bg,
+                                                        shot_len=SEG, seed=n_scene, flash=(si == 0), whip=(si > 0))
+                if si > 0:
+                    fx_events.append((offset, "whoosh"))
+                fx_events += [(offset + st, "boom") for st in shakes]
             video_parts.append(part)
             kinds[kind] = kinds.get(kind, 0) + 1
             all_words += [(w, s + offset, e + offset) for (w, s, e) in words]
             offset += length
             n_scene += 1
+        # 'did you know' box in the middle of the chapter, open-loop question at its end
+        fact = norm_text(o["chapters"][ci].get("fact_box")).strip()
+        if fact:
+            t0 = ch_start + min(12.0, (offset - ch_start) * 0.4)
+            extras.append((t0, t0 + 5.0, "Fact", fact))
+            fx_events.append((t0, "ding"))
+        cliff = norm_text(o["chapters"][ci].get("cliffhanger")).strip()
+        if cliff and ci < len(chapters) - 1:
+            t0 = max(ch_start, offset - 3.2)
+            extras.append((t0, offset, "Question", cliff))
+            fx_events.append((offset, "riser"))
         print(f"Chapter {ci + 1} rendered ({mmss(offset)} so far)")
     print("Scene visuals:", kinds)
 
@@ -555,9 +621,9 @@ def main():
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
     opener = o.get("thumb_number") or o["thumb_texts"][0]
-    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times)
-    events = ([(0.0, "whoosh")] + [(t, "whoosh") for t, _ in ch_marks[1:]] + [(a, "whoosh") for a, _ in chart_times]
-              + [(t, "pop") for t, _ in stats])
+    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times, extras)
+    events = ([(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times]
+              + chart_sfx + fx_events + [(t, "pop") for t, _ in stats])
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(o.get("angle")))
     final = OUT / "long.mp4"
@@ -586,7 +652,8 @@ def main():
             f"PINNED COMMENT (post it right after upload):\n{o['pinned_comment']}\n\n"
             "THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)\n\n"
             f"STORY ANGLE: {o.get('angle', '')}\nSCENE VISUALS: {kinds}\n\n"
-            "CHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
+            "FACT CHECKER AGENT CORRECTED:\n" + ("\n".join(f"- {n}" for n in o.get("agent_notes", [])) or "- nothing")
+            + "\n\nCHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
     write_meta("long", o["title"],
                f"{o.get('description', '')}\n\n{chapter_lines}\n\n#business #brandstory #businesshistory",

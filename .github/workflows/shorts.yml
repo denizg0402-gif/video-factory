@@ -2,11 +2,13 @@ name: Shorts
 
 on:
   schedule:
-    # GitHub sometimes skips scheduled runs, so there are backup times.
+    # Long video and Short ALTERNATE every day (even day number = long, odd = short), so the
+    # channel never posts the same type two days in a row, even across weeks.
+    # GitHub sometimes skips scheduled runs, so there are backup times:
     # 05:00 / 07:30 / 10:00 UTC = 08:00 / 10:30 / 13:00 Turkey time. Only one video per day is made.
-    - cron: "0 5 * * 2,4,6"
-    - cron: "30 7 * * 2,4,6"
-    - cron: "0 10 * * 2,4,6"
+    - cron: "0 5 * * *"
+    - cron: "30 7 * * *"
+    - cron: "0 10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +30,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          DAYNUM=$(( $(date -u +%s) / 86400 ))
+          if [ $(( DAYNUM % 2 )) -ne 1 ]; then echo "Not a short day"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           TODAY=$(date -u +%Y-%m-%d)
           N=$(gh release list -R "${{ github.repository }}" --limit 30 --json tagName,createdAt \
               -q "[.[] | select(.tagName|startswith(\"short-\")) | select(.createdAt|startswith(\"$TODAY\"))] | length")

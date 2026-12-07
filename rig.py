@@ -183,6 +183,7 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
     else:
         for sx in (-1, 1):
             pen.ell(hx + sx * ex + dx, ey, 0.075 * r, 0.085 * r, INK, w=0)
+            pen.ell(hx + sx * ex + dx + 0.025 * r, ey - 0.03 * r, 0.022 * r, 0.022 * r, WHITE, w=0)  # sparkle
     # eyebrows
     by = ey - 0.24 * r
     brows = {
@@ -226,6 +227,28 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
         pen.line([(hx - 0.17 * r, my + 0.03 * r), (hx + 0.17 * r, my + 0.03 * r)], w=0.016)
     else:
         pen.arc(hx, my - 0.06 * r, 0.14 * r, 0.08 * r, 20, 160, w=0.013)
+    # cartoon emotion symbols make the feeling readable at a glance
+    if emotion in ("worried", "shocked"):
+        sx0, sy0 = hx + r * 1.02, hy - r * 0.15
+        pen.d.polygon([pen.p(sx0, sy0 - 0.24 * r), pen.p(sx0 - 0.13 * r, sy0 + 0.03 * r),
+                       pen.p(sx0 + 0.13 * r, sy0 + 0.03 * r)], fill=(120, 190, 255, 255), outline=INK)
+        pen.ell(sx0, sy0 + 0.07 * r, 0.14 * r, 0.14 * r, (120, 190, 255, 255), w=0.007)
+        pen.ell(sx0 - 0.04 * r, sy0 + 0.04 * r, 0.035 * r, 0.035 * r, WHITE, w=0)
+    elif emotion in ("happy", "excited"):
+        for sx in (-1, 1):
+            pen.ell(hx + sx * r * 0.58, hy + r * 0.22, 0.13 * r, 0.07 * r, (255, 150, 150, 150), w=0)
+        if emotion == "excited":
+            for k, (ox, oy) in enumerate(((-1.15, -0.85), (1.15, -0.95))):
+                cx, cy, rr = hx + ox * r, hy + oy * r, 0.2 * r
+                pen.d.polygon([pen.p(cx, cy - rr), pen.p(cx + rr * 0.3, cy - rr * 0.3), pen.p(cx + rr, cy),
+                               pen.p(cx + rr * 0.3, cy + rr * 0.3), pen.p(cx, cy + rr), pen.p(cx - rr * 0.3, cy + rr * 0.3),
+                               pen.p(cx - rr, cy), pen.p(cx - rr * 0.3, cy - rr * 0.3)], fill=(255, 210, 60, 255))
+    elif emotion == "angry":
+        cx, cy, rr = hx + r * 0.98, hy - r * 0.3, 0.2 * r
+        for a in (45, 135, 225, 315):
+            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+            pen.line([(cx + ca * rr * 0.35, cy + sa * rr * 0.35), (cx + ca * rr, cy + sa * rr)], fill=(220, 40, 40, 255),
+                     w=0.02)
     if look["mustache"]:
         mz = hy + 0.25 * r
         pen.ell(hx - 0.13 * r, mz, 0.15 * r, 0.07 * r, INK, w=0)

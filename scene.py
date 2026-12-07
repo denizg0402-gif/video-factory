@@ -200,7 +200,7 @@ def _camera(framing, w, h, char_box, p):
 
 # ---------------------------------------------------------------- rendering
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
-                 punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None):
+                 punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None, whip=False):
     """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks}.
     voice: mono float samples of this scene's narration (drives the mouth)."""
     rnd = random.Random(seed)
@@ -268,6 +268,16 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                     continue
                 spr2 = spr.resize((sw, sh), Image.BILINEAR) if (sw, sh) != spr.size else spr
                 frame.paste(spr2, (sx, sy), spr2)
+            if whip and fi < 6:
+                # whip-pan transition: the new scene slides in with motion blur
+                k = 1 - fi / 6
+                off = int(w * 0.35 * k * k)
+                blur = frame.resize((max(8, w // (2 + int(14 * k))), h), Image.BILINEAR).resize((w, h), Image.BILINEAR)
+                moved = Image.new("RGB", (w, h))
+                moved.paste(blur, (off, 0))
+                if off:
+                    moved.paste(blur.crop((w - off, 0, w, h)), (0, 0))  # wrap around, no black gap
+                frame = moved
             if (flash_at_start if flash is None else flash) and fi < 2:
                 frame = Image.blend(frame, Image.new("RGB", (w, h), (255, 255, 255)), 0.7 if fi == 0 else 0.35)
             proc.stdin.write(frame.tobytes())
@@ -291,7 +301,7 @@ def scene_effect_times(words):
     return punches[:3], shakes[:2]
 
 
-def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, flash=False):
+def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, flash=False, whip=False):
     """scene: dict with emotion/show_character/rival; cast: {'main': Puppet, 'rival': Puppet|None};
     bg: PIL image for this scene."""
     import fx
@@ -315,5 +325,76 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
         samples = data[:, 0]
     punches, shakes = scene_effect_times(words)
     render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
-                 punch_times=punches, shake_times=shakes, flash_at_start=flash)
+                 punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash)
     return punches, shakes
+
+
+# ---------------------------------------------------------------- full-screen chapter card
+CARD_COLORS = [(230, 72, 51), (36, 123, 160), (242, 177, 52), (91, 170, 98), (142, 84, 170), (240, 120, 40)]
+
+
+def chapter_card(out, w, h, number, title, sec=1.7, seed=0):
+    """Bold animated card between chapters: big number slams in, title slides up. A clear 'new part'
+    moment that resets the viewer's attention."""
+    import fx
+    from PIL import ImageFont
+    rnd = random.Random(seed)
+    col = CARD_COLORS[number % len(CARD_COLORS)]
+    frames = max(2, int(round(sec * FPS)))
+    big = ImageFont.truetype(fx.big_font_path(), int(h * 0.30))
+    small = ImageFont.truetype(fx.big_font_path(), int(h * 0.055))
+    words = title.upper().split()
+    lines, cur = [], ""
+    for wd in words:
+        if len(cur + " " + wd) > 22 and cur:
+            lines.append(cur)
+            cur = wd
+        else:
+            cur = (cur + " " + wd).strip()
+    if cur:
+        lines.append(cur)
+    tsize = int(h * (0.1 if w > h else 0.06))
+    tf = ImageFont.truetype(fx.big_font_path(), tsize)
+    while any(ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(ln, font=tf) > w * 0.86 for ln in lines) \
+            and tsize > 20:
+        tsize -= 4
+        tf = ImageFont.truetype(fx.big_font_path(), tsize)
+    proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                             "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-frames:v", str(frames),
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                             str(out)], stdin=subprocess.PIPE)
+    try:
+        for fi in range(frames):
+            t = fi / FPS
+            img = Image.new("RGB", (w, h), col)
+            d = ImageDraw.Draw(img)
+            rot = t * 0.5
+            cx, cy = w / 2, h * 0.42
+            for k in range(14):
+                a = rot + k * math.pi / 7
+                d.polygon([(cx, cy), (cx + math.cos(a) * w * 1.5, cy + math.sin(a) * w * 1.5),
+                           (cx + math.cos(a + 0.12) * w * 1.5, cy + math.sin(a + 0.12) * w * 1.5)],
+                          fill=tuple(min(255, c + 22) for c in col))
+            slam = min(1.0, t / 0.18)
+            scale = 2.2 - 1.2 * slam if slam < 1 else 1 + 0.03 * math.sin((t - 0.18) * 10) * math.exp(-(t - 0.18) * 4)
+            f = ImageFont.truetype(fx.big_font_path(), max(10, int(h * 0.30 * scale)))
+            num = f"{number:02d}"
+            d.text((cx + 10, cy + 10), num, font=f, fill=(0, 0, 0), anchor="mm")
+            d.text((cx, cy), num, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=int(h * 0.012),
+                   stroke_fill=(30, 25, 30))
+            d.text((cx, cy - h * 0.2 * scale), "CHAPTER", font=small, fill=(255, 255, 255), anchor="mm",
+                   stroke_width=4, stroke_fill=(30, 25, 30))
+            up = 1 - min(1.0, max(0.0, (t - 0.15) / 0.35)) ** 0.5
+            ty = h * 0.72 + up * h * 0.3
+            for i, ln in enumerate(lines[:3]):
+                yy = ty + i * tsize * 1.08
+                d.text((cx + 6, yy + 6), ln, font=tf, fill=(0, 0, 0), anchor="mm")
+                d.text((cx, yy), ln, font=tf, fill=(255, 236, 120), anchor="mm", stroke_width=max(3, tsize // 14),
+                       stroke_fill=(30, 25, 30))
+            if fi >= frames - 4:  # quick fade to white into the next shot
+                img = Image.blend(img, Image.new("RGB", (w, h), (255, 255, 255)), (fi - frames + 5) / 5)
+            proc.stdin.write(img.tobytes())
+    finally:
+        proc.stdin.close()
+        if proc.wait() != 0:
+            raise SystemExit("chapter card failed")

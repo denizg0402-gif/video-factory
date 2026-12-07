@@ -1,0 +1,33 @@
+name: Self test
+
+# Runs the offline smoke test (no API keys, all network calls faked) whenever the code changes,
+# so a code mistake shows up here instead of breaking the next scheduled video.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.py"
+      - "tests/**"
+      - "requirements.txt"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-dejavu-extra
+      - name: Download fonts
+        continue-on-error: true
+        run: |
+          mkdir -p fonts
+          curl -fsSL -o fonts/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf || rm -f fonts/Anton-Regular.ttf
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Smoke test (Short + long video, faked network)
+        run: python tests/smoke_test.py all

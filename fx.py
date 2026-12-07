@@ -153,12 +153,45 @@ def make_pop(sec=0.11):
     return sig.astype(np.float32) * 0.5
 
 
+def make_ding(sec=0.9):
+    """Bright bell for 'did you know' boxes and winners."""
+    n = int(sec * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    sig = (np.sin(2 * np.pi * 1318.5 * t) + 0.6 * np.sin(2 * np.pi * 2637 * t) + 0.3 * np.sin(2 * np.pi * 3951 * t))
+    return (sig * np.exp(-t * 5.5) * 0.28).astype(np.float32)
+
+
+def make_boom(sec=0.8):
+    """Low impact for dramatic moments (crash, collapse)."""
+    n = int(sec * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = np.linspace(90, 38, n)
+    sig = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5) + _noise(n) * np.exp(-t * 30) * 0.4
+    return (sig / (np.abs(sig).max() + 1e-9) * 0.7).astype(np.float32)
+
+
+def make_riser(sec=1.6):
+    """Rising tension before an open question / chapter cliffhanger."""
+    n = int(sec * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = np.linspace(220, 880, n)
+    sig = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.4 + _noise(n) * 0.25
+    env = (t / sec) ** 2
+    return (sig * env / (np.abs(sig * env).max() + 1e-9) * 0.4).astype(np.float32)
+
+
 def sfx_track(events, duration, path, work=None):
-    """events = [(time, 'whoosh'|'pop')]. Writes a mono wav covering the whole video."""
-    clips = {"whoosh": make_whoosh(), "pop": make_pop()}
+    """events = [(time, 'whoosh'|'pop'|'ding'|'boom'|'riser')]. Writes a mono wav for the whole video.
+    A riser is placed so that it ENDS at the given time."""
+    clips = {"whoosh": make_whoosh(), "pop": make_pop(), "ding": make_ding(), "boom": make_boom(),
+             "riser": make_riser()}
     buf = np.zeros(int((duration + 1) * SR), dtype=np.float32)
     for t, kind in events:
-        clip = clips[kind]
+        clip = clips.get(kind)
+        if clip is None:
+            continue
+        if kind == "riser":
+            t = t - len(clip) / SR
         s = max(0, int(t * SR))
         e = min(len(buf), s + len(clip))
         buf[s:e] += clip[:e - s]

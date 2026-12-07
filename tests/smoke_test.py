@@ -1,0 +1,123 @@
+"""Offline smoke test: builds a short Short and a short long video with ALL network calls faked
+(no API keys needed). Catches code errors before the daily scheduled run does.
+
+    python tests/smoke_test.py short|long|all
+"""
+import io
+import json
+import os
+import random
+import subprocess
+import sys
+import types
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.modules.setdefault("edge_tts", types.ModuleType("edge_tts"))
+os.environ.update(CLOUDFLARE_ACCOUNT_ID="test", CLOUDFLARE_API_TOKEN="test", AI_IMAGE_BUDGET="3")
+
+import long_video as lv  # noqa: E402
+import main  # noqa: E402
+import scene as sc  # noqa: E402
+import visuals  # noqa: E402
+
+NARR = ["In 1971, three friends opened a tiny shop selling coffee beans in Seattle.",
+        "By 2007 the chain had 15,000 stores and $10 billion in sales. Then it started to crash.",
+        "In 2008 the founder came back and closed about 600 stores in one summer!",
+        "Why would a giant shrink on purpose? The answer changed retail forever."]
+CHARTS = [{"type": "line", "title": "Stores", "points": [["1992", 165], ["2000", 3501], ["2007", 15011]]},
+          {"type": "versus", "title": "Revenue", "prefix": "$", "suffix": "B", "points": [["A", 30], ["B", 12]]},
+          {"type": "counter", "title": "Stores closed", "points": [["stores", 600]]},
+          {"type": "donut", "title": "Share", "suffix": "%", "points": [["A", 60], ["B", 40]]},
+          {"type": "bar", "title": "Share", "suffix": "%", "points": [["2007", 49], ["2010", 33], ["2013", 3]]}]
+
+
+def fake_ai(prompt, important=False, w=1280, h=720):
+    if visuals.budget_left() <= 0:
+        return None
+    visuals._state["used"] += 1
+    img = sc.drawn_background(random.choice(sc.THEMES), 1024, 1024, visuals._state["used"])
+    b = io.BytesIO()
+    img.save(b, "JPEG")
+    return b.getvalue()
+
+
+async def fake_synth(text, voice, path):
+    toks = text.split()
+    dur = len(toks) / 2.7
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency=200:duration={dur:.2f}",
+                    "-ac", "1", str(path)], check=True)
+    step = dur / len(toks)
+    return [(t.strip(".,!?"), i * step, (i + 0.9) * step) for i, t in enumerate(toks)]
+
+
+def fake_ask(prompt, check):
+    if "RETENTION EDITOR" in prompt or "FACT CHECKER" in prompt:
+        scenes = json.loads(prompt[prompt.index("Scenes (JSON):") + 14:].split("\nReturn ONLY JSON")[0])
+        if "FACT CHECKER" in prompt:
+            d = {"fixes": [{"i": 0, "narration": scenes[0]["narration"] + " Reportedly.", "why": "softened"}],
+                 "still_check": ["opening year"]}
+        else:
+            d = {"scenes": [{"i": s["i"], "narration": s["narration"].replace("tiny", "small")} for s in scenes]}
+    elif "PACKAGING EXPERT" in prompt:
+        d = {"titles": ["Starbucks: The $10 Billion Comeback", "Why Starbucks Shrank"], "best_title": 0,
+             "thumb_number": "$10 BILLION", "thumb_texts": ["ALMOST DIED", "THE COMEBACK"], "thumb_badge": "TRUE STORY",
+             "thumb_emotion": "shocked", "description": "Hook. Two. Three.", "tags": ["starbucks"],
+             "pinned_comment": "What would you do?"}
+    elif "Plan a documentary" in prompt:
+        d = {"topic": "Starbucks", "brand": "Starbucks", "titles": ["Starbucks Comeback"], "best_title": 0,
+             "description": "Hook.", "tags": ["starbucks"], "thumb_number": "$10 BILLION",
+             "thumb_texts": ["ALMOST DIED", "THE COMEBACK"], "thumb_badge": "TRUE STORY", "thumb_prompt": "cup on fire",
+             "thumb_prompt_b": "cash", "thumb_query": "coffee", "thumb_emotion": "shocked",
+             "cast": {"main": {"hat": "fedora", "mustache": True}, "rival": {"hat": "top"}},
+             "pinned_comment": "Q?", "verify": ["x"],
+             "chapters": [{"title": f"Chapter {i}", "key_points": ["a"]} for i in range(6)]}
+    else:
+        k = random.randint(0, 9)
+        scenes = [{"narration": n, "emotion": random.choice(["shocked", "happy", "worried", "smug"]),
+                   "background": random.choice(["a coffee shop", "a boardroom"]), "show_character": True,
+                   "rival": j == 1, "search": "coffee", "chart": CHARTS[k % 5] if j == 1 else None}
+                  for j, n in enumerate(NARR[:2])]
+        d = {"scenes": scenes, "fact_box": "The first store still exists today.",
+             "cliffhanger": "So why did they shrink?", "verify": ["Founded 1971"]}
+    assert check(d), "check rejected fake data"
+    return d
+
+
+def fake_script(used):
+    scenes = [{"narration": n, "emotion": e, "background": "a busy street", "search": "coffee", "rival": k == 2}
+              for k, (n, e) in enumerate(zip(NARR, ["shocked", "happy", "worried", "angry"]))]
+    scenes[1]["chart"] = CHARTS[3]
+    for x in scenes:
+        main.clean_scene(x)
+    return {"topic": "Starbucks", "title": "Starbucks bet", "hook_text": "THE $10 BILLION BET", "description": "d",
+            "tags": ["a"], "cast": {"main": {"hat": "cap"}, "rival": {"hat": "top"}}, "scenes": scenes,
+            "verify": ["v"], "angle": "THE COLLAPSE: x"}
+
+
+def check_outputs(names):
+    for n in names:
+        p = os.path.join(ROOT, "output", n)
+        minimum = 1000 if n.endswith((".mp4", ".jpg")) else 20
+        assert os.path.exists(p) and os.path.getsize(p) > minimum, f"missing output {n}"
+    meta = json.load(open(os.path.join(ROOT, "output", "meta.json")))
+    assert meta["title"], "empty title"
+    print("OK:", ", ".join(names))
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    visuals.ai_image = fake_ai
+    main.synth = fake_synth
+    main.ask = fake_ask
+    lv.ask = fake_ask
+    main.generate_script = fake_script
+    random.seed(1)
+    if what in ("short", "all"):
+        main.main()
+        check_outputs(["short.mp4", "upload_info.txt", "meta.json"])
+    if what in ("long", "all"):
+        visuals._state.update(used=0, fails=0)
+        lv.main()
+        check_outputs(["long.mp4", "thumbnail_a.jpg", "thumbnail_b.jpg", "upload_info.txt", "meta.json"])
+    print("SMOKE TEST PASSED")

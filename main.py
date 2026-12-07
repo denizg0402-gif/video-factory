@@ -18,6 +18,7 @@ import edge_tts
 import requests
 from PIL import Image
 
+import agents
 import fx
 import rig
 import scene as scene_mod
@@ -224,6 +225,21 @@ ANGLES = [
 ]
 
 
+def ask(prompt, check):
+    """Asks the LLMs (Groq -> Gemini -> OpenRouter) until one returns JSON that passes `check`."""
+    for _ in range(3):
+        for fn in (call_groq, call_gemini, call_openrouter):
+            try:
+                data = parse_json(fn(prompt))
+                if check(data):
+                    return data
+                print(fn.__name__, "returned unusable data")
+            except Exception as e:  # noqa: BLE001
+                print(fn.__name__, "failed:", e)
+        time.sleep(15)
+    raise SystemExit("All LLM providers failed")
+
+
 def build_prompt(used, angle):
     return (
         "You write scripts for 'Boardroom Tales', an animated YouTube Shorts channel about business and brand "
@@ -251,10 +267,11 @@ def build_prompt(used, angle):
         "  * 'show_character': false only for scenes that should show just the place; 'rival': true when the "
         "rival should appear next to the main character.\n"
         "  * 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
-        "- Optionally ONE scene may have a 'chart' if the story has well-known numbers over time: "
-        "{\"type\": \"line\" or \"bar\", \"title\": \"short title\", \"prefix\": \"$ or empty\", "
-        "\"suffix\": \"B, M, % or empty\", \"points\": [[\"label\", number], ...3-6 points]}. "
-        "Only numbers you are sure about.\n"
+        "- ONE scene should have a 'chart' when the story has well-known numbers: "
+        "{\"type\": one of \"line\" (growth over years), \"bar\" (a few years compared), \"versus\" "
+        "(companies compared, 2-5 names), \"donut\" (market share %), \"counter\" (one shocking number, 1 point), "
+        "\"title\": \"short title\", \"prefix\": \"$ or empty\", \"suffix\": \"B, M, % or empty\", "
+        "\"points\": [[\"label\", number], ...]}. Only numbers you are sure about.\n"
         "- Title max 70 characters, curiosity-driven, includes the brand name, no clickbait lies.\n"
         "- hook_text: 2-5 words ALL CAPS shown on screen during the first 3 seconds (e.g. 'THE $1 BILLION MISTAKE').\n"
         "- verify: every number, date and claim in the script (including chart numbers).\n"
@@ -495,6 +512,8 @@ def make_cast(data, h, w=None):
     cast = {"main": rig.Puppet(main_look, int(h * 0.9), seed)}
     cast["rival"] = (rig.Puppet(rig.clean_look(looks["rival"], seed + 1), int(h * 0.9), seed + 1, facing=-1)
                      if looks.get("rival") else None)
+    # the same character, facing the chart, drawn at the size it has next to a chart
+    cast["chart"] = rig.Puppet(main_look, int(h * (0.6 if w is not None and h > w else 0.8)), seed + 2, facing=-1)
     return cast
 
 
@@ -505,25 +524,45 @@ def main():
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     data = generate_script(used)
+    # ---- agent team: retention editor -> fact checker -> packager
+    context = f"{data.get('topic')} | {data['title']} | YouTube Short, 40-55 seconds"
+    agents.edit_for_retention(ask, data["scenes"], context)
+    notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []))
+    data["verify"] = still + data.get("verify", [])
+    data["agent_notes"] = notes
+    pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("topic", ""))
+    titles = [norm_text(t).strip() for t in (pk.get("titles") or []) if norm_text(t).strip()]
+    if titles:
+        try:
+            best = int(pk.get("best_title", 0))
+        except (TypeError, ValueError):
+            best = 0
+        data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
+        data["alt_titles"] = [t for t in titles if t != data["title"]]
     voice = random.choice(VOICES)
     print("Voice:", voice, "| Cast:", data.get("cast"))
 
     W_, H_ = 1080, 1920
     cast = make_cast(data, H_, W_)
-    all_words, video_parts, audio_parts, pool, chart_times, kinds = [], [], [], [], [], {}
+    all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
     offset = 0.0
     for i, scene in enumerate(data["scenes"]):
         words, length, wav = voice_scene(scene["narration"], voice, f"voice_{i}", tail=0.15)
         audio_parts.append(wav)
         out = WORK / f"scene_{i}.mp4"
         if scene.get("chart"):
-            visuals.chart_segment(scene["chart"], length, out, W_, H_)
+            samples = fx.read_wav(wav)[0][:, 0]
+            for et, ek in visuals.chart_segment(scene["chart"], length, out, W_, H_, cast["chart"], samples):
+                chart_sfx.append((offset + et, ek))
             chart_times.append((offset, offset + length))
             kind = "chart"
         else:
             bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=i)
-            scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg, shot_len=2.6,
-                                  seed=i, flash=(i == 0))
+            punches, shakes = scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
+                                                    shot_len=2.6, seed=i, flash=(i == 0), whip=(i > 0))
+            if i > 0:
+                chart_sfx.append((offset, "whoosh"))
+            chart_sfx.extend((offset + st, "boom") for st in shakes)
         video_parts.append(out)
         kinds[kind] = kinds.get(kind, 0) + 1
         all_words += [(w, s + offset, e + offset) for (w, s, e) in words]
@@ -538,7 +577,8 @@ def main():
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
     stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""), chart_times)
-    events = [(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times] + [(t, "pop") for t, _ in stats]
+    events = ([(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times] + chart_sfx
+              + [(t, "pop") for t, _ in stats])
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(data.get("angle")))
     final = OUT / "short.mp4"
@@ -552,7 +592,10 @@ def main():
     tags = [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])][:12]
     info = (f"TITLE:\n{data['title'][:95]}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"
             f"#Shorts #business #brandstory\n\nTAGS:\n{', '.join(tags)}\n\n"
+            + ("OTHER TITLE OPTIONS:\n" + "\n".join(f"- {t}" for t in data.get("alt_titles", [])) + "\n\n"
+               if data.get("alt_titles") else "") +
             f"STORY ANGLE: {data.get('angle', '')}\n"
+            "FACT CHECKER AGENT CORRECTED: " + ("; ".join(data.get("agent_notes", [])) or "nothing") + "\n"
             f"AI IMAGES USED: {visuals._state['used']} | SCENES: {kinds}\n\n"
             "CHECK BEFORE UPLOAD (verify these facts online):\n"
             + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
