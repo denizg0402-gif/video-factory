@@ -200,15 +200,20 @@ def _camera(framing, w, h, char_box, p):
 
 # ---------------------------------------------------------------- rendering
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
-                 punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None, whip=False):
-    """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks}.
-    voice: mono float samples of this scene's narration (drives the mouth)."""
+                 punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None, whip=False,
+                 prop=None, effect=None, extras=()):
+    """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
+    walk=(x_from, x_to, t_from, t_to) optional}. voice: mono samples of the narration (drives the mouth).
+    prop: name from props.PROPS shown next to the main character; effect: money_rain/confetti/sparkles;
+    extras: list of small background Puppets (a crowd/staff) that idle behind the main characters."""
+    import props as props_mod
     rnd = random.Random(seed)
     frames = max(2, int(round(sec * FPS)))
     world = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
     world_soft = world.filter(ImageFilter.GaussianBlur(3))  # depth of field for medium / close shots
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
-    shots = plan_shots(sec, shot_len, bool(cast), rnd, first_wide=flash_at_start)
+    walking_start = any(c.get("walk") for c in cast)
+    shots = plan_shots(sec, shot_len, bool(cast), rnd, first_wide=flash_at_start or walking_start)
     vertical = h > w
     # character placement in world pixels
     placed = []
@@ -217,11 +222,29 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         feet_y = h * (0.88 if vertical else 1.0)
         placed.append((c, c.get("x", 0.68 if not vertical else 0.5) * w, feet_y, size))
     main = placed[0] if placed else None
+    prop_img = None
+    if prop and main:
+        psz = h * (0.22 if vertical else 0.3)
+        prop_img = props_mod.draw_prop(prop, psz)
+        side = -1 if (main[1] > w * 0.5 or vertical) else 1
+        prop_x = main[1] + side * w * (0.2 if vertical else 0.16)
+        if len(placed) > 1:
+            prop_x = (main[1] + placed[1][1]) / 2
+    parts_fx = props_mod.Particles(effect, w, h, seed) if effect else None
+    crowd = []
+    for k, pup in enumerate(extras):
+        # background people stand on the side away from the main character, a bit further back
+        left = not main or main[1] > w * 0.5
+        span = (0.06, 0.42) if left else (0.58, 0.94)
+        cxw = w * (span[0] + (span[1] - span[0]) * (k + 0.5) / max(1, len(extras)))
+        crowd.append((pup, cxw, h * (0.80 if not vertical else 0.72), h * (0.46 if not vertical else 0.3),
+                      rnd.choice(["neutral", "happy", "worried", "thinking"])))
     # each shot gets its own pose, so the character keeps 'acting' through the scene
     shot_poses = []
     for k, _ in enumerate(shots):
         shot_poses.append([c["pose"] if k == 0 else rig.pick_pose(c["emotion"], rnd) for c in cast])
     char_box = ((main[1], main[2] - main[3] * 0.667, main[2] - main[3] * 0.45) if main else (None, None, None))
+    char_box_live = {}
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-frames:v", str(frames),
                              "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
@@ -252,6 +275,21 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             src = world_soft if (framing in ("medium", "close") and placed) else world
             frame = src.crop((int(bx0), int(y0), int(bx0 + vw), int(y0 + vh))).resize((w, h), Image.BILINEAR)
             emph = any(0 <= t - pt < 0.7 for pt in punch_times) or any(0 <= t - st < 0.9 for st in shake_times)
+
+            def paste_world(spr_, wx_, wy_, size_):
+                scale_ = z * size_ / spr_.size[1]
+                sw_, sh_ = max(1, int(spr_.size[0] * scale_)), max(1, int(spr_.size[1] * scale_))
+                sx_, sy_ = int((wx_ - x0) * z - sw_ / 2), int((wy_ - y0) * z - sh_)
+                if sx_ > w or sy_ > h or sx_ + sw_ < 0 or sy_ + sh_ < 0:
+                    return
+                spr2_ = spr_.resize((sw_, sh_), Image.BILINEAR) if (sw_, sh_) != spr_.size else spr_
+                frame.paste(spr2_, (sx_, sy_), spr2_)
+
+            for k, (pup, cxw, fyw, csz, emo_c) in enumerate(crowd):  # background people
+                paste_world(pup.act(t + k, emo_c, "down", 0, pup.blink_at(t + k)), cxw, fyw, csz)
+            if prop_img is not None:
+                bob = math.sin(t * 2.2) * h * 0.006
+                paste_world(prop_img, prop_x, main[2] - h * 0.02 + bob, prop_img.size[1])
             for k, (c, wx, wy, size) in enumerate(placed):
                 pup = c["puppet"]
                 talking = c.get("talks", k == 0)
@@ -259,15 +297,22 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                 emo = c["emotion"]
                 if emph and k == 0 and emo not in ("shocked", "excited"):
                     emo = "shocked" if any(0 <= t - st < 0.9 for st in shake_times) else "excited"
-                spr = pup.act(t + k * 0.37, emo, shot_poses[s_idx][k], m, pup.blink_at(t))
-                scale = z * size / spr.size[1]
-                sw, sh = max(1, int(spr.size[0] * scale)), max(1, int(spr.size[1] * scale))
-                sx = int((wx - x0) * z - sw / 2)
-                sy = int((wy - y0) * z - sh)
-                if sx > w or sy > h or sx + sw < 0 or sy + sh < 0:
-                    continue
-                spr2 = spr.resize((sw, sh), Image.BILINEAR) if (sw, sh) != spr.size else spr
-                frame.paste(spr2, (sx, sy), spr2)
+                walk = c.get("walk")
+                walking = False
+                facing = None
+                if walk:
+                    xa, xb, ta, tb = walk
+                    p_ = min(1.0, max(0.0, (t - ta) / max(0.01, tb - ta)))
+                    wx = (xa + (xb - xa) * (1 - (1 - p_) ** 2)) * w  # ease out: slows down on arrival
+                    walking = ta <= t < tb
+                    facing = 1 if xb >= xa else -1
+                    if walking:
+                        char_box_live[k] = wx
+                spr = pup.act(t + k * 0.37, emo, shot_poses[s_idx][k], m, pup.blink_at(t), walking=walking,
+                              facing=facing)
+                paste_world(spr, wx, wy, size)
+            if parts_fx is not None:
+                parts_fx.draw(frame, t)
             if whip and fi < 6:
                 # whip-pan transition: the new scene slides in with motion blur
                 k = 1 - fi / 6
@@ -319,13 +364,36 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
                             "x": 0.24 if not vertical else 0.24, "talks": False})
             if vertical:
                 members[0]["x"] = 0.72
+    # staging: walk in from the side / walk across, like a real cartoon scene
+    action = str(scene.get("action") or "").lower()
+    if members:
+        m0 = members[0]
+        if action == "walk_in":
+            start = -0.15 if m0["x"] > 0.5 else 1.15
+            m0["walk"] = (start, m0["x"], 0.0, min(1.4, length * 0.4))
+        elif action == "walk_across" and len(members) == 1:
+            m0["walk"] = (0.2, 0.8, 0.0, length * 0.85)
+            m0["x"] = 0.8
+    import props as props_mod
+    prop = props_mod.clean_prop(scene.get("prop"))
+    effect = props_mod.clean_effect(scene.get("effect"))
+    extras = []
+    try:
+        n_extra = max(0, min(3, int(scene.get("extras") or 0)))
+    except (TypeError, ValueError):
+        n_extra = 0
+    for k in range(n_extra if members else 0):
+        look = rig.clean_look({}, seed * 7 + k)
+        extras.append(rig.Puppet(look, int(h * (0.5 if not vertical else 0.34)), seed * 7 + k,
+                                 facing=rnd.choice([-1, 1])))
     samples = None
     if voice_wav:
         data, sr = fx.read_wav(voice_wav)
         samples = data[:, 0]
     punches, shakes = scene_effect_times(words)
     render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
-                 punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash)
+                 punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
+                 prop=prop, effect=effect, extras=extras)
     return punches, shakes
 
 

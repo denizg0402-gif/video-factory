@@ -16,7 +16,8 @@ Script: writer -> **agent team** (retention editor, fact checker, packager for t
 
 - `main.py` – Shorts, plus shared helpers (script writing, voice, backgrounds)
 - `long_video.py` – long videos and thumbnails
-- `rig.py` – code-drawn puppet characters (looks, emotions, poses, blinking, talking mouth)
+- `rig.py` – code-drawn puppet characters (looks, emotions, poses, walking, blinking, talking mouth)
+- `props.py` – code-drawn props (money bag, phone, coffee...) and effects (money rain, confetti, sparkles)
 - `scene.py` – animated scenes: backgrounds, camera framings every few seconds, zoom punches, shakes
 - `visuals.py` – AI backgrounds (with a daily budget) and animated charts
 - `fx.py` – caption effects, music bed, sound effects (whoosh, pop, ding, boom, riser), audio mix

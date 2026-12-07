@@ -256,10 +256,11 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
 
 
 def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, phase=0.0, size=600,
-                   facing=1, arms=None, look_dx=None, sway=0.0):
+                   facing=1, arms=None, look_dx=None, sway=0.0, walk=None):
     """Returns an RGBA sprite (feet at the bottom centre). size = total canvas height in px.
     arms = (left_upper, left_fore, right_upper, right_fore) in degrees overrides the pose;
-    look_dx = -1..1 eye direction; sway = -1..1 sideways lean of the upper body."""
+    look_dx = -1..1 eye direction; sway = -1..1 sideways lean of the upper body;
+    walk = 0..1 walk-cycle phase (legs swing, body bounces) or None when standing."""
     ss = 2  # draw at 2x, then shrink -> smooth outlines
     s = size / CH * ss
     img = Image.new("RGBA", (int(CW * s), int(CH * s)), (0, 0, 0, 0))
@@ -272,9 +273,18 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
     # soft floor shadow grounds the character in the scene
     pen.ell(CX, 1.285, 0.24, 0.03, (0, 0, 0, 70), w=0)
     # legs + shoes
-    for sx in (-1, 1):
-        pen.rrect(CX + sx * 0.075 - 0.045, 1.0, CX + sx * 0.075 + 0.045, 1.25, 0.02, (45, 45, 58, 255))
-        pen.ell(CX + sx * 0.09, 1.27, 0.075, 0.035, INK, w=0)
+    if walk is None:
+        for sx in (-1, 1):
+            pen.rrect(CX + sx * 0.075 - 0.045, 1.0, CX + sx * 0.075 + 0.045, 1.25, 0.02, (45, 45, 58, 255))
+            pen.ell(CX + sx * 0.09, 1.27, 0.075, 0.035, INK, w=0)
+    else:
+        for k, sx in enumerate((-1, 1)):
+            a = math.radians(28 * math.sin(2 * math.pi * walk + k * math.pi))  # legs swing in opposite phase
+            hipx, hipy, ln = CX + sx * 0.06, 1.0, 0.25
+            fx_, fy_ = hipx + math.sin(a) * ln * facing, hipy + math.cos(a) * ln
+            pen.line([(hipx, hipy), (fx_, fy_)], fill=INK, w=0.104)
+            pen.line([(hipx, hipy), (fx_, fy_)], fill=(45, 45, 58, 255), w=0.08)
+            pen.ell(fx_ + 0.02 * facing, fy_ + 0.015, 0.075, 0.035, INK, w=0)
     # arms behind the body for down-poses look better in front; draw after body
     (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
     wig = 6 * math.sin(phase * 2 * math.pi)
@@ -340,19 +350,30 @@ class Puppet:
         if key not in self.cache:
             if len(self.cache) > 400:
                 self.cache.clear()
-            emotion, mouth, blink, lu, lf, ru, rf, eye, bob, sway = key
+            emotion, mouth, blink, lu, lf, ru, rf, eye, bob, sway, walk, facing = key
             self.cache[key] = draw_character(self.look, emotion, "down", mouth, blink, bob / 8.0, self.size,
-                                             self.facing, arms=(lu, lf, ru, rf), look_dx=eye, sway=sway)
+                                             facing, arms=(lu, lf, ru, rf), look_dx=eye, sway=sway,
+                                             walk=None if walk < 0 else walk / 8.0)
         return self.cache[key]
 
     def sprite(self, emotion, pose, mouth, blink, phase):
         """Old simple interface (static pose)."""
         (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
         return self._draw((emotion, mouth, blink, lu, lf, ru, rf, _q(0.6 * self.facing, 0.25),
-                           int(phase * 8) % 8, 0.0))
+                           int(phase * 8) % 8, 0.0, -1, self.facing))
 
-    def act(self, t, emotion, pose, mouth, blink, dt=1 / 30):
-        """Sprite for time t with natural motion. Call once per frame, in order."""
+    def act(self, t, emotion, pose, mouth, blink, dt=1 / 30, walking=False, facing=None):
+        """Sprite for time t with natural motion. Call once per frame, in order.
+        walking=True plays a walk cycle (arms swing opposite to the legs)."""
+        facing = self.facing if facing is None else facing
+        if walking:
+            sw = 30 * math.sin(2 * math.pi * t * 1.8)
+            target = (14 + sw, 10, 14 - sw, 10)
+            self.arms = target if self.arms is None else tuple(a + (b - a) * 0.5 for a, b in zip(self.arms, target))
+            lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
+            wp = int((t * 1.8 % 1.0) * 8) % 8
+            return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(0.9 * facing, 0.3), wp, 0.0, wp,
+                               facing))
         (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
         self.talk += ((mouth / 2.0) - self.talk) * 0.25
         e = self.talk
@@ -379,7 +400,8 @@ class Puppet:
         sway = math.sin(t * 2 * math.pi * 0.23) * (0.6 + 0.6 * e)
         bob = int(((t * (1.6 if e > 0.15 else 0.45)) % 1.0) * 8) % 8
         lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
-        return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(self.eye, 0.3), bob, _q(sway, 0.5)))
+        return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(self.eye, 0.3), bob, _q(sway, 0.5), -1,
+                           facing))
 
     def blink_at(self, t):
         if t >= self.next_blink:

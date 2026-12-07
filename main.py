@@ -252,7 +252,7 @@ def build_prompt(used, angle):
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
         "- Total narration 105-130 words (about 45 seconds), 7-9 scenes, conversational English, short punchy sentences, "
-        "told like a story with a clear turning point and one surprising detail. Avoid clichés such as "
+        "told like a cartoon story: a character, a goal, a problem, ONE surprising twist near the end. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
         "Include at least 2 concrete numbers or years. The last scene asks viewers a question.\n"
@@ -267,7 +267,12 @@ def build_prompt(used, angle):
         "with sacks of beans', 'a glass skyscraper boardroom at night'.\n"
         "  * 'show_character': false only for scenes that should show just the place; 'rival': true when the "
         "rival should appear next to the main character.\n"
-        "  * 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
+        "  * 'action': walk_in (character enters, good for a new place), walk_across, or stand.\n"
+        "  * 'prop': one object shown next to the character, from: money_bag, cash, coins, phone, laptop, coffee, "
+        "shopping_bag, contract, trophy, briefcase, rocket, lightbulb, box, burger, sneaker, car, crown, bomb, "
+        "or none.\n"
+        "  * 'effect' for big moments only: money_rain, confetti, sparkles, or none.\n"
+        "  * 'extras': 0-3 background people (staff, customers, investors) when the place would be busy.\n"        "  * 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
         "- ONE scene should have a 'chart' when the story has well-known numbers: "
         "{\"type\": one of \"line\" (growth over years), \"bar\" (a few years compared), \"versus\" "
         "(companies compared, 2-5 names), \"donut\" (market share %), \"counter\" (one shocking number, 1 point), "
@@ -281,7 +286,8 @@ def build_prompt(used, angle):
         '"cast": {"main": {"hat": "fedora", "hair": "none", "mustache": true, "beard": false, "glasses": false, '
         '"suit_color": "#2f5fb3", "hat_color": "#4f6b3a"}, "rival": null}, '
         '"scenes": [{"narration": "...", "emotion": "...", "background": "...", "show_character": true, '
-        '"rival": false, "search": "...", "chart": null}], "verify": ["..."]}'
+        '"rival": false, "action": "walk_in", "prop": "none", "effect": "none", "extras": 0, "search": "...", '
+        '"chart": null}], "verify": ["..."]}'
     )
 
 

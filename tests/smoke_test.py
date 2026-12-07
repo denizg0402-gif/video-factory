@@ -76,7 +76,9 @@ def fake_ask(prompt, check):
         k = random.randint(0, 9)
         scenes = [{"narration": n, "emotion": random.choice(["shocked", "happy", "worried", "smug"]),
                    "background": random.choice(["a coffee shop", "a boardroom"]), "show_character": True,
-                   "rival": j == 1, "search": "coffee", "chart": CHARTS[k % 5] if j == 1 else None}
+                   "rival": j == 1, "search": "coffee", "chart": CHARTS[k % 5] if j == 1 else None,
+                   "action": "walk_in", "prop": random.choice(["money_bag", "phone", "none"]),
+                   "effect": random.choice(["money_rain", "confetti", "none"]), "extras": 2}
                   for j, n in enumerate(NARR[:2])]
         d = {"scenes": scenes, "fact_box": "The first store still exists today.",
              "cliffhanger": "So why did they shrink?", "verify": ["Founded 1971"]}
@@ -85,7 +87,9 @@ def fake_ask(prompt, check):
 
 
 def fake_script(used):
-    scenes = [{"narration": n, "emotion": e, "background": "a busy street", "search": "coffee", "rival": k == 2}
+    scenes = [{"narration": n, "emotion": e, "background": "a busy street", "search": "coffee", "rival": k == 2,
+               "action": ["walk_in", "walk_across", "stand", "stand"][k], "prop": ["coffee", "cash", "none", "trophy"][k],
+               "effect": ["none", "money_rain", "confetti", "sparkles"][k], "extras": k % 3}
               for k, (n, e) in enumerate(zip(NARR, ["shocked", "happy", "worried", "angry"]))]
     scenes[1]["chart"] = CHARTS[3]
     for x in scenes:

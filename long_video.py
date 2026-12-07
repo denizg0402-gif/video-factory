@@ -108,7 +108,12 @@ def chapter_prompt(o, i, titles):
         "1980s garage workshop full of circuit boards'. Keep the same place for scenes that happen there.\n"
         "- 'show_character': false only for scenes that should show just the place; 'rival': true when the "
         "rival should appear too" + (" (this story has a rival)" if o.get("cast", {}).get("rival") else "") + ".\n"
-        "- 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
+"- 'action': walk_in (character enters, good for a new place), walk_across, or stand.\n"
+        "- 'prop': one object shown next to the character, from: money_bag, cash, coins, phone, laptop, coffee, "
+        "shopping_bag, contract, trophy, briefcase, rocket, lightbulb, box, burger, sneaker, car, crown, bomb, "
+        "or none.\n"
+        "- 'effect' for big moments only: money_rain, confetti, sparkles, or none.\n"
+        "- 'extras': 0-3 background people (staff, customers, investors) when the place would be busy.\n"        "- 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
         "- 'chart' (at most ONE scene in this chapter, when the chapter has well-known numbers): "
         "{\"type\": one of \"line\" (growth over years), \"bar\" (a few years compared), \"versus\" (companies "
         "compared, 2-5 names), \"donut\" (market share %), \"counter\" (one shocking number, 1 point), "
@@ -121,7 +126,8 @@ def chapter_prompt(o, i, titles):
         "answers, e.g. 'So why did they say no?'.\n"
         "Also give 'verify': the specific numbers, dates or claims from this chapter (including chart numbers).\n"
         "Return ONLY JSON: {\"scenes\": [{\"narration\": \"...\", \"emotion\": \"...\", \"background\": \"...\", "
-        "\"show_character\": true, \"rival\": false, \"search\": \"...\", \"chart\": null}], \"fact_box\": \"...\", \"cliffhanger\": \"...\", \"verify\": [\"...\"]}"
+        "\"show_character\": true, \"rival\": false, \"action\": \"stand\", \"prop\": \"none\", "
+        "\"effect\": \"none\", \"extras\": 0, \"search\": \"...\", \"chart\": null}], \"fact_box\": \"...\", \"cliffhanger\": \"...\", \"verify\": [\"...\"]}"
     )
 
 
