@@ -6,6 +6,7 @@ Pipeline: LLM script (rotating story angles) -> edge-tts voice (checked for cut-
 """
 import asyncio
 import json
+import math
 import os
 import pathlib
 import random
@@ -371,7 +372,8 @@ def voice_scene(text, voice, base, tail=0.25):
         raise SystemExit("voice service failed")
     if not words:
         words = fake_words(text, dur)
-    length = dur + tail
+    # round up to a whole video frame, so picture and sound never drift apart over a long video
+    length = math.ceil((dur + tail) * 30) / 30
     padded = WORK / f"{base}_p.wav"
     run(["ffmpeg", "-y", "-i", str(wav), "-af", "apad", "-t", f"{length:.3f}", "-ar", "44100", "-ac", "1",
          "-c:a", "pcm_s16le", str(padded)])

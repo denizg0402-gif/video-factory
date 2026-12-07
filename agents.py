@@ -19,9 +19,11 @@ EDITOR_RULES = (
 
 CHECKER_RULES = (
     "You are the FACT CHECKER of 'Boardroom Tales'. Check every claim in the scenes. If a number, date, name or "
-    "claim is wrong or doubtful, rewrite ONLY that scene so it is correct, or soften it ('around', 'more than', "
-    "'reportedly') or remove the doubtful detail. Never invent new facts. Never give investment advice. "
-    "Do not touch scenes that are fine.\n"
+    "claim is wrong or doubtful, rewrite ONLY that scene. Replace a detail with a different specific number or "
+    "date ONLY when you are completely sure of the correct one (a famous, well-documented fact). Otherwise "
+    "soften it ('around', 'more than', 'in the late 2000s', 'reportedly') or remove the detail. Never invent "
+    "new facts. Never give investment advice. Do not touch scenes that are fine. In 'why', say exactly what "
+    "you changed so a human can double-check it.\n"
 )
 
 PACKAGER_RULES = (

@@ -153,7 +153,9 @@ def ok_outline(d):
     if len(d["thumb_number"].split()) > 4:
         d["thumb_number"] = ""
     for c in ch:
-        c["title"] = norm_text(c.get("title")).strip() or "Chapter"
+        title = norm_text(c.get("title")).strip()
+        title = re.sub(r"^\s*chapter\s*\d+\s*[-–—:.]\s*", "", title, flags=re.I)  # the card already numbers it
+        c["title"] = title or "Chapter"
         kp = c.get("key_points", [])
         c["key_points"] = [norm_text(x) for x in kp] if isinstance(kp, list) else [norm_text(kp)]
     tags = d.get("tags", [])
