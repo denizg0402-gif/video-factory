@@ -429,7 +429,7 @@ def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
     frames = max(2, int(round(sec * FPS)))
     has_char = puppet is not None
     if vertical:
-        area = (w * 0.08, h * 0.21, w * 0.92, h * (0.54 if has_char else 0.60))
+        area = (w * 0.07, h * 0.19, w * 0.93, h * 0.60)  # big chart, captions sit below it
     else:
         area = (w * 0.07, h * 0.24, w * (0.70 if has_char else 0.93), h * 0.80)
     draw = DRAW.get(chart["type"], draw_line)
@@ -459,11 +459,11 @@ def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
                 emo = ("shocked" if emo_main == "shocked" else "excited") if hit else (
                     "happy" if emo_main == "excited" else "worried")
                 spr = puppet.act(t, emo, pose_main if fi < frames * 0.7 else "down", mouths[fi], puppet.blink_at(t))
-                size = h * (0.36 if vertical else 0.78)
+                size = h * (0.30 if vertical else 0.78)
                 scale = size / spr.size[1]
                 s2 = spr.resize((int(spr.size[0] * scale), int(size)), Image.BILINEAR)
                 ent = ease_out(t / 0.4)  # slides in from the side
-                px = int((w * (0.78 if vertical else 0.86)) - s2.size[0] / 2 + (1 - ent) * w * 0.3)
+                px = int((w * (0.80 if vertical else 0.86)) - s2.size[0] / 2 + (1 - ent) * w * 0.3)
                 py = int(h * (0.98 if vertical else 1.02) - s2.size[1])
                 img.paste(s2, (px, py), s2)
             img = Image.composite(dark, img, vig)
