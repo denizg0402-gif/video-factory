@@ -9,7 +9,7 @@ import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 
-/** Türkçe konuşma tanıma (mikrofon) ve seslendirme. Tüm metotlar ana iş parçacığında çalışır. */
+/** Konuşma tanıma (mikrofon) ve seslendirme; varsayılan Türkçe, başka diller de desteklenir. Tüm metotlar ana iş parçacığında çalışır. */
 class SesYoneticisi(private val ctx: Context, private val dinleyici: Dinleyici) {
 
     interface Dinleyici {
@@ -63,13 +63,20 @@ class SesYoneticisi(private val ctx: Context, private val dinleyici: Dinleyici) 
         dinleyici.konusmaBitti()
     }
 
-    fun konus(metin: String) {
+    /** dil: BCP-47 dil kodu (ör. "en-US", "de-DE"); boşsa Türkçe. */
+    fun konus(metin: String, dil: String? = null) {
         val temiz = sadelestir(metin)
         if (!ttsHazir || temiz.isBlank()) {
             NovaApp.ana.post { dinleyici.konusmaBitti() }
             return
         }
         dinlemeyiDurdur()
+        val yerel = dil?.takeIf { it.isNotBlank() }?.let { java.util.Locale.forLanguageTag(it) } ?: NovaApp.TR
+        try {
+            val sonuc = tts?.setLanguage(yerel) ?: TextToSpeech.LANG_NOT_SUPPORTED
+            if (sonuc < TextToSpeech.LANG_AVAILABLE) tts?.language = NovaApp.TR
+        } catch (_: Exception) {
+        }
         konusuyor = true
         dinleyici.sesDurumu(Durum.KONUSUYOR)
         val parcalar = parcala(temiz)
@@ -94,7 +101,7 @@ class SesYoneticisi(private val ctx: Context, private val dinleyici: Dinleyici) 
         }
         val niyet = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, NovaApp.ayarlar.konusmaDili.ifBlank { "tr-TR" })
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)
         }
@@ -163,14 +170,24 @@ class SesYoneticisi(private val ctx: Context, private val dinleyici: Dinleyici) 
 
     /** Markdown, bağlantı ve emojileri seslendirmeden önce temizler. */
     private fun sadelestir(s: String): String = s
-        .replace(Regex("```[\\s\\S]*?```"), " ")
-        .replace(Regex("\\[([^\\]]+)]\\([^)]+\\)"), "$1")
-        .replace(Regex("https?://\\S+"), "bağlantı")
-        .replace(Regex("[*_#`>|~]"), "")
-        .replace(Regex("(?m)^\\s*[-•]\\s+"), "")
-        .replace(Regex("[\\p{So}\\p{Cn}]"), "")
-        .replace(Regex("\\s+"), " ")
+        .replace(KOD_BLOGU, " ")
+        .replace(BAGLANTI_MD, "$1")
+        .replace(ADRES, "bağlantı")
+        .replace(ISARETLER, "")
+        .replace(MADDE, "")
+        .replace(EMOJI, "")
+        .replace(BOSLUK, " ")
         .trim()
+
+    private companion object {
+        val KOD_BLOGU = Regex("```[\\s\\S]*?```")
+        val BAGLANTI_MD = Regex("\\[([^\\]]+)\\]\\(([^)]+)\\)")
+        val ADRES = Regex("https?://\\S+")
+        val ISARETLER = Regex("[*_#`>|~]")
+        val MADDE = Regex("^\\s*[-•]\\s+", RegexOption.MULTILINE)
+        val EMOJI = Regex("[\\p{So}\\p{Cn}]")
+        val BOSLUK = Regex("\\s+")
+    }
 
     private fun parcala(s: String): List<String> {
         val maks = 3500

@@ -179,4 +179,14 @@ object TestKancasi {
         NovaApp.kayit.yaz("TEST    otomatik onay=$ayar: $baslik")
         return ayar == "evet"
     }
+
+    private fun hataAyiklamaMi(): Boolean =
+        (NovaApp.ornek.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+    /** Sadece test (debug) sürümünde: Claude yerine yerel sahte sunucu adresi. */
+    fun claudeAdresi(): String? {
+        if (!hataAyiklamaMi()) return null
+        val a = NovaApp.ornek.getSharedPreferences("nova_test", 0).getString("claude_adresi", null) ?: return null
+        return a.takeIf { it.startsWith("http://127.0.0.1:") || it.startsWith("http://localhost:") }
+    }
 }

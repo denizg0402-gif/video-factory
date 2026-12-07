@@ -47,7 +47,7 @@ object Claude {
                     JSONObject(yanit).optJSONObject("error")?.optString("message") ?: yanit
                 } catch (_: Exception) {
                     yanit.take(300)
-                }
+                }.ifBlank { "bilinmeyen hata" }
                 when (kod) {
                     401 -> throw ClaudeHatasi("API anahtarı geçersiz. ⚙️ Ayarlar'dan kontrol et.")
                     403 -> throw ClaudeHatasi("API anahtarının bu işleme yetkisi yok: $mesaj")
@@ -66,7 +66,7 @@ object Claude {
     }
 
     private fun gonder(anahtar: String, govde: ByteArray): Pair<Int, String> {
-        val b = URL(ADRES).openConnection() as HttpURLConnection
+        val b = URL(TestKancasi.claudeAdresi() ?: ADRES).openConnection() as HttpURLConnection
         try {
             b.requestMethod = "POST"
             b.connectTimeout = 20_000

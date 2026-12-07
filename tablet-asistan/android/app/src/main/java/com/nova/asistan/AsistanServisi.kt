@@ -40,9 +40,24 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
         const val EYLEM_KAPAT = "kapat"
         const val EYLEM_DUR = "dur"
 
-        fun baslat(ctx: Context) {
+        private const val GUNCELLEME_ARALIGI = 6 * 3600_000L
+
+        /**
+         * onPlanda: uygulama ekranı açıkken true. O zaman servis normal başlatılır (Android ön plan
+         * servisi süre sınırı uygulamaz); servis kendisi ön plana geçmeyi dener. Böylece ön plan
+         * bildirimi gösterilemese bile uygulama çökmez.
+         */
+        fun baslat(ctx: Context, onPlanda: Boolean = false) {
             if (NovaApp.ayarlar.okulModu) return
-            ctx.startForegroundService(Intent(ctx, AsistanServisi::class.java))
+            val niyet = Intent(ctx, AsistanServisi::class.java)
+            if (onPlanda) {
+                try {
+                    ctx.startService(niyet); return
+                } catch (e: IllegalStateException) {
+                    NovaApp.kayit.hata("Servis normal başlatılamadı", e)
+                }
+            }
+            ctx.startForegroundService(niyet)
         }
     }
 
@@ -69,10 +84,59 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
         ajan = Ajan(this, this)
         ses = SesYoneticisi(this, this)
         if (!onPlanaGec()) {
-            yayinla("sistem", "⚠️ Nova arka planda başlatılamadı ($onPlanHatasi). Uygulama açıkken yine kullanabilirsin.")
+            if (MainActivity.gorunur == null) {
+                // Ekran kapalıyken ön plana geçemeyen servis Android tarafından çökertilir; sessizce kapan.
+                kapaniyor = true
+                NovaApp.ana.post { stopSelf() }
+            } else {
+                yayinla("sistem", "⚠️ Nova arka planda başlatılamadı ($onPlanHatasi). Uygulama açıkken yine kullanabilirsin.")
+            }
         }
+        NovaApp.ayarlar.calisiyordu = true
         KontrolServisi.ornek?.balonuGoster()
-        NovaApp.kayit.yaz("BAŞLADI Nova")
+        NovaApp.kayit.yaz("BAŞLADI Nova ${try { Guncelleyici.mevcutAd(this) } catch (_: Exception) { "" }}")
+        kacirilanlariGoster()
+        ajan.bakim()
+        NovaApp.ana.postDelayed(guncellemeDongusu, 15_000)
+    }
+
+    /** Birkaç saatte bir yeni sürüm var mı bakar (ayarlardan kapatılabilir). */
+    private val guncellemeDongusu: Runnable = object : Runnable {
+        override fun run() {
+            if (kapaniyor || NovaApp.ayarlar.okulModu) return
+            try {
+                Guncelleyici.arkaPlandaKontrol(this@AsistanServisi)
+            } catch (e: Exception) {
+                NovaApp.kayit.hata("Güncelleme kontrolü", e)
+            }
+            NovaApp.ana.postDelayed(this, GUNCELLEME_ARALIGI)
+        }
+    }
+
+    /** Okul modundayken çalan hatırlatmaları gösterir. */
+    fun kacirilanlariGoster() {
+        val kacan = try {
+            Hatirlatici.kacirilanlariAl(this)
+        } catch (e: Exception) {
+            NovaApp.kayit.hata("Kaçırılan hatırlatmalar", e); emptyList()
+        }
+        if (kacan.isNotEmpty()) {
+            yayinla("sistem", "⏰ Okuldayken gelen hatırlatmalar:\n" + kacan.joinToString("\n") { "• $it" })
+        }
+    }
+
+    /** Hatırlatma zamanı geldiğinde (bildirim ayrıca gösterilir). */
+    fun hatirlatmaGeldi(metin: String) {
+        NovaApp.ana.post {
+            if (kapaniyor || NovaApp.ayarlar.okulModu) return@post
+            yayinla("asistan", "⏰ Hatırlatma: $metin")
+            if (sesliGorusme || NovaApp.ayarlar.sesliCevap) ses.konus("Hatırlatma: $metin")
+        }
+    }
+
+    /** sesli_oku aracı: metni istenen dilde yüksek sesle okur. */
+    fun sesliOku(metin: String, dil: String?) {
+        NovaApp.ana.post { if (!kapaniyor) ses.konus(metin, dil) }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -81,7 +145,10 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
         }
         when (intent?.action) {
             EYLEM_OKUL -> okulModunaGir()
-            EYLEM_KAPAT -> kapan()
+            EYLEM_KAPAT -> {
+                NovaApp.ayarlar.calisiyordu = false
+                kapan()
+            }
             EYLEM_DUR -> durdur()
         }
         // Sistem servisi öldürürse kendiliğinden yeniden başlamaz.
@@ -90,6 +157,7 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
 
     override fun onDestroy() {
         ornek = null
+        NovaApp.ana.removeCallbacks(guncellemeDongusu)
         try {
             ses.kapat()
         } catch (_: Exception) {
@@ -118,24 +186,28 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
             .addAction(eylem(EYLEM_KAPAT, "Kapat"))
             .build()
         val mikrofon = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        try {
-            if (Build.VERSION.SDK_INT >= 34) {
-                var tur = ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
-                if (mikrofon) tur = tur or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-                startForeground(BILDIRIM_NO, bildirim, tur)
-            } else if (Build.VERSION.SDK_INT >= 30 && mikrofon) {
-                startForeground(BILDIRIM_NO, bildirim, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
-            } else {
-                startForeground(BILDIRIM_NO, bildirim)
-            }
-        } catch (e: Exception) {
-            // Ön plana geçemezsek sistem servisi birkaç saniye içinde öldürür ve uygulama çöker.
-            // Bunun yerine servisi sessizce kapatıp hatayı kullanıcıya gösteriyoruz.
-            NovaApp.kayit.hata("Ön plan servisi başlatılamadı", e)
-            onPlanHatasi = e.message ?: e.javaClass.simpleName
-            return false
+        // Önce mikrofonlu tür denenir; Android izin vermezse (ör. arka plandan başlatma) mikrofonsuz tür.
+        val turler = mutableListOf<Int>()
+        if (Build.VERSION.SDK_INT >= 34) {
+            if (mikrofon) turler.add(ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+            turler.add(ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else {
+            if (mikrofon) turler.add(ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+            turler.add(0)
         }
-        return true
+        var sonHata: Exception? = null
+        for (tur in turler) {
+            try {
+                startForeground(BILDIRIM_NO, bildirim, tur)
+                if (sonHata != null) NovaApp.kayit.yaz("ÖN PLAN mikrofonsuz başlatıldı")
+                return true
+            } catch (e: Exception) {
+                NovaApp.kayit.hata("Ön plan servisi (tür $tur)", e)
+                sonHata = e
+            }
+        }
+        onPlanHatasi = sonHata?.message ?: sonHata?.javaClass?.simpleName ?: "bilinmeyen"
+        return false
     }
 
     // ------------------------------------------------------------------ kullanıcıdan gelenler
@@ -214,6 +286,7 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
     fun okulModunaGir() {
         if (kapaniyor) return
         NovaApp.ayarlar.okulModu = true
+        NovaApp.ayarlar.calisiyordu = false
         NovaApp.ayarlar.izinleriKaldir()
         NovaApp.kayit.yaz("OKUL MODU açıldı")
         ajan.iptal()
@@ -231,6 +304,7 @@ class AsistanServisi : Service(), Ajan.Dinleyici, SesYoneticisi.Dinleyici {
 
     private fun kapan() {
         kapaniyor = true
+        NovaApp.ana.removeCallbacks(guncellemeDongusu)
         try {
             stopForeground(STOP_FOREGROUND_REMOVE)
         } catch (_: Exception) {

@@ -96,8 +96,9 @@ class BildirimServisi : NotificationListenerService() {
         val eylem = cevapEylemi(sbn.notification) ?: return "HATA: Bu bildirime buradan cevap verilemiyor."
         val ad = Uygulamalar.etiket(this, sbn.packageName)
         val kisi = sbn.notification.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() ?: "?"
+        Guvenlik.hizSiniri("gonder")?.let { return it }
         Guvenlik.uygula(
-            Karar.Onay("$ad: \"$kisi\" kişisine mesaj gönderilecek:\n\"$metin\""),
+            Karar.Onay("$ad: \"$kisi\" kişisine mesaj gönderilecek:\n\"$metin\"", sadeceDokunma = Gizle.hassasMi(metin)),
             "Bildirime cevap ($ad → $kisi): ${metin.take(80)}"
         )?.let { return it }
         return try {

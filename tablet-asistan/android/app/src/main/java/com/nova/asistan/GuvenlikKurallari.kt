@@ -288,7 +288,7 @@ object GuvenlikKurallari {
         "/android", "/download", "/dcim", "/pictures", "/movies", "/music", "/documents", "/alarms",
         "/notifications", "/podcasts", "/ringtones", "/recordings", "/audiobooks", "/.novacopkutusu",
     )
-    private val YASAK_KLASORLER = listOf("/android/data", "/android/obb", "/.nova-ic")
+    private val YASAK_KLASORLER = listOf("/android/data", "/android/obb", "/.nova-ic", "/.novacopkutusu")
     private val GIZLI_DOSYA = Kural(
         "(password|passwd|şifre|sifre|parola|wallet|seed|mnemonic|private.?key|recovery|kurtarma|" +
             "backup.?codes|yedek.?kod|\\.kdbx$|\\.kdb$|\\.pem$|\\.p12$|\\.pfx$|\\.keystore$|\\.jks$|\\.ovpn$|" +

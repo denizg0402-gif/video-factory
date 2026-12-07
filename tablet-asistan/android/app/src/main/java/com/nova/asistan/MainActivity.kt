@@ -66,6 +66,24 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
         findViewById<View>(R.id.okulDugmesi).setOnClickListener { okulModuSor() }
 
         uyanmaKontrolu(intent)
+        cokmeRaporunuGoster()
+    }
+
+    /** Önceki açılışta beklenmeyen bir çökme olduysa kullanıcıya gösterir. */
+    private fun cokmeRaporunuGoster() {
+        val rapor = try {
+            CokmeRaporu.oku(this)
+        } catch (_: Exception) {
+            null
+        } ?: return
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle("⚠️ Nova bir önceki sefer beklenmedik şekilde kapandı")
+            .setMessage("Hata kaydedildi. Ayrıntıyı görmek veya kopyalayıp geliştiriciye göndermek için 'Ayrıntı'ya dokun.")
+            .setPositiveButton("Tamam") { _, _ -> CokmeRaporu.sil(this) }
+            .setNeutralButton("Ayrıntı") { _, _ ->
+                bilgiGoster("Çökme raporu", rapor); CokmeRaporu.sil(this)
+            }
+            .show()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -110,7 +128,13 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
         }
         uyuyor = false
         girdi.isEnabled = true
-        AsistanServisi.baslat(this)
+        try {
+            AsistanServisi.baslat(this, onPlanda = true)
+        } catch (e: Exception) {
+            NovaApp.kayit.hata("Servis başlatılamadı", e)
+            AsistanServisi.gecmisEkle("sistem", "⚠️ Nova başlatılamadı: ${e.message ?: e.javaClass.simpleName}")
+        }
+        AsistanServisi.ornek?.kacirilanlariGoster()
         gecmisiCiz()
     }
 
@@ -151,8 +175,21 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
         if (s != null) {
             islem(s); return
         }
-        AsistanServisi.baslat(this)
-        NovaApp.ana.postDelayed({ AsistanServisi.ornek?.let(islem) }, 400)
+        try {
+            AsistanServisi.baslat(this, onPlanda = true)
+        } catch (e: Exception) {
+            NovaApp.kayit.hata("Servis başlatılamadı", e)
+            balonEkle("sistem", "⚠️ Nova başlatılamadı: ${e.message ?: e.javaClass.simpleName}"); return
+        }
+        fun dene(kalan: Int) {
+            val s2 = AsistanServisi.ornek
+            when {
+                s2 != null -> islem(s2)
+                kalan > 0 -> NovaApp.ana.postDelayed({ dene(kalan - 1) }, 250)
+                else -> balonEkle("sistem", "⚠️ Nova servisi başlamadı. Uygulamayı kapatıp tekrar aç.")
+            }
+        }
+        NovaApp.ana.postDelayed({ dene(12) }, 200)
     }
 
     private fun gonderVeyaDurdur() {
@@ -183,7 +220,8 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
                 "asistan",
                 "Merhaba! Ben Nova ✨\nYazabilir ya da 🎤'ye dokunup benimle konuşabilirsin. Örneğin:\n" +
                     "• Bugün hava nasıl?\n• WhatsApp'a kimler yazmış?\n• Ayşe'ye akşam geliyorum diye yaz\n" +
-                    "• Son videoyu YouTube'a yükle\n• Yarın 7'ye alarm kur\n• Okul modu"
+                    "• Tabletim doldu, yer aç\n• Ekrandaki yazıyı Türkçeye çevir\n• Yarın 8'de ilacımı hatırlat\n" +
+                    "• Son videoyu YouTube'a yükle\n• Benim adım Deniz, bunu hatırla\n• Okul modu"
             )
         }
         AsistanServisi.gecmis.forEach { balonEkle(it.first, it.second) }
@@ -207,7 +245,7 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
         val d = resources.displayMetrics.density
         fun px(v: Int) = (v * d).toInt()
         val tv = TextView(this).apply {
-            text = metin
+            text = if (rol == "asistan") Bicim.markdown(metin) else metin
             textSize = if (rol == "sistem") 13f else 16f
             setTextIsSelectable(true)
             setLineSpacing(0f, 1.15f)
@@ -288,8 +326,43 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
         if (!izinVar(Manifest.permission.READ_CONTACTS)) izinSatiri("👥 Rehber (isteğe bağlı)", "Kişilere WhatsApp mesajı için") {
             requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), 3)
         }
-        if (!izinVar(video)) izinSatiri("🎬 Videolar (isteğe bağlı)", "YouTube'a video yüklemek için") {
+        if (!izinVar(video) && !tumDosyalarAcik()) izinSatiri("🎬 Videolar (isteğe bağlı)", "YouTube'a video yüklemek için") {
             requestPermissions(arrayOf(video), 4)
+        }
+        if (Build.VERSION.SDK_INT >= 30 && !tumDosyalarAcik()) izinSatiri("📁 Dosyalar (isteğe bağlı)", "Depolamayı yönetmek, dosya bulmak ve okumak için (Tüm dosyalara erişim)") {
+            ayarAc(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)
+        }
+        if (NovaApp.ayarlar.otomatikGuncelle && !packageManager.canRequestPackageInstalls()) izinSatiri(
+            "🔄 Otomatik güncelleme izni", "Nova'nın yeni sürümleri kendisi kurabilmesi için 'Bu kaynaktan izin ver'i aç"
+        ) { ayarAc(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Settings.ACTION_SECURITY_SETTINGS) }
+        if (!kullanimIzniVar()) izinSatiri("📈 Kullanım istatistikleri (isteğe bağlı)", "Ekran süresi ve uygulama boyutları için") {
+            ayarAc(Settings.ACTION_USAGE_ACCESS_SETTINGS, null)
+        }
+        if (Build.VERSION.SDK_INT in 31..32 && !getSystemService(android.app.AlarmManager::class.java).canScheduleExactAlarms()) izinSatiri(
+            "⏰ Tam zamanlı hatırlatma (isteğe bağlı)", "Hatırlatmaların dakikası dakikasına gelmesi için"
+        ) { ayarAc(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, null) }
+    }
+
+    private fun tumDosyalarAcik(): Boolean = Build.VERSION.SDK_INT >= 30 && android.os.Environment.isExternalStorageManager()
+
+    private fun kullanimIzniVar(): Boolean = try {
+        val ao = getSystemService(android.app.AppOpsManager::class.java)
+        ao.unsafeCheckOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), packageName) ==
+            android.app.AppOpsManager.MODE_ALLOWED
+    } catch (_: Exception) {
+        false
+    }
+
+    /** Uygulamaya özel ayar sayfasını açar; yoksa genel sayfayı. */
+    private fun ayarAc(eylem: String, yedek: String?) {
+        try {
+            startActivity(Intent(eylem, Uri.parse("package:$packageName")))
+        } catch (_: Exception) {
+            try {
+                startActivity(Intent(yedek ?: eylem))
+            } catch (_: Exception) {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
         }
     }
 
@@ -341,13 +414,21 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
         val sehir = alan(ayar.sehir, "ör. İstanbul")
         etiket("Zekâ seviyesi")
         val grup = RadioGroup(this)
-        val secenekler = listOf("low" to "Hızlı", "medium" to "Dengeli", "high" to "Derin düşünen (önerilen)")
+        val secenekler = listOf("low" to "Hızlı", "medium" to "Dengeli", "high" to "Derin düşünen (önerilen)", "xhigh" to "En derin (yavaş, ödev/zor sorular)")
         secenekler.forEachIndexed { i, (_, ad) -> grup.addView(RadioButton(this).apply { id = 100 + i; text = ad }) }
         grup.check(100 + secenekler.indexOfFirst { it.first == ayar.efor }.coerceAtLeast(0))
         kutu.addView(grup)
         val sesli = CheckBox(this).apply { text = "Yazdığım mesajlara da sesli cevap ver"; isChecked = ayar.sesliCevap }
         kutu.addView(sesli)
-        etiket("GitHub token (video fabrikası için, sadece okuma izni yeterli)")
+        etiket("Konuşma dili (sesli görüşmede beni hangi dilde dinlesin)")
+        val diller = listOf("tr-TR" to "Türkçe", "en-US" to "English", "de-DE" to "Deutsch", "fr-FR" to "Français", "es-ES" to "Español", "ar-SA" to "العربية", "ru-RU" to "Русский")
+        val dilGrubu = RadioGroup(this)
+        diller.forEachIndexed { i, (_, ad) -> dilGrubu.addView(RadioButton(this).apply { id = 200 + i; text = ad }) }
+        dilGrubu.check(200 + diller.indexOfFirst { it.first == ayar.konusmaDili }.coerceAtLeast(0))
+        kutu.addView(dilGrubu)
+        val otoGuncel = CheckBox(this).apply { text = "Yeni sürümleri otomatik indir ve kur"; isChecked = ayar.otomatikGuncelle }
+        kutu.addView(otoGuncel)
+        etiket("GitHub token (depo gizliyse güncelleme ve video fabrikası için; sadece okuma izni yeterli)")
         val gh = alan(ayar.githubToken, "github_pat_…", gizli = true)
         etiket("Video fabrikası deposu")
         val repo = alan(ayar.githubRepo, "kullanici/depo")
@@ -358,11 +439,8 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
         })
         dugme("🆕 Yeni sohbet başlat") { AsistanServisi.ornek?.yeniSohbet() }
         dugme("📜 İşlem kaydını göster") { bilgiGoster("İşlem kaydı", NovaApp.kayit.son(150)) }
-        dugme("🧠 Nova'nın hatırladıkları") {
-            val n = NovaApp.ayarlar.notlar()
-            bilgiGoster("Notlar", if (n.isEmpty()) "Henüz not yok." else n.mapIndexed { i, s -> "$i. $s" }.joinToString("\n"))
-        }
-        dugme("🗑 Tüm notları sil") { NovaApp.ayarlar.notlariKaydet(emptyList()) }
+        dugme("🧠 Nova'nın hafızası") { hafizaGoster() }
+        dugme("🔄 Güncellemeleri kontrol et (şu an: ${try { Guncelleyici.mevcutAd(this) } catch (_: Exception) { "?" }})") { guncellemeKontrol() }
         dugme("🔒 Verdiğim tüm erişim izinlerini geri al") { NovaApp.ayarlar.izinleriKaldir() }
         dugme("ℹ️ Uygulama bilgisi (izinler)") {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
@@ -374,13 +452,73 @@ class MainActivity : Activity(), AsistanServisi.Arayuz {
             .setPositiveButton("Kaydet") { _, _ ->
                 ayar.apiAnahtari = api.text.toString()
                 ayar.sehir = sehir.text.toString()
-                ayar.efor = secenekler[(grup.checkedRadioButtonId - 100).coerceIn(0, 2)].first
+                ayar.efor = secenekler[(grup.checkedRadioButtonId - 100).coerceIn(0, secenekler.size - 1)].first
                 ayar.sesliCevap = sesli.isChecked
+                ayar.konusmaDili = diller[(dilGrubu.checkedRadioButtonId - 200).coerceIn(0, diller.size - 1)].first
+                ayar.otomatikGuncelle = otoGuncel.isChecked
                 ayar.githubToken = gh.text.toString()
                 ayar.githubRepo = repo.text.toString()
                 izinleriGoster()
             }
             .setNegativeButton("Kapat", null)
+            .show()
+    }
+
+    private fun guncellemeKontrol() {
+        balonEkle("sistem", "🔄 Güncelleme kontrol ediliyor…")
+        Guncelleyici.kontrolEtVeKur(applicationContext, sessiz = false) { mesaj ->
+            NovaApp.ana.post {
+                AsistanServisi.gecmisEkle("sistem", mesaj)
+                if (gorunur === this) balonEkle("sistem", mesaj)
+            }
+        }
+    }
+
+    private fun hafizaGoster() {
+        val dosyalar = try {
+            NovaApp.hafiza.dosyalar()
+        } catch (_: Exception) {
+            emptyList()
+        }
+        if (dosyalar.isEmpty()) {
+            bilgiGoster("🧠 Hafıza", "Nova henüz bir şey hatırlamıyor. Sohbet ettikçe seni ve tercihlerini öğrenip buraya kaydeder.\n\n" +
+                "Şifre, kart, IBAN, kimlik numarası gibi bilgiler hafızaya asla kaydedilmez."); return
+        }
+        val adlar = dosyalar.map { "${it.first}  (${it.second} bayt)" }.toTypedArray()
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle("🧠 Hafıza — görmek için dokun")
+            .setItems(adlar) { _, i -> hafizaDosyasi(dosyalar[i].first) }
+            .setNeutralButton("🗑 Hepsini sil") { _, _ ->
+                AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                    .setMessage("Nova'nın tüm hafızası silinsin mi? Bu geri alınamaz.")
+                    .setPositiveButton("Sil") { _, _ -> NovaApp.hafiza.hepsiniSil(); NovaApp.kayit.yaz("HAFIZA  kullanıcı hepsini sildi") }
+                    .setNegativeButton("Vazgeç", null).show()
+            }
+            .setNegativeButton("Kapat", null)
+            .show()
+    }
+
+    private fun hafizaDosyasi(yol: String) {
+        val metin = try {
+            NovaApp.hafiza.oku(yol)
+        } catch (e: Exception) {
+            "Okunamadı: ${e.message}"
+        }
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(yol)
+            .setView(ScrollView(this).apply {
+                addView(TextView(this@MainActivity).apply {
+                    text = metin.ifBlank { "(boş)" }; textSize = 13f; setTextIsSelectable(true)
+                    val p = (16 * resources.displayMetrics.density).toInt(); setPadding(p, p, p, p)
+                })
+            })
+            .setPositiveButton("Tamam", null)
+            .setNegativeButton("🗑 Bu dosyayı sil") { _, _ ->
+                try {
+                    NovaApp.hafiza.kullaniciSil(yol); NovaApp.kayit.yaz("HAFIZA  kullanıcı sildi: $yol")
+                } catch (_: Exception) {
+                }
+            }
             .show()
     }
 

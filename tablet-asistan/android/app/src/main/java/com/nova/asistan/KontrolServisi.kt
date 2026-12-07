@@ -78,6 +78,27 @@ class KontrolServisi : AccessibilityService() {
     private fun okulModuMu(): String? =
         if (NovaApp.ayarlar.okulModu) "HATA: Okul modu açık; Nova uyuyor." else null
 
+    /** Ekranı değiştiren her işlemden önce: okul modu, açık onay kutusu ve hız sınırı. */
+    private fun islemOncesi(): String? {
+        okulModuMu()?.let { return it }
+        if (Onay.acik) return "GÜVENLİK KATMANI: Kullanıcı onayı beklenirken ekrana dokunulamaz."
+        return Guvenlik.hizSiniri("ekran")
+    }
+
+    /** Nova'nın kendi penceresi (balon, onay kutusu) bu noktada mı? Oraya asla dokunulmaz. */
+    private fun novaPenceresindeMi(x: Int, y: Int): Boolean {
+        val r = Rect()
+        return try {
+            windows.any { w ->
+                w.getBoundsInScreen(r)
+                r.contains(x, y) && (w.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY ||
+                    w.root?.packageName?.toString() == packageName)
+            }
+        } catch (_: Exception) {
+            true
+        }
+    }
+
     // ---------------------------------------------------------------- pencereler
 
     private fun uygulamaPencereleri(): List<AccessibilityWindowInfo> =
@@ -160,6 +181,20 @@ class KontrolServisi : AccessibilityService() {
         }
     }
 
+    /** Ekranda belirli bir yazı görünene kadar (veya süre dolana kadar) bekler. */
+    fun ekranBekle(metin: String, saniye: Double): String {
+        okulModuMu()?.let { return it }
+        val hedef = katla(metin.trim()).lowercase()
+        val bitis = System.currentTimeMillis() + (saniye.coerceIn(1.0, 20.0) * 1000).toLong()
+        while (System.currentTimeMillis() < bitis) {
+            if (Guvenlik.erisimKontrol(aktifPaket()) is Karar.Engel) return "GÜVENLİK: Ekrandaki uygulama kilitli."
+            val ekran = katla(ekranMetni()).lowercase()
+            if (hedef.isEmpty() || ekran.contains(hedef)) return "Ekranda \"$metin\" göründü."
+            Thread.sleep(400)
+        }
+        return "Süre doldu; ekranda \"$metin\" görünmedi. ekrani_oku ile kontrol et."
+    }
+
     private fun hedefMetni(n: AccessibilityNodeInfo): String {
         val sb = StringBuilder()
         fun topla(x: AccessibilityNodeInfo, d: Int) {
@@ -202,7 +237,7 @@ class KontrolServisi : AccessibilityService() {
     // ---------------------------------------------------------------- etkileşim
 
     fun ogeyeDokun(no: Int, uzun: Boolean): String {
-        okulModuMu()?.let { return it }
+        islemOncesi()?.let { return it }
         val n = oge(no) ?: return "HATA: $no numaralı öğe yok. Önce ekrani_oku çağır."
         n.refresh()
         val paket = n.packageName?.toString()
@@ -213,6 +248,7 @@ class KontrolServisi : AccessibilityService() {
             hedef.performAction(if (uzun) AccessibilityNodeInfo.ACTION_LONG_CLICK else AccessibilityNodeInfo.ACTION_CLICK)
         if (!tamam) {
             val r = Rect(); n.getBoundsInScreen(r)
+            if (novaPenceresindeMi(r.centerX(), r.centerY())) return "GÜVENLİK KATMANI: Bu nokta Nova'nın kendi penceresinin altında."
             hareket(r.exactCenterX(), r.exactCenterY(), r.exactCenterX(), r.exactCenterY(), if (uzun) 800 else 60)
         }
         Thread.sleep(700)
@@ -220,9 +256,16 @@ class KontrolServisi : AccessibilityService() {
     }
 
     fun koordinataDokun(x: Double, y: Double, uzun: Boolean): String {
-        okulModuMu()?.let { return it }
+        islemOncesi()?.let { return it }
+        if (x.isNaN() || y.isNaN() || x < 0 || y < 0) return "HATA: Geçersiz koordinat."
         val gx = (x * olcek).toFloat()
         val gy = (y * olcek).toFloat()
+        val m = resources.displayMetrics
+        if (gx > m.widthPixels * 1.05f || gy > m.heightPixels * 1.05f) return "HATA: Koordinat ekranın dışında."
+        if (novaPenceresindeMi(gx.toInt(), gy.toInt())) {
+            NovaApp.kayit.yaz("ENGEL   Nova'nın kendi penceresine dokunma denemesi")
+            return "GÜVENLİK KATMANI ENGELLEDİ: Nova kendi balonuna veya onay kutusuna dokunamaz."
+        }
         val (paket, dugum) = noktadakiOge(gx.toInt(), gy.toInt())
         val hedef = dugum?.let { tiklanabilirAta(it) ?: it }
         val karar = Guvenlik.dokunmaKontrol(paket, hedef?.let { hedefMetni(it) } ?: "", ekranMetni())
@@ -254,7 +297,7 @@ class KontrolServisi : AccessibilityService() {
     }
 
     fun kaydir(yon: String): String {
-        okulModuMu()?.let { return it }
+        islemOncesi()?.let { return it }
         Guvenlik.uygula(Guvenlik.erisimKontrol(aktifPaket()), "Kaydır: $yon (${aktifPaket()})")?.let { return it }
         val m = resources.displayMetrics
         val w = m.widthPixels.toFloat()
@@ -270,7 +313,7 @@ class KontrolServisi : AccessibilityService() {
     }
 
     fun yaz(no: Int, metin: String, sonunaEkle: Boolean): String {
-        okulModuMu()?.let { return it }
+        islemOncesi()?.let { return it }
         val n = (if (no < 0) findFocus(AccessibilityNodeInfo.FOCUS_INPUT) else oge(no))
             ?: return "HATA: Yazı alanı bulunamadı. Önce alana dokun veya ekrani_oku ile numarasını bul."
         n.refresh()
@@ -290,7 +333,7 @@ class KontrolServisi : AccessibilityService() {
     }
 
     fun klavyeEnter(): String {
-        okulModuMu()?.let { return it }
+        islemOncesi()?.let { return it }
         val n = findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: return "HATA: Odakta yazı alanı yok."
         val paket = n.packageName?.toString()
         Guvenlik.uygula(Guvenlik.enterKontrol(paket, hedefMetni(n), ekranMetni()), "Enter ($paket)")
@@ -306,7 +349,7 @@ class KontrolServisi : AccessibilityService() {
         n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
 
     fun tus(ad: String): String {
-        okulModuMu()?.let { return it }
+        islemOncesi()?.let { return it }
         val eylem = when (ad) {
             "geri" -> GLOBAL_ACTION_BACK
             "ana_ekran" -> GLOBAL_ACTION_HOME
@@ -322,6 +365,7 @@ class KontrolServisi : AccessibilityService() {
     }
 
     private fun hareket(x1: Float, y1: Float, x2: Float, y2: Float, sure: Long): Boolean {
+        if (Onay.acik || NovaApp.ayarlar.okulModu) return false
         val yol = Path().apply {
             moveTo(x1, y1)
             if (x1 != x2 || y1 != y2) lineTo(x2, y2)
@@ -586,12 +630,19 @@ object OnayKarti {
             gravity = Gravity.END
             setPadding(0, px(16), 0, 0)
         }
+        val acilis = android.os.SystemClock.uptimeMillis()
         fun dugme(yazi: String, renk: Int, deger: Boolean) = TextView(ctx).apply {
             text = yazi
             setTextColor(0xFFFFFFFF.toInt()); textSize = 16f; setTypeface(typeface, Typeface.BOLD)
             setPadding(px(20), px(12), px(20), px(12))
             background = GradientDrawable().apply { cornerRadius = px(14).toFloat(); setColor(renk) }
-            setOnClickListener { cevap(deger) }
+            // Üstü başka bir pencereyle örtülüyse dokunuş sayılmaz (tıklama tuzağına karşı).
+            filterTouchesWhenObscured = true
+            setOnClickListener {
+                // "Evet" yanlışlıkla ya da otomatik basılmasın diye kart açıldıktan sonra kısa bir süre beklenir.
+                if (deger && android.os.SystemClock.uptimeMillis() - acilis < 700) return@setOnClickListener
+                cevap(deger)
+            }
         }
         satir.addView(dugme("Hayır", 0xFF3A3A55.toInt(), false))
         satir.addView(View(ctx), LinearLayout.LayoutParams(px(12), 1))
