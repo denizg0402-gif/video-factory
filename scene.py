@@ -78,6 +78,62 @@ def drawn_background(theme, w, h, seed=0):
                                 width=4)
             d.ellipse((x + sz * 0.7, y + sz * 0.2, x + sz * 1.3, y + sz * 0.8), outline=(30, 70, 40), width=4)
         d.rectangle((0, h * 0.85, w, h), fill=(30, 60, 45))
+    elif theme == "store":
+        img = _grad(w, h, (250, 236, 210), (236, 214, 180))
+        d = ImageDraw.Draw(img)
+        cols = [(230, 72, 51), (36, 123, 160), (242, 177, 52), (91, 170, 98), (142, 84, 170)]
+        for row in range(4):
+            y = h * (0.14 + row * 0.16)
+            d.rectangle((0, y + h * 0.12, w, y + h * 0.135), fill=(150, 100, 60), outline=(60, 40, 30), width=4)
+            x = rnd.randint(0, 30)
+            while x < w:
+                bw, bh = rnd.randint(int(w * 0.025), int(w * 0.05)), rnd.randint(int(h * 0.06), int(h * 0.11))
+                d.rounded_rectangle((x, y + h * 0.12 - bh, x + bw, y + h * 0.12), radius=6,
+                                    fill=rnd.choice(cols), outline=(40, 30, 30), width=3)
+                x += bw + rnd.randint(3, 12)
+        d.rectangle((0, h * 0.8, w, h), fill=(200, 170, 130))
+        for k in range(0, w, int(w * 0.08)):
+            d.line((k, h * 0.8, k - w * 0.05, h), fill=(180, 150, 110), width=3)
+    elif theme == "factory":
+        img = _grad(w, h, (170, 190, 205), (120, 140, 160))
+        d = ImageDraw.Draw(img)
+        for k in range(5):
+            x = w * (0.05 + k * 0.2)
+            d.rectangle((x, h * 0.18, x + w * 0.12, h * 0.6), fill=(95, 110, 130), outline=(40, 45, 55), width=5)
+            d.ellipse((x + w * 0.03, h * 0.25, x + w * 0.09, h * 0.25 + w * 0.06), fill=(240, 200, 80),
+                      outline=(40, 45, 55), width=4)
+        d.rectangle((0, h * 0.62, w, h * 0.7), fill=(70, 75, 85), outline=(30, 30, 35), width=5)
+        for x in range(0, w, int(w * 0.07)):
+            d.rounded_rectangle((x + 10, h * 0.56, x + w * 0.05, h * 0.62), radius=6, fill=(200, 120, 60),
+                                outline=(40, 30, 30), width=3)
+        d.rectangle((0, h * 0.8, w, h), fill=(90, 95, 105))
+    elif theme == "tech":
+        img = _grad(w, h, (30, 40, 70), (15, 20, 40))
+        d = ImageDraw.Draw(img)
+        for k in range(6):
+            x, y = w * (0.04 + (k % 3) * 0.32), h * (0.1 + (k // 3) * 0.3)
+            d.rounded_rectangle((x, y, x + w * 0.26, y + h * 0.24), radius=14, fill=(40, 120, 180),
+                                outline=(10, 15, 30), width=6)
+            pts = [(x + w * 0.02 + i * w * 0.04, y + h * (0.2 - rnd.random() * 0.15)) for i in range(6)]
+            d.line(pts, fill=(120, 240, 200), width=5)
+        d.rectangle((0, h * 0.8, w, h), fill=(25, 30, 50))
+    elif theme == "street":
+        img = _grad(w, h, (140, 200, 240), (200, 230, 250))
+        d = ImageDraw.Draw(img)
+        x = 0
+        cols = [(230, 120, 90), (240, 200, 120), (130, 170, 210), (160, 200, 140), (210, 150, 190)]
+        while x < w:
+            bw = rnd.randint(int(w * 0.12), int(w * 0.2))
+            bh = rnd.randint(int(h * 0.35), int(h * 0.6))
+            d.rectangle((x, h * 0.78 - bh, x + bw, h * 0.78), fill=rnd.choice(cols), outline=(50, 40, 40), width=5)
+            d.rectangle((x + bw * 0.2, h * 0.78 - bh * 0.35, x + bw * 0.8, h * 0.78), fill=(250, 240, 220),
+                        outline=(50, 40, 40), width=4)
+            d.polygon([(x + bw * 0.1, h * 0.78 - bh * 0.38), (x + bw * 0.9, h * 0.78 - bh * 0.38),
+                       (x + bw, h * 0.78 - bh * 0.3), (x, h * 0.78 - bh * 0.3)], fill=rnd.choice(cols),
+                      outline=(50, 40, 40))
+            x += bw
+        d.rectangle((0, h * 0.78, w, h), fill=(120, 120, 130))
+        d.rectangle((0, h * 0.78, w, h * 0.81), fill=(200, 200, 205))
     else:  # warm studio with rays
         img = _grad(w, h, (255, 196, 120), (232, 120, 80))
         d = ImageDraw.Draw(img)
@@ -90,15 +146,26 @@ def drawn_background(theme, w, h, seed=0):
     return img
 
 
-def theme_for(text):
+THEMES = ["office", "city", "store", "factory", "tech", "street", "stage", "money", "studio"]
+
+
+def theme_for(text, fallback_seed=None):
+    """Picks a drawn background that matches the place description."""
     t = (text or "").lower()
-    for theme, words in (("office", ("office", "boardroom", "meeting", "desk", "ceo", "board", "headquarters")),
-                         ("money", ("money", "cash", "bank", "dollar", "profit", "revenue", "stock", "invest",
-                                    "billion", "million")),
-                         ("city", ("city", "street", "store", "shop", "world", "global", "country", "town")),
-                         ("stage", ("launch", "stage", "event", "keynote", "announce", "crowd"))):
+    for theme, words in (("factory", ("factory", "warehouse", "plant", "assembly", "supply", "workshop", "garage")),
+                         ("store", ("store", "shop", "shelf", "shelves", "supermarket", "mall", "cafe", "coffee",
+                                    "restaurant", "retail", "aisle")),
+                         ("tech", ("lab", "computer", "server", "screen", "code", "software", "app", "data",
+                                   "digital", "online", "website", "tech")),
+                         ("office", ("office", "boardroom", "meeting", "desk", "headquarters", "conference")),
+                         ("stage", ("launch", "stage", "event", "keynote", "crowd", "arena", "stadium", "spotlight")),
+                         ("street", ("street", "town", "neighborhood", "sidewalk", "road")),
+                         ("city", ("city", "skyline", "skyscraper", "world", "global", "night")),
+                         ("money", ("vault", "cash", "bank", "money pile", "pile of money"))):
         if any(wd in t for wd in words):
             return theme
+    if fallback_seed is not None:
+        return random.Random(fallback_seed).choice(THEMES)
     return "studio"
 
 

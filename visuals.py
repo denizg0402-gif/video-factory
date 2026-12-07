@@ -6,6 +6,7 @@ import math
 import os
 import random
 import subprocess
+import time
 
 import requests
 from PIL import Image, ImageDraw, ImageFont
@@ -91,13 +92,21 @@ def cf_image(acc, tok, model, prompt, w, h):
         bodies = bodies[1:]
     r = None
     for body in bodies:
-        r = requests.post(url, headers=headers, json=body, timeout=120)
+        for attempt in range(3):
+            r = requests.post(url, headers=headers, json=body, timeout=120)
+            budget_gone = "daily free allocation" in r.text or "neurons" in r.text.lower()
+            if r.status_code == 429 and not budget_gone and attempt < 2:
+                time.sleep(8 * (attempt + 1))  # busy / per-minute limit: wait and retry
+                continue
+            break
         if r.status_code == 400 and ("properties" in r.text or "Bad input" in r.text):
             continue
         break
-    if r.status_code == 429 or "daily free allocation" in r.text:
+    if "daily free allocation" in r.text or ("neurons" in r.text.lower() and r.status_code == 429):
         _dead.add("cloudflare")
-        raise RuntimeError("daily free image budget used up (resets 03:00 Turkey time)")
+        raise RuntimeError("daily free image budget used up (resets 03:00 Turkey time): " + r.text[:160])
+    if r.status_code == 429:
+        raise RuntimeError("429 busy: " + r.text[:160])
     if r.status_code in (400, 404, 410):
         _dead.add(model)
         raise RuntimeError(f"{r.status_code} {r.text[:120]}")
@@ -254,7 +263,7 @@ def chart_frames(chart, w, h, frames):
     vertical = h > w
     pad_l, pad_r = int(w * 0.10), int(w * 0.07)
     top = int(h * (0.26 if vertical else 0.22))
-    bottom = int(h * (0.58 if vertical else 0.84))  # leaves room for captions
+    bottom = int(h * (0.58 if vertical else 0.76))  # leaves room for captions
     title_f = _font(int(w * (0.075 if vertical else 0.052)))
     lab_f = _font(int(w * (0.04 if vertical else 0.026)))
     val_f = _font(int(w * (0.045 if vertical else 0.03)))

@@ -480,7 +480,7 @@ def pick_background(scene, idx, w, h, pool, allow_new=True, seed=0):
             return Image.open(path).convert("RGB"), "ai background"
     if pool:
         return Image.open(pool[(idx * 5) % len(pool)]).convert("RGB"), "reused background"
-    return scene_mod.drawn_background(scene_mod.theme_for(desc + " " + scene["narration"]), w, h, seed), \
+    return scene_mod.drawn_background(scene_mod.theme_for(desc, fallback_seed=seed), w, h, seed), \
         "drawn background"
 
 
