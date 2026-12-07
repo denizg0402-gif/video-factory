@@ -110,10 +110,12 @@ def find_stats(words, min_gap=6.0, start_after=3.0):
     return sorted(picked)
 
 
-def stat_style(play_x, play_y, size):
+def stat_style(play_x, play_y, size, align=8):
+    """align 8 = top centre (Shorts), 4 = middle left (long videos: the character stands on the right)."""
     font = big_font_name()
+    margin_v = int(play_y * 0.12) if align in (7, 8, 9) else 0
     return (f"Style: Stat,{font},{size},&H0000D7FF,&H000000FF,&H00000000,&H96000000,"
-            f"{big_bold()},0,0,0,100,100,1,0,1,{max(4, size // 14)},{max(2, size // 30)},8,40,40,{int(play_y * 0.12)},1")
+            f"{big_bold()},0,0,0,100,100,1,0,1,{max(4, size // 14)},{max(2, size // 30)},{align},50,50,{margin_v},1")
 
 
 def stat_events(stats, dur=1.9):
@@ -171,13 +173,23 @@ def _chord(freqs, sec):
     return sig / len(freqs) / 2
 
 
-def make_bed(path, seconds):
+def make_bed(path, seconds, mood="neutral"):
     """Soft ambient pad that NEVER fades to silence: chords overlap with long crossfades.
-    (The old version faded every chord to zero, which sounded like the audio cutting out.)"""
-    root = random.choice([98.0, 110.0, 123.47, 87.31, 103.83, 116.54])
-    prog = random.choice([[1, 8 / 5, 6 / 5, 9 / 5], [1, 4 / 3, 8 / 5, 3 / 2], [1, 6 / 5, 4 / 3, 3 / 2]])
+    (The old version faded every chord to zero, which sounded like the audio cutting out.)
+    mood: 'dark' (collapse stories), 'uplift' (rise/comeback) or 'neutral'."""
     minor = [1, 6 / 5, 3 / 2, 2]
     major = [1, 5 / 4, 3 / 2, 2]
+    if mood == "dark":
+        root = random.choice([87.31, 92.5, 98.0])
+        prog = random.choice([[1, 6 / 5, 4 / 3, 6 / 5], [1, 8 / 5, 4 / 3, 15 / 16 * 2 / 2]])
+        major = minor
+    elif mood == "uplift":
+        root = random.choice([110.0, 123.47, 130.81])
+        prog = random.choice([[1, 3 / 2, 5 / 3, 4 / 3], [1, 4 / 3, 3 / 2, 4 / 3]])
+        minor = major
+    else:
+        root = random.choice([98.0, 110.0, 123.47, 87.31, 103.83, 116.54])
+        prog = random.choice([[1, 8 / 5, 6 / 5, 9 / 5], [1, 4 / 3, 8 / 5, 3 / 2], [1, 6 / 5, 4 / 3, 3 / 2]])
     step, xf = 10.0, 4.0
     total = int((seconds + 2) * SR)
     out = np.zeros(total, dtype=np.float32)
@@ -203,15 +215,24 @@ def make_bed(path, seconds):
     write_wav(path, np.stack([out, np.roll(out, 300)], axis=1))
 
 
-def music_input(work, seconds):
+def mood_for(angle):
+    a = (angle or "").upper()
+    if any(k in a for k in ("COLLAPSE", "MISTAKE", "RIVALRY")):
+        return "dark"
+    if any(k in a for k in ("RISE", "COMEBACK", "FUTURE", "NUMBERS")):
+        return "uplift"
+    return "neutral"
+
+
+def music_input(work, seconds, mood="neutral"):
     tracks = sorted(glob.glob(os.path.join(ROOT, "music", "*.mp3")))
     if tracks:
         t = random.choice(tracks)
         print("Music: custom track", os.path.basename(t))
         return t
     bed = os.path.join(work, "bed.wav")
-    make_bed(bed, seconds)
-    print("Music: generated ambient pad")
+    make_bed(bed, seconds, mood)
+    print("Music: generated ambient pad,", mood)
     return bed
 
 

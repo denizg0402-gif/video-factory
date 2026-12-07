@@ -13,27 +13,25 @@ from PIL import Image, ImageDraw, ImageFont
 import fx
 
 # ---------------------------------------------------------------- cartoon style
-# One fixed style for every image, so all scenes and thumbnails look like the same show.
-STYLE = ("2D cartoon illustration, flat colors with soft cel shading, thick clean black outlines, "
-         "simple characters with big round white heads, small dot eyes, expressive eyebrows and mouths, "
-         "chunky simple bodies, detailed painted background, warm cinematic lighting, high contrast, "
-         "storybook animation still")
-NEGATIVE = "no text, no letters, no words, no logos, no watermark, no photo, no realistic people"
+# One fixed style for every background, so all scenes look like the same show. Characters are NOT
+# drawn by the AI: they are code-drawn puppets (rig.py) placed on top, so they never change look.
+STYLE = ("2D cartoon background illustration for an animated show, flat colors with soft cel shading, "
+         "thick clean outlines, simple shapes, warm cinematic lighting, high contrast, detailed but uncluttered")
+NEGATIVE = ("empty scene, no people, no characters, no faces, no text, no letters, no logos, no watermark, "
+            "not a photo")
 
 
 def scene_prompt(desc, character="", vertical=False):
-    comp = ("vertical composition, main subject centered and large" if vertical
-            else "wide composition, main subject on the right third")
-    parts = [STYLE, f"Scene: {desc.strip().rstrip('.')}"]
-    if character:
-        parts.append(f"Main character (if present): {character.strip().rstrip('.')}")
-    parts += [comp, NEGATIVE]
-    return ". ".join(parts)[:900]
+    """Prompt for an EMPTY cartoon background (the puppet characters are added by code).
+    `character` is accepted for backwards compatibility and ignored."""
+    comp = ("vertical composition, open space in the lower middle for characters" if vertical
+            else "wide composition, open floor space in the lower right for characters")
+    return ". ".join([STYLE, f"Place: {desc.strip().rstrip('.')}", comp, NEGATIVE])[:900]
 
 
 # ---------------------------------------------------------------- AI images with a budget
-# Cloudflare's free plan allows roughly 30 images per day (resets 03:00 Turkey time).
-BUDGET = int(os.environ.get("AI_IMAGE_BUDGET", "30"))
+# Cloudflare's free plan allows roughly 40-55 images per day at 4 steps (resets 03:00 Turkey time).
+BUDGET = int(os.environ.get("AI_IMAGE_BUDGET", "40"))
 CF_PREFERRED = ["@cf/black-forest-labs/flux-1-schnell", "@cf/leonardo/lucid-origin", "@cf/leonardo/phoenix-1.0",
                 "@cf/black-forest-labs/flux-2-klein", "@cf/stabilityai/stable-diffusion-xl-base-1.0"]
 HF_MODELS = ["black-forest-labs/FLUX.1-schnell", "stabilityai/stable-diffusion-xl-base-1.0"]

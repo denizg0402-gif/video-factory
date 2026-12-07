@@ -1,0 +1,241 @@
+"""Animated scene renderer: background (AI image or drawn in code) + talking puppet characters,
+camera framings that change every few seconds, zoom punches, shakes and flashes."""
+import math
+import random
+import subprocess
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import rig
+
+FPS = 30
+SHAKE_WORDS = ("crash", "collapse", "bankrupt", "fail", "disaster", "lost", "plunge", "fired", "scandal",
+               "panic", "dead", "destroy", "sank", "sunk", "broke", "shut", "fell", "fall", "ruin")
+
+
+# ---------------------------------------------------------------- backgrounds drawn in code (no AI needed)
+def _grad(w, h, top, bottom):
+    t = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    a, b = np.array(top, np.float32), np.array(bottom, np.float32)
+    arr = (a * (1 - t) + b * t).repeat(w, axis=1)
+    return Image.fromarray(arr.astype(np.uint8), "RGB")
+
+
+def drawn_background(theme, w, h, seed=0):
+    rnd = random.Random(seed)
+    if theme == "city":
+        img = _grad(w, h, (255, 170, 110), (120, 80, 140))
+        d = ImageDraw.Draw(img)
+        d.ellipse((w * 0.62, h * 0.12, w * 0.78, h * 0.12 + w * 0.16), fill=(255, 225, 150))
+        for layer, col in enumerate([(90, 60, 110), (60, 40, 80)]):
+            x = -20
+            while x < w:
+                bw = rnd.randint(int(w * 0.05), int(w * 0.11))
+                bh = rnd.randint(int(h * (0.25 + 0.1 * layer)), int(h * (0.55 + 0.1 * layer)))
+                d.rectangle((x, h * 0.88 - bh, x + bw, h), fill=col, outline=(30, 20, 40), width=4)
+                for wy in range(int(h * 0.88 - bh + 20), int(h * 0.85), 34):
+                    for wx in range(x + 10, x + bw - 14, 24):
+                        if rnd.random() < 0.45:
+                            d.rectangle((wx, wy, wx + 10, wy + 14), fill=(255, 214, 120))
+                x += bw + rnd.randint(4, 18)
+        d.rectangle((0, h * 0.88, w, h), fill=(70, 60, 70))
+    elif theme == "office":
+        img = _grad(w, h, (236, 214, 178), (214, 186, 146))
+        d = ImageDraw.Draw(img)
+        wx0, wy0, wx1, wy1 = w * 0.08, h * 0.12, w * 0.46, h * 0.58
+        d.rectangle((wx0, wy0, wx1, wy1), fill=(140, 200, 235), outline=(60, 45, 40), width=10)
+        x = wx0 + 6
+        while x < wx1 - 10:
+            bw = rnd.randint(30, 70)
+            d.rectangle((x, wy1 - rnd.randint(60, int((wy1 - wy0) * 0.8)), min(x + bw, wx1 - 6), wy1 - 5),
+                        fill=(90, 120, 150))
+            x += bw + 6
+        d.line(((wx0 + wx1) / 2, wy0, (wx0 + wx1) / 2, wy1), fill=(60, 45, 40), width=8)
+        d.rectangle((w * 0.62, h * 0.18, w * 0.84, h * 0.42), fill=(255, 250, 240), outline=(60, 45, 40), width=8)
+        pts = [(w * 0.64, h * 0.38), (w * 0.69, h * 0.33), (w * 0.73, h * 0.35), (w * 0.78, h * 0.26),
+               (w * 0.82, h * 0.22)]
+        d.line(pts, fill=(220, 70, 50), width=8)
+        d.rectangle((0, h * 0.78, w, h), fill=(120, 80, 55))
+        d.rectangle((0, h * 0.78, w, h * 0.8), fill=(90, 60, 40))
+    elif theme == "stage":
+        img = _grad(w, h, (40, 30, 60), (15, 10, 25))
+        d = ImageDraw.Draw(img)
+        for k in range(14):
+            a = -math.pi / 2 + (k - 7) * 0.22
+            d.polygon([(w / 2, h * 0.05), (w / 2 + math.cos(a - 0.06) * w, h * 0.05 + math.sin(a - 0.06) * w * -1),
+                       (w / 2 + math.cos(a + 0.06) * w, h * 0.05 + math.sin(a + 0.06) * w * -1)],
+                      fill=(70, 50, 100) if k % 2 else (55, 40, 85))
+        d.ellipse((w * 0.2, h * 0.72, w * 0.8, h * 1.05), fill=(255, 230, 160))
+        img = img.filter(ImageFilter.GaussianBlur(2))
+    elif theme == "money":
+        img = _grad(w, h, (40, 90, 70), (20, 50, 40))
+        d = ImageDraw.Draw(img)
+        for _ in range(26):
+            x, y = rnd.randint(0, w), rnd.randint(0, h)
+            sz = rnd.randint(int(h * 0.05), int(h * 0.1))
+            d.rounded_rectangle((x, y, x + sz * 2, y + sz), radius=8, fill=(120, 190, 120), outline=(30, 70, 40),
+                                width=4)
+            d.ellipse((x + sz * 0.7, y + sz * 0.2, x + sz * 1.3, y + sz * 0.8), outline=(30, 70, 40), width=4)
+        d.rectangle((0, h * 0.85, w, h), fill=(30, 60, 45))
+    else:  # warm studio with rays
+        img = _grad(w, h, (255, 196, 120), (232, 120, 80))
+        d = ImageDraw.Draw(img)
+        cx, cy = w * 0.5, h * 0.45
+        for k in range(18):
+            a0 = k * 2 * math.pi / 18
+            d.polygon([(cx, cy), (cx + math.cos(a0) * w, cy + math.sin(a0) * w),
+                       (cx + math.cos(a0 + 0.17) * w, cy + math.sin(a0 + 0.17) * w)], fill=(255, 210, 140))
+        d.rectangle((0, h * 0.84, w, h), fill=(170, 90, 60))
+    return img
+
+
+def theme_for(text):
+    t = (text or "").lower()
+    for theme, words in (("office", ("office", "boardroom", "meeting", "desk", "ceo", "board", "headquarters")),
+                         ("money", ("money", "cash", "bank", "dollar", "profit", "revenue", "stock", "invest",
+                                    "billion", "million")),
+                         ("city", ("city", "street", "store", "shop", "world", "global", "country", "town")),
+                         ("stage", ("launch", "stage", "event", "keynote", "announce", "crowd"))):
+        if any(wd in t for wd in words):
+            return theme
+    return "studio"
+
+
+# ---------------------------------------------------------------- shot planning
+def plan_shots(sec, shot_len, has_char, rnd, first_wide=False):
+    """Splits a scene into shots with different framings (a new 'camera angle' every few seconds)."""
+    n = max(1, int(round(sec / shot_len)))
+    frames = ["wide", "medium", "close"] if has_char else ["wide", "left", "right"]
+    shots, last = [], None
+    for k in range(n):
+        opts = [f for f in frames if f != last]
+        f = "wide" if k == 0 and (first_wide or rnd.random() < 0.5) else rnd.choice(opts)
+        shots.append((k * sec / n, (k + 1) * sec / n, f))
+        last = f
+    return shots
+
+
+def _camera(framing, w, h, char_box, p):
+    """Returns (zoom, centre_x, centre_y) in world pixels; p = 0..1 progress inside the shot."""
+    cx0, cy_head, cy_body = char_box
+    drift = 1 + 0.05 * p
+    if framing == "medium" and cx0 is not None:
+        return 1.35 * drift, cx0, cy_body
+    if framing == "close" and cx0 is not None:
+        return 1.85 * drift, cx0, cy_head + h * 0.02
+    if framing == "left":
+        return 1.25 * drift, w * (0.42 - 0.04 * p), h * 0.5
+    if framing == "right":
+        return 1.25 * drift, w * (0.58 + 0.04 * p), h * 0.5
+    return 1.05 * drift, w * 0.5 + w * 0.02 * (p - 0.5), h * 0.5
+
+
+# ---------------------------------------------------------------- rendering
+def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
+                 punch_times=(), shake_times=(), flash_at_start=False, crf=21):
+    """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks}.
+    voice: mono float samples of this scene's narration (drives the mouth)."""
+    rnd = random.Random(seed)
+    frames = max(2, int(round(sec * FPS)))
+    world = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
+    mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
+    shots = plan_shots(sec, shot_len, bool(cast), rnd, first_wide=flash_at_start)
+    vertical = h > w
+    # character placement in world pixels
+    placed = []
+    for c in cast:
+        size = h * (0.58 if vertical else 0.92)
+        feet_y = h * (0.88 if vertical else 1.0)
+        placed.append((c, c.get("x", 0.68 if not vertical else 0.5) * w, feet_y, size))
+    main = placed[0] if placed else None
+    char_box = ((main[1], main[2] - main[3] * 0.667, main[2] - main[3] * 0.45) if main else (None, None, None))
+    proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                             "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-frames:v", str(frames),
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
+                             str(out)], stdin=subprocess.PIPE)
+    try:
+        for fi in range(frames):
+            t = fi / FPS
+            s_idx = next((k for k, s in enumerate(shots) if s[0] <= t < s[1]), len(shots) - 1)
+            s0, s1, framing = shots[s_idx]
+            p = (t - s0) / max(0.01, s1 - s0)
+            z, cx, cy = _camera(framing, w, h, char_box, p)
+            for pt in punch_times:  # quick zoom punch on big numbers
+                dt = t - pt
+                if 0 <= dt < 0.45:
+                    z *= 1 + 0.12 * math.sin(math.pi * min(1, dt / 0.45)) * (1 - dt / 0.6)
+            ox = oy = 0.0
+            for st in shake_times:  # camera shake on dramatic words
+                dt = t - st
+                if 0 <= dt < 0.5:
+                    amp = 14 * (1 - dt / 0.5)
+                    ox += amp * math.sin(dt * 90)
+                    oy += amp * math.cos(dt * 77)
+            vw, vh = w / z, h / z
+            x0 = min(max(0, cx - vw / 2 + ox / z), w - vw)
+            y0 = min(max(0, cy - vh / 2 + oy / z), h - vh)
+            frame = world.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((w, h), Image.BILINEAR)
+            for k, (c, wx, wy, size) in enumerate(placed):
+                pup = c["puppet"]
+                talking = c.get("talks", k == 0)
+                m = mouths[fi] if talking else 0
+                phase = (t * (1.6 if talking and m else 0.5) + k * 0.37) % 1.0
+                spr = pup.sprite(c["emotion"], c["pose"], m, pup.blink_at(t), phase)
+                scale = z * size / spr.size[1]
+                sw, sh = max(1, int(spr.size[0] * scale)), max(1, int(spr.size[1] * scale))
+                sx = int((wx - x0) * z - sw / 2)
+                sy = int((wy - y0) * z - sh)
+                if sx > w or sy > h or sx + sw < 0 or sy + sh < 0:
+                    continue
+                spr2 = spr.resize((sw, sh), Image.BILINEAR) if (sw, sh) != spr.size else spr
+                frame.paste(spr2, (sx, sy), spr2)
+            if flash_at_start and fi < 2:
+                frame = Image.blend(frame, Image.new("RGB", (w, h), (255, 255, 255)), 0.7 if fi == 0 else 0.35)
+            proc.stdin.write(frame.tobytes())
+    finally:
+        proc.stdin.close()
+        if proc.wait() != 0:
+            raise SystemExit("scene render failed")
+
+
+# ---------------------------------------------------------------- one call per scene (used by both pipelines)
+def scene_effect_times(words):
+    """Zoom punches on big numbers, shakes on dramatic words (scene-relative seconds)."""
+    import fx
+    punches = [t for t, _ in fx.find_stats(words, min_gap=2.5, start_after=0.3)]
+    shakes, last = [], -9.0
+    for tok, s, _e in words:
+        low = tok.lower().strip(".,!?;:\"'")
+        if any(low.startswith(k) for k in SHAKE_WORDS) and s - last > 2.5:
+            shakes.append(s)
+            last = s
+    return punches[:3], shakes[:2]
+
+
+def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, flash=False):
+    """scene: dict with emotion/show_character/rival; cast: {'main': Puppet, 'rival': Puppet|None};
+    bg: PIL image for this scene."""
+    import fx
+    rnd = random.Random(seed)
+    emotion = rig.clean_emotion(scene.get("emotion"))
+    members = []
+    vertical = h > w
+    if scene.get("show_character", True):
+        members.append({"puppet": cast["main"], "emotion": emotion, "pose": rig.pick_pose(emotion, rnd),
+                        "x": 0.5 if vertical else 0.68, "talks": True})
+        if scene.get("rival") and cast.get("rival") is not None:
+            remo = {"happy": "smug", "excited": "smug", "smug": "happy", "shocked": "smug", "sad": "smug",
+                    "worried": "smug", "angry": "angry"}.get(emotion, "neutral")
+            members.append({"puppet": cast["rival"], "emotion": remo, "pose": rig.pick_pose(remo, rnd),
+                            "x": 0.24 if not vertical else 0.24, "talks": False})
+            if vertical:
+                members[0]["x"] = 0.72
+    samples = None
+    if voice_wav:
+        data, sr = fx.read_wav(voice_wav)
+        samples = data[:, 0]
+    punches, shakes = scene_effect_times(words)
+    render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
+                 punch_times=punches, shake_times=shakes, flash_at_start=flash)
+    return punches, shakes

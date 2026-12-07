@@ -16,8 +16,11 @@ import time
 
 import edge_tts
 import requests
+from PIL import Image
 
 import fx
+import rig
+import scene as scene_mod
 import visuals
 
 ROOT = pathlib.Path(__file__).parent.resolve()
@@ -60,6 +63,10 @@ def clean_scene(s):
     s["narration"] = norm_text(s.get("narration")).strip()
     s["search"] = norm_text(s.get("search")).strip() or random.choice(FALLBACK_QUERIES)
     s["image_prompt"] = norm_text(s.get("image_prompt")).strip()
+    s["background"] = norm_text(s.get("background")).strip() or s["image_prompt"]
+    s["emotion"] = norm_text(s.get("emotion")).strip().lower()
+    s["show_character"] = s.get("show_character") is not False
+    s["rival"] = bool(s.get("rival"))
     s["chart"] = visuals.clean_chart(s.get("chart"))
     return bool(s["narration"])
 
@@ -226,18 +233,23 @@ def build_prompt(used, angle):
         + json.dumps(used[-60:]) + "\n"
         "Rules:\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
-        "If unsure, say 'around' or leave the detail out.\n"
+        "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
         "- Total narration 120-150 words, 7-9 scenes, conversational English, short punchy sentences, "
         "told like a story with a clear turning point.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
         "Include at least 2 concrete numbers or years. The last scene asks viewers a question.\n"
-        "- character: one short visual description of the recurring cartoon main character (an archetype such "
-        "as 'the founder', NOT a real person's likeness), e.g. 'a man with a round white head, thick black "
-        "mustache, green fedora and blue suit'.\n"
+        "- cast: the main cartoon character (an archetype like 'the founder' or 'the CEO', NOT a real person's "
+        "likeness) and optionally a rival. Each look uses ONLY these options: hat one of none|fedora|cap|top|"
+        "hardhat|beanie, hair one of none|spiky|side|bun, mustache true/false, beard true/false, glasses "
+        "true/false, suit_color and hat_color as hex like '#2f5fb3'. Pick a look that fits the story's era/industry.\n"
         "- For each scene:\n"
-        "  * 'image_prompt': one sentence describing a cartoon scene that literally shows what the narration "
-        "says (who is there, what they do, their emotion, the place, props). No text, no logos, no real people.\n"
-        "  * 'search': 2-3 words naming a concrete filmable thing (backup stock footage), no brand names.\n"
+        "  * 'emotion' of the main character: one of neutral|happy|excited|shocked|worried|angry|sad|smug|thinking. "
+        "Vary it with the story beats.\n"
+        "  * 'background': one sentence describing the PLACE only (no people), e.g. 'a cozy 1970s coffee shop "
+        "with sacks of beans', 'a glass skyscraper boardroom at night'.\n"
+        "  * 'show_character': false only for scenes that should show just the place; 'rival': true when the "
+        "rival should appear next to the main character.\n"
+        "  * 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
         "- Optionally ONE scene may have a 'chart' if the story has well-known numbers over time: "
         "{\"type\": \"line\" or \"bar\", \"title\": \"short title\", \"prefix\": \"$ or empty\", "
         "\"suffix\": \"B, M, % or empty\", \"points\": [[\"label\", number], ...3-6 points]}. "
@@ -246,9 +258,11 @@ def build_prompt(used, angle):
         "- hook_text: 2-5 words ALL CAPS shown on screen during the first 3 seconds (e.g. 'THE $1 BILLION MISTAKE').\n"
         "- verify: every number, date and claim in the script (including chart numbers).\n"
         "Return ONLY JSON in this shape:\n"
-        '{"topic": "...", "title": "...", "hook_text": "...", "character": "...", "description": "2 sentences", '
-        '"tags": ["..."], "scenes": [{"narration": "...", "image_prompt": "...", "search": "...", "chart": null}], '
-        '"verify": ["..."]}'
+        '{"topic": "...", "title": "...", "hook_text": "...", "description": "2 sentences", "tags": ["..."], '
+        '"cast": {"main": {"hat": "fedora", "hair": "none", "mustache": true, "beard": false, "glasses": false, '
+        '"suit_color": "#2f5fb3", "hat_color": "#4f6b3a"}, "rival": null}, '
+        '"scenes": [{"narration": "...", "emotion": "...", "background": "...", "show_character": true, '
+        '"rival": false, "search": "...", "chart": null}], "verify": ["..."]}'
     )
 
 
@@ -260,8 +274,11 @@ def generate_script(used):
         for fn in (call_groq, call_gemini, call_openrouter):
             try:
                 data = parse_json(fn(prompt))
-                for k in ("title", "topic", "description", "hook_text", "character"):
+                for k in ("title", "topic", "description", "hook_text"):
                     data[k] = norm_text(data.get(k)).strip()
+                cast = data.get("cast") if isinstance(data.get("cast"), dict) else {}
+                data["cast"] = {"main": cast.get("main") if isinstance(cast.get("main"), dict) else {},
+                                "rival": cast.get("rival") if isinstance(cast.get("rival"), dict) else None}
                 data["angle"] = angle
                 scenes = [x for x in data.get("scenes", []) if clean_scene(x)]
                 data["scenes"] = scenes
@@ -404,7 +421,7 @@ def write_ass(words, path, hook_text="", skip=()):
         "BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,"
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
         "Style: Default,DejaVu Sans,86,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,560,1\n"
-        f"Style: Hook,{fx.big_font_name()},172,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,300,1\n"
+        f"Style: Hook,{fx.big_font_name()},172,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,150,1\n"
         + fx.stat_style(1080, 1920, 210) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks, cur = [], []
@@ -438,51 +455,43 @@ def write_ass(words, path, hook_text="", skip=()):
     return stats
 
 
+def write_meta(kind, title, description, tags, thumbnail):
+    """Machine-readable upload data (used by upload.py and handy for any assistant)."""
+    (OUT / "meta.json").write_text(json.dumps({
+        "kind": kind, "title": title[:100], "description": description[:4900],
+        "tags": [t for t in tags if t][:15], "thumbnail": thumbnail,
+        "video": "short.mp4" if kind == "short" else "long.mp4"}, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Main
 CARTOON_GRADE = "eq=saturation=1.08:contrast=1.04"
 
 
-def render_scene_visual(scene, i, length, character, imgs, used_ids, w=1080, h=1920):
-    """Returns list of video part paths covering `length` seconds. Order of preference:
-    chart -> new cartoon image -> reuse an earlier cartoon image -> stock footage."""
-    parts = []
-    n = 2 if length > 5.2 else 1
-    sub = length / n
-    if scene.get("chart"):
-        out = WORK / f"scene_{i}_chart.mp4"
-        visuals.chart_segment(scene["chart"], length, out, w, h)
-        return [out], "chart"
-    img = None
-    if visuals.available():
-        data = visuals.ai_image(visuals.scene_prompt(scene.get("image_prompt") or scene["narration"],
-                                                     character, vertical=h > w), w=768, h=1344)
+def pick_background(scene, idx, w, h, pool, allow_new=True, seed=0):
+    """Background for a scene: new AI cartoon background -> reuse an earlier one -> drawn in code.
+    Returns (PIL image, kind)."""
+    desc = scene.get("background") or scene.get("image_prompt") or scene["narration"]
+    if allow_new and visuals.available():
+        data = visuals.ai_image(visuals.scene_prompt(desc, vertical=h > w), w=w if w < h else 1280,
+                                h=h if w < h else 720)
         if data:
-            img = visuals.save_image(data, WORK / f"img_{i}.jpg", w, h)
-            imgs.append(img)
-    kind = "cartoon"
-    if not img and len(imgs) >= 3:
-        img, kind = imgs[(i * 7) % len(imgs)], "cartoon (reused)"
-    if img:
-        motions = random.sample(visuals.MOTIONS, n)
-        for j in range(n):
-            out = WORK / f"scene_{i}_{j}.mp4"
-            crop = None if j == 0 else random.choice(visuals.ANGLES[1:])
-            visuals.motion_segment(img, sub, out, w, h, motions[j], CARTOON_GRADE, crop)
-            parts.append(out)
-        return parts, kind
-    for j, (clip, cdur) in enumerate(get_clips(scene["search"], n, used_ids, i)):
-        start = random.uniform(0, cdur - sub - 0.1) if cdur > sub + 0.2 else 0
-        vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,fps=30,"
-              + random.choice(GRADES))
-        out = WORK / f"scene_{i}_{j}.mp4"
-        cmd = ["ffmpeg", "-y"]
-        if cdur < sub + 0.2:
-            cmd += ["-stream_loop", "-1"]
-        cmd += ["-ss", f"{start:.2f}", "-i", str(clip), "-t", f"{sub:.3f}", "-vf", vf, "-an",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", str(out)]
-        run(cmd)
-        parts.append(out)
-    return parts, "stock"
+            path = visuals.save_image(data, WORK / f"bg_{idx}.jpg", w, h)
+            pool.append(path)
+            return Image.open(path).convert("RGB"), "ai background"
+    if pool:
+        return Image.open(pool[(idx * 5) % len(pool)]).convert("RGB"), "reused background"
+    return scene_mod.drawn_background(scene_mod.theme_for(desc + " " + scene["narration"]), w, h, seed), \
+        "drawn background"
+
+
+def make_cast(data, h):
+    looks = data.get("cast") or {}
+    seed = sum(map(ord, data.get("topic", "x")))
+    main_look = rig.clean_look(looks.get("main"), seed)
+    cast = {"main": rig.Puppet(main_look, int(h * 0.9), seed)}
+    cast["rival"] = (rig.Puppet(rig.clean_look(looks["rival"], seed + 1), int(h * 0.9), seed + 1, facing=-1)
+                     if looks.get("rival") else None)
+    return cast
 
 
 def main():
@@ -493,17 +502,26 @@ def main():
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     data = generate_script(used)
     voice = random.choice(VOICES)
-    print("Voice:", voice, "| Character:", data.get("character") or "-")
+    print("Voice:", voice, "| Cast:", data.get("cast"))
 
-    used_ids, all_words, video_parts, audio_parts, imgs, chart_times = set(), [], [], [], [], []
+    W_, H_ = 1080, 1920
+    cast = make_cast(data, H_)
+    all_words, video_parts, audio_parts, pool, chart_times, kinds = [], [], [], [], [], {}
     offset = 0.0
     for i, scene in enumerate(data["scenes"]):
         words, length, wav = voice_scene(scene["narration"], voice, f"voice_{i}", tail=0.15)
         audio_parts.append(wav)
-        parts, kind = render_scene_visual(scene, i, length, data.get("character", ""), imgs, used_ids)
-        video_parts += parts
-        if kind == "chart":
+        out = WORK / f"scene_{i}.mp4"
+        if scene.get("chart"):
+            visuals.chart_segment(scene["chart"], length, out, W_, H_)
             chart_times.append((offset, offset + length))
+            kind = "chart"
+        else:
+            bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=i)
+            scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg, shot_len=2.6,
+                                  seed=i, flash=(i == 0))
+        video_parts.append(out)
+        kinds[kind] = kinds.get(kind, 0) + 1
         all_words += [(w, s + offset, e + offset) for (w, s, e) in words]
         offset += length
         print(f"Scene {i + 1}/{len(data['scenes'])} done ({length:.1f}s, {kind})")
@@ -518,7 +536,7 @@ def main():
     stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""), chart_times)
     events = [(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times] + [(t, "pop") for t, _ in stats]
     fx.sfx_track(events, offset, WORK / "sfx.wav")
-    music = fx.music_input(str(WORK), offset)
+    music = fx.music_input(str(WORK), offset, fx.mood_for(data.get("angle")))
     final = OUT / "short.mp4"
     fc = f"[0:v]{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
@@ -531,10 +549,12 @@ def main():
     info = (f"TITLE:\n{data['title'][:95]}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"
             f"#Shorts #business #brandstory\n\nTAGS:\n{', '.join(tags)}\n\n"
             f"STORY ANGLE: {data.get('angle', '')}\n"
-            f"AI IMAGES USED: {visuals._state['used']}\n\n"
+            f"AI IMAGES USED: {visuals._state['used']} | SCENES: {kinds}\n\n"
             "CHECK BEFORE UPLOAD (verify these facts online):\n"
             + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
+    write_meta("short", data["title"][:95],
+               f"{data.get('description', '')}\n\n#Shorts #business #brandstory", tags, None)
 
     used.append(data.get("topic") or data["title"])
     HIST.write_text(json.dumps(used, indent=1))

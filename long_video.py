@@ -7,7 +7,6 @@ Output in output/: long.mp4, thumbnail_a.jpg, thumbnail_b.jpg, upload_info.txt
 """
 import io
 import json
-import math
 import os
 import random
 import re
@@ -15,17 +14,19 @@ import shutil
 import time
 
 import requests
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 import fx
 import visuals
+import rig
+import scene as scene_mod
 from main import (ANGLES, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ass_time,
-                  call_gemini, call_groq, call_openrouter, clean_scene, norm_text, parse_json, run,
-                  voice_scene)
+                  call_gemini, call_groq, call_openrouter, clean_scene, make_cast, norm_text, parse_json,
+                  pick_background, run, voice_scene, write_meta)
 
 W, H = 1280, 720
 N_CHAPTERS = 8
-SEG = 6.5  # seconds per visual segment (a visual change every ~6.5s keeps attention)
+SEG = 4.5  # seconds per shot: a new camera framing every ~4.5s keeps attention
 # ---------------------------------------------------------------- LLM
 def ask(prompt, check):
     for _ in range(3):
@@ -53,7 +54,10 @@ def outline_prompt(used, angle):
         "tension, a clear turning point and a payoff. Chapter 1 opens with a hook and promises what "
         "the viewer will understand by the end.\n"
         "Rules: use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
-        "Key points must be facts you are confident about.\n"
+        "Key points must be facts you are confident about. Tell stories; never give investment advice.\n"
+        "Chapter 1 is a COLD OPEN: start at the most dramatic moment of the story, then promise the payoff. "
+        "Every chapter ends with an open question that the next chapter answers (a re-hook every ~70 seconds). "
+        "Chapters 3 and 6 end on a natural pause (good mid-roll ad spots).\n"
         "TITLES: write 5 options (max 65 characters). Each must contain the brand name. Use different "
         "formulas: a dramatic number, a question, 'How X built/lost Y', a contrarian claim, a mystery. "
         "Honest: the video must deliver on it. best_title = index (0-4) of the most clickable one; "
@@ -64,21 +68,23 @@ def outline_prompt(used, angle):
         "- thumb_texts: 2 options, each 1-3 words ALL CAPS, emotional (e.g. 'HOW?!', 'TOTAL COLLAPSE', "
         "'THE COMEBACK'). The brand name may be used. Do not just repeat the title.\n"
         "- thumb_badge: 1-2 words ALL CAPS label such as THE FALL, THE RISE, TRUE STORY.\n"
-        "- thumb_prompt and thumb_prompt_b: two DIFFERENT sentences for CARTOON images. Each shows ONE big, "
-        "bright, instantly readable moment of the story with the main character showing a strong emotion "
-        "(shocked, panicking, triumphant) and one iconic prop (a giant coffee cup on fire, a shattering phone, "
-        "a mountain of cash collapsing). Subject large on the RIGHT half, simple dark background on the left. "
-        "No text, no logos, no real people.\n"
-        "- character: one short visual description of the recurring cartoon main character (an archetype such "
-        "as 'the founder' or 'the CEO', NOT a real person's likeness), e.g. 'a man with a round white head, "
-        "thick black mustache, green fedora and blue suit'.\n"
-        "- thumb_query: 2-3 concrete words for a stock photo search.\n"
+        "- thumb_prompt and thumb_prompt_b: two DIFFERENT sentences describing a dramatic cartoon BACKGROUND "
+        "(no people) with one iconic prop of the story, e.g. 'a giant coffee cup on fire in a dark city', "
+        "'a shattered smartphone on a stage under a spotlight', 'a mountain of cash collapsing'. Prop on the "
+        "right half, dark simple left half. No text, no logos.\n"
+        "- cast: the main cartoon character (an archetype like 'the founder' or 'the CEO', NOT a real person's "
+        "likeness) and optionally a rival (for rivalry stories). Each look uses ONLY these options: hat one of "
+        "none|fedora|cap|top|hardhat|beanie, hair one of none|spiky|side|bun, mustache true/false, beard true/false, "
+        "glasses true/false, suit_color and hat_color as hex like '#2f5fb3'. Fit the era and industry.\n"
+        "- thumb_emotion: the main character's emotion on the thumbnail: shocked|excited|worried|smug|angry.\n"
         "pinned_comment = one engaging question for viewers.\n"
         "verify = every number and claim used in titles, description and thumbnail.\n"
         "Return ONLY JSON: {\"topic\": \"...\", \"brand\": \"brand name\", \"titles\": [\"5 titles\"], "
         "\"best_title\": 0, \"description\": \"3 sentences, first one is a hook\", \"tags\": [\"10 tags\"], "
         "\"thumb_number\": \"...\", \"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", "
-        "\"thumb_prompt\": \"...\", \"thumb_prompt_b\": \"...\", \"thumb_query\": \"...\", \"character\": \"...\", "
+        "\"thumb_prompt\": \"...\", \"thumb_prompt_b\": \"...\", \"thumb_query\": \"...\", \"thumb_emotion\": \"shocked\", "
+        "\"cast\": {\"main\": {\"hat\": \"fedora\", \"hair\": \"none\", \"mustache\": true, \"beard\": false, "
+        "\"glasses\": false, \"suit_color\": \"#2f5fb3\", \"hat_color\": \"#4f6b3a\"}, \"rival\": null}, "
         "\"pinned_comment\": \"...\", \"verify\": [\"...\"], "
         "\"chapters\": [{\"title\": \"...\", \"key_points\": [\"3-4 short facts\"]}]}"
     )
@@ -105,19 +111,21 @@ def chapter_prompt(o, i, titles):
         "English meant to be spoken aloud, short punchy sentences, no stage directions. Use only the key "
         "points and other facts you are certain about. Never invent numbers or quotes.\n"
         "Each scene gets:\n"
-        "- 'image_prompt': one vivid sentence describing a CARTOON scene that literally shows what the narration "
-        "says: who is there, what they are doing, their emotion, the place and era, key props. If the main "
-        f"character appears, call them 'the main character' (they look like: {o.get('character', 'a cartoon founder')}). "
-        "No text, no logos, no real people.\n"
-        "- 'search': 2-3 words naming a concrete filmable thing (backup stock footage), no brand names.\n"
+        "- 'emotion' of the main character: neutral|happy|excited|shocked|worried|angry|sad|smug|thinking "
+        "(follow the story beats, vary it).\n"
+        "- 'background': one sentence describing the PLACE only (no people), matching the era, e.g. 'a cramped "
+        "1980s garage workshop full of circuit boards'. Keep the same place for scenes that happen there.\n"
+        "- 'show_character': false only for scenes that should show just the place; 'rival': true when the "
+        "rival should appear too" + (" (this story has a rival)" if o.get("cast", {}).get("rival") else "") + ".\n"
+        "- 'search': 2-3 words naming a concrete filmable thing (backup), no brand names.\n"
         "- 'chart' (optional, at most ONE scene in this chapter, only when the chapter has well-known numbers "
         "over time or a comparison): {\"type\": \"line\" or \"bar\", \"title\": \"short title\", "
         "\"prefix\": \"$ or empty\", \"suffix\": \"B, M, % or empty\", \"source\": \"where the numbers come from\", "
         "\"points\": [[\"label\", number], ... 3-7 points]}. Only numbers you are sure about. The narration of "
         "that scene should talk about those numbers.\n"
         "Also give 'verify': the specific numbers, dates or claims from this chapter (including chart numbers).\n"
-        "Return ONLY JSON: {\"scenes\": [{\"narration\": \"...\", \"image_prompt\": \"...\", \"search\": \"...\", "
-        "\"chart\": null}], \"verify\": [\"...\"]}"
+        "Return ONLY JSON: {\"scenes\": [{\"narration\": \"...\", \"emotion\": \"...\", \"background\": \"...\", "
+        "\"show_character\": true, \"rival\": false, \"search\": \"...\", \"chart\": null}], \"verify\": [\"...\"]}"
     )
 
 
@@ -126,7 +134,7 @@ def ok_outline(d):
     if not isinstance(ch, list) or len(ch) < 6 or not all(isinstance(c, dict) for c in ch):
         return False
     for k in ("topic", "brand", "description", "thumb_number", "thumb_badge", "thumb_prompt",
-              "thumb_prompt_b", "thumb_query", "pinned_comment", "character"):
+              "thumb_prompt_b", "thumb_query", "pinned_comment", "thumb_emotion"):
         d[k] = norm_text(d.get(k)).strip()
     titles = d.get("titles")
     if not isinstance(titles, list):
@@ -154,6 +162,9 @@ def ok_outline(d):
         c["key_points"] = [norm_text(x) for x in kp] if isinstance(kp, list) else [norm_text(kp)]
     tags = d.get("tags", [])
     d["tags"] = [norm_text(t) for t in tags] if isinstance(tags, list) else []
+    cast = d.get("cast") if isinstance(d.get("cast"), dict) else {}
+    d["cast"] = {"main": cast.get("main") if isinstance(cast.get("main"), dict) else {},
+                 "rival": cast.get("rival") if isinstance(cast.get("rival"), dict) else None}
     v = d.get("verify", [])
     d["verify"] = [norm_text(x) for x in v if x] if isinstance(v, list) else []
     return True
@@ -272,8 +283,8 @@ def write_ass(words, chapters, path, opener="", skip=()):
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
         "Style: Default,DejaVu Sans,46,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3.5,1,2,80,80,38,1\n"
         "Style: Chap,DejaVu Sans,30,&H00FFFFFF,&H000000FF,&H00A0561F,&H00000000,-1,0,0,0,100,100,1,0,3,10,0,7,40,40,34,1\n"
-        f"Style: Open,{fx.big_font_name()},150,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,5,60,60,0,1\n"
-        + fx.stat_style(1280, 720, 130) + "\n\n"
+        f"Style: Open,{fx.big_font_name()},140,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,4,60,60,0,1\n"
+        + fx.stat_style(1280, 720, 110, align=4) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks, cur = [], []
     for w in words:
@@ -359,7 +370,7 @@ def draw_arrow(img, tip, color):
     img.alpha_composite(layer)
 
 
-def make_thumb(bg, big, small, badge, accent, arrow, path):
+def make_thumb(bg, big, small, badge, accent, arrow, path, char=None):
     img = ImageOps.fit(bg, (W, H), Image.LANCZOS, centering=(0.65, 0.45))
     img = ImageEnhance.Brightness(img).enhance(1.12)
     img = ImageEnhance.Contrast(img).enhance(1.25)
@@ -375,15 +386,27 @@ def make_thumb(bg, big, small, badge, accent, arrow, path):
     # subtle vignette
     vig = Image.new("L", (W, H), 0)
     ImageDraw.Draw(vig).rectangle((0, 0, W, H), outline=110, width=60)
-    from PIL import ImageFilter
     vig = vig.filter(ImageFilter.GaussianBlur(60))
     img = Image.composite(Image.new("RGBA", (W, H), (0, 0, 0, 255)), img, vig)
+    head = None
+    if char is not None:
+        # the channel's own puppet character, big, with a strong emotion = the 'face' that drives clicks
+        sh = int(H * 1.35)
+        spr = char.resize((int(char.size[0] * sh / char.size[1]), sh), Image.LANCZOS)
+        cx = int(W * 0.79)
+        top = int(H * 0.11 - 0.155 * sh)
+        shadow = Image.new("RGBA", spr.size, (0, 0, 0, 0))
+        shadow.paste((0, 0, 0, 170), (0, 0), spr.split()[3])
+        shadow = shadow.filter(ImageFilter.GaussianBlur(14))
+        img.paste(shadow, (cx - spr.size[0] // 2 + 14, top + 14), shadow)
+        img.paste(spr, (cx - spr.size[0] // 2, top), spr)
+        head = (cx, top + int(0.333 * sh), int(0.178 * sh))
 
     d = ImageDraw.Draw(img)
     big, small = clean_caps(big), clean_caps(small)
     y, right = 128, 0
     if big:
-        f, _ = fit_font(d, big, 780, 270, start=300)
+        f, _ = fit_font(d, big, 700 if head else 780, 270, start=300)
         w, h = draw_text(img, (30, y), big, f, accent, stroke=13, shadow=12, angle=3)
         y += h - 14
         right = max(right, 30 + w)
@@ -393,7 +416,7 @@ def make_thumb(bg, big, small, badge, accent, arrow, path):
         lines = [small] if len(small) <= 13 or len(words) == 1 else [" ".join(words[:half]), " ".join(words[half:])]
         space = max(120, H - y - 30)
         for line in lines:
-            f, _ = fit_font(d, line, 720, min(170, space // len(lines)), start=190)
+            f, _ = fit_font(d, line, 660 if head else 720, min(170, space // len(lines)), start=190)
             w, h = draw_text(img, (44, y), line, f, (255, 255, 255), stroke=11, shadow=10)
             y += h - 20
             right = max(right, 44 + w)
@@ -404,29 +427,22 @@ def make_thumb(bg, big, small, badge, accent, arrow, path):
                         outline=(255, 255, 255), width=3)
     d.text((62 - l, 45 - t), badge, font=bf, fill=(255, 255, 255))
     if arrow:
-        tip_x = min(W - 60, max(right + 290, 960))
-        if tip_x - 255 > right - 10:  # only draw when it does not cover the text
-            draw_arrow(img, (tip_x, 470), (255, 40, 40, 255))
+        if head:
+            tip = (head[0] - head[2] - 10, head[1] + head[2] // 2)
+        else:
+            tip = (min(W - 60, max(right + 290, 960)), 470)
+        if tip[0] - 255 > right - 10:  # only draw when it does not cover the text
+            draw_arrow(img, tip, (255, 40, 40, 255))
     img.convert("RGB").save(path, "JPEG", quality=92)
 
 
 def thumb_background(data, query, plain_video, name):
-    src = "AI image"
-    if not data:
-        try:
-            data = stock_photo(query)
-            src = "stock photo"
-        except Exception as e:  # noqa: BLE001
-            print("Stock photo failed:", e)
     if data:
-        bg = Image.open(io.BytesIO(data)).convert("RGB")
-    else:
-        frame = WORK / f"{name}.jpg"
-        run(["ffmpeg", "-y", "-ss", str(random.randint(30, 120)), "-i", str(plain_video), "-frames:v", "1", str(frame)])
-        bg = Image.open(frame).convert("RGB")
-        src = "video frame"
-    print(f"Thumbnail {name}: {src}")
-    return bg
+        print(f"Thumbnail {name}: AI background")
+        return Image.open(io.BytesIO(data)).convert("RGB")
+    print(f"Thumbnail {name}: drawn background")
+    return scene_mod.drawn_background(scene_mod.theme_for(query) if name == "bg_a" else "stage", W, H,
+                                      seed=7 if name == "bg_a" else 8)
 
 
 def fetch_thumb_images(o):
@@ -440,17 +456,24 @@ def fetch_thumb_images(o):
 
 
 def thumbnails(o, plain_video, ai_bgs):
-    q = o.get("thumb_query") or o["topic"]
+    q = o.get("thumb_prompt") or o.get("thumb_query") or o["topic"]
     bg_a = thumb_background(ai_bgs[0], q, plain_video, "bg_a")
     bg_b = thumb_background(ai_bgs[1] or ai_bgs[0], q, plain_video, "bg_b")
     num = o.get("thumb_number", "")
     t1, t2 = o["thumb_texts"]
     brand = o.get("brand", "")
+    look = rig.clean_look((o.get("cast") or {}).get("main"), sum(map(ord, o.get("topic", "x"))))
+    emo_a = rig.clean_emotion(o.get("thumb_emotion") or "shocked")
+    if emo_a in ("neutral", "thinking", "sad"):
+        emo_a = "shocked"
+    emo_b = {"shocked": "excited", "excited": "shocked", "worried": "smug", "smug": "worried",
+             "angry": "shocked", "happy": "shocked"}.get(emo_a, "excited")
+    char_a = rig.draw_character(look, emo_a, rig.pick_pose(emo_a), mouth=2, size=900, facing=-1)
+    char_b = rig.draw_character(look, emo_b, rig.pick_pose(emo_b), mouth=1, size=900, facing=-1)
     # A: big number + emotional words, yellow;  B: brand name + second text, red arrow
     make_thumb(bg_a, num or t1, t1 if num else brand, o["thumb_badge"], (255, 220, 0), False,
-               OUT / "thumbnail_a.jpg")
-    make_thumb(bg_b, brand or t2, t2, o["thumb_badge"], (255, 70, 50), bool(ai_bgs[1] or ai_bgs[0]),
-               OUT / "thumbnail_b.jpg")
+               OUT / "thumbnail_a.jpg", char_a)
+    make_thumb(bg_b, brand or t2, t2, o["thumb_badge"], (255, 70, 50), True, OUT / "thumbnail_b.jpg", char_b)
 
 
 # ---------------------------------------------------------------- Main
@@ -470,7 +493,7 @@ def main():
     o["angle"] = angle
     o["chapters"] = o["chapters"][:N_CHAPTERS]
     titles = [c["title"] for c in o["chapters"]]
-    print("Topic:", o["topic"], "|", o["title"], "| Character:", o.get("character") or "-")
+    print("Topic:", o["topic"], "|", o["title"], "| Cast:", o.get("cast"))
 
     chapters, verify = [], list(o.get("verify", []))
     for i in range(len(o["chapters"])):
@@ -484,66 +507,36 @@ def main():
     voice = random.choice(VOICES)
     print("Voice:", voice)
 
-    # decide which scenes get a NEW cartoon image; the rest reuse earlier ones from another angle
-    flat = [sc for scenes in chapters for sc in scenes]
-    picture_scenes = [k for k, sc in enumerate(flat) if not sc.get("chart")]
-    room = visuals.budget_left() if visuals.available() else 0
-    if len(picture_scenes) > room:
-        step = len(picture_scenes) / max(1, room)
-        new_img = {picture_scenes[int(j * step)] for j in range(room)}
-    else:
-        new_img = set(picture_scenes)
-    print(f"Scenes: {len(flat)} | charts: {len(flat) - len(picture_scenes)} | new AI images planned: {len(new_img)}")
-
-    used_ids, all_words, video_parts, audio_parts, ch_marks = set(), [], [], [], []
-    imgs, chart_times, kinds = [], [], {}
+    cast = make_cast(o, H)
+    all_words, video_parts, audio_parts, ch_marks = [], [], [], []
+    pool, chart_times, kinds, places = [], [], {}, {}
     offset, n_scene = 0.0, 0
     for ci, scenes in enumerate(chapters):
         ch_marks.append((offset, titles[ci]))
-        ch_imgs = []
+        last_bg = None
         for scene in scenes:
             words, length, wav = voice_scene(scene["narration"], voice, f"voice_{n_scene}")
             words = align_tokens(words, scene["narration"])
             audio_parts.append(wav)
-
-            n = max(1, math.ceil(length / SEG))
-            sub = length / n
-            kind = "stock"
+            part = WORK / f"part_{n_scene}.mp4"
             if scene.get("chart"):
-                part = WORK / f"part_{n_scene}_chart.mp4"
                 visuals.chart_segment(scene["chart"], length, part, W, H)
-                video_parts.append(part)
                 chart_times.append((offset, offset + length))
                 kind = "chart"
             else:
-                img = None
-                if n_scene in new_img and visuals.available():
-                    data = visuals.ai_image(visuals.scene_prompt(scene.get("image_prompt") or scene["narration"],
-                                                                 o.get("character", "")))
-                    if data:
-                        img = visuals.save_image(data, WORK / f"img_{n_scene}.jpg")
-                        imgs.append(img)
-                        ch_imgs.append(img)
-                        kind = "cartoon"
-                if not img and (ch_imgs or len(imgs) >= 4):
-                    pool = ch_imgs or imgs
-                    img = pool[n_scene % len(pool)]
-                    kind = "cartoon (reused)"
-                if img:
-                    motions = random.sample(visuals.MOTIONS, min(n, len(visuals.MOTIONS)))
-                    angles = [None] + random.sample(visuals.ANGLES[1:], len(visuals.ANGLES) - 1)
-                    if kind == "cartoon (reused)":
-                        angles = random.sample(visuals.ANGLES[1:], len(visuals.ANGLES) - 1) + [None]
-                    for j in range(n):
-                        part = WORK / f"part_{n_scene}_{j}.mp4"
-                        visuals.motion_segment(img, sub, part, W, H, motions[j % len(motions)],
-                                               "eq=saturation=1.08:contrast=1.04", angles[j % len(angles)])
-                        video_parts.append(part)
+                place = (scene.get("background") or "").lower().strip()[:80]
+                if place and place in places:          # same place as an earlier scene -> same background
+                    bg, kind = Image.open(places[place]).convert("RGB"), "same place"
+                elif last_bg is not None and not visuals.available():
+                    bg, kind = Image.open(last_bg).convert("RGB"), "reused background"
                 else:
-                    for j, (clip, cdur) in enumerate(scene_clips(scene["search"], n, used_ids, n_scene)):
-                        part = WORK / f"part_{n_scene}_{j}.mp4"
-                        clip_segment(clip, cdur, sub, part)
-                        video_parts.append(part)
+                    bg, kind = pick_background(scene, n_scene, W, H, pool, allow_new=True, seed=n_scene)
+                    if kind == "ai background":
+                        places[place] = pool[-1]
+                        last_bg = pool[-1]
+                scene_mod.build_scene(part, W, H, length, scene, words, str(wav), cast, bg, shot_len=SEG,
+                                      seed=n_scene, flash=(n_scene == 0))
+            video_parts.append(part)
             kinds[kind] = kinds.get(kind, 0) + 1
             all_words += [(w, s + offset, e + offset) for (w, s, e) in words]
             offset += length
@@ -563,7 +556,7 @@ def main():
     events = ([(0.0, "whoosh")] + [(t, "whoosh") for t, _ in ch_marks[1:]] + [(a, "whoosh") for a, _ in chart_times]
               + [(t, "pop") for t, _ in stats])
     fx.sfx_track(events, offset, WORK / "sfx.wav")
-    music = fx.music_input(str(WORK), offset)
+    music = fx.music_input(str(WORK), offset, fx.mood_for(o.get("angle")))
     final = OUT / "long.mp4"
     fc = f"[0:v]{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
@@ -592,6 +585,9 @@ def main():
             f"STORY ANGLE: {o.get('angle', '')}\nSCENE VISUALS: {kinds}\n\n"
             "CHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
+    write_meta("long", o["title"],
+               f"{o.get('description', '')}\n\n{chapter_lines}\n\n#business #brandstory #businesshistory",
+               tags, "thumbnail_a.jpg")
 
     used.append(o["topic"])
     HIST.write_text(json.dumps(used, indent=1))

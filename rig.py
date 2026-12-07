@@ -1,0 +1,340 @@
+"""Code-drawn cartoon 'puppet' characters (round white heads, thick outlines).
+
+Drawn with Pillow, so the same character looks identical in every scene and costs no AI images.
+Supports looks (hats, mustache, glasses...), emotions, poses, eye blinks and mouth flaps driven
+by the narration's loudness."""
+import math
+import random
+import re
+
+from PIL import Image, ImageDraw
+
+INK = (28, 24, 30, 255)
+WHITE = (255, 255, 255, 255)
+MOUTH = (120, 30, 40, 255)
+TONGUE = (226, 96, 104, 255)
+
+HATS = ["none", "fedora", "cap", "top", "hardhat", "beanie"]
+HAIRS = ["none", "spiky", "side", "bun"]
+EMOTIONS = ["neutral", "happy", "excited", "shocked", "worried", "angry", "sad", "smug", "thinking"]
+POSES_FOR = {
+    "neutral": ["down", "point", "wave", "shrug"],
+    "happy": ["wave", "down", "point"],
+    "excited": ["arms_up", "wave", "point"],
+    "shocked": ["hands_on_head", "arms_up"],
+    "worried": ["hands_on_head", "down", "shrug"],
+    "angry": ["point", "down"],
+    "sad": ["down"],
+    "smug": ["down", "point", "thinking"],
+    "thinking": ["thinking", "down"],
+}
+
+# canvas in character units (U): width 1.1, height 1.32; feet touch the bottom
+CW, CH = 1.1, 1.32
+CX = CW / 2
+
+
+def _hex(c, default):
+    if isinstance(c, (tuple, list)) and len(c) >= 3:
+        return tuple(int(v) for v in c[:3]) + (255,)
+    m = re.fullmatch(r"#?([0-9a-fA-F]{6})", str(c or "").strip())
+    if not m:
+        return default
+    v = m.group(1)
+    return (int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16), 255)
+
+
+SUITS = ["#2f5fb3", "#3b3b48", "#7a2e3a", "#2d6a4f", "#b5651d", "#5b3f8c", "#1f4e5f"]
+HATCOL = ["#4f6b3a", "#2b2b2b", "#8c2f2f", "#c9a227", "#3d5a80", "#6d4c41"]
+
+
+def clean_look(look, seed=None):
+    """Validates a character look from the script writer (any missing field gets a sensible default)."""
+    rnd = random.Random(seed)
+    look = look if isinstance(look, dict) else {}
+    out = {
+        "hat": look.get("hat") if look.get("hat") in HATS else rnd.choice(HATS),
+        "hair": look.get("hair") if look.get("hair") in HAIRS else rnd.choice(HAIRS),
+        "mustache": bool(look.get("mustache")) if "mustache" in look else rnd.random() < 0.4,
+        "beard": bool(look.get("beard")) if "beard" in look else rnd.random() < 0.15,
+        "glasses": bool(look.get("glasses")) if "glasses" in look else rnd.random() < 0.3,
+        "suit": _hex(look.get("suit_color"), _hex(rnd.choice(SUITS), None)),
+        "tie": _hex(look.get("tie_color"), _hex(rnd.choice(["#d64045", "#e9b44c", "#ffffff", "#50a2a7"]), None)),
+        "hat_color": _hex(look.get("hat_color"), _hex(rnd.choice(HATCOL), None)),
+        "skin": WHITE,
+    }
+    if out["hat"] == "hardhat":
+        out["hat_color"] = (242, 196, 48, 255)
+    return out
+
+
+def clean_emotion(e):
+    e = str(e or "").lower().strip()
+    return e if e in EMOTIONS else "neutral"
+
+
+def pick_pose(emotion, rnd=random):
+    return rnd.choice(POSES_FOR.get(emotion, ["down"]))
+
+
+# ---------------------------------------------------------------- drawing
+class _Pen:
+    def __init__(self, d, s):
+        self.d, self.s = d, s
+
+    def p(self, x, y):
+        return (x * self.s, y * self.s)
+
+    def ell(self, cx, cy, rx, ry, fill, w=0.012, outline=INK):
+        s = self.s
+        self.d.ellipse((cx * s - rx * s, cy * s - ry * s, cx * s + rx * s, cy * s + ry * s), fill=fill,
+                       outline=outline if w else None, width=max(1, int(w * s)) if w else 0)
+
+    def poly(self, pts, fill, w=0.012, outline=INK):
+        self.d.polygon([self.p(x, y) for x, y in pts], fill=fill, outline=outline if w else None,
+                       width=max(1, int(w * self.s)) if w else 0)
+
+    def line(self, pts, fill=INK, w=0.012):
+        self.d.line([self.p(x, y) for x, y in pts], fill=fill, width=max(1, int(w * self.s)), joint="curve")
+
+    def rrect(self, x0, y0, x1, y1, r, fill, w=0.012):
+        s = self.s
+        self.d.rounded_rectangle((x0 * s, y0 * s, x1 * s, y1 * s), radius=r * s, fill=fill, outline=INK,
+                                 width=max(1, int(w * s)))
+
+    def arc(self, cx, cy, rx, ry, a0, a1, w=0.012, fill=INK):
+        s = self.s
+        self.d.arc((cx * s - rx * s, cy * s - ry * s, cx * s + rx * s, cy * s + ry * s), a0, a1, fill=fill,
+                   width=max(1, int(w * s)))
+
+
+# arm angles: degrees from straight down, positive = away from the body; (upper, forearm)
+POSES = {
+    "down": ((12, 6), (12, 6)),
+    "wave": ((12, 6), (150, 175)),
+    "point": ((12, 6), (82, 88)),
+    "arms_up": ((155, 168), (155, 168)),
+    "hands_on_head": ((140, 210), (140, 210)),
+    "thinking": ((12, 6), (35, 200)),
+    "shrug": ((48, 115), (48, 115)),
+}
+
+
+def _arm(pen, sx, sy, side, upper, fore, sleeve, length=0.21):
+    """side = -1 (left of screen) or +1 (right)."""
+    a1 = math.radians(upper)
+    ex, ey = sx + side * math.sin(a1) * length, sy + math.cos(a1) * length
+    a2 = math.radians(fore)
+    hx, hy = ex + side * math.sin(a2) * length * 0.95, ey + math.cos(a2) * length * 0.95
+    pen.line([(sx, sy), (ex, ey), (hx, hy)], fill=INK, w=0.078)
+    pen.line([(sx, sy), (ex, ey), (hx, hy)], fill=sleeve, w=0.056)
+    pen.ell(hx, hy, 0.042, 0.042, WHITE, w=0.011)
+
+
+def _hat(pen, look, hx, top):
+    c = look["hat_color"]
+    h = look["hat"]
+    if h == "fedora":
+        pen.ell(hx, top + 0.075, 0.27, 0.045, c)
+        pen.rrect(hx - 0.16, top - 0.06, hx + 0.16, top + 0.08, 0.06, c)
+        pen.poly([(hx - 0.155, top + 0.035), (hx + 0.155, top + 0.035), (hx + 0.155, top + 0.07),
+                  (hx - 0.155, top + 0.07)], (35, 30, 30, 255), w=0)
+    elif h == "cap":
+        pen.d.chord(tuple(v * pen.s for v in (hx - 0.2, top - 0.02, hx + 0.2, top + 0.2)), 180, 360, fill=c,
+                    outline=INK, width=max(1, int(0.012 * pen.s)))
+        pen.ell(hx + 0.17, top + 0.09, 0.14, 0.03, c)
+    elif h == "top":
+        pen.ell(hx, top + 0.075, 0.24, 0.04, c)
+        pen.rrect(hx - 0.13, top - 0.2, hx + 0.13, top + 0.08, 0.02, c)
+        pen.poly([(hx - 0.125, top + 0.0), (hx + 0.125, top + 0.0), (hx + 0.125, top + 0.04),
+                  (hx - 0.125, top + 0.04)], (180, 40, 40, 255), w=0)
+    elif h == "hardhat":
+        pen.d.chord(tuple(v * pen.s for v in (hx - 0.2, top - 0.04, hx + 0.2, top + 0.22)), 180, 360, fill=c,
+                    outline=INK, width=max(1, int(0.012 * pen.s)))
+        pen.rrect(hx - 0.25, top + 0.07, hx + 0.25, top + 0.105, 0.015, c)
+    elif h == "beanie":
+        pen.d.chord(tuple(v * pen.s for v in (hx - 0.195, top - 0.03, hx + 0.195, top + 0.24)), 180, 360, fill=c,
+                    outline=INK, width=max(1, int(0.012 * pen.s)))
+        pen.rrect(hx - 0.2, top + 0.07, hx + 0.2, top + 0.12, 0.02, c)
+        pen.ell(hx, top - 0.035, 0.035, 0.035, c)
+
+
+def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
+    ex = 0.36 * r
+    ey = hy - 0.06 * r
+    dx = look_dx * r * 0.08
+    if emotion == "thinking":
+        ey -= 0.05 * r
+    # eyes
+    if blink:
+        for sx in (-1, 1):
+            pen.line([(hx + sx * ex - 0.09 * r, ey), (hx + sx * ex + 0.09 * r, ey)], w=0.012)
+    elif emotion == "shocked":
+        for sx in (-1, 1):
+            pen.ell(hx + sx * ex, ey, 0.17 * r, 0.2 * r, WHITE, w=0.01)
+            pen.ell(hx + sx * ex + dx, ey + 0.02 * r, 0.065 * r, 0.065 * r, INK, w=0)
+    elif emotion in ("happy", "excited"):
+        for sx in (-1, 1):
+            pen.arc(hx + sx * ex, ey + 0.05 * r, 0.11 * r, 0.1 * r, 200, 340, w=0.014)
+    elif emotion == "smug":
+        for sx in (-1, 1):
+            pen.ell(hx + sx * ex + dx, ey + 0.02 * r, 0.07 * r, 0.05 * r, INK, w=0)
+            pen.line([(hx + sx * ex - 0.11 * r, ey - 0.02 * r), (hx + sx * ex + 0.11 * r, ey - 0.02 * r)], w=0.01)
+    else:
+        for sx in (-1, 1):
+            pen.ell(hx + sx * ex + dx, ey, 0.075 * r, 0.085 * r, INK, w=0)
+    # eyebrows
+    by = ey - 0.24 * r
+    brows = {
+        "angry": (0.08, -0.06), "worried": (-0.08, 0.06), "sad": (-0.07, 0.05), "shocked": (0.0, 0.0),
+        "thinking": (0.0, 0.0), "smug": (0.0, 0.0),
+    }
+    if emotion in brows:
+        inner, outer = brows[emotion]
+        lift = -0.08 * r if emotion == "shocked" else 0
+        for sx in (-1, 1):
+            o_lift = (-0.08 * r if (emotion in ("thinking", "smug") and sx == 1) else 0)
+            pen.line([(hx + sx * (ex - 0.13 * r), by + inner * r + lift),
+                      (hx + sx * (ex + 0.13 * r), by + outer * r + lift + o_lift)], w=0.016)
+    if look["glasses"]:
+        for sx in (-1, 1):
+            pen.ell(hx + sx * ex, ey, 0.17 * r, 0.15 * r, None, w=0.011)
+        pen.line([(hx - ex + 0.17 * r, ey), (hx + ex - 0.17 * r, ey)], w=0.01)
+    # mouth
+    my = hy + 0.42 * r
+    if look["beard"]:
+        pen.d.chord(tuple(v * pen.s for v in (hx - 0.8 * r, hy - 0.2 * r, hx + 0.8 * r, hy + 1.0 * r)), 20, 160,
+                    fill=(70, 50, 40, 255))
+    if mouth > 0:
+        w_ = (0.2 if mouth == 1 else 0.26) * r
+        h_ = (0.1 if mouth == 1 else 0.2) * r
+        if emotion == "shocked":
+            w_, h_ = w_ * 0.9, h_ * 1.4
+        pen.ell(hx, my, w_, h_, MOUTH, w=0.011)
+        if mouth == 2:
+            pen.ell(hx, my + h_ * 0.45, w_ * 0.55, h_ * 0.35, TONGUE, w=0)
+    elif emotion in ("happy", "excited"):
+        pen.d.chord(tuple(v * pen.s for v in (hx - 0.24 * r, my - 0.18 * r, hx + 0.24 * r, my + 0.16 * r)), 0, 180,
+                    fill=MOUTH, outline=INK, width=max(1, int(0.011 * pen.s)))
+    elif emotion in ("sad", "worried"):
+        pen.arc(hx, my + 0.12 * r, 0.18 * r, 0.1 * r, 200, 340, w=0.013)
+    elif emotion == "shocked":
+        pen.ell(hx, my, 0.1 * r, 0.13 * r, MOUTH, w=0.011)
+    elif emotion == "smug":
+        pen.line([(hx - 0.16 * r, my), (hx + 0.08 * r, my), (hx + 0.2 * r, my - 0.07 * r)], w=0.013)
+    elif emotion == "angry":
+        pen.line([(hx - 0.17 * r, my + 0.03 * r), (hx + 0.17 * r, my + 0.03 * r)], w=0.016)
+    else:
+        pen.arc(hx, my - 0.06 * r, 0.14 * r, 0.08 * r, 20, 160, w=0.013)
+    if look["mustache"]:
+        mz = hy + 0.25 * r
+        pen.ell(hx - 0.13 * r, mz, 0.15 * r, 0.07 * r, INK, w=0)
+        pen.ell(hx + 0.13 * r, mz, 0.15 * r, 0.07 * r, INK, w=0)
+
+
+def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, phase=0.0, size=600,
+                   facing=1):
+    """Returns an RGBA sprite (feet at the bottom centre). size = total canvas height in px."""
+    ss = 2  # draw at 2x, then shrink -> smooth outlines
+    s = size / CH * ss
+    img = Image.new("RGBA", (int(CW * s), int(CH * s)), (0, 0, 0, 0))
+    pen = _Pen(ImageDraw.Draw(img), s)
+    bob = 0.006 * math.sin(phase * 2 * math.pi)
+    hx, hy, r = CX, 0.44 + bob, 0.235  # big head = more expressive
+    suit, tie = look["suit"], look["tie"]
+    sleeve = tuple(max(0, int(c * 0.85)) for c in suit[:3]) + (255,)
+    # legs + shoes
+    for sx in (-1, 1):
+        pen.rrect(CX + sx * 0.075 - 0.045, 1.0, CX + sx * 0.075 + 0.045, 1.25, 0.02, (45, 45, 58, 255))
+        pen.ell(CX + sx * 0.09, 1.27, 0.075, 0.035, INK, w=0)
+    # arms behind the body for down-poses look better in front; draw after body
+    (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
+    wig = 6 * math.sin(phase * 2 * math.pi)
+    # body
+    pen.poly([(CX - 0.15, 0.66 + bob), (CX + 0.15, 0.66 + bob), (CX + 0.19, 1.03), (CX - 0.19, 1.03)], suit)
+    pen.poly([(CX - 0.05, 0.665 + bob), (CX + 0.05, 0.665 + bob), (CX, 0.77 + bob)], WHITE, w=0.008)
+    pen.poly([(CX - 0.025, 0.69 + bob), (CX + 0.025, 0.69 + bob), (CX + 0.035, 0.9), (CX, 0.94),
+              (CX - 0.035, 0.9)], tie, w=0.008)
+    shoulder_y = 0.7 + bob
+    left = (lu + (wig if pose in ("wave", "shrug", "arms_up") else 0), lf + wig * 0.5)
+    right = (ru + (wig if pose in ("wave", "point", "arms_up", "shrug") else 0), rf + wig)
+    side_r = facing
+    _arm(pen, CX - 0.14 * side_r, shoulder_y, -side_r, left[0], left[1], sleeve)
+    _arm(pen, CX + 0.14 * side_r, shoulder_y, side_r, right[0], right[1], sleeve)
+    # neck + head
+    pen.rrect(CX - 0.04, hy + r * 0.85, CX + 0.04, 0.69 + bob, 0.01, WHITE, w=0.01)
+    if look["hair"] == "bun" and look["hat"] == "none":
+        pen.ell(hx, hy - r * 1.05, 0.07, 0.06, (60, 40, 30, 255))
+    pen.ell(hx, hy, r, r, look["skin"], w=0.014)
+    if look["hat"] == "none":
+        if look["hair"] == "spiky":
+            pts = []
+            for k in range(7):
+                a = math.pi * (1.05 + k * 0.15)
+                pts.append((hx + math.cos(a) * r * 1.0, hy + math.sin(a) * r * 1.0))
+                a2 = a + 0.075 * math.pi
+                pts.append((hx + math.cos(a2) * r * 1.25, hy + math.sin(a2) * r * 1.25))
+            pen.poly([(hx - r * 0.98, hy - r * 0.05)] + pts + [(hx + r * 0.98, hy - r * 0.05)], (50, 38, 30, 255), w=0.01)
+        elif look["hair"] == "side":
+            pen.d.chord(tuple(v * pen.s for v in (hx - r * 1.02, hy - r * 1.02, hx + r * 1.02, hy + r * 0.7)),
+                        190, 350, fill=(60, 45, 35, 255), outline=INK, width=max(1, int(0.012 * s)))
+    _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.6 * facing)
+    if look["hat"] != "none":
+        _hat(pen, look, hx, hy - r - 0.02)
+    out = img.resize((int(CW * size / CH), int(size)), Image.LANCZOS)
+    return out
+
+
+# ---------------------------------------------------------------- animation helpers
+class Puppet:
+    """Animated character: caches drawn states so long videos render fast."""
+
+    def __init__(self, look, size_px, seed=0, facing=1):
+        self.look, self.size, self.facing = look, int(size_px), facing
+        self.cache = {}
+        self.rnd = random.Random(seed)
+        self.next_blink = self.rnd.uniform(1.0, 3.5)
+        self.blink_until = -1.0
+
+    def sprite(self, emotion, pose, mouth, blink, phase):
+        key = (emotion, pose, mouth, blink, int(phase * 8) % 8)
+        if key not in self.cache:
+            if len(self.cache) > 120:
+                self.cache.clear()
+            self.cache[key] = draw_character(self.look, emotion, pose, mouth, blink, (key[4] / 8.0),
+                                             self.size, self.facing)
+        return self.cache[key]
+
+    def blink_at(self, t):
+        if t >= self.next_blink:
+            self.blink_until = t + 0.12
+            gap = self.rnd.uniform(2.5, 5.0)
+            if self.rnd.random() < 0.15:
+                gap = 0.25  # double blink
+            self.next_blink = t + gap
+        return t < self.blink_until
+
+
+def mouth_levels(samples, sr, fps, frames):
+    """Loudness per video frame -> mouth shape 0/1/2, never jumping two steps at once."""
+    import numpy as np
+    hop = sr / fps
+    levels = []
+    vals = []
+    for f in range(frames):
+        a, b = int(f * hop), int((f + 1) * hop)
+        seg = samples[a:b]
+        vals.append(float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0)
+    top = max(vals) if vals else 0
+    top = top or 1.0
+    prev = 0
+    for v in vals:
+        x = v / top
+        tgt = 2 if x > 0.55 else (1 if x > 0.18 else 0)
+        if tgt > prev + 1:
+            tgt = prev + 1
+        if tgt < prev - 1:
+            tgt = prev - 1
+        levels.append(tgt)
+        prev = tgt
+    return levels
