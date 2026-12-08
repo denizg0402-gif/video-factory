@@ -518,7 +518,12 @@ def source_check(ask, scenes, source_text):
 def web_verify(scenes, context, ask=None, pick=None):
     """Checks the finished script against Google Search, and against the research text when there is one.
     Returns (notes, sources titles)."""
-    notes = source_check(ask, scenes, (pick or {}).get("source_text", "")) if ask else []
+    notes = []
+    if ask:
+        src = (pick or {}).get("source_text", "")
+        for k in range(0, len(scenes), 10):  # small batches stay under the free per-minute token limits
+            part = scenes[k:k + 10]
+            notes += source_check(ask, part, src)
     prompt = (WEB_RULES + f"\nVideo: {context}\nScenes (JSON):\n" +
               json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
               "\nAnswer with ONLY this JSON (no markdown): {\"fixes\": [{\"i\": 3, \"narration\": \"corrected scene\", "
