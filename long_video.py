@@ -23,7 +23,7 @@ import scene as scene_mod
 import agents
 from main import (ANGLES, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ask, ass_time,
                   call_gemini, call_groq, call_openrouter, clean_scene, make_cast, norm_text, parse_json,
-                  pick_background, run, voice_scene, write_meta, VOICE_RATE)
+                  pick_background, run, voice_scene, write_meta, VOICE_RATE, sources_line)
 
 W, H = 1280, 720
 N_CHAPTERS = 8
@@ -549,6 +549,9 @@ def main():
         agents.edit_for_retention(ask, part_scenes, context)
     notes, still = agents.fact_check(ask, flat, context, verify)
     verify = still + verify
+    web_notes, sources = agents.web_verify(flat, context)
+    notes = notes + web_notes
+    o["sources"] = sources
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
     pk = agents.package(ask, script_text, o.get("brand", ""))
     if pk:
@@ -673,7 +676,8 @@ def main():
             + "\n\nCHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
     write_meta("long", o["title"],
-               f"{o.get('description', '')}\n\n{chapter_lines}\n\n#business #brandstory #businesshistory",
+               f"{o.get('description', '')}\n\n{chapter_lines}\n\n" + sources_line(o.get("sources"))
+               + "#business #brandstory #businesshistory",
                tags, "thumbnail_a.jpg")
 
     used.append(o["topic"])

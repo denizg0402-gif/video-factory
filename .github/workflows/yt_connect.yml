@@ -1,0 +1,35 @@
+name: YouTube connect
+
+# Run this ONCE (Actions > YouTube connect > Run workflow). A notification brings a short code:
+# open google.com/device, type it, choose the channel's account, Allow. Run it again only if a
+# notification says the YouTube connection expired.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests cryptography
+      - name: Connect (wait for the code to be entered)
+        run: python yt_connect.py
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - name: Save the encrypted connection
+        run: |
+          git config user.name "video-factory"
+          git config user.email "bot@users.noreply.github.com"
+          git add yt_token.enc yt_state.json
+          git commit -m "YouTube connected"
+          git pull --rebase -X ours
+          git push

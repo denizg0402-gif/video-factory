@@ -1,0 +1,117 @@
+"""Weekly health check: tests every key and the YouTube connection. Sends a notification ONLY when
+something needs the owner (in Turkish, with the exact fix), so a quiet phone means all is well.
+Run by .github/workflows/health.yml every Monday, or by hand."""
+import json
+import os
+import sys
+
+import requests
+
+T = 25
+problems, ok = [], []
+
+
+def env(k):
+    return (os.environ.get(k) or "").strip()
+
+
+def test(name, fn, fix):
+    try:
+        res = fn()
+        if res is True or res is None:
+            ok.append(name)
+        else:
+            problems.append(f"- {name}: {res}. {fix}")
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"- {name}: {str(e)[:100]}. {fix}")
+
+
+def groq():
+    if not env("GROQ_API_KEY"):
+        return "anahtar yok"
+    r = requests.get("https://api.groq.com/openai/v1/models", headers={"Authorization": f"Bearer {env('GROQ_API_KEY')}"},
+                     timeout=T)
+    return True if r.ok else f"hata {r.status_code}"
+
+
+def gemini():
+    if not env("GEMINI_API_KEY"):
+        return "anahtar yok"
+    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": env("GEMINI_API_KEY")},
+                     timeout=T)
+    return True if r.ok else f"hata {r.status_code}"
+
+
+def openrouter():
+    if not env("OPENROUTER_API_KEY"):
+        return True  # optional backup
+    r = requests.get("https://openrouter.ai/api/v1/auth/key",
+                     headers={"Authorization": f"Bearer {env('OPENROUTER_API_KEY')}"}, timeout=T)
+    return True if r.ok else f"hata {r.status_code}"
+
+
+def cloudflare():
+    acc, tok = env("CLOUDFLARE_ACCOUNT_ID"), env("CLOUDFLARE_API_TOKEN")
+    if not (acc and tok):
+        return "anahtar yok (videolar yine çıkar ama arka planlar kodla çizilir)"
+    h = {"Authorization": f"Bearer {tok}"}
+    for url in (f"https://api.cloudflare.com/client/v4/accounts/{acc}/tokens/verify",
+                "https://api.cloudflare.com/client/v4/user/tokens/verify"):
+        r = requests.get(url, headers=h, timeout=T)
+        if r.ok and r.json().get("success"):
+            return True
+    return "token geçersiz veya süresi dolmuş"
+
+
+def pexels():
+    if not env("PEXELS_API_KEY"):
+        return True  # optional backup
+    r = requests.get("https://api.pexels.com/v1/search", params={"query": "office", "per_page": 1},
+                     headers={"Authorization": env("PEXELS_API_KEY")}, timeout=T)
+    return True if r.ok else f"hata {r.status_code}"
+
+
+def youtube():
+    cid, secret = env("YT_CLIENT_ID"), env("YT_CLIENT_SECRET")
+    if not (cid and secret):
+        return True  # not connected yet: manual uploads, nothing broken
+    import upload
+    refresh = upload.load_token(secret)
+    if not refresh:
+        return True
+    r = requests.post("https://oauth2.googleapis.com/token", timeout=T, data={
+        "client_id": cid, "client_secret": secret, "refresh_token": refresh, "grant_type": "refresh_token"})
+    if not r.ok:
+        return "bağlantı kopmuş"
+    tok = r.json()["access_token"]
+    c = requests.get(f"{upload.API}/channels", params={"part": "snippet", "mine": "true"},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=T)
+    return True if c.ok else f"kanal okunamadı ({c.status_code})"
+
+
+def main():
+    test("Groq (senaryo yazan yapay zeka)", groq,
+         "console.groq.com > API Keys > yeni anahtar oluştur, GitHub > Settings > Secrets > GROQ_API_KEY'i güncelle.")
+    test("Gemini (yedek yazar + internet doğrulama)", gemini,
+         "aistudio.google.com > Get API key > yeni anahtar, GitHub secret GEMINI_API_KEY'i güncelle.")
+    test("OpenRouter (yedek)", openrouter, "openrouter.ai > Keys > yeni anahtar, OPENROUTER_API_KEY'i güncelle.")
+    test("Cloudflare (AI arka planlar)", cloudflare,
+         "dash.cloudflare.com > My Profile > API Tokens > 'Workers AI' şablonuyla yeni token, "
+         "CLOUDFLARE_API_TOKEN'ı güncelle.")
+    test("Pexels (yedek görseller)", pexels, "pexels.com/api > yeni anahtar, PEXELS_API_KEY'i güncelle.")
+    test("YouTube bağlantısı", youtube, "GitHub > Actions > 'YouTube connect' > Run workflow, gelen kodu "
+                                        "google.com/device adresine gir.")
+    print("OK:", ", ".join(ok))
+    if problems:
+        msg = "Otomasyon çalışmaya devam ediyor ama şunlara bakman lazım:\n" + "\n".join(problems)
+        print(msg)
+        topic = env("NTFY_TOPIC")
+        if topic:
+            requests.post(f"https://ntfy.sh/{topic}", data=msg.encode("utf-8"), timeout=T,
+                          headers={"Title": "Boardroom Tales: bakim gerekiyor", "Tags": "wrench", "Priority": "high"})
+        sys.exit(1)
+    print("All good.")
+
+
+if __name__ == "__main__":
+    main()

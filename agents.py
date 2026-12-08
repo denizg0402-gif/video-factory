@@ -5,6 +5,7 @@
 Each agent gets one clear job. Every agent is optional: if it fails or returns something odd,
 the pipeline keeps the previous version, so a bad answer can never break a video."""
 import json
+import os
 
 EDITOR_RULES = (
     "You are the RETENTION EDITOR of 'Boardroom Tales', an animated business-story channel. Your only goal is "
@@ -96,6 +97,58 @@ def fact_check(ask, scenes, context, verify):
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Agent 'fact checker' skipped:", str(e)[:120])
         return [], []
+
+
+WEB_RULES = (
+    "You are the WEB FACT CHECKER of 'Boardroom Tales'. Use Google Search to check every number, date, name and "
+    "claim in the scenes below against reliable sources (company reports, major news, encyclopedias). "
+    "For each scene with a claim that is WRONG, rewrite only that scene with the correct fact. If a claim cannot "
+    "be confirmed, soften it ('around', 'reportedly', 'more than') or remove it. Keep the jokes, the tone and the "
+    "length. Never invent facts. Do not touch scenes that are fine.\n"
+)
+WEB_MODELS = [m for m in [os.environ.get("GEMINI_SEARCH_MODEL"), "gemini-2.5-flash", "gemini-flash-latest",
+                          "gemini-2.0-flash"] if m]
+
+
+def web_verify(scenes, context):
+    """Checks the script against Google Search (Gemini grounding, free tier). Returns (notes, sources).
+    Silent no-op when there is no Gemini key or the search is unavailable."""
+    import re
+    import requests
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return [], []
+    prompt = (WEB_RULES + f"\nVideo: {context}\nScenes (JSON):\n" +
+              json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
+              "\nAnswer with ONLY this JSON (no markdown): {\"fixes\": [{\"i\": 3, \"narration\": \"corrected scene\", "
+              "\"why\": \"what was wrong and the correct fact\"}]}. Empty fixes if everything is right.")
+    for model in WEB_MODELS:
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": key}, timeout=180,
+                              json={"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
+                                    "generationConfig": {"temperature": 0.2}})
+            if not r.ok:
+                print(f"Agent 'web fact checker' {model}: {r.status_code} {r.text[:100]}")
+                continue
+            cand = r.json()["candidates"][0]
+            text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+            m = re.search(r"\{.*\}", text, re.S)
+            data = json.loads(m.group(0)) if m else {"fixes": []}
+            fixes = data.get("fixes") or []
+            n = _apply(scenes, fixes, 0.4, 1.8)
+            notes = ["(web) " + str(f.get("why", "")) for f in fixes if isinstance(f, dict) and f.get("why")]
+            chunks = (cand.get("groundingMetadata") or {}).get("groundingChunks") or []
+            sources = []
+            for c in chunks:
+                t = ((c.get("web") or {}).get("title") or "").strip()
+                if t and t not in sources:
+                    sources.append(t)
+            print(f"Agent 'web fact checker' ({model}): corrected {n} scenes, {len(sources)} sources")
+            return notes, sources[:8]
+        except Exception as e:  # noqa: BLE001
+            print(f"Agent 'web fact checker' {model} failed:", str(e)[:120])
+    return [], []
 
 
 def package(ask, script_text, brand_hint=""):

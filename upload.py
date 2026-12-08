@@ -1,27 +1,93 @@
-"""Optional automatic YouTube upload (title, description, tags, thumbnail, scheduled publish time).
+"""Automatic YouTube upload: title, description, tags, thumbnail, AI-content label, playlist and a scheduled
+publish time (18:00 Turkey).
 
-OFF by default. It only runs when the repository secret YT_AUTO_UPLOAD is 'on' and the OAuth secrets
-YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN exist.
+It runs by itself as soon as the channel is connected (workflow "YouTube connect"). Nothing to switch on.
+Set the secret YT_AUTO_UPLOAD to 'off' only if you want to stop it.
 
-IMPORTANT: YouTube locks every video uploaded through the API as PRIVATE (no appeal) unless the Google
-Cloud project has passed YouTube's API compliance audit. Turn this on only after the audit is approved.
+YouTube's rule: videos uploaded by an API project that has NOT passed YouTube's API audit are locked as
+private (no appeal). So every upload is checked:
+  * the video is first uploaded as UNLISTED and we wait until YouTube has processed it;
+  * still unlisted  -> the project is approved: the video is scheduled to go public at 18:00 Turkey time;
+  * forced private  -> still locked: the locked copy is deleted, the zip is delivered as usual for a manual
+                       upload, and the next try is in 7 days (yt_state.json). When the audit is approved the
+                       uploads simply start working, with no change needed.
+
+The connection token is stored encrypted in yt_token.enc (the key is the YT_CLIENT_SECRET secret).
 """
+import base64
 import datetime
+import hashlib
 import json
 import os
 import sys
+import time
 
 import requests
 
+API = "https://www.googleapis.com/youtube/v3"
 PUBLISH_HOUR_UTC = int(os.environ.get("YT_PUBLISH_HOUR_UTC", "15"))  # 15:00 UTC = 18:00 Turkey time
+STATE = "yt_state.json"
+TOKEN_FILE = "yt_token.enc"
+RETRY_LOCKED_DAYS = 7
+PLAYLISTS = {"short": "Boardroom Tales Shorts", "long": "Boardroom Tales - Full Stories"}
 
 
-def access_token():
+class Stop(Exception):
+    """Ends the upload with a message for the tablet notification."""
+
+
+def out(key, value):
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(f"{key}={value}\n")
+    print(f"{key}: {value}")
+
+
+# ---------------------------------------------------------------- token (encrypted in the repo)
+def _key(secret):
+    return base64.urlsafe_b64encode(hashlib.sha256(("boardroom:" + secret).encode()).digest())
+
+
+def save_token(refresh_token, secret, path=TOKEN_FILE):
+    from cryptography.fernet import Fernet
+    with open(path, "wb") as fh:
+        fh.write(Fernet(_key(secret)).encrypt(refresh_token.encode()))
+
+
+def load_token(secret, path=TOKEN_FILE):
+    if os.environ.get("YT_REFRESH_TOKEN"):
+        return os.environ["YT_REFRESH_TOKEN"]
+    if not os.path.exists(path):
+        return None
+    from cryptography.fernet import Fernet
+    return Fernet(_key(secret)).decrypt(open(path, "rb").read()).decode()
+
+
+def access_token(cid, secret, refresh):
     r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
-        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
-        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"})
+        "client_id": cid, "client_secret": secret, "refresh_token": refresh, "grant_type": "refresh_token"})
+    if r.status_code == 400 and "invalid_grant" in r.text:
+        raise Stop("YouTube connection expired - run the 'YouTube connect' workflow once again")
     r.raise_for_status()
     return r.json()["access_token"]
+
+
+# ---------------------------------------------------------------- state (locked / approved)
+def load_state():
+    try:
+        return json.load(open(STATE, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def save_state(st):
+    with open(STATE, "w", encoding="utf-8") as fh:
+        json.dump(st, fh, indent=1)
+
+
+def today():
+    return datetime.datetime.now(datetime.timezone.utc).date()
 
 
 def publish_time():
@@ -32,52 +98,175 @@ def publish_time():
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def main():
-    if os.environ.get("YT_AUTO_UPLOAD", "").lower() != "on":
-        print("Auto upload is off (set the YT_AUTO_UPLOAD secret to 'on' after the API audit).")
-        return
-    missing = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
-    if missing:
-        print("Auto upload skipped, missing secrets:", ", ".join(missing))
-        return
-    meta = json.load(open("output/meta.json", encoding="utf-8"))
-    video = os.path.join("output", meta["video"])
-    tok = access_token()
-    when = publish_time()
-    body = {
-        "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta.get("tags", []),
-                    "categoryId": "27"},  # Education
-        "status": {"privacyStatus": "private", "publishAt": when, "selfDeclaredMadeForKids": False},
+# ---------------------------------------------------------------- metadata
+def clean_tags(tags):
+    """YouTube allows 500 characters of tags in total (and no < >)."""
+    res, total = [], 0
+    for t in tags or []:
+        t = str(t).replace("<", "").replace(">", "").replace(",", " ").strip().lstrip("#")
+        if not t or t.lower() in (x.lower() for x in res):
+            continue
+        cost = len(t) + (2 if " " in t else 0) + 1
+        if total + cost > 480:
+            break
+        res.append(t)
+        total += cost
+    return res
+
+
+def build_body(meta, privacy):
+    kind = meta.get("kind", "long")
+    title = " ".join(str(meta.get("title", "Boardroom Tales")).replace("<", "").replace(">", "").split())[:100]
+    desc = str(meta.get("description", "")).replace("<", "").replace(">", "")
+    if kind == "short" and "#shorts" not in desc.lower():
+        desc = desc.rstrip() + "\n\n#shorts #business #brandstory"
+    tags = clean_tags((meta.get("tags") or []) + ["business stories", "brand history", "animated story",
+                                                  "Boardroom Tales"])
+    return {
+        "snippet": {"title": title, "description": desc[:4900], "tags": tags, "categoryId": "27",  # Education
+                    "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": True,   # honest label: AI voice and AI-made visuals
+                   "embeddable": True, "publicStatsViewable": True, "license": "youtube"},
     }
-    size = os.path.getsize(video)
+
+
+# ---------------------------------------------------------------- YouTube calls
+def upload_video(tok, path, body):
+    size = os.path.getsize(path)
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos",
-                      params={"uploadType": "resumable", "part": "snippet,status"},
-                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json",
+                      params={"uploadType": "resumable", "part": "snippet,status", "notifySubscribers": "true"},
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                                "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
                       data=json.dumps(body), timeout=60)
+    if r.status_code == 403 and "quota" in r.text.lower():
+        raise Stop("YouTube daily upload quota reached - the zip is ready for a manual upload")
     r.raise_for_status()
     url = r.headers["Location"]
-    with open(video, "rb") as fh:
-        up = requests.put(url, data=fh, headers={"Content-Type": "video/mp4", "Content-Length": str(size)},
-                          timeout=3600)
-    up.raise_for_status()
-    vid = up.json()["id"]
-    print(f"Uploaded: https://youtu.be/{vid} (scheduled for {when} UTC)")
-    if meta.get("thumbnail"):
-        with open(os.path.join("output", meta["thumbnail"]), "rb") as fh:
-            t = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
-                              params={"videoId": vid}, data=fh,
-                              headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, timeout=120)
-        print("Thumbnail:", "ok" if t.ok else f"failed {t.status_code} {t.text[:150]}")
-    out = os.environ.get("GITHUB_OUTPUT")
-    if out:
-        with open(out, "a") as fh:
-            fh.write(f"youtube=https://youtu.be/{vid}\n")
+    for attempt in range(4):  # network hiccups: resume where it stopped
+        try:
+            with open(path, "rb") as fh:
+                up = requests.put(url, data=fh, headers={"Content-Type": "video/mp4"}, timeout=3600)
+            if up.status_code in (200, 201):
+                return up.json()["id"]
+            if up.status_code not in (500, 502, 503, 504):
+                raise RuntimeError(f"upload failed {up.status_code} {up.text[:200]}")
+        except requests.RequestException as e:
+            print("upload interrupted:", e)
+        time.sleep(10 * (attempt + 1))
+    raise RuntimeError("upload failed after 4 tries")
+
+
+def video_status(tok, vid):
+    r = requests.get(f"{API}/videos", params={"part": "status,processingDetails", "id": vid},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    r.raise_for_status()
+    items = r.json().get("items") or []
+    return items[0] if items else None
+
+
+def wait_processed(tok, vid, minutes=20):
+    item = None
+    for _ in range(minutes * 2):
+        item = video_status(tok, vid)
+        st = (item or {}).get("status", {})
+        proc = (item or {}).get("processingDetails", {}).get("processingStatus")
+        if st.get("uploadStatus") in ("rejected", "failed"):
+            raise RuntimeError(f"YouTube rejected the video: {st.get('rejectionReason') or st.get('failureReason')}")
+        if st.get("uploadStatus") == "processed" or proc == "succeeded":
+            return item
+        time.sleep(30)
+    return item
+
+
+def set_thumbnail(tok, vid, path):
+    with open(path, "rb") as fh:
+        t = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": vid},
+                          data=fh, headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"},
+                          timeout=120)
+    if t.ok:
+        return "ok"
+    if "verif" in t.text.lower() or t.status_code == 403:
+        return "not allowed yet (verify the channel with your phone number in YouTube Studio to allow thumbnails)"
+    return f"failed {t.status_code}"
+
+
+def schedule_public(tok, vid, body, when):
+    st = dict(body["status"], privacyStatus="private", publishAt=when)
+    r = requests.put(f"{API}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"},
+                     json={"id": vid, "status": st}, timeout=30)
+    r.raise_for_status()
+
+
+def add_to_playlist(tok, vid, kind):
+    name = PLAYLISTS.get(kind)
+    if not name:
+        return
+    h = {"Authorization": f"Bearer {tok}"}
+    r = requests.get(f"{API}/playlists", params={"part": "snippet", "mine": "true", "maxResults": 50}, headers=h,
+                     timeout=30)
+    r.raise_for_status()
+    pid = next((p["id"] for p in r.json().get("items", []) if p["snippet"]["title"] == name), None)
+    if not pid:
+        r = requests.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=h, timeout=30, json={
+            "snippet": {"title": name, "description": "True business stories, animated.", "defaultLanguage": "en"},
+            "status": {"privacyStatus": "public"}})
+        r.raise_for_status()
+        pid = r.json()["id"]
+    requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=h, timeout=30, json={
+        "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).raise_for_status()
+
+
+def delete_video(tok, vid):
+    requests.delete(f"{API}/videos", params={"id": vid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+
+
+# ---------------------------------------------------------------- main
+def main():
+    if os.environ.get("YT_AUTO_UPLOAD", "").lower() == "off":
+        raise Stop("auto upload switched off - upload the zip by hand")
+    cid, secret = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET")
+    if not (cid and secret):
+        raise Stop("not connected to YouTube yet - upload the zip by hand")
+    refresh = load_token(secret)
+    if not refresh:
+        raise Stop("not connected to YouTube yet - run the 'YouTube connect' workflow")
+    st = load_state()
+    if st.get("locked_until") and str(today()) < st["locked_until"]:
+        raise Stop(f"YouTube still locks API uploads (audit pending) - upload by hand; next try {st['locked_until']}")
+    meta = json.load(open("output/meta.json", encoding="utf-8"))
+    video = os.path.join("output", meta["video"])
+    tok = access_token(cid, secret, refresh)
+    body = build_body(meta, "unlisted")
+    vid = upload_video(tok, video, body)
+    print("uploaded as unlisted:", vid)
+    item = wait_processed(tok, vid)
+    privacy = ((item or {}).get("status") or {}).get("privacyStatus")
+    if privacy == "private":
+        delete_video(tok, vid)
+        st.update(locked_until=str(today() + datetime.timedelta(days=RETRY_LOCKED_DAYS)), last_result="locked")
+        save_state(st)
+        raise Stop("YouTube locked the upload as private (API audit not approved yet) - copy deleted, "
+                   "upload the zip by hand")
+    if meta.get("thumbnail") and os.path.exists(os.path.join("output", meta["thumbnail"])):
+        print("thumbnail:", set_thumbnail(tok, vid, os.path.join("output", meta["thumbnail"])))
+    try:
+        add_to_playlist(tok, vid, meta.get("kind"))
+    except Exception as e:  # noqa: BLE001
+        print("playlist skipped:", e)
+    when = publish_time()
+    schedule_public(tok, vid, body, when)
+    st.update(locked_until="", last_result="uploaded", last_video=vid, approved=True)
+    save_state(st)
+    out("youtube", f"https://youtu.be/{vid}")
+    out("ytmsg", f"uploaded, goes public {when[11:16]} UTC (18:00 Turkey)")
 
 
 if __name__ == "__main__":
     try:
         main()
+    except Stop as e:
+        out("ytmsg", str(e))
     except Exception as e:  # noqa: BLE001  (never fail the whole run because of the upload)
-        print("Auto upload failed:", e)
-        sys.exit(0)
+        out("ytmsg", f"upload error ({str(e)[:120]}) - upload the zip by hand")
+    sys.exit(0)

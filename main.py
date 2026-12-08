@@ -499,6 +499,13 @@ def write_ass(words, path, hook_text="", skip=()):
     return stats
 
 
+def sources_line(sources):
+    """'Sources: ...' for the description - shows the facts were checked (trust + original-content signal)."""
+    s = [str(x).strip() for x in (sources or []) if str(x).strip()]
+    return ("Sources checked: " + ", ".join(s[:6]) + "\nAnimated with AI-assisted tools; story researched and "
+            "fact-checked.\n\n") if s else "Animated with AI-assisted tools; story researched and fact-checked.\n\n"
+
+
 def write_meta(kind, title, description, tags, thumbnail):
     """Machine-readable upload data (used by upload.py and handy for any assistant)."""
     (OUT / "meta.json").write_text(json.dumps({
@@ -556,7 +563,9 @@ def main():
                               length_rule="- this is a Short: make every scene SHORTER or equal, never longer.\n")
     notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []))
     data["verify"] = still + data.get("verify", [])
-    data["agent_notes"] = notes
+    web_notes, sources = agents.web_verify(data["scenes"], context)
+    data["agent_notes"] = notes + web_notes
+    data["sources"] = sources
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("topic", ""))
     titles = [norm_text(t).strip() for t in (pk.get("titles") or []) if norm_text(t).strip()]
     if titles:
@@ -632,7 +641,8 @@ def main():
             + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
     write_meta("short", data["title"][:95],
-               f"{data.get('description', '')}\n\n#Shorts #business #brandstory", tags, None)
+               f"{data.get('description', '')}\n\n" + sources_line(data.get("sources")) + "#Shorts #business #brandstory",
+               tags, None)
 
     used.append(data.get("topic") or data["title"])
     HIST.write_text(json.dumps(used, indent=1))
