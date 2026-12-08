@@ -672,7 +672,8 @@ PRODUCER_RULES = (
     "- clarity: would a 12-year-old follow it? no jargon without a simple explanation?\n"
     "- pacing: every scene adds something new, no filler?\n"
     "- packaging: do the title and on-screen hook promise exactly what the script delivers, and make people curious?\n"
-    "Then rewrite ONLY the weakest scenes (max {max_fix}) to raise the scores. Rules for rewrites: keep every fact "
+    "Then ALWAYS rewrite the {max_fix} weakest scenes to raise the scores (the hook first if it is not a 9; a dull "
+    "scene gets one real, observational joke). Rules for rewrites: keep every fact "
     "and number exactly as it is; never add a fact or number that is not in the script or the fact sheet; keep "
     "about the same length. You may also suggest a better title (max 65 characters, contains the brand).\n"
 )
@@ -702,7 +703,7 @@ def producer_review(ask, scenes, title, hook_text, kind, sheet="", max_fix=3, ma
     overall = sum(scores.values()) / max(1, len(scores)) if scores else 10
     scores["overall"] = round(overall, 1)
     fixes = []
-    if overall < 7.5:
+    if overall < 8 or scores.get("hook", 10) < 8 or scores.get("humor", 10) < 7:
         for f in (data.get("fixes") or [])[:max_fix]:
             if isinstance(f, dict) and _nums_ok(f.get("narration", ""), known):
                 fixes.append(f)
