@@ -37,6 +37,15 @@ jobs:
           mkdir -p fonts
           [ -s fonts/Anton-Regular.ttf ] || curl -fsSL -o fonts/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf || rm -f fonts/Anton-Regular.ttf
       - name: Install Python packages
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pyflakes
+      - name: Code check (undefined names, syntax, broken imports)
+        run: |
+          python -m pyflakes *.py tests/*.py > pyflakes.txt || true
+          cat pyflakes.txt
+          if grep -E "undefined name|syntax error|invalid syntax|unexpected indent|redefinition of unused .* from line|referenced before assignment|unable to detect undefined names" pyflakes.txt; then
+            echo "Serious code problems found"; exit 1
+          fi
+      - name: YouTube upload test (fake YouTube)
+        run: python tests/upload_test.py
       - name: Smoke test (Short + long video, faked network)
         run: python tests/smoke_test.py all

@@ -36,6 +36,10 @@ class Stop(Exception):
     """Ends the upload with a message for the tablet notification."""
 
 
+class Rejected(Exception):
+    """YouTube refused the file (duplicate, corrupt, too long...)."""
+
+
 def out(key, value):
     path = os.environ.get("GITHUB_OUTPUT")
     if path:
@@ -178,7 +182,7 @@ def wait_processed(tok, vid, minutes=20):
         st = (item or {}).get("status", {})
         proc = (item or {}).get("processingDetails", {}).get("processingStatus")
         if st.get("uploadStatus") in ("rejected", "failed"):
-            raise RuntimeError(f"YouTube rejected the video: {st.get('rejectionReason') or st.get('failureReason')}")
+            raise Rejected(st.get("rejectionReason") or st.get("failureReason") or "unknown reason")
         if st.get("uploadStatus") == "processed" or proc == "succeeded":
             return item
         time.sleep(30)
@@ -236,10 +240,16 @@ def main():
     cid, secret = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET")
     if not (cid and secret):
         raise Stop("not connected to YouTube yet - upload the zip by hand")
-    refresh = load_token(secret)
+    try:
+        refresh = load_token(secret)
+    except Exception:  # noqa: BLE001  (token saved with another client secret, or the file is damaged)
+        raise Stop("YouTube connection unreadable - run the 'YouTube connect' workflow once again") from None
     if not refresh:
         raise Stop("not connected to YouTube yet - run the 'YouTube connect' workflow")
     st = load_state()
+    if st.get("last_upload_date") == str(today()) and not os.environ.get("YT_ALLOW_SECOND"):
+        raise Stop(f"a video was already uploaded today (https://youtu.be/{st.get('last_video', '')}) - "
+                   "this one was not uploaded")
     if st.get("locked_until") and str(today()) < st["locked_until"]:
         raise Stop(f"YouTube still locks API uploads (audit pending) - upload by hand; next try {st['locked_until']}")
     meta = json.load(open("output/meta.json", encoding="utf-8"))
@@ -248,11 +258,30 @@ def main():
     body = build_body(meta, "unlisted", st)
     vid = upload_video(tok, video, body)
     print("uploaded as unlisted:", vid)
+    st.update(last_upload_date=str(today()), last_video=vid)
+    save_state(st)  # from here on the video exists: never ask for a manual upload of it again
+    try:
+        finish(tok, vid, meta, body, st)
+    except Stop:
+        raise
+    except Rejected as e:
+        delete_video(tok, vid)
+        st.update(last_upload_date="", last_video="")
+        save_state(st)
+        raise Stop(f"YouTube rejected the file ({e}) - upload the zip by hand") from None
+    except Exception as e:  # noqa: BLE001
+        raise Stop(f"uploaded (https://youtu.be/{vid}) but a later step failed ({str(e)[:80]}) - open YouTube "
+                   "Studio and set this video to Public; do NOT upload it again") from None
+
+
+def finish(tok, vid, meta, body, st):
+    """Everything after the upload: lock check, thumbnail, playlist, scheduled publish."""
     item = wait_processed(tok, vid)
     privacy = ((item or {}).get("status") or {}).get("privacyStatus")
     if privacy == "private":
         delete_video(tok, vid)
-        st.update(locked_until=str(today() + datetime.timedelta(days=RETRY_LOCKED_DAYS)), last_result="locked")
+        st.update(locked_until=str(today() + datetime.timedelta(days=RETRY_LOCKED_DAYS)), last_result="locked",
+                  last_upload_date="", last_video="")
         save_state(st)
         raise Stop("YouTube locked the upload as private (API audit not approved yet) - copy deleted, "
                    "upload the zip by hand")
@@ -265,7 +294,15 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("playlist skipped:", e)
     when = publish_time()
-    schedule_public(tok, vid, body, when)
+    for attempt in range(3):
+        try:
+            schedule_public(tok, vid, body, when)
+            break
+        except Exception as e:  # noqa: BLE001
+            if attempt == 2:
+                raise
+            print("scheduling failed, retrying:", str(e)[:100])
+            time.sleep(10)
     st.update(locked_until="", last_result="uploaded", last_video=vid, approved=True)
     st[f"last_{meta.get('kind', 'long')}"] = vid
     save_state(st)

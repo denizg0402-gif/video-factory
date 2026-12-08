@@ -1,0 +1,171 @@
+"""YouTube upload test against a FAKE YouTube (no network, no account). Runs in the self test so a code
+change can never break the daily upload unnoticed.
+
+    python tests/upload_test.py
+"""
+import json
+import os
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+import upload  # noqa: E402
+
+
+class Resp:
+    def __init__(self, status=200, data=None, headers=None, text=None):
+        self.status_code, self._data, self.headers = status, data or {}, headers or {}
+        self.text = text if text is not None else json.dumps(self._data)
+        self.ok = 200 <= status < 300
+        self.content = self.text.encode()
+
+    def json(self):
+        return self._data
+
+    def raise_for_status(self):
+        if not self.ok:
+            raise RuntimeError(f"HTTP {self.status_code}: {self.text[:80]}")
+
+
+class FakeYouTube:
+    """Answers like the YouTube Data API. `mode` picks the scenario."""
+
+    def __init__(self, mode="ok"):
+        self.mode, self.calls, self.deleted, self.put_fails, self.sched_fails = mode, [], [], 0, 0
+        self.privacy = "unlisted"
+
+    def post(self, url, **kw):
+        self.calls.append(("POST", url))
+        if "oauth2.googleapis.com/token" in url:
+            if self.mode == "expired":
+                return Resp(400, {"error": "invalid_grant"})
+            return Resp(200, {"access_token": "AT"})
+        if "upload/youtube/v3/videos" in url:
+            if self.mode == "quota":
+                return Resp(403, {"error": {"errors": [{"reason": "quotaExceeded"}]}},
+                            text='{"error":"quotaExceeded quota"}')
+            return Resp(200, headers={"Location": "https://upload.example/session"})
+        if "thumbnails/set" in url:
+            return Resp(200, {})
+        if url.endswith("/playlists"):
+            return Resp(200, {"id": "PL_NEW"})
+        if url.endswith("/playlistItems"):
+            return Resp(200, {})
+        return Resp(404, {})
+
+    def put(self, url, **kw):
+        self.calls.append(("PUT", url))
+        if "upload.example" in url:
+            if self.mode == "netdrop" and self.put_fails == 0:
+                self.put_fails += 1
+                raise upload.requests.ConnectionError("connection reset")
+            return Resp(200, {"id": "VID123"})
+        if url.endswith("/videos"):  # schedule publish
+            if self.mode == "schedfail_once" and self.sched_fails < 2:
+                self.sched_fails += 1
+                return Resp(500, {})
+            if self.mode == "schedfail":
+                return Resp(500, {})
+            assert kw["json"]["status"]["privacyStatus"] == "private" and kw["json"]["status"]["publishAt"]
+            return Resp(200, {})
+        return Resp(404, {})
+
+    def get(self, url, **kw):
+        self.calls.append(("GET", url))
+        if url.endswith("/videos"):
+            if self.mode == "rejected":
+                return Resp(200, {"items": [{"status": {"uploadStatus": "rejected", "rejectionReason": "duplicate"}}]})
+            priv = "private" if self.mode == "locked" else self.privacy
+            return Resp(200, {"items": [{"status": {"uploadStatus": "processed", "privacyStatus": priv},
+                                         "processingDetails": {"processingStatus": "succeeded"}}]})
+        if url.endswith("/playlists"):
+            return Resp(200, {"items": []})
+        return Resp(404, {})
+
+    def delete(self, url, **kw):
+        self.calls.append(("DELETE", url))
+        self.deleted.append(kw.get("params", {}).get("id"))
+        return Resp(204, {})
+
+
+def run(mode, state=None, kind="short"):
+    tmp = tempfile.mkdtemp()
+    os.chdir(tmp)
+    os.makedirs("output")
+    with open("output/meta.json", "w") as fh:
+        json.dump({"kind": kind, "title": "Test Title For Upload", "description": "Desc.", "tags": ["a"],
+                   "thumbnail": "thumbnail_a.jpg" if kind == "long" else None,
+                   "video": "short.mp4" if kind == "short" else "long.mp4"}, fh)
+    with open(f"output/{'short' if kind == 'short' else 'long'}.mp4", "wb") as fh:
+        fh.write(b"0" * 2048)
+    if kind == "long":
+        with open("output/thumbnail_a.jpg", "wb") as fh:
+            fh.write(b"0" * 1024)
+    upload.save_token("1//refresh", "SECRET")
+    upload.save_state(state or {})
+    fake = FakeYouTube(mode)
+    for name in ("post", "put", "get", "delete"):
+        setattr(upload.requests, name, getattr(fake, name))
+    upload.time.sleep = lambda s: None
+    os.environ.update(YT_CLIENT_ID="CID", YT_CLIENT_SECRET="SECRET", GITHUB_OUTPUT=os.path.join(tmp, "gh_out"))
+    msg = ""
+    try:
+        upload.main()
+    except upload.Stop as e:
+        msg = str(e)
+    out = open(os.path.join(tmp, "gh_out")).read() if os.path.exists(os.path.join(tmp, "gh_out")) else ""
+    return fake, upload.load_state(), msg, out
+
+
+def check(cond, what):
+    if not cond:
+        raise SystemExit(f"UPLOAD TEST FAILED: {what}")
+    print("ok -", what)
+
+
+if __name__ == "__main__":
+    os.environ.pop("YT_AUTO_UPLOAD", None)
+    os.environ.pop("YT_REFRESH_TOKEN", None)
+    today = str(upload.today())
+    f, st, msg, out = run("ok")
+    check("youtube=https://youtu.be/VID123" in out and st.get("last_short") == "VID123", "normal upload is scheduled")
+    check(st.get("last_upload_date") == today and st.get("playlist_short") == "PL_NEW", "state + playlist saved")
+
+    f, st, msg, out = run("ok", kind="long", state={"last_short": "S1", "playlist_long": "PL9"})
+    check("youtube=" in out and any("thumbnails/set" in u for _, u in f.calls), "long video with thumbnail")
+
+    f, st, msg, out = run("locked")
+    check("locked" in msg and f.deleted == ["VID123"] and st.get("locked_until") > today, "locked upload deleted")
+    check(st.get("last_upload_date") == "", "locked upload does not count as today's upload")
+
+    f, st, msg, out = run("ok", state={"locked_until": "2999-01-01"})
+    check("still locks" in msg and not any("upload/youtube" in u for _, u in f.calls), "waits while locked")
+
+    f, st, msg, out = run("expired")
+    check("YouTube connect" in msg, "expired connection explained")
+
+    f, st, msg, out = run("quota")
+    check("quota" in msg, "quota reached explained")
+
+    f, st, msg, out = run("netdrop")
+    check("youtube=https://youtu.be/VID123" in out, "upload resumes after a network drop")
+
+    f, st, msg, out = run("ok", state={"last_upload_date": today, "last_video": "OLD"})
+    check("already uploaded today" in msg and not any("upload/youtube" in u for _, u in f.calls),
+          "never two uploads on the same day")
+
+    f, st, msg, out = run("rejected")
+    check("rejected" in msg and f.deleted == ["VID123"] and st.get("last_upload_date") == "", "rejected file")
+
+    f, st, msg, out = run("schedfail_once")
+    check("youtube=https://youtu.be/VID123" in out, "scheduling retried")
+
+    f, st, msg, out = run("schedfail")
+    check("do NOT upload it again" in msg and st.get("last_upload_date") == today, "late failure: no duplicate")
+
+    os.environ["YT_AUTO_UPLOAD"] = "off"
+    f, st, msg, out = run("ok")
+    os.environ.pop("YT_AUTO_UPLOAD", None)
+    check("switched off" in msg and not f.calls, "switch off works")
+    print("UPLOAD TEST PASSED")
