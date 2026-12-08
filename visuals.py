@@ -2,14 +2,12 @@
 AI images (with a daily budget), the cartoon style, camera motion on stills, animated charts."""
 import base64
 import io
-import math
 import os
 import random
-import subprocess
 import time
 
 import requests
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 import fx
 

@@ -21,9 +21,9 @@ import visuals
 import rig
 import scene as scene_mod
 import agents
-from main import (ANGLES, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ask, ass_time,
-                  call_gemini, call_groq, call_openrouter, clean_scene, make_cast, norm_text, parse_json,
-                  pick_background, run, voice_scene, write_meta, VOICE_RATE, sources_line)
+from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ask, ass_time,
+                  clean_scene, make_cast, norm_text, pick_background, run, voice_scene, write_meta, VOICE_RATE,
+                  sources_line)
 
 W, H = 1280, 720
 N_CHAPTERS = 8

@@ -1,7 +1,6 @@
 """Weekly health check: tests every key and the YouTube connection. Sends a notification ONLY when
 something needs the owner (in Turkish, with the exact fix), so a quiet phone means all is well.
 Run by .github/workflows/health.yml every Monday, or by hand."""
-import json
 import os
 import sys
 

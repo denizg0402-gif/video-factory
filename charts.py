@@ -5,7 +5,6 @@ Every chart: title that pops in, numbers that count up, an automatic callout on 
 drop (+329% / -58% / CRASH), a highlighted winner, moving paper background, and optionally the
 channel's puppet standing next to the chart reacting to the numbers while it talks."""
 import math
-import random
 import subprocess
 
 from PIL import Image, ImageDraw, ImageFont
