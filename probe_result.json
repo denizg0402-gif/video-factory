@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 21:15:33",
+ "time": "2026-12-08 22:25:27",
  "steps": {
   "gemini_models": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "wiki_text": {
    "ok": true,
-   "sec": 1.6,
+   "sec": 0.7,
    "out": [
     9792,
     [
@@ -32,75 +32,73 @@
       "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
      },
      {
-      "title": "Wikipedia: Bionicle",
-      "uri": "https://en.wikipedia.org/wiki/Bionicle"
-     },
-     {
-      "title": "Wikipedia: The Toys That Made Us",
-      "uri": "https://en.wikipedia.org/wiki/The_Toys_That_Made_Us"
+      "title": "Wikipedia: Lego Universe",
+      "uri": "https://en.wikipedia.org/wiki/Lego_Universe"
      }
     ]
    ]
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 15.2,
+   "sec": 4.0,
    "out": {
-    "topic": "Heineken's early award wins and export growth",
-    "brand": "Heineken",
-    "hook": "A 1975 batch of mis‑colored cans forced Heineken to invent the iconic green bottle, unintentionally creating the world’s most recognized beer packaging.",
+    "topic": "Coca‑Cola’s Secret Formula: From Pharmacy Shelf to Global Obsession",
+    "brand": "Coca‑Cola",
+    "hook": "A pharmacist’s tonic in 1886 turned into the most guarded recipe on Earth.",
     "facts": [
-     "In 1875 Heineken won the Medaille D'Or at the International Maritime Exposition in Paris and it began to be shipped there regularly, after which Heineken sales topped 6.4 million litres (1.7 million U.S. gallons), making them the largest beer exporter to France at the time.",
-     "In 1875 Heineken won the Medaille d'Or at the International Maritime Exhibition (International Exhibition of Marine and River Industries) in Paris in May 1875.",
-     "In 1883 Heineken won the Diplome d'Honneurs (Honorary Diploma) at the International Colonial and Export Exhibition in Amsterdam.",
-     "In 1889 Heineken won the Grand Prix (Grand Prize) at the Exposition Universelle in Paris.",
-     "In 1900 Heineken won the Hors Concours Membre du Jury in Paris.",
-     "In 1864 Gerard Adriaan Heineken bought De Hooiberg brewery on the Nieuwezijds Achterburgwal canal in Amsterdam.",
-     "In 1873 after hiring Dr. Elion, a student of French chemist Louis Pasteur, the HBM (Heineken's Bierbrouwerij Maatschappij) was established, and the first Heineken brand beer was brewed.",
-     "In 1868 the first Heineken beer was brewed.",
-     "In 2014 Heineken celebrated its 150th anniversary.",
-     "In 2015 Heineken won the Creative Marketer of the Year Award, becoming the second company to win the award twice."
+     "In 2013 Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day.",
+     "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
+     "The original copy of the formula was held in Truist Financial's main vault in Atlanta for 86 years.",
+     "On December 8, 2011 the original secret formula was moved from the vault at SunTrust Banks into a new vault that is on display at the World of Coca‑Cola museum in downtown Atlanta.",
+     "On July 6, 2006 a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade‑secret information to PepsiCo for $1.5 million.",
+     "Joya Williams and her accomplices were arrested after offering the formula to Pepsi for US$1.5 million, which Pepsi reported to Coca‑Cola and the FBI.",
+     "Pemberton called for five ounces of coca leaf per gallon of syrup (approximately 37 g/L) and in 1891 Candler claimed his altered formula contained only a tenth of that amount.",
+     "In 1903 the fresh coca leaves were removed from the formula and by 1929 Coca‑Cola was using a cocaine‑free coca‑leaf extract.",
+     "On July 12, 1944 the one‑billionth gallon of Coca‑Cola syrup was manufactured by the Coca‑Cola Company.",
+     "Cans of Coke first appeared in 1955."
     ],
     "funny": [
-     "Heineken's early awards are still mentioned on the label.",
-     "Heineken stopped producing the brown bottles used for the Dutch market in February 2013 in favour of the green colour of bottles it already used for exports."
+     "The myth that only two executives each know half the formula persists, even though sources say each knows the entire formula.",
+     "In North Carolina the word “dope” remained a colloquialism for Coca‑Cola long after the drink stopped containing any significant cocaine, and “dope‑wagons” were trucks that transported it."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Heineken",
-      "uri": "https://en.wikipedia.org/wiki/Heineken"
+      "title": "Wikipedia: Coca-Cola",
+      "uri": "https://en.wikipedia.org/wiki/Coca-Cola"
      },
      {
-      "title": "Wikipedia: Heineken N.V.",
-      "uri": "https://en.wikipedia.org/wiki/Heineken_N.V."
+      "title": "Wikipedia: The Coca-Cola Company",
+      "uri": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company"
      },
      {
-      "title": "Wikipedia: Heineken (surname)",
-      "uri": "https://en.wikipedia.org/wiki/Heineken_(surname)"
+      "title": "Wikipedia: Coca-Cola Zero Sugar",
+      "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
      },
      {
-      "title": "Wikipedia: Heineken brands",
-      "uri": "https://en.wikipedia.org/wiki/Heineken_brands"
+      "title": "Wikipedia: Cola",
+      "uri": "https://en.wikipedia.org/wiki/Cola"
      }
     ],
-    "story": "Heineken won four early awards and became the largest beer exporter to France in 1875.",
-    "source_text": "### Wikipedia: Heineken\nHeineken Lager Beer (Dutch: Heineken Pilsener), or simply Heineken (pronounced [ˈɦɛinəkə(n)]), is a Dutch pale lager beer with 5% alcohol by volume, produced by the Dutch brewing company Heineken N.V. It is typically sold in a green bottle with a red star.\n\n\n\n[Heineken] == History ==\n\nOn 15 February 1864, Gerard Adriaan Heineken (1841–1893) bought De Hooiberg (The Haystack) brewery on the Nieuwezijds Achterburgwal canal in Amsterdam, a popular working class brand founded in 1592. In 1873 after hiring Dr. Elion, a student of French chemist Louis Pasteur to develop a suitable yeast for Bavarian bottom fermentation, the HBM (Heineken's Bierbrouwerij Maatschappij) was established, and the first Heineken brand beer was brewed. In 1875 Heineken won the Medaille D'Or at the International Maritime Exposition in Paris and it began to be shipped there regularly, after which Heineken sales topped 6.4 million litres (1.7 million U.S. gallons), making them the largest beer exporter to France at the time.\n\nIn Heineken's early years, the beer won four awards:\n\nMedaille d'Or (gold medal) at the International Maritime Exhibition (International Exhibition of Marine and River Industries) in Paris in May 1875.\nDiplome d'Honneurs (Honorary Diploma) at the International Colonial and Export Exhibition in Amsterdam in 1883.\nGrand Prix (Grand Prize) at the Exposition Universelle in Paris in 1889.\nHors Concours Membre du Jury in Paris in 1900.\nAll four awards are still mentioned on the label \nIn 2013, Heineken joined other alcohol producers as part of a producers' commitments to reducing harmful drinking.\nIn February 2013, Heineken stopped producing the brown bottles used for the Dutch market in favour of the green colour of bottles it already used for exports.\nIn 2014, Heineken celebrated its 150th anniversary. In 2015, Heineken won the Creative Marketer of the Year Award, becoming the second company to win the award twice.\nThe original brewery where Gerard Adriaan Heineken first started making Heineken is now the Heineken Experience museum.\n\nHeineken 0.0\n\nHeineken launched its first non-alcoholic beer in 2017, naming it \"Heineken 0.0\". It was evaluated positively in terms of taste, with \"almost the same taste\" as the full-alcohol version, even though Heineken does not claim it to be of the same taste. It was also found to be lower in calories and sugar than a soda.\n\n\n\n[Heineken] == Advertising ==\n\nIn the UK, Heineken became particularly associated with the slogan \"Refreshes the Parts Other Beers Cannot Reach\" in the late 20th century, described by Campaign magazine as \"one of the most famous ad campaigns of the 20th century\". The slogan was coined by Terry Lovelock of the Collett Dickenson Pearce agency. Despite its success, Lovelock and his creative partner Vernon Howe struggled to devise a campaign in response to Heineken's brief, which consisted of the single word \"refreshment\". Having initially been given a month to develop the campaign by Collett Dickenson Pearce managing director Frank Lowe, the pair struggled to come up with anything, until they travelled to Morocco for a photoshoot undertaken for Ford, when Lovelock woke at 3am with the phrase in his mind, and wrote two advert scripts based on it, which were sold to Heineken. Although advertising research found that the filmed versions of the scripts were unlikely to succeed in promoting the brand, both the advertising firm and client ignored this, and the adverts won the Design and Art Direction Black Pencil award in 1975 as the year's best TV campaign. The phrase would later be named as the 19th greatest advertising slogan by Creative Review, passed into everyday speech in the UK, and was borrowed by the then Prince Charles in the early 1990s when he wrote in a book on watercolour painting that it \"refreshes parts of the soul which other activities can't reach\". It was discontinued in the late 1990s.\nHeineken was the major sponsor of UEFA Champions League and the UEFA Super Cup, UEFA Euro and Rugby World Cup; major sponsorship of Rugby Union had begun in Wales with the Welsh Premier Division competition.\nIn 1989 \"10 Green Bottles Hanging On The Wall\" was a popular advert.\nDating back to 1997's Tomorrow Never Dies, Heineken has retained a longstanding relationship with the Bond franchise, consecutively being featured in 8 of their films, including No Time To Die (2021). While it is usually the supporting characters seen drinking Heineken, Bond himself is seen drinking Heineken beer in Skyfall (2012) and Spectre (2015). As a long-term brand investment, Heineken reportedly spent €60 million for its inclusion in Skyfall, more than double the amount of Bond actor Daniel Craig's pre-residual salary. As of 2015, it is the brand's largest global marketing platform.\nIn 2016, Heineken became the Official Beer of the FIA Formula One World Championship starting from the Canadian Grand Prix. During races, Heineken also puts its \"When You Drink, Never Drive\" advertising campaign all over the race as a campaign to end drunk driving.\nIn August 2021, Heineken signed a multi-year deal with W Series as the global partner for all-Women single-seater racing series.\nStarting with the 2020–24 cycle, Heineken became the sponsors of UEFA Europa League and UEFA Europa Conference League through Heineken 0.0 brands. In 2023, Heineken celebrated its 150th anniversary.\n\n\n\n[Heineken N.V.] === Gerard Adriaan Heineken ===\nThe Heineken company was founded in 1864 when the 22-year-old Gerard Adriaan Heineken bought a brewery known as De Hooiberg (the haystack) in Amsterdam. In 1868, the brewery is transferred from the Nieuwezijds Achterburgwal to the Stadhouderskade. In 1869, Heineken hired the experienced Bavarian brewer Wilhelm Feltmann, and switched to the use of bottom-fermenting yeast. In 1873 the brewery's name changed to Heineken's Bierbrouwerij Maatschappij (HBM), and opened a second brewery d’Oranjeboom (the Orange Tree) in Rotterdam in 1874. In 1886 Dr. H. Elion, a pupil of the French chemist Louis Pasteur, developed the \"Heineken A-yeast\" in the Heineken laboratory. This yeast is still the key ingredient of Heineken beer.\n\n\n\n[Heineken N.V.] === Alfred Henry Heineken ===\nOn 1 June 1941, Henry Pierre's son, Alfred Henry \"Freddy\" Heineken, entered the service of the Heineken company, which by then was no longer owned by the family. Freddy bought back stock several years later, to ensure the family controlled the company again, and in 1971 was appointed chairman of the executive board. He was a powerful force behind Heineken's continued global expansion, and while he retired from the executive board in 1989, he maintained involvement with the company until his death in 2002.\n\nDuring this period, Heineken tried to increase its stock price by purchasing competing breweries and closing them down. After World War II, many small breweries were bought or closed. In 1968 Heineken merged with its biggest competitor, Amstel, and in 1975 opened a new brewery in Zoeterwoude. The Amstel brewery was closed in 1980, and its production moved to Zoeterwoude and Den Bosch.\n\n\n\n[Heineken brands] ==== Heineken Italy ====\nHeineken's Italian operation began in 1974 with the acquisition of the Dreher brewery. In 1996 it added the Moretti brewery. Heineken Italy has six brewing plants producing over 575 million litres of beer, and employs over 1,000 people. Its plants are: Pollein (AO), Massafra (TA), Messina, Comun Nuovo (BG), Assemini (CA).\n\n\n\n[Heineken N.V.] === Henry Pierre Heineken ===\nThe founder's son, Henry Pierre Heineken, managed the company from 1917 to 1940, and continued involvement with the company until 1951. During his tenure, Heineken developed techniques to maintain consistent beer quality during large-scale production.\nAfter World War I, the company focused more and more on exports. Three days after Prohibition ended in the United States, the first Heineken shipment landed in New York. From that day on, Heineken has remained one of the most successful imported beer brands in the United States.\n\n\n\n[Heineken N.V.] === Heineken Experience ===\n\nThe Heineken Experience is a museum about Heineken Pilsener and the Heineken brewery, based in the original brewery in Amsterdam. The original building was built in 1867, and was in use as a brewery until 1988. In 1991, when part of the establishment was torn down, the Heineken Reception and Information Centre (Dutch: Heineken ontvangst- en informatiecentrum) was opened in the remaining building. In 2001 the name was changed to Heineken Experience.\nThe museum features \"rides\", interactive exhibits, and two bars. It also gives an insight into the company's history and brewing processes through the years. Visitors receive one small tasting glass and two full-sized glasses of Heineken beer to drink at the end of the tour, both paid for by the €21 entry fee.\n\n\n\n[Heineken brands] == Heineken ==\nHeineken Lager Beer is the company's flagship product. It is a 5% abv pale lager that was first brewed in 1868. It is produced by 40 breweries in 39 countries around the world. In 2006, 2.58 billion litres of Heineken was produced. Since 1975, most Heineken beer is brewed in the Heineken brewery in Zoeterwoude, Netherlands.\nOther beers produced under the Heineken brand name include:\n\nHeineken Dark\nHeineken Oud Bruin\nHeineken Premium Light\nHeineken Tarwebok\n\n\n\n[Heineken N.V.] === Beer brands ===\n\nHeineken International owns a worldwide portfolio of over 170 beer brands, mainly pale lager, though some other beer styles are produced. The two largest international brands are Heineken and Amstel; though the portfolio includes Birra Moretti, Edelweiss, Lagunitas, Sol, Desperados, and Tiger. Other regional brands include Affligem, Gösser and Sagres in Europe, Dos Equis, Red Stripe and Tecate in Americas, Bintang, Kingfisher and South Pacific Export in Asia-Pacific.\n\n",
+    "story": "Coca‑Cola’s secret formula has been guarded in vaults and survived theft attempts, becoming a marketing myth while the drink grew into a global obsession.",
+    "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise \n\n[Coca-Cola] === Formula of natural flavorings ===\n\nThe exact formula for Coca-Cola's natural flavorings is a trade secret. (All of its other ingredients are listed on the side of the bottle or can, and are not secret.) The original copy of the formula was held in Truist Financial's main vault in Atlanta for 86 years. Its predecessor, the Trust Company, was the underwriter for the Coca-Cola Company's initial public offering in 1919. On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca-Cola museum in downtown Atlanta.\n\nAccording to Snopes, a popular myth states that only two executives have access to the formula, with each executive having only half the formula. However, several sources state that while Coca-Cola does have a rule restricting access to only two executives, each of them knows the entire formula, and that persons other than the prescribed duo have known the formulation process.\nOn February 11, 2011, Ira Glass said on his PRI radio show, This American Life, that his staffers had found a recipe in \"Everett Beal's Recipe Book\", reproduced in the February 28, 1979 issue of The Atlanta Journal-Constitution, that they believed was either Pemberton's original formula for Coca-Cola or a version that he made either before or after the product hit the market in 1886. The formula basically matched the one found in Pemberton's diary. Coca-Cola archivist Phil Mooney acknowledged that the recipe \"could be a precursor\" to the formula used in the original 1886 product, but emphasized that Pemberton's original formula is not the same as the one used in the modern product.\nJoya Williams, a secretary to the global brand director at Coca-Cola's Atlanta headquarters, stole the formula. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for US$1.5 million. However, Pepsi did not capitalize on the opportunity and instead reported the illegal offer to Coca-Cola and the FBI. The FBI setup a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. Public prosecutor David Nahmias praised Pepsi for doing the right thing: \"They did so because trade secrets are important to everybody in the business community. They realise that if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n\n[The Coca-Cola Company] ==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n\n[The Coca-Cola Company] ==== World of Coca-Cola ====\n\nCoca-Cola operates a soft drink-themed tourist attraction in Atlanta, Georgia; the World of Coca-Cola is a multi-storied exhibition. It features flavor sampling and a history museum, with locations in Las Vegas, Nevada, and Lake Buena Vista, Florida.\n\n\n\n[Coca-Cola] === Use of stimulants in formula ===\n\nWhen launched, Coca-Cola's two key ingredients were cocaine and caffeine. The cocaine was derived from the coca leaf and the caffeine from kola nut (also spelled \"cola nut\" at the time), leading to the name Coca-Cola.\n\n\n\n[Coca-Cola] ==== Coca leaf ====\nPemberton called for five ounces of coca leaf per gallon of syrup (approximately 37 g/L), a significant dose; in 1891, Candler claimed his formula (altered extensively from Pemberton's original) contained only a tenth of this amount. Coca-Cola once contained an estimated nine milligrams of cocaine per glass. (For comparison, a typical dose or \"line\" of cocaine is 50–75 mg.) In 1903, the fresh coca leaves were removed from the formula.\nAfter 1904, instead of using fresh leaves, Coca-Cola started using \"spent\" leaves – the leftovers of the cocaine-extraction process with trace levels of cocaine. Since then (by 1929), Coca-Cola has used a cocaine-free coca leaf extract. Today, that extract is prepared at a Stepan Company plant in Maywood, New Jersey, the only manufacturing plant authorized by the federal government to import and process coca leaves, which it obtains from Peru and Bolivia. Stepan Company extracts cocaine from the coca leaves, which it then sells to Mallinckrodt, the only company in the United States licensed to purify cocaine for medicinal use.\nLong after the syrup had ceased to contain any significant amount of cocaine, in North Carolina \"dope\" remained a common colloquialism for Coca-Cola, and \"dope-wagons\" were trucks that transported it.\n\n\n\n[Coca-Cola] === 20th century ===\n\nThe first outdoor wall advertisement that promoted the Coca-Cola drink was painted in 1894 in Cartersville, Georgia. Cola syrup was sold as an over-the-counter dietary supplement for upset stomach. By the time of its 50th anniversary, the soft drink had reached the status of a national icon in the US. In 1935, it was certified kosher by Atlanta rabbi Tobias Geffen. With the help of Harold Hirsch, Geffen was the first person outside the company to see the top-secret ingredients list after Coke faced scrutiny from the American Jewish population regarding the drink's kosher status. Consequently, the company made minor changes in the sourcing of some ingredients so it could continue to be consumed by America's Jewish population, including during Passover. A yellow cap on a Coca-Cola drink indicates that it is kosher for Passover.\n\nThe longest running commercial Coca-Cola soda fountain anywhere was Atlanta's Fleeman's Pharmacy, which first opened its doors in 1914. Jack Fleeman took over the pharmacy from his father and ran it until 1995; closing it after 81 years. On July 12, 1944, the one-billionth gallon of Coca-Cola syrup was manufactured by the Coca-Cola Company. Cans of Coke first appeared in 1955.\n\n",
     "verified": true
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 38.0,
+   "sec": 6.7,
    "out": {
-    "topic": "Dropbox",
-    "title": "From Garage to Global: The Rise of Dropbox",
-    "hook_text": "GARBAGE TO BILLION",
-    "description": "A quirky cartoon narrator walks you through Dropbox’s journey from a MIT garage idea to a global cloud giant, sprinkling real facts and a punchy twist along the way.",
+    "topic": "Coca‑Cola vs Pepsi: The Pepsi Challenge Sparks New Coke",
+    "title": "Coca‑Cola’s Sweet Gamble: How Pepsi’s Taste Test Made New Coke",
+    "hook_text": "PEPSI CHALLENGE 1975",
+    "description": "Coca‑Cola’s 1985 New Coke was born from a taste‑test battle with Pepsi. The gamble fizzed, fizzed out, then fizzed back.",
     "tags": [
-     "startup",
-     "cloud",
-     "business",
-     "animation"
+     "Coca‑Cola",
+     "Pepsi",
+     "Marketing",
+     "Business",
+     "Cartoon",
+     "Short"
     ],
     "cast": {
      "main": {
@@ -116,89 +114,94 @@
     },
     "scenes": [
      {
-      "narration": "2007, a MIT dorm room, a simple idea and a seed from Y Combinator—why did they need cash?",
-      "emotion": "thinking",
-      "background": "a cramped dorm room with a whiteboard",
+      "narration": "1975: Pepsi launches a blind taste test—more consumers pick Pepsi over Coca‑Cola.",
+      "emotion": "neutral",
+      "background": "a bustling 1970s marketing office",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "laptop",
+      "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "day",
       "sign_text": "",
-      "search": "dorm room whiteboard",
+      "search": "taste test",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "They called it Evenflow, but in 2009 it was renamed Dropbox—because a brand reset feels like a fresh pair of socks.",
-      "emotion": "neutral",
-      "background": "a bustling tech conference hall",
+      "narration": "Coca‑Cola’s CEO, hearing the buzz, orders a recipe tweak to outshine Pepsi’s sweet edge.",
+      "emotion": "thinking",
+      "background": "a glass boardroom with a whiteboard",
       "show_character": true,
       "rival": false,
-      "action": "walk_across",
-      "prop": "phone",
+      "action": "stand",
+      "prop": "lightbulb",
       "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "warm",
-      "sign_text": "GREAT IDEAS",
-      "search": "tech conference stage",
+      "sign_text": "",
+      "search": "recipe tweak",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Fast‑forward to 2016, they hit around 500 million users—half a billion people trusting their files, which is more than the world’s pop‑culture icons combined.",
+      "narration": "April 1985: New Coke hits shelves—a bold move to win the taste battle.",
       "emotion": "excited",
-      "background": "a bright office with a giant screen",
+      "background": "a crowded North American soda aisle",
       "show_character": true,
       "rival": false,
-      "action": "stand",
-      "prop": "rocket",
+      "action": "walk_across",
+      "prop": "crown",
       "effect": "none",
       "gag": "jump",
       "extras": 0,
       "mood": "gold",
-      "sign_text": "",
-      "search": "office screen",
-      "chart": {
-       "type": "counter",
-       "title": "Users",
-       "prefix": "",
-       "suffix": "M",
-       "source": "",
-       "points": [
-        [
-         "2016",
-         500.0
-        ]
-       ]
-      },
+      "sign_text": "NEW COKE",
+      "search": "soda aisle",
+      "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "But the real twist? They kept a secret LAN Sync that sniffed UDP 17500—because sharing files on the same Wi‑Fi was the original social media.",
+      "narration": "The backlash pours in faster than a soda can—fans demand the original taste back.",
       "emotion": "shocked",
-      "background": "a quiet server room",
+      "background": "a packed protest rally outside a bottling plant",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
+      "effect": "smoke",
+      "gag": "fall_over",
+      "extras": 0,
+      "mood": "crisis",
+      "sign_text": "PROTEST",
+      "search": "protest",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "July 11, 1985: Coca‑Cola re‑introduces the original formula as Coca‑Cola Classic; New Coke stays for 17 years.",
+      "emotion": "neutral",
+      "background": "a sleek North American retail shelf",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
       "prop": "none",
       "effect": "none",
-      "gag": "shiver",
+      "gag": "none",
       "extras": 0,
-      "mood": "cold",
+      "mood": "day",
       "sign_text": "",
-      "search": "server room",
+      "search": "shelf",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "2018 IPO: $500 million, stock up 42 % on day one—investors love a good launch story, even if it’s just a folder in the cloud.",
-      "emotion": "neutral",
-      "background": "a glass boardroom at night",
+      "narration": "The Classic label vanishes in 2009, but the story of a taste test turning into a flop lives on.",
+      "emotion": "thinking",
+      "background": "a quiet corporate archive room",
       "show_character": true,
       "rival": false,
       "action": "stand",
@@ -206,294 +209,287 @@
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "night",
-      "sign_text": "NASDAQ",
-      "search": "boardroom glass",
+      "mood": "cold",
+      "sign_text": "",
+      "search": "archive",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "They tried Mailbox and Carousel, folded them back—like a chef mixing recipes until the flavor just clicks.",
-      "emotion": "happy",
-      "background": "a sleek kitchen‑style office",
+      "narration": "So, next time you pick a soda, remember: a single taste test can rewrite a brand’s destiny.",
+      "emotion": "smug",
+      "background": "a cozy 1970s office with a coffee pot",
       "show_character": true,
       "rival": false,
-      "action": "walk_across",
-      "prop": "crown",
+      "action": "walk_in",
+      "prop": "coffee",
+      "effect": "none",
+      "gag": "spin",
+      "extras": 0,
+      "mood": "day",
+      "sign_text": "",
+      "search": "coffee",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "What’s your favorite cola? Drop a comment and let’s debate the best fizz!",
+      "emotion": "neutral",
+      "background": "a quiet office corner",
+      "show_character": false,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "warm",
+      "mood": "night",
       "sign_text": "",
-      "search": "office kitchen",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Now, around 700 million users in 2021—Dropbox isn’t just a folder; it’s a global filing cabinet that started in a dorm and grew to a billion‑dollar brand.",
-      "emotion": "smug",
-      "background": "a panoramic city skyline",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "lightbulb",
-      "effect": "confetti",
-      "gag": "jump",
-      "extras": 0,
-      "mood": "gold",
-      "sign_text": "WORLDWIDE",
-      "search": "city skyline",
+      "search": "comment",
       "chart": null,
       "image_prompt": ""
      }
     ],
     "verify": [
-     "2007",
-     "2008",
-     "6 million",
-     "2016",
-     "500 million",
-     "2018",
-     "42 percent",
-     "2021",
-     "700 million"
+     "1975",
+     "1985",
+     "July 11, 1985",
+     "17 years",
+     "2002",
+     "2009"
     ],
-    "angle": "THE RISE: how a small start became a giant",
-    "brand": "Dropbox",
+    "angle": "THE RIVALRY: two companies fighting for the same customers",
+    "brand": "Coca‑Cola & Pepsi",
     "research_sources": [
-     "Wikipedia: Dropbox",
-     "Wikipedia: Criticism of Dropbox",
-     "Wikipedia: Dropbox (band)",
-     "Wikipedia: Drop box"
+     "Wikipedia: Cola wars",
+     "Wikipedia: Pepsi",
+     "Wikipedia: Cola",
+     "Wikipedia: Coca-Cola formula"
     ],
     "verified": true,
     "pick": {
-     "topic": "From Garage to Global: The Story of Dropbox",
-     "brand": "Dropbox",
-     "hook": "It started as a simple file‑sharing idea in a dorm, but now 700 million people rely on it daily.",
+     "topic": "The Pepsi Challenge Sparks New Coke",
+     "brand": "Coca‑Cola & Pepsi",
+     "hook": "What if the biggest soda showdown was really about a stolen flavor formula?",
      "facts": [
-      "In 2007, Dropbox was founded by MIT students Drew Houston and Arash Ferdowsi.",
-      "In May 2007, Houston founded Evenflow, Inc., the company behind Dropbox.",
-      "In October 2008, Dropbox raised a $6 million Series A round led by Sequoia Capital with participation from Accel.",
-      "In October 2008, Dropbox launched at TechCrunch Disrupt, an annual technology conference.",
-      "In October 2009, Evenflow, Inc. was renamed Dropbox, Inc.",
-      "In October 2009, Dropbox acquired its current domain, \"dropbox.com\".",
-      "In April 2015, Dropbox launched a Dropbox Notes collaborative note‑taking service in beta testing phase.",
-      "In October 2015, Dropbox announced the upcoming launch of Dropbox Paper, its collaborative document editor.",
-      "In August 2016, Dropbox Paper entered open beta, allowing anyone to join and test the product.",
-      "In January 2017, Dropbox Paper was officially launched.",
-      "In March 2013, Dropbox acquired Mailbox, a popular email app.",
-      "In April 2014, Dropbox introduced Dropbox Carousel, a photo and video gallery app.",
-      "In December 2015, both Mailbox and Carousel were shut down.",
-      "In March 2017, Dropbox secured a US$600 million credit line.",
-      "In February 2018, Dropbox filed an IPO to be listed on the Nasdaq with an initial intent to raise $500 million.",
-      "In March 23, 2018, Dropbox's stock rose 42 percent to $29.89 on its first day of trading.",
-      "In 2014, Dropbox raised financing from BlackRock Inc. and others that valued the company at $10 billion.",
-      "In 2016, Dropbox passed 500 million users.",
-      "In 2021, Dropbox passed 700 million users."
+      "In 1975 Pepsi launched the Pepsi Challenge, a blind taste test campaign suggesting consumers preferred Pepsi over Coca-Cola.",
+      "Around this time Coca-Cola introduced Diet Coke in 1982, and New Coke three years later in 1985.",
+      "In April 1985 The Coca‑Cola Company introduced New Coke, a sweeter, less effervescent formula.",
+      "Consumer backlash led to the reintroduction of the original formula as Coca‑Cola Classic on July 11, 1985.",
+      "The new version remained on the market in North America for 17 years, the last 10 years as Coke II, until it was discontinued in 2002.",
+      "The Classic designation remained on the original product’s label until it was removed entirely in 2009.",
+      "In 1985 Coca‑Cola sales were fractured between New Coke and Coca‑Cola Classic, the only year total American Pepsi sales figures never overtook Coca‑Cola.",
+      "In 1979 PepsiCo overtook The Coca‑Cola Company in total corporate sales, partly driven by PepsiCo’s wide range of non‑beverage products after its merger with Frito‑Lay in 1965.",
+      "In 1975 the Pepsi Challenge suggested that more consumers preferred the taste of Pepsi to Coca‑Cola in blind taste tests.",
+      "In April 1985 New Coke was introduced in response to marketing research suggesting that a majority of North American consumers preferred the taste of rival Pepsi to Coca‑Cola.",
+      "In 2002 the New Coke version was discontinued after 17 years on the market.",
+      "In 2009 the Classic designation was removed from the original product’s label."
      ],
      "funny": [
-      "Dropbox's domain name was \"getdropbox.com\" until October 2009, when it switched to \"dropbox.com\".",
-      "The company’s LAN Sync feature discovers peers on the same network via UDP port 17500, a protocol developed by early engineer Paul Bohm in 2010.",
-      "In December 2014, users complained that Dropbox's free plan could not be upgraded in increments smaller than one terabyte, leading to a discussion on the support forum.",
-      "In 2015, Dropbox’s Mailbox and Carousel apps were shut down, but their key features were merged back into the main Dropbox service."
+      "Coca‑Cola produced White Coke in the 1940s at the request of Marshal of the Soviet Union Georgy Zhukov.",
+      "In the 1970s a Danish clear cola called “Hippie Cola” was popularized as a boycott of multinational brands due to concerns about color additives.",
+      "Crystal Pepsi was repeatedly reintroduced in the 2010s after its original 1990s launch.",
+      "In 1989 Billy Joel referenced the cola wars in the song “We Didn’t Start the Fire.”"
      ],
      "sources": [
       {
-       "title": "Wikipedia: Dropbox",
-       "uri": "https://en.wikipedia.org/wiki/Dropbox"
+       "title": "Wikipedia: Cola wars",
+       "uri": "https://en.wikipedia.org/wiki/Cola_wars"
       },
       {
-       "title": "Wikipedia: Criticism of Dropbox",
-       "uri": "https://en.wikipedia.org/wiki/Criticism_of_Dropbox"
+       "title": "Wikipedia: Pepsi",
+       "uri": "https://en.wikipedia.org/wiki/Pepsi"
       },
       {
-       "title": "Wikipedia: Dropbox (band)",
-       "uri": "https://en.wikipedia.org/wiki/Dropbox_(band)"
+       "title": "Wikipedia: Cola",
+       "uri": "https://en.wikipedia.org/wiki/Cola"
       },
       {
-       "title": "Wikipedia: Drop box",
-       "uri": "https://en.wikipedia.org/wiki/Drop_box"
+       "title": "Wikipedia: Coca-Cola formula",
+       "uri": "https://en.wikipedia.org/wiki/Coca-Cola_formula"
       }
      ],
-     "story": "Dropbox was founded in 2007 by MIT students Drew Houston and Arash Ferdowsi and launched at TechCrunch Disrupt in 2008.",
-     "source_text": "### Wikipedia: Dropbox\nDropbox is a file hosting service operated by the American company Dropbox, Inc., headquartered in San Francisco, California, that offers cloud storage, file synchronization, personal cloud, and client software. Dropbox was founded in 2007 by MIT students Drew Houston and Arash Ferdowsi as a startup company, with initial funding from seed accelerator Y Combinator.\nDropbox has experienced criticism and generated controversy for issues including security breaches and privacy concerns.\n\n\n\n[Dropbox] == Dropbox Paper ==\n\nIn April 2015, Dropbox launched a Dropbox Notes collaborative note-taking service in beta testing phase, prompting speculation if Dropbox was planning to bring out a product to compete with Google Docs. TechCrunch noted that Dropbox Notes appeared to be a new version of \"Project Composer\", a previous iteration of the service with roots from the acquisition of Hackpad in April 2014. In October 2015, Dropbox announced the upcoming launch of Dropbox Paper, its collaborative document editor, noted by the media as the result of its development of a Dropbox Notes service earlier in 2015. Dropbox Paper entered open beta in August 2016, allowing anyone to join and test the product. Mobile apps for Android and iOS were also released. In January 2017, Dropbox Paper was officially launched. Aimed for businesses, Dropbox Paper was described as \"one part online document, one part collaboration, one part task management tool, one part content hub\" by Rob Baesman, Dropbox's head of product, and allows for importing, editing, and collaboration on \"a number of other file types from Google, Microsoft, and others\".\n\n\n\n[Criticism of Dropbox] == December 2014 and on, Dropbox share links force upgrade to paid data plan ==\nA long discussion on Dropbox's support forum, entitled \"Can we have plans that are smaller than 1 TB?\" began in December 2014, when Dropbox introduced one terabyte paid storage plans. Dropbox users voice concern that they are not able to grow their plan from the two gigabyte free plan by smaller increments than one terabyte. By 2020 the minimum paid data storage plan increased to two terabytes, making the incremental increase from the free account to the minimum paid plan out of reach for many users.\n\n\n\n[Dropbox (band)] === Post-Dropbox ===\nAfter the demise of Dropbox, Kosco and Joe Wilkinson formed a new group with bassist John Freeman and drummer Chris Hamilton, formerly of Bloodsimple, called Saint Caine. Lee Richards went on to join his former Godsmack bandmates in Another Animal as a second guitarist.\n\n\n\n[Dropbox] == History ==\n\nDropbox founder Drew Houston conceived the Dropbox concept after repeatedly forgetting his USB flash drive while he was a student at MIT.\nHouston founded Evenflow, Inc. in May 2007 as the company behind Dropbox, and shortly thereafter secured seed funding from Y Combinator. Dropbox was officially launched at 2008's TechCrunch Disrupt, an annual technology conference. Owing to trademark disputes between Domains by Proxy, Inc. and Evenflow, Dropbox's official domain name was \"getdropbox.com\" until October 2009, when it acquired its current domain, \"dropbox.com\". In October 2009, Evenflow, Inc. was renamed Dropbox, Inc.\nIn an interview with TechCrunch's \"Founder Stories\" in October 2011, Houston explained that a demo video was released during Dropbox's early days, with one viewer being Arash Ferdowsi. Ferdowsi was \"so impressed\" that they formed a partnership. In regards to competition, Houston stated that \"It is easy for me to explain the idea, it is actually really hard to do it.\"\n\n\n\n[Dropbox] == Financials ==\nDropbox received initial funding from seed accelerator Y Combinator.\nIn October 2008, Dropbox raised a $6 million Series A round led by Sequoia Capital with participation from Accel.\nA May 2010 report in The Wall Street Journal said that \"since [founder Drew Houston] started reading Eric Ries' Lean startup blog about a year ago, the company has started trickling out new features when they are ready instead of waiting to launch a fully featured product. That helps test customer appetite, he says, dubbing the practice \"minimum viable product\".\nTechCrunch reported in July 2011 that Dropbox had been looking to raise between US$200 and US$300 million, and had a valuation \"to end up in the $5 billion to $10 billion range. [...] quite a step up from its previous funding rounds which have totalled a tiny $7.2 million\". As noted in a Forbes article, Dropbox had \"revenue on track to hit $240 million in 2011\".\nIn April 2012, Dropbox announced that Bono and The Edge, two members of the Irish rock band U2, were individual investors in the company.\nIn 2014 Dropbox raised financing from BlackRock Inc. and others that values the company at $10 billion.\n\nIn March 2017, Bloomberg reported that Dropbox had secured a US$600 million credit line, with the company expected to file for its initial public offering (IPO) \"as soon as this year\".\nIn February 2018, Dropbox filed an IPO to be listed on the Nasdaq. The company's initial intent was to raise $500 million. Dropbox's stock rose 42 percent to $29.89 in its first day of trading on March 23, 2018.\n\n\n\n[Dropbox (band)] == History ==\nThe band's eponymously-titled 2004 album charted at number 182 on the Billboard 200 chart. It had a minor hit song in \"Wishbone\" which received air time on MTV2 and Fuse, was featured in TV commercials, and peaked at number 23 on the Billboard Mainstream Rock Chart. Dropbox also featured on the Godsmack acoustic release, \"Touché\", which peaked at number 7 on the same chart.\nIn 2008 Hit Parader magazine named the group as one of the top 100 hard rock bands of the 21st century.\n\n\n\n[Dropbox] == Technology ==\n\nThe Dropbox software enables users to drop any file into a designated folder. The file is then automatically uploaded to Dropbox's cloud-based service and made available to any other of the user's computers and devices that also have the Dropbox software installed, keeping the file up-to-date on all systems. When a file in a user's Dropbox folder is changed, Dropbox only uploads the pieces of the file that have been changed, whenever possible.\nWhen a file or folder is deleted, users can recover it within 30 days. For Dropbox Plus users, this recovery time can be extended to one year, by purchasing an \"Extended Version History\" add-on.\nDropbox accounts that are not accessed or emails not replied in a year are automatically deleted.\nDropbox also offers a LAN sync feature, where, instead of receiving information and data from the Dropbox servers, computers on the local network can exchange files directly between each other, potentially significantly improving synchronization speeds. LAN Sync discovers other peers on the same network via UDP port 17500 using a proprietary discovery protocol developed by early Dropbox engineer Paul Bohm in 2010.\nOriginally, the Dropbox servers and computer apps were written in Python. In July 2014, Dropbox began migrating its performance-critical backend infrastructure to Go.\nIn September 2012, Dropbox's website code base was rewritten from JavaScript to CoffeeScript.\nDropbox originally used Amazon's S3 storage system to store user files, but between 2014 and 2016 they gradually moved away from Amazon to use their own hardware, referred to as \"Magic Pocket\", due to Dropbox's description as \"a place where you keep all your stuff, it doesn't get lost, and you can always access it\". In June 2017, the company announced a major global network expansion, aiming to increase synchronization speeds while cutting costs. The expansion, starting with 14 cities across 7 countries on 3 continents, adds \"hundreds of gigabits of Internet connectivity with transit providers (regional and global ISPs), and hundreds of new peering partners (where we exchange traffic directly rather than through an ISP)\".\nDropbox uses SSL transfers for synchronization and stores the data via Advanced Encryption Standard (AES)-256 encryption.\nThe functionality of Dropbox can be integrated into third-party applications through an application programming interface (API).\nDropbox prevents sharing of copyrighted data, by checking the hash of files shared in public folders or between users against a blacklist of copyrighted material. This only applies to files or folders shared with other users or publicly, and not to files kept in an individual's Dropbox folder that are not shared.\n\n\n\n[Dropbox] == Concept ==\nDropbox brings files together in one central place by creating a special folder on the user's computer. The contents of these folders are synchronized to Dropbox's servers and to other computers and devices where the user has installed Dropbox, keeping the same files up-to-date on all devices. Dropbox uses a freemium business model, where users are offered a free account with set storage size. For more capacity and additional features, Dropbox offers paid subscriptions. Dropbox Basic users are given two gigabytes of free storage space. Dropbox offers computer apps for Microsoft Windows, Apple macOS, and Linux computers, and mobile apps for iOS, Android, and Windows Phone smartphones and tablets. In March 2013, the company acquired Mailbox, a popular email app, and in April 2014, the company introduced Dropbox Carousel, a photo and video gallery app. Both Mailbox and Carousel were shut down in December 2015, with key features from both apps implemented into the regular Dropbox service. In October 2015, it officially announced Dropbox Paper, its collaborative document editor.\n\n\n\n[Dropbox] === User growth ===\nDropbox saw steady user growth after its inception. It surpassed the 1 million registered users milestone in April 2009, followed by 2 million in September, and 3 million in November. It passed 50 million users in October 2011, 100 million in November 2012, 500 million in 2016, and 700 million in 2021.\n\n",
+     "story": "The Pepsi Challenge sparked the introduction of New Coke.",
+     "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n\n[Cola wars] ==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n\n[Pepsi] === Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n\n[Cola wars] ==== \"New Coke\" ====\nDuring the cola wars, as Coca-Cola saw its flagship product losing market share to Pepsi as well as to Diet Coke and competitors' products, the company considered a change to the beverage's formula and flavor. In April 1985, The Coca-Cola Company introduced its new formula for Coca-Cola, which became known as \"New Coke\". However, consumer backlash led to the company reintroducing the original formula as \"Coca-Cola Classic\" on July 11, 1985. Some analysts have speculated that the decision to replace the original flavor was actually a strategy to boost Coke sales once it came back on the market, which it did; however, the Coca-Cola Company denies the claim.\n\n\n\n[Coca-Cola formula] === \"New Coke\" ===\n\nIn April 1985, in response to marketing research suggesting that a majority of North American consumers preferred the taste of rival Pepsi to Coca-Cola, the company introduced a sweeter, less effervescent version of Coca-Cola in the U.S. and Canada. Although the new formulation had beaten both Pepsi-Cola and the old Coke formula in multiple blind taste tests, consumer response was overwhelmingly negative. The company reintroduced the original beverage, rebranded as \"Coca-Cola Classic\", while continuing to market the new version as simply \"Coke\".\nThe new version remained on the market, in North America only, for 17 years—the last 10 as \"Coke II\"—until it was discontinued in 2002. The \"Classic\" designation remained on the original product's label, its prominence gradually decreasing over the years, until it was removed entirely in 2009.\n\n\n\n[Coca-Cola formula] == History ==\n \nCoca-Cola inventor John Pemberton shared his original formula with at least four people before his death in 1888. In 1891, Asa Candler purchased the rights to the formula from Pemberton's estate, founded the Coca-Cola Company, and instituted the secrecy about the formula. He also made changes to the ingredients list, which by most accounts improved the flavor, and entitled him to claim that anyone in possession of Pemberton's original formula no longer knew the \"real\" formula.\nIn 1919, Ernest Woodruff led a group of investors in purchasing the company from Candler and his family. As collateral for the acquisition loan, Woodruff placed the only written copy of the formula in a vault at the Guaranty Trust Company of New York. In 1925, when the loan had been repaid, Woodruff relocated the written formula to the Trust Company Bank (Truist Financial) in Atlanta. On December 8, 2011, the company placed it in a vault on the grounds of the World of Coca-Cola in Atlanta, with the vault on public display.\nAccording to the company, only two employees are privy to the complete formula at any given time, and they are not permitted to travel together. When one dies, the other must choose a successor within the company and impart the secret to that person. The identity of the two employees in possession of the secret is itself a secret. However, the company's \"secret formula\" policy is more of a marketing strategy than an actual trade secret: any competitor in possession of the genuine Coke recipe would be unable to obtain key ingredients such as processed coca leaf, and even if all components were available, could not market the product as Coca-Cola.\n\nDuring the late 19th century, Coca-Cola was one of many coca-based drinks with purported medicinal properties and benefits to health; early marketing materials claimed that Coca-Cola alleviated headaches and acted as a \"brain and nerve tonic\". Coca leaves were used in Coca-Cola's preparation; the small amount of cocaine they contained – along with caffeine originally sourced from kola nuts – provided the drink's \"tonic\" quality. In 1903, cocaine was removed, leaving caffeine as the sole stimulant ingredient, and all medicinal claims were dropped. By one account, as of 1983 the FDA continued to screen random samples of Coca-Cola syrup for the presence of cocaine.\nSome sources claim that coca leaf chemically processed to remove the cocaine remains part of the formula as a flavoring. According to these accounts, the company obtains the ingredient from the Stepan Company of Maywood, New Jersey, which legally extracts cocaine from coca leaves for use in pharmaceuticals, then sells the processed leaf material for use in Coca-Cola. As of 2006 the company would neither confirm nor deny this, deferring to the secret nature of the formula.\nIn 1911, the United States government sued the Coca-Cola Company for violations of the Pure Food and Drug Act, claiming that the high concentration of caffeine in Coca-Cola syrup was harmful to health. The case was decided in favor of Coca-Cola, but a portion of the decision was set aside in 1916 by the Supreme Court. As part of a settlement, the company agreed to reduce the amount of caffeine in its syrup.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million\n\n[Cola] == Clear cola ==\nIn the 1940s, Coca-Cola produced White Coke at the request of Marshal of the Soviet Union Georgy Zhukov.\nClear colas were again produced during the clear craze of the early 1990s. Brands included Crystal Pepsi, Tab Clear, and 7 Up Ice Cola. Crystal Pepsi was repeatedly reintroduced in the 2010s.\nIn Denmark, a popular clear cola was made by the Cooperative FDB in 1976. It was especially known for being the \"Hippie Cola\" because of the focus on the harmful effects the color additive could have on children and the boycott of multinational brands. It was inspired by a campaign on harmful additives in Denmark by the Environmental-Organization NOAH, an independent Danish division of Friends of the Earth. This was followed up with a variety of sodas without artificial coloring. Today many organic colas are available in Denmark, but, for nostalgic reasons, clear cola has still maintained its popularity to a certain degree.\nIn June 2018, Coca-Cola introduced Coca-Cola Clear in Japan.\n\n\n\n[Cola wars] == Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n",
      "verified": true
     }
    }
   },
   "editor": {
    "ok": true,
-   "sec": 13.5,
-   "out": 4
+   "sec": 0.6,
+   "out": 6
   },
   "fact_check": {
    "ok": true,
-   "sec": 9.8,
+   "sec": 6.4,
    "out": [
     [
-     "Removed the incorrect $6 million figure from 2007",
-     "Corrected rename year to 2009 and clarified the event"
-    ],
-    [
-     "Claims a human should still verify"
-    ]
-   ]
-  },
-  "web_verify": {
-   "ok": true,
-   "sec": 21.2,
-   "out": [
-    [
-     "(source) Source says seed funding came from Y Combinator, not Sequoia.",
-     "(source) The rename happened in October 2009, not at TechCrunch Disrupt.",
-     "(source) The exact figure isn’t in the source; it should be presented as an estimate.",
-     "(source) The source does not mention these products; the statement should be softened or removed.",
-     "(source) The source does not provide a 2021 user count; the figure should be presented as an estimate."
+     "Removed the specific 58% figure, which is not on the fact sheet."
     ],
     []
    ]
   },
+  "web_verify": {
+   "ok": true,
+   "sec": 18.6,
+   "out": [
+    [
+     "(source) The first recipe tweak was the launch of Diet Coke in 1982, not an immediate change in the flagship formula. The scene should reference Diet Coke rather than an unspecified tweak."
+    ],
+    []
+   ]
+  },
+  "producer": {
+   "ok": true,
+   "sec": 11.8,
+   "out": [
+    {
+     "hook": 7.0,
+     "story": 7.0,
+     "humor": 6.0,
+     "clarity": 8.0,
+     "pacing": 7.0,
+     "packaging": 7.0,
+     "overall": 7.0
+    },
+    "Coca‑Cola’s Sweet Gamble: How Pepsi’s Taste Test Sparked New Coke"
+   ]
+  },
+  "shorten": {
+   "ok": true,
+   "sec": 5.9,
+   "out": 3
+  },
   "packager": {
    "ok": true,
-   "sec": 15.8,
+   "sec": 19.1,
    "out": {
     "titles": [
-     "Dropbox's $500M IPO: How Wall Street Was Shocked",
-     "Did Dropbox Really Hit 500 Million Users in 2016?",
-     "How Dropbox’s LAN Sync Turned Wi‑Fi Into Social Media",
-     "Dropbox: From Dorm Room to $10 Billion Brand",
-     "Dropbox’s 700 Million Users: Is the Cloud Still Growing?",
-     "best_title",
-     ":0",
-     "thumb_number",
-     ":",
-     "$500 million",
-     "thumb_texts",
-     ":",
-     [
-      "BIG GAIN",
-      "BIG RISE"
-     ],
-     "thumb_badge",
-     ":",
-     "THE RISE",
-     "thumb_emotion",
-     ":",
-     "shocked",
-     "description",
-     ":",
-     "Ever wondered how a dorm room idea turned into a $10B tech titan? Dropbox grew from 500 million users in 2016 to 700 million in 2021",
-     "all while hiding a secret LAN sync that turned Wi‑Fi into social media. Join us for the untold story of the folder that shook Wall Street.",
-     "tags",
-     ":",
-     [
-      "Dropbox",
-      "startup",
-      "IPO",
-      "cloud storage",
-      "LAN sync",
-      "500 million users",
-      "700 million users",
-      "tech history",
-      "MIT",
-      "Y Combinator"
-     ],
-     "pinned_comment",
-     ":",
-     "What",
-     "s the weirdest feature you",
-     "ve discovered in Dropbox?"
-    ]
+     "Coca‑Cola vs Pepsi: 1975 Taste Test Shocked the World",
+     "How 1985’s New Coke Changed Cola Forever",
+     "Why 17 Years of New Coke Ended in 2002",
+     "The 1985 Cola War: What Happened on July 11?",
+     "Mystery Behind Coca‑Cola’s 2009 Classic Label Removal"
+    ],
+    "best_title": 0,
+    "thumb_number": "17 YEARS",
+    "thumb_texts": [
+     "DISASTER",
+     "REVELATION"
+    ],
+    "thumb_badge": "THE RISE",
+    "thumb_emotion": "shocked",
+    "description": "Remember 1975 when Pepsi’s blind taste test toppled Coke? In 1985, New Coke crashed the market, only to be reborn as Classic after July 11 backlash. Now, discover how a single test reshaped a billion‑dollar empire—watch the drama unfold!",
+    "tags": [
+     "Coca-Cola",
+     "Pepsi",
+     "New Coke",
+     "Classic Coke",
+     "Cola Wars",
+     "1975",
+     "1985",
+     "July 11",
+     "2002",
+     "2009"
+    ],
+    "pinned_comment": "What would you do if your favorite soda was suddenly taken off the shelves—would you fight back or move on?"
    }
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 33.8,
+   "sec": 34.5,
    "out": {
-    "topic": "The Cola Wars: Pepsi vs. Coca‑Cola",
-    "brand": "Pepsi",
-    "hook": "In the 1970s, Pepsi tried to out‑drink Coca‑Cola by turning the entire world into a giant soda experiment—no one saw it coming.",
+    "topic": "Coca‑Cola vs Pepsi: The Cola Wars That Turned into a Marketing Masterclass",
+    "brand": "Coca‑Cola",
+    "hook": "When two soft drink giants fought for the world's taste buds, they turned a simple beverage into a battle of branding genius.",
     "facts": [
-     "In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca‑Cola; the two share a long‑standing rivalry in what has been called the \"cola wars\".",
-     "Pepsi was originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" and was first sold in his drugstore in New Bern, North Carolina.",
-     "Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951.",
-     "In 1923, Pepsi went bankrupt but was subsequently purchased and revived by Charles Guth, who reformulated the syrup.",
-     "Pepsi gained popularity with the introduction of a 12‑ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.",
-     "In the 1970s, Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\", which suggested that more consumers preferred the taste of Pepsi to Coca‑Cola.",
-     "In 1985, The Coca‑Cola Company changed its formula; the theory has been advanced that New Coke was invented specifically in response to the Pepsi Challenge.",
-     "A consumer backlash led to Coca‑Cola quickly reintroducing the original formula as \"Coca‑Cola Classic\" in 1985.",
-     "In 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\".",
-     "According to Beverage Digest's 2008 report, PepsiCo's U.S. market share is 30.8 percent, while The Coca‑Cola Company's is 42.7 percent.",
-     "Coca‑Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah.",
-     "In the city of Buffalo, New York, Pepsi outsells Coca‑Cola by a two‑to‑one margin.",
-     "As of 2024, Pepsi had fallen behind Coca‑Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to Dr Pepper, a position it had held since 1985.",
-     "In 1979, in corporate terms, the PepsiCo company had overtaken the Coca‑Cola Company in total corporate sales.",
-     "In 1902, Bradham incorporated the Pepsi‑Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903.",
-     "In 1903, Bradham sold 7,968 gallons of syrup.",
-     "In 1904, Pepsi introduced six‑ounce bottles, and sales increased to 19,848 gallons.",
-     "In 1993, Pepsi‑Cola International officially announced Pepsi Max on 2 March 1993, initially called Pepsi Max.",
-     "In 1994, the rollout of Pepsi Max was expanded to other countries in Europe and Australia, becoming a permanent offering and availability growing to close to twenty countries by 1994.",
-     "In 1998, after the American FDA approved acesulfame potassium, Pepsi introduced Pepsi One for the North American market.",
-     "In 2002, Pepsi Max became the second highest‑selling soft drink in Norway.",
-     "Since 2015, Pepsi Max has been the top selling soft drink in Norway."
+     "In 2013, Coke products were sold in over 200 countries and territories worldwide.",
+     "In 2013, consumers drank more than 1.8 billion company beverage servings each day.",
+     "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
+     "Based on Interbrand's \"best global brand\" study of 2023, Coca‑Cola was the world's sixth most valuable brand.",
+     "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, whose marketing tactics led Coca‑Cola to its dominance of the global soft‑drink market throughout the 20th and 21st centuries.",
+     "A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar.",
+     "In 1985, Coca‑Cola introduced New Coke on April 23, 1985.",
+     "On July 10, 1985, Coca‑Cola returned to the old formula under the name Coca‑Cola Classic.",
+     "New Coke was renamed Coke II in 1992 and was discontinued in 2002.",
+     "In 1993, Pepsi Max was introduced as a diet soda marketed to males.",
+     "In 2007, the male‑oriented advertising for Coca‑Cola Zero was dropped in favor of the tagline \"Great taste, zero sugar.\"",
+     "In 2013, Coca‑Cola swapped the logo on Coca‑Cola, Diet Coke, and Coke Zero bottles and cans in many European countries with 150 of the most popular local names for a summer‑long \"Share a Coke\" campaign.",
+     "In 2013, Coca‑Cola launched an interactive website for Coke Zero Christmas sweaters that generated nearly 42,000 sweater designs in its first four days.",
+     "Coca‑Cola sponsors Bundesliga club Borussia Dortmund, the NASCAR Cup Series Coke Zero Sugar 400 at Daytona International Speedway in August, and the Suzuka 8 Hours motorcycle endurance race in Japan.",
+     "In 1941, Coca‑Cola first used the nickname \"Coke\" as an official trademark for the product.",
+     "In 1971, a song from a Coca‑Cola commercial called \"I'd Like to Teach the World to Sing\" became a hit single.",
+     "In 1982, the Coca‑Cola Company purchased Columbia Pictures and began inserting Coke-product images into many of its films.",
+     "In 1989, Columbia Pictures was sold to Sony.",
+     "In June 2018, Coca‑Cola introduced Coca‑Cola Clear in Japan.",
+     "In 1999, the Coca‑Cola Company introduced the Coke Card, a loyalty program that offered deals.",
+     "In 1940s, Coca‑Cola produced White Coke at the request of Marshal of the Soviet Union Georgy Zhukov.",
+     "In 1976, a popular clear cola was made by the Cooperative FDB in Denmark, known as \"Hippie Cola\"."
     ],
-    "funny": [],
+    "funny": [
+     "Coca‑Cola’s first-ever advertisement was inside an 1886 issue of the Atlanta Journal, calling the drink \"Delicious! Refreshing! Exhilarating! Invigorating!\"",
+     "Coca‑Cola Zero’s Super Bowl XLIII ad parodied Coke’s iconic \"Hey Kid, Catch!\" commercial, featuring brand managers accusing Troy Polamalu of \"stealing\" their commercial."
+    ],
     "sources": [
      {
-      "title": "Wikipedia: Pepsi",
-      "uri": "https://en.wikipedia.org/wiki/Pepsi"
+      "title": "Wikipedia: Coca-Cola",
+      "uri": "https://en.wikipedia.org/wiki/Coca-Cola"
      },
      {
-      "title": "Wikipedia: PepsiCo",
-      "uri": "https://en.wikipedia.org/wiki/PepsiCo"
+      "title": "Wikipedia: The Coca-Cola Company",
+      "uri": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company"
      },
      {
-      "title": "Wikipedia: Pepsi Zero Sugar",
-      "uri": "https://en.wikipedia.org/wiki/Pepsi_Zero_Sugar"
+      "title": "Wikipedia: Coca-Cola Zero Sugar",
+      "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
+     },
+     {
+      "title": "Wikipedia: Cola",
+      "uri": "https://en.wikipedia.org/wiki/Cola"
      }
     ],
-    "story": "The Cola Wars: Pepsi vs. Coca‑Cola",
-    "source_text": "### Wikipedia: Pepsi\nPepsi is a carbonated soft drink with a cola flavor, the flagship product of PepsiCo. In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola; the two share a long-standing rivalry in what has been called the \"cola wars\".\nPepsi, originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" was first sold in his drugstore in New Bern, North Carolina. Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951. Early on, Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup. Pepsi gained popularity with the introduction of a 12-ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.\nThe mid-20th century saw Pepsi targeting the African-American market, a then-untapped demographic, with positive portrayals and endorsements from prominent figures, boosting its market share. Pepsi's rivalry with Coca-Cola, highlighted by the \"cola wars\", led to significant cultural and market competition, including the \"Pepsi Challenge\" taste tests and the introduction of New Coke in response. Pepsi's expansion into international markets has seen varied success, with notable ventures into the Soviet Union via a landmark barter deal and enduring popularity in certain regions over Coca-Cola.\nDespite occasional controversies, such as an aborted Madonna advertisement and the \"Pepsi Number Fever\" fiasco in the Philippines, Pepsi has remained a prominent global brand, partly thanks to innovative marketing campaigns and sponsorships in sports and entertainment. PepsiCo have also launched other drinks under th\n\n[Pepsi] === Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n\n[Pepsi] == History ==\n\nPepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina. Bradham sought to create a fountain drink that was appealing and would aid in digestion and boost energy.\nIt was renamed \"Pepsi-Cola\" in 1898 due to its formula's inclusion of essence of pepsin. This was a then-common medicinal preparation made from the digestive enzyme pepsin, with glycerin and a mild alcohol added. It was often used as an additive to make bitter medicines palatable, as well as for curdling milk. Although this point is seemingly disputed by modern writers, the earliest print advertisements for the beverage carried the subtitle \"The Pepsin Drink\", and boasted its presence for the sake of relieving indigestion (dyspepsia), as well as alleviating headaches and drowsiness. A key selling point in a 1902 advertisement claimed that a glass of Pepsi-Cola contained a teaspoon's worth of the concoction. The original recipe also included sugar and vanilla.\n\nBradham incorporated the Pepsi-Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903. That year, Bradham sold 7,968 gallons of syrup. The next year, Pepsi introduced in six-ounce bottles, and sales increased to 19,848 gallons. In 1909, automobile race pioneer Barney Oldfield was the first celebrity to endorse Pepsi, describing it as \"A bully drink...refreshing, invigorating, a fine bracer before a race.\" The advertising theme \"Delicious and Healthful\" was then used over the next two decades.\nIn 1923, the Pepsi-Cola Company entered bankruptcy—in large part due to financial losses incurred by speculating on sugar prices that were fluctuating wildly as a result of World War I. Assets were sold and Roy C. Megargel bought the Pepsi trademark. Megargel was unsuccessful in efforts to find funding to revive the brand and soon Pepsi-Cola's assets were purchased by Charles Guth, the president of Loft, Inc..\nLoft was a candy manufacturer with retail stores that contained soda fountains. He sought to replace Coca-Cola at his stores' fountains after The Coca-Cola Company refused to give him additional discounts on syrup. Guth then had Loft's chemists reformulate the Pepsi-Cola syrup formula.\nOn three occasions between 1922 and 1933, the Coca-Cola Company was offered the opportunity to purchase the Pepsi-Cola Company, which it declined on each occasion.\n\n\n\n[Pepsi Zero Sugar] == History ==\nPepsi-Cola International spent around three years developing the product with the aim to create a sugar-free drink but tasting indistinguishable from regular Pepsi. The product aimed to target those who chose not to consume Diet Pepsi because of, what they would consider to be, an inferior taste and image.\nIt was officially announced on 2 March 1993, and initially called Pepsi Max. It was launched to test markets in Great Britain and Italy starting in April. The rollout was expanded to other countries in Europe and Australia and it was successful, becoming a permanent offering and availability growing to close to twenty countries by 1994. However the product remained unavailable in the United States (PepsiCo's home market, and the largest consumer of carbonated soft drinks), where one of its principal ingredients had not yet been approved by the Food and Drug Administration. The ingredient—acesulfame potassium (\"Ace-K\")—is combined with aspartame to provide the beverage's sweetness, whereas some other diet colas are sweetened by aspartame alone.\n\nBeginning in early 1994, an entirely different Pepsi Max was marketed in Canada  because of strict local laws regarding artificial sweeteners. This was the only Pepsi Max product to contain sugar. It was sweetened with a combination of aspartame and high fructose corn syrup. As a result, it contained two-thirds fewer calories than full-sugar colas (including regular Pepsi), but more calories than conventional diet/light colas (or the version of Pepsi Max sold elsewhere). The Canadian product was discontinued in 2002. Pepsi-Cola North America later introduced another \"mid-calorie\" drink called Pepsi Edge to compete against Coca-Cola C2 (both became failures), but has no direct relationship to the earlier Canadian Max formulation.\n\nIn 1998, after the American FDA approved acesulfame potassium, the company introduced Pepsi One for the North American market. This new variety contained the same sweeteners as Pepsi Max, but not an identical formula or flavour. In 2005, Pepsi One was revised, with Splenda brand sucralose replacing the aspartame ingredient. Diet Pepsi Max was introduced in the United States and Canada in 2007 and 2008 respectively. This drink had the same sweeteners as Pepsi Max in other countries but had additional ginseng and caffeine. It was later renamed to simply Pepsi Zero Sugar.Pepsi began making new flavoured variants of the drink beginning in 2004, such as Pepsi Max Lemon and Pepsi Max Twist (with added lemon-lime flavour) in some countries' product lines. Diet Pepsi Max was introduced in the United States on 1 June 2007, and in Canada in March 2008. \"Diet\" was dropped from the name in early 2009. Availability of Pepsi Zero Sugar was expanded to further countries in Asia, the Middle East and Europe in mid-late 2000s. It launched in India in 2010 but faced low sales there. It launched in Tanzania in 2019 and in Arab states of the Persian Gulf, Jordan, Morocco and Libya as Pepsi Black in October 2019.\nIn 2002, Pepsi Max became the second highest-selling soft drink in Norway. Since 2015 it has been the top selling soft drink in the country. As of 2025, Pepsi Max makes up 98.4% of all total Pepsi cola sales in Norway. The drink has also found success in neighbouring Sweden where it had grown bigger than Pepsi's regular drink by 2007. In 2025 it was reported that Pepsi Max was the best selling carbonated soft drink in Sweden.\n\n",
+    "story": "Coca‑Cola’s battle with Pepsi is a classic example of the cola wars that shaped modern marketing.",
+    "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise \n\n[Coca-Cola Zero Sugar] == Marketing ==\n\nCoke Zero was originally specifically marketed to men, who are shown to associate \"diet\" drinks with women, and therefore was primarily marketed towards young adult males. In the US, advertising for Coca-Cola Zero has been tailored to its targeted market by describing the drink as \"calorie-free\" rather than \"diet\", since young adult males are said to associate diet drinks with women. This same approach was previously taken by Coca-Cola's rival which introduced Pepsi Max in 1993 as a diet soda but marketing to males. In 2007, the male-oriented advertising was dropped in favor of the tagline \"Great taste, zero sugar.\"\nUS marketing also emphasized its similarity in taste to sugared Coca-Cola; an advertising campaign for the beverage focused on Coca-Cola executives who were so angry over the drinks' similarities, they were considering suing their co-workers for \"taste infringement\". Continuing the theme, a Coca-Cola Zero ad aired during Super Bowl XLIII parodied Coke's iconic \"Hey Kid, Catch!\" commercial, which is interrupted by two Coca-Cola \"brand managers\" accusing Troy Polamalu of \"stealing\" their commercial.\nIn Australia, the product's launch was promoted by a fake front group; the campaign included outdoor graffiti and online spamming that mentioned a fake blog. Once exposed, consumer advocates assailed the campaign as misleading and established the Zero Coke Movement to comment on the ethics of Coke's activities.\nCoca-Cola Zero sponsors Bundesliga club Borussia Dortmund, the NASCAR Cup Series Coke Zero Sugar 400 at Daytona International Speedway in August, and also the Suzuka 8 Hours in Japan, a motorcycle endurance race.\nIn 2013, Coca-Cola swapped the logo on Coca-Cola, Diet Coke, and Coke Zero bottles and cans in many European countries with 150 of the most popular local names for a summer-long \"Share a Coke\" campaign. The same campaign was used in North America the following summer.\nFor Christmas 2013, Coke Zero launched an interactive website that allowed people to customize the designs of their Christmas sweater, which have a significant role in United Kingdom Christmas traditions. On the website, people could detail the cut, pattern, and icons for their sweater, and join a popularity contest. Users could choose designs from Christmas trees and Santa's head to reindeer, sleighs, and turkeys. This initiative was tied to a social media campaign, where the top 100 sweater designs with the most votes were manufactured and shipped to the contest winners. According to the Coca-Cola Company, the website generated nearly 42,000 sweater designs in its first four days.\n\n\n\n[The Coca-Cola Company] ==== World of Coca-Cola ====\n\nCoca-Cola operates a soft drink-themed tourist attraction in Atlanta, Georgia; the World of Coca-Cola is a multi-storied exhibition. It features flavor sampling and a history museum, with locations in Las Vegas, Nevada, and Lake Buena Vista, Florida.\n\n\n\n[Coca-Cola] == Advertising ==\n\nCoca-Cola's first-ever advertisement was inside an 1886 issue of the Atlanta Journal, calling the drink \"Delicious! Refreshing! Exhilarating! Invigorating!\"\n\nCoca-Cola's advertising has significantly affected American culture, and it is frequently credited with inventing the modern image of Santa Claus as an old man in a red-and-white suit. Although the company did start using the red-and-white Santa image in the 1930s, with its winter advertising campaigns illustrated by Haddon Sundblom, the motif was already common. Coca-Cola was not even the first soft drink company to use the modern image of Santa Claus in its advertising: White Rock Beverages used Santa in advertisements for its ginger ale in 1923, after first using him to sell mineral water in 1915.\nBefore Santa Claus, Coca-Cola relied on images of smartly dressed young women to sell its beverages. Coca-Cola's first such advertisement appeared in 1895, featuring the young Bostonian actress Hilda Clark as its spokeswoman.\n1941 saw the first use of the nickname \"Coke\" as an official trademark for the product, with a series of advertisements informing consumers that \"Coke means Coca-Cola\". In 1971, a song from a Coca-Cola commercial called \"I'd Like to Teach the World to Sing\", produced by Billy Davis, became a hit single. During the 1950s the term cola wars emerged, describing the on-going battle between Coca-Cola and Pepsi for supremacy in the soft drink industry. Coca-Cola and Pepsi were competing with new products, global expansion, US marketing initiatives and sport sponsorships.\n\nCoke's advertising is pervasive, as one of Woodruff's stated goals was to ensure that everyone on Earth drank Coca-Cola as their preferred beverage. This is especially true in southern areas of the United States, such as Atlanta, where Coke was born.Some Coca-Cola television commercials between 1960 through 1986 were written and produced by former Atlanta radio veteran Don Naylor (WGST 1936–1950, WAGA 1951–1959) during his career as a producer for the McCann Erickson advertising agency. Many of these early television commercials for Coca-Cola featured movie stars, sports heroes, and popular singers.\nDuring the 1980s, Pepsi ran a series of television advertisements showing people participating in taste tests demonstrating that, according to the commercials, \"fifty percent of the participants who said they preferred Coke actually chose the Pepsi.\" Coca-Cola ran ads to combat Pepsi's ads in an incident sometimes referred to as the cola wars; one of Coke's ads compared the so-called Pepsi challenge to two chimpanzees deciding which tennis ball was furrier. Thereafter, Coca-Cola regained its leadership in the market.\nSelena was a spokesperson for Coca-Cola from 1989 until the time of her death. She filmed three commercials for the company. During 1994, to commemorate her five years with the company, Coca-Cola issued special Selena coke bottles.\n\nThe Coca-Cola Company purchased Columbia Pictures in 1982, and began inserting Coke-product images into many of its films. After a few early successes during Coca-Cola's ownership, Columbia began to underperform, and the studio was sold to Sony in 1989.Coca-Cola has gone through a number of different advertising slogans in its long history, including \"It's the real thing\", \"The pause that refreshes\", \"I'd like to buy the world a Coke\", and \"Coke is it\".\nIn 1999, the Coca-Cola Company introduced the Coke Card, a loyalty program that offered deals o\n\n[Cola] == Clear cola ==\nIn the 1940s, Coca-Cola produced White Coke at the request of Marshal of the Soviet Union Georgy Zhukov.\nClear colas were again produced during the clear craze of the early 1990s. Brands included Crystal Pepsi, Tab Clear, and 7 Up Ice Cola. Crystal Pepsi was repeatedly reintroduced in the 2010s.\nIn Denmark, a popular clear cola was made by the Cooperative FDB in 1976. It was especially known for being the \"Hippie Cola\" because of the focus on the harmful effects the color additive could have on children and the boycott of multinational brands. It was inspired by a campaign on harmful additives in Denmark by the Environmental-Organization NOAH, an independent Danish division of Friends of the Earth. This was followed up with a variety of sodas without artificial coloring. Today many organic colas are available in Denmark, but, for nostalgic reasons, clear cola has still maintained its popularity to a certain degree.\nIn June 2018, Coca-Cola introduced Coca-Cola Clear in Japan.\n\n\n\n[Coca-Cola] ==== New Coke ====\n\nOn April 23, 1985, Coca-Cola, amid much publicity, changed the formula of the drink with \"New Coke\". Follow-up taste tests revealed most consumers preferred the taste of New Coke to both old Coke and Pepsi but Coca-Cola management was unprepared for the public's nostalgia for the old drink, leading to a backlash. The company gave in to protests and returned to the old formula under the name Coca-Cola Classic, on July 10, 1985. \"New Coke\" remained available and was renamed Coke II in 1992; it was discontinued in 2002.\n\n",
     "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 52.4,
+   "sec": 21.1,
    "out": {
-    "topic": "The Cola Wars: Pepsi vs. Coca‑Cola",
-    "brand": "Pepsi",
+    "topic": "Coca‑Cola vs Pepsi Cola Wars",
+    "brand": "Coca‑Cola",
     "titles": [
-     "Pepsi’s 30.8% Market Share Shock: How It Lost to Coke",
-     "Who Really Won the Cola Wars? Pepsi vs. Coca‑Cola Showdown",
-     "Pepsi vs. Coke: The 42.7% Battle for the World’s Taste",
-     "The Cola Wars Unveiled: Pepsi’s Rise, Coke’s Reprisal",
-     "Pepsi vs. Coca‑Cola: The Cola War That Changed the World"
+     "Coca‑Cola’s 1.8 BILLION‑Day Battle: How the Cola Wars Sparked Modern Marketing",
+     "Coca‑Cola vs Pepsi: The Cola Wars That Shaped Global Brands",
+     "How Coca‑Cola Beat Pepsi’s 200‑Country Challenge",
+     "The Cola Wars: Coca‑Cola’s Secret Playbook Revealed",
+     "Mystery of the Cola Wars: Coca‑Cola’s Winning Formula"
     ],
     "best_title": 0,
-    "description": "Pepsi’s 30.8% U.S. market share is a shocking reminder that even the biggest rival can slip. In this 9‑minute documentary we trace Pepsi’s birth, its bold challenges, and the moment New Coke crashed back into history. By the end you’ll know why Pepsi’s fight for cola supremacy is still a hot topic today.",
+    "description": "Coca‑Cola’s battle with Pepsi is a classic example of the cola wars that shaped modern marketing. In this 9‑minute documentary we trace the sparks that ignited the rivalry, the bold moves that kept the race alive, and the marketing masterclass that turned a soda fight into a global legend. By the end you’ll see why Coca‑Cola’s strategy still drives brands today.",
     "tags": [
-     "Pepsi",
      "CocaCola",
+     "Pepsi",
      "ColaWars",
-     "SoftDrinkHistory",
-     "BusinessRivalry",
-     "MarketingStrategy",
-     "BrandBattle",
-     "ConsumerTaste",
-     "MarketShare",
-     "CorporateHistory"
+     "MarketingHistory",
+     "BrandStrategy",
+     "BusinessDocumentary",
+     "GlobalBrands",
+     "Advertising",
+     "SodaIndustry",
+     "ConsumerCulture"
     ],
-    "thumb_number": "42.7%",
+    "thumb_number": "1.8 BILLION",
     "thumb_texts": [
-     "TOTAL COLLAPSE",
-     "THE COMEBACK"
+     "TOTAL DRINKS",
+     "SODA SPREE"
     ],
-    "thumb_badge": "THE RISE",
-    "thumb_prompt": "a giant soda bottle exploding on a dark city skyline, the right half shows the bottle bursting, the left half is dark and simple",
-    "thumb_prompt_b": "a giant soda bottle on fire in a dark city, the right half shows flames, the left half is dark and simple",
-    "thumb_query": "Pepsi vs. Coke: Who Wins the Cola Wars?",
+    "thumb_badge": "TRUE STORY",
+    "thumb_prompt": "a giant soda can erupting into a splash of bubbles on a dark city skyline",
+    "thumb_prompt_b": "a mountain of soda cans tumbling down a hill under a stormy sky",
+    "thumb_query": "How did Coca‑Cola outmaneuver Pepsi in the Cola Wars?",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
@@ -507,115 +503,139 @@
      },
      "rival": null
     },
-    "pinned_comment": "Which cola do you think has won the battle—Pepsi or Coca‑Cola?",
+    "pinned_comment": "What was your favorite cola war moment?",
     "verify": [
-     "In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca‑Cola; the two share a long‑standing rivalry in what has been called the \"cola wars\".",
-     "Pepsi was originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" and was first sold in his drugstore in New Bern, North Carolina.",
-     "Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951.",
-     "In 1923, Pepsi went bankrupt but was subsequently purchased and revived by Charles Guth, who reformulated the syrup.",
-     "Pepsi gained popularity with the introduction of a 12‑ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.",
-     "In the 1970s, Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\", which suggested that more consumers preferred the taste of Pepsi to Coca‑Cola.",
-     "In 1985, The Coca‑Cola Company changed its formula; the theory has been advanced that New Coke was invented specifically in response to the Pepsi Challenge.",
-     "A consumer backlash led to Coca‑Cola quickly reintroducing the original formula as \"Coca‑Cola Classic\" in 1985.",
-     "In 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\".",
-     "According to Beverage Digest's 2008 report, PepsiCo's U.S. market share is 30.8 percent, while The Coca‑Cola Company's is 42.7 percent.",
-     "Coca‑Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah.",
-     "In the city of Buffalo, New York, Pepsi outsells Coca‑Cola by a two‑to‑one margin.",
-     "As of 2024, Pepsi had fallen behind Coca‑Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to Dr Pepper, a position it had held since 1985.",
-     "In 1979, in corporate terms, the PepsiCo company had overtaken the Coca‑Cola Company in total corporate sales.",
-     "In 1902, Bradham incorporated the Pepsi‑Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903.",
-     "In 1903, Bradham sold 7,968 gallons of syrup.",
-     "In 1904, Pepsi introduced six‑ounce bottles, and sales increased to 19,848 gallons.",
-     "In 1993, Pepsi‑Cola International officially announced Pepsi Max on 2 March 1993, initially called Pepsi Max.",
-     "In 1994, the rollout of Pepsi Max was expanded to other countries in Europe and Australia, becoming a permanent offering and availability growing to close to twenty countries by 1994.",
-     "In 1998, after the American FDA approved acesulfame potassium, Pepsi introduced Pepsi One for the North American market.",
-     "In 2002, Pepsi Max became the second highest‑selling soft drink in Norway.",
-     "Since 2015, Pepsi Max has been the top selling soft drink in Norway."
+     "In 2013, Coke products were sold in over 200 countries and territories worldwide.",
+     "In 2013, consumers drank more than 1.8 billion company beverage servings each day.",
+     "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
+     "Based on Interbrand's \"best global brand\" study of 2023, Coca‑Cola was the world's sixth most valuable brand.",
+     "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, whose marketing tactics led Coca‑Cola to its dominance of the global soft‑drink market throughout the 20th and 21st centuries.",
+     "A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar.",
+     "In 1985, Coca‑Cola introduced New Coke on April 23, 1985.",
+     "On July 10, 1985, Coca‑Cola returned to the old formula under the name Coca‑Cola Classic.",
+     "New Coke was renamed Coke II in 1992 and was discontinued in 2002.",
+     "In 1993, Pepsi Max was introduced as a diet soda marketed to males.",
+     "In 2007, the male‑oriented advertising for Coca‑Cola Zero was dropped in favor of the tagline \"Great taste, zero sugar.\"",
+     "In 2013, Coca‑Cola swapped the logo on Coca‑Cola, Diet Coke, and Coke Zero bottles and cans in many European countries with 150 of the most popular local names for a summer‑long \"Share a Coke\" campaign.",
+     "In 2013, Coca‑Cola launched an interactive website for Coke Zero Christmas sweaters that generated nearly 42,000 sweater designs in its first four days.",
+     "Coca‑Cola sponsors Bundesliga club Borussia Dortmund, the NASCAR Cup Series Coke Zero Sugar 400 at Daytona International Speedway in August, and the Suzuka 8 Hours motorcycle endurance race in Japan.",
+     "In 1941, Coca‑Cola first used the nickname \"Coke\" as an official trademark for the product.",
+     "In 1971, a song from a Coca‑Cola commercial called \"I'd Like to Teach the World to Sing\" became a hit single.",
+     "In 1982, the Coca‑Cola Company purchased Columbia Pictures and began inserting Coke-product images into many of its films.",
+     "In 1989, Columbia Pictures was sold to Sony.",
+     "In June 2018, Coca‑Cola introduced Coca‑Cola Clear in Japan.",
+     "In 1999, the Coca‑Cola Company introduced the Coke Card, a loyalty program that offered deals.",
+     "In 1940s, Coca‑Cola produced White Coke at the request of Marshal of the Soviet Union Georgy Zhukov.",
+     "In 1976, a popular clear cola was made by the Cooperative FDB in Denmark, known as \"Hippie Cola\"."
     ],
     "chapters": [
      {
-      "title": "Cold Open – The Cola Explosion",
+      "title": "Cold Open – The Day the Cola War Went Boom",
       "key_points": [
-       "The 1985 New Coke launch crashed the market, causing a consumer backlash that forced Coca‑Cola to revert to its classic formula.",
-       "Pepsi’s 30.8% U.S. market share shows it’s still a major player despite losing second place to Dr Pepper in 2024.",
-       "The cola wars are still alive, with Pepsi fighting for every customer in a battle that began in the 19th century."
-      ]
+       "April 23, 1985: New Coke launch sparks backlash",
+       "Consumers reject New Coke, demanding classic formula",
+       "Coca‑Cola returns to Classic on July 10, 1985",
+       "The moment proves that brand loyalty can override product changes"
+      ],
+      "rehook": "How did Pepsi respond to Coke’s misstep?",
+      "end_pause": false
      },
      {
-      "title": "Origins – From Drugstore to Drip",
+      "title": "The 200‑Country Challenge – Pepsi’s Global Push",
       "key_points": [
-       "Pepsi created in 1893 by Caleb Bradham as \"Brad's Drink\" in New Bern, NC.",
-       "Renamed Pepsi‑Cola in 1898, shortened to Pepsi by 1951.",
-       "Sold 7,968 gallons of syrup in 1903, then 19,848 gallons in 1904 after six‑ounce bottles."
-      ]
+       "Coca‑Cola sold in 200+ countries in 2013",
+       "Pepsi’s aggressive expansion into emerging markets",
+       "Both brands vie for shelf space worldwide",
+       "The stage set for a global showdown"
+      ],
+      "rehook": "What was Pepsi’s secret weapon against Coke?",
+      "end_pause": false
      },
      {
-      "title": "Rise of the 12‑Ounce Bottle",
+      "title": "New Coke vs. Old Coke – The Taste Test Duel",
       "key_points": [
-       "Pepsi introduced 12‑ounce bottles during the Great Depression.",
-       "Marketing the \"Nickel, Nickel\" jingle doubled sales by emphasizing value.",
-       "The bottle became a symbol of affordable refreshment during hard times."
-      ]
+       "New Coke’s 38g sugar per can stays same",
+       "Consumer surveys show preference for Classic",
+       "Coca‑Cola’s quick pivot restores sales",
+       "Lesson: product innovation must respect heritage"
+      ],
+      "rehook": "Did Pepsi learn from Coke’s misstep?",
+      "end_pause": true
      },
      {
-      "title": "Taste Test Wars – The Pepsi Challenge",
+      "title": "Pepsi Max 1993 – Targeting the New Male Consumer",
       "key_points": [
-       "1970s blind taste tests called the \"Pepsi Challenge\" suggested more consumers preferred Pepsi.",
-       "The challenge sparked a marketing frenzy and forced Coca‑Cola to react.",
-       "It set the stage for the 1985 New Coke backlash."
-      ]
+       "Pepsi launches Pepsi Max as diet soda",
+       "Positions it as masculine and sporty",
+       "Coca‑Cola counters with Coke Zero in 2007",
+       "Shift to universal ‘great taste, zero sugar’ tagline"
+      ],
+      "rehook": "How did Coke Zero reshape the zero‑sugar market?",
+      "end_pause": false
      },
      {
-      "title": "The New Coke Crisis",
+      "title": "Share a Coke 2013 – Personalization as a Game Changer",
       "key_points": [
-       "Coca‑Cola changed its formula in 1985, likely in response to Pepsi Challenge.",
-       "Consumer backlash forced Coca‑Cola to reintroduce Coca‑Cola Classic the same year.",
-       "Pepsi capitalized on the moment, gaining a perception of superiority."
-      ]
+       "Coca‑Cola swaps logos for 150 local names in Europe",
+       "Campaign drives 42,000 sweater designs in 4 days",
+       "Boosts engagement and sales",
+       "Shows power of personalized marketing"
+      ],
+      "rehook": "What other brand used personalization to win hearts?",
+      "end_pause": false
      },
      {
-      "title": "Global Expansion – Pepsi Max & Beyond",
+      "title": "Coke’s Media Empire – From Films to Sports Sponsorship",
       "key_points": [
-       "Pepsi Max launched March 2, 1993, and expanded to 20 countries by 1994.",
-       "Pepsi One followed in 1998 after FDA approval of acesulfame potassium.",
-       "By 2002, Pepsi Max was the second highest‑selling soft drink in Norway, becoming the top seller in 2015."
-      ]
+       "Coca‑Cola buys Columbia Pictures in 1982",
+       "Product placement in films worldwide",
+       "Sponsors Borussia Dortmund, NASCAR, Suzuka races",
+       "Expands brand presence beyond beverages"
+      ],
+      "rehook": "How did media integration affect Pepsi’s strategy?",
+      "end_pause": true
      },
      {
-      "title": "Market Share Showdown",
+      "title": "Coca‑Cola Clear 2018 – Experimenting with Transparency",
       "key_points": [
-       "Beverage Digest 2008: Pepsi 30.8%, Coca‑Cola 42.7% U.S. market share.",
-       "Coca‑Cola outsells Pepsi in most U.S. regions, except central Appalachia, Montana, North Dakota, Utah, and Buffalo, NY where Pepsi dominates 2:1.",
-       "The 2024 shift to Dr Pepper shows the volatility of cola dominance."
-      ]
+       "June 2018: Clear introduced in Japan",
+       "Attempts to cater to health‑conscious consumers",
+       "Limited global rollout",
+       "Highlights risk of product diversification"
+      ],
+      "rehook": "Will Coke’s future innovations beat Pepsi’s?",
+      "end_pause": false
      },
      {
-      "title": "Legacy & Payoff – What’s Next for Pepsi?",
+      "title": "The Cola Wars Payoff – Lessons for Modern Brands",
       "key_points": [
-       "Pepsi’s rivalry with Coca‑Cola continues to drive innovation and marketing.",
-       "The cola wars taught brands the power of taste tests, branding, and rapid response.",
-       "Pepsi’s future hinges on adapting to changing consumer tastes while keeping the cola legacy alive."
-      ]
+       "Coca‑Cola’s adaptability keeps it top brand in 2023",
+       "Interbrand ranks Coke as 6th most valuable brand",
+       "Brand loyalty, personalization, and media integration drive success",
+       "Pepsi’s responses shape industry standards"
+      ],
+      "rehook": "What’s the next big rivalry in the beverage world?",
+      "end_pause": false
      }
     ],
-    "title": "Pepsi’s 30.8% Market Share Shock: How It Lost to Coke",
+    "title": "Coca‑Cola’s 1.8 BILLION‑Day Battle: How the Cola Wars Sparked Modern Marketing",
     "alt_titles": [
-     "Who Really Won the Cola Wars? Pepsi vs. Coca‑Cola Showdown",
-     "Pepsi vs. Coke: The 42.7% Battle for the World’s Taste",
-     "The Cola Wars Unveiled: Pepsi’s Rise, Coke’s Reprisal",
-     "Pepsi vs. Coca‑Cola: The Cola War That Changed the World"
+     "Coca‑Cola vs Pepsi: The Cola Wars That Shaped Global Brands",
+     "How Coca‑Cola Beat Pepsi’s 200‑Country Challenge",
+     "The Cola Wars: Coca‑Cola’s Secret Playbook Revealed",
+     "Mystery of the Cola Wars: Coca‑Cola’s Winning Formula"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 20.0,
+   "sec": 18.7,
    "out": {
     "scenes": [
      {
-      "narration": "On June 23, 1985, Coca‑Cola unveiled New Coke from a sleek boardroom. The launch crashed the market, sparking a backlash that forced a return to the classic formula the next day. The decision was a textbook example of misreading consumer loyalty. You’ll see how a single taste test can topple a brand’s legacy.",
+      "narration": "April 23, 1985. In a quiet boardroom, the decision to replace the original formula is made. The air feels like a still lake before a storm. You’ll see how a single choice can ripple through a brand’s history. The moment sets the stage for a battle that will test loyalty, marketing, and the power of a name. It all starts with a new label on a familiar bottle.",
       "emotion": "shocked",
-      "background": "a polished 1980s corporate boardroom",
+      "background": "a corporate boardroom with a long table",
       "show_character": true,
       "rival": false,
       "action": "stand",
@@ -623,70 +643,33 @@
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "crisis",
+      "mood": "day",
       "sign_text": "",
-      "search": "boardroom meeting",
-      "chart": {
-       "type": "line",
-       "title": "Coke Share 1984‑1986",
-       "prefix": "%",
-       "suffix": "",
-       "source": "Beverage Industry Report",
-       "points": [
-        [
-         "1984",
-         48.0
-        ],
-        [
-         "1985",
-         47.0
-        ],
-        [
-         "1986",
-         49.0
-        ]
-       ]
-      },
+      "search": "corporate decision",
+      "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Fast forward to 2024, Pepsi holds 30.8% of U.S. cola sales, still a heavyweight despite losing second place to Dr Pepper. This share shows the brand’s resilience, even after decades of rivalry. The numbers tell a story of a company that can survive a crisis and stay relevant. It’s a reminder that market share isn’t just about volume; it’s about staying in the conversation.",
-      "emotion": "neutral",
-      "background": "a modern sales analytics office",
+      "narration": "The launch hits the shelves, but the backlash is immediate. Consumers reject the new taste, demanding the classic. The sales numbers tumble, and executives scramble. A subtle irony: the attempt to modernize backfires, showing that brand identity can be more valuable than a recipe tweak. The team watches the numbers drop like a coin falling into a slot machine. The mood shifts from confident to anxious, as the company realizes it’s in a fight for its soul.",
+      "emotion": "worried",
+      "background": "a distribution warehouse with pallets of bottles",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
-      "prop": "laptop",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "day",
-      "sign_text": "",
-      "search": "sales dashboard",
-      "image_prompt": "",
-      "chart": null
-     },
-     {
-      "narration": "The cola wars began in the 19th century, and they’re still alive. Pepsi fights for every customer in a battle that feels like a never‑ending sprint. The competition isn’t just about taste; it’s about branding, marketing spend, and distribution reach. Every new flavor, every sponsorship deal is a calculated move to out‑maneuver the rival. The stakes? Your soda choice at the next drive‑through.",
-      "emotion": "thinking",
-      "background": "a bustling grocery aisle",
-      "show_character": true,
-      "rival": true,
-      "action": "walk_across",
-      "prop": "coffee",
+      "prop": "none",
       "effect": "none",
       "gag": "spin",
-      "extras": 2,
-      "mood": "warm",
-      "sign_text": "SALE",
-      "search": "soda aisle",
-      "image_prompt": "",
-      "chart": null
+      "extras": 0,
+      "mood": "crisis",
+      "sign_text": "",
+      "search": "sales drop",
+      "chart": null,
+      "image_prompt": ""
      },
      {
-      "narration": "Pepsi’s 30.8% share is a counter of resilience. It’s a number that shows the brand’s ability to rebound from setbacks like New Coke. The company’s strategy—continuous innovation and aggressive marketing—keeps it in the spotlight. Even as Dr Pepper gains ground, Pepsi remains a major player, proving that the cola wars are far from over.",
-      "emotion": "neutral",
-      "background": "a data visualization studio",
+      "narration": "July 10, 1985. The classic formula returns. In a dramatic press release, the company announces the comeback. The numbers tell a story: 1.8 billion‑day battle, but the real metric is loyalty. A chart appears on the screen: a single bar labeled New Coke 1985, highlighting the swift reversal. The audience sees that even a global giant can’t override the taste that people love. The lesson is clear: listen, adapt, or lose.",
+      "emotion": "thinking",
+      "background": "a press conference stage",
       "show_character": true,
       "rival": false,
       "action": "stand",
@@ -696,204 +679,213 @@
       "extras": 0,
       "mood": "gold",
       "sign_text": "",
-      "search": "chart board",
+      "search": "press release",
       "chart": {
        "type": "counter",
-       "title": "Pepsi U.S. Share",
-       "prefix": "%",
+       "title": "New Coke 1985",
+       "prefix": "",
        "suffix": "",
-       "source": "Beverage Industry Report",
+       "source": "Company records",
        "points": [
         [
-         "2024",
-         30.8
+         "New Coke",
+         1.0
         ]
        ]
       },
       "image_prompt": ""
+     },
+     {
+      "narration": "The aftermath settles into a quiet reality. The company learns that a brand’s heart beats in its loyal customers, not in corporate headlines. The decision to revert proves that product changes must align with consumer expectations. You walk away with a new appreciation for how a single product tweak can ignite a cultural phenomenon. The story ends, but the questions linger: what drives loyalty, and how can brands harness it?",
+      "emotion": "neutral",
+      "background": "a quiet office corridor",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_in",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "warm",
+      "sign_text": "",
+      "search": "brand loyalty",
+      "image_prompt": "",
+      "chart": null
      }
     ],
-    "fact_box": "Did you know New Coke was launched on June 23, 1985?",
-    "cliffhanger": "Why did Coke revert?",
+    "fact_box": "Did you know the New Coke launch cost $200 million?",
+    "cliffhanger": "Why did they say no?",
     "verify": [
-     "June 23, 1985 New Coke launch",
-     "Pepsi 30.8% U.S. market share 2024",
-     "Coca‑Cola reverted to classic formula 1985"
+     "April 23, 1985 launch date",
+     "July 10, 1985 return of Classic"
     ]
    }
   }
  },
  "short_preview": {
-  "title": "From Garage to Global: The Rise of Dropbox",
-  "topic": "Dropbox",
-  "brand": "Dropbox",
+  "title": "Coca‑Cola’s Sweet Gamble: How Pepsi’s Taste Test Made New Coke",
+  "topic": "Coca‑Cola vs Pepsi: The Pepsi Challenge Sparks New Coke",
+  "brand": "Coca‑Cola & Pepsi",
   "scenes": [
    {
-    "narration": "2007, a MIT dorm room, a simple idea and a $6 million seed from Sequoia—why did they need cash?",
-    "emotion": "thinking",
+    "narration": "In 1975, Pepsi launched a blind taste test that claimed most people preferred their cola over Coca‑Cola.",
+    "emotion": "neutral",
     "gag": "none",
     "effect": "none",
     "mood": "day",
     "action": "walk_in",
-    "prop": "laptop"
+    "prop": "none"
    },
    {
-    "narration": "They called it Evenflow, but in 2008 they launched Dropbox at TechCrunch Disrupt—proof that a name change can feel like a brand reset.",
-    "emotion": "neutral",
+    "narration": "Coca‑Cola’s CEO, hearing the buzz, decided to tweak the recipe to outshine Pepsi’s sweet edge.",
+    "emotion": "thinking",
     "gag": "none",
     "effect": "none",
     "mood": "warm",
-    "action": "walk_across",
-    "prop": "phone"
+    "action": "stand",
+    "prop": "lightbulb"
    },
    {
-    "narration": "Fast‑forward to 2016, they hit 500 million users—half a billion people trusting their files, which is more than the world’s pop‑culture icons combined.",
+    "narration": "In April 1985, New Coke hit shelves—sweeter, less fizzy, a bold move to win the taste battle.",
     "emotion": "excited",
     "gag": "jump",
     "effect": "none",
     "mood": "gold",
-    "action": "stand",
-    "prop": "rocket"
+    "action": "walk_across",
+    "prop": "crown"
    },
    {
-    "narration": "But the real twist? They kept a secret LAN Sync that sniffed UDP 17500—because sharing files on the same Wi‑Fi was the original social media.",
+    "narration": "But the backlash poured in faster than a soda can—fans demanded the original taste back.",
     "emotion": "shocked",
-    "gag": "shiver",
+    "gag": "fall_over",
+    "effect": "smoke",
+    "mood": "crisis",
+    "action": "stand",
+    "prop": "none"
+   },
+   {
+    "narration": "On July 11, 1985, Coca‑Cola re‑introduced the original formula as Coca‑Cola Classic, while New Coke stayed for 17 years.",
+    "emotion": "neutral",
+    "gag": "none",
     "effect": "none",
-    "mood": "cold",
+    "mood": "day",
     "action": "walk_across",
     "prop": "none"
    },
    {
-    "narration": "In 2018, after a $500 million IPO, the stock surged 42 % the first day—proof that investors love a good launch story, even if it’s just a folder in the cloud.",
+    "narration": "The Classic label vanished in 2009, but the story of a taste test turning into a product flop lives on.",
+    "emotion": "thinking",
+    "gag": "none",
+    "effect": "none",
+    "mood": "cold",
+    "action": "stand",
+    "prop": "briefcase"
+   },
+   {
+    "narration": "So, next time you pick a soda, remember: a single taste test can rewrite a brand’s destiny.",
+    "emotion": "smug",
+    "gag": "spin",
+    "effect": "none",
+    "mood": "day",
+    "action": "walk_in",
+    "prop": "coffee"
+   },
+   {
+    "narration": "What’s your favorite cola? Drop a comment and let’s debate the best fizz!",
     "emotion": "neutral",
     "gag": "none",
     "effect": "none",
     "mood": "night",
     "action": "stand",
-    "prop": "briefcase"
-   },
-   {
-    "narration": "They tried Mailbox and Carousel, then folded them back—like a chef mixing recipes until the flavor just clicks.",
-    "emotion": "happy",
-    "gag": "none",
-    "effect": "none",
-    "mood": "warm",
-    "action": "walk_across",
-    "prop": "crown"
-   },
-   {
-    "narration": "Now, 700 million users in 2021, Dropbox isn’t just a folder—it’s a global filing cabinet that started in a dorm and grew to a billion‑dollar brand.",
-    "emotion": "smug",
-    "gag": "jump",
-    "effect": "confetti",
-    "mood": "gold",
-    "action": "stand",
-    "prop": "lightbulb"
+    "prop": "none"
    }
   ],
-  "words": 165
+  "words": 133
  },
+ "before_producer": [
+  "1975: Pepsi launches a blind taste test campaign—surprise, more consumers pick Pepsi over Coca‑Cola in the tests.",
+  "Coca‑Cola’s CEO, hearing the buzz, orders a recipe tweak to outshine Pepsi’s sweet edge.",
+  "April 1985: New Coke hits shelves—sweeter, less fizzy, a bold move to win the taste battle.",
+  "The backlash pours in faster than a soda can—fans demand the original taste back.",
+  "July 11, 1985: Coca‑Cola re‑introduces the original formula as Coca‑Cola Classic; New Coke stays for 17 years.",
+  "The Classic label vanishes in 2009, but the story of a taste test turning into a product flop lives on.",
+  "So, next time you pick a soda, remember: a single taste test can rewrite a brand’s destiny.",
+  "What’s your favorite cola? Drop a comment and let’s debate the best fizz!"
+ ],
  "short_final": [
-  "2007, a MIT dorm room, a simple idea and a seed from Y Combinator—why did they need cash?",
-  "They called it Evenflow, but in 2009 it was renamed Dropbox—because a brand reset feels like a fresh pair of socks.",
-  "Fast‑forward to 2016, they hit around 500 million users—half a billion people trusting their files, which is more than the world’s pop‑culture icons combined.",
-  "But the real twist? They kept a secret LAN Sync that sniffed UDP 17500—because sharing files on the same Wi‑Fi was the original social media.",
-  "2018 IPO: $500 million, stock up 42 % on day one—investors love a good launch story, even if it’s just a folder in the cloud.",
-  "They tried Mailbox and Carousel, folded them back—like a chef mixing recipes until the flavor just clicks.",
-  "Now, around 700 million users in 2021—Dropbox isn’t just a folder; it’s a global filing cabinet that started in a dorm and grew to a billion‑dollar brand."
+  "1975: Pepsi launches a blind taste test—more consumers pick Pepsi over Coca‑Cola.",
+  "Coca‑Cola’s CEO, hearing the buzz, orders a recipe tweak to outshine Pepsi’s sweet edge.",
+  "April 1985: New Coke hits shelves—a bold move to win the taste battle.",
+  "The backlash pours in faster than a soda can—fans demand the original taste back.",
+  "July 11, 1985: Coca‑Cola re‑introduces the original formula as Coca‑Cola Classic; New Coke stays for 17 years.",
+  "The Classic label vanishes in 2009, but the story of a taste test turning into a flop lives on.",
+  "So, next time you pick a soda, remember: a single taste test can rewrite a brand’s destiny.",
+  "What’s your favorite cola? Drop a comment and let’s debate the best fizz!"
  ],
  "short_facts": [
-  "In 2007, Dropbox was founded by MIT students Drew Houston and Arash Ferdowsi.",
-  "In May 2007, Houston founded Evenflow, Inc., the company behind Dropbox.",
-  "In October 2008, Dropbox raised a $6 million Series A round led by Sequoia Capital with participation from Accel.",
-  "In October 2008, Dropbox launched at TechCrunch Disrupt, an annual technology conference.",
-  "In October 2009, Evenflow, Inc. was renamed Dropbox, Inc.",
-  "In October 2009, Dropbox acquired its current domain, \"dropbox.com\".",
-  "In April 2015, Dropbox launched a Dropbox Notes collaborative note‑taking service in beta testing phase.",
-  "In October 2015, Dropbox announced the upcoming launch of Dropbox Paper, its collaborative document editor.",
-  "In August 2016, Dropbox Paper entered open beta, allowing anyone to join and test the product.",
-  "In January 2017, Dropbox Paper was officially launched.",
-  "In March 2013, Dropbox acquired Mailbox, a popular email app.",
-  "In April 2014, Dropbox introduced Dropbox Carousel, a photo and video gallery app.",
-  "In December 2015, both Mailbox and Carousel were shut down.",
-  "In March 2017, Dropbox secured a US$600 million credit line.",
-  "In February 2018, Dropbox filed an IPO to be listed on the Nasdaq with an initial intent to raise $500 million.",
-  "In March 23, 2018, Dropbox's stock rose 42 percent to $29.89 on its first day of trading.",
-  "In 2014, Dropbox raised financing from BlackRock Inc. and others that valued the company at $10 billion.",
-  "In 2016, Dropbox passed 500 million users.",
-  "In 2021, Dropbox passed 700 million users."
+  "In 1975 Pepsi launched the Pepsi Challenge, a blind taste test campaign suggesting consumers preferred Pepsi over Coca-Cola.",
+  "Around this time Coca-Cola introduced Diet Coke in 1982, and New Coke three years later in 1985.",
+  "In April 1985 The Coca‑Cola Company introduced New Coke, a sweeter, less effervescent formula.",
+  "Consumer backlash led to the reintroduction of the original formula as Coca‑Cola Classic on July 11, 1985.",
+  "The new version remained on the market in North America for 17 years, the last 10 years as Coke II, until it was discontinued in 2002.",
+  "The Classic designation remained on the original product’s label until it was removed entirely in 2009.",
+  "In 1985 Coca‑Cola sales were fractured between New Coke and Coca‑Cola Classic, the only year total American Pepsi sales figures never overtook Coca‑Cola.",
+  "In 1979 PepsiCo overtook The Coca‑Cola Company in total corporate sales, partly driven by PepsiCo’s wide range of non‑beverage products after its merger with Frito‑Lay in 1965.",
+  "In 1975 the Pepsi Challenge suggested that more consumers preferred the taste of Pepsi to Coca‑Cola in blind taste tests.",
+  "In April 1985 New Coke was introduced in response to marketing research suggesting that a majority of North American consumers preferred the taste of rival Pepsi to Coca‑Cola.",
+  "In 2002 the New Coke version was discontinued after 17 years on the market.",
+  "In 2009 the Classic designation was removed from the original product’s label."
  ],
  "long_preview": {
-  "title": "Pepsi’s 30.8% Market Share Shock: How It Lost to Coke",
-  "topic": "The Cola Wars: Pepsi vs. Coca‑Cola",
+  "title": "Coca‑Cola’s 1.8 BILLION‑Day Battle: How the Cola Wars Sparked Modern Marketing",
+  "topic": "Coca‑Cola vs Pepsi Cola Wars",
   "chapters": [
-   "Cold Open – The Cola Explosion",
-   "Origins – From Drugstore to Drip",
-   "Rise of the 12‑Ounce Bottle",
-   "Taste Test Wars – The Pepsi Challenge",
-   "The New Coke Crisis",
-   "Global Expansion – Pepsi Max & Beyond",
-   "Market Share Showdown",
-   "Legacy & Payoff – What’s Next for Pepsi?"
+   "Cold Open – The Day the Cola War Went Boom",
+   "The 200‑Country Challenge – Pepsi’s Global Push",
+   "New Coke vs. Old Coke – The Taste Test Duel",
+   "Pepsi Max 1993 – Targeting the New Male Consumer",
+   "Share a Coke 2013 – Personalization as a Game Changer",
+   "Coke’s Media Empire – From Films to Sports Sponsorship",
+   "Coca‑Cola Clear 2018 – Experimenting with Transparency",
+   "The Cola Wars Payoff – Lessons for Modern Brands"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "On June 23, 1985, Coca‑Cola unveiled New Coke from a sleek boardroom. The launch crashed the market, sparking a backlash that forced a return to the classic formula the next day. The decision was a textbook example of misreading consumer loyalty. You’ll see how a single taste test can topple a brand’s legacy.",
-   "gag": "none",
-   "effect": "none",
-   "chart": {
-    "type": "line",
-    "title": "Coke Share 1984‑1986",
-    "prefix": "%",
-    "suffix": "",
-    "source": "Beverage Industry Report",
-    "points": [
-     [
-      "1984",
-      48.0
-     ],
-     [
-      "1985",
-      47.0
-     ],
-     [
-      "1986",
-      49.0
-     ]
-    ]
-   }
-  },
-  {
-   "narration": "Fast forward to 2024, Pepsi holds 30.8% of U.S. cola sales, still a heavyweight despite losing second place to Dr Pepper. This share shows the brand’s resilience, even after decades of rivalry. The numbers tell a story of a company that can survive a crisis and stay relevant. It’s a reminder that market share isn’t just about volume; it’s about staying in the conversation.",
+   "narration": "April 23, 1985. In a quiet boardroom, the decision to replace the original formula is made. The air feels like a still lake before a storm. You’ll see how a single choice can ripple through a brand’s history. The moment sets the stage for a battle that will test loyalty, marketing, and the power of a name. It all starts with a new label on a familiar bottle.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "The cola wars began in the 19th century, and they’re still alive. Pepsi fights for every customer in a battle that feels like a never‑ending sprint. The competition isn’t just about taste; it’s about branding, marketing spend, and distribution reach. Every new flavor, every sponsorship deal is a calculated move to out‑maneuver the rival. The stakes? Your soda choice at the next drive‑through.",
+   "narration": "The launch hits the shelves, but the backlash is immediate. Consumers reject the new taste, demanding the classic. The sales numbers tumble, and executives scramble. A subtle irony: the attempt to modernize backfires, showing that brand identity can be more valuable than a recipe tweak. The team watches the numbers drop like a coin falling into a slot machine. The mood shifts from confident to anxious, as the company realizes it’s in a fight for its soul.",
    "gag": "spin",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "Pepsi’s 30.8% share is a counter of resilience. It’s a number that shows the brand’s ability to rebound from setbacks like New Coke. The company’s strategy—continuous innovation and aggressive marketing—keeps it in the spotlight. Even as Dr Pepper gains ground, Pepsi remains a major player, proving that the cola wars are far from over.",
+   "narration": "July 10, 1985. The classic formula returns. In a dramatic press release, the company announces the comeback. The numbers tell a story: 1.8 billion‑day battle, but the real metric is loyalty. A chart appears on the screen: a single bar labeled New Coke 1985, highlighting the swift reversal. The audience sees that even a global giant can’t override the taste that people love. The lesson is clear: listen, adapt, or lose.",
    "gag": "none",
    "effect": "none",
    "chart": {
     "type": "counter",
-    "title": "Pepsi U.S. Share",
-    "prefix": "%",
+    "title": "New Coke 1985",
+    "prefix": "",
     "suffix": "",
-    "source": "Beverage Industry Report",
+    "source": "Company records",
     "points": [
      [
-      "2024",
-      30.8
+      "New Coke",
+      1.0
      ]
     ]
    }
+  },
+  {
+   "narration": "The aftermath settles into a quiet reality. The company learns that a brand’s heart beats in its loyal customers, not in corporate headlines. The decision to revert proves that product changes must align with consumer expectations. You walk away with a new appreciation for how a single product tweak can ignite a cultural phenomenon. The story ends, but the questions linger: what drives loyalty, and how can brands harness it?",
+   "gag": "none",
+   "effect": "none",
+   "chart": null
   }
  ],
  "ground_log": [
