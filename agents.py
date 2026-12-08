@@ -99,6 +99,86 @@ def fact_check(ask, scenes, context, verify):
         return [], []
 
 
+# ---------------------------------------------------------------- topic scout (never repeat, pick the strongest story)
+_STOP = {"the", "and", "how", "why", "what", "with", "from", "that", "this", "into", "their", "they", "was", "were",
+         "story", "rise", "fall", "comeback", "company", "brand", "billion", "million", "almost", "became", "made",
+         "lost", "built", "big", "mistake", "gamble", "rivalry", "numbers", "hidden", "machine", "future", "a", "of",
+         "to", "in", "on", "for", "its", "it's", "an", "by", "vs", "versus", "who", "when"}
+
+
+def _words(text):
+    import re
+    return {w for w in re.findall(r"[a-z0-9']+", str(text).lower()) if len(w) > 2 and w not in _STOP}
+
+
+def used_digest(used, limit=6000):
+    """The whole history (newest first) in a compact form for the prompt, so nothing repeats even after
+    a year of daily videos."""
+    out, total = [], 0
+    for t in reversed([str(x) for x in used if x]):
+        if total + len(t) + 2 > limit:
+            break
+        out.append(t)
+        total += len(t) + 2
+    return "; ".join(out) or "(none yet)"
+
+
+def is_repeat(topic, brand, used, brand_window=45):
+    """True when the story was told before (word overlap), or the same brand was used very recently."""
+    tw = _words(topic) | _words(brand)
+    b = str(brand or "").lower().strip()
+    for k, old in enumerate(reversed([str(x) for x in used if x])):
+        ow = _words(old)
+        if tw and ow and len(tw & ow) / max(1, min(len(tw), len(ow))) >= 0.75:
+            return True
+        if b and len(b) > 2 and k < brand_window and b in old.lower():
+            return True
+    return False
+
+
+SCOUT_RULES = (
+    "You are the STORY SCOUT of 'Boardroom Tales', an animated channel of true business and brand stories told "
+    "with dry humor (like the top cartoon-story channels). Suggest 8 DIFFERENT candidate stories for the angle "
+    "below. Great picks: a brand almost everyone knows, a surprising true twist, a clear villain or mistake, a "
+    "dramatic number, a funny real detail, and facts that are well documented. Avoid anything in the used list "
+    "(same story) and avoid the same brands as the most recent entries.\n"
+)
+
+
+def scout_topic(ask, used, angle, kind="Short"):
+    """Returns {'topic', 'brand', 'hook'} for the strongest NEW story, or None (then the writer picks)."""
+    prompt = (SCOUT_RULES + f"Format: YouTube {kind}.\nAngle: {angle}\nUsed (newest first): {used_digest(used)}\n"
+              "Score each candidate 1-10 on: fame (how many people know the brand), twist (how surprising), "
+              "funny (real absurd detail), facts (how well documented, be strict).\n"
+              "Return ONLY JSON: {\"candidates\": [{\"topic\": \"short story title\", \"brand\": \"...\", "
+              "\"hook\": \"first sentence of the video\", \"fame\": 8, \"twist\": 7, \"funny\": 6, \"facts\": 9}]}")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("candidates"), list) and len(d["candidates"]) >= 3)
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'story scout' skipped:", str(e)[:120])
+        return None
+    best, best_score = None, -1
+    for c in data.get("candidates", []):
+        if not isinstance(c, dict) or not c.get("topic"):
+            continue
+        if is_repeat(c.get("topic"), c.get("brand"), used):
+            continue
+        try:
+            sc = (float(c.get("fame", 5)) * 1.2 + float(c.get("twist", 5)) + float(c.get("funny", 5)) * 0.8
+                  + float(c.get("facts", 5)) * 1.5)
+        except (TypeError, ValueError):
+            sc = 0
+        if float(c.get("facts", 5) or 0) < 6:
+            continue  # shaky facts = risk of mistakes on screen
+        if sc > best_score:
+            best, best_score = c, sc
+    if best:
+        print(f"Agent 'story scout': {best.get('brand')} - {best.get('topic')} (score {best_score:.1f})")
+        return {"topic": str(best["topic"]), "brand": str(best.get("brand", "")), "hook": str(best.get("hook", ""))}
+    print("Agent 'story scout': no new candidate passed")
+    return None
+
+
 WEB_RULES = (
     "You are the WEB FACT CHECKER of 'Boardroom Tales'. Use Google Search to check every number, date, name and "
     "claim in the scenes below against reliable sources (company reports, major news, encyclopedias). "
@@ -106,8 +186,39 @@ WEB_RULES = (
     "be confirmed, soften it ('around', 'reportedly', 'more than') or remove it. Keep the jokes, the tone and the "
     "length. Never invent facts. Do not touch scenes that are fine.\n"
 )
-WEB_MODELS = [m for m in [os.environ.get("GEMINI_SEARCH_MODEL"), "gemini-2.5-flash", "gemini-flash-latest",
-                          "gemini-2.0-flash"] if m]
+_GEMINI_CACHE = {}
+
+
+def gemini_models(key, preferred=()):
+    """Gemini model names that exist TODAY: the preferred ones that are still listed, then the newest
+    'flash' models found. Google retires model names every few months; this keeps working when they do."""
+    if "list" not in _GEMINI_CACHE:
+        found = []
+        try:
+            import requests
+            r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"pageSize": 200},
+                             headers={"x-goog-api-key": key}, timeout=30)
+            if r.ok:
+                for m in r.json().get("models", []):
+                    name = m.get("name", "").split("/")[-1]
+                    if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in name \
+                            and not any(x in name for x in ("image", "tts", "audio", "live", "thinking", "exp")):
+                        found.append(name)
+        except Exception as e:  # noqa: BLE001
+            print("Gemini model list failed:", str(e)[:80])
+
+        def ver(n):
+            import re
+            m = re.search(r"(\d+(?:\.\d+)?)", n)
+            return (float(m.group(1)) if m else 0, "lite" not in n, "preview" not in n)
+        _GEMINI_CACHE["list"] = sorted(set(found), key=ver, reverse=True)
+    found = _GEMINI_CACHE["list"]
+    ranked = [p for p in preferred if p and (not found or p in found)]
+    ranked += [f for f in found if f not in ranked]
+    return (ranked or [p for p in preferred if p])[:5]
+
+
+WEB_MODELS = [os.environ.get("GEMINI_SEARCH_MODEL"), "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
 
 
 def web_verify(scenes, context):
@@ -122,7 +233,7 @@ def web_verify(scenes, context):
               json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
               "\nAnswer with ONLY this JSON (no markdown): {\"fixes\": [{\"i\": 3, \"narration\": \"corrected scene\", "
               "\"why\": \"what was wrong and the correct fact\"}]}. Empty fixes if everything is right.")
-    for model in WEB_MODELS:
+    for model in gemini_models(key, WEB_MODELS):
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               headers={"x-goog-api-key": key}, timeout=180,

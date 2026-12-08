@@ -59,6 +59,13 @@ def fake_ask(prompt, check):
                  "still_check": ["opening year"]}
         else:
             d = {"scenes": [{"i": s["i"], "narration": s["narration"].replace("tiny", "small")} for s in scenes]}
+    elif "STORY SCOUT" in prompt:
+        d = {"candidates": [{"topic": "How Starbucks closed 600 stores", "brand": "Starbucks", "hook": "h",
+                             "fame": 9, "twist": 8, "funny": 6, "facts": 9},
+                            {"topic": "Shaky rumor", "brand": "X", "hook": "h", "fame": 9, "twist": 9, "funny": 9,
+                             "facts": 3},
+                            {"topic": "Nokia fall", "brand": "Nokia", "hook": "h", "fame": 7, "twist": 6, "funny": 5,
+                             "facts": 8}]}
     elif "PACKAGING EXPERT" in prompt:
         d = {"titles": ["Starbucks: The $10 Billion Comeback", "Why Starbucks Shrank"], "best_title": 0,
              "thumb_number": "$10 BILLION", "thumb_texts": ["ALMOST DIED", "THE COMEBACK"], "thumb_badge": "TRUE STORY",

@@ -89,7 +89,39 @@ def youtube():
     return True if c.ok else f"kanal okunamadı ({c.status_code})"
 
 
+def last_video():
+    """Dead-man check: a video should come out every day from 17 Dec 2026."""
+    import datetime
+    repo, tok = env("GITHUB_REPOSITORY"), env("GH_TOKEN")
+    if not (repo and tok):
+        return True
+    today = datetime.datetime.now(datetime.timezone.utc)
+    if today.date() < datetime.date(2026, 12, 19):
+        return True
+    r = requests.get(f"https://api.github.com/repos/{repo}/releases", params={"per_page": 5}, timeout=T,
+                     headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+    if not r.ok:
+        return True
+    rel = [x for x in r.json() if x.get("tag_name", "").startswith(("short-", "long-"))]
+    if not rel:
+        return "hiç video bulunamadı"
+    newest = max(datetime.datetime.fromisoformat(x["created_at"].replace("Z", "+00:00")) for x in rel)
+    days = (today - newest).total_seconds() / 86400
+    return True if days < 2.2 else f"son video {days:.0f} gün önce üretildi"
+
+
 def main():
+    import datetime
+    weekly = datetime.datetime.now(datetime.timezone.utc).weekday() == 0 or env("GITHUB_EVENT_NAME") != "schedule"
+    test("Günlük video üretimi", last_video,
+         "GitHub > Actions sayfasını aç. Kırmızı çalıştırmalar varsa 'Long Video' ya da 'Shorts' > Run workflow "
+         "ile elle başlat. Aynı hata sürerse Actions'ın aylık dakikası bitmiş olabilir (Settings > Billing).")
+    if not weekly:
+        print("OK:", ", ".join(ok))
+        if problems:
+            notify_problems()
+            sys.exit(1)
+        return
     test("Groq (senaryo yazan yapay zeka)", groq,
          "console.groq.com > API Keys > yeni anahtar oluştur, GitHub > Settings > Secrets > GROQ_API_KEY'i güncelle.")
     test("Gemini (yedek yazar + internet doğrulama)", gemini,
@@ -103,14 +135,19 @@ def main():
                                         "google.com/device adresine gir.")
     print("OK:", ", ".join(ok))
     if problems:
+        notify_problems()
+        sys.exit(1)
+    print("All good.")
+
+
+def notify_problems():
+    if problems:
         msg = "Otomasyon çalışmaya devam ediyor ama şunlara bakman lazım:\n" + "\n".join(problems)
         print(msg)
         topic = env("NTFY_TOPIC")
         if topic:
             requests.post(f"https://ntfy.sh/{topic}", data=msg.encode("utf-8"), timeout=T,
                           headers={"Title": "Boardroom Tales: bakim gerekiyor", "Tags": "wrench", "Priority": "high"})
-        sys.exit(1)
-    print("All good.")
 
 
 if __name__ == "__main__":

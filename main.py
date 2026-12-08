@@ -13,6 +13,7 @@ import random
 import re
 import shutil
 import subprocess
+import sys
 import time
 
 import edge_tts
@@ -177,7 +178,7 @@ def call_gemini(prompt):
     if not key:
         raise RuntimeError("GEMINI_API_KEY missing")
     last = None
-    for model in GEMINI_MODELS:
+    for model in agents.gemini_models(key, GEMINI_MODELS):
         try:
             r = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -243,13 +244,15 @@ def ask(prompt, check):
     raise SystemExit("All LLM providers failed")
 
 
-def build_prompt(used, angle):
+def build_prompt(used, angle, pick=None):
+    chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). Possible opening: {pick['hook']}\n"
+              if pick else "")
     return (
         "You write scripts for 'Boardroom Tales', an animated YouTube Shorts channel about business and brand "
         "stories, told like a cartoon short.\n"
         f"Story angle for this video: {angle}.\n"
-        "Pick ONE well-known company or brand story that is NOT in this list of used topics: "
-        + json.dumps(used[-60:]) + "\n"
+        + chosen +
+        "The story must NOT repeat any of these earlier videos (newest first): " + agents.used_digest(used) + "\n"
         "Rules:\n"
         "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then.\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
@@ -258,7 +261,7 @@ def build_prompt(used, angle):
         "told like a cartoon story: a character, a goal, a problem, ONE surprising twist near the end. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
-        "Include at least 2 concrete numbers or years. The last scene asks viewers a question.\n"
+        "Include at least 2 concrete numbers or years. The last scene lands the payoff in one short punchy line, then a quick question for the comments. Shorts replay in a loop: write the very last line so it leads naturally back into the first line (the viewer keeps watching the start again).\n"
         "- cast: the main cartoon character (an archetype like 'the founder' or 'the CEO', NOT a real person's "
         "likeness) and optionally a rival. Each look uses ONLY these options: hat one of none|fedora|cap|top|"
         "hardhat|beanie, hair one of none|spiky|side|bun, mustache true/false, beard true/false, glasses "
@@ -303,8 +306,9 @@ def build_prompt(used, angle):
 def generate_script(used):
     angle = random.choice(ANGLES)
     print("Story angle:", angle)
+    pick = agents.scout_topic(ask, used, angle, "Short (45 seconds)")
     for attempt in range(3):
-        prompt = build_prompt(used, angle)
+        prompt = build_prompt(used, angle, pick)
         for fn in (call_groq, call_gemini, call_openrouter):
             try:
                 data = parse_json(fn(prompt))
@@ -319,6 +323,11 @@ def generate_script(used):
                 v = data.get("verify", [])
                 data["verify"] = [norm_text(x) for x in v if x] if isinstance(v, list) else []
                 if len(scenes) >= 5 and data["title"]:
+                    if attempt < 2 and not pick and agents.is_repeat(data.get("topic"), "", used, brand_window=0):
+                        print("Script repeats an earlier story, writing another one")
+                        break
+                    if pick:
+                        data["brand"] = pick.get("brand", "")
                     print(f"Script by {fn.__name__}: {data['title']}")
                     return data
                 print(fn.__name__, "returned an unusable script")
@@ -354,6 +363,40 @@ async def synth(text, voice, path):
     return words
 
 
+# ---------------------------------------------------------------- backup voice (if edge-tts ever breaks)
+# Microsoft's free voice service has changed its protocol before. If it fails, a local neural voice (Piper)
+# is installed on the fly and used instead, so the video still comes out. Captions then use estimated timings.
+PIPER = {"dead_edge": False, "voice": None}
+PIPER_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx"
+
+
+def piper_voice():
+    if PIPER["voice"] is None:
+        print("  installing the backup voice (Piper)...")
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "piper-tts>=1.2,<2"], check=True)
+        model = WORK / "piper.onnx"
+        for url, path in ((PIPER_URL, model), (PIPER_URL + ".json", WORK / "piper.onnx.json")):
+            if not path.exists():
+                r = requests.get(url, timeout=300)
+                r.raise_for_status()
+                path.write_bytes(r.content)
+        from piper import PiperVoice  # noqa: PLC0415
+        PIPER["voice"] = PiperVoice.load(str(model))
+    return PIPER["voice"]
+
+
+def piper_synth(text, wav_path):
+    import wave  # noqa: PLC0415
+    voice = piper_voice()
+    speed = 1.0 / (1 + int(VOICE_RATE["value"].strip("%+") or 0) / 100)
+    with wave.open(str(wav_path), "wb") as wf:
+        try:  # piper-tts 1.3+
+            from piper import SynthesisConfig  # noqa: PLC0415
+            voice.synthesize_wav(text, wf, syn_config=SynthesisConfig(length_scale=speed))
+        except ImportError:  # older piper-tts
+            voice.synthesize(text, wf, length_scale=speed)
+
+
 def audio_duration(path):
     out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                "-of", "default=nw=1:nk=1", str(path)])
@@ -377,7 +420,7 @@ def voice_scene(text, voice, base, tail=0.25):
     mp3, wav = WORK / f"{base}.mp3", WORK / f"{base}.wav"
     expected = max(1, len(text.split()))
     words, dur = [], 0.0
-    for attempt in range(4):
+    for attempt in range(0 if PIPER["dead_edge"] else 4):
         try:
             words = asyncio.run(synth(text, voice, mp3))
             run(["ffmpeg", "-y", "-i", str(mp3), "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(wav)])
@@ -392,6 +435,16 @@ def voice_scene(text, voice, base, tail=0.25):
             break
         print(f"  voice looked cut off (attempt {attempt + 1}), retrying")
         time.sleep(2)
+    if dur <= 0:
+        try:
+            PIPER["dead_edge"] = True  # stop wasting retries on the main voice for the rest of the run
+            raw = WORK / f"{base}_piper.wav"
+            piper_synth(text, raw)
+            run(["ffmpeg", "-y", "-i", str(raw), "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(wav)])
+            dur, words = fx.wav_duration(wav), []
+            print("  used the backup voice")
+        except Exception as e:  # noqa: BLE001
+            print("  backup voice failed:", str(e)[:150])
     if dur <= 0:
         raise SystemExit("voice service failed")
     if not words:
@@ -644,7 +697,7 @@ def main():
                f"{data.get('description', '')}\n\n" + sources_line(data.get("sources")) + "#Shorts #business #brandstory",
                tags, None)
 
-    used.append(data.get("topic") or data["title"])
+    used.append(" - ".join(x for x in (data.get("brand"), data.get("topic") or data["title"]) if x))
     HIST.write_text(json.dumps(used, indent=1))
     print(f"DONE: {final} ({offset:.1f}s)")
 

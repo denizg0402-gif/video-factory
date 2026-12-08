@@ -1,5 +1,5 @@
-requests
-edge-tts>=7.0.0
-pillow
-numpy
-cryptography
+requests>=2.31,<3
+edge-tts>=7.0.0,<8
+pillow>=10.4,<14
+numpy>=1.26,<3
+cryptography>=42

@@ -30,12 +30,15 @@ N_CHAPTERS = 8
 SEG = 4.5  # seconds per shot: a new camera framing every ~4.5s keeps attention
 CARD_SEC = 1.7  # full-screen chapter card between chapters
 # ---------------------------------------------------------------- LLM
-def outline_prompt(used, angle):
+def outline_prompt(used, angle, pick=None):
+    chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). Possible cold open: {pick['hook']}\n"
+              if pick else "")
     return (
         "You write scripts for 'Boardroom Tales', an animated YouTube channel telling business and brand "
         "stories as cartoon documentaries for a global English-speaking audience.\n"
         f"Story angle for this video: {angle}.\n"
-        "Pick ONE topic that is NOT in this used list: " + json.dumps(used[-60:]) + "\n"
+        + chosen +
+        "The story must NOT repeat any of these earlier videos (newest first): " + agents.used_digest(used) + "\n"
         "Prefer famous brands people instantly recognise, and stories with a dramatic number "
         "(money made or lost, stores, users) and a clear turning point.\n"
         "Plan a documentary-style video of 9-10 minutes with exactly 8 chapters. The story needs "
@@ -525,7 +528,8 @@ def main():
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     angle = random.choice(ANGLES)
     print("Story angle:", angle)
-    o = ask(outline_prompt(used, angle), ok_outline)
+    pick = agents.scout_topic(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)")
+    o = ask(outline_prompt(used, angle, pick), ok_outline)
     o["angle"] = angle
     o["chapters"] = o["chapters"][:N_CHAPTERS]
     titles = [c["title"] for c in o["chapters"]]
@@ -680,7 +684,7 @@ def main():
                + "#business #brandstory #businesshistory",
                tags, "thumbnail_a.jpg")
 
-    used.append(o["topic"])
+    used.append(" - ".join(x for x in (o.get("brand"), o["topic"]) if x))
     HIST.write_text(json.dumps(used, indent=1))
     print(f"DONE: {final} ({mmss(offset)})")
 
