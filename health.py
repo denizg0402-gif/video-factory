@@ -37,9 +37,15 @@ def groq():
 def gemini():
     if not env("GEMINI_API_KEY"):
         return "anahtar yok"
-    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": env("GEMINI_API_KEY")},
-                     timeout=T)
-    return True if r.ok else f"hata {r.status_code}"
+    r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent",
+                      headers={"x-goog-api-key": env("GEMINI_API_KEY")}, timeout=T,
+                      json={"contents": [{"parts": [{"text": "Reply with OK"}]}]})
+    if r.ok:
+        return True
+    if r.status_code == 429:
+        return ("kota dolu (429). Bir gün bekle; yarın da sürerse bu anahtarın ücretsiz kotası yok demektir: "
+                "aistudio.google.com > Get API key > Create API key in new project")
+    return f"hata {r.status_code}"
 
 
 def openrouter():

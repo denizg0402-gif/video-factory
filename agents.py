@@ -256,7 +256,14 @@ def grounded(prompt, temperature=0.2):
                 time.sleep(8)
                 continue
             if not r.ok:
-                GROUND_LOG.append(f"{model}: {r.status_code} {r.text[:200]}")
+                detail = r.text[:200]
+                try:  # which quota was hit (helps tell 'used up today' from 'not available on this key')
+                    for d in r.json().get("error", {}).get("details", []):
+                        for v in d.get("violations", []) or []:
+                            detail = f"{v.get('quotaMetric', '')} {v.get('quotaId', '')} limit={v.get('quotaValue', '?')}"
+                except ValueError:
+                    pass
+                GROUND_LOG.append(f"{model}: {r.status_code} {detail}")
                 break
             try:
                 cand = r.json()["candidates"][0]
@@ -302,7 +309,108 @@ RESEARCH_RULES = (
 )
 
 
-def research_story(topic, brand, kind="Short"):
+# ---------------------------------------------------------------- Wikipedia research (free, no key, no quota)
+WIKI_API = "https://en.wikipedia.org/w/api.php"
+WIKI_HEADERS = {"User-Agent": "BoardroomTalesBot/1.0 (https://denizg0402-gif.github.io/boardroom-tales/)"}
+
+
+def _wiki(params):
+    import requests
+    r = requests.get(WIKI_API, params=dict(params, format="json", formatversion=2), headers=WIKI_HEADERS,
+                     timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
+def wiki_text(topic, brand, limit=14000):
+    """Text of the Wikipedia articles that best match the story: the most relevant sections first
+    (history, controversies, finances). Returns (text, sources)."""
+    import re
+    titles = []
+    for q in (f"{brand} {topic}", brand, topic):
+        if not str(q).strip():
+            continue
+        try:
+            hits = _wiki({"action": "query", "list": "search", "srsearch": q, "srlimit": 3})
+        except Exception as e:  # noqa: BLE001
+            print("Wikipedia search failed:", str(e)[:80])
+            return "", []
+        for h in hits.get("query", {}).get("search", []):
+            if h["title"] not in titles and not h["title"].startswith("List of"):
+                titles.append(h["title"])
+        if len(titles) >= 3:
+            break
+    keys = _words(topic) | _words(brand)
+    chunks, sources = [], []
+    for t in titles[:3]:
+        try:
+            pages = _wiki({"action": "query", "prop": "extracts", "explaintext": 1, "titles": t,
+                           "redirects": 1}).get("query", {}).get("pages", [])
+        except Exception:  # noqa: BLE001
+            continue
+        txt = (pages[0].get("extract") if pages else "") or ""
+        if len(txt) < 500:
+            continue
+        parts = re.split(r"\n(?==+ )", txt)
+        intro, rest = parts[0], parts[1:]
+        skip = ("See also", "References", "External links", "Further reading", "Notes", "Bibliography")
+        rest = [p for p in rest if not p.strip("= \n").startswith(skip)]
+        # sections that share words with the story come first
+        rest.sort(key=lambda p: -len(_words(p[:3000]) & keys))
+        chunks.append(f"### Wikipedia: {pages[0].get('title', t)}\n{intro[:2500]}\n" + "\n".join(rest)[:6000])
+        sources.append({"title": f"Wikipedia: {pages[0].get('title', t)}",
+                        "uri": "https://en.wikipedia.org/wiki/" + pages[0].get("title", t).replace(" ", "_")})
+    return "\n\n".join(chunks)[:limit], sources
+
+
+WIKI_RULES = (
+    "You are the RESEARCHER of 'Boardroom Tales'. Below is source text from Wikipedia. Using ONLY this text "
+    "(not your memory), decide if the story is supported by it, and collect the facts a scriptwriter needs, "
+    "each with the exact numbers and dates written in the text. Also pick 2-4 true details from the text that "
+    "are funny, ironic or surprising. If the text does not support the story, answer real=false and, if the "
+    "text supports a different strong story about the same brand, put it in better_story.\n"
+)
+
+
+def wiki_research(ask, topic, brand, kind="Short"):
+    text, sources = wiki_text(topic, brand)
+    if len(text) < 800:
+        return None
+    prompt = (WIKI_RULES + f"Story: {topic} (brand: {brand}). Video format: {kind}.\n\nSOURCE TEXT:\n{text}\n\n"
+              "Return ONLY JSON: {\"real\": true, \"story\": \"one accurate sentence\", \"facts\": "
+              "[\"8-12 short facts with numbers and years, copied faithfully from the text\"], "
+              "\"funny\": [\"2-4 true details\"], \"better_story\": \"\"}")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("facts", []), list))
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'researcher' (Wikipedia) failed:", str(e)[:100])
+        return None
+    facts = [str(x).strip() for x in (data.get("facts") or []) if str(x).strip()][:14]
+    real = bool(data.get("real")) and len(facts) >= 4
+    print(f"Agent 'researcher' (Wikipedia): {'SUPPORTED' if real else 'NOT SUPPORTED'} - {topic} "
+          f"({len(facts)} facts from {', '.join(s['title'] for s in sources)})")
+    return {"real": real, "story": str(data.get("story") or ""), "facts": facts,
+            "funny": [str(x).strip() for x in (data.get("funny") or []) if str(x).strip()][:5],
+            "sources": sources, "source_text": text, "better": str(data.get("better_story") or ""),
+            "model": "wikipedia"}
+
+
+def research_story(topic, brand, kind="Short", ask=None):
+    """Research of one story BEFORE writing: Google Search (Gemini) when available, Wikipedia otherwise.
+    Returns dict {'real', 'story', 'facts', 'funny', 'sources'} or None when no research was possible."""
+    g = google_research(topic, brand, kind)
+    if g is not None and g["real"]:
+        if ask is not None:  # keep the Wikipedia text too: the finished script is checked against it
+            w = wiki_text(topic, brand)
+            g["source_text"], g["sources"] = w[0], g["sources"] + w[1]
+        return g
+    if ask is None:
+        return g
+    w = wiki_research(ask, topic, brand, kind)
+    return w if w is not None else g
+
+
+def google_research(topic, brand, kind="Short"):
     """Google-Search research of one story BEFORE writing. Returns dict
     {'real': bool, 'story', 'facts', 'funny', 'sources'} or None when search is not available."""
     prompt = (RESEARCH_RULES + f"Story: {topic} (brand: {brand}). Video format: {kind}.\n"
@@ -331,13 +439,18 @@ def choose_story(ask, used, angle, kind="Short"):
         if tried >= 4:
             break
         tried += 1
-        r = research_story(c["topic"], c["brand"], kind)
-        if r is None:                      # no search available today: keep the scout's pick
+        r = research_story(c["topic"], c["brand"], kind, ask)
+        if r is None:                      # no research possible today: keep the scout's pick
             print("Agent 'researcher' unavailable:", GROUND_LOG[-1:] or "")
             return dict(c, facts=[], funny=[], sources=[], verified=False)
         if r["real"]:
             return dict(c, facts=r["facts"], funny=r["funny"], sources=r["sources"], story=r["story"],
-                        verified=True)
+                        source_text=r.get("source_text", ""), verified=True)
+        if r.get("better") and not is_repeat(r["better"], c["brand"], used, brand_window=0):
+            r2 = research_story(r["better"], c["brand"], kind, ask)
+            if r2 and r2["real"]:
+                return dict(c, topic=r["better"], facts=r2["facts"], funny=r2["funny"], sources=r2["sources"],
+                            story=r2["story"], source_text=r2.get("source_text", ""), verified=True)
     return None
 
 
@@ -352,8 +465,38 @@ def fact_sheet(pick):
             (("\nTrue funny details you can use for jokes:\n" + fun) if fun else "") + "\n")
 
 
-def web_verify(scenes, context):
-    """Checks the finished script against Google Search. Returns (notes, sources titles)."""
+SOURCE_CHECK_RULES = (
+    "You are the FACT CHECKER of 'Boardroom Tales'. Compare every number, date, name and claim in the scenes "
+    "with the SOURCE TEXT below (ignore your memory). If a scene says something the text contradicts, rewrite "
+    "that scene with the fact from the text. If a scene states a specific detail the text does not contain, "
+    "soften it ('around', 'reportedly') or remove it. Keep the jokes, tone and length. Do not touch scenes that "
+    "are fine.\n"
+)
+
+
+def source_check(ask, scenes, source_text):
+    """The finished script checked against the research text (Wikipedia). Returns notes."""
+    if not source_text:
+        return []
+    prompt = (SOURCE_CHECK_RULES + "SOURCE TEXT:\n" + source_text[:12000] + "\n\nScenes (JSON):\n" +
+              json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
+              "\nReturn ONLY JSON: {\"fixes\": [{\"i\": 3, \"narration\": \"corrected scene\", "
+              "\"why\": \"what was wrong and the correct fact\"}]}. Empty fixes if all is right.")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("fixes", []), list))
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'source checker' skipped:", str(e)[:100])
+        return []
+    fixes = data.get("fixes") or []
+    n = _apply(scenes, fixes, 0.4, 1.8)
+    print(f"Agent 'source checker': corrected {n} scenes against the research text")
+    return ["(source) " + str(f.get("why", "")) for f in fixes if isinstance(f, dict) and f.get("why")]
+
+
+def web_verify(scenes, context, ask=None, pick=None):
+    """Checks the finished script against Google Search, and against the research text when there is one.
+    Returns (notes, sources titles)."""
+    notes = source_check(ask, scenes, (pick or {}).get("source_text", "")) if ask else []
     prompt = (WEB_RULES + f"\nVideo: {context}\nScenes (JSON):\n" +
               json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
               "\nAnswer with ONLY this JSON (no markdown): {\"fixes\": [{\"i\": 3, \"narration\": \"corrected scene\", "
@@ -361,11 +504,11 @@ def web_verify(scenes, context):
     text, sources, model = grounded(prompt)
     if text is None:
         print("Agent 'web fact checker' unavailable:", GROUND_LOG[-1:] or "")
-        return [], []
+        return notes, []
     data = _json_in(text) or {"fixes": []}
     fixes = data.get("fixes") or []
     n = _apply(scenes, fixes, 0.4, 1.8)
-    notes = ["(web) " + str(f.get("why", "")) for f in fixes if isinstance(f, dict) and f.get("why")]
+    notes += ["(web) " + str(f.get("why", "")) for f in fixes if isinstance(f, dict) and f.get("why")]
     print(f"Agent 'web fact checker' ({model}): corrected {n} scenes, {len(sources)} sources")
     return notes, [s["title"] for s in sources][:8]
 

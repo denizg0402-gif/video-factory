@@ -33,6 +33,8 @@ def step(name, fn):
 used = json.load(open("topics.json")) if os.path.exists("topics.json") else []
 step("gemini_models", lambda: agents.gemini_models(os.environ.get("GEMINI_API_KEY", ""), main.GEMINI_MODELS))
 step("groq_model", lambda: main.groq_model(os.environ.get("GROQ_API_KEY", "")))
+step("wiki_text", lambda: (lambda t: (len(t[0]), t[1]))(agents.wiki_text("How LEGO came back from near bankruptcy",
+                                                                           "LEGO")))
 pick = step("choose_story_short", lambda: agents.choose_story(main.ask, used, main.ANGLES[0], "Short (45 seconds)"))
 data = step("short_script", lambda: main.generate_script(used))
 if data:
@@ -44,10 +46,11 @@ if data:
     ctx = f"{data.get('topic')} | {data['title']} | YouTube Short"
     step("editor", lambda: agents.edit_for_retention(main.ask, data["scenes"], ctx, max_ratio=1.05))
     step("fact_check", lambda: agents.fact_check(main.ask, data["scenes"], ctx, data.get("verify", [])))
-    step("web_verify", lambda: agents.web_verify(data["scenes"], ctx))
+    step("web_verify", lambda: agents.web_verify(data["scenes"], ctx, main.ask, data.get("pick")))
     step("packager", lambda: agents.package(main.ask, " ".join(s["narration"] for s in data["scenes"]),
                                             data.get("topic", "")))
     res["short_final"] = [s["narration"] for s in data["scenes"]]
+    res["short_facts"] = (data.get("pick") or {}).get("facts")
 pick_l = step("choose_story_long", lambda: agents.choose_story(main.ask, used, main.ANGLES[3], "long video (9-10 minutes)"))
 o = step("long_outline", lambda: main.ask(lv.outline_prompt(used, main.ANGLES[3], pick_l), lv.ok_outline))
 if o:

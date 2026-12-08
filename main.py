@@ -332,6 +332,7 @@ def generate_script(used):
                         data["brand"] = pick.get("brand", "")
                         data["research_sources"] = [s["title"] for s in pick.get("sources") or []]
                         data["verified"] = pick.get("verified", False)
+                        data["pick"] = pick
                     print(f"Script by {fn.__name__}: {data['title']}")
                     return data
                 print(fn.__name__, "returned an unusable script")
@@ -620,7 +621,7 @@ def main():
                               length_rule="- this is a Short: make every scene SHORTER or equal, never longer.\n")
     notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []))
     data["verify"] = still + data.get("verify", [])
-    web_notes, sources = agents.web_verify(data["scenes"], context)
+    web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("topic", ""))

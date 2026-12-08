@@ -560,7 +560,7 @@ def main():
         agents.edit_for_retention(ask, part_scenes, context)
     notes, still = agents.fact_check(ask, flat, context, verify)
     verify = still + verify
-    web_notes, sources = agents.web_verify(flat, context)
+    web_notes, sources = agents.web_verify(flat, context, ask, o.get("_pick"))
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
