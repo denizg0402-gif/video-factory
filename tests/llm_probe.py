@@ -48,6 +48,11 @@ if data:
     step("fact_check", lambda: agents.fact_check(main.ask, data["scenes"], ctx, data.get("verify", []),
                                                  agents.fact_sheet(data.get("pick"))))
     step("web_verify", lambda: agents.web_verify(data["scenes"], ctx, main.ask, data.get("pick")))
+    res["before_producer"] = [s["narration"] for s in data["scenes"]]
+    step("producer", lambda: agents.producer_review(main.ask, data["scenes"], data["title"], data.get("hook_text", ""),
+                                                    "YouTube Short (45 seconds)", agents.fact_sheet(data.get("pick")),
+                                                    max_fix=3, max_ratio=1.1))
+    step("shorten", lambda: agents.shorten(main.ask, data["scenes"], 125))
     step("packager", lambda: agents.package(main.ask, " ".join(s["narration"] for s in data["scenes"]),
                                             data.get("brand") or data.get("topic", ""),
                                             agents.fact_sheet(data.get("pick"))))
