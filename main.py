@@ -673,6 +673,11 @@ def main():
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),
                         agents.fact_sheet(data.get("pick")))
+    known = "\n".join([" ".join(s["narration"] for s in data["scenes"]), agents.fact_sheet(data.get("pick")),
+                       str((data.get("pick") or {}).get("source_text", ""))])
+    agents.clean_package(pk, known)
+    own = agents.clean_package({"titles": [data["title"]], "description": data.get("description", "")}, known)
+    data["title"], data["description"] = own["titles"][0], own["description"]
     titles = [norm_text(t).strip() for t in (pk.get("titles") or []) if norm_text(t).strip()]
     if titles:
         try:

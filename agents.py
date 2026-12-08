@@ -565,6 +565,76 @@ def validate_charts(scenes, pick):
     return dropped
 
 
+def _nums_ok(text, known):
+    """True when every number in text (other than small counts like '3 mistakes') is a known number."""
+    import re
+    for m in re.finditer(r"\$?(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|b\b|m\b|k\b|%)?",
+                         str(text).lower()):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        if v <= 12 and not m.group(2):
+            continue
+        scale = {"trillion": 1e12, "billion": 1e9, "bn": 1e9, "b": 1e9, "million": 1e6, "m": 1e6,
+                 "thousand": 1e3, "k": 1e3}.get(m.group(2) or "", 1)
+        cands = {v, v * scale}
+        if not any(abs(c - k) <= max(0.015 * abs(k), 1e-9) for c in cands for k in known if k):
+            return False
+    return True
+
+
+ACRONYMS = {"IPO", "CEO", "CFO", "COO", "USA", "US", "UK", "EU", "AI", "TV", "PC", "IBM", "AMD", "BMW", "HP", "GM",
+            "LEGO", "NASA", "FBI", "SEC", "KFC", "IKEA", "NFL", "NBA", "FIFA", "NYSE", "MBA", "LLC", "VR", "EV", "AOL",
+            "CNN", "BBC", "HBO", "MTV", "DVD", "SUV", "UPS", "AT", "T"}
+
+
+def _calm_caps(t):
+    """'36 BILLION BRICKS: LEGO'S SHOCKING TURNAROUND' -> '36 Billion Bricks: LEGO's Shocking Turnaround'."""
+    import re
+    letters = [c for c in t if c.isalpha()]
+    if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.6:
+        return t
+
+    def fix(m):
+        w = m.group(0)
+        if m.start() > 0 and t[m.start() - 1] in "'’":
+            return w.lower()                     # LEGO'S -> LEGO's
+        if w.upper() in ACRONYMS:
+            return w.upper()
+        return w[:1].upper() + w[1:].lower()
+    return re.sub(r"[A-Za-z]+", fix, t)
+
+
+def clean_package(pk, known_text):
+    """Titles, description and thumbnail text may only contain numbers that are in the script or the research;
+    shouting all-caps titles are calmed down. Works on a packager or outline dict in place."""
+    import re
+    if not isinstance(pk, dict):
+        return pk
+    known = _numbers(known_text)
+    titles = [str(t) for t in (pk.get("titles") or []) if str(t).strip()]
+    if titles:
+        good = [_calm_caps(t) for t in titles if _nums_ok(t, known)]
+        if not good:
+            good = [_calm_caps(t) for t in titles if not re.search(r"\d", t)] or [_calm_caps(titles[0])]
+            print("Packaging: titles with unverified numbers removed")
+        if good != titles:
+            pk["titles"], pk["best_title"] = good, 0
+    if pk.get("description"):
+        sents = re.split(r"(?<=[.!?])\s+", str(pk["description"]))
+        keep = [s for s in sents if _nums_ok(s, known)]
+        if len(keep) < len(sents):
+            print("Packaging: description sentences with unverified numbers removed")
+        pk["description"] = " ".join(keep) or re.sub(r"\$?\d[\d,.]*\s*\w*", "", sents[0])
+    if pk.get("thumb_number") and not _nums_ok(pk["thumb_number"], known):
+        print(f"Packaging: thumbnail number '{pk['thumb_number']}' not verified, using a text instead")
+        pk["thumb_number"] = ""
+    if isinstance(pk.get("thumb_texts"), list):
+        pk["thumb_texts"] = [x for x in pk["thumb_texts"] if _nums_ok(x, known)] or pk["thumb_texts"][:0]
+    return pk
+
+
 def fact_sheet(pick):
     """The verified facts as prompt text for the writer."""
     if not pick or not pick.get("facts"):

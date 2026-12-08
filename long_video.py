@@ -574,12 +574,16 @@ def main():
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
     pk = agents.package(ask, script_text, o.get("brand", ""), agents.fact_sheet(o.get("_pick")))
+    known = "\n".join([script_text, agents.fact_sheet(o.get("_pick")), str((o.get("_pick") or {}).get("source_text", ""))])
     if pk:
+        agents.clean_package(pk, known)
         merged = dict(o, **{k: v for k, v in pk.items() if v})
         merged["chapters"] = o["chapters"]
         if ok_outline(merged):
             o = merged
             print("Packaged title:", o["title"])
+    agents.clean_package(o, known)  # also the outline's own titles/description when the packager failed
+    ok_outline(o)
     o["agent_notes"] = notes
 
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
