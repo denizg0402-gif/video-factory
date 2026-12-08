@@ -625,6 +625,7 @@ def main():
                 if si > 0:
                     fx_events.append((offset, "whoosh"))
                 fx_events += [(offset + st, "boom") for st in shakes]
+                fx_events += [(offset + st, k) for st, k in scene.get("_sfx", [])]
             video_parts.append(part)
             kinds[kind] = kinds.get(kind, 0) + 1
             all_words += [(w, s + offset, e + offset) for (w, s, e) in words]

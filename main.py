@@ -662,6 +662,7 @@ def main():
             if i > 0:
                 chart_sfx.append((offset, "whoosh"))
             chart_sfx.extend((offset + st, "boom") for st in shakes)
+            chart_sfx.extend((offset + st, k) for st, k in scene.get("_sfx", []))
         video_parts.append(out)
         kinds[kind] = kinds.get(kind, 0) + 1
         all_words += [(w, s + offset, e + offset) for (w, s, e) in words]

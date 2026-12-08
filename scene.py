@@ -628,7 +628,33 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
                  punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
                  prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
                  foreground=foreground)
+    scene["_sfx"] = scene_sounds(members, length, gag, gag_at, effect, len(extras))
     return punches, shakes
+
+
+GAG_SOUND = {"jump": "boing", "fall_over": "slide_down", "spin": "zip", "shiver": "wobble", "shrink": "deflate"}
+EFFECT_SOUND = {"money_rain": "kaching", "confetti": "confetti", "sparkles": "sparkle", "fire": "crackle",
+                "smoke": "puff"}
+
+
+def scene_sounds(members, length, gag, gag_at, effect, n_extras):
+    """Cartoon sound effects that match what happens on screen: (seconds from scene start, kind)."""
+    ev = []
+    for m in members[:1]:
+        walk = m.get("walk")
+        if walk:
+            xa, xb, ta, tb = walk
+            t = ta + 0.1
+            while t < min(tb, length - 0.1):
+                ev.append((t, "step"))
+                t += 0.27
+    if gag and gag_at is not None:
+        ev.append((gag_at, GAG_SOUND.get(gag, "pop")))
+    if effect in EFFECT_SOUND:
+        ev.append((0.15, EFFECT_SOUND[effect]))
+    if n_extras >= 2:
+        ev.append((0.0, "murmur"))
+    return ev
 
 
 # ---------------------------------------------------------------- full-screen chapter card
