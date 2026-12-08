@@ -393,14 +393,17 @@ def wiki_text(topic, brand, limit=10000):
             hay = (t + " " + h.get("snippet", "")).lower()
             if t in titles or t.startswith("List of") or "(disambiguation)" in t:
                 continue
+            if any(x in t.lower() for x in ("(film)", "movie", "(video game)", "(album)", "(song)", "season",
+                                            "(tv series)", "(novel)", "character")):
+                continue  # films, games and songs about the brand crowd out the company's real history
             if bw and not any(w in hay for w in bw):
                 continue  # must be about this brand
             titles.append(t)
         if len(titles) >= 3:
             break
     keys = _words(topic) | _words(brand)
-    chunks, sources = [], []
-    for t in titles[:3]:
+    intros, sections, sources = [], [], []
+    for t in titles[:4]:
         try:
             pages = _wiki({"action": "query", "prop": "extracts", "explaintext": 1, "titles": t,
                            "redirects": 1}).get("query", {}).get("pages", [])
@@ -409,16 +412,29 @@ def wiki_text(topic, brand, limit=10000):
         txt = (pages[0].get("extract") if pages else "") or ""
         if len(txt) < 500:
             continue
+        title = pages[0].get("title", t)
         parts = re.split(r"\n(?==+ )", txt)
-        intro, rest = parts[0], parts[1:]
-        skip = ("See also", "References", "External links", "Further reading", "Notes", "Bibliography")
-        rest = [p for p in rest if not p.strip("= \n").startswith(skip)]
-        # sections that share words with the story come first
-        rest.sort(key=lambda p: -len(_words(p[:3000]) & keys))
-        chunks.append(f"### Wikipedia: {pages[0].get('title', t)}\n{intro[:2500]}\n" + "\n".join(rest)[:6000])
-        sources.append({"title": f"Wikipedia: {pages[0].get('title', t)}",
-                        "uri": "https://en.wikipedia.org/wiki/" + pages[0].get("title", t).replace(" ", "_")})
-    return "\n\n".join(chunks)[:limit], sources
+        intros.append(f"### Wikipedia: {title}\n{parts[0][:1800]}")
+        skip = ("See also", "References", "External links", "Further reading", "Notes", "Bibliography",
+                "In popular culture", "Gallery")
+        for p in parts[1:]:
+            head = p.strip("= \n").split("\n")[0]
+            if head.startswith(skip) or len(p) < 200:
+                continue
+            score = len(_words(p[:4000]) & keys) * 3 + len(_words(head) & keys) * 5 + \
+                (4 if any(w in head.lower() for w in ("history", "crisis", "bankrupt", "decline", "financ",
+                                                      "controvers", "revival", "restructur", "litigation")) else 0)
+            sections.append((score, f"[{title}] {p[:3500]}"))
+        sources.append({"title": f"Wikipedia: {title}", "uri": "https://en.wikipedia.org/wiki/" + title.replace(" ", "_")})
+    # the main article's intro first, then the sections that best match the story, from all articles
+    out = intros[:1]
+    total = sum(len(x) for x in out)
+    for score, p in sorted(sections, key=lambda x: -x[0]):
+        if total + len(p) > limit:
+            continue
+        out.append(p)
+        total += len(p)
+    return "\n\n".join(out)[:limit], sources
 
 
 WIKI_RULES = (

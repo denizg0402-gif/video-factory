@@ -646,6 +646,8 @@ def main():
             n_scene += 1
         # 'did you know' box in the middle of the chapter, open-loop question at its end
         fact = norm_text(o["chapters"][ci].get("fact_box")).strip()
+        fact = re.sub(r"^\s*did you know[,:]?\s*(that\s+)?", "", fact, flags=re.I).strip()  # the box says it
+        fact = fact[:1].upper() + fact[1:]
         if fact:
             t0 = ch_start + min(12.0, (offset - ch_start) * 0.4)
             extras.append((t0, t0 + 5.0, "Fact", fact))
