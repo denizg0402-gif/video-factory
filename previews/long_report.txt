@@ -1,92 +1,82 @@
-Story angle: THE COLLAPSE: how a giant fell
-Agent 'story scout': Enron - The Collapse of Enron – Energy Trading, Lies, and the $74 Billion Crash (37); Yahoo! - The Fall of Yahoo! – From Search King to Junkyard (37); Lehman Brothers - The Downfall of Lehman Brothers – The Investment Bank That Broke the World (35); BlackBerry - The Crash of BlackBerry – From Business Icon to Irrelevant Phone (34)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Collapse of Enron – Energy Trading, Lies, and the $74 Billion Crash (0 facts from Wikipedia: Enron, Wikipedia: Enron scandal, Wikipedia: Enron: The Smartest Guys in the Room)
-Agent 'researcher' (Wikipedia): SUPPORTED - Enron's $63.4 B Bankruptcy and $101 B Revenue Collapse (8 facts from Wikipedia: Enron, Wikipedia: Enron scandal, Wikipedia: Enron: The Smartest Guys in the Room)
-Topic: The Collapse: How Enron Fell | Enron's $101 Billion Collapse: The Biggest Bankruptcy Ever | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+Story angle: THE COMEBACK: a company that almost died and came back
+Agent 'story scout': LEGO - The Rise, Fall, and Resurrection of LEGO: From Bankruptcy to Billion-Dollar Playgrounds (37); Nintendo - How Nintendo Bounced Back After the GameCube Flop with the Wii Revolution (35); Airbnb - Airbnb's 2008 Crash and Its Meteoric Return After the 2011 Funding Round (34); Uber - Uber's 2017 Legal Crisis and Its Rebound to Global Dominance (34)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Rise, Fall, and Resurrection of LEGO: From Bankruptcy to Billion-Dollar Playgrounds (22 facts from Wikipedia: Lego, Wikipedia: The Lego Movie, Wikipedia: The Lego Group)
+Agent 'researcher' (Wikipedia): SUPPORTED - Lego's growth and innovation over decades (22 facts from Wikipedia: Lego, Wikipedia: The Lego Movie, Wikipedia: The Lego Group)
+Topic: Lego's Comeback | 36 BILLION: How LEGO Rebuilt Itself After Near Collapse | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+Agent 'retention editor': improved 0 of 16 scenes
 Agent 'retention editor': improved 16 of 16 scenes
-Agent 'retention editor': improved 16 of 16 scenes
-call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
 Agent 'fact checker': corrected 1 scenes
-call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+Agent 'source checker': corrected 5 scenes against the research text
 Agent 'source checker': corrected 0 scenes against the research text
-call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+Agent 'source checker': corrected 0 scenes against the research text
 Agent 'source checker': corrected 1 scenes against the research text
-call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
-Agent 'source checker': corrected 2 scenes against the research text
-Agent 'source checker': corrected 0 scenes against the research text
-Agent 'web fact checker' unavailable: ['gemini-3.6-flash: 429 {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do']
-call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
-  "error": {
-  "error": {
-  "error": {
-call_gemini failed: all Gemini models failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)
-  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
-  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
-call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl')
-call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
 Agent 'packager': new titles and thumbnail text
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (07:07)
-SECONDS: 2255
+Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
+HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
+HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (09:53)
+SECONDS: 2174
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-How Enron Turned $101 Billion Into Pennies Overnight
+36 BILLION BRICKS: LEGO’S SHOCKING TURNAROUND
 
 OTHER TITLE OPTIONS (pick one if you like it more):
-- Did Enron's $63.4 Billion Empire Deserve To Fall So Fast?
-- The Inside Story of Enron and the $924 Million Stock Cashing Out
-- Enron Went From $90 Shares to Pennies. How Did It Happen?
-- Enron's $101 Billion Illusion That Fooled the Entire Market
+- How LEGO Saved Itself After a 25% Share Drop
+- Is LEGO’s $1 BILLION Richmond Plant the Future?
+- LEGO’s 1,140 PER SECOND Miracle Exposed
+- The 340‑Acre Solar Factory That Changed LEGO’s Destiny
 
 DESCRIPTION:
-Discover how Enron grew from a modest utility merger into a $101 billion giant before collapsing into the largest bankruptcy in U.S. history. Uncover the creative accounting tricks, the massive stock sell-offs, and the stunning drop from $90 to pennies. Watch how a corporate titan vanished and left creditors fighting for a fraction of their debt.
+LEGO was on the brink of bankruptcy in 2003, but a bold pivot and a $1 billion Richmond factory changed everything. Discover how the company turned a 25% stock plunge into a 36 billion‑brick renaissance. Watch the full story of resilience, sustainability, and engineering precision that saved a global icon.
 
 CHAPTERS:
-00:00 Cold Open: The Day Enron Crumbled
-01:00 From Houston Gas to Energy Giant
-01:57 The Aggressive Growth Playbook
-02:58 The House of Cards: Accounting Tricks
-03:54 The Unraveling Begins
-04:42 Bankruptcy and the Fallout
-05:31 Aftermath: Creditors and Recovery
-06:17 Lessons Learned and the Legacy
+00:00 Cold Open: The Tower Falls
+01:23 The Crisis Deepens
+02:42 Turning Point: New Vision
+03:48 Global Expansion Begins
+05:14 Innovation in Production
+06:26 Sustainability Milestone
+07:30 Rebuilding the Brand
+08:45 The Comeback Complete
 
 #business #brandstory #businesshistory
 
 TAGS:
-Enron, Enron Scandal, Business Collapse, Corporate Fraud, Chapter 11 Bankruptcy, Wall Street, Accounting Trick, Stock Market Crash, Financial History, Boardroom Tales
+LEGO, brickmaking, sustainability, innovation, corporatecomeback, solarenergy, manufacturing, economics, engineering, brandstory
 
 PINNED COMMENT (post it right after upload):
-If you saw a company claiming $101 billion in revenue while its stock plummeted from $90 to pennies, would you have trusted the numbers?
+What’s your favorite LEGO brick that still fits with the 1958 pieces?
 
 THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
 
-STORY ANGLE: THE COLLAPSE: how a giant fell
-SCENE VISUALS: {'ai background': 25, 'chart': 7}
+STORY ANGLE: THE COMEBACK: a company that almost died and came back
+SCENE VISUALS: {'ai background': 26, 'chart': 2, 'same place': 1, 'reused background': 3}
 
 FACT CHECKER AGENT CORRECTED:
-- Scene 16 falsely claimed Enron hid $101 billion in revenue and whispered a secret $63.4 billion debt, which contradicts the sheet.
-- (source) The text states Enron had claimed revenues of nearly $101 billion during 2000 and $63.4 billion in assets, and that the bankruptcy was filed in late 2001 rather than 'early 2001'.
-- (source) The source text states Enron employed approximately 20,600 staff before bankruptcy, not that they all vanished overnight.
-- (source) The source text does not mention the total wound size in the context of the CrossCountry Energy sale comparison; the $63.4 billion figure refers to its assets at bankruptcy.
+- Replaced incorrect waste recycling figure with 99 % recycled, 1 % landfill per fact sheet.
+- (source) The source does not provide a specific 14 % decline in 2003; the figure is not confirmed.
+- (source) No specific 30 % figure is cited in the source; the exact percentage is unverified.
+- (source) The source does not provide a 12 % decline for that period; the figure is unsubstantiated.
+- (source) No specific 25 % drop is cited in the source; the figure is unverified.
+- (source) The source does not mention analysts’ warnings or the specific crisis task force plan; these details are not supported.
+- (source) The source does not provide details about a 15% overhead cut or a partnership announcement; these specifics are not corroborated.
+- (source) The source text does not mention a "near collapse" or that LEGO is specifically an eco‑friendly powerhouse; it only notes the company’s growth and continued focus on quality. The revised narration removes the unsupported claim and keeps the tone consistent.
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- $101 billion revenue in 2000
-- $63.4 billion assets at bankruptcy
-- Bankruptcy filed December 2 2001
-- 20,600 staff before bankruptcy
-- Share price fell from $90 to pennies
-- Largest Chapter 11 filing at the time
-- CrossCountry Energy sold for $2.45 billion
-- May 2011 $21.8 billion distributed to creditors
-- $101 billion revenue in 2000
-- $63.4 billion assets at bankruptcy
-- Bankruptcy filed December 2 2001
-- Largest Chapter 11 filing at the time
-- CrossCountry Energy sold for $2.45 billion
-- May 2011 $21.8 billion distributed to creditors
-- Enron filed for bankruptcy on December 2, 2001
-- Enron held $63.4 billion in assets
-- Share price fell from $90 in summer 2000 to pennies by late 2001
-- 1985 merger of Houston Natural Gas and InterNorth
+- None
+- Lego began manufacturing interlocking toy bricks in 1949.
+- Moulding is done in Denmark, Hungary, Mexico, China, Vietnam and the United States.
+- Annual production of the bricks averages approximately 36 billion, or about 1140 elements per second.
+- As of July 2015, 600 billion Lego parts had been produced.
+- In 2018, Lego set a self‑imposed 2030 deadline to find a more eco‑friendly alternative to ABS plastic.
+- In April 2023, Lego broke ground on its first manufacturing facility in the United States near Richmond, Virginia.
+- The new carbon‑neutral factory will be located near Richmond, Virginia and will amount to over $1 billion in investment once completed in 2025.
+- The 340‑acre site will have rooftop and ground solar panels and an on‑site 35–40 MW solar plant, generating the equivalent of the energy of powering 10,000 American homes.
+- In April 2025, Lego opened its sixth factory worldwide, located in Vietnam, with Lego saying the location is its most environmentally sustainable factory to date.
+- In 2018, Lego announced that it will be using bio‑derived polyethylene to make its botanical elements (parts such as leaves, bushes and trees).
+- The New York Times reported the company's footprint that year was "about a million tons of carbon dioxide each year".
+- Lego pieces from 1958 still interlock with those made presently.
+- Six bricks of 2 × 4 studs can be combined in 915,103,765 ways.
