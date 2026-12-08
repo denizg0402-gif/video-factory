@@ -33,7 +33,7 @@ def step(name, fn):
 used = json.load(open("topics.json")) if os.path.exists("topics.json") else []
 step("gemini_models", lambda: agents.gemini_models(os.environ.get("GEMINI_API_KEY", ""), main.GEMINI_MODELS))
 step("groq_model", lambda: main.groq_model(os.environ.get("GROQ_API_KEY", "")))
-pick = step("scout_short", lambda: agents.scout_topic(main.ask, used, main.ANGLES[0], "Short (45 seconds)"))
+pick = step("choose_story_short", lambda: agents.choose_story(main.ask, used, main.ANGLES[0], "Short (45 seconds)"))
 data = step("short_script", lambda: main.generate_script(used))
 if data:
     res["short_preview"] = {
@@ -48,7 +48,7 @@ if data:
     step("packager", lambda: agents.package(main.ask, " ".join(s["narration"] for s in data["scenes"]),
                                             data.get("topic", "")))
     res["short_final"] = [s["narration"] for s in data["scenes"]]
-pick_l = step("scout_long", lambda: agents.scout_topic(main.ask, used, main.ANGLES[3], "long video (9-10 minutes)"))
+pick_l = step("choose_story_long", lambda: agents.choose_story(main.ask, used, main.ANGLES[3], "long video (9-10 minutes)"))
 o = step("long_outline", lambda: main.ask(lv.outline_prompt(used, main.ANGLES[3], pick_l), lv.ok_outline))
 if o:
     res["long_preview"] = {"title": o.get("title") or (o.get("titles") or [""])[0], "topic": o.get("topic"),
@@ -58,5 +58,6 @@ if o:
     if ch:
         res["long_chapter_1"] = [{k: s.get(k) for k in ("narration", "gag", "effect", "chart")}
                                  for s in ch.get("scenes", [])]
+res["ground_log"] = agents.GROUND_LOG
 json.dump(res, open("probe_result.json", "w"), indent=1, ensure_ascii=False, default=str)
 print(json.dumps({k: v.get("ok") for k, v in res["steps"].items()}, indent=1))

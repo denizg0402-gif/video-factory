@@ -32,7 +32,9 @@ CARD_SEC = 1.7  # full-screen chapter card between chapters
 # ---------------------------------------------------------------- LLM
 def outline_prompt(used, angle, pick=None):
     chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). Possible cold open: {pick['hook']}\n"
-              if pick else "")
+              + agents.fact_sheet(pick) if pick else
+              "Only tell a story that really happened and is well documented. If you are not sure it is real, "
+              "pick a more famous story.\n")
     return (
         "You write scripts for 'Boardroom Tales', an animated YouTube channel telling business and brand "
         "stories as cartoon documentaries for a global English-speaking audience.\n"
@@ -98,6 +100,7 @@ def chapter_prompt(o, i, titles):
         f"All chapters: {json.dumps(titles)}\n"
         f"Now write chapter {i + 1} of {last + 1}: {ch['title']}\n"
         f"Key points: {json.dumps(ch.get('key_points', []))}\n{pos}\n"
+        + agents.fact_sheet(o.get("_pick")) +
         "Storytelling style: concrete moments (a date, a room, a decision), mix short punchy sentences with "
         "longer ones, show cause and effect, one surprising detail per scene. Avoid filler and clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
@@ -531,8 +534,9 @@ def main():
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     angle = random.choice(ANGLES)
     print("Story angle:", angle)
-    pick = agents.scout_topic(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)")
+    pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)")
     o = ask(outline_prompt(used, angle, pick), ok_outline)
+    o["_pick"] = pick
     o["angle"] = angle
     o["chapters"] = o["chapters"][:N_CHAPTERS]
     titles = [c["title"] for c in o["chapters"]]
@@ -558,7 +562,7 @@ def main():
     verify = still + verify
     web_notes, sources = agents.web_verify(flat, context)
     notes = notes + web_notes
-    o["sources"] = sources
+    o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
     pk = agents.package(ask, script_text, o.get("brand", ""))
     if pk:

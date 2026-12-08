@@ -152,7 +152,7 @@ def call_groq(prompt):
         raise RuntimeError("GROQ_API_KEY missing")
     url = "https://api.groq.com/openai/v1/chat/completions"
     model = groq_model(key)
-    body = {"model": model, "temperature": 0.9,
+    body = {"model": model, "temperature": 0.7,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "user", "content": prompt}]}
     if "gpt-oss" in model:
@@ -184,7 +184,7 @@ def call_gemini(prompt):
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                 headers={"x-goog-api-key": key},
                 json={"contents": [{"parts": [{"text": prompt}]}],
-                      "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}},
+                      "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}},
                 timeout=120)
             return check(r).json()["candidates"][0]["content"]["parts"][0]["text"]
         except Exception as e:  # noqa: BLE001  (503 busy / 404 retired / 429 quota -> next model)
@@ -203,7 +203,7 @@ def call_openrouter(prompt):
             r = requests.post(
                 "https://openrouter.ai/api/v1/chat/completions",
                 headers={"Authorization": f"Bearer {key}"},
-                json={"model": model, "temperature": 0.9,
+                json={"model": model, "temperature": 0.7,
                       "messages": [{"role": "user", "content": prompt}]},
                 timeout=150)
             return check(r).json()["choices"][0]["message"]["content"]
@@ -246,7 +246,9 @@ def ask(prompt, check):
 
 def build_prompt(used, angle, pick=None):
     chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). Possible opening: {pick['hook']}\n"
-              if pick else "")
+              + agents.fact_sheet(pick) if pick else
+              "Only tell a story that really happened and is well documented. If you are not sure it is real, "
+              "pick a more famous story.\n")
     return (
         "You write scripts for 'Boardroom Tales', an animated YouTube Shorts channel about business and brand "
         "stories, told like a cartoon short.\n"
@@ -306,7 +308,7 @@ def build_prompt(used, angle, pick=None):
 def generate_script(used):
     angle = random.choice(ANGLES)
     print("Story angle:", angle)
-    pick = agents.scout_topic(ask, used, angle, "Short (45 seconds)")
+    pick = agents.choose_story(ask, used, angle, "Short (45 seconds)")
     for attempt in range(3):
         prompt = build_prompt(used, angle, pick)
         for fn in (call_groq, call_gemini, call_openrouter):
@@ -328,6 +330,8 @@ def generate_script(used):
                         break
                     if pick:
                         data["brand"] = pick.get("brand", "")
+                        data["research_sources"] = [s["title"] for s in pick.get("sources") or []]
+                        data["verified"] = pick.get("verified", False)
                     print(f"Script by {fn.__name__}: {data['title']}")
                     return data
                 print(fn.__name__, "returned an unusable script")
@@ -618,7 +622,7 @@ def main():
     data["verify"] = still + data.get("verify", [])
     web_notes, sources = agents.web_verify(data["scenes"], context)
     data["agent_notes"] = notes + web_notes
-    data["sources"] = sources
+    data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("topic", ""))
     titles = [norm_text(t).strip() for t in (pk.get("titles") or []) if norm_text(t).strip()]
     if titles:

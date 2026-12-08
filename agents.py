@@ -5,6 +5,7 @@
 Each agent gets one clear job. Every agent is optional: if it fails or returns something odd,
 the pipeline keeps the previous version, so a bad answer can never break a video."""
 import json
+import time
 import os
 
 EDITOR_RULES = (
@@ -146,7 +147,13 @@ SCOUT_RULES = (
 
 
 def scout_topic(ask, used, angle, kind="Short"):
-    """Returns {'topic', 'brand', 'hook'} for the strongest NEW story, or None (then the writer picks)."""
+    """The strongest NEW candidate (no research), or None."""
+    c = scout_candidates(ask, used, angle, kind)
+    return c[0] if c else None
+
+
+def scout_candidates(ask, used, angle, kind="Short"):
+    """Returns NEW candidate stories ranked best first: [{'topic', 'brand', 'hook'}]."""
     prompt = (SCOUT_RULES + f"Format: YouTube {kind}.\nAngle: {angle}\nUsed (newest first): {used_digest(used)}\n"
               "Score each candidate 1-10 on: fame (how many people know the brand), twist (how surprising), "
               "funny (real absurd detail), facts (how well documented, be strict).\n"
@@ -156,27 +163,29 @@ def scout_topic(ask, used, angle, kind="Short"):
         data = ask(prompt, lambda d: isinstance(d.get("candidates"), list) and len(d["candidates"]) >= 3)
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Agent 'story scout' skipped:", str(e)[:120])
-        return None
-    best, best_score = None, -1
+        return []
+    ranked = []
     for c in data.get("candidates", []):
         if not isinstance(c, dict) or not c.get("topic"):
             continue
         if is_repeat(c.get("topic"), c.get("brand"), used):
             continue
         try:
+            facts = float(c.get("facts", 5) or 0)
             sc = (float(c.get("fame", 5)) * 1.2 + float(c.get("twist", 5)) + float(c.get("funny", 5)) * 0.8
-                  + float(c.get("facts", 5)) * 1.5)
+                  + facts * 1.5)
         except (TypeError, ValueError):
-            sc = 0
-        if float(c.get("facts", 5) or 0) < 6:
+            continue
+        if facts < 6:
             continue  # shaky facts = risk of mistakes on screen
-        if sc > best_score:
-            best, best_score = c, sc
-    if best:
-        print(f"Agent 'story scout': {best.get('brand')} - {best.get('topic')} (score {best_score:.1f})")
-        return {"topic": str(best["topic"]), "brand": str(best.get("brand", "")), "hook": str(best.get("hook", ""))}
-    print("Agent 'story scout': no new candidate passed")
-    return None
+        ranked.append((sc, {"topic": str(c["topic"]), "brand": str(c.get("brand", "")),
+                            "hook": str(c.get("hook", ""))}))
+    ranked.sort(key=lambda x: -x[0])
+    if ranked:
+        print("Agent 'story scout':", "; ".join(f"{c['brand']} - {c['topic']} ({s:.0f})" for s, c in ranked[:4]))
+    else:
+        print("Agent 'story scout': no new candidate passed")
+    return [c for _, c in ranked]
 
 
 WEB_RULES = (
@@ -221,45 +230,144 @@ def gemini_models(key, preferred=()):
 WEB_MODELS = [os.environ.get("GEMINI_SEARCH_MODEL"), "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
 
 
-def web_verify(scenes, context):
-    """Checks the script against Google Search (Gemini grounding, free tier). Returns (notes, sources).
-    Silent no-op when there is no Gemini key or the search is unavailable."""
-    import re
+GROUND_LOG = []  # what the grounded (Google Search) calls answered, for the run log / probe
+
+
+def grounded(prompt, temperature=0.2):
+    """Gemini with Google Search grounding (free tier). Returns (text, sources, model) or (None, [], None).
+    sources = [{'title', 'uri'}] of the pages Google found."""
     import requests
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
-        return [], []
+        GROUND_LOG.append("no GEMINI_API_KEY")
+        return None, [], None
+    for model in gemini_models(key, WEB_MODELS):
+        for attempt in range(2):
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  headers={"x-goog-api-key": key}, timeout=180,
+                                  json={"contents": [{"parts": [{"text": prompt}]}],
+                                        "tools": [{"google_search": {}}],
+                                        "generationConfig": {"temperature": temperature}})
+            except Exception as e:  # noqa: BLE001
+                GROUND_LOG.append(f"{model}: {str(e)[:120]}")
+                break
+            if r.status_code in (429, 503) and attempt == 0:
+                time.sleep(8)
+                continue
+            if not r.ok:
+                GROUND_LOG.append(f"{model}: {r.status_code} {r.text[:200]}")
+                break
+            try:
+                cand = r.json()["candidates"][0]
+            except (KeyError, IndexError, ValueError):
+                GROUND_LOG.append(f"{model}: no candidates {r.text[:150]}")
+                break
+            text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
+            if not text.strip():
+                GROUND_LOG.append(f"{model}: empty answer ({cand.get('finishReason')})")
+                break
+            sources = []
+            for c in (cand.get("groundingMetadata") or {}).get("groundingChunks") or []:
+                web = c.get("web") or {}
+                t = (web.get("title") or "").strip()
+                if t and t not in [s["title"] for s in sources]:
+                    sources.append({"title": t, "uri": web.get("uri", "")})
+            GROUND_LOG.append(f"{model}: ok, {len(sources)} sources")
+            return text, sources, model
+    return None, [], None
+
+
+def _json_in(text):
+    import re
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if not m:
+        return None
+    raw = m.group(0)
+    try:
+        return json.loads(raw)
+    except ValueError:
+        try:
+            return json.loads(re.sub(r",\s*([}\]])", r"\1", raw))
+        except ValueError:
+            return None
+
+
+RESEARCH_RULES = (
+    "You are the RESEARCHER of 'Boardroom Tales'. Use Google Search. Decide if the story below is REAL and "
+    "well documented by reliable sources (company reports, major news, encyclopedias). If it is real, collect "
+    "the facts a scriptwriter needs, each with the exact numbers and dates the sources report. Also collect 2-4 "
+    "true details that are funny, ironic or surprising (the channel uses dry humor built on real facts). If the "
+    "story as described is not real, mostly rumor, or the key numbers cannot be found, answer real=false.\n"
+)
+
+
+def research_story(topic, brand, kind="Short"):
+    """Google-Search research of one story BEFORE writing. Returns dict
+    {'real': bool, 'story', 'facts', 'funny', 'sources'} or None when search is not available."""
+    prompt = (RESEARCH_RULES + f"Story: {topic} (brand: {brand}). Video format: {kind}.\n"
+              "Answer with ONLY this JSON (no markdown): {\"real\": true, \"story\": \"one accurate sentence\", "
+              "\"facts\": [\"8-12 short facts with numbers and years\"], \"funny\": [\"2-4 true funny details\"]}")
+    text, sources, model = grounded(prompt)
+    if text is None:
+        return None
+    data = _json_in(text) or {}
+    facts = [str(x).strip() for x in (data.get("facts") or []) if str(x).strip()][:14]
+    real = bool(data.get("real")) and len(facts) >= 4
+    res = {"real": real, "story": str(data.get("story") or ""), "facts": facts,
+           "funny": [str(x).strip() for x in (data.get("funny") or []) if str(x).strip()][:5],
+           "sources": sources[:8], "model": model}
+    print(f"Agent 'researcher' ({model}): {'REAL' if real else 'NOT CONFIRMED'} - {topic} "
+          f"({len(facts)} facts, {len(sources)} sources)")
+    return res
+
+
+def choose_story(ask, used, angle, kind="Short"):
+    """Story scout + researcher: the best NEW candidate that Google Search confirms as real, with its
+    verified fact sheet. Returns a pick dict (topic, brand, hook, facts, funny, sources) or None."""
+    cands = scout_candidates(ask, used, angle, kind)
+    tried = 0
+    for c in cands:
+        if tried >= 4:
+            break
+        tried += 1
+        r = research_story(c["topic"], c["brand"], kind)
+        if r is None:                      # no search available today: keep the scout's pick
+            print("Agent 'researcher' unavailable:", GROUND_LOG[-1:] or "")
+            return dict(c, facts=[], funny=[], sources=[], verified=False)
+        if r["real"]:
+            return dict(c, facts=r["facts"], funny=r["funny"], sources=r["sources"], story=r["story"],
+                        verified=True)
+    return None
+
+
+def fact_sheet(pick):
+    """The verified facts as prompt text for the writer."""
+    if not pick or not pick.get("facts"):
+        return ""
+    lines = "\n".join(f"- {f}" for f in pick["facts"])
+    fun = "\n".join(f"- {f}" for f in pick.get("funny") or [])
+    return ("VERIFIED FACT SHEET (from Google Search). Use ONLY these facts for every number, date, name and "
+            "claim. Do not add facts that are not on this sheet:\n" + lines +
+            (("\nTrue funny details you can use for jokes:\n" + fun) if fun else "") + "\n")
+
+
+def web_verify(scenes, context):
+    """Checks the finished script against Google Search. Returns (notes, sources titles)."""
     prompt = (WEB_RULES + f"\nVideo: {context}\nScenes (JSON):\n" +
               json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
               "\nAnswer with ONLY this JSON (no markdown): {\"fixes\": [{\"i\": 3, \"narration\": \"corrected scene\", "
               "\"why\": \"what was wrong and the correct fact\"}]}. Empty fixes if everything is right.")
-    for model in gemini_models(key, WEB_MODELS):
-        try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              headers={"x-goog-api-key": key}, timeout=180,
-                              json={"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
-                                    "generationConfig": {"temperature": 0.2}})
-            if not r.ok:
-                print(f"Agent 'web fact checker' {model}: {r.status_code} {r.text[:100]}")
-                continue
-            cand = r.json()["candidates"][0]
-            text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
-            m = re.search(r"\{.*\}", text, re.S)
-            data = json.loads(m.group(0)) if m else {"fixes": []}
-            fixes = data.get("fixes") or []
-            n = _apply(scenes, fixes, 0.4, 1.8)
-            notes = ["(web) " + str(f.get("why", "")) for f in fixes if isinstance(f, dict) and f.get("why")]
-            chunks = (cand.get("groundingMetadata") or {}).get("groundingChunks") or []
-            sources = []
-            for c in chunks:
-                t = ((c.get("web") or {}).get("title") or "").strip()
-                if t and t not in sources:
-                    sources.append(t)
-            print(f"Agent 'web fact checker' ({model}): corrected {n} scenes, {len(sources)} sources")
-            return notes, sources[:8]
-        except Exception as e:  # noqa: BLE001
-            print(f"Agent 'web fact checker' {model} failed:", str(e)[:120])
-    return [], []
+    text, sources, model = grounded(prompt)
+    if text is None:
+        print("Agent 'web fact checker' unavailable:", GROUND_LOG[-1:] or "")
+        return [], []
+    data = _json_in(text) or {"fixes": []}
+    fixes = data.get("fixes") or []
+    n = _apply(scenes, fixes, 0.4, 1.8)
+    notes = ["(web) " + str(f.get("why", "")) for f in fixes if isinstance(f, dict) and f.get("why")]
+    print(f"Agent 'web fact checker' ({model}): corrected {n} scenes, {len(sources)} sources")
+    return notes, [s["title"] for s in sources][:8]
 
 
 def package(ask, script_text, brand_hint=""):
