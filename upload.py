@@ -114,10 +114,16 @@ def clean_tags(tags):
     return res
 
 
-def build_body(meta, privacy):
+def build_body(meta, privacy, st=None):
+    st = st or {}
     kind = meta.get("kind", "long")
     title = " ".join(str(meta.get("title", "Boardroom Tales")).replace("<", "").replace(">", "").split())[:100]
     desc = str(meta.get("description", "")).replace("<", "").replace(">", "")
+    # cross-promotion: every Short points to the newest full story, every long video to the playlist
+    if kind == "short" and st.get("last_long"):
+        desc = f"Full story: https://youtu.be/{st['last_long']}\n\n" + desc
+    if kind == "long" and st.get("playlist_long"):
+        desc = desc.rstrip() + f"\n\nMore full stories: https://www.youtube.com/playlist?list={st['playlist_long']}"
     if kind == "short" and "#shorts" not in desc.lower():
         desc = desc.rstrip() + "\n\n#shorts #business #brandstory"
     tags = clean_tags((meta.get("tags") or []) + ["business stories", "brand history", "animated story",
@@ -199,9 +205,10 @@ def schedule_public(tok, vid, body, when):
 
 
 def add_to_playlist(tok, vid, kind):
+    """Adds the video to the channel's playlist for its kind (made once). Returns the playlist id."""
     name = PLAYLISTS.get(kind)
     if not name:
-        return
+        return None
     h = {"Authorization": f"Bearer {tok}"}
     r = requests.get(f"{API}/playlists", params={"part": "snippet", "mine": "true", "maxResults": 50}, headers=h,
                      timeout=30)
@@ -215,6 +222,7 @@ def add_to_playlist(tok, vid, kind):
         pid = r.json()["id"]
     requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=h, timeout=30, json={
         "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).raise_for_status()
+    return pid
 
 
 def delete_video(tok, vid):
@@ -237,7 +245,7 @@ def main():
     meta = json.load(open("output/meta.json", encoding="utf-8"))
     video = os.path.join("output", meta["video"])
     tok = access_token(cid, secret, refresh)
-    body = build_body(meta, "unlisted")
+    body = build_body(meta, "unlisted", st)
     vid = upload_video(tok, video, body)
     print("uploaded as unlisted:", vid)
     item = wait_processed(tok, vid)
@@ -251,12 +259,15 @@ def main():
     if meta.get("thumbnail") and os.path.exists(os.path.join("output", meta["thumbnail"])):
         print("thumbnail:", set_thumbnail(tok, vid, os.path.join("output", meta["thumbnail"])))
     try:
-        add_to_playlist(tok, vid, meta.get("kind"))
+        pid = add_to_playlist(tok, vid, meta.get("kind"))
+        if pid:
+            st[f"playlist_{meta.get('kind')}"] = pid
     except Exception as e:  # noqa: BLE001
         print("playlist skipped:", e)
     when = publish_time()
     schedule_public(tok, vid, body, when)
     st.update(locked_until="", last_result="uploaded", last_video=vid, approved=True)
+    st[f"last_{meta.get('kind', 'long')}"] = vid
     save_state(st)
     out("youtube", f"https://youtu.be/{vid}")
     out("ytmsg", f"uploaded, goes public {when[11:16]} UTC (18:00 Turkey)")
