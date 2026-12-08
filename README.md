@@ -1,5 +1,8 @@
 # video-factory
 
+> **Türkçe bakım rehberi: [BAKIM.md](BAKIM.md)** (bildirimler, anahtar değiştirme, YouTube bağlantısı, durdurma)
+
+
 Free, automatic animated videos for the **Boardroom Tales** YouTube channel (business & brand stories).
 
 Long videos (9-10 min, 16:9) and Shorts (40-55 s, 9:16) **alternate every day**: one day long, the

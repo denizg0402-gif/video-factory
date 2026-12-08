@@ -1,0 +1,61 @@
+# Boardroom Tales - Bakım Rehberi
+
+Bu otomasyon her gün kendi kendine çalışır. Bu rehber, bir şey ters gittiğinde ne yapacağını anlatır.
+Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
+
+## Her gün ne olur
+
+- 08:00'de video üretilir (bir gün uzun video, ertesi gün Shorts). Olmazsa 10:30 ve 13:00'te tekrar denenir.
+- Video kalite kontrolünden geçer, sorun varsa baştan üretilir.
+- YouTube denetimi onaylandıysa video kendiliğinden yüklenir ve 18:00'de yayına girer.
+- Onaylanmadıysa zip dosyası gelir, videoyu elle yüklersin.
+
+## Bildirimler ne demek
+
+| Bildirim | Anlamı | Ne yapmalısın |
+| --- | --- | --- |
+| "... uploaded to YouTube - goes public 18:00" | Video yüklendi | Hiçbir şey |
+| "... is ready - upload it by hand" | YouTube henüz otomatik yüklemeye izin vermiyor | Bildirime dokun, zip'i indir, videoyu YouTube'a yükle |
+| "... FAILED" | O deneme başarısız oldu | Bekle, günün ilerleyen saatlerinde otomatik tekrar denenir |
+| "Boardroom Tales: bakim gerekiyor" | Bir anahtar bozuldu ya da video çıkmadı | Bildirimdeki Türkçe talimatı uygula |
+| "YouTube code: XXXX" | YouTube bağlantısı kuruluyor | google.com/device adresine kodu yaz |
+
+## Bir anahtarı (API key) değiştirme
+
+1. Bildirimde yazan siteye git, yeni anahtar oluştur.
+2. https://github.com/denizg0402-gif/video-factory/settings/secrets/actions adresini aç.
+3. Değişecek anahtarın yanındaki kalem simgesine bas, yeni değeri yapıştır, **Update secret**'a bas.
+
+Anahtarların adları: `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `CLOUDFLARE_API_TOKEN`,
+`CLOUDFLARE_ACCOUNT_ID`, `PEXELS_API_KEY`, `NTFY_TOPIC`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`.
+
+## YouTube bağlantısı koparsa
+
+1. https://github.com/denizg0402-gif/video-factory/actions/workflows/yt_connect.yml adresini aç.
+2. **Run workflow** > yeşil **Run workflow**.
+3. Gelen bildirimdeki kodu https://www.google.com/device adresine yaz, noobhavali hesabını seç, izin ver.
+
+## Bir videoyu elle başlatma
+
+- Uzun video: https://github.com/denizg0402-gif/video-factory/actions/workflows/long.yml > **Run workflow**
+- Shorts: https://github.com/denizg0402-gif/video-factory/actions/workflows/shorts.yml > **Run workflow**
+
+## Otomasyonu durdurma
+
+- Sadece YouTube yüklemesini durdurmak: Secrets sayfasında `YT_AUTO_UPLOAD` adında yeni bir secret oluştur,
+  değeri `off` olsun. Tekrar açmak için sil.
+- Video üretimini tamamen durdurmak: Actions sayfasında "Long Video" ve "Shorts" iş akışlarını aç,
+  sağ üstteki **...** menüsünden **Disable workflow** seç. Tekrar açmak için **Enable workflow**.
+
+## Dokunma
+
+- `yt_token.enc` dosyası: şifreli YouTube bağlantısı. Silersen bağlantıyı yeniden kurman gerekir.
+- myaccount.google.com/connections sayfasındaki "Boardroom Tales Uploader" erişimi: kaldırırsan
+  otomatik yükleme durur.
+- Google Cloud'daki "Boardroom Tales" projesi ve boardroom-tales deposu (gizlilik sayfası orada).
+
+## GitHub Actions dakikaları
+
+Gizli depolarda ayda 2000 dakika ücretsizdir. Bu otomasyon ayda yaklaşık 600-800 dakika kullanır.
+Aynı hesaptaki başka projeler (Nova APK gibi) de bu dakikayı kullanır. Dakika biterse videolar ay sonuna kadar
+durur ve "bakim gerekiyor" bildirimi gelir; yeni ayda kendiliğinden devam eder.
