@@ -1,0 +1,84 @@
+name: Dry run
+
+# Full test with the real services (research, script, drawing, voice, quality check) WITHOUT publishing:
+# no YouTube upload, no release, no notification, topic history untouched. Write "long" or "short" into
+# tests/dryrun_trigger.txt to start it. Frames, thumbnail and a report are saved in previews/.
+on:
+  push:
+    paths: ["tests/dryrun_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dry-run
+  cancel-in-progress: false
+
+jobs:
+  dry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system packages
+        timeout-minutes: 15
+        run: |
+          for i in 1 2 3; do
+            if timeout 240 sudo apt-get update -o Acquire::Retries=3 -o Acquire::http::Timeout=30 && \
+               timeout 300 sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-dejavu-extra; then exit 0; fi
+            echo "package install attempt $i failed, retrying"; sleep 20
+          done
+          exit 1
+      - run: pip install -r requirements.txt
+      - name: Make the video (not published)
+        id: make
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          KIND=$(grep -o 'long\|short' tests/dryrun_trigger.txt | head -1); KIND=${KIND:-short}
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          START=$(date +%s)
+          if [ "$KIND" = "long" ]; then python long_video.py > run.log 2>&1 || echo "RUN FAILED" >> run.log
+          else python main.py > run.log 2>&1 || echo "RUN FAILED" >> run.log; fi
+          echo "SECONDS: $(( $(date +%s) - START ))" >> run.log
+          rc=0; python qc.py $KIND >> run.log 2>&1 || rc=$?; echo "QC_RC: $rc" >> run.log
+          tail -60 run.log
+      - name: Save previews
+        if: always()
+        run: |
+          KIND="${{ steps.make.outputs.kind }}"
+          mkdir -p previews
+          V=output/$([ "$KIND" = "long" ] && echo long.mp4 || echo short.mp4)
+          if [ -f "$V" ]; then
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
+            STEP=$(python3 -c "print(max(1.0, $D/16))")
+            if [ "$KIND" = "long" ]; then SC="scale=480:-1"; TILE=4x4; else SC="scale=216:-1"; TILE=8x2; fi
+            ffmpeg -loglevel error -y -i "$V" -vf "fps=1/$STEP,$SC,tile=$TILE" -frames:v 1 previews/${KIND}_frames.jpg || true
+          fi
+          [ -f output/thumbnail_a.jpg ] && [ "$KIND" = "long" ] && cp output/thumbnail_a.jpg previews/long_thumb.jpg || true
+          { grep -E "Agent|Topic|Script by|Story angle|DONE|QUALITY|SECONDS|QC_RC|RUN FAILED|Error|error|Traceback|failed" run.log | tail -80
+            echo "-----"; [ -f output/upload_info.txt ] && head -60 output/upload_info.txt; } > previews/${KIND}_report.txt
+          git config user.name "video-factory"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -- topics.json 2>/dev/null || true
+          git add previews
+          git commit -m "Dry run previews ($KIND)" || exit 0
+          git pull --rebase -X ours
+          git push
+      - name: Keep the video for 5 days (Actions > this run > Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-video
+          path: output/*.mp4
+          retention-days: 5
