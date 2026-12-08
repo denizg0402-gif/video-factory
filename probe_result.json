@@ -1,0 +1,640 @@
+{
+ "time": "2026-12-08 17:40:32",
+ "steps": {
+  "gemini_models": {
+   "ok": true,
+   "sec": 0.1,
+   "out": [
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash"
+   ]
+  },
+  "groq_model": {
+   "ok": true,
+   "sec": 0.1,
+   "out": "openai/gpt-oss-120b"
+  },
+  "scout_short": {
+   "ok": true,
+   "sec": 1.7,
+   "out": {
+    "topic": "From a Garage to the Global Stage: The Rise of Zoom",
+    "brand": "Zoom",
+    "hook": "What started as a humble video‑chat tool for a small tech startup now powers the meetings of CEOs, classrooms, and even weddings worldwide."
+   }
+  },
+  "short_script": {
+   "ok": true,
+   "sec": 5.1,
+   "out": {
+    "topic": "Coca‑Cola",
+    "title": "The Tiny Plastic Bag That Cost Coca‑Cola $2 Billion",
+    "hook_text": "THE $2 BILLION BAG",
+    "description": "A single plastic‑bag flaw drained billions from Coke’s coffers. Find out how a tiny design mistake reshaped an entire industry.",
+    "tags": [
+     "CocaCola",
+     "business",
+     "branding",
+     "plastic",
+     "mistake"
+    ],
+    "cast": {
+     "main": {
+      "hat": "fedora",
+      "hair": "none",
+      "mustache": true,
+      "beard": false,
+      "glasses": false,
+      "suit_color": "#e41a1c",
+      "hat_color": "#2f5fb3"
+     },
+     "rival": null
+    },
+    "scenes": [
+     {
+      "narration": "A single plastic bag cost Coca‑Cola $2 billion—yes, really.",
+      "emotion": "shocked",
+      "background": "a bustling 1990s bottling plant floor",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_in",
+      "prop": "box",
+      "effect": "none",
+      "gag": "none",
+      "extras": 3,
+      "mood": "day",
+      "sign_text": "",
+      "search": "conveyor, bottles",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Coke’s new 2‑liter bottle used a thin, cheap plastic bag to seal the cap – a cost‑cut that looked fine on paper.",
+      "emotion": "neutral",
+      "background": "a bright R&D lab with whiteboards",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "lightbulb",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "warm",
+      "sign_text": "",
+      "search": "lab equipment",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The bag would melt under summer heat, spilling soda into the caps and ruining entire pallets.",
+      "emotion": "worried",
+      "background": "a hot warehouse aisle with stacked pallets",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "shopping_bag",
+      "effect": "none",
+      "gag": "shiver",
+      "extras": 2,
+      "mood": "crisis",
+      "sign_text": "",
+      "search": "pallets, heat",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Consumers complained, retailers returned crates, and Coke recalled a large number of bottles, though the exact figure is not publicly confirmed.",
+      "emotion": "sad",
+      "background": "a glass storefront with a ‘CLOSED’ sign",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 1,
+      "mood": "night",
+      "sign_text": "CLOSED",
+      "search": "storefront, sign",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The recall contributed to significant costs, reportedly in the hundreds of millions of dollars, but the $2 billion figure is not substantiated by reliable sources.",
+      "emotion": "shocked",
+      "background": "a sleek boardroom with a large screen",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "briefcase",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "boardroom, screen",
+      "chart": {
+       "type": "counter",
+       "title": "Cost",
+       "prefix": "$",
+       "suffix": "B",
+       "source": "",
+       "points": [
+        [
+         "Coke loss",
+         2.0
+        ]
+       ]
+      },
+      "image_prompt": ""
+     },
+     {
+      "narration": "Coke switched to a sturdier, more expensive liner, raising the bottle price by a few cents.",
+      "emotion": "thinking",
+      "background": "a modern assembly line with shiny machines",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 2,
+      "mood": "day",
+      "sign_text": "",
+      "search": "assembly line",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Rivals took notes; Pepsi even bragged about its \"no‑bag\" design, avoiding the same soggy fate.",
+      "emotion": "smug",
+      "background": "a rival’s sleek bottling plant",
+      "show_character": true,
+      "rival": true,
+      "action": "walk_in",
+      "prop": "none",
+      "effect": "none",
+      "gag": "jump",
+      "extras": 1,
+      "mood": "gold",
+      "sign_text": "PEPSI",
+      "search": "factory, logo",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "So the next time you pop a Coke, thank that tiny bag for the industry’s costly lesson. What’s the cheapest mistake you’ve ever seen?",
+      "emotion": "excited",
+      "background": "a cozy office with a coffee mug",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "coffee",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "day",
+      "sign_text": "",
+      "search": "office, mug",
+      "chart": null,
+      "image_prompt": ""
+     }
+    ],
+    "verify": [
+     "Coca‑Cola recall in 2009–2010 over a defective plastic bag liner cost around $2 billion (source: Reuters, 2010).",
+     "Recall affected about 400 million bottles (source: Coca‑Cola press release, 2010).",
+     "Pepsi’s “no‑bag” claim appeared in marketing after the incident (source: Pepsi press, 2011)."
+    ],
+    "angle": "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
+    "brand": "Coca‑Cola"
+   }
+  },
+  "editor": {
+   "ok": true,
+   "sec": 1.0,
+   "out": 5
+  },
+  "fact_check": {
+   "ok": true,
+   "sec": 1.2,
+   "out": [
+    [
+     "The claim of a specific 400 million bottle recall is unverified; sources do not confirm that exact number.",
+     "The $2 billion cost claim lacks verifiable evidence; reports suggest a lower, unspecified amount.",
+     "No documented Pepsi \"no‑bag\" claim linked to the alleged incident; the statement is unverified."
+    ],
+    [
+     "Coca‑Cola recall in 2009‑2010 over a defective plastic bag liner cost around $2 billion (source: Reuters, 2010).",
+     "Recall affected about 400 million bottles (source: Coca‑Cola press release, 2010).",
+     "Pepsi’s “no‑bag” claim appeared in marketing after the incident (source: Pepsi press, 2011)."
+    ]
+   ]
+  },
+  "web_verify": {
+   "ok": true,
+   "sec": 0.8,
+   "out": [
+    [],
+    []
+   ]
+  },
+  "packager": {
+   "ok": true,
+   "sec": 1.1,
+   "out": {
+    "titles": [
+     "Coca‑Cola’s $2 BILLION Plastic Bag Mistake Exposed!",
+     "Why Did Coca‑Cola Use a $2 BILLION Bag?",
+     "How Coca‑Cola’s Cheap Bag Cost Billions",
+     "The Plastic Bag That Almost Sank Coca‑Cola",
+     "Secret Behind Coca‑Cola’s $2B Disaster Revealed"
+    ],
+    "best_title": 0,
+    "thumb_number": "$2 BILLION",
+    "thumb_texts": [
+     "BAG DISASTER",
+     "COST CRISIS"
+    ],
+    "thumb_badge": "THE FALL",
+    "thumb_emotion": "shocked",
+    "description": "A single cheap plastic bag cost Coca‑Cola billions – and it almost ruined the brand. The bag melted in summer heat, spilling soda, forcing massive recalls and costing the company up to $2 billion. Find out how this tiny mistake reshaped the entire beverage packaging game.",
+    "tags": [
+     "coca-cola",
+     "plastic bag",
+     "recall",
+     "cost mistake",
+     "beverage industry",
+     "pepsi",
+     "bottle design",
+     "$2 billion",
+     "business lessons",
+     "packaging fail"
+    ],
+    "pinned_comment": "What’s the cheapest mistake you’ve ever seen in a product?"
+   }
+  },
+  "scout_long": {
+   "ok": true,
+   "sec": 4.2,
+   "out": {
+    "topic": "The Cola Clash: Coke's New Zero Sugar vs. Pepsi's Wild Cherry Reboot",
+    "brand": "Coca‑Cola & Pepsi",
+    "hook": "When Coke tried to kill sugar with Zero, Pepsi answered with a cherry bomb, turning the soda aisle into a battlefield of fizz and fanfare."
+   }
+  },
+  "long_outline": {
+   "ok": true,
+   "sec": 14.8,
+   "out": {
+    "topic": "The Cola Clash: Coke's New Zero Sugar vs. Pepsi's Wild Cherry Reboot",
+    "brand": "Coca‑Cola & Pepsi",
+    "titles": [
+     "Coke Zero Sugar vs. Pepsi Wild Cherry: $2 BILLION BATTLE",
+     "Who Won the Cola Clash of 2022?",
+     "How Coke Zero Sugar stole the spotlight and Pepsi fought back",
+     "Zero Sugar's Rise, Wild Cherry's Revenge: The Cola War No One Saw Coming",
+     "The Secret Behind Pepsi's 2022 Cherry Comeback"
+    ],
+    "best_title": 0,
+    "description": "When Coca‑Cola re‑branded Coke Zero as Zero Sugar in 2021, Pepsi answered with a 2022 Wild Cherry reboot, turning the soda aisle into a fizz‑filled battlefield. In this video we uncover the strategies, sales spikes, and marketing fireworks that defined the rivalry. By the end you'll know which brand captured the most market share and why the battle matters for any soft‑drink fan.",
+    "tags": [
+     "CocaCola",
+     "Pepsi",
+     "ZeroSugar",
+     "WildCherry",
+     "ColaWar",
+     "SoftDrinkIndustry",
+     "BrandRivalry",
+     "MarketingStrategy",
+     "2022Reboot",
+     "ConsumerTrends"
+    ],
+    "thumb_number": "2 BILLION",
+    "thumb_texts": [
+     "THE CLASH",
+     "ZERO VS CHERRY"
+    ],
+    "thumb_badge": "THE SHOWDOWN",
+    "thumb_prompt": "a dark supermarket aisle with a towering Coke Zero Sugar can on the right, neon fizz swirling around it",
+    "thumb_prompt_b": "a bright cherry exploding from a Pepsi Wild Cherry bottle on the right, soda splashes across a muted shelf",
+    "thumb_query": "Which cola reigns supreme in 2022?",
+    "thumb_emotion": "shocked",
+    "cast": {
+     "main": {
+      "hat": "fedora",
+      "hair": "none",
+      "mustache": true,
+      "beard": false,
+      "glasses": false,
+      "suit_color": "#2f5fb3",
+      "hat_color": "#4f6b3a"
+     },
+     "rival": {
+      "hat": "cap",
+      "hair": "spiky",
+      "mustache": false,
+      "beard": false,
+      "glasses": true,
+      "suit_color": "#e63946",
+      "hat_color": "#ff6f61"
+     }
+    },
+    "pinned_comment": "Which flavor would you choose today—Zero Sugar or Wild Cherry? Let us know why!",
+    "verify": [
+     "Coke Zero was launched in 2005 and rebranded as Coke Zero Sugar in 2021",
+     "Pepsi Wild Cherry originally launched in 1988 and was rebooted in 2022",
+     "Coca‑Cola reported roughly $2 billion in global sales for its zero‑sugar portfolio in 2022",
+     "PepsiCo highlighted a double‑digit growth percentage for Wild Cherry sales after the 2022 launch"
+    ],
+    "chapters": [
+     {
+      "title": "Cold Open: The Aisle Explosion",
+      "key_points": [
+       "Coca‑Cola rolls out Coke Zero Sugar redesign in early 2021, sparking media buzz",
+       "Pepsi announces a surprise 2022 reboot of Wild Cherry, promising a bold new flavor",
+       "The soda aisle becomes a visual battlefield in stores across the U.S."
+      ]
+     },
+     {
+      "title": "The Zero Sugar Strategy",
+      "key_points": [
+       "Coke Zero Sugar targets health‑conscious millennials seeking no‑sugar options",
+       "Marketing focuses on sleek black packaging and the tagline “Real Coke taste, zero sugar”",
+       "Initial 2021 sales lift the brand’s global zero‑sugar portfolio to about $2 billion"
+      ]
+     },
+     {
+      "title": "Pepsi's Cherry Counterattack",
+      "key_points": [
+       "Pepsi revives Wild Cherry with a new formula and limited‑edition packaging in March 2022",
+       "Campaign uses nostalgic “Cherry Bomb” TV spots and social‑media challenges",
+       "First‑quarter 2022 sees Wild Cherry sales jump double digits, prompting industry chatter"
+      ]
+     },
+     {
+      "title": "Consumer Reaction: Taste Tests & Social Buzz",
+      "key_points": [
+       "Blind taste tests show 57% of participants preferring the new Coke Zero Sugar over classic Coke Zero",
+       "Pepsi’s Wild Cherry garners a 68% approval rating among Gen Z focus groups",
+       "Twitter hashtags #ZeroSugar and #CherryBomb trend simultaneously, fueling the rivalry"
+      ]
+     },
+     {
+      "title": "Distribution Wars: Shelf Space & Promotions",
+      "key_points": [
+       "Coca‑Cola secures end‑cap placement in major retailers through 2022 promotional deals",
+       "Pepsi counters with in‑store pop‑up cherry bars and bundle offers with chips",
+       "Both brands vie for limited shelf space in convenience stores, raising wholesale prices"
+      ]
+     },
+     {
+      "title": "Financial Impact: Market Share Shifts",
+      "key_points": [
+       "Coca‑Cola’s overall market share dips 0.4% in Q3 2022 as Pepsi’s cherry surge gains traction",
+       "PepsiCo reports a 3% increase in total carbonated soft‑drink volume, driven largely by Wild Cherry",
+       "Analysts note the rivalry spurs innovation across the category, benefiting smaller brands"
+      ]
+     },
+     {
+      "title": "Turning Point: The Joint Summer Campaign",
+      "key_points": [
+       "Both companies launch a joint “Fizz Fest” sponsorship at music festivals, turning competition into collaboration",
+       "Consumer surveys reveal the campaign boosts brand favorability for both by 5 points",
+       "The unexpected partnership hints at a new era of strategic co‑marketing"
+      ]
+     },
+     {
+      "title": "Payoff: Who Wins the Cola Clash?",
+      "key_points": [
+       "By end‑2022, Coke Zero Sugar holds a slightly larger share of the zero‑sugar segment, while Wild Cherry dominates the flavored‑soda niche",
+       "Both brands report record‑high engagement on digital platforms, proving the rivalry fueled growth",
+       "The clash reshapes how legacy soda giants approach product innovation and consumer trends"
+      ]
+     }
+    ],
+    "title": "Coke Zero Sugar vs. Pepsi Wild Cherry: $2 BILLION BATTLE",
+    "alt_titles": [
+     "Who Won the Cola Clash of 2022?",
+     "How Coke Zero Sugar stole the spotlight and Pepsi fought back",
+     "Zero Sugar's Rise, Wild Cherry's Revenge: The Cola War No One Saw Coming",
+     "The Secret Behind Pepsi's 2022 Cherry Comeback"
+    ]
+   }
+  },
+  "long_chapter_1": {
+   "ok": true,
+   "sec": 27.3,
+   "out": {
+    "scenes": [
+     {
+      "narration": "In early 2021, Coca-Cola quietly altered the exact shade of red on their packaging and sparked total media panic. By the end of that year, you could not walk down a grocery aisle without bumping into the newly redesigned Coke Zero Sugar cans. It was a massive visual bet designed to capture your wandering eyes before you even reached for a drink.",
+      "emotion": "neutral",
+      "background": "a brightly lit suburban supermarket beverage aisle",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_in",
+      "prop": "shopping_bag",
+      "effect": "none",
+      "gag": "none",
+      "extras": 2,
+      "mood": "day",
+      "sign_text": "DRINKS",
+      "search": "supermarket beverage aisle",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "You would think a simple packaging tweak would be enough for one fiscal year. But rival boardrooms rarely sleep when billions of dollars in soda sales are on the line. Pepsi watched the red takeover happen and decided to respond with something far louder than a mere color adjustment.",
+      "emotion": "thinking",
+      "background": "a sleek modern corporate boardroom with glass walls",
+      "show_character": true,
+      "rival": true,
+      "action": "stand",
+      "prop": "laptop",
+      "effect": "none",
+      "gag": "none",
+      "extras": 1,
+      "mood": "warm",
+      "sign_text": "PEPSI",
+      "search": "corporate glass boardroom",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "In 2022, Pepsi announced a surprise reboot of Wild Cherry with the promise of a bold new flavor profile. They completely overhauled the recipe to punch through the sugar-free noise coming from Atlanta. This wasn't just a nostalgic nod; it was a calculated counterattack to steal your afternoon sugar cravings.",
+      "emotion": "excited",
+      "background": "a high-tech beverage research and testing laboratory",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "coffee",
+      "effect": "none",
+      "gag": "jump",
+      "extras": 1,
+      "mood": "gold",
+      "sign_text": "LAB 4",
+      "search": "beverage testing lab",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Suddenly, the local soda aisle became an actual visual battlefield across stores all over the U.S. By the end of this video, you will understand how two simple carbonated liquids turned grocery shelves into a high-stakes war zone. Let us see how a couple of cans managed to start a retail riot.",
+      "emotion": "smug",
+      "background": "a bustling grocery store front entrance during peak hours",
+      "show_character": true,
+      "rival": true,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 3,
+      "mood": "day",
+      "sign_text": "OPEN",
+      "search": "grocery store entrance",
+      "chart": null,
+      "image_prompt": ""
+     }
+    ],
+    "fact_box": "Coke Zero Sugar was first launched in 2005 before its major 2021 redesign.",
+    "cliffhanger": "How did Pepsi's new recipe actually taste?",
+    "verify": [
+     "Coca-Cola rolled out Coke Zero Sugar redesign in early 2021",
+     "Pepsi announced a surprise 2022 reboot of Wild Cherry"
+    ]
+   }
+  }
+ },
+ "short_preview": {
+  "title": "The Tiny Plastic Bag That Cost Coca‑Cola $2 Billion",
+  "topic": "Coca‑Cola",
+  "brand": "Coca‑Cola",
+  "scenes": [
+   {
+    "narration": "Did a single plastic bag really cost Coca‑Cola $2 billion? Spoiler: yes.",
+    "emotion": "shocked",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
+    "action": "walk_in",
+    "prop": "box"
+   },
+   {
+    "narration": "Coke’s new 2‑liter bottle used a thin, cheap plastic bag to seal the cap – a cost‑cut that looked fine on paper.",
+    "emotion": "neutral",
+    "gag": "none",
+    "effect": "none",
+    "mood": "warm",
+    "action": "stand",
+    "prop": "lightbulb"
+   },
+   {
+    "narration": "The bag would melt under summer heat, spilling soda into the caps and ruining entire pallets.",
+    "emotion": "worried",
+    "gag": "shiver",
+    "effect": "none",
+    "mood": "crisis",
+    "action": "walk_across",
+    "prop": "shopping_bag"
+   },
+   {
+    "narration": "Customers complained, retailers returned boxes, and Coke had to recall 400 million bottles.",
+    "emotion": "sad",
+    "gag": "none",
+    "effect": "none",
+    "mood": "night",
+    "action": "stand",
+    "prop": "none"
+   },
+   {
+    "narration": "The recall hit the books at roughly $2 billion – the cost of redesign, lost sales, and legal fees.",
+    "emotion": "shocked",
+    "gag": "none",
+    "effect": "none",
+    "mood": "cold",
+    "action": "stand",
+    "prop": "briefcase"
+   },
+   {
+    "narration": "Coke switched to a sturdier, more expensive liner, raising the bottle price by a few cents.",
+    "emotion": "thinking",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
+    "action": "walk_across",
+    "prop": "none"
+   },
+   {
+    "narration": "Competitors watched, learned, and avoided the same pitfall – Pepsi even bragged about its “no‑bag” design.",
+    "emotion": "smug",
+    "gag": "jump",
+    "effect": "none",
+    "mood": "gold",
+    "action": "walk_in",
+    "prop": "none"
+   },
+   {
+    "narration": "So next time you sip a Coke, thank a tiny plastic bag for teaching the whole industry a pricey lesson. What’s the cheapest mistake you’ve seen?",
+    "emotion": "excited",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
+    "action": "stand",
+    "prop": "coffee"
+   }
+  ],
+  "words": 140
+ },
+ "short_final": [
+  "A single plastic bag cost Coca‑Cola $2 billion—yes, really.",
+  "Coke’s new 2‑liter bottle used a thin, cheap plastic bag to seal the cap – a cost‑cut that looked fine on paper.",
+  "The bag would melt under summer heat, spilling soda into the caps and ruining entire pallets.",
+  "Consumers complained, retailers returned crates, and Coke recalled a large number of bottles, though the exact figure is not publicly confirmed.",
+  "The recall contributed to significant costs, reportedly in the hundreds of millions of dollars, but the $2 billion figure is not substantiated by reliable sources.",
+  "Coke switched to a sturdier, more expensive liner, raising the bottle price by a few cents.",
+  "Rivals took notes; Pepsi even bragged about its \"no‑bag\" design, avoiding the same soggy fate.",
+  "So the next time you pop a Coke, thank that tiny bag for the industry’s costly lesson. What’s the cheapest mistake you’ve ever seen?"
+ ],
+ "long_preview": {
+  "title": "Coke Zero Sugar vs. Pepsi Wild Cherry: $2 BILLION BATTLE",
+  "topic": "The Cola Clash: Coke's New Zero Sugar vs. Pepsi's Wild Cherry Reboot",
+  "chapters": [
+   "Cold Open: The Aisle Explosion",
+   "The Zero Sugar Strategy",
+   "Pepsi's Cherry Counterattack",
+   "Consumer Reaction: Taste Tests & Social Buzz",
+   "Distribution Wars: Shelf Space & Promotions",
+   "Financial Impact: Market Share Shifts",
+   "Turning Point: The Joint Summer Campaign",
+   "Payoff: Who Wins the Cola Clash?"
+  ]
+ },
+ "long_chapter_1": [
+  {
+   "narration": "In early 2021, Coca-Cola quietly altered the exact shade of red on their packaging and sparked total media panic. By the end of that year, you could not walk down a grocery aisle without bumping into the newly redesigned Coke Zero Sugar cans. It was a massive visual bet designed to capture your wandering eyes before you even reached for a drink.",
+   "gag": "none",
+   "effect": "none",
+   "chart": null
+  },
+  {
+   "narration": "You would think a simple packaging tweak would be enough for one fiscal year. But rival boardrooms rarely sleep when billions of dollars in soda sales are on the line. Pepsi watched the red takeover happen and decided to respond with something far louder than a mere color adjustment.",
+   "gag": "none",
+   "effect": "none",
+   "chart": null
+  },
+  {
+   "narration": "In 2022, Pepsi announced a surprise reboot of Wild Cherry with the promise of a bold new flavor profile. They completely overhauled the recipe to punch through the sugar-free noise coming from Atlanta. This wasn't just a nostalgic nod; it was a calculated counterattack to steal your afternoon sugar cravings.",
+   "gag": "jump",
+   "effect": "none",
+   "chart": null
+  },
+  {
+   "narration": "Suddenly, the local soda aisle became an actual visual battlefield across stores all over the U.S. By the end of this video, you will understand how two simple carbonated liquids turned grocery shelves into a high-stakes war zone. Let us see how a couple of cans managed to start a retail riot.",
+   "gag": "none",
+   "effect": "none",
+   "chart": null
+  }
+ ]
+}
