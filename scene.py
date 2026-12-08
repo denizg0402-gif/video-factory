@@ -24,6 +24,16 @@ def _grad(w, h, top, bottom):
 
 
 def drawn_background(theme, w, h, seed=0):
+    """3D-looking set drawn in code (stage3d). The old flat drawings stay as a fallback."""
+    try:
+        import stage3d
+        return stage3d.make(theme, w, h, seed)
+    except Exception as e:  # noqa: BLE001
+        print("3D set failed, flat background used:", e)
+        return drawn_background_flat(theme, w, h, seed)
+
+
+def drawn_background_flat(theme, w, h, seed=0):
     rnd = random.Random(seed)
     if theme == "city":
         img = _grad(w, h, (255, 170, 110), (120, 80, 140))
@@ -213,6 +223,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
     import props as props_mod
     rnd = random.Random(seed)
     frames = max(2, int(round(sec * FPS)))
+    horizon = float(bg.info.get("horizon", 0.45)) if hasattr(bg, "info") else 0.45
     world = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
     world_soft = world.filter(ImageFilter.GaussianBlur(3))  # depth of field for medium / close shots
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
@@ -285,7 +296,21 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             # parallax: the background moves a little less than the characters -> depth
             bx0 = min(max(0, w / 2 + (x0 + vw / 2 - w / 2) * 0.82 - vw / 2), w - vw)
             src = world_soft if (framing in ("medium", "close") and placed) else world
-            frame = src.crop((int(bx0), int(y0), int(bx0 + vw), int(y0 + vh))).resize((w, h), Image.BILINEAR)
+            # 2.5D camera: when the camera sits left/right of centre, the floor (near) shifts more than the
+            # back wall at the horizon and the ceiling shifts the other way -> the room reads as real 3D
+            off = (x0 + vw / 2 - w / 2)
+            shear = off * 0.45 / h
+            hy = (horizon * h - y0) * z            # horizon in output pixels
+            reach = max(hy, h - hy) * vw / w
+            room_l, room_r = bx0, w - (bx0 + vw)
+            if abs(shear) * reach > 0:
+                lim = (room_r if shear > 0 else room_l) / reach
+                shear = max(-lim, min(lim, shear))
+                lim2 = (room_l if shear > 0 else room_r) / reach
+                shear = max(-lim2, min(lim2, shear))
+            a_, e_ = vw / w, vh / h
+            frame = src.transform((w, h), Image.AFFINE,
+                                  (a_, shear * a_, bx0 - shear * a_ * hy, 0, e_, y0), Image.BILINEAR)
             emph = any(0 <= t - pt < 0.7 for pt in punch_times) or any(0 <= t - st < 0.9 for st in shake_times)
 
             def paste_world(spr_, wx_, wy_, size_):

@@ -16,8 +16,9 @@ import fx
 # ---------------------------------------------------------------- cartoon style
 # One fixed style for every background, so all scenes look like the same show. Characters are NOT
 # drawn by the AI: they are code-drawn puppets (rig.py) placed on top, so they never change look.
-STYLE = ("2D cartoon background illustration for an animated show, flat colors with soft cel shading, "
-         "thick clean outlines, simple shapes, warm cinematic lighting, high contrast, detailed but uncluttered")
+STYLE = ("stylized 3D animated movie environment, cute low-poly 3D render like a modern animated film set, "
+         "soft global illumination, warm volumetric light, gentle depth of field, rich saturated colors, "
+         "clean simple shapes, clear perspective with a visible floor, cinematic lighting, uncluttered")
 NEGATIVE = ("empty scene, no people, no characters, no faces, no text, no letters, no logos, no watermark, "
             "not a photo")
 
