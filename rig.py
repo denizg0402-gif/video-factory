@@ -18,15 +18,15 @@ HATS = ["none", "fedora", "cap", "top", "hardhat", "beanie"]
 HAIRS = ["none", "spiky", "side", "bun"]
 EMOTIONS = ["neutral", "happy", "excited", "shocked", "worried", "angry", "sad", "smug", "thinking"]
 POSES_FOR = {
-    "neutral": ["down", "point", "wave", "shrug"],
-    "happy": ["wave", "down", "point"],
-    "excited": ["arms_up", "wave", "point"],
+    "neutral": ["down", "point", "wave", "shrug", "presenting", "hands_on_hips"],
+    "happy": ["wave", "down", "point", "thumbs_up", "presenting"],
+    "excited": ["arms_up", "wave", "point", "fists_up", "thumbs_up"],
     "shocked": ["hands_on_head", "arms_up"],
-    "worried": ["hands_on_head", "down", "shrug"],
-    "angry": ["point", "down"],
-    "sad": ["down"],
-    "smug": ["down", "point", "thinking"],
-    "thinking": ["thinking", "down"],
+    "worried": ["hands_on_head", "down", "shrug", "head_scratch"],
+    "angry": ["point", "down", "fists_up", "hands_on_hips"],
+    "sad": ["down", "head_scratch"],
+    "smug": ["down", "point", "thinking", "hands_on_hips", "thumbs_up"],
+    "thinking": ["thinking", "down", "head_scratch"],
 }
 
 # canvas in character units (U): width 1.1, height 1.32; feet touch the bottom
@@ -117,6 +117,11 @@ POSES = {
     "hands_on_head": ((140, 210), (140, 210)),
     "thinking": ((12, 6), (35, 200)),
     "shrug": ((48, 115), (48, 115)),
+    "hands_on_hips": ((40, -40), (40, -40)),
+    "head_scratch": ((12, 6), (115, 205)),
+    "fists_up": ((70, 165), (70, 165)),
+    "presenting": ((12, 6), (75, 55)),
+    "thumbs_up": ((12, 6), (55, 165)),
 }
 
 

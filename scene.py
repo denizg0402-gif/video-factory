@@ -157,15 +157,21 @@ def drawn_background_flat(theme, w, h, seed=0):
     return img
 
 
-THEMES = ["office", "city", "store", "factory", "tech", "street", "stage", "money", "studio"]
+THEMES = ["office", "city", "store", "factory", "tech", "street", "stage", "money", "studio", "court", "garage",
+          "restaurant"]
 
 
 def theme_for(text, fallback_seed=None):
     """Picks a drawn background that matches the place description."""
     t = (text or "").lower()
-    for theme, words in (("factory", ("factory", "warehouse", "plant", "assembly", "supply", "workshop", "garage")),
-                         ("store", ("store", "shop", "shelf", "shelves", "supermarket", "mall", "cafe", "coffee",
-                                    "restaurant", "retail", "aisle")),
+    for theme, words in (("court", ("court", "judge", "lawsuit", "trial", "jury", "legal", "lawyer", "senate",
+                                    "hearing", "congress")),
+                         ("garage", ("garage", "basement", "dorm", "bedroom startup", "workshop")),
+                         ("restaurant", ("restaurant", "diner", "kitchen", "burger", "pizza", "fast food", "cafe",
+                                         "coffee shop", "bar ")),
+                         ("factory", ("factory", "warehouse", "plant", "assembly", "supply")),
+                         ("store", ("store", "shop", "shelf", "shelves", "supermarket", "mall", "coffee",
+                                    "retail", "aisle")),
                          ("tech", ("lab", "computer", "server", "screen", "code", "software", "app", "data",
                                    "digital", "online", "website", "tech")),
                          ("office", ("office", "boardroom", "meeting", "desk", "headquarters", "conference")),

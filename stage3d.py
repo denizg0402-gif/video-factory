@@ -102,6 +102,12 @@ PALETTES = {
                   accent=(242, 196, 60), haze=(150, 190, 160)),
     "studio": dict(wall=(240, 180, 130), side=(224, 156, 110), floor=(140, 90, 66), ceil=(250, 220, 190),
                    accent=(230, 72, 51), haze=(255, 220, 180)),
+    "court": dict(wall=(196, 160, 118), side=(176, 138, 98), floor=(110, 70, 48), ceil=(230, 214, 190),
+                  accent=(36, 70, 120), haze=(240, 222, 196)),
+    "garage": dict(wall=(170, 170, 160), side=(150, 150, 140), floor=(120, 118, 112), ceil=(140, 140, 132),
+                   accent=(242, 177, 52), haze=(220, 220, 205)),
+    "restaurant": dict(wall=(200, 90, 70), side=(176, 74, 58), floor=(70, 52, 46), ceil=(60, 40, 36),
+                       accent=(250, 220, 150), haze=(255, 200, 150)),
 }
 
 
@@ -359,8 +365,85 @@ def _studio(d, cam, rnd, pal, hw, ceil, zb, vertical):
     return [(0.5, 0.4, 0.4, 0.35, 0.55)]
 
 
+def _court(d, cam, rnd, pal, hw, ceil, zb, vertical):
+    wood, dark = (130, 82, 50), (96, 60, 38)
+    # judge's bench on a raised platform, seal on the wall, flags, jury box on the side
+    box(d, cam, -hw * 0.55, hw * 0.55, 0, 0.35, zb - 2.2, zb - 0.6, dark)
+    box(d, cam, -hw * 0.4, hw * 0.4, 0.35, 1.5, zb - 2.0, zb - 1.4, wood)
+    cx, cy = cam.p(0, 2.4, zb - 0.03)
+    r_ = cam.f * 0.55 / zb
+    d.ellipse((cx - r_, cy - r_, cx + r_, cy + r_), fill=(220, 180, 70), outline=(60, 40, 30), width=5 * SS)
+    d.ellipse((cx - r_ * 0.7, cy - r_ * 0.7, cx + r_ * 0.7, cy + r_ * 0.7), fill=pal["accent"],
+              outline=(60, 40, 30), width=3 * SS)
+    for side in (-1, 1):
+        x = side * hw * 0.75
+        a, b = cam.p(x, 0, zb - 0.5), cam.p(x, 2.6, zb - 0.5)
+        d.line([a, b], fill=(60, 50, 40), width=4 * SS)
+        top = cam.p(x, 2.6, zb - 0.5)
+        fw = cam.f * 0.5 / zb
+        x0_, x1_ = sorted((top[0], top[0] + side * fw))
+        d.rectangle((x0_, top[1], x1_, top[1] + fw * 0.6),
+                    fill=pal["accent"] if side < 0 else (200, 40, 40), outline=(40, 30, 30), width=2 * SS)
+    box(d, cam, hw - 1.4, hw - 0.1, 0, 0.9, 4.5, 7.0, wood)                 # jury box
+    for k in range(4):
+        box(d, cam, -hw + 0.4 + k * 0.9, -hw + 1.1 + k * 0.9, 0, 0.55, 4.6, 4.9, dark, lw=2)  # benches
+    return [(0.5, 0.35, 0.3, 0.3, 0.5)]
+
+
+def _garage(d, cam, rnd, pal, hw, ceil, zb, vertical):
+    # roll-up door with daylight, workbench with a computer, shelves of boxes, a hanging bulb
+    for k in range(8):
+        y = 0.2 + k * 0.32
+        _quad(d, cam, [(-hw * 0.6, y, zb - 0.02), (hw * 0.6, y, zb - 0.02), (hw * 0.6, y + 0.28, zb - 0.02),
+                       (-hw * 0.6, y + 0.28, zb - 0.02)], (200, 200, 190) if k % 2 else (186, 186, 176),
+              (90, 90, 84), 2 * SS)
+    box(d, cam, -hw + 0.2, -hw + 2.6, 0.8, 0.95, 4.5, 5.4, (140, 100, 60))
+    for xx in (-hw + 0.3, -hw + 2.4):
+        box(d, cam, xx, xx + 0.12, 0, 0.8, 4.6, 5.3, (100, 70, 44))
+    box(d, cam, -hw + 0.9, -hw + 1.6, 0.95, 1.4, 5.0, 5.1, (60, 60, 70))
+    _quad(d, cam, [(-hw + 0.95, 1.0, 4.99), (-hw + 1.55, 1.0, 4.99), (-hw + 1.55, 1.35, 4.99),
+                   (-hw + 0.95, 1.35, 4.99)], (120, 200, 240))
+    box(d, cam, hw - 0.9, hw - 0.1, 0, 2.4, 5.5, 8.5, (120, 120, 116))
+    for k in range(4):
+        for j in range(3):
+            box(d, cam, hw - 0.85, hw - 0.3, 0.3 + k * 0.55, 0.75 + k * 0.55, 5.7 + j * 0.9, 6.4 + j * 0.9,
+                (200, 150, 90), lw=2)
+    b = cam.p(0, ceil - 0.9, 4.0)
+    d.line([cam.p(0, ceil, 4.0), b], fill=(40, 40, 40), width=2 * SS)
+    r_ = cam.f * 0.09 / 4.0
+    d.ellipse((b[0] - r_, b[1] - r_, b[0] + r_, b[1] + r_ * 1.3), fill=(255, 240, 180))
+    return [(0.5, 0.32, 0.25, 0.25, 0.7), (0.5, 0.5, 0.35, 0.3, 0.3)]
+
+
+def _restaurant(d, cam, rnd, pal, hw, ceil, zb, vertical):
+    # counter with stools, menu boards, tables, warm pendant lights
+    box(d, cam, -hw * 0.8, hw * 0.8, 0, 1.05, zb - 1.8, zb - 1.1, (120, 70, 50))
+    for k in range(5):
+        x = -hw * 0.6 + k * hw * 0.3
+        box(d, cam, x - 0.15, x + 0.15, 0, 0.7, zb - 2.4, zb - 2.1, (60, 60, 66), lw=2)
+    for k in range(3):
+        x0 = -hw * 0.75 + k * hw * 0.52
+        _quad(d, cam, [(x0, 2.0, zb - 0.03), (x0 + hw * 0.45, 2.0, zb - 0.03), (x0 + hw * 0.45, 2.9, zb - 0.03),
+                       (x0, 2.9, zb - 0.03)], (40, 40, 44), (20, 20, 20), 3 * SS)
+        for j in range(3):
+            a, b = cam.p(x0 + 0.15, 2.7 - j * 0.22, zb - 0.04), cam.p(x0 + hw * 0.35, 2.7 - j * 0.22, zb - 0.04)
+            d.line([a, b], fill=pal["accent"], width=3 * SS)
+    for (x, z) in ((-hw + 1.0, 3.5), (hw - 1.2, 3.8), (-hw + 1.4, 6.0)):
+        box(d, cam, x - 0.5, x + 0.5, 0.72, 0.8, z, z + 0.9, (230, 220, 200))
+        box(d, cam, x - 0.06, x + 0.06, 0, 0.72, z + 0.4, z + 0.5, (60, 50, 46))
+    out = []
+    for k in range(3):
+        zz = 3.0 + k * 2.0
+        b = cam.p(0, ceil - 0.8, zz)
+        d.line([cam.p(0, ceil, zz), b], fill=(30, 20, 20), width=2 * SS)
+        r_ = cam.f * 0.22 / zz
+        d.pieslice((b[0] - r_, b[1] - r_ * 0.5, b[0] + r_, b[1] + r_ * 0.5), 180, 360, fill=pal["accent"])
+        out.append((b[0] / cam.w, b[1] / cam.h + 0.05, 0.12, 0.1, 0.6))
+    return out
+
+
 FURNITURE = {"office": _office, "store": _store, "tech": _tech, "factory": _factory, "stage": _stage,
-             "money": _money, "studio": _studio}
+             "money": _money, "studio": _studio, "court": _court, "garage": _garage, "restaurant": _restaurant}
 
 
 # ---------------------------------------------------------------- exteriors
