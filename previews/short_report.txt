@@ -1,0 +1,23 @@
+Story angle: WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way
+Agent 'story scout': Coca-Cola - The New Coke Disaster (38); Pepsi - Pepsi's 1996 'Pepsi Stuff' Sweepstakes Fail (37); Uber - Uber's 'God View' Scandal (36); Google - Google's 'Google Glass' Corporate Rollout (35)
+Agent 'researcher' (Wikipedia): SUPPORTED - The New Coke Disaster (8 facts from Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar)
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl')
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl')
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl')
+RUN FAILED
+SECONDS: 166
+QUALITY CHECK FAILED: short.mp4 missing or too small
+QC_RC: 1
+-----
