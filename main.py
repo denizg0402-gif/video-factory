@@ -266,7 +266,6 @@ ANGLES = [
     "THE NUMBERS: how fast a company grew or shrank, year by year",
     "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
     "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
-    "THE FUTURE: a fast-growing company or industry and where it could go (clearly label predictions as opinions)",
 ]
 
 
@@ -300,6 +299,8 @@ def build_prompt(used, angle, pick=None):
         "The story must NOT repeat any of these earlier videos (newest first): " + agents.used_digest(used) + "\n"
         "Rules:\n"
         "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then.\n"
+        "- Do NOT list events like a timeline. Pick the single most surprising thread of the story (setup -> "
+        "problem -> twist -> payoff) and leave out facts that do not serve it. A Short is one punchline, not a summary.\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
         "- Total narration 105-130 words (about 45 seconds), 7-9 scenes, conversational English, short punchy sentences, "
