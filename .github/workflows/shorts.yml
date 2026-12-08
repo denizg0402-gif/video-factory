@@ -71,7 +71,11 @@ jobs:
         run: |
           # up to 2 attempts: a video that fails the quality check is made again from scratch
           for attempt in 1 2; do
-            if python main.py && python qc.py short; then exit 0; fi
+            if python main.py; then
+              rc=0; python qc.py short || rc=$?
+              if [ $rc -eq 0 ]; then exit 0; fi
+              if [ $rc -eq 2 ] && [ $attempt -eq 2 ]; then echo "Small flaws accepted on the last attempt"; exit 0; fi
+            fi
             echo "Attempt $attempt failed, trying again"; rm -rf output work
           done
           exit 1

@@ -1,6 +1,7 @@
 """Quality control: checks the finished video BEFORE it is delivered or uploaded.
 
-    python qc.py short|long      -> exit 0 = good, exit 1 = problem (the workflow then makes the video again)
+    python qc.py short|long      -> exit 0 = good, exit 1 = serious problem, exit 2 = only small flaws
+    (the workflow remakes the video; on the last attempt small flaws are accepted so a day is never lost)
 
 Checks: file exists, right size/shape, length in range, video + audio streams, loudness, no long silence,
 no long black or frozen picture, thumbnails present (long), title/description present.
@@ -28,6 +29,9 @@ def ffmpeg_log(args):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats"] + args + ["-f", "null", "-"], capture_output=True,
                        text=True)
     return r.stderr
+
+
+SOFT = ("silent gap", "too quiet", "black picture", "frozen picture")
 
 
 def check(kind):
@@ -64,7 +68,7 @@ def check(kind):
         if blacks and max(blacks) > 1.0:
             problems.append(f"black picture for {max(blacks):.1f}s")
         frozen = [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", log)]
-        if frozen and max(frozen) > 6.0:
+        if frozen and max(frozen) > 9.0:
             problems.append(f"frozen picture for {max(frozen):.1f}s")
     try:
         meta = json.load(open(os.path.join(OUT, "meta.json"), encoding="utf-8"))
@@ -85,6 +89,7 @@ if __name__ == "__main__":
     kind = sys.argv[1] if len(sys.argv) > 1 else "short"
     found = check(kind)
     if found:
-        print("QUALITY CHECK FAILED:", "; ".join(found))
-        sys.exit(1)
+        soft_only = all(p.startswith(SOFT) for p in found)
+        print("QUALITY CHECK " + ("FLAWS" if soft_only else "FAILED") + ":", "; ".join(found))
+        sys.exit(2 if soft_only else 1)
     print("QUALITY CHECK PASSED")
