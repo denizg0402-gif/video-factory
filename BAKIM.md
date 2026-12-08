@@ -29,6 +29,22 @@ Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
 Anahtarların adları: `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `CLOUDFLARE_API_TOKEN`,
 `CLOUDFLARE_ACCOUNT_ID`, `PEXELS_API_KEY`, `NTFY_TOPIC`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`.
 
+## Bilgilerin doğruluğu
+
+Her hikâye yazılmadan önce Wikipedia'dan (ve Gemini çalışıyorsa Google aramasından) araştırılır. Yazar sadece
+doğrulanmış bilgileri kullanır, yazılan senaryo da tekrar kaynağa göre kontrol edilir. Açıklamada
+"Sources checked" satırı kullanılan kaynakları gösterir.
+
+Gemini anahtarının kotası dolarsa Google araması devre dışı kalır ama Wikipedia araştırması çalışmaya devam eder.
+Yeni Gemini anahtarı için: aistudio.google.com > Get API key > **Create API key in new project**, sonra
+GitHub secret `GEMINI_API_KEY`'i güncelle.
+
+## Senaryo testi (video üretmeden)
+
+Yapay zekâ modellerinin düzgün çalışıp çalışmadığını görmek için:
+https://github.com/denizg0402-gif/video-factory/actions/workflows/llm_probe.yml > **Run workflow**.
+Video üretmez, YouTube'a bir şey yüklemez. Sonuç depodaki `probe_result.json` dosyasına yazılır.
+
 ## YouTube bağlantısı koparsa
 
 1. https://github.com/denizg0402-gif/video-factory/actions/workflows/yt_connect.yml adresini aç.
