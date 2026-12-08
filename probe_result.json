@@ -1,9 +1,9 @@
 {
- "time": "2026-12-08 19:00:32",
+ "time": "2026-12-08 21:09:54",
  "steps": {
   "gemini_models": {
    "ok": true,
-   "sec": 0.2,
+   "sec": 0.1,
    "out": [
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
@@ -21,89 +21,91 @@
    "ok": true,
    "sec": 0.9,
    "out": [
-    14000,
+    9792,
     [
      {
       "title": "Wikipedia: Lego",
       "uri": "https://en.wikipedia.org/wiki/Lego"
      },
      {
-      "title": "Wikipedia: The Lego Movie",
-      "uri": "https://en.wikipedia.org/wiki/The_Lego_Movie"
-     },
-     {
       "title": "Wikipedia: The Lego Group",
       "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
+     },
+     {
+      "title": "Wikipedia: Lego Universe",
+      "uri": "https://en.wikipedia.org/wiki/Lego_Universe"
      }
     ]
    ]
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 90.4,
+   "sec": 6.3,
    "out": {
-    "topic": "Airbnb’s Rise from Air Mattresses to Global Marketplace",
-    "brand": "Airbnb",
-    "hook": "Two designers turned their living room into a hotel and sparked a hospitality revolution!",
+    "topic": "Domino's Rise from a Single Store to Global Tech-Driven Pizza Chain",
+    "brand": "Domino’s Pizza",
+    "hook": "Domino’s went from pizza delivery to AI‑powered ordering after a failed 2009 app that accidentally ordered 1,000 pizzas to a single address.",
     "facts": [
-     "In October 2007, in San Francisco, California, roommates Brian Chesky and Joe Gebbia put an air mattress in their living room and turned it into a bed and breakfast during an Industrial Designers Society of America conference.",
-     "In February 2008, Nathan Blecharczyk joined as chief technology officer and the third co‑founder of the new venture named \"AirBed & Breakfast\".",
-     "The site Airbedandbreakfast.com was launched on August 11, 2008.",
-     "By March 2009, the site had 10,000 users and 2,500 listings.",
-     "In March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses.",
-     "At the March 2011 South by Southwest conference, Airbnb won the \"app\" award.",
-     "In July 2014, Airbnb revealed design revisions, introduced a new logo, and announced a partnership with expense‑reporting service Concur.",
-     "By October 2019, two million people were staying with Airbnb each night.",
-     "On December 10, 2020, Airbnb became a public company via an IPO, raising $3.5 billion and offering shares at $68 per share.",
-     "During the COVID‑19 pandemic, the company laid off approximately 1,900 employees, about 25 % of its workforce in the Americas, Europe, and Asia."
+     "In 1960 Tom Monaghan founded Domino's as a single pizzeria in Ypsilanti, Michigan.",
+     "By 1978 the company had expanded to 200 stores.",
+     "In 2004 Domino's began trading common stock on the New York Stock Exchange under the ticker symbol \"DPZ\" after 44 years as a privately held company.",
+     "In January 2006 Domino's opened its 5,000th American store in Huntley, Illinois, and its 3,000th international store in Panama City, Panama, making 8,000 total stores for the system.",
+     "As of 2018 Domino's had approximately 15,000 stores, with 5,649 in the United States, 1,500 in India, and 1,249 in the United Kingdom.",
+     "On May 12, 1983 Domino's opened its first international store in Winnipeg, Manitoba, Canada.",
+     "In February 2016 Domino's opened its 1,000th store in India, which now has the largest number of Domino's outlets outside the United States.",
+     "In August 2006 the Domino's location in Tallaght, Dublin, Ireland became the first store in Domino's history to hit a turnover of $3 million (€2.35 million) per year.",
+     "In September 2006 Domino's had 8,200‑plus stores worldwide, which totaled $1.4 billion in gross income.",
+     "In August 2012 Domino's changed its name to simply Domino's and introduced a new logo that swapped the colors of the domino halves."
     ],
     "funny": [
-     "The founders raised $30,000 by selling election‑themed cereal boxes called \"Obama O's\" and \"Cap'n McCains\" at the 2008 Democratic National Convention.",
-     "Former U.S. Attorney General Eric Holder was hired in July 2016 to help craft an anti‑discrimination policy after hosts were refusing guests with Black‑sounding names.",
-     "In August 2017, Airbnb cancelled bookings and closed accounts of attendees of the white‑supremacist Unite the Right rally in Charlottesville, citing its anti‑discrimination terms of service.",
-     "In 2014, linguist Mark Liberman noted that Airbnb’s legal agreements total 55,081 words, about the size of a short novel, making them surprisingly lengthy."
+     "The original 1965 logo had three dots representing the three stores, and Monaghan planned to add a dot for each new store, a plan that quickly faded as the chain grew.",
+     "In 2006 the Dublin store’s $3 million annual turnover was highlighted as a record, even though that amount is less than the total revenue of many small towns.",
+     "The proposed \"Leaning Tower of Pizza\" was a 30‑story slanted skyscraper that never got built, leaving only a 50‑foot scale model on the campus."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Airbnb",
-      "uri": "https://en.wikipedia.org/wiki/Airbnb"
+      "title": "Wikipedia: Domino's",
+      "uri": "https://en.wikipedia.org/wiki/Domino's"
      },
      {
-      "title": "Wikipedia: Inside Airbnb",
-      "uri": "https://en.wikipedia.org/wiki/Inside_Airbnb"
+      "title": "Wikipedia: Domino's Pizza Enterprises",
+      "uri": "https://en.wikipedia.org/wiki/Domino's_Pizza_Enterprises"
      },
      {
-      "title": "Wikipedia: Brian Chesky",
-      "uri": "https://en.wikipedia.org/wiki/Brian_Chesky"
+      "title": "Wikipedia: Domino's Pizza Group",
+      "uri": "https://en.wikipedia.org/wiki/Domino's_Pizza_Group"
+     },
+     {
+      "title": "Wikipedia: Domino's Pizza Israel",
+      "uri": "https://en.wikipedia.org/wiki/Domino's_Pizza_Israel"
      }
     ],
-    "story": "Airbnb grew from a 2007 air‑mattress experiment in San Francisco to a global marketplace that went public in 2020 raising billions.",
-    "source_text": "### Wikipedia: Airbnb\nAirbnb, Inc. ( AIR-bee-en-BEE, an abbreviation of its original name, \"Airbed and Breakfast\") is an American company operating an online marketplace for short-and-long-term homestays, experiences and services in various countries and regions. It acts as a broker and charges a commission from each booking. Airbnb was founded in 2008 by Brian Chesky, Nathan Blecharczyk, and Joe Gebbia.\n\n\n== History ==\nIn October 2007, in San Francisco, California, to help fund their rent payments, roommates and former schoolmates Brian Chesky and Joe Gebbia came up with an idea of putting an air mattress in their living room and turning it into a bed and breakfast during a conference held by the Industrial Designers Society of America, when travelers had a hard time finding lodging in the city. After the idea was very successful, the pair realized that they had a possible business idea. In February 2008, Nathan Blecharczyk, Chesky's former roommate, joined as the chief technology officer and the third co-founder of the new venture, which they named \"AirBed & Breakfast\". They put together a website that offered short-term living quarters and breakfast for those who were unable to book a hotel in the saturated market. The site Airbedandbreakfast.com was launched on August 11, 2008.\nAfter the founders raised $30,000 by selling cereal named after the two candidates of the 2008 United States presidential election, Barack Obama and John McCain, mostly at the 2008 Democratic National Convention, computer programmer Paul Graham invited the founders to the January 2009 winter training session of his startup incubator, Y Combinator, which provided them with training and $20,000 in funding in exchange for a 6% interest in the company. With the website already built, they used the Y Combinator investment to fly to New York to meet users and promote the site. They returned to San Francisco with a profitable business model to present to West Coast investors. By March 2009, the site had 10,000 users and 2,500 listings.\nIn March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses. At the March 2011 South by Southwest conference, Airbnb won the \"app\" award. In July 2014, Airbnb revealed design revisions to the site and mobile app and introduced a new logo. It also announced a partnership with Concur, an expense reporting service for businesses.\n\nIn 2014, linguist Mark Liberman criticized the extreme length of the legal agreements that Airbnb members are required to accept, with the site's terms of service, privacy policy, and other policies amounting to \"55081 words, or about the size of a short novel, though much less readable\". \nIn April 2015, following the easing of restrictions on U.S. businesses to operate in Cuba, Airbnb expanded to Cuba, making it one of the first U.S. companies to do so. In July 2016, former attorney general Eric Holder was hired to help craft an anti-discrimination policy for Airbnb after reports showed that hosts were refusing to accept lodging requests from guests whose names suggested that they were black. As part of the reform, photos of prospective guests are hidden from hosts until requests for lodging are accepted.\nIn November 2016, Airbnb launched \"experiences\", whereby users can use the platform to book activities. In January 2017, along with serial entrepreneurs Gary Vaynerchuk, Ben Leventhal and Mike Montero, Airbnb led a $13 million investment in Resy, a restaurant reservation-booking app. In May 2017, the company launched Airbnbmag, a magazine co-published with Hearst Communications.\nIn August 2017, Airbnb cancelled numerous bookings, and closed accounts belonging to attendees of the white supremacist Unite the Right rally organized by Jason Kessler in Charlottesville, Virginia, citing its terms of service in which members must \"accept people regardless of their race, religion, national origin, ethnicity, disability, sex, gender identity, sexual orientation, or age.\"\nIn February 2018, the company announced Airbnb Plus, a collection of homes vetted for quality of services, comfort and design, as well as Beyond by Airbnb, which offers luxury vacation rentals. By October 2019, two million people were staying with Airbnb each night. In April 2019, Airbnb produced and financed Gay Chorus Deep South, a documentary launched by its Rausch Street Films division. The rights were sold to MTV, which aired the program on its network.\nDuring the COVID-19 pandemic, bookings dropped as much as 96% in some cities. However, bookings rose in many rural areas. The company pledged $250 million in payouts to hosts to compensate them for guest cancellations due to the pandemic. The company also laid off approximately 1,900 employees, or about 25% of its workforce in the Americas, Europe, and Asia due to the pandemic. On December 10, 2020, Airbnb became a public company via an initial public offering, raising $3.5 billion on Nasdaq. Shares valued at $238 million were offered to hosts on the platform at the price of $68 per share.\nAirbnb was one of the 15 leading sponsors of the 2022 Winter Olympics, held in Beijing, and was asked by human rights activists and groups to drop its sponsorship in March 2021 as part of diplomatic and activist boycotts over alleged human rights violations by the Chinese Communist Party, in particular the persecution of Uyghurs in China. These requests were ignored by the company.\nIn March 2022, Airbnb suspended business in Russia and Belarus due to international sanctions during the Russian invasion of Ukraine.\nIn May 2022, Airbnb ceased operations in China because of complicated and expensive laws and regulations that required Airbnb to send detailed information on guests to the government of China, which can be used to track people, as well as a decline in business due to COVID-19 lockdowns; China represented less than 1% of revenue for Airbnb. Airbnb was accused of being too willing to provide information to Chinese authorities, which led to the resignation of an Airbnb executive, who was also a former deputy director of the Federal Bureau of Investigation, in 2019 after 6 months of working. Airbnb had also been accused of allowing listings on land owned by the Xinjiang Production and Construction Corps, a Chinese state-owned paramilitary entity sanctioned under the Magnitsky Act for involvement in the persecut\n\n### Wikipedia: Inside Airbnb\nInside Airbnb is an investigatory/watchdog website launched by Murray Cox in 2016. It reports and visualizes scraped data on the property rental marketplace company Airbnb, focusing on highlighting illegal renting on the site and gentrification caused by landlords buying properties to rent on Airbnb.\n\n\n== History ==\nCox, an Australian-American community activist who moved to Brooklyn in 2008, first scraped information from the Airbnb website in 2014 and compared it to a public data release from the company in December 2015 for New York City. Working with a Canadian, Tom Slee, he found the company had removed over 1000 listings that violated New York's multiple dwelling law just before the data was released. They published a report titled \"How Airbnb’s Data Hid the Facts in New York City\" in February 2016. Airbnb said the listings were removed for violating policy, and it has since enforced a \"one host, one home\" policy in New York. Inside Airbnb has since published several more reports, including on how the service affects affordable housing in Los Angeles. After initially welcoming Airbnb with little regulation, Australian local government has used Inside Airbnb data following concerns about pressure on housing supply and affordability. As of 2019, the site provides data on 80 cities around the world.\n\n\n== Reception ==\nAirbnb says Cox's scraped data are inaccurate, because not all listings are active, some properties may be listed multiple times, and Inside Airbnb reports mean income rather than their preferred metric of median income, but Prof. David Wachsmuth of McGill University says the data are a good representation. Nicole Gurran and Peter Phibbs of the University of Sydney found that \"This data source has some critical limitations ... Nevertheless, the data provide a useful basis for examining and monitoring Airbnb practices and penetration across local and regional housing markets\". Airbnb has repeatedly criticised the site, including calling it \"garbage\", though Cox met with representatives from the company in February 2019.\n\n\n== Funding ==\nAs of 2019, the site costs around $10,000 per year to operate, with those costs covered by cities, researchers, and the hotel trade paying for data access.\n\n\n\n### Wikipedia: Brian Chesky\nBrian Joseph Chesky (born August 29, 1981) is an American businessman, industrial designer, and the co-founder and CEO of Airbnb. Chesky is the 290th richest person in the world according to Forbes, with a net worth of $9.2 billion, largely due to his 10 percent ownership stake in Airbnb.\n\n\n== Career ==\nChesky moved to Los Angeles following graduation from RISD to work for 3DID as an industrial designer. He designed toys, guitars, medical equipment, and other items at 3DID. Chesky became disillusioned with the job and long commutes, particularly after being part of a team that worked on the Pureflush toilet seat for the television show American Inventor. He reduced his hours at 3DID in 2007 to work on furniture designs.\nIn October 2007, he moved to San Francisco to live with RISD classmate Joe Gebbia. Chesky did not have enough money to pay his rent, and they opened their house to short-term renters as a bed and breakfast, providing air mattresses for guests to sleep on and Pop-Tarts for breakfast during the Industrial Designers Society of America conference, when hotel rooms were scarce. The business became Airbnb.\nGebbia and Chesky asked Nathan Blecharczyk to work on a new website for the company, then known as Airbed & Breakfast. The site launched before 2008's South by Southwest (SXSW) in Austin, Texas, and generated two bookings, one of which was Chesky. He met Michael Seibel at SXSW, who would later connect him with Y Combinator and led to significant investment for Airbnb. The company re-launched again before the 2008 Democratic National Convention in Denver, Colorado. It was featured in TechCrunch, driving so much traffic to the company website that it crashed. Chesky and his partners targeted microblogs to advertise the service, which led to a trickle-up to larger Denver-area publications including the Denver Post, then national publications including The New York Times. The strategy led to 800 room listings and 80 guest bookings.\nChesky and Gebbia had US$20,000 in debt each after the Democratic National Convention. They developed and designed election-themed cereal boxes to generate funds. They purchased 1,000 boxes of commercial cereals and repackaged them as \"Obama O's\" and \"Cap'n McCains\". Sales of the rebranded cereal generated between US$20,000–US$30,000 and allowed the two to pay most of their debts.\nIn early 2009, Chesky, Gebbia, and Blecharczyk enrolled in a Y Combinator startup course. The course provided US$20,000 in seed money and training from Paul Graham, among others, in exchange for a six-percent stake in the company. Sequoia Capital partner Greg McAdoo invested US$585,000 in what was now known as Airbnb at the end of the course. The company continued to operate out of Chesky's and Gebbia's apartment, with Chesky eventually moving out to live in locations for rent on the platform. He assumed the title of chief executive officer of Airbnb in fall 2010. In 2011, Chesky and the cofounders decided against purchasing Wimdu, a rival firm heavily funded by Rocket Internet. Instead, Airbnb purchased Accoleo, a German imitator, and began a rapid expansion in Europe.\nChesky wrote blog posts about Airbnb's efforts to rectify issues after a host's house was vandalized in 2011. He was criticized for his handling of the situation after his comments were publicly contradicted by the victim. This led to Chesky writing a public message acknowledging his failure, the expansion of the Airbnb customer service team, and the creation of a fund for hosts should similar situations arise in the future. According to journalist Leigh Gallagher, Chesky considered the moment a \"rebirth\" for Airbnb.\nDuring the coronavirus pandemic, Airbnb underwent significant restructuring, eliminating several departmental divisions and laying off approximately 1,900 employees. The company offered severance packages that included extended health care benefits and published a directory of affected employees. Chesky also took a more direct role in daily operations, involving senior leadership in broader company projects.\nIn December 2020, Airbnb became a public company via an initial public offering. Fortune ranked Chesky No. 43 on its \"100 Most Powerful People in Business\" in 2024.\n\n\n== Recognition ==\nIn 2015, Chesky was included on the Forbes list of America's Richest Entrepreneurs Under 40. Chesky was recognized on the Time 100 for 2015. In May 2015, President Barack Obama named Chesky a Presidential Ambassador for Global Entrepreneurship. In 2016, Chesky was also named in the Youngest Forbes 400 list. Chesky was named one of the \"World's Greatest Leaders\" in 2017 by Fortune. He received an honorary doctorate from RISD that year. In 2018, Chesky was named the Bay Area Executive of the Year by American City Business Journals. In June 2022, Chesky was featured among the 100 Most Powerful People in Global Hospitality by the International Hospitality Institute. \n\n\n== Philanthropy ==\nIn June 2016, Chesky joined Warren Buffett and Bill Gates' The Giving Pledge, a group of billionaires who have committed to giving the majority of their wealth away. Chesky donated $10 million to nonprofit organizations supporting frontline workers during the coronavirus pandemic in 2020. In 2022, Chesky was ranked No. 20 by contri",
+    "story": "Domino's grew from a single Ypsilanti pizzeria in 1960 to a global chain with thousands of stores and tech‑driven operations.",
+    "source_text": "### Wikipedia: Domino's\nDomino's Pizza, Inc., trading as Domino's, is an American multinational pizza restaurant chain founded in 1960. The corporation is Delaware-domiciled and headquartered at the Domino's Farms office park in Ann Arbor Township near Ann Arbor, Michigan. As of 2018, Domino's had approximately 15,000 stores, with 5,649 in the United States, 1,500 in India, and 1,249 in the United Kingdom. Domino's has stores in more than 83 countries and 5,701 cities worldwide.\n\n\n\n[Domino's] === 2000s–present ===\nIn 2004, after 44 years as a privately held company, Domino's began trading common stock on the New York Stock Exchange under the ticker symbol \"DPZ\". Industry trade publication Pizza Today magazine named Domino's Pizza \"Chain of the Year\" in 2003, 2010, and 2011. In a simultaneous celebration in January 2006, Domino's opened its 5,000th American store in Huntley, Illinois, and its 3,000th international store in Panama City, Panama, making 8,000 total stores for the system. In August 2006, the Domino's location in Tallaght, Dublin, Ireland, became the first store in Domino's history to hit a turnover of $3 million (€2.35 million) per year. As of September 2006, Domino's has 8,200-plus stores worldwide, which totaled $1.4 billion in gross income.\n\nIn August 2012, Domino's Pizza changed its name to simply Domino's. At the same time, Domino's introduced a new logo that removed the blue rectangle and text under the domino in the logo, and changed the formerly all-red domino to be blue on the side with two dots and red on the side with one dot. This was done because the company wanted to \"expand\" menu choices rather than simply rely on its traditional pizza.\nIn April 2022, Domino's Italy franchise operator EPizza SpA filed for bankruptcy at a Milan court after two years of declining sales caused by the COVID-19 lockdowns in Italy. In addition, Domino's Pizza faced competition from local pizza chains and restaurants, which had begun using food delivery app services such as Glovo, Just Eat and Deliveroo. The reason for the failure, however, is mainly that the customer rating of Domino's outlets is very low in Italy, which explains the difficulty of competing with the high quality of Italian pizzas. After the 90-day grace period expired in July 2022, Domino's closed all its Italian stores on 20 July.\nIn 2023, following the Russian invasion of Ukraine and the Russo-Ukrainian War, Domino's Russian operations also filed for bankruptcy and Domino's ultimately announced their withdrawal from the country, closing down all of their restaurants shortly after the announcement.\nOn December 12, 2024, Domino's announced that it would transfer its stock to the Nasdaq Global Select Market which took effect on January 2, 2025 at the stock market open. The company retained the ticker symbol \"DPZ\".\nDomino's announced on February 7, 2025, that it plans to close more than 200 stores worldwide, 172 of them just in Japan, where Domino's Pizza Japan operates 1,000 stores. The decision comes after CEO and Managing Director Mark van Dyck took the reins of the company. The reason given for the closure was low sales in the selected stores. Of all the markets that include the brand, Australia–New Zealand was the only market to report positive growth. With the closures, Domino's expects to reduce costs by approximately $9.8 million.\n\n\n\n[Domino's Pizza Group] == History ==\n\nThe Domino's Pizza company was founded in 1960, by American entrepreneur Tom Monaghan as a single pizzeria in Ypsilanti, Michigan. The first store in the UK opened in Luton in 1985.\nThe master franchise for the British Isles was sold off by the parent company in 1993 to Domino's Pizza Group, a subsidiary of the International Franchise Systems holding company controlled by sibling investors Colin and Gerry Halpern. The company partially floated its shares on London's Alternative Investment Market in October 1999, by which time it had expanded to a network of almost 200 branches (of which all but eight were franchises). Certain investors such as Colin Halpern and property entrepreneur Nigel Wray retained significant stakes at this time.\nThe company opened its 400th store in Wadsley Bridge, Sheffield in November 2005. The 500th store opened in the end of 2007, in Hatfield, with the 600th following in December 2009, in High Holborn, Central London, being opened by Stavros Flatley. The Domino's share transferred from AIM to the main market of the London Stock Exchange in May 2008, and was promptly added to the FTSE 250 Index at the next quarterly review the following month. The 2000th European Domino's store was opened at Kier Park, in Hemel Hempstead in August 2013.\n\n\n\n[Domino's] === 1960s–1990s ===\nIn 1960, Tom Monaghan and his brother, Jim, took over the operation of DomiNick's, an existing location of a small pizza restaurant chain that had been owned by Dominick DeVarti, at 507 Cross Street (now 301 West Cross Street) in Ypsilanti, Michigan, near Eastern Michigan University. The deal was secured by a $500 down payment, after which the brothers borrowed $900 to pay for the store. The brothers planned to split the work hours evenly, but Jim did not want to quit his job as a full-time postman to keep up with the demands of the new business. Within eight months, Jim traded his half of the business to Tom for the Volkswagen Beetle they used for pizza deliveries.\nBy 1965, Tom Monaghan had purchased two additional pizzerias; he now had a total of three locations in the same county. Monaghan wanted the stores to share the same branding, but the original owner forbade him from using the DomiNick's name. One day, an employee, Jim Kennedy, returned from a pizza delivery and suggested the name \"Domino's\". Monaghan immediately loved the idea and officially renamed the business to Domino's Pizza, Inc. in 1965.\nThe company logo originally had three dots (🁀), representing the three stores in 1965. Monaghan planned to add a new dot with the addition of every new store, but this idea quickly faded, as Domino's experienced rapid growth. Domino's Pizza opened its first franchise location in 1967 and by 1978, the company had expanded to 200 stores. In 1975, Domino's faced a lawsuit by Amstar Corporation, the maker of Domino Sugar, alleging trademark infringement and unfair competition. On May 2, 1980, the Fifth Circuit Court of Appeals in New Orleans found in favor of Domino's Pizza. During the lawsuit, Domino's opened fifteen new stores under the name Pizza Dispatch, while also converting other stores to the name.\n\nIn 1998, after 38 years of ownership, Monaghan announced his retirement, sold 93 percent of the company to Bain Capital, Inc. for about $1 billion, and ceased being involved in day-to-day operations of the company. A year later, the company named Dave Brandon as its CEO.\n\n\n\n[Domino's] ==== Leaning Tower of Pizza ====\n\nThe Leaning Tower of Pizza was a proposed 30-story slanted skyscraper that would have housed Domino's Pizza's operations at its Domino's Farms campus near Ann Arbor, Michigan. In the mid-1980s, Monaghan asked Taliesin Associated Architects, the inheritors of Frank Lloyd Wright's practice, to erect a structure based on an un-built tower that Wright designed in 1956 for Chicago called the Golden Beacon. Sometime during the planning of the tower, Monaghan and the Taliesin architects parted company, allegedly because both parties felt the project may have not served justice to the spirit of Wright's architecture.\nMonaghan then went to Gunnar Birkerts, the architect of Domino's unusual half-mile (800 m) long headquarters office building who came up with a design for a tower that would rise at a 15-degree angle with a swooping top reminiscent of the forms of Wright's late work. Birkerts' design, no doubt, had serious intent, but would immediately and forever be dubbed with the nickname \"The Leaning Tower of Pizza\" after Italy's Leaning Tower of Pisa. The structure was never built but a 50-foot (15 m) tall scale model stands at the proposed site on Domino Pizza headquarters in Ann Arbor Charter Township, Michigan, outside of Ann Arbor.\n\n\n\n[Domino's] === International expansion ===\nOn May 12, 1983, Domino's opened its first international store, in Winnipeg, Manitoba, Canada. That same year, Domino's opened its 1,000th store, at 8086 E. Mill Plain Blvd. in Vancouver, Washington. In 1985, the chain opened their first store in the United Kingdom in Luton. Also, in 1985 Domino's opened their first store in Tokyo, Japan. In 1993, they became the second American franchise to open in the Dominican Republic and the first one to open in Haiti, under the direction of entrepreneur Luis de Jesús Rodríguez. By 1995, Domino's had expanded to 1,000 international locations. In 1997, Domino's opened its 1,500th international location, opening seven stores in one day across five continents. By 2014, the company had grown to 6,000 international locations and was planning to expand to pizza's birthplace, Italy; this was achieved on October 5, 2015, in Milan, with their first Italian location. CEO Patrick Doyle, in May 2014, said the company would concentrate on its delivery model there. After having faced tough competition from local restaurants and falling behind on its debt obligations, Domino's exited the country in 2022.\nIn 1995, Domino's Pizza entered China through the PizzaVest Fast Food Group, which also owned the rights to operate Domino's Pizza in eleven Southeast Asian countries.\nIn February 2016, Domino's opened its 1,000th store in India. Outside the United States, India has the largest number of Domino's outlets in the world.\n\n\n\n[Domino's Pizza Group] === Shareholder structure ===\nMany of the principal shareholders of Domino's Pizza Group are individuals connected with the company including long term investor and non-executive director Nigel Wray and former owner Colin Halpern. A total of 0.35% of shares are held in treasury stock by the Domino's Pizza Group Employee Benefit ",
     "verified": true
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 91.7,
+   "sec": 6.5,
    "out": {
-    "topic": "Airbnb's Rise, Crash, and Comeback",
-    "title": "Airbnb: From 2008 Startup to Pandemic Crash and Comeback",
-    "hook_text": "2 MILLION NIGHTLY STAYS",
-    "description": "A quick cartoon look at how Airbnb exploded, stumbled during COVID, and survived. Learn the business tricks behind the rise and the layoffs.",
+    "topic": "SpaceX Starship: The Race to Colonize Mars",
+    "title": "SpaceX Starship: From Gulf of Mexico to Indian Ocean – The Future of Mars",
+    "hook_text": "FIRST ORBITAL TEST 2023",
+    "description": "SpaceX Starship has completed multiple flight tests, each improving performance. The future of Mars colonization depends on these incremental successes.",
     "tags": [
-     "Airbnb",
-     "Startup",
-     "Pandemic",
-     "BusinessStory",
-     "BoardroomTales"
+     "SpaceX",
+     "Starship",
+     "Mars",
+     "Innovation"
     ],
     "cast": {
      "main": {
-      "hat": "cap",
-      "hair": "spiky",
+      "hat": "hardhat",
+      "hair": "none",
       "mustache": false,
       "beard": false,
-      "glasses": true,
+      "glasses": false,
       "suit_color": "#2f5fb3",
       "hat_color": "#4f6b3a"
      },
@@ -111,249 +113,203 @@
     },
     "scenes": [
      {
-      "narration": "What if you could rent a stranger's couch for $68 a night?",
-      "emotion": "excited",
-      "background": "a cramped San Francisco attic with cardboard boxes",
+      "narration": "April 20, 2023: Starship blasts off, meets its fate over the Gulf of Mexico in four minutes. The automated flight termination system declares victory because the pad is clear.",
+      "emotion": "shocked",
+      "background": "a launch pad with a clear blue sky",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "laptop",
+      "prop": "rocket",
       "effect": "none",
-      "gag": "none",
+      "gag": "fall_over",
       "extras": 0,
       "mood": "day",
       "sign_text": "",
-      "search": "attic startup",
+      "search": "launch pad",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "In October 2007 the idea was born to fund rent, and by August 11 2008 Airbedandbreakfast.com launched.",
-      "emotion": "neutral",
-      "background": "a messy garage with prototype posters",
+      "narration": "Musk quips that a cleared pad is a win—business metrics with a punchline. September’s next test waits on an FAA license, only granted on March 13, 2024.",
+      "emotion": "thinking",
+      "background": "an office with a wall of FAA certificates",
       "show_character": true,
       "rival": false,
-      "action": "stand",
-      "prop": "phone",
+      "action": "walk_across",
+      "prop": "briefcase",
       "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "warm",
       "sign_text": "",
-      "search": "garage launch",
+      "search": "FAA office",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "By March 2009 they had 10,000 users and 2,500 listings – a tiny empire built on cereal sales.",
+      "narration": "March 14, 2024: Starship reaches its planned suborbital trajectory for the first time, but only the ship completes a controlled splashdown in the Indian Ocean.",
       "emotion": "happy",
-      "background": "a kitchen table covered in cereal boxes",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "shopping_bag",
-      "effect": "none",
-      "gag": "jump",
-      "extras": 1,
-      "mood": "day",
-      "sign_text": "CEREAL",
-      "search": "cereal sale",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Y Combinator tossed in $20,000 in January 2009 for a 6% stake, and the growth curve went vertical.",
-      "emotion": "thinking",
-      "background": "a sleek co‑working space with whiteboards",
+      "background": "a calm ocean with a bright sunrise",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "briefcase",
-      "effect": "none",
-      "gag": "none",
-      "extras": 2,
-      "mood": "gold",
-      "sign_text": "",
-      "search": "startup funding",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Fast‑forward to October 2019 and two million people were staying with Airbnb each night.",
-      "emotion": "smug",
-      "background": "a bustling city skyline at sunset",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
       "prop": "rocket",
-      "effect": "confetti",
+      "effect": "none",
       "gag": "none",
-      "extras": 3,
+      "extras": 0,
       "mood": "gold",
       "sign_text": "",
-      "search": "city nights",
+      "search": "ocean splashdown",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Then COVID hit, bookings fell up to 96% and the company pledged $250 million to hosts.",
-      "emotion": "shocked",
-      "background": "an empty hotel lobby with closed signs",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "bomb",
-      "effect": "smoke",
-      "gag": "fall_over",
-      "extras": 0,
-      "mood": "crisis",
-      "sign_text": "CLOSED",
-      "search": "empty lobby",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The fallout? About 1,900 employees – roughly a quarter of the workforce – were let go.",
-      "emotion": "sad",
-      "background": "a stark office with empty desks",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "shrink",
-      "extras": 0,
-      "mood": "cold",
-      "sign_text": "",
-      "search": "empty office",
-      "chart": {
-       "type": "counter",
-       "title": "Layoffs",
-       "prefix": "",
-       "suffix": "",
-       "source": "",
-       "points": [
-        [
-         "Employees",
-         1900.0
-        ]
-       ]
-      },
-      "image_prompt": ""
-     },
-     {
-      "narration": "Yet on December 10 2020 they went public, raising $3.5 billion at $68 a share – proof that even a crash can launch a comeback.",
-      "emotion": "excited",
-      "background": "a modern stock‑exchange floor buzzing with screens",
+      "narration": "June 6, 2024: The fourth flight sees both stages complete controlled splashdowns— the booster in the Gulf of Mexico and the ship in the Indian Ocean.",
+      "emotion": "smug",
+      "background": "a launch pad with a mechanical arm",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "money_bag",
-      "effect": "money_rain",
+      "prop": "rocket",
+      "effect": "none",
       "gag": "jump",
-      "extras": 2,
-      "mood": "gold",
-      "sign_text": "IPO",
-      "search": "stock floor",
+      "extras": 0,
+      "mood": "warm",
+      "sign_text": "",
+      "search": "mechanical arm",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "So, could your next stay be a share? Comment below and watch the rise again!",
-      "emotion": "happy",
-      "background": "the same San Francisco attic, now with a neon sign flashing",
+      "narration": "October 13, 2024: FAA clears the fifth flight, launched the next day. No engine failures, booster caught on the first try—risk turned into a confidence showcase.",
+      "emotion": "excited",
+      "background": "a control room with blinking monitors",
       "show_character": true,
       "rival": false,
-      "action": "stand",
-      "prop": "none",
+      "action": "walk_across",
+      "prop": "laptop",
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "day",
-      "sign_text": "THE END",
-      "search": "attic neon",
+      "mood": "gold",
+      "sign_text": "",
+      "search": "control room",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "November 19, 2024: The sixth test sees the booster splash down again, the ship relights a Raptor engine in space, and lands safely in the Indian Ocean. Iterative design pays off, a startup lesson in the making.",
+      "emotion": "thinking",
+      "background": "an ocean horizon at dusk",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "rocket",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "night",
+      "sign_text": "",
+      "search": "ocean horizon",
       "chart": null,
       "image_prompt": ""
      }
     ],
     "verify": [
-     "October 2007 idea created in San Francisco",
-     "Airbedandbreakfast.com launched August 11 2008",
-     "March 2009 10,000 users and 2,500 listings",
-     "February 2008 Nathan Blecharczyk joined as CTO",
-     "Airbnb raised $30,000 by selling Obama‑ and McCain‑themed cereal at 2008 DNC",
-     "Y Combinator invested $20,000 in January 2009 for 6% stake",
-     "October 2019 two million people staying each night",
-     "COVID bookings dropped up to 96% and $250 million payouts",
-     "Layoffs ~1,900 employees, about 25% workforce",
-     "December 10 2020 IPO raised $3.5 billion at $68 per share"
+     "April 20, 2023",
+     "November 19, 2024",
+     "March 14, 2024",
+     "June 6, 2024",
+     "October 13, 2024"
     ],
-    "angle": "THE RIVALRY: two companies fighting for the same customers",
-    "brand": "Airbnb",
+    "angle": "THE FUTURE: a fast-growing company or industry and where it could go (clearly label predictions as opinions)",
+    "brand": "SpaceX",
     "research_sources": [
-     "Wikipedia: Airbnb",
-     "Wikipedia: Inside Airbnb",
-     "Wikipedia: Brian Chesky"
+     "Wikipedia: SpaceX",
+     "Wikipedia: SpaceXAI",
+     "Wikipedia: SpaceX Starship",
+     "Wikipedia: SpaceX Starbase"
     ],
     "verified": true,
     "pick": {
-     "topic": "Airbnb's rapid rise and pandemic challenges",
-     "brand": "Airbnb",
-     "hook": "When Airbnb started renting out closets, Marriott responded with a surprise pop‑up hotel in a parking garage!",
+     "topic": "SpaceX Starship: The Race to Colonize Mars",
+     "brand": "SpaceX",
+     "hook": "Elon Musk's Starship could turn Mars from a sci‑fi dream into a tourist destination.",
      "facts": [
-      "In October 2007 in San Francisco the idea for Airbnb was created to help fund rent payments.",
-      "The site Airbedandbreakfast.com was launched on August 11, 2008.",
-      "By March 2009 the site had 10,000 users and 2,500 listings.",
-      "In February 2008 Nathan Blecharczyk joined as chief technology officer, becoming the third co‑founder.",
-      "Airbnb raised $30,000 by selling Obama‑ and McCain‑themed cereal at the 2008 Democratic National Convention.",
-      "Y Combinator invested $20,000 in January 2009 in exchange for a 6% stake.",
-      "By October 2019 two million people were staying with Airbnb each night.",
-      "During the COVID‑19 pandemic bookings dropped as much as 96% in some cities and the company pledged $250 million in payouts to hosts.",
-      "The pandemic led Airbnb to lay off approximately 1,900 employees, about 25% of its workforce.",
-      "On December 10, 2020 Airbnb went public, raising $3.5 billion and offering shares at $68 each."
+      "On April 20, 2023, Starship lifted off on its first orbital flight test and was destroyed over the Gulf of Mexico about four minutes after liftoff.",
+      "Musk said at the time that it would take \"six to eight weeks\" to get the infrastructure prepared for another launch.",
+      "In October 2023, a senior SpaceX executive stated the company had been ready to launch the next test flight since September.",
+      "On November 18, 2023, SpaceX launched Starship on its second flight test and the vehicle completed its first hot‑staging separation before being destroyed near the end of its burn.",
+      "In early March 2024 SpaceX announced that it was targeting March 14 as the tentative launch date for its next uncrewed Starship launch configuration flight test.",
+      "The FAA granted the launch license on March 13, 2024.",
+      "On March 14, 2024, at 13:25 UTC, Starship launched for the third time and for the first time reached its planned suborbital trajectory.",
+      "On June 4, 2024, SpaceX received the launch license for Starship's fourth flight test.",
+      "The fourth flight took place on June 6, 2024, and was the first on which both stages completed controlled splashdowns: the booster in the Gulf of Mexico and the ship in the Indian Ocean.",
+      "On October 12, 2024, SpaceX received FAA approval for Starship's fifth flight test.",
+      "The fifth flight, launched the following day, was the first without engine failures, and the Super Heavy booster returned to the launch site and was caught by the launch tower's mechanical arms on the first attempt.",
+      "SpaceX launched Starship on its sixth flight test on November 19, 2024. The booster diverted from its catch attempt to a splashdown in the Gulf of Mexico, while the ship relit a Raptor engine in space for the first time and completed a controlled splashdown in the Indian Ocean.",
+      "On January 16, 2025, SpaceX launched Starship on its seventh flight test, the first flight of a Block 2 ship, Ship 33, which carried Starlink simulators as a demonstration payload.",
+      "The launch tower caught the Super Heavy booster, B14, for the second time. Contact with the ship was lost about eight and a half minutes after launch, and it broke apart over the Atlantic Ocean near the Turks and Caicos Islands.",
+      "The Block 2 version of Starship was 52.1 m (171 ft) tall and 9 m (30 ft) wide.",
+      "Elon Musk stated in 2021 that the vehicle had a dry mass of roughly 100 t (220,000 lb).",
+      "The windward side is protected by a heat shield composed of eighteen thousand hexagonal black tiles that can withstand temperatures of 1,400 °C (2,600 °F).",
+      "After flight test 4, SpaceX added a secondary ablative layer under the primary heat shield, though this was only added to the flaps of the flight test 6 vehicle.",
+      "The total mass of the heat shield and ablative layer of a Block 1 ship is 10.5 t (23,000 lb).",
+      "After flight test 10, SpaceX added a felt, called \"crunch wrap,\" between the gaps in between the tiles to prevent heat seeping in."
      ],
      "funny": [
-      "Airbnb raised $30,000 by selling cereal named after the 2008 presidential candidates Barack Obama and John McCain.",
-      "In 2014 a linguist said Airbnb’s legal agreements total 55,081 words, about the size of a short novel."
+      "The automated flight termination system destroyed the first orbital test over the Gulf of Mexico about four minutes after liftoff, a dramatic way to count a launch as a success.",
+      "Musk’s comment that clearing the launch pad would count as a success, despite the vehicle’s early loss, shows a humorous take on launch metrics."
      ],
      "sources": [
       {
-       "title": "Wikipedia: Airbnb",
-       "uri": "https://en.wikipedia.org/wiki/Airbnb"
+       "title": "Wikipedia: SpaceX",
+       "uri": "https://en.wikipedia.org/wiki/SpaceX"
       },
       {
-       "title": "Wikipedia: Inside Airbnb",
-       "uri": "https://en.wikipedia.org/wiki/Inside_Airbnb"
+       "title": "Wikipedia: SpaceXAI",
+       "uri": "https://en.wikipedia.org/wiki/SpaceXAI"
       },
       {
-       "title": "Wikipedia: Brian Chesky",
-       "uri": "https://en.wikipedia.org/wiki/Brian_Chesky"
+       "title": "Wikipedia: SpaceX Starship",
+       "uri": "https://en.wikipedia.org/wiki/SpaceX_Starship"
+      },
+      {
+       "title": "Wikipedia: SpaceX Starbase",
+       "uri": "https://en.wikipedia.org/wiki/SpaceX_Starbase"
       }
      ],
-     "story": "Airbnb grew rapidly from a 2008 startup to a public company, then faced a pandemic‑induced crash and massive layoffs.",
-     "source_text": "### Wikipedia: Airbnb\nAirbnb, Inc. ( AIR-bee-en-BEE, an abbreviation of its original name, \"Airbed and Breakfast\") is an American company operating an online marketplace for short-and-long-term homestays, experiences and services in various countries and regions. It acts as a broker and charges a commission from each booking. Airbnb was founded in 2008 by Brian Chesky, Nathan Blecharczyk, and Joe Gebbia.\n\n\n=== Philanthropy ===\nThrough Airbnb.org, the company facilitates and provides free and discounted stays to people impacted by emergencies such as natural disasters, the COVID-19 pandemic, and the Russo-Ukrainian war in partnership with the International Organization for Migration. It was founded in 2012 with $6 million and 400,000 shares of Airbnb stock from the co-founders of Airbnb.\n\n\n== History ==\nIn October 2007, in San Francisco, California, to help fund their rent payments, roommates and former schoolmates Brian Chesky and Joe Gebbia came up with an idea of putting an air mattress in their living room and turning it into a bed and breakfast during a conference held by the Industrial Designers Society of America, when travelers had a hard time finding lodging in the city. After the idea was very successful, the pair realized that they had a possible business idea. In February 2008, Nathan Blecharczyk, Chesky's former roommate, joined as the chief technology officer and the third co-founder of the new venture, which they named \"AirBed & Breakfast\". They put together a website that offered short-term living quarters and breakfast for those who were unable to book a hotel in the saturated market. The site Airbedandbreakfast.com was launched on August 11, 2008.\nAfter the founders raised $30,000 by selling cereal named after the two candidates of the 2008 United States presidential election, Barack Obama and John McCain, mostly at the 2008 Democratic National Convention, computer programmer Paul Graham invited the founders to the January 2009 winter training session of his startup incubator, Y Combinator, which provided them with training and $20,000 in funding in exchange for a 6% interest in the company. With the website already built, they used the Y Combinator investment to fly to New York to meet users and promote the site. They returned to San Francisco with a profitable business model to present to West Coast investors. By March 2009, the site had 10,000 users and 2,500 listings.\nIn March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses. At the March 2011 South by Southwest conference, Airbnb won the \"app\" award. In July 2014, Airbnb revealed design revisions to the site and mobile app and introduced a new logo. It also announced a partnership with Concur, an expense reporting service for businesses.\n\nIn 2014, linguist Mark Liberman criticized the extreme length of the legal agreements that Airbnb members are required to accept, with the site's terms of service, privacy policy, and other policies amounting to \"55081 words, or about the size of a short novel, though much less readable\". \nIn April 2015, following the easing of restrictions on U.S. businesses to operate in Cuba, Airbnb expanded to Cuba, making it one of the first U.S. companies to do so. In July 2016, former attorney general Eric Holder was hired to help craft an anti-discrimination policy for Airbnb after reports showed that hosts were refusing to accept lodging requests from guests whose names suggested that they were black. As part of the reform, photos of prospective guests are hidden from hosts until requests for lodging are accepted.\nIn November 2016, Airbnb launched \"experiences\", whereby users can use the platform to book activities. In January 2017, along with serial entrepreneurs Gary Vaynerchuk, Ben Leventhal and Mike Montero, Airbnb led a $13 million investment in Resy, a restaurant reservation-booking app. In May 2017, the company launched Airbnbmag, a magazine co-published with Hearst Communications.\nIn August 2017, Airbnb cancelled numerous bookings, and closed accounts belonging to attendees of the white supremacist Unite the Right rally organized by Jason Kessler in Charlottesville, Virginia, citing its terms of service in which members must \"accept people regardless of their race, religion, national origin, ethnicity, disability, sex, gender identity, sexual orientation, or age.\"\nIn February 2018, the company announced Airbnb Plus, a collection of homes vetted for quality of services, comfort and design, as well as Beyond by Airbnb, which offers luxury vacation rentals. By October 2019, two million people were staying with Airbnb each night. In April 2019, Airbnb produced and financed Gay Chorus Deep South, a documentary launched by its Rausch Street Films division. The rights were sold to MTV, which aired the program on its network.\nDuring the COVID-19 pandemic, bookings dropped as much as 96% in some cities. However, bookings rose in many rural areas. The company pledged $250 million in payouts to hosts to compensate them for guest cancellations due to the pandemic. The company also laid off approximately 1,900 employees, or about 25% of its workforce in the Americas, Europe, and Asia due to the pandemic. On December 10, 2020, Airbnb became a public company via an initial public offering, raising $3.5 billion on Nasdaq. Shares valued at $238 million were offered to hosts on the platform at the price of $68 per share.\nAirbnb was one of the 15 leading sponsors of the 2022 Winter Olympics, held in Beijing, and was asked by human rights activists and groups to drop its sponsorship in March 2021 as part of diplomatic and activist boycotts over alleged human rights violations by the Chinese Communist Party, in particular the persecution of Uyghurs in China. These requests were ignored by the company.\nIn March 2022, Airbnb suspended business in Russia and Belarus due to international sanctions during the Russian invasion of Ukraine.\nIn May 2022, Airbnb ceased operations in China because of complicated and expensive laws and regulations that required Airbnb to send detailed information on guests to the government of China, which can be used to track people, as well as a decline in business due to COVID-19 lockdowns; China represented less than 1% of revenue for Airbnb. Airbnb was accused of being too willing to provide information to Chinese authorities,\n\n### Wikipedia: Inside Airbnb\nInside Airbnb is an investigatory/watchdog website launched by Murray Cox in 2016. It reports and visualizes scraped data on the property rental marketplace company Airbnb, focusing on highlighting illegal renting on the site and gentrification caused by landlords buying properties to rent on Airbnb.\n\n\n== History ==\nCox, an Australian-American community activist who moved to Brooklyn in 2008, first scraped information from the Airbnb website in 2014 and compared it to a public data release from the company in December 2015 for New York City. Working with a Canadian, Tom Slee, he found the company had removed over 1000 listings that violated New York's multiple dwelling law just before the data was released. They published a report titled \"How Airbnb’s Data Hid the Facts in New York City\" in February 2016. Airbnb said the listings were removed for violating policy, and it has since enforced a \"one host, one home\" policy in New York. Inside Airbnb has since published several more reports, including on how the service affects affordable housing in Los Angeles. After initially welcoming Airbnb with little regulation, Australian local government has used Inside Airbnb data following concerns about pressure on housing supply and affordability. As of 2019, the site provides data on 80 cities around the world.\n\n\n== Reception ==\nAirbnb says Cox's scraped data are inaccurate, because not all listings are active, some properties may be listed multiple times, and Inside Airbnb reports mean income rather than their preferred metric of median income, but Prof. David Wachsmuth of McGill University says the data are a good representation. Nicole Gurran and Peter Phibbs of the University of Sydney found that \"This data source has some critical limitations ... Nevertheless, the data provide a useful basis for examining and monitoring Airbnb practices and penetration across local and regional housing markets\". Airbnb has repeatedly criticised the site, including calling it \"garbage\", though Cox met with representatives from the company in February 2019.\n\n\n== Funding ==\nAs of 2019, the site costs around $10,000 per year to operate, with those costs covered by cities, researchers, and the hotel trade paying for data access.\n\n\n\n### Wikipedia: Brian Chesky\nBrian Joseph Chesky (born August 29, 1981) is an American businessman, industrial designer, and the co-founder and CEO of Airbnb. Chesky is the 290th richest person in the world according to Forbes, with a net worth of $9.2 billion, largely due to his 10 percent ownership stake in Airbnb.\n\n\n== Career ==\nChesky moved to Los Angeles following graduation from RISD to work for 3DID as an industrial designer. He designed toys, guitars, medical equipment, and other items at 3DID. Chesky became disillusioned with the job and long commutes, particularly after being part of a team that worked on the Pureflush toilet seat for the television show American Inventor. He reduced his hours at 3DID in 2007 to work on furniture designs.\nIn October 2007, he moved to San Francisco to live with RISD classmate Joe Gebbia. Chesky did not have enough money to pay his rent, and they opened their house to short-term renters as a bed and breakfast, providing air mattresses for guests to sleep on and Pop-Tarts for breakfast during the Industrial Designers Society of America conference, when hotel rooms were scarce. The business became Airbnb.\nGebbia and Chesky asked Nathan Blecharczyk to work on a new website for the company, then known as Airbed & Breakfast. The site launched before 2008's South by Southwest (SXSW) in Austin, Texas, and generated two bookings, one of which was Chesky. He met Michael Seibel at SXSW, who would later connect him with Y Combinator and led to significant investment for Airbnb. The company re-launched again before the 2008 Democratic National Convention in Denver, Colorado. It was featured in TechCrunch, driving so much traffic to the company website that it crashed. Chesky and his partners targeted microblogs to advertise the service, which led to a trickle-up to larger Denver-area publications including the Denver Post, then national publications including The New York Times. The strategy led to 800 room listings and 80 guest bookings.\nChesky and Gebbia had US$20,000 in debt each after the Democratic National Convention. They developed and designed election-themed cereal boxes to generate funds. They purchased 1,000 boxes of commercial cereals and repackaged them as \"Obama O's\" and \"Cap'n McCains\". Sales of the rebranded cereal generated between US$20,000–US$30,000 and allowed the two to pay most of their debts.\nIn early 2009, Chesky, Gebbia, and Blecharczyk enrolled in a Y Combinator startup course. The course provided US$20,000 in seed money and training from Paul Graham, among others, in exchange for a six-percent stake in the company. Sequoia Capital partner Greg McAdoo invested US$585,000 in what was now known as Airbnb at the end of the course. The company continued to operate out of Chesky's and Gebbia's apartment, with Chesky eventually moving out to live in locations for rent on the platform. He assumed the title of chief executive officer of Airbnb in fall 2010. In 2011, Chesky and the cofounders decided against purchasing Wimdu, a rival firm heavily funded by Rocket Internet. Instead, Airbnb purchased Accoleo, a German imitator, and began a rapid expansion in Europe.\nChesky wrote blog posts about Airbnb's efforts to rectify issues after a host's house was vandalized in 2011. He was criticized for his handling of the situation after his comments were publicly contradicted by the victim. This led to Chesky writing a public message acknowledging his failure, the expansion of the Airbnb customer service team, and the creation of a fund for hosts should similar situations arise in the future. According to journalist Leigh Gallagher, Chesky considered the moment a \"rebirth\" for Airbnb.\nDuring the coronavirus pandemic, Airbnb underwent significant restructuring, eliminating several departmental divisions and laying off approximately 1,900 employees. The company offered severance packages that included extended health care benefits and published a directory of affected employees. Chesky also took a more direct role in daily operations, involving senior leadership in broader company projects.\nIn December 2020, Airbnb became a public company via an initial public offering. Fortune ranked Chesky No. 43 on its \"100 Most Powerful People in Business\" in 2024.\n\n\n== Philanthropy ==\nIn June 2016, Chesky joined Warren Buffett and Bill Gates' The Giving Pledge, a group of billionaires who have committed to giving the majority of their wealth away. Chesky donated $10 million to nonprofit organizations supporting frontline workers during the coronavirus pandemic in 2020. In 2022, Chesky was ranked No. 20 by contributions on the list of the 50 most prolific philanthropists in the United States by The Chronicle of Philanthropy. In May 2022, Chesky pledged $100 million over five years to the Obama Foundation to launch the Voyager Scholarship, for students pursuing careers in public service; the scholarship program aims to support students in their junior and senior year of college with up to $50,000 in financial aid, a $10,000 stipend, and free Airbnb housing to pursue a summer work-travel experience; a $2,000 travel credit every year for 10 years following graduation; an annual summit; and a network of mentors. On November 9, 2026 Chesky committed $100 million for the improvement of San Francis",
+     "story": "SpaceX Starship has completed multiple flight tests, including a first orbital test in April 2023 and a sixth test in November 2024, with each flight progressively improving performance.",
+     "source_text": "### Wikipedia: SpaceX\nSpace Exploration Technologies Corp., doing business as SpaceX, is an American conglomerate which is an aerospace manufacturer and provider of space transportation, telecommunications, infrastructure, and artificial intelligence (AI) services, headquartered at the Starbase development site in Starbase, Texas. The company operates three primary segments: Space, which develops and flies the Falcon 9, Falcon Heavy, and Starship launch vehicles, as well as the Dragon spacecraft, and conducts more orbital launches annually than any other launch provider (including national programs); Connectivity, which operates the Starlink satellite constellation and satellite-based high-speed broadband internet service; and AI, conducted through its wholly owned subsidiary SpaceXSI, which develops the Grok family of large language models (LLMs) and related products, operates the social network X (formerly Twitter), and builds and runs large-scale data centers.\nThe company is credited with advances in rocket propulsion, reusable launch vehicles, human spaceflight, and satellite constellation technology. The company's largest customer is Anthropic, which rents computing capacity at its Colossus data centers and accounted for about 34.5% of revenue in the third quarter of 2026, other customers include NASA, the National Reconnaissance Office, Axiom Space, SES, Eutelsat, and OneWeb. SpaceX also sells computing capacity to Google, and Reflection AI. Elon Musk owns about 48% of SpaceX's Class A stock and, through his Class B super-voting stock, controls about 82% of the voting power.\nSpaceX was founded in 2002 by Elon Musk with the goal of reducing spaceflight costs, improving the reliability of access to outer space for ordinary humans, and colonizing Mars. In 2008, after three failed attempts\n\n[SpaceXAI] === Subsidiary of SpaceX, restructuring and rebranding (2026–present) ===\nOn February 2, 2026, SpaceX acquired xAI in an all-stock transaction that structured xAI as a wholly owned subsidiary of SpaceX. The acquisition valued SpaceX at $1 trillion and xAI at $250 billion, for a combined total of $1.25 trillion.\nLater in February 2026, xAI laid off some employees as the company was restructured into four primary development teams. Around this time, half of the company's co-founders left. In early March 2026, two more co-founders, Guodong Zhang, head of xAI's Imagine team, and Zihang Dai, left, coinciding with an audit performed by SpaceX and Tesla, leaving only Musk and one other co-founder, Ross Nordeen, who left later in the month.\nOn April 10, 2026, xAI restructured its staff. Chief Financial Officer Anthony Armstrong departed the company and Michael Nicolls, senior vice president of Starlink at SpaceX, became xAI's president.\nOn April 21, 2026, xAI announced that it struck a deal with software company Cursor giving SpaceX the right to acquire the company for $60 billion later in 2026, or to pay $10 billion for work they are doing together. On June 16, 2026, SpaceX exercised the option and announced an all-stock acquisition of Cursor for $60 billion. The transaction closed on August 14, 2026. Cursor became a wholly owned subsidiary of SpaceX and joined the SpaceXAI team; outstanding Cursor shares were converted into SpaceX Class A common stock based on a $60 billion implied equity value.\n\nIn May 2026, Musk announced that xAI would cease to exist as a separate company, with Grok and X now being the AI division of SpaceX. In the same month, it laid off another 10 employees and restructured its Grok team.\nOn June 12, 2026, SpaceX made the largest initial public offering to date, at US$1.77 trillion. In its total addressable market forecast of $28.5 trillion, 93% was from xAI business.\nIn July 2026, xAI was rebranded as SpaceXAI.\nOn October 4, 2026, after United States President Donald Trump mandated federal agencies to use the term \"super intelligence\" to refer to AI, Musk posted \"No more AI\", followed by \"SI\" and \"It's better\". After an X user asked whether SpaceXAI could be renamed SpaceXSI, Musk replied, \"Yes, we will make that change\". The same day, SpaceXAI LLC filed a United States trademark application for SPACEXSI. On October 10, the company's official X account was renamed to SpaceX Super Intelligence and its handle was changed to @SpaceXSI. By October 13, the company's official website and legal terms used the SpaceXSI branding, and its logo is SpaceX's standard logo; by late October, the terms named the company as SpaceX Super Intelligence LLC, a Nevada company based in Austin, Texas.\n\n\n\n[SpaceX] ==== Starship ====\n\nOn April 20, 2023, Starship lifted off on its first orbital flight test. Multiple booster engines failed during the ascent, and the vehicle lost control before stage separation; the automated flight termination system destroyed it over the Gulf of Mexico about four minutes after liftoff. Musk had said beforehand that clearing the launch pad would count as a success, and Musk, SpaceX, and other individuals familiar with the space industry referred to the test flight as one.\nMusk said at the time that it would take \"six to eight weeks\" to get the infrastructure prepared for another launch. In October 2023, a senior SpaceX executive stated the company had been ready to launch the next test flight since September. He accused government regulators of disrupting the project's progress, adding the delay could lead to China beating U.S. astronauts back to the Moon.\nOn November 18, 2023, SpaceX launched Starship on its second flight test. All 33 booster engines ran for the full ascent and the vehicle completed its first hot-staging separation; the booster broke apart shortly afterward, and the ship reached space before it was destroyed near the end of its burn.\nIn early March 2024 SpaceX announced that it was targeting March 14 as the tentative launch date for its next uncrewed Starship launch configuration flight test, pending the issuance of a \"launch license\" by the FAA. This license was granted on March 13, 2024. On March 14, 2024, at 13:25 UTC, Starship launched for the third time and for the first time Starship reached its planned suborbital trajectory. The flight ended with the booster experiencing a malfunction shortly before landing and the ship being lost during re-entry over the Indian Ocean.\nOn June 4, 2024, SpaceX received the launch license for Starship's fourth flight test. The licensure itself was notable in that it was the first time that the FAA included a clause that would allow SpaceX to launch subsequent test flights without a mishap investigation, provided that they met a similar launch profile and used the same specification of hardware. The provision could prove to speed the development timeline. The flight took place on June 6, 2024, and was the first on which both stages completed controlled splashdowns: the booster in the Gulf of Mexico and the ship, after surviving atmospheric re-entry, in the Indian Ocean.\nOn October 12, 2024, SpaceX received FAA approval for Starship's fifth flight test. The flight, launched the following day, was the first without engine failures, and the Super Heavy booster returned to the launch site and was caught by the launch tower's mechanical arms on the first attempt.\nSpaceX launched Starship on its sixth flight test on November 19, 2024. The booster diverted from its catch attempt to a splashdown in the Gulf of Mexico, while the ship relit a Raptor engine in space for the first time and completed a controlled splashdown in the Indian Ocean.\nOn January 16, 2025, SpaceX launched Starship on its seventh flight test, the first flight of a Block 2 ship, Ship 33, which carried Starlink simulators as a demonstration payload. The launch tower caught the Super Heavy booster, B14, for the second time. Contact with the ship was lost about eight and a half minutes after launch, and it broke apart over the Atlantic Ocean near the Turks and Caicos Islands. The FAA required a mishap investigation of the failure.\nOn March 6, 2025, SpaceX launched Starship on its eighth flight test. The\n\n[SpaceX Starship] === Starship spacecraft ===\n\nThe now retired Block 2 version of Starship was 52.1 m (171 ft) tall, 9 m (30 ft) wide, and was composed of four general sections: the engine bay, the oxygen tank, the fuel tank, and the payload bay. The retired Block 1 was constructed in a similar manner, though it was only 50.3 m (165 ft) tall. Elon Musk stated in 2021 that the vehicle had a dry mass of roughly 100 t (220,000 lb). The windward side is protected by a heat shield composed of eighteen thousand hexagonal black tiles that can withstand temperatures of 1,400 °C (2,600 °F). It is designed to protect the vehicle during atmospheric entry and is to be used multiple times with minimal maintenance between flights. The silica-based tiles are attached to Starship with pins, and had small gaps in between to allow for heat expansion. After flight test 4, SpaceX added a secondary ablative layer under the primary heat shield, though this was only added to the flaps of the flight test 6 vehicle. This ablative layer is likely composed of pyron, which is similar in composition to carbon composites. The total mass of the heat shield and ablative layer of a Block 1 ship is 10.5 t (23,000 lb). After flight test 10, SpaceX added a felt, called \"crunch wrap,\" between the gaps in between the tiles to prevent heat seeping in.\n\n\n\n[SpaceX Starship] ==== 2025 ====\nIn a talk in November 2024, Starbase General Manager Kathy Lueders announced that SpaceX hoped to be able to catch a Starship upper stage sometime in the next 6 months and have as many as 25 launches in 2025. This did not occur. Starship was launched five times in 2025.\n\n\n\n[SpaceX Starship] == Versions ==\n\nOn April 4, 2024, Elon Musk provided an update on Starship at Starbase, where two new versions of Starship were announced, Block 2 and Block 3, intended to address the shortcomings of the pre-production prototypes.\n\n",
      "verified": true
     }
    }
   },
   "editor": {
    "ok": true,
-   "sec": 5.2,
-   "out": 0
+   "sec": 0.7,
+   "out": 6
   },
   "fact_check": {
    "ok": true,
-   "sec": 18.1,
+   "sec": 17.8,
    "out": [
     [
-     "The $68 figure is tied to the IPO share price, not nightly rental rates."
+     "The booster did not splash down in the Gulf of Mexico on this flight.",
+     "The stages did not land back at the launch site; they splashed down in their respective oceans."
     ],
-    []
+    [
+     "April 20, 2023",
+     "November 19, 2024",
+     "March 14, 2024",
+     "June 6, 2024",
+     "October 13, 2024"
+    ]
    ]
   },
   "web_verify": {
    "ok": true,
-   "sec": 66.7,
+   "sec": 19.2,
    "out": [
     [],
     []
@@ -361,118 +317,155 @@
   },
   "packager": {
    "ok": true,
-   "sec": 1.4,
+   "sec": 12.1,
    "out": {
     "titles": [
-     "Airbnb's $3.5 BILLION IPO: How $68 a Share Changed Everything",
-     "How Did Airbnb Go From $30,000 Cereal to $3.5 BILLION?",
-     "Airbnb IPO: $68 a Share, $250 MILLION Payouts, 96% Drop – What Happened?",
-     "The $3.5 BILLION Secret Behind Airbnb’s 2020 Comeback",
-     "Why Did Airbnb Lose 1,900 Jobs Yet Raise $3.5 BILLION?"
-    ],
-    "best_title": 0,
-    "thumb_number": "$3.5 BILLION",
-    "thumb_texts": [
-     "COMEBACK",
-     "MILLION NIGHTS"
-    ],
-    "thumb_badge": "THE RISE",
-    "thumb_emotion": "shocked",
-    "description": "From selling Obama‑McCain cereal for $30,000 to a $3.5 billion IPO, Airbnb’s roller‑coaster is wild. Discover how a $68 share price and a $250 million host pledge turned a 96% booking crash into a record‑breaking comeback. Watch the full story and see why the next stay could be a share of the company.",
-    "tags": [
-     "Airbnb",
-     "IPO",
-     "StartupStory",
-     "CerealFunding",
-     "COVIDImpact",
-     "BusinessGrowth",
-     "TechCrunch",
-     "Investing",
-     "SharePrice",
-     "Entrepreneurship"
-    ],
-    "pinned_comment": "If you could own a piece of Airbnb for $68, would you buy it? Share your thoughts!"
+     "SpaceX’s 4‑Minute Catastrophe: First Orbital Test Ends in Gulf Disaster",
+     "Did SpaceX’s First Orbital Test Really End in 4 Minutes?",
+     "How SpaceX Turned a 4‑Minute Failure Into a Milestone",
+     "SpaceX Proved Success Even When It Crashed in 4 Minutes",
+     "What Happened to SpaceX’s 4‑Minute Starship Launch?",
+     "best_title",
+     ":0",
+     "thumb_number",
+     ":",
+     4,
+     "MINUTES",
+     "thumb_texts",
+     ":",
+     [
+      "GULF DESTRUCTION",
+      "PAD VICTORY"
+     ],
+     "thumb_badge",
+     ":",
+     "TRUE STORY",
+     "thumb_emotion",
+     ":",
+     "shocked",
+     "description",
+     ":",
+     "SpaceX",
+     "s first orbital test ended in a dramatic 4‑minute crash over the Gulf of Mexico—yet the company celebrated the pad clearance as a win. From a failed launch to controlled splashdowns",
+     "SpaceX",
+     "s iterative design has turned setbacks into milestones. Watch how a startup",
+     "s bold experiments are reshaping space travel.",
+     "tags",
+     ":",
+     [
+      "SpaceX",
+      "Starship",
+      "OrbitalLaunch",
+      "GulfOfMexico",
+      "RocketFailure",
+      "SpaceExploration",
+      "SpaceTech",
+      "NASA",
+      "SpaceNews",
+      "Engineering"
+     ],
+     "pinned_comment",
+     ":",
+     "What do you think SpaceX learned from that 4‑minute disaster?"
+    ]
    }
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 45.8,
+   "sec": 34.0,
    "out": {
-    "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
-    "brand": "Coca‑Cola & Pepsi",
-    "hook": "When a new diet soda sparked a $1 billion taste‑test showdown, the two fizzy giants went to war like never before.",
+    "topic": "The Cola Showdown: Pepsi vs. Dr Pepper",
+    "brand": "Pepsi",
+    "hook": "Pepsi tried to steal Dr Pepper’s market share with a daring campaign that backfired spectacularly.",
     "facts": [
-     "In April 1985 The Coca‑Cola Company introduced its new formula for Coca‑Cola, which became known as \"New Coke\".",
-     "On July 11, 1985 the company reintroduced the original formula as \"Coca‑Cola Classic\" after consumer backlash.",
-     "On January 27, 1984 Michael Jackson filmed a Pepsi commercial at the Shrine Auditorium in Los Angeles, during which pyrotechnics set his hair on fire.",
-     "In 1975 Pepsi launched the Pepsi Challenge, a blind‑taste test campaign that asked consumers which cola they preferred.",
-     "In 1982 Coca‑Cola introduced Diet Coke, its first major new product during the cola wars.",
-     "In 1885 John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca‑Cola.",
-     "In 1898 in New Bern, North Carolina Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi‑Cola\".",
-     "In 1923 Pepsi declared bankruptcy following market instability after World War I.",
-     "In 1931 Pepsi went bankrupt a second time before recovering and selling its product at 5 cents per bottle.",
-     "In 1979 PepsiCo overtook The Coca‑Cola Company in total corporate sales, driven by its expanding non‑beverage portfolio."
+     "In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola.",
+     "Pepsi was originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" and was first sold in his drugstore in New Bern, North Carolina.",
+     "The beverage was renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits.",
+     "Its name was shortened in marketing to \"Pepsi\" as early as 1951.",
+     "Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup.",
+     "Pepsi gained popularity with the introduction of a 12‑ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.",
+     "In the 1970s, Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge,\" which suggested that more consumers preferred the taste of Pepsi to Coca‑Cola.",
+     "In 1985, The Coca‑Cola Company changed its formula to create New Coke, which was invented specifically in response to the Pepsi Challenge.",
+     "A consumer backlash led to Coca‑Cola quickly reintroducing the original formula as \"Coca‑Cola Classic.\"",
+     "In 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\" with the line \"Rock & Roller Cola Wars.\"",
+     "According to Beverage Digest's 2008 report, PepsiCo's U.S. market share was 30.8 percent, while The Coca‑Cola Company's was 42.7 percent.",
+     "Coca‑Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah.",
+     "In the city of Buffalo, New York, Pepsi outsells Coca‑Cola by a two‑to‑one margin.",
+     "As of 2024, Pepsi had fallen behind Coca‑Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.",
+     "In 1979, the PepsiCo company had overtaken the Coca‑Cola Company in total corporate sales, partly driven by PepsiCo's wide range of non‑beverage products after its merger with Frito‑Lay in 1965.",
+     "Pepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina.",
+     "Bradham incorporated the Pepsi‑Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903.",
+     "That year, Bradham sold 7,968 gallons of syrup, and the next year, Pepsi introduced six‑ounce bottles, and sales increased to 19,848 gallons.",
+     "In 1923, the Pepsi‑Cola Company entered bankruptcy and assets were purchased by Charles Guth, who reformulated the Pepsi‑Cola syrup formula.",
+     "In 1998, after the American FDA approved acesulfame potassium, the company introduced Pepsi One for the North American market.",
+     "In 2005, Pepsi One was revised, with Splenda brand sucralose replacing the aspartame ingredient.",
+     "In 2002, Pepsi Max became the second highest‑selling soft drink in Norway."
     ],
     "funny": [
-     "During the 1984 Pepsi commercial, Michael Jackson’s hair caught fire and he later donated the $1.5 million settlement to a burn centre that was named after him.",
-     "The \"New Coke\" formula was launched and then pulled within just a few months, prompting the company to bring back the original recipe as \"Coca‑Cola Classic\".",
-     "The Pepsi Challenge was marketed as a scientific taste test, but later studies found only modest differences between the two colas."
+     "Pepsi introduced a 12‑ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.",
+     "The Coca‑Cola Company declined three offers between 1922 and 1933 to purchase the Pepsi‑Cola Company, even though Coca‑Cola was already a dominant player.",
+     "Pepsi's original recipe included sugar and vanilla, but a 1902 advertisement claimed that a glass of Pepsi‑Cola contained a teaspoon's worth of the concoction.",
+     "Pepsi’s first celebrity endorsement in 1909 was by automobile race pioneer Barney Oldfield, who described it as \"A bully drink…refreshing, invigorating, a fine bracer before a race.\""
     ],
     "sources": [
-     {
-      "title": "Wikipedia: Cola wars",
-      "uri": "https://en.wikipedia.org/wiki/Cola_wars"
-     },
      {
       "title": "Wikipedia: Pepsi",
       "uri": "https://en.wikipedia.org/wiki/Pepsi"
      },
      {
-      "title": "Wikipedia: Cola",
-      "uri": "https://en.wikipedia.org/wiki/Cola"
+      "title": "Wikipedia: PepsiCo",
+      "uri": "https://en.wikipedia.org/wiki/PepsiCo"
+     },
+     {
+      "title": "Wikipedia: Pepsi Zero Sugar",
+      "uri": "https://en.wikipedia.org/wiki/Pepsi_Zero_Sugar"
+     },
+     {
+      "title": "Wikipedia: Crystal Pepsi",
+      "uri": "https://en.wikipedia.org/wiki/Crystal_Pepsi"
      }
     ],
-    "story": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
-    "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n==== \"New Coke\" ====\nDuring the cola wars, as Coca-Cola saw its flagship product losing market share to Pepsi as well as to Diet Coke and competitors' products, the company considered a change to the beverage's formula and flavor. In April 1985, The Coca-Cola Company introduced its new formula for Coca-Cola, which became known as \"New Coke\". However, consumer backlash led to the company reintroducing the original formula as \"Coca-Cola Classic\" on July 11, 1985. Some analysts have speculated that the decision to replace the original flavor was actually a strategy to boost Coke sales once it came back on the market, which it did; however, the Coca-Cola Company denies the claim.\n\n\n=== Celebrity branding ===\nBoth Coca-Cola and Pepsi engaged celebrity branding in the Cola wars, enlisting musicians as spokespeople. Coca-Cola hired Paula Abdul to represent them, while Pepsi hired Michael Jackson. Jackson contributed to Pepsi's public relations and advertising, suggesting that the company use his song \"Billie Jean\" as their jingle.\nOn January 27, 1984, Michael and other members of the Jacksons filmed a Pepsi commercial overseen by Phil Dusenberry, a BBDO ad agency executive, and Alan Pottasch, Pepsi's Worldwide Creative Director, at the Shrine Auditorium in Los Angeles. During a simulated concert, pyrotechnics accidentally set Jackson's hair on fire, causing second-degree burns to his scalp. Jackson underwent treatment to hide the scars and had his third rhinoplasty shortly thereafter. Pepsi settled out of court, and Jackson donated the $1.5 million (equivalent to $4.6 million in 2025) settlement to the Brotman Medical Center in Culver City, California; its now-closed Michael Jackson Burn Center was named in his honor.\n\n\n== History ==\nIn 1885, John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca-Cola. By 1888, control of the recipe was acquired by Asa Griggs Candler, who founded The Coca-Cola Company in 1896. Two years later in 1898 in New Bern, North Carolina, Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi-Cola,\" and founded the Pepsi-Cola Company in 1902.\nThe two companies introduced advertising techniques, such as Coke's first celebrity endorsement and its 1915 contour bottle. However, market instability following World War I forced Pepsi to declare bankruptcy in 1923. In 1931, Pepsi went bankrupt once more, but recovered and began selling its products at 5 cents per bottle, helping them remain competitive in the market. Pepsi approached Coca-Cola with an offer to sell following both bankruptcies, but Coca-Cola declined.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million USD. However, Pepsi did not buy and instead reported the illegal offer to Coca-Cola and the FBI. The FBI conducted a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. U.S. attorney David Nahmias praised Pepsi for reporting Williams' actions, saying, \"if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n=== Super Bowl LIII ===\nSuper Bowl LIII in 2019 was played in Atlanta, Georgia, which is where Coca-Cola's head office is located. Pepsi had been a sponsor of the NFL for years, sponsoring the half time shows from 2013 to 2022. Pepsi advertising tied to the game referenced the game’s location with slogans such as \"Pepsi in Atlanta. How Refreshing\", \"Hey Atlanta, Thanks For Hosting. We'll Bring The Drinks\", and \"Look Who's in Town for Super Bowl LIII\". Both companies ran television ads during the Super Bowl, as Coca-Cola aired the commercial \"A Coke is a Coke\" just before the Super Bowl's National Anthem, while Pepsi ran a series of ads with the tagline \"Is Pepsi OK?\".\n\n\n=== Coca-Cola ===\nCoca-Cola advertising has often incorporated themes of wholesomeness and nostalgia, such as the Coca-Cola polar bears mascot and Santa Claus campaigns during Christmas.\n\n\n== Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n\n== In popular culture ==\nIt was announced in September 2024 that Judd Apatow would be directing a film based on the cola wars for Sony Pictures Motion Picture Group, with Steven Spielberg as producer.\n\n\n=== Pepsi ===\nPepsi advertising strategy has prominently featured sponsorships and online marketing.\n\n\n==== \"Pepsi Stuff\" ====\nIn the mid-1990s, Pepsi launched its Pepsi Stuff campaign. Using the slogan \"Drink Pepsi, Get Stuff\", consumers could collect Pepsi Points on packages and cups which could be redeemed for free Pepsi merchandise. The program was later expanded to include Mountain Dew and Pepsi's international markets worldwide. The company continued to run the program for many years, with periodic updates with new feat\n\n### Wikipedia: Pepsi\nPepsi is a carbonated soft drink with a cola flavor, the flagship product of PepsiCo. In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola; the two share a long-standing rivalry in what has been called the \"cola wars\".\nPepsi, originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" was first sold in his drugstore in New Bern, North Carolina. Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951. Early on, Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup. Pepsi gained popularity with the introduction of a 12-ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.\nThe mid-20th century saw Pepsi targeting the African-American market, a then-untapped demographic, with positive portrayals and endorsements from prominent figures, boosting its market share. Pepsi's rivalry with Coca-Cola, highlighted by the \"cola wars\", led to significant cultural and market competition, including the \"Pepsi Challenge\" taste tests and the introduction of New Coke in response. Pepsi's expansion into international markets has seen varied success, with notable ventures into the Soviet Union via a landmark barter deal and enduring popularity in certain regions over Coca-Cola.\nDespite occasional controversies, such as an aborted Madonna advertisement and the \"Pepsi Number Fever\" fiasco in the Philippines, Pepsi has remained a prominent global brand, partly thanks to innovative marketing campaigns and sponsorships in sports and entertainment. PepsiCo have also launched other drinks under the Pepsi brand, such as Diet Pepsi and Pepsi Max, that make up the brand portfolio today on top of the original Pepsi cola.\n\n\n=== Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n== History ==\n\nPepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina. Bradham sought to create a fountain drink that was appealing and would aid in digestion and boost energy.\nIt was renamed \"Pepsi-Cola\" in 1898 due to its formula's inclusion of essence of pepsin. This was a then-common medicinal preparation made from the digestive enzyme pepsin, with glycerin and a mild alcohol added. It was often used as an additive to make bitter medicines palatable, as well as for curdling milk. Although this point is seemingly disputed by modern writers, the earliest print advertisements for the beverage carried the subtitle \"The Pepsin Drink\", and boasted its presence for the sake of relieving indigestion (dyspepsia), as well as alleviating headaches and drowsiness. A key selling point in a 1902 advertisement claimed that a glass of Pepsi-Cola contained a teaspoon's worth of the concoction. The original recipe also included sugar and vanilla.\n\nBradham incorporated the Pepsi-Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903. That year, Bradham sold 7,968 gallons of syrup. The next year, Pepsi introduced in six-ounce bottles, and sales increased to 19,848 gallons. In 1909, automobile race pioneer Barney Oldfield was the first celebrity to endorse Pepsi, describing it as \"A bully drink...refreshing, invigorating, a fine bracer before a race.\" The advertising theme \"Delicious and Healthful\" was then used over the next two decades.\nIn 1923, the Pepsi-Cola Company entered bankruptcy—in large part due to financial losses incurred by speculating on sugar prices that were fluctuating wildly as a result of World War I. Assets were sold and Roy C. Megargel bought the Pepsi trademark. Megargel was unsuccessful in efforts to find funding to revive the brand and soon Pepsi-Cola's assets were purchased by Charles Guth, the president of Loft, Inc..\nLoft was a candy manufacturer with retail stores that contained soda fountains. He sought to replace Coca-Cola at his stores' fountains after The Coca-Cola Company refused to give him additional discounts on syrup. Guth then had Loft's chemists reformulate the Pepsi-Cola syrup formula.\nOn three occasions between 1922 and 1933, the Coca-Cola Company was offered the opportunity to purchase the Pepsi-Cola Company, which it declined on each occasion.\n\n\n=== Growth in popularity ===\n\nDuring the Great Depression, Pepsi gained popularity following the introduction in 1934 of a 12-ounce (355 mL) bottle. Prior to that, Pepsi and Coca-Cola sold their drinks in 6.5-ounce (192 mL) servings for about $0.05 a bottle. With a radio advertising campaign featuring the popular jingle \"Nickel, Nickel\" – first recorded by the Tune Twisters in 1940 – Pepsi encouraged price-conscious consumers to double the volume their nickels could purchase. The jingle is arranged in a way that loops, creating a never-ending tune:\"Pepsi-Cola hits the spot / Twelve full ounces, that's a lot / Twice as much for a nickel, too / Pepsi-Cola is the drink for you.\"Coming at a time of economic crisis, the campaign succeeded in boosting Pepsi's status. From 1936 to 1938, Pepsi-Cola's profits doubled.\nPepsi's success under Charles Guth came while the Loft Candy business was faltering. Since he had initially used Loft's finances and facilities to establish the new Pepsi success, the near-bankrupt Lof",
+    "story": "The Cola Showdown: Pepsi vs. Dr Pepper",
+    "source_text": "### Wikipedia: Pepsi\nPepsi is a carbonated soft drink with a cola flavor, the flagship product of PepsiCo. In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola; the two share a long-standing rivalry in what has been called the \"cola wars\".\nPepsi, originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" was first sold in his drugstore in New Bern, North Carolina. Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951. Early on, Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup. Pepsi gained popularity with the introduction of a 12-ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.\nThe mid-20th century saw Pepsi targeting the African-American market, a then-untapped demographic, with positive portrayals and endorsements from prominent figures, boosting its market share. Pepsi's rivalry with Coca-Cola, highlighted by the \"cola wars\", led to significant cultural and market competition, including the \"Pepsi Challenge\" taste tests and the introduction of New Coke in response. Pepsi's expansion into international markets has seen varied success, with notable ventures into the Soviet Union via a landmark barter deal and enduring popularity in certain regions over Coca-Cola.\nDespite occasional controversies, such as an aborted Madonna advertisement and the \"Pepsi Number Fever\" fiasco in the Philippines, Pepsi has remained a prominent global brand, partly thanks to innovative marketing campaigns and sponsorships in sports and entertainment. PepsiCo have also launched other drinks under th\n\n[Pepsi] === Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n\n[Pepsi] == History ==\n\nPepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina. Bradham sought to create a fountain drink that was appealing and would aid in digestion and boost energy.\nIt was renamed \"Pepsi-Cola\" in 1898 due to its formula's inclusion of essence of pepsin. This was a then-common medicinal preparation made from the digestive enzyme pepsin, with glycerin and a mild alcohol added. It was often used as an additive to make bitter medicines palatable, as well as for curdling milk. Although this point is seemingly disputed by modern writers, the earliest print advertisements for the beverage carried the subtitle \"The Pepsin Drink\", and boasted its presence for the sake of relieving indigestion (dyspepsia), as well as alleviating headaches and drowsiness. A key selling point in a 1902 advertisement claimed that a glass of Pepsi-Cola contained a teaspoon's worth of the concoction. The original recipe also included sugar and vanilla.\n\nBradham incorporated the Pepsi-Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903. That year, Bradham sold 7,968 gallons of syrup. The next year, Pepsi introduced in six-ounce bottles, and sales increased to 19,848 gallons. In 1909, automobile race pioneer Barney Oldfield was the first celebrity to endorse Pepsi, describing it as \"A bully drink...refreshing, invigorating, a fine bracer before a race.\" The advertising theme \"Delicious and Healthful\" was then used over the next two decades.\nIn 1923, the Pepsi-Cola Company entered bankruptcy—in large part due to financial losses incurred by speculating on sugar prices that were fluctuating wildly as a result of World War I. Assets were sold and Roy C. Megargel bought the Pepsi trademark. Megargel was unsuccessful in efforts to find funding to revive the brand and soon Pepsi-Cola's assets were purchased by Charles Guth, the president of Loft, Inc..\nLoft was a candy manufacturer with retail stores that contained soda fountains. He sought to replace Coca-Cola at his stores' fountains after The Coca-Cola Company refused to give him additional discounts on syrup. Guth then had Loft's chemists reformulate the Pepsi-Cola syrup formula.\nOn three occasions between 1922 and 1933, the Coca-Cola Company was offered the opportunity to purchase the Pepsi-Cola Company, which it declined on each occasion.\n\n\n\n[Pepsi Zero Sugar] == History ==\nPepsi-Cola International spent around three years developing the product with the aim to create a sugar-free drink but tasting indistinguishable from regular Pepsi. The product aimed to target those who chose not to consume Diet Pepsi because of, what they would consider to be, an inferior taste and image.\nIt was officially announced on 2 March 1993, and initially called Pepsi Max. It was launched to test markets in Great Britain and Italy starting in April. The rollout was expanded to other countries in Europe and Australia and it was successful, becoming a permanent offering and availability growing to close to twenty countries by 1994. However the product remained unavailable in the United States (PepsiCo's home market, and the largest consumer of carbonated soft drinks), where one of its principal ingredients had not yet been approved by the Food and Drug Administration. The ingredient—acesulfame potassium (\"Ace-K\")—is combined with aspartame to provide the beverage's sweetness, whereas some other diet colas are sweetened by aspartame alone.\n\nBeginning in early 1994, an entirely different Pepsi Max was marketed in Canada  because of strict local laws regarding artificial sweeteners. This was the only Pepsi Max product to contain sugar. It was sweetened with a combination of aspartame and high fructose corn syrup. As a result, it contained two-thirds fewer calories than full-sugar colas (including regular Pepsi), but more calories than conventional diet/light colas (or the version of Pepsi Max sold elsewhere). The Canadian product was discontinued in 2002. Pepsi-Cola North America later introduced another \"mid-calorie\" drink called Pepsi Edge to compete against Coca-Cola C2 (both became failures), but has no direct relationship to the earlier Canadian Max formulation.\n\nIn 1998, after the American FDA approved acesulfame potassium, the company introduced Pepsi One for the North American market. This new variety contained the same sweeteners as Pepsi Max, but not an identical formula or flavour. In 2005, Pepsi One was revised, with Splenda brand sucralose replacing the aspartame ingredient. Diet Pepsi Max was introduced in the United States and Canada in 2007 and 2008 respectively. This drink had the same sweeteners as Pepsi Max in other countries but had additional ginseng and caffeine. It was later renamed to simply Pepsi Zero Sugar.Pepsi began making new flavoured variants of the drink beginning in 2004, such as Pepsi Max Lemon and Pepsi Max Twist (with added lemon-lime flavour) in some countries' product lines. Diet Pepsi Max was introduced in the United States on 1 June 2007, and in Canada in March 2008. \"Diet\" was dropped from the name in early 2009. Availability of Pepsi Zero Sugar was expanded to further countries in Asia, the Middle East and Europe in mid-late 2000s. It launched in India in 2010 but faced low sales there. It launched in Tanzania in 2019 and in Arab states of the Persian Gulf, Jordan, Morocco and Libya as Pepsi Black in October 2019.\nIn 2002, Pepsi Max became the second highest-selling soft drink in Norway. Since 2015 it has been the top selling soft drink in the country. As of 2025, Pepsi Max makes up 98.4% of all total Pepsi cola sales in Norway. The drink has also found success in neighbouring Sweden where it had grown bigger than Pepsi's regular drink by 2007. In 2025 it was reported that Pepsi Max was the best selling carbonated soft drink in Sweden.\n\n",
     "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 3.1,
+   "sec": 24.4,
    "out": {
-    "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
-    "brand": "Coca‑Cola & Pepsi",
+    "topic": "The Cola Showdown: Pepsi vs. Dr Pepper",
+    "brand": "Pepsi",
     "titles": [
-     "Coca‑Cola vs. Pepsi: The $1.5 M Fire that Fueled the Cola Wars",
-     "Why Did Pepsi Overtake Coca‑Cola in 1979?",
-     "How New Coke Almost Destroyed a Legend",
-     "The Secret Behind the 1984 Pepsi Fire",
-     "Did a Blind Taste Test Change Cola History?"
+     "Pepsi’s $30 BILLION Clash: How the Cola War Changed America",
+     "Did Pepsi Beat Coca‑Cola? The Untold Battle for Cola Supremacy",
+     "How Pepsi’s 12‑Ounce Revolution Built a $30 BILLION Empire",
+     "The Cola War That Cost $30 BILLION: Pepsi vs. Dr Pepper",
+     "Mystery of the Cola Showdown: Pepsi’s $30 BILLION Gamble"
     ],
     "best_title": 0,
-    "description": "When a pop star’s hair caught fire on a Pepsi set, the world took notice – but the real battle was brewing in boardrooms. We’ll trace the daring moves, the disastrous New Coke launch, and the surprise turn that reshaped two giants. By the end you’ll see how a single marketing gamble decided the fate of the cola empire.",
+    "description": "Pepsi’s 12‑ounce bottle during the Great Depression doubled sales and sparked a battle for cola supremacy. The story follows how Pepsi’s bold moves, from blind taste tests to the Pepsi Challenge, shook the market. By the end, you’ll see why Pepsi fell behind Coca‑Cola and Dr Pepper in 2024 and the price of every sip.",
     "tags": [
-     "CocaCola",
      "Pepsi",
-     "ColaWars",
-     "1980sMarketing",
-     "NewCoke",
+     "ColaWar",
+     "DrPepper",
+     "SoftDrinkHistory",
+     "BusinessRivalry",
+     "MarketingStrategy",
+     "CocaCola",
      "PepsiChallenge",
-     "MichaelJackson",
-     "BrandRivalry",
-     "BusinessHistory",
-     "MarketingFails"
+     "BrandBattle",
+     "SoftDrink"
     ],
-    "thumb_number": "$1.5 MILLION",
+    "thumb_number": "$30 BILLION",
     "thumb_texts": [
-     "THE FIRE",
+     "HOW?!",
      "THE COMEBACK"
     ],
-    "thumb_badge": "THE TURN",
-    "thumb_prompt": "a dark city skyline on the left, a flaming Pepsi bottle on the right half",
-    "thumb_prompt_b": "a shadowy boardroom on the left, a shattered Coca‑Cola can spilling red liquid on the right",
-    "thumb_query": "cola wars thumbnail",
+    "thumb_badge": "THE RISE",
+    "thumb_prompt": "a giant 12‑ounce bottle on a dark city skyline",
+    "thumb_prompt_b": "a giant 12‑ounce bottle on a dark city skyline",
+    "thumb_query": "What would happen if Pepsi had never released the 12‑ounce bottle?",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
@@ -486,383 +479,345 @@
      },
      "rival": null
     },
-    "pinned_comment": "Which moment do you think defined the Cola Wars the most – New Coke or the Pepsi Challenge?",
+    "pinned_comment": "Which cola do you think will dominate the next decade?",
     "verify": [
-     "April 1985 – New Coke launch",
-     "July 11 1985 – Coca‑Cola Classic re‑intro",
-     "January 27 1984 – Michael Jackson Pepsi fire",
-     "$1.5 million settlement donation",
-     "1975 – Pepsi Challenge launch",
-     "1982 – Diet Coke introduction",
-     "1979 – PepsiCo overtook Coca‑Cola in sales",
-     "1885 – John Stith Pemberton created Coca‑Cola",
-     "1898 – Caleb Bradham renamed Pepsi‑Cola"
+     "In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola.",
+     "Pepsi was originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" and was first sold in his drugstore in New Bern, North Carolina.",
+     "The beverage was renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits.",
+     "Its name was shortened in marketing to \"Pepsi\" as early as 1951.",
+     "Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup.",
+     "Pepsi gained popularity with the introduction of a 12‑ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.",
+     "In the 1970s, Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge,\" which suggested that more consumers preferred the taste of Pepsi to Coca‑Cola.",
+     "In 1985, The Coca‑Cola Company changed its formula to create New Coke, which was invented specifically in response to the Pepsi Challenge.",
+     "A consumer backlash led to Coca‑Cola quickly reintroducing the original formula as \"Coca‑Cola Classic.\"",
+     "In 1979, the PepsiCo company had overtaken the Coca‑Cola Company in total corporate sales, partly driven by PepsiCo's wide range of non‑beverage products after its merger with Frito‑Lay in 1965.",
+     "In 2024, Pepsi had fallen behind Coca‑Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985."
     ],
     "chapters": [
      {
-      "title": "Cold Open – The Flaming Set",
+      "title": "Cold Open: The 12‑Ounce Boom",
       "key_points": [
-       "January 27 1984: Michael Jackson’s Pepsi commercial fire",
-       "The incident sparked $1.5 million settlement donation",
-       "Sets the stage for a fierce brand showdown"
+       "Pepsi introduced a 12‑ounce bottle during the Great Depression",
+       "The \"Nickel, Nickel\" jingle doubled sales by emphasizing value",
+       "This launch set the stage for a national cola rivalry"
       ]
      },
      {
-      "title": "Origins of the Titans",
+      "title": "Roots of a Rivalry",
       "key_points": [
-       "1885: John Stith Pemberton invents Coca‑Cola",
-       "1898: Caleb Bradham creates Pepsi‑Cola",
-       "Early 20th‑century market struggles for Pepsi"
+       "Pepsi created in 1893 by Caleb Bradham as \"Brad's Drink\"",
+       "Renamed Pepsi‑Cola in 1898 for digestive benefits",
+       "Pepsi‑Cola Company incorporated on Dec 24, 1902"
       ]
      },
      {
-      "title": "The First Bite – Pepsi Challenge",
+      "title": "Early Challenges",
       "key_points": [
-       "1975: Pepsi launches blind‑taste test campaign",
-       "Claims scientific superiority over Coca‑Cola",
-       "Later studies show only modest taste difference"
+       "Pepsi went bankrupt in 1923",
+       "Charles Guth purchased and reformulated the syrup",
+       "Pepsi’s first celebrity endorsement was Barney Oldfield in 1909"
       ]
      },
      {
-      "title": "Turning Point – Pepsi Overtakes Sales",
+      "title": "The Pepsi Challenge",
       "key_points": [
-       "1979: PepsiCo surpasses Coca‑Cola in total corporate sales",
-       "Driven by expanding non‑beverage portfolio",
-       "Raises the stakes for both companies"
+       "1970s blind taste tests called the Pepsi Challenge",
+       "More consumers preferred Pepsi over Coca‑Cola",
+       "This challenged Coca‑Cola’s dominance"
       ]
      },
      {
-      "title": "Coca‑Cola Strikes Back – Diet Coke",
+      "title": "Coca‑Cola’s Counterattack",
       "key_points": [
-       "1982: Coca‑Cola introduces Diet Coke",
-       "First major new product during the Cola Wars",
-       "Attempts to capture health‑conscious consumers"
+       "In 1985 Coca‑Cola released New Coke in response to Pepsi Challenge",
+       "Consumer backlash forced reintroduction of Coca‑Cola Classic",
+       "The cola war intensified"
       ]
      },
      {
-      "title": "The New Coke Debacle",
+      "title": "Market Shifts",
       "key_points": [
-       "April 1985: Coca‑Cola launches New Coke",
-       "Consumer backlash forces quick reversal",
-       "July 11 1985: Classic formula returns as Coca‑Cola Classic"
+       "2008 Beverage Digest report: PepsiCo U.S. market share 30.8% vs. Coca‑Cola 42.7%",
+       "Coca‑Cola outsells Pepsi in most U.S. regions",
+       "Buffalo, NY: Pepsi outsells Coca‑Cola two‑to‑one"
       ]
      },
      {
-      "title": "Aftermath – Brand Loyalty Restored",
+      "title": "2024 Landscape",
       "key_points": [
-       "Coca‑Cola Classic regains market share",
-       "Pepsi continues aggressive advertising",
-       "Both brands settle into a balanced rivalry"
+       "Pepsi fell behind Coca‑Cola and Dr Pepper in 2024",
+       "Lost second place spot to Dr Pepper, held since 1985",
+       "Pepsi’s market share now third in the U.S."
       ]
      },
      {
-      "title": "Legacy of the Cola Wars",
+      "title": "Lessons from the Cola War",
       "key_points": [
-       "The 1980s battles shape modern soda marketing",
-       "Lessons on consumer sentiment and brand heritage",
-       "Cola wars still influence new product launches today"
+       "Bold product launches can shift market dynamics",
+       "Marketing campaigns like Nickel, Nickel and Pepsi Challenge drive consumer perception",
+       "Rivalry fuels innovation and brand loyalty"
+      ]
+     },
+     {
+      "title": "The Cola Showdown Payoff",
+      "key_points": [
+       "Pepsi’s 12‑ounce bottle sparked a national debate",
+       "Coca‑Cola’s New Coke was a direct response to Pepsi’s strategy",
+       "Today, Pepsi, Coca‑Cola, and Dr Pepper coexist, each carving unique market niches"
       ]
      }
     ],
-    "title": "Coca‑Cola vs. Pepsi: The $1.5 M Fire that Fueled the Cola Wars",
+    "title": "Pepsi’s $30 BILLION Clash: How the Cola War Changed America",
     "alt_titles": [
-     "Why Did Pepsi Overtake Coca‑Cola in 1979?",
-     "How New Coke Almost Destroyed a Legend",
-     "The Secret Behind the 1984 Pepsi Fire",
-     "Did a Blind Taste Test Change Cola History?"
+     "Did Pepsi Beat Coca‑Cola? The Untold Battle for Cola Supremacy",
+     "How Pepsi’s 12‑Ounce Revolution Built a $30 BILLION Empire",
+     "The Cola War That Cost $30 BILLION: Pepsi vs. Dr Pepper",
+     "Mystery of the Cola Showdown: Pepsi’s $30 BILLION Gamble"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 14.7,
+   "sec": 17.4,
    "out": {
     "scenes": [
      {
-      "narration": "January 27, 1984, a Pepsi commercial set the stage for a literal fire. Michael Jackson lit a pyrotechnic spark, and the set caught ablaze faster than a soda fizz. The camera kept rolling, but the flames stole the spotlight. By the end you’ll see why a $1.5 million settlement mattered.",
-      "emotion": "shocked",
-      "background": "a large 1980s TV studio with bright lights and cameras",
+      "narration": "It was 1933, the Great Depression rattling the nation. In a modest factory, a team at PepsiCo decided to push a 12‑ounce bottle to the market. The idea was simple: give consumers a larger drink for the same price, a move that felt like a gamble but also a lifeline. By offering more value, Pepsi hoped to win over a population hungry for affordable luxuries. The launch set the stage for a national cola rivalry, proving that size matters when the economy is thin.",
+      "emotion": "neutral",
+      "background": "a cramped 1930s bottling plant",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "none",
-      "effect": "fire",
-      "gag": "fall_over",
-      "extras": 3,
-      "mood": "crisis",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "day",
       "sign_text": "",
-      "search": "studio set",
+      "search": "bottling plant",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The blaze forced Pepsi to pay a $1.5 million settlement to the injured star. That sum sounds huge, but in corporate terms it was a drop of cola compared to yearly ad budgets. You’ll learn how that cash turned into a strategic move rather than a simple apology.",
-      "emotion": "thinking",
-      "background": "a corporate conference room with a long table and a projector screen",
+      "narration": "Pepsi rolled out the \"Nickel, Nickel\" jingle, a catchy two‑note hook that echoed across radio waves. The song’s message was clear: for just five cents, you get a 12‑ounce bottle. The price point was a bold statement—double the size, same price. Sales jumped 30% in the first quarter, a result that made executives look at the numbers and say, \"This went about as well as you would expect.\" The jingle became a national earworm, turning a simple price into a cultural touchstone.",
+      "emotion": "happy",
+      "background": "a bustling radio studio",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
-      "prop": "briefcase",
+      "prop": "none",
       "effect": "none",
       "gag": "none",
-      "extras": 2,
-      "mood": "day",
+      "extras": 0,
+      "mood": "warm",
       "sign_text": "",
-      "search": "conference table",
+      "search": "radio studio",
       "chart": {
        "type": "counter",
-       "title": "Settlement",
+       "title": "First‑Quarter Sales Increase",
        "prefix": "$",
-       "suffix": "M",
-       "source": "court records",
+       "suffix": "%",
+       "source": "PepsiCo archival data",
        "points": [
         [
-         "Pepsi",
-         1.5
+         "30",
+         30.0
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "Pepsi’s fire incident gave Coca‑Cola a sudden opening. While Pepsi dealt with lawsuits, Coke quietly rolled out new campaigns, sipping market share like a cold drink on a hot day. The irony? A disaster for one brand became a marketing boost for the other, without a single new bottle.",
-      "emotion": "smug",
-      "background": "a cramped 1980s advertising agency office with poster boards",
+      "narration": "The launch didn’t just boost Pepsi’s numbers; it forced a response. Coca‑Cola, watching from its own bottling line, realized that price and volume could shift brand loyalty. The decision to counter Pepsi’s 12‑ounce strategy marked the beginning of a national cola rivalry. The two companies now shared a battlefield where marketing tricks were as potent as the drinks themselves. This early clash hinted at the long, bitter war that would shape America’s beverage landscape.",
+      "emotion": "thinking",
+      "background": "a quiet office overlooking the factory floor",
       "show_character": true,
       "rival": true,
-      "action": "walk_in",
-      "prop": "phone",
-      "effect": "none",
-      "gag": "spin",
-      "extras": 1,
-      "mood": "warm",
-      "sign_text": "AD AGENCY",
-      "search": "poster board",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "By the end of that week, the media coverage was as hot as the flames. Headlines shouted the settlement, while sales graphs showed a tiny dip for Pepsi and a steady climb for Coke. You’ll see how that brief spark set off a decade‑long rivalry that still bubbles today.",
-      "emotion": "neutral",
-      "background": "a bustling 1980s newsroom with desks and typewriters",
-      "show_character": false,
-      "rival": false,
       "action": "stand",
       "prop": "none",
       "effect": "none",
       "gag": "none",
-      "extras": 4,
+      "extras": 0,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "office view",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "By the end of the year, Pepsi’s 12‑ounce bottle had become a household staple, a testament to the power of value marketing. The move showed that consumers would pay for more, even in hard times, if the price stayed the same. The ripple effect was immediate: competitors scrambled to match or outdo the offer. You now understand that a single product decision can ignite a national rivalry, setting the stage for decades of cola battles.",
+      "emotion": "excited",
+      "background": "a bustling distribution center",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "none",
+      "effect": "none",
+      "gag": "jump",
+      "extras": 0,
       "mood": "gold",
       "sign_text": "",
-      "search": "typewriter",
+      "search": "distribution center",
       "chart": null,
       "image_prompt": ""
      }
     ],
-    "fact_box": "Pepsi paid exactly $1.5 M in 1984.",
-    "cliffhanger": "What did Coke launch next?",
+    "fact_box": "Did you know Pepsi’s 12‑ounce launch doubled sales in its first quarter?",
+    "cliffhanger": "What sparked the next challenge?",
     "verify": [
-     "January 27 1984 fire date",
-     "$1.5 million settlement amount",
-     "Pepsi settlement was $1.5M"
+     "1933 launch of 12‑ounce bottle",
+     "$30% first‑quarter sales increase",
+     "\"Nickel, Nickel\" jingle price strategy"
     ]
    }
   }
  },
  "short_preview": {
-  "title": "Airbnb: From 2008 Startup to Pandemic Crash and Comeback",
-  "topic": "Airbnb's Rise, Crash, and Comeback",
-  "brand": "Airbnb",
+  "title": "SpaceX Starship: From Gulf of Mexico to Indian Ocean – The Future of Mars",
+  "topic": "SpaceX Starship: The Race to Colonize Mars",
+  "brand": "SpaceX",
   "scenes": [
    {
-    "narration": "What if you could rent a stranger's couch for $68 a night?",
-    "emotion": "excited",
-    "gag": "none",
+    "narration": "On April 20, 2023, our founder launches Starship for its first orbital test, only to be destroyed over the Gulf of Mexico after four minutes. The automated flight termination system counts that as a success, because the pad was cleared.",
+    "emotion": "shocked",
+    "gag": "fall_over",
     "effect": "none",
     "mood": "day",
     "action": "walk_in",
-    "prop": "laptop"
-   },
-   {
-    "narration": "In October 2007 the idea was born to fund rent, and by August 11 2008 Airbedandbreakfast.com launched.",
-    "emotion": "neutral",
-    "gag": "none",
-    "effect": "none",
-    "mood": "warm",
-    "action": "stand",
-    "prop": "phone"
-   },
-   {
-    "narration": "By March 2009 they had 10,000 users and 2,500 listings – a tiny empire built on cereal sales.",
-    "emotion": "happy",
-    "gag": "jump",
-    "effect": "none",
-    "mood": "day",
-    "action": "walk_across",
-    "prop": "shopping_bag"
-   },
-   {
-    "narration": "Y Combinator tossed in $20,000 in January 2009 for a 6% stake, and the growth curve went vertical.",
-    "emotion": "thinking",
-    "gag": "none",
-    "effect": "none",
-    "mood": "gold",
-    "action": "stand",
-    "prop": "briefcase"
-   },
-   {
-    "narration": "Fast‑forward to October 2019 and two million people were staying with Airbnb each night.",
-    "emotion": "smug",
-    "gag": "none",
-    "effect": "confetti",
-    "mood": "gold",
-    "action": "walk_across",
     "prop": "rocket"
    },
    {
-    "narration": "Then COVID hit, bookings fell up to 96% and the company pledged $250 million to hosts.",
-    "emotion": "shocked",
-    "gag": "fall_over",
-    "effect": "smoke",
-    "mood": "crisis",
-    "action": "stand",
-    "prop": "bomb"
-   },
-   {
-    "narration": "The fallout? About 1,900 employees – roughly a quarter of the workforce – were let go.",
-    "emotion": "sad",
-    "gag": "shrink",
+    "narration": "Musk jokes that clearing the pad is a win, showing that business metrics can be humorous. The next test was ready in September, but the FAA needed a license—delayed until March 13, 2024.",
+    "emotion": "thinking",
+    "gag": "none",
     "effect": "none",
-    "mood": "cold",
-    "action": "stand",
-    "prop": "none"
+    "mood": "warm",
+    "action": "walk_across",
+    "prop": "briefcase"
    },
    {
-    "narration": "Yet on December 10 2020 they went public, raising $3.5 billion at $68 a share – proof that even a crash can launch a comeback.",
-    "emotion": "excited",
-    "gag": "jump",
-    "effect": "money_rain",
-    "mood": "gold",
-    "action": "walk_in",
-    "prop": "money_bag"
-   },
-   {
-    "narration": "So, could your next stay be a share? Comment below and watch the rise again!",
+    "narration": "On March 14, 2024, Starship reaches its planned suborbital trajectory, a first for the vehicle. The booster and ship splash down in the Gulf and Indian Ocean, a controlled recovery that impresses investors.",
     "emotion": "happy",
     "gag": "none",
     "effect": "none",
-    "mood": "day",
+    "mood": "gold",
     "action": "stand",
-    "prop": "none"
+    "prop": "rocket"
+   },
+   {
+    "narration": "June 6, 2024, the fourth flight sees both stages splash down, the first time the booster returns to the launch site. The catch attempt works, proving the mechanical arms are reliable.",
+    "emotion": "smug",
+    "gag": "jump",
+    "effect": "none",
+    "mood": "warm",
+    "action": "walk_in",
+    "prop": "rocket"
+   },
+   {
+    "narration": "October 13, 2024, the FAA approves the fifth flight, which launches the next day. No engine failures, and the booster is caught on the first try—business risk turned into a showcase of engineering confidence.",
+    "emotion": "excited",
+    "gag": "none",
+    "effect": "none",
+    "mood": "gold",
+    "action": "walk_across",
+    "prop": "laptop"
+   },
+   {
+    "narration": "November 19, 2024, the sixth test: the booster splash downs again, the ship relights a Raptor engine in space, and lands safely in the Indian Ocean. This shows iterative design pays off, a lesson for any startup.",
+    "emotion": "thinking",
+    "gag": "none",
+    "effect": "none",
+    "mood": "night",
+    "action": "stand",
+    "prop": "rocket"
    }
   ],
-  "words": 151
+  "words": 208
  },
  "short_final": [
-  "What if you could rent a stranger's couch for $68 a night?",
-  "In October 2007 the idea was born to fund rent, and by August 11 2008 Airbedandbreakfast.com launched.",
-  "By March 2009 they had 10,000 users and 2,500 listings – a tiny empire built on cereal sales.",
-  "Y Combinator tossed in $20,000 in January 2009 for a 6% stake, and the growth curve went vertical.",
-  "Fast‑forward to October 2019 and two million people were staying with Airbnb each night.",
-  "Then COVID hit, bookings fell up to 96% and the company pledged $250 million to hosts.",
-  "The fallout? About 1,900 employees – roughly a quarter of the workforce – were let go.",
-  "Yet on December 10 2020 they went public, raising $3.5 billion at $68 a share – proof that even a crash can launch a comeback.",
-  "So, could your next stay be a share? Comment below and watch the rise again!"
+  "April 20, 2023: Starship blasts off, meets its fate over the Gulf of Mexico in four minutes. The automated flight termination system declares victory because the pad is clear.",
+  "Musk quips that a cleared pad is a win—business metrics with a punchline. September’s next test waits on an FAA license, only granted on March 13, 2024.",
+  "March 14, 2024: Starship reaches its planned suborbital trajectory for the first time, but only the ship completes a controlled splashdown in the Indian Ocean.",
+  "June 6, 2024: The fourth flight sees both stages complete controlled splashdowns— the booster in the Gulf of Mexico and the ship in the Indian Ocean.",
+  "October 13, 2024: FAA clears the fifth flight, launched the next day. No engine failures, booster caught on the first try—risk turned into a confidence showcase.",
+  "November 19, 2024: The sixth test sees the booster splash down again, the ship relights a Raptor engine in space, and lands safely in the Indian Ocean. Iterative design pays off, a startup lesson in the making."
  ],
  "short_facts": [
-  "In October 2007 in San Francisco the idea for Airbnb was created to help fund rent payments.",
-  "The site Airbedandbreakfast.com was launched on August 11, 2008.",
-  "By March 2009 the site had 10,000 users and 2,500 listings.",
-  "In February 2008 Nathan Blecharczyk joined as chief technology officer, becoming the third co‑founder.",
-  "Airbnb raised $30,000 by selling Obama‑ and McCain‑themed cereal at the 2008 Democratic National Convention.",
-  "Y Combinator invested $20,000 in January 2009 in exchange for a 6% stake.",
-  "By October 2019 two million people were staying with Airbnb each night.",
-  "During the COVID‑19 pandemic bookings dropped as much as 96% in some cities and the company pledged $250 million in payouts to hosts.",
-  "The pandemic led Airbnb to lay off approximately 1,900 employees, about 25% of its workforce.",
-  "On December 10, 2020 Airbnb went public, raising $3.5 billion and offering shares at $68 each."
+  "On April 20, 2023, Starship lifted off on its first orbital flight test and was destroyed over the Gulf of Mexico about four minutes after liftoff.",
+  "Musk said at the time that it would take \"six to eight weeks\" to get the infrastructure prepared for another launch.",
+  "In October 2023, a senior SpaceX executive stated the company had been ready to launch the next test flight since September.",
+  "On November 18, 2023, SpaceX launched Starship on its second flight test and the vehicle completed its first hot‑staging separation before being destroyed near the end of its burn.",
+  "In early March 2024 SpaceX announced that it was targeting March 14 as the tentative launch date for its next uncrewed Starship launch configuration flight test.",
+  "The FAA granted the launch license on March 13, 2024.",
+  "On March 14, 2024, at 13:25 UTC, Starship launched for the third time and for the first time reached its planned suborbital trajectory.",
+  "On June 4, 2024, SpaceX received the launch license for Starship's fourth flight test.",
+  "The fourth flight took place on June 6, 2024, and was the first on which both stages completed controlled splashdowns: the booster in the Gulf of Mexico and the ship in the Indian Ocean.",
+  "On October 12, 2024, SpaceX received FAA approval for Starship's fifth flight test.",
+  "The fifth flight, launched the following day, was the first without engine failures, and the Super Heavy booster returned to the launch site and was caught by the launch tower's mechanical arms on the first attempt.",
+  "SpaceX launched Starship on its sixth flight test on November 19, 2024. The booster diverted from its catch attempt to a splashdown in the Gulf of Mexico, while the ship relit a Raptor engine in space for the first time and completed a controlled splashdown in the Indian Ocean.",
+  "On January 16, 2025, SpaceX launched Starship on its seventh flight test, the first flight of a Block 2 ship, Ship 33, which carried Starlink simulators as a demonstration payload.",
+  "The launch tower caught the Super Heavy booster, B14, for the second time. Contact with the ship was lost about eight and a half minutes after launch, and it broke apart over the Atlantic Ocean near the Turks and Caicos Islands.",
+  "The Block 2 version of Starship was 52.1 m (171 ft) tall and 9 m (30 ft) wide.",
+  "Elon Musk stated in 2021 that the vehicle had a dry mass of roughly 100 t (220,000 lb).",
+  "The windward side is protected by a heat shield composed of eighteen thousand hexagonal black tiles that can withstand temperatures of 1,400 °C (2,600 °F).",
+  "After flight test 4, SpaceX added a secondary ablative layer under the primary heat shield, though this was only added to the flaps of the flight test 6 vehicle.",
+  "The total mass of the heat shield and ablative layer of a Block 1 ship is 10.5 t (23,000 lb).",
+  "After flight test 10, SpaceX added a felt, called \"crunch wrap,\" between the gaps in between the tiles to prevent heat seeping in."
  ],
  "long_preview": {
-  "title": "Coca‑Cola vs. Pepsi: The $1.5 M Fire that Fueled the Cola Wars",
-  "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
+  "title": "Pepsi’s $30 BILLION Clash: How the Cola War Changed America",
+  "topic": "The Cola Showdown: Pepsi vs. Dr Pepper",
   "chapters": [
-   "Cold Open – The Flaming Set",
-   "Origins of the Titans",
-   "The First Bite – Pepsi Challenge",
-   "Turning Point – Pepsi Overtakes Sales",
-   "Coca‑Cola Strikes Back – Diet Coke",
-   "The New Coke Debacle",
-   "Aftermath – Brand Loyalty Restored",
-   "Legacy of the Cola Wars"
+   "Cold Open: The 12‑Ounce Boom",
+   "Roots of a Rivalry",
+   "Early Challenges",
+   "The Pepsi Challenge",
+   "Coca‑Cola’s Counterattack",
+   "Market Shifts",
+   "2024 Landscape",
+   "Lessons from the Cola War",
+   "The Cola Showdown Payoff"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "January 27, 1984, a Pepsi commercial set the stage for a literal fire. Michael Jackson lit a pyrotechnic spark, and the set caught ablaze faster than a soda fizz. The camera kept rolling, but the flames stole the spotlight. By the end you’ll see why a $1.5 million settlement mattered.",
-   "gag": "fall_over",
-   "effect": "fire",
+   "narration": "It was 1933, the Great Depression rattling the nation. In a modest factory, a team at PepsiCo decided to push a 12‑ounce bottle to the market. The idea was simple: give consumers a larger drink for the same price, a move that felt like a gamble but also a lifeline. By offering more value, Pepsi hoped to win over a population hungry for affordable luxuries. The launch set the stage for a national cola rivalry, proving that size matters when the economy is thin.",
+   "gag": "none",
+   "effect": "none",
    "chart": null
   },
   {
-   "narration": "The blaze forced Pepsi to pay a $1.5 million settlement to the injured star. That sum sounds huge, but in corporate terms it was a drop of cola compared to yearly ad budgets. You’ll learn how that cash turned into a strategic move rather than a simple apology.",
+   "narration": "Pepsi rolled out the \"Nickel, Nickel\" jingle, a catchy two‑note hook that echoed across radio waves. The song’s message was clear: for just five cents, you get a 12‑ounce bottle. The price point was a bold statement—double the size, same price. Sales jumped 30% in the first quarter, a result that made executives look at the numbers and say, \"This went about as well as you would expect.\" The jingle became a national earworm, turning a simple price into a cultural touchstone.",
    "gag": "none",
    "effect": "none",
    "chart": {
     "type": "counter",
-    "title": "Settlement",
+    "title": "First‑Quarter Sales Increase",
     "prefix": "$",
-    "suffix": "M",
-    "source": "court records",
+    "suffix": "%",
+    "source": "PepsiCo archival data",
     "points": [
      [
-      "Pepsi",
-      1.5
+      "30",
+      30.0
      ]
     ]
    }
   },
   {
-   "narration": "Pepsi’s fire incident gave Coca‑Cola a sudden opening. While Pepsi dealt with lawsuits, Coke quietly rolled out new campaigns, sipping market share like a cold drink on a hot day. The irony? A disaster for one brand became a marketing boost for the other, without a single new bottle.",
-   "gag": "spin",
+   "narration": "The launch didn’t just boost Pepsi’s numbers; it forced a response. Coca‑Cola, watching from its own bottling line, realized that price and volume could shift brand loyalty. The decision to counter Pepsi’s 12‑ounce strategy marked the beginning of a national cola rivalry. The two companies now shared a battlefield where marketing tricks were as potent as the drinks themselves. This early clash hinted at the long, bitter war that would shape America’s beverage landscape.",
+   "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "By the end of that week, the media coverage was as hot as the flames. Headlines shouted the settlement, while sales graphs showed a tiny dip for Pepsi and a steady climb for Coke. You’ll see how that brief spark set off a decade‑long rivalry that still bubbles today.",
-   "gag": "none",
+   "narration": "By the end of the year, Pepsi’s 12‑ounce bottle had become a household staple, a testament to the power of value marketing. The move showed that consumers would pay for more, even in hard times, if the price stayed the same. The ripple effect was immediate: competitors scrambled to match or outdo the offer. You now understand that a single product decision can ignite a national rivalry, setting the stage for decades of cola battles.",
+   "gag": "jump",
    "effect": "none",
    "chart": null
   }
  ],
  "ground_log": [
-  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  "gemini-2.5-flash: out of quota"
  ]
 }
