@@ -56,6 +56,11 @@ if data:
     step("packager", lambda: agents.package(main.ask, " ".join(s["narration"] for s in data["scenes"]),
                                             data.get("brand") or data.get("topic", ""),
                                             agents.fact_sheet(data.get("pick"))))
+    pk = res["steps"]["packager"].get("out") or {}
+    step("standards", lambda: agents.claim_check(main.ask, [data["title"]] + list(pk.get("titles") or []),
+                                                 pk.get("description", ""), [data.get("hook_text", "")] +
+                                                 list(pk.get("thumb_texts") or []), agents.fact_sheet(data.get("pick")),
+                                                 " ".join(s["narration"] for s in data["scenes"])))
     res["short_final"] = [s["narration"] for s in data["scenes"]]
     res["short_facts"] = (data.get("pick") or {}).get("facts")
 pick_l = step("choose_story_long", lambda: agents.choose_story(main.ask, used, main.ANGLES[3], "long video (9-10 minutes)"))

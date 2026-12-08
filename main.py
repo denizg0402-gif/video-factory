@@ -691,6 +691,22 @@ def main():
     own = agents.clean_package({"titles": [data["title"]], "description": data.get("description", "")}, known)
     data["title"] = own["titles"][0] if own.get("titles") else agents._calm_caps(data["title"])
     data["description"] = own.get("description", data.get("description", ""))
+    # standards editor: no title / on-screen text / description may promise something untrue
+    cand = list(dict.fromkeys([data["title"]] + [str(t) for t in (pk.get("titles") or [])]))
+    good, data["description"], bad_screen, safe = agents.claim_check(
+        ask, cand, data.get("description", ""), [data.get("hook_text", "")], agents.fact_sheet(data.get("pick")),
+        " ".join(s["narration"] for s in data["scenes"]))
+    if pk.get("titles"):
+        try:
+            best_t = pk["titles"][int(pk.get("best_title", 0))]
+        except (TypeError, ValueError, IndexError):
+            best_t = pk["titles"][0]
+        pk["titles"] = [t for t in pk["titles"] if t in good]
+        pk["best_title"] = pk["titles"].index(best_t) if best_t in pk["titles"] else 0
+    if data["title"] not in good:
+        data["title"] = good[0] if good else (safe or data["title"])
+    if data.get("hook_text") and data["hook_text"] in bad_screen:
+        data["hook_text"] = ""
     titles = [norm_text(t).strip() for t in (pk.get("titles") or []) if norm_text(t).strip()]
     if titles:
         try:

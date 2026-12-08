@@ -589,6 +589,19 @@ def main():
             print("Packaged title:", o["title"])
     agents.clean_package(o, known)  # also the outline's own titles/description when the packager failed
     ok_outline(o)
+    # standards editor: no title / thumbnail text / description may promise something untrue
+    now = [o["title"]] + list(o.get("alt_titles") or [])
+    good, o["description"], bad_screen, safe = agents.claim_check(
+        ask, now, o.get("description", ""), [o.get("thumb_number", "")] + list(o["thumb_texts"]),
+        agents.fact_sheet(o.get("_pick")), script_text)
+    if not good and safe:
+        good = [safe]
+    if good and good != now:
+        o["titles"], o["best_title"] = good, 0
+    if o.get("thumb_number") in bad_screen:
+        o["thumb_number"] = ""
+    o["thumb_texts"] = [t for t in o["thumb_texts"] if t not in bad_screen]
+    ok_outline(o)
     o["agent_notes"] = notes
 
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh

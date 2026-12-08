@@ -59,6 +59,9 @@ def fake_ask(prompt, check):
                  "still_check": ["opening year"]}
         else:
             d = {"scenes": [{"i": s["i"], "narration": s["narration"].replace("tiny", "small")} for s in scenes]}
+    elif "STANDARDS EDITOR" in prompt:
+        d = {"false_titles": [1], "false_screen_texts": ["ALMOST DIED"], "description_ok": True,
+             "fixed_description": "", "safe_title": "Starbucks: The Shop That Shrank To Grow", "why": "test"}
     elif "You are the PRODUCER" in prompt:
         d = {"scores": {"hook": 6, "story": 7, "humor": 5, "clarity": 8, "pacing": 7, "packaging": 6},
              "weakest": "the hook", "fixes": [{"i": 0, "narration": "In 1971, three friends opened one tiny shop. "

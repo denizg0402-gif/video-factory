@@ -702,22 +702,96 @@ def producer_review(ask, scenes, title, hook_text, kind, sheet="", max_fix=3, ma
             pass
     overall = sum(scores.values()) / max(1, len(scores)) if scores else 10
     scores["overall"] = round(overall, 1)
-    fixes = []
+    fixes, n = [], 0
     if overall < 8 or scores.get("hook", 10) < 8 or scores.get("humor", 10) < 7:
-        for f in (data.get("fixes") or [])[:max_fix]:
-            if isinstance(f, dict) and _nums_ok(f.get("narration", ""), known):
+        got = [f for f in (data.get("fixes") or []) if isinstance(f, dict) and f.get("narration")]
+        if not got:  # models often score but forget the rewrites: ask for them on their own
+            got = _producer_rewrites(ask, scenes, str(data.get("weakest", "")), sheet, kind, max_fix, max_ratio)
+        for f in got[:max_fix]:
+            if _nums_ok(f.get("narration", ""), known):
                 fixes.append(f)
-            elif isinstance(f, dict):
+            else:
                 print("Agent 'producer': a rewrite added an unverified number, ignored")
         n = _apply(scenes, fixes, 0.6, max_ratio)
-    else:
-        n = 0
+        if fixes and n < len(fixes):
+            print(f"Agent 'producer': {len(fixes) - n} rewrites ignored (too long/short or unchanged)")
     better = str(data.get("better_title") or "").strip()
     if better and (len(better) > 70 or not _nums_ok(better, known)):
         better = ""
     print(f"Agent 'producer': scores {scores} - rewrote {n} scenes"
           + (f" | weakest: {str(data.get('weakest', ''))[:120]}" if data.get("weakest") else ""))
     return scores, better
+
+
+def _producer_rewrites(ask, scenes, weakest, sheet, kind, max_fix, max_ratio):
+    """A focused second request: only the rewrites of the weakest scenes."""
+    limit = "about the same length or shorter" if max_ratio <= 1.15 else "at most a little longer"
+    prompt = (f"You are the PRODUCER of 'Boardroom Tales' (true business stories as cartoons, dry observational "
+              f"humor). The weakest part of this {kind} script: {weakest or 'the hook and the jokes'}\n"
+              f"Rewrite the {max_fix} weakest scenes (always include scene 0 if the hook could be stronger). Make "
+              "the hook a surprising true claim or question; give a flat scene one real joke about what actually "
+              "happened (irony, understatement); turn lists into cause and effect. Keep every fact and number; add "
+              f"no fact or number that is not in the script or fact sheet; {limit}.\n" + sheet +
+              "\nScenes (JSON):\n" + json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
+              "\nReturn ONLY JSON: {\"fixes\": [{\"i\": 0, \"narration\": \"...\"}]}")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("fixes"), list) and len(d["fixes"]) > 0)
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'producer' rewrites skipped:", str(e)[:100])
+        return []
+    return [f for f in data["fixes"] if isinstance(f, dict) and f.get("narration")]
+
+
+CLAIM_RULES = (
+    "You are the STANDARDS EDITOR of 'Boardroom Tales', a channel of TRUE business stories. YouTube punishes "
+    "misleading titles, and viewers leave when a title lies. Check every title, the on-screen text and the "
+    "description against the FACT SHEET and the SCRIPT. A text is FALSE if it states or implies something they do "
+    "not support (wrong company, wrong animal/object, an event that did not happen, a cause the facts do not show, "
+    "an exaggeration like 'saved' or 'destroyed' that the facts do not back). Curiosity and drama are fine; "
+    "untrue claims are not.\n"
+)
+
+
+def claim_check(ask, titles, description, screen_texts, sheet, script):
+    """Finds false or misleading titles / screen texts / description. Returns
+    (good_titles, description, bad_screen_texts, safe_title)."""
+    titles = [str(t) for t in titles if str(t).strip()]
+    if not titles or not (sheet or script):
+        return titles, description, [], ""
+    prompt = (CLAIM_RULES + "FACT SHEET:\n" + (sheet or "(none)")[:5000] + "\nSCRIPT:\n" + script[:5000] +
+              "\nTITLES:\n" + "\n".join(f"{i}: {t}" for i, t in enumerate(titles)) +
+              "\nON-SCREEN TEXTS: " + json.dumps([str(x) for x in screen_texts if x], ensure_ascii=False) +
+              "\nDESCRIPTION: " + str(description) +
+              "\nReturn ONLY JSON: {\"false_titles\": [1], \"false_screen_texts\": [\"...\"], "
+              "\"description_ok\": true, \"fixed_description\": \"\", \"safe_title\": \"a true, curious "
+              "title, max 60 characters, contains the brand\", \"why\": \"...\"}")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("false_titles", []), list))
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'standards editor' skipped:", str(e)[:100])
+        return titles, description, [], ""
+    bad = set()
+    for i in data.get("false_titles") or []:
+        try:
+            bad.add(int(i))
+        except (TypeError, ValueError):
+            pass
+    good = [t for i, t in enumerate(titles) if i not in bad]
+    known = _numbers(sheet + " " + script)
+    safe = str(data.get("safe_title") or "").strip()
+    if len(safe) > 70 or len(safe) < 15 or not _nums_ok(safe, known):
+        safe = ""
+    if data.get("description_ok") is False:
+        fixed = str(data.get("fixed_description") or "").strip()
+        if 40 <= len(fixed) <= 1000 and _nums_ok(fixed, known):
+            description = fixed
+    bad_screen = [str(x) for x in data.get("false_screen_texts") or [] if str(x).strip()]
+    if bad or bad_screen or data.get("description_ok") is False:
+        print(f"Agent 'standards editor': {len(bad)} misleading titles removed, screen texts flagged {bad_screen}"
+              f" | {str(data.get('why', ''))[:150]}")
+    else:
+        print("Agent 'standards editor': titles and description are truthful")
+    return good, description, bad_screen, safe
 
 
 def fact_sheet(pick):
