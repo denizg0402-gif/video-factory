@@ -1,9 +1,9 @@
 {
- "time": "2026-12-08 22:41:16",
+ "time": "2026-12-08 22:47:54",
  "steps": {
   "gemini_models": {
    "ok": true,
-   "sec": 0.2,
+   "sec": 0.1,
    "out": [
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
@@ -14,12 +14,12 @@
   },
   "groq_model": {
    "ok": true,
-   "sec": 0.2,
+   "sec": 0.1,
    "out": "openai/gpt-oss-120b"
   },
   "wiki_text": {
    "ok": true,
-   "sec": 1.0,
+   "sec": 0.7,
    "out": [
     9792,
     [
@@ -32,213 +32,312 @@
       "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
      },
      {
-      "title": "Wikipedia: Lego Universe",
-      "uri": "https://en.wikipedia.org/wiki/Lego_Universe"
+      "title": "Wikipedia: Bionicle",
+      "uri": "https://en.wikipedia.org/wiki/Bionicle"
+     },
+     {
+      "title": "Wikipedia: The Toys That Made Us",
+      "uri": "https://en.wikipedia.org/wiki/The_Toys_That_Made_Us"
      }
     ]
    ]
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 4.0,
+   "sec": 4.9,
    "out": {
-    "topic": "The Rise of TikTok: From Chinese Lip‑Sync App to Global Youth Empire",
-    "brand": "TikTok",
-    "hook": "A 15‑second video platform exploded into a cultural juggernaut in just five years.",
+    "topic": "The Rise of Crocs: From Boat Shoes to Billion-Dollar Footwear",
+    "brand": "Crocs",
+    "hook": "What started as a quirky foam clog for boaters turned into a global fashion phenomenon worth $2 billion.",
     "facts": [
-     "TikTok was launched in the international market in September 2017.",
-     "On 9 November 2017, ByteDance spent nearly $1 billion to purchase Musical.ly.",
-     "Musical.ly was initially released in August 2014.",
-     "TikTok merged with Musical.ly on 2 August 2018 with existing accounts and data consolidated into one app, keeping the title TikTok.",
-     "On 23 January 2018, the TikTok app ranked first among free application downloads on app stores in Thailand and other countries.",
-     "TikTok has been downloaded more than 130 million times in the United States and has reached 2 billion downloads worldwide, according to data from mobile research firm Sensor Tower.",
-     "In July 2020, TikTok, excluding Douyin, reported close to 800 million monthly active users worldwide after less than four years of existence.",
-     "In May 2021, TikTok appointed Shou Zi Chew as their new CEO who assumed the position from interim CEO Vanessa Pappas, following the resignation of Kevin A. Mayer on 27 August 2020.",
-     "In September 2021, TikTok reported that it had reached 1 billion users.",
-     "In 2021, TikTok earned $4 billion in advertising revenue.",
-     "In October 2022, TikTok was reported to be planning an expansion into the e-commerce market in the US, following the launch of TikTok Shop in the United Kingdom.",
-     "In March 2023, advertising on TikTok in the US grew by 11% according to Sensor Tower.",
-     "In March 2024, The Wall Street Journal reported that TikTok's growth in the US had stagnated."
+     "In 2021, Crocs, Inc. acquired the Italian footwear brand HEYDUDE for $2.5 billion.",
+     "In 2025, Crocs revenue stood at $3.3 billion, an increase of 1.5% from the previous year.",
+     "Crocs had sold 300 million pairs of shoes by year 2017.",
+     "In August 2018, Crocs announced it was closing its last company‑operated manufacturing plants in Mexico and Italy.",
+     "In June 2020, Crocs moved the headquarters from Niwot, Colorado, to Broomfield.",
+     "In 2020, the company launched \"A Free Pair for Healthcare\" offering healthcare workers a free pair of their shoes and sent 100,000 pairs of shoes to hospitals.",
+     "Between 2020 and 2022, Crocs experienced a surge in sales, with sales having a two‑digit rise annually during this period.",
+     "In December 2025, Crocs filed a lawsuit against US Customs and Border Protection, the Department of the Treasury, the Department of Homeland Security, and the Office of the US Trade Representative, seeking $54 million in refunds for tariffs imposed by the second Trump administration.",
+     "In October 2006, Crocs, Inc. purchased Jibbitz for $10 million, or $20 million if Jibbitz met earnings goals.",
+     "In January 2007, Crocs acquired assets of Ocean Minded for $1.75 million in cash, plus potentially $3.75 million based on performance.",
+     "In July 2007 Crocs agreed to buy Bite Footwear for $1.75 million, or up to double that based on earnings results.",
+     "In April 2008, Crocs acquired Tidal Trade, Inc. for $4.6 million.",
+     "In February 2022, Crocs acquired the Italian shoe company HEYDUDE for $2.3 billion.",
+     "In 2008, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
+     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
+     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
+     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
+     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
+     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
+     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
+     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
+     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear."
     ],
     "funny": [
-     "TikTok blocks users in mainland China and Hong Kong via Internet geolocation and country codes of SIM cards, yet its domestic version Douyin is available to shield Chinese users from politically sensitive content posted by foreign users.",
-     "In 2026, police in Hubei Province announced that a man was warned and fined for ‘unauthorized use’ of a Honor phone at home to connect to a VPN, browsing the foreign TikTok app."
+     "In 2007, then‑U.S. president George W. Bush publicly wore black Crocs with socks.",
+     "In 2007, comedian Bill Maher stated during a 2007 episode of his show Real Time that people should \"stop wearing plastic shoes\".",
+     "In 2008, fashion consultant Tim Gunn told Time, \"[The Croc] looks like a plastic hoof. How can you take that seriously?\".",
+     "In 2015, Prince George was photographed at a charity event wearing navy blue Crocs, and after one week this created a 1,500% increase of sales according to a spokesperson for Amazon.com."
     ],
     "sources": [
      {
-      "title": "Wikipedia: TikTok",
-      "uri": "https://en.wikipedia.org/wiki/TikTok"
+      "title": "Wikipedia: Crocs",
+      "uri": "https://en.wikipedia.org/wiki/Crocs"
      },
      {
-      "title": "Wikipedia: Censorship of TikTok",
-      "uri": "https://en.wikipedia.org/wiki/Censorship_of_TikTok"
+      "title": "Wikipedia: Croc",
+      "uri": "https://en.wikipedia.org/wiki/Croc"
      },
      {
-      "title": "Wikipedia: Libs of TikTok",
-      "uri": "https://en.wikipedia.org/wiki/Libs_of_TikTok"
-     },
-     {
-      "title": "Wikipedia: TikTok USDS",
-      "uri": "https://en.wikipedia.org/wiki/TikTok_USDS"
+      "title": "Wikipedia: Croc 2",
+      "uri": "https://en.wikipedia.org/wiki/Croc_2"
      }
     ],
-    "story": "TikTok was launched internationally in September 2017 and merged with Musical.ly on 2 August 2018.",
-    "source_text": "### Wikipedia: TikTok\nTikTok is a Chinese social networking service and short-form online video platform. It hosts user-submitted videos, which range in duration from three seconds to 60 minutes. It can be accessed through a mobile app or through its website. Despite being a Chinese-made app, TikTok is blocked in mainland China and Hong Kong, with Douyin being available there instead. While TikTok and Douyin share a similar user interface, the platforms operate separately. \nSince its launch, TikTok has become one of the world's most popular social media platforms, using recommendation algorithms to connect content creators and influencers with new audiences. In April 2020, TikTok surpassed two billion mobile downloads worldwide. The popularity of TikTok has allowed viral trends in food, fashion, and music to take off and increase the platform's cultural impact worldwide.\nTikTok has come under scrutiny due to data privacy violations, mental health concerns, misinformation, offensive content, addictive algorithm, its role during the Gaza war, and, following its 2026 divestiture in the U.S., alleged censorship of criticism of Donald Trump and discussions of Jeffrey Epstein. While TikTok remains accessible to users in most countries, a minority of countries (including China, India and Afghanistan) have implemented full or partial bans. Many other countries limit TikTok's use on government-issued devices for security or privacy reasons.\n\n\n\n[TikTok] === TikTok ===\nByteDance planned on Douyin expanding overseas. The founder of ByteDance, Zhang Yiming, stated that \"China is home to only one-fifth of Internet users globally. If we don't expand on a global scale, we are bound to lose to peers eyeing the four-fifths. So, going global is a must.\"\nByteDance created TikTok as an overseas version of Douyin. TikTok was launched in the international market in September 2017. On 9 November 2017, ByteDance spent nearly $1 billion to purchase Musical.ly, a startup headquartered in Shanghai with an overseas office in Santa Monica, California. Musical.ly was a social media video platform that allowed users to create short lip-sync and comedy videos, initially released in August 2014. TikTok merged with Musical.ly on 2 August 2018 with existing accounts and data consolidated into one app, keeping the title TikTok.\nOn 23 January 2018, the TikTok app ranked first among free application downloads on app stores in Thailand and other countries. TikTok has been downloaded more than 130 million times in the United States and has reached 2 billion downloads worldwide, according to data from mobile research firm Sensor Tower (those numbers exclude Android users in China).\nIn the United States, Jimmy Fallon, Tony Hawk, and other celebrities began using the app in 2018. Other celebrities like Jennifer Lopez, Jessica Alba, Will Smith, and Justin Bieber joined TikTok. In January 2019, TikTok allowed creators to embed merchandise sale links into their videos. On 3 September 2019, TikTok and the US National Football League (NFL) announced a multi-year partnership. The agreement came just two days before the NFL's 100th season kick-off at Soldier Field in Chicago where TikTok hosted activities for fans in honor of the deal. The partnership entails the launch of an official NFL TikTok account, which is to bring about new marketing opportunities such as sponsored videos and hashtag challenges. In July 2020, TikTok, excluding Douyin, reported close to 800 million monthly active users worldwide after less than four years of existence.\nIn May 2021, TikTok appointed Shou Zi Chew as their new CEO who assumed the position from interim CEO Vanessa Pappas, following the resignation of Kevin A. Mayer on 27 August 2020. In September 2021, TikTok reported that it had reached 1 billion users. In 2021, TikTok earned $4 billion in advertising revenue.\nIn October 2022, TikTok was reported to be planning an expansion into the e-commerce market in the US, following the launch of TikTok Shop in the United Kingdom. The company posted job listings for staff for a series of order fulfillment centers in the US and was reportedly planning to start the new live shopping business before the end of the year. The Financial Times reported that TikTok will launch a video gaming channel, but the report was denied in a statement to Digiday, with TikTok instead aiming to be a social hub for the gaming community. According to data from app analytics group Sensor Tower, advertising on TikTok in the US grew by 11% in March 2023, with companies including Pepsi, DoorDash, Amazon, and Apple among the top spenders. According to estimates from research group Insider Intelligence, TikTok is projected to generate $14.15 billion in revenue in 2023, up from $9.89 billion in 2022. In March 2024, The Wall Street Journal reported that TikTok's growth in the US had stagnated.\n\n\n\n[TikTok] === Censorship and moderation ===\n\nTikTok's and Douyin's censorship policies have been criticized as non-transparent. Internal guidelines against the promotion of violence, separatism, and \"demonization of countries\" could be used to prohibit content related to the 1989 Tiananmen Square protests and massacre, Falun Gong, the Cambodian genocide, the 1998 Indonesian riots, Kurdish nationalism, ethnic conflicts between blacks and whites or between different Islamic sects, and independence movements in Tibet, Taiwan, Chechnya and Northern Ireland. A more specific list banned criticisms against world leaders, including past and present ones from Russia, the United States, Japan, North and South Korea, India, Indonesia, and Turkey. In 2019, The Guardian reported that TikTok had censored videos of topics not favored by the Chinese government. That year, TikTok took down a video about human rights abuses in the Xinjiang re-education camps against Uyghurs but restored it after 50 minutes as well as the creator's account, saying that the action was a mistake and triggered by a brief \"satirical\" image of Osama bin Laden in another post. Other human rights activists have also said that their TikTok videos discussing human rights violations of the Uyghurs have been taken down.\nTikTok moderators were instructed to suppress posts from \"For You\" recommendations if the users shown were deemed \"too ugly, poor, or disabled\". The consumption of alcohol, full or partial nudity, LGBT, and intersex contents were restricted even in places where they are legal. TikTok has since apologized and instituted a ban against anti-LGBTQ ideology, but censorship continues on Douyin due to regulations in China.\nByteDance said its early guidelines were global and aimed at reducing online harassment and divisiveness when its platforms were still growing. They have been replaced by versions customized by local teams for users in different regions. A March 2021 study by the Citizen Lab found that TikTok did not censor searches politically but was inconclusive about whether posts are. A 2023 paper by the Internet Governance Project at Georgia Institute of Technology concluded that TikTok is \"not exporting censorship, either directly by blocking material, or indirectly via its recommendation algorithm.\"\nAfter increased scrutiny, TikTok said it is granting some outside experts access to the platform's anonymized data sets and protocols, including filters, keywords, criteria for heating, and source code. A December 2023 study by the Network Contagion Research Institute (NCRI) found a \"strong possibility that content on TikTok is either amplified or suppressed based on its alignment with the interests of the Chinese government.\" According to its director, the NCRI is an independent non-profit research organization funded by Rutgers University, the British government, and private donors. The New York Times commented that \"[a]lready, there is evidence that China uses TikTok as a propaganda tool. Posts related to subjects that the Chinese government wants to suppress — like Hong Kong protests and Tibet — are strangely missing from the platform.\" TikTok subsequently restricted the number of hashtags that can be searched under its Creative Center, saying it was \"misused to draw inaccurate conclusions\".\nA historian from the Cato Institute said that there were \"basic errors\" in the Rutgers University study and criticized the uncritical news coverage that followed. The study compares data\n\n[TikTok] === TikTok Notes ===\nIn April 2024, TikTok users started receiving notifications that their current and future picture posts would be shown on a new app called TikTok Notes. The app was not released yet; however, TikTok confirmed it was being worked on. TikTok Notes was a direct competitor to Instagram for photo sharing. Jasmine Enberg, a principal social media analyst at eMarketer, observes that launching Notes as a separate app, instead of as a new feature in TikTok, may have been done in response to regulatory and consumer scrutiny. On 18 April 2024, Notes first released to users in Canada and Australia for limited testing. On 1 April 2025, it was announced that Notes would be shut down on 8 May. It went defunct on 8 May 2025.\n\n\n\n[TikTok] === China ===\nDespite being a Chinese-made app, TikTok blocks users in mainland China and Hong Kong via Internet geolocation and country codes of SIM cards. Instead, the domestic version Douyin is available, presumably to shield Chinese users from politically sensitive content posted by foreign users. The international version can sometimes be accessed by removing mainland China and Hong Kong SIM cards and using a VPN service or data roaming with an overseas SIM card. In 2026, police in Hubei Province, China have announced that a man was warned and fined for “unauthorized use” of a Honor phone at home to connect to a VPN, browsing the foreign TikTok app.\n\n",
+    "story": "Crocs grew from a niche foam clog maker into a billion‑dollar footwear brand, fueled by strategic acquisitions, a surge in pandemic‑era sales, and high‑profile collaborations that revived its image.",
+    "source_text": "### Wikipedia: Crocs\nCrocs, Inc. is an American footwear company based in Broomfield, Colorado, which manufactures and markets the Crocs brand of foam footwear. Crocs, Inc. terms these \"clogs\", but they do not contain wood like traditional clogs. In 2021, they acquired the Italian footwear brand HEYDUDE for $2.5 billion. In 2025, Crocs revenue stood at $3.3 billion, an increase of 1.5% from the previous year.\n\n\n\n[Crocs] === 2016–present ===\nCrocs had sold 300 million pairs of shoes by year 2017. In August 2018, Crocs announced it was closing its last company-operated manufacturing plants in Mexico and Italy. In June 2020, Crocs moved the headquarters from Niwot, Colorado, to Broomfield.\nIn 2020, in response to the COVID-19 pandemic, the company launched \"A Free Pair for Healthcare\" offering healthcare workers a free pair of their shoes. Crocs also sent 100,000 pairs of shoes to hospitals to be distributed to staff.\nIn the years 2020 to 2022, Crocs experienced a surge in sales due to several factors. One reason for the brand's resurgence was a shift in consumer behavior during the COVID-19 pandemic, with many people looking for footwear that they could wear while working from home. Additionally, Crocs benefited from collaborations with high-profile fashion designers and a marketing campaign that helped to revitalize the brand's image. As a result of these factors, Crocs' sales had a two-digit rise annually during this period.\nIn December 2025, Crocs filed a lawsuit against US Customs and Border Protection, the Department of the Treasury, the Department of Homeland Security, and the Office of the US Trade Representative, seeking $54 million in refunds for tariffs imposed by the second Trump administration that the company was required to pay.\n\n\n\n[Crocs] === Acquisitions ===\nIn October 2006, Crocs, Inc. purchased Jibbitz, a manufacturer of accessories that snap into the holes in Croc's shoes, for $10 million, or $20 million if Jibbitz met earnings goals.\nIn January 2007, Crocs acquired assets of Ocean Minded for $1.75 million in cash, plus potentially $3.75 million based on performance. Ocean Minded makes leather and ethylene-vinyl acetate-based footwear. In July 2007 Crocs agreed to buy shoe- and sandal-maker Bite Footwear, based in Redmond, Washington, for $1.75 million, or up to double that based on earnings results.\nIn April 2008, Crocs acquired Tidal Trade, Inc. (\"Tidal Trade\"), the company's third-party distributor in South Africa, for $4.6 million. The company recorded $1.4 million in customer relationships on the date of acquisition. Crocs repurchased inventory previously sold to Tidal Trade and accordingly recognized a reduction of revenue of approximately $2.1 million. Also in April the company acquired Tagger International B.V. (\"Tagger\"), a private limited liability company incorporated under Dutch law that manufactures messenger bags. Tagger was partially owned by the Managing Director of Crocs Europe B.V. The company acquired all Tagger assets for $2 million;– $90,000 for inventory and $1.9 million for the Tagger trademark. Later in June, Crocs liquidated Fury, Inc. two years after acquiring it, after efforts to sell it off were unsuccessful. As a result, Crocs wrote off $250,000 related to the remaining customer relationships, intangible assets, and trademarks over three months.\nIn February 2022, Crocs acquired the Italian shoe company HEYDUDE for $2.3 billion, as well as issuance of stock to one owner of HEYDUDE.\nSince the beginning of Russia's full-scale invasion of Ukraine, the company's operations in Russia, including retail, e-commerce sales and imports into the country, have been suspended with a promise of support through donations to UNICEF.\n\n\n\n[Crocs] === Products ===\nCrocs are made in a variety of styles and colors. The Classic styles are available in more than 30 colors. A \"Fuzz Collection\" with woolly liners extends the brand's range to winter wear.\nCrocs also sells other fashion accessories. Jibbitz are decorations that can be clipped to the ventilation holes in the shoes.\nIn 2008, the company entered the golf shoe marketplace by acquiring the golf shoe manufacturer Bite Footwear and introducing a Croc-styled pair of golf shoes, the Ace.\nAfter the acquisition of HeyDude for $2.5 billion in 2022, the shoemaker expanded into shoes other than their patent clogs, and they also started manufacturing apparel.\n\n\n\n[Crocs] == Health and safety ==\n\nSome Crocs shoes were tested and recommended by the U.S. Ergonomics company in 2005 and were accepted by the American Podiatric Medical Association in 2009. In 2008, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear, to help reduce foot injuries.\nFootwear such as Crocs and flip-flops came under scrutiny in 2006 in the U.S. and in 2008 in Japan when children suffered injuries after the shoes became caught in escalator mechanisms. This was due to the soft shoe material combined with the smaller size of children's feet. In 2008, Japan's Ministry of International Trade and Industry, after receiving 65 complaints of injuries, requested that Crocs change its design.\nInternationally, some healthcare facilities introduced policies in 2007 regulating Crocs. Rapid City Regional Hospital in South Dakota changed its dress code to prohibit the sandal variants and those with holes, citing safety concerns, but allowed closed-top \"Professional\" and the healthcare-focused \"Rx\" Crocs to be worn. Over 100 hospitals in Canada were advised to implement similar policies. Blekinge and Karolinska University hospitals in Sweden banned the wearing of \"Forsberg slippers\" (Foppatofflor) by staff, due to high voltage static electricity buildup which was observed to interfere with electronic equipment. City hospitals in Vienna, Austria, announced banning Crocs, often worn by nursing staff, to comply with antistatic requirements.\nCrocs announced the Fuse and two others in 2009, formulated to dissipate static electricity by European standard EN ISO 20347:2004 (E), for use in the medical sector.\n\n\n\n[Crocs] == Cultural influence ==\n \nSales of Crocs increased dramatically starting in 2009, with The New York Times stating that first-quarterly sales roughly tripled from 2006 to 2007. A 2006 article in The Washington Post described the phenomenon: \"Nor is the fashion world enamored of Crocs. Though their maker touts their 'ultra-hip Italian styling,' lots of folks find them hideous.\" In 2007, then-U.S. president George W. Bush publicly wore black Crocs with socks. Comedian Bill Maher stated during a 2007 episode of his show Real Time that people should \"stop wearing plastic shoes\". A 2007 episode of The Daily Show featured comedian Rob Corddry as a reporter satirically following up on that year's lewd conduct arrest of Senator Larry Craig, with Corddry stating that a person wearing Crocs is signaling that \"anything goes\".\nThe 2006 film Idiocracy heavily features footwear as the costume department had a limited budget and Crocs were an inexpensive option. During the 2004 production of the film the team thought that the inexpensive plastic shoes both looked like they could be the shoe of the future but also too stupid to catch on, making them perfect for the film.\nIn 2008, fashion consultant Tim Gunn told Time, \"[The Croc] looks like a plastic hoof. How can you take that seriously?\" A 2008 anti-Crocs essay in Newsweek by ice hockey player Steve Tuttle generated much response from readers who both agreed and disagreed with it. In 2009, then-First Lady Michelle Obama was spotted wearing Crocs with her daughter. Crocs were ranked the sixth worst thing to happen to men in 2007 by Maxim. In 2010, Time magazine listed Crocs as one of the world's \"50 Worst Inventions\". The blog \"IHateCrocs.com\" was founded by two Canadian college students; one of its founders, Kate Leth, referred to the shoes as \"hideous\". The website \"CrocFans.com\" documented the uses of the shoes. The Facebook group \"I Don't Care How Comfortable Crocs Are, You Look Like a Dumbass\" has been mentioned in the media.\nIn the mid-2010s, public perception of Crocs began to shift. In 2015, Prince George was photographed at a charity event wearing navy blue Crocs. After one week, this created a 1,500% increase of sales according to a spokesperson for Amazon.com. Fashion designer Christopher Kane had his models wear Crocs during his show at the 2016 London Fashion Week, and Balenciaga released a 10 cm Croc platform shoe in 2017. Crocs saw a massive surge in popularity in 2020, caused by the rise of casual fashion during the early stages of the COVID-19 pandemic and its worldwide lockdowns. By 2022, they were the best-selling item of clothing on Amazon. Industry experts believed that much of the trend was also driven by Gen Z's desire for \"comfort and unconventional style\". Celebrities such as Justin Bieber, Bad Bunny, Ariana Grande, Post Malone, Nicki Minaj, Questlove, and Kanye West all sported Crocs during the early 2020s, inspiring fans to embrace the shoes' \"newfound coolness\". There have also been limited edition themed Crocs created in collaboration with Bieber, KFC, Hidden Valley Ranch, and Pixar.\nIn August 2026, the creative consultant Emily Keegin wrote in The New York Times that \"Blinged-Up Crocs\" are one of the 25 objects that \"reveal something special about\" America. Her rendering of the place of Crocs in America highlighted both their low original reputation, their re-evaluation, and their function-over-form design, noting that \"in the right light, even ugly can be cute.\"\n\n\n\n[Croc] === Gaming ===\nCroc (game designer), a French video game designer\nCroc (series), a series of platformer video games.\nCroc: Legend of the Gobbos, a 3D platform video game\nCroc (2000 video game), a 2D sidescroller based on the above game\n\n",
     "verified": true
    }
   },
   "short_script": {
+   "ok": false,
+   "sec": 118.0,
+   "error": "Could not generate a script with any provider",
+   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/video-factory/video-factory/tests/llm_probe.py\", line 24, in step\n    out = fn()\n          ^^^^\n  File \"/home/runner/work/video-factory/video-factory/tests/llm_probe.py\", line 39, in <lambda>\n    data = step(\"short_script\", lambda: main.generate_script(used))\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/video-factory/video-factory/main.py\", line 392, in generate_script\n    raise SystemExit(\"Could not generate a script with any provider\")\nSystemExit: Could not generate a script with any provider\n"
+  },
+  "choose_story_long": {
    "ok": true,
-   "sec": 15.2,
+   "sec": 57.8,
    "out": {
-    "topic": "Disney Rise",
-    "title": "Disney’s $3.5B Leap: From Tiny Studio to Global Empire",
-    "hook_text": "DISNEY’S $3.5B EXPANSION",
-    "description": "A quick cartoon tale of how a small 1923 studio grew into a worldwide brand, using real numbers and a few laughs.",
-    "tags": [
-     "Disney",
-     "Animation",
-     "BusinessStory"
+    "topic": "The Rivalry of Microsoft and Google",
+    "brand": "Microsoft and Google",
+    "hook": "In the world of tech giants, two titans clash - a tale of innovation, competition, and the battle for dominance in search and software industries.",
+    "facts": [
+     "In October 2010, Google discovered that Bing appeared to be imitating Google's auto-correct results for a misspelling.",
+     "Google configured its search engine to return specific unrelated results for 100 nonsensical queries as a honeypot.",
+     "In 9 out of the 100 queries, Bing started returning the same results as Google despite the only connection being that Google's results connected the two.",
+     "Microsoft's spokesperson responded to the copying allegations by stating, 'We do not copy Google's results.'",
+     "Bing's Vice President, Harry Shum, stated that Microsoft uses over 1,000 different signals and features in its ranking algorithm.",
+     "Microsoft Copilot was launched in February of 2023 as Microsoft's main replacement for the discontinued Cortana from Windows 10.",
+     "The service was introduced in February 2023 under the name Bing Chat as a built-in feature for Microsoft Bing and Microsoft Edge.",
+     "Microsoft introduced the Microsoft 365 Copilot app in January of 2025, which was a rebranded version of the Microsoft 365 app.",
+     "On March 16, 2023, Microsoft announced a work version of Bing Chat named Microsoft 365 Copilot.",
+     "As of its announcement date on March 16, 2023, Microsoft 365 Copilot had been tested by 20 initial users.",
+     "By May 2023, Microsoft had broadened its reach to 600 customers who were willing to pay for early access.",
+     "As of July 2023, the tool's pricing was set at US$30 per user, per month for specific Microsoft 365 customers.",
+     "On August 29, 2007, Microsoft acquired Parlano, the developer of the persistent group chat tool MindAlign.",
+     "On March 4, 2016, Microsoft considered acquiring Slack for $8 billion.",
+     "The proposal to acquire Slack was reportedly opposed by Bill Gates, who advocated for focusing on enhancing Skype for Business instead.",
+     "Microsoft announced Microsoft Teams on November 2, 2016, at an event in New York City.",
+     "Teams launched worldwide on March 14, 2017.",
+     "In September 2019, Microsoft announced the retirement of Skype for Business in favor of Teams, which took effect on July 31, 2021.",
+     "On March 19, 2020, Microsoft reported 44 million daily active users for Teams.",
+     "In April 2020, the Teams platform logged 4.1 billion meeting minutes in a single day."
     ],
+    "funny": [
+     "Google set up a honeypot using 100 nonsensical queries such as 'hiybbprqag' to catch Bing copying results.",
+     "Bing appeared to imitate Google's auto-correct results for a misspelling, despite not actually fixing the spelling of the term.",
+     "Microsoft considered acquiring Slack for $8 billion, but the proposal was reportedly opposed by Bill Gates."
+    ],
+    "sources": [
+     {
+      "title": "Wikipedia: Microsoft Copilot",
+      "uri": "https://en.wikipedia.org/wiki/Microsoft_Copilot"
+     },
+     {
+      "title": "Wikipedia: Microsoft Teams",
+      "uri": "https://en.wikipedia.org/wiki/Microsoft_Teams"
+     },
+     {
+      "title": "Wikipedia: Chromium (web browser)",
+      "uri": "https://en.wikipedia.org/wiki/Chromium_(web_browser)"
+     },
+     {
+      "title": "Wikipedia: Microsoft Bing",
+      "uri": "https://en.wikipedia.org/wiki/Microsoft_Bing"
+     }
+    ],
+    "story": "Microsoft and Google engaged in a search engine rivalry where Google accused Bing of copying its auto-correct results, while Microsoft countered that the data came from its own users' clickstream.",
+    "source_text": "### Wikipedia: Microsoft Copilot\nMicrosoft Copilot is a generative artificial intelligence chatbot developed by Microsoft AI, a division of Microsoft. Based on the Microsoft Prometheus large language model, it was launched in February of 2023 as Microsoft's main replacement for the discontinued Cortana from Windows 10.\nThe service was introduced in February 2023 under the name Bing Chat, as a built-in feature for Microsoft Bing and Microsoft Edge but would later be integrated into Windows and Microsoft 365 under various names. Over the course of 2023, Microsoft began to unify the Copilot branding across its various chatbot products, cementing the \"copilot\" analogy. \nMicrosoft introduced the Microsoft 365 Copilot app in January of 2025, which was a rebranded version of the Microsoft 365 app. The app works differently than the consumer version of Copilot, being centered more on work, business and education users.\nCopilot utilizes the Microsoft Prometheus model, built upon OpenAI's GPT large language models, which in turn have been fine-tuned using both supervised and reinforcement learning techniques. Copilot's conversational interface style resembles that of ChatGPT. The chatbot is able to cite sources, create poems, generate songs, and use numerous languages and dialects.\nMicrosoft operates Copilot on a freemium model. Users on its free tier can access most features, while priority access to newer features, including custom chatbot creation, is provided to paid subscribers under paid subscription services. Several default chatbots are available in the free version of Microsoft Copilot, including the standard Copilot chatbot as well as Microsoft Designer, which is oriented towards using its Image Creator to generate images based on text prompts.\n\n\n\n[Microsoft Bing] === Alleged copying of Google results ===\nBing has been criticized by competitor Google for utilizing user input via Internet Explorer, the Bing Toolbar, or Suggested Sites, to add results to Bing. After discovering in October 2010 that Bing appeared to be imitating Google's auto-correct results for a misspelling, despite not actually fixing the spelling of the term, Google set up a honeypot, configuring the Google search engine to return specific unrelated results for 100 nonsensical queries such as hiybbprqag. Over the next couple of weeks, Google engineers entered the search term into Google, while using Microsoft Internet Explorer, with the Bing Toolbar installed and the optional Suggested Sites enabled. In 9 out of the 100 queries, Bing later started returning the same results as Google, despite the only apparent connection between the result and search term being that Google's results connected the two.\nMicrosoft's response to this issue, coming from a company spokesperson, was: \"We do not copy Google's results.\" Bing's Vice President, Harry Shum, later reiterated that the search result data Google claimed that Bing copied had in fact come from Bing's very own users. Shum wrote that \"we use over 1,000 different signals and features in our ranking algorithm. A small piece of that is clickstream data we get from some of our customers, who opt into sharing anonymous data as they navigate the web in order to help us improve the experience for all users.\"\n\nMicrosoft stated that Bing was not intended to be a duplicate of any existing search engines.\n\n\n\n[Microsoft Teams] == History ==\nOn August 29, 2007, Microsoft acquired Parlano, the developer of the persistent group chat tool MindAlign. Years later, on March 4, 2016, Microsoft considered acquiring Slack for $8 billion. However, the proposal was reportedly opposed by Bill Gates, who advocated for focusing on enhancing Skype for Business instead. Lu Qi, then executive vice president of Applications and Services, had led the initiative to pursue the Slack acquisition. Following Lu's departure later that year, Microsoft announced Microsoft Teams on November 2, 2016, at an event in New York City, positioning it as a direct competitor to Slack. Teams launched worldwide on March 14, 2017. The service was initially led by corporate vice president Brian MacDonald and Chester Clamp.\nIn response to the launch, Slack published a full-page advertisement in The New York Times welcoming the competition and outlining its product philosophy. Although Slack was used by 28 companies in the Fortune 100, The Verge wrote that executives would question paying for the service if Teams provides a similar function in their company's existing Office 365 subscription. However, ZDNET noted that the platforms initially served different markets, as Teams did not support external users, making it less appealing to small businesses and freelancers, a limitation Microsoft later addressed. In response to Teams' announcement, Slack deepened in-product integration with Google services.\nIn May 2017, Microsoft announced that Teams would replace Microsoft Classroom in Office 365 Education. A free version of Teams was released on July 12, 2018, offering most core features at no cost, albeit with limits on users and storage. In January 2019, Microsoft introduced updates targeting \"Firstline Workers\" to improve Teams' performance across shared or limited-access devices.\nIn September 2019, Microsoft announced the retirement of Skype for Business in favor of Teams, which took effect on July 31, 2021. In early 2020, Microsoft introduced a push-to-talk \"Walkie Talkie\" feature aimed at firstline workers using smartphones and tablets over Wi-Fi or cellular networks.\nThe COVID-19 pandemic significantly boosted usage of Teams. On March 19, 2020, Microsoft reported 44 million daily active users. In April, the platform logged 4.1 billion meeting minutes in a single day.\nA public preview of Microsoft Teams for Linux was released in December 2019, but the Linux client was discontinued in 2022. In July 2020, Microsoft shut down its video game livestreaming platform Mixer, and announced that some of its technologies would be repurposed for use in Teams.\nOn February 28, 2025, Microsoft announced that Skype would be fully retired on May 5, 2025, with users given options to export their data or transition to Microsoft Teams.\nIn October 2025, together with other Microsoft 365 suite apps, Teams had its logo updated.\n\n\n\n[Microsoft Copilot] === As Microsoft 365 Copilot ===\n\nOn March 16, 2023, Microsoft announced a work version of Bing Chat named Microsoft 365 Copilot, designed for Microsoft 365 applications and services. Its primary marketing focus is as an added feature to Microsoft 365, with an emphasis on the enhancement of business productivity. Microsoft has also demonstrated Copilot's accessibility on the mobile version of Outlook to generate or summarize emails with a mobile device.\nAt its Build 2023 conference, Microsoft announced its plans to integrate Bing Chat into Windows, initially called Windows Copilot, into Windows 11, allowing users to access it directly through the taskbar.\nAlongside the voice access feature for Windows 11, Microsoft presented Bing Chat, Microsoft 365 Copilot, and Windows Copilot as primary alternatives to Cortana when announcing the shutdown of its standalone app on June 2, 2023.\nAs of its announcement date, Microsoft 365 Copilot had been tested by 20 initial users. By May 2023, Microsoft had broadened its reach to 600 customers who were willing to pay for early access, and concurrently, new Copilot features were introduced to the Microsoft 365 apps and services. As of July 2023, the tool's pricing was set at US$30 per user, per month for Microsoft 365 E3, E5, Business Standard, and Business Premium customers.\nMicrosoft reused the Microsoft 365 Copilot name again as the Microsoft 365 app and website are now called Microsoft 365 Copilot as of January 2025.\n\n\n\n[Microsoft Bing] === Microsoft Copilot ===\n\nMicrosoft Copilot, formerly known as Bing Chat, is an chatbot developed by Microsoft and released in 2023. Copilot utilizes the Microsoft Prometheus model, built upon OpenAI's GPT-4 foundational large language model, which in turn has been fine-tuned using both supervised and reinforcement learning techniques. Copilot can serve as a chat tool, write different types of content from poems to songs to stories to reports, provide the user with information and insights on the website page open in the browser, and use its Microsoft Designer feature to design a logo, drawing, artwork, or other image based on text. Microsoft Designer supports over a hundred languages.\nCopilot can also cite its sources, similarly to Google's Bard after its Gemini integration, xAI's Grok, and OpenAI's ChatGPT, which Copilot's conversational interface style appears to mimic. Copilot is capable of understanding and communicating in major languages including English, French, Italian, Chinese, Japanese, and Portuguese, but also dialects such as Bavarian. The chatbot is designed to function primarily in Microsoft Edge, Skype, or the Bing app, through a dedicated webpage or internally using built-in app features.\n\n\n\n[Microsoft Teams] == Anti-trust controversy ==\nIn July 2023, the European Commission opened an anti-trust investigation into the possibility that Microsoft unfairly used its office suite market power to increase sales of Teams and hurt its competitors. The next month, Microsoft announced it would make Teams an optional part of the Microsoft 365 bundle, and provide more information to software developers to allow Teams users to transition to competing software with their Teams data. In early 2023, Microsoft updated Teams to open links from chats in Microsoft Edge instead of the default browser set by the user. In June 2024, the EU Commission charged Microsoft with antitrust violations for bundling Microsoft Teams into the Office suite.\n\n\n\n[Microsoft Bing] === Copyright-infringing content ===\nOn February 20, 2017, Bing agreed to a voluntary United Kingdom code of practice obligating it to demote links to copyright-infringing content in its search res",
+    "verified": true
+   }
+  },
+  "long_outline": {
+   "ok": true,
+   "sec": 10.0,
+   "out": {
+    "topic": "The Rivalry: Microsoft vs Google Search Engine War",
+    "brand": "Microsoft and Google",
+    "titles": [
+     "How Google Trapped Microsoft with 100 Fakes",
+     "Did Microsoft Copy Google? The $8B Clue",
+     "The 9/100 Betrayal: Bing vs Google",
+     "Why Microsoft Refused the $8B Slack Deal",
+     "The Honeypot: How Google Caught Bing"
+    ],
+    "best_title": 4,
+    "description": "In 2010, Google set a trap with 100 nonsensical queries to catch their rival red-handed. Discover how Microsoft’s Bing fell for the honeypot and the internal drama that blocked an $8 billion acquisition. This is the true story of the search engine war that defined a decade.",
+    "tags": [
+     "Microsoft vs Google",
+     "Bing Auto Correct Scandal",
+     "Tech Rivalry",
+     "Business History",
+     "Honeypot Strategy",
+     "Slack Acquisition",
+     "Microsoft Teams",
+     "Brand Story",
+     "Cartoon Documentary",
+     "Tech News"
+    ],
+    "thumb_number": "100 FAKE QUERIES",
+    "thumb_texts": [
+     "THE TRAP",
+     "COPING?"
+    ],
+    "thumb_badge": "TRUE STORY",
+    "thumb_prompt": "A giant, glowing search bar floating in a dark void, with 100 small, broken question mark icons raining down from the top right, the left half of the image is dark and empty for text",
+    "thumb_prompt_b": "A massive, cracked computer monitor on the right side displaying a red error code, surrounded by smoke, set against a pitch-black background on the left",
+    "thumb_query": "cartoon style, dramatic lighting, dark background, giant search bar, raining question marks, no text, no logos",
+    "thumb_emotion": "shocked",
     "cast": {
      "main": {
-      "hat": "fedora",
-      "hair": "none",
-      "mustache": true,
+      "hat": "none",
+      "hair": "side",
+      "mustache": false,
       "beard": false,
       "glasses": false,
-      "suit_color": "#2f5fb3",
-      "hat_color": "#4f6b3a"
+      "suit_color": "#0078d4",
+      "hat_color": "#000000"
      },
-     "rival": null
+     "rival": {
+      "hat": "beanie",
+      "hair": "spiky",
+      "mustache": false,
+      "beard": false,
+      "glasses": true,
+      "suit_color": "#4285f4",
+      "hat_color": "#ffffff"
+     }
     },
+    "pinned_comment": "Do you think one company copying another's features is unethical, or just smart business? Let us know in the comments!",
+    "verify": [
+     "Google configured 100 nonsensical queries as a honeypot in October 2010.",
+     "Bing returned the same results as Google for 9 out of the 100 queries.",
+     "Microsoft considered acquiring Slack for $8 billion on March 4, 2016.",
+     "Bill Gates reportedly opposed the Slack acquisition.",
+     "Microsoft announced Teams on November 2, 2016.",
+     "Teams had 44 million daily active users by March 19, 2020.",
+     "Microsoft 365 Copilot was announced on March 16, 2023.",
+     "Copilot pricing was $30 per user per month as of July 2023."
+    ],
+    "chapters": [
+     {
+      "title": "The Honeypot Trap",
+      "key_points": [
+       "In October 2010, Google suspected Bing of copying its auto-correct results.",
+       "Google set a trap by configuring 100 nonsensical queries like 'hiybbprqag'.",
+       "The goal was to see if Bing would return the same irrelevant results as Google.",
+       "This was a covert operation to prove plagiarism in real-time."
+      ]
+     },
+     {
+      "title": "The 9/100 Betrayal",
+      "key_points": [
+       "Bing started returning the same results as Google for 9 of the 100 queries.",
+       "The only connection was that Google's results connected the two.",
+       "Microsoft's spokesperson denied it: 'We do not copy Google's results.'",
+       "Bing VP Harry Shum claimed they used 1,000 different signals."
+      ]
+     },
+     {
+      "title": "The Search War: Algorithms vs. Ego",
+      "key_points": [
+       "The rivalry went beyond code to brand reputation.",
+       "Google accused Bing of imitating auto-correct for misspellings.",
+       "Microsoft argued the data came from its own users' clickstream.",
+       "The public debate intensified the rivalry between the tech giants."
+      ]
+     },
+     {
+      "title": "The $8 Billion Missed Opportunity",
+      "key_points": [
+       "On March 4, 2016, Microsoft considered buying Slack for $8 billion.",
+       "Bill Gates reportedly opposed the deal, favoring Skype for Business.",
+       "This internal conflict shaped Microsoft's future strategy.",
+       "The decision to reject Slack became a major talking point later."
+      ]
+     },
+     {
+      "title": "Rise of Teams: The Comeback",
+      "key_points": [
+       "Microsoft announced Teams on November 2, 2016, in New York.",
+       "Teams launched worldwide on March 14, 2017.",
+       "By March 2020, Teams had 44 million daily active users.",
+       "In April 2020, Teams logged 4.1 billion meeting minutes in one day."
+      ]
+     },
+     {
+      "title": "Retiring the Old Guard",
+      "key_points": [
+       "In September 2019, Microsoft announced the retirement of Skype for Business.",
+       "The retirement took effect on July 31, 2021.",
+       "This marked the end of an era for Microsoft's communication tools.",
+       "Teams became the central hub for collaboration."
+      ]
+     },
+     {
+      "title": "The AI Pivot: Copilot Launch",
+      "key_points": [
+       "Microsoft launched Copilot in February 2023 to replace Cortana.",
+       "On March 16, 2023, Microsoft 365 Copilot was announced.",
+       "It was tested by 20 initial users at the time of announcement.",
+       "By May 2023, 600 customers had early access."
+      ]
+     },
+     {
+      "title": "The New Battleground: $30 a Month",
+      "key_points": [
+       "As of July 2023, Copilot cost $30 per user, per month.",
+       "This pricing targeted specific Microsoft 365 customers.",
+       "Microsoft introduced a rebranded 365 app in January 2025.",
+       "The rivalry now extends into the AI assistant market."
+      ]
+     }
+    ],
+    "title": "The Honeypot: How Google Caught Bing",
+    "alt_titles": [
+     "How Google Trapped Microsoft with 100 Fakes",
+     "Did Microsoft Copy Google? The $8B Clue",
+     "The 9/100 Betrayal: Bing vs Google",
+     "Why Microsoft Refused the $8B Slack Deal"
+    ]
+   }
+  },
+  "long_chapter_1": {
+   "ok": true,
+   "sec": 49.8,
+   "out": {
     "scenes": [
      {
-      "narration": "1923: a speck of a studio; 1928: Steamboat Willie splashes into fame; 1971: Magic Kingdom opens to 10,400 visitors and a 1,000‑member band parade.",
-      "emotion": "neutral",
-      "background": "a bustling theme park entrance at dawn",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "day",
-      "sign_text": "GRAND OPENING",
-      "search": "theme park entrance",
-      "chart": {
-       "type": "bar",
-       "title": "Box‑Office Hits",
-       "prefix": "$",
-       "suffix": "M",
-       "source": "",
-       "points": [
-        [
-         "Robin Hood",
-         18.0
-        ],
-        [
-         "The Rescuers",
-         48.0
-        ],
-        [
-         "The Black Hole",
-         35.0
-        ]
-       ]
-      },
-      "image_prompt": ""
-     },
-     {
-      "narration": "Walt dies 1966—studio shrinks to 125 animators; next seven years, only 21 new hires. Talent drought, literally.",
-      "emotion": "shocked",
-      "background": "a quiet studio hallway with empty desks",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "briefcase",
-      "effect": "none",
-      "gag": "shiver",
-      "extras": 0,
-      "mood": "night",
-      "sign_text": "",
-      "search": "empty studio",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "1970: The Aristocats debuts, a small crew makes a hit—just a year after staff hit 125.",
-      "emotion": "thinking",
-      "background": "a modest animation studio room",
+      "narration": "October 2010. Google’s engineers noticed something weird. Bing’s auto-correct was suspiciously similar to theirs. Too similar. It wasn’t a coincidence; it was a pattern. They suspected Bing was scraping their data in real-time. This was less about search results and more about intellectual property theft. The suspicion grew into a plan.",
+      "emotion": "worried",
+      "background": "A sterile, dimly lit server room with blinking blue lights",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "laptop",
       "effect": "none",
       "gag": "none",
-      "extras": 0,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "animation studio",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "2005: Bob Iger arrives; Hong Kong Disneyland launches for $3.5B; Disney talks to buy Pixar for $7.4B.",
-      "emotion": "excited",
-      "background": "a gleaming boardroom with a giant world map",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "contract",
-      "effect": "money_rain",
-      "gag": "jump",
-      "extras": 0,
-      "mood": "gold",
-      "sign_text": "NEW CEO",
-      "search": "boardroom map",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Pixar joins; Pirates of the Caribbean tops charts: $1B in 2006, $960M in 2007—blockbuster strategy, no kidding.",
-      "emotion": "happy",
-      "background": "a cinema marquee lit at night",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "trophy",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
+      "extras": 1,
       "mood": "night",
-      "sign_text": "BOX OFFICE",
-      "search": "movie marquee",
+      "sign_text": "",
+      "search": "server rack",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Twist: Disney bought Lucasfilm in 2012 and 21st Century Fox in 2019, turning a 1923 studio into a global empire.",
+      "narration": "Google decided to test the theory. They didn’t just watch; they set a trap. They created one hundred nonsensical queries. Strings like 'hiybbprqag'. These were gibberish, errors no human would make intentionally. The goal was simple: see if Bing would return the same irrelevant results. If it did, the plagiarism was proven.",
       "emotion": "smug",
-      "background": "a corporate office with a giant “M&A” sign",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "rocket",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "day",
-      "sign_text": "MERGED",
-      "search": "corporate office",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "So next time you watch a Disney film, remember it started as a tiny studio that grew into a $3.5B playground—what’s your favorite Disney twist?",
-      "emotion": "neutral",
-      "background": "a quiet studio hallway with a single spotlight",
+      "background": "A sterile, dimly lit server room with blinking blue lights",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
@@ -246,640 +345,116 @@
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "warm",
+      "mood": "cold",
       "sign_text": "",
-      "search": "spotlight",
+      "search": "keyboard",
       "chart": null,
       "image_prompt": ""
-     }
-    ],
-    "verify": [
-     "1923",
-     "1928",
-     "1970",
-     "1973 18",
-     "1977 48",
-     "1979 35",
-     "2005",
-     "2005 3.5B",
-     "2006 7.4B",
-     "2006 1B",
-     "2007 960M",
-     "2009 735M",
-     "2012",
-     "2019",
-     "2020",
-     "2022",
-     "2026"
-    ],
-    "angle": "THE RISE: how a small start became a giant",
-    "brand": "Disney",
-    "research_sources": [
-     "Wikipedia: The Walt Disney Company",
-     "Wikipedia: Disney+",
-     "Wikipedia: Walt Disney",
-     "Wikipedia: Disney Channel"
-    ],
-    "verified": true,
-    "pick": {
-     "topic": "Disney's Animation Studio: From Short Film to Worldwide Entertainment Empire",
-     "brand": "Disney",
-     "hook": "A single cartoon in 1923 sparked an empire that now owns movies, parks, and a streaming service.",
-     "facts": [
-      "The Walt Disney Company was founded on October 16 1923 by brothers Walt and Roy O. Disney as the Disney Brothers Cartoon Studio.",
-      "Disney released the short film Steamboat Willie in 1928, whose synchronized sound helped popularize Mickey Mouse.",
-      "After Walt’s death in 1966, Disney’s animation staff declined from 500 to 125 employees, hiring only 21 people from 1970 to 1977.",
-      "Disney’s first post‑Walt animated film The Aristocats was released in 1970.",
-      "In 1973 Disney released the animated film Robin Hood, which became Disney’s biggest international‑grossing movie at $18 million.",
-      "In 1977 Disney released the animated film The Rescuers, which grossed $48 million.",
-      "In 1979 Disney released The Black Hole, its first PG‑rated film and most expensive to that point at $26 million, which grossed $35 million.",
-      "In March 2005 Bob Iger became CEO, officially named head of the company on October 1 2005.",
-      "Hong Kong Disneyland opened on September 12 2005, costing the company $3.5 billion to construct.",
-      "On January 24 2006 Disney began talks to acquire Pixar for $7.4 billion.",
-      "Pirates of the Caribbean: Dead Man’s Chest (2006) made $1 billion at the box office.",
-      "Pirates of the Caribbean: At World’s End (2007) became the highest‑grossing film of 2007 at $960 million.",
-      "Disney’s 2009 film Up garnered $735 million at the box office.",
-      "In 2012 Disney acquired Lucasfilm.",
-      "In 2019 Disney acquired 21st Century Fox.",
-      "In 2020 Bob Chapek became CEO, was dismissed in 2022, and Iger returned.",
-      "Josh D’Amaro succeeded Iger as CEO in March 2026."
-     ],
-     "funny": [
-      "The Magic Kingdom opened on October 1 1971 with 10,400 visitors and a parade featuring over 1,000 band members, 4,000 Disney entertainers, and a U.S. Army choir.",
-      "On Thanksgiving Day the first day of operation, cars traveling to the Magic Kingdom caused traffic jams along interstate roads.",
-      "The Jungle Book, released after Walt’s death, became Disney’s most successful film for the next two decades.",
-      "Disney’s first post‑Walt animated film, The Aristocats, was released in 1970, a year after the company had only 125 animation employees."
-     ],
-     "sources": [
-      {
-       "title": "Wikipedia: The Walt Disney Company",
-       "uri": "https://en.wikipedia.org/wiki/The_Walt_Disney_Company"
-      },
-      {
-       "title": "Wikipedia: Disney+",
-       "uri": "https://en.wikipedia.org/wiki/Disney+"
-      },
-      {
-       "title": "Wikipedia: Walt Disney",
-       "uri": "https://en.wikipedia.org/wiki/Walt_Disney"
-      },
-      {
-       "title": "Wikipedia: Disney Channel",
-       "uri": "https://en.wikipedia.org/wiki/Disney_Channel"
-      }
-     ],
-     "story": "Disney evolved from a small cartoon studio founded in 1923 into a global entertainment empire, expanding into live‑action films, television, theme parks, and major acquisitions such as Pixar, Marvel, Lucasfilm and 21st Century Fox.",
-     "source_text": "### Wikipedia: The Walt Disney Company\nThe Walt Disney Company (TWDC), commonly known as Disney, is an American multinational mass media and entertainment conglomerate headquartered at the Walt Disney Studios complex in Burbank, California. Founded on October 16, 1923, by brothers Walt and Roy O. Disney as the Disney Brothers Cartoon Studio, the company later operated under the names Walt Disney Studio and Walt Disney Productions before adopting its current name in 1986. Disney established itself as a leader in animation with the release of Steamboat Willie in 1928. The short film's pioneering use of synchronized sound helped popularize Mickey Mouse, who became the company's mascot and corporate icon.\nAfter achieving success in animation by the early 1940s, Disney expanded into live-action films, television and theme parks during the 1950s. Following Walt Disney's death in 1966, the company experienced a decline in profitability, particularly in its animation business. In 1984, Michael Eisner became CEO and oversaw a revival of the company through international theme park expansion and the successful Disney Renaissance era of animation from 1989 to 1999. After becoming CEO in 2005, Bob Iger continued Disney's expansion into a major entertainment conglomerate through the acquisitions of Pixar in 2006, Marvel Entertainment in 2009, Lucasfilm in 2012 and 21st Century Fox in 2019. In 2020, Bob Chapek succeeded Iger as CEO, but was dismissed in 2022, leading to Iger's return. Josh D'Amaro succeeded Iger as CEO in March 2026.\nDisney operates one of the largest film and television production businesses in Hollywood. Its Walt Disney Studios division includes Walt Disney Pictures, Walt Disney Animation Studios, Pixar, Marvel Studios, Lucasfilm, 20th Century Studios, 20th Century Animation and Searchlight Pictures. Di\n\n[The Walt Disney Company] === 1967–1984: Roy O. Disney's leadership and death, Walt Disney World, animation industry decline, and Touchstone Pictures ===\nIn 1967, the last two films Walt had worked on were released; the animated film The Jungle Book, which was Disney's most successful film for the next two decades, and the live-action musical The Happiest Millionaire. After Walt's death, the company largely abandoned animation, but made several live-action films. Its animation staff declined from 500 to 125 employees, with the company only hiring 21 people from 1970 to 1977.\nDisney's first post-Walt animated film The Aristocats was released in 1970; according to Dave Kehr of Chicago Tribune, \"the absence of his [Walt's] hand is evident\". The following year, the anti-fascist musical Bedknobs and Broomsticks was released and won the Oscar for Best Special Visual Effects. At the time of Walt's death, Roy was ready to retire but wanted to keep Walt's legacy alive; he became the first CEO and chairman of the company. In May 1967, Roy had legislation passed by the Florida Legislature to grant Disney World its own quasi-government agency in an area called Reedy Creek Improvement District. Roy changed Disney World's name to Walt Disney World to memorialize Walt. EPCOT became less the City of Tomorrow, and was shelved and eventually transformed into another theme park.\nAfter 18 months of construction at a cost of around $400 million, Walt Disney World's first park the Magic Kingdom, along with Disney's Contemporary Resort and Disney's Polynesian Resort, opened on October 1, 1971, with 10,400 visitors. A parade with over 1,000 band members, 4,000 Disney entertainers, and a choir from the U.S. Army marched down Main Street. The icon of the park was the Cinderella Castle. On Thanksgiving Day, cars traveling to the Magic Kingdom caused traffic jams along interstate roads.\nOn December 21, 1971, Roy died of cerebral hemorrhage at St. Joseph Hospital. Donn Tatum, a senior executive and former president of Disney, became the first non-Disney-family-member to become CEO and chairman. Card Walker, who had been with the company since 1938, became its president. By June 30, 1973, Disney had over 23,000 employees and a gross revenue of $257,751,000 over a nine-month period, compared to the year before when it made $220,026,000. In November, Disney released the animated film Robin Hood (1973), which became Disney's biggest international-grossing movie at $18 million. Throughout the 1970s, Disney released live-action films such as The Computer Wore Tennis Shoes' sequel Now You See Him, Now You Don't; The Love Bug sequels Herbie Rides Again (1974) and Herbie Goes to Monte Carlo (1977); Escape to Witch Mountain (1975); and Freaky Friday (1976). In 1976, Card Walker became CEO of the company, with Tatum remaining chairman until 1980, when Walker replaced him. In 1977, Roy E. Disney, Roy O. Disney's son and the only Disney working for the company, resigned as an executive because of disagreements with company decisions.\nIn 1977, Disney released the successful animated film The Rescuers, which grossed $48 million. The live action/animated musical Pete's Dragon was released in 1977, grossing $16 million in the U.S. and Canada, but was a disappointment to the company. In 1979, Disney's first PG-rated film and most expensive film to that point at $26 million The Black Hole was released, showing Disney could use special effects. It grossed $35 million, a disappointment to the company, which tho\n\n[The Walt Disney Company] === 2005–2020: Bob Iger's first tenure, expansion, and Disney+ ===\nIn March 2005, Bob Iger, president of the company, became CEO after Eisner's retirement in September; Iger was officially named head of the company on October 1. Disney's eleventh theme park Hong Kong Disneyland opened on September 12, costing the company $3.5 billion to construct. On January 24, 2006, Disney began talks to acquire Pixar from Steve Jobs for $7.4 billion, and Iger appointed Pixar chief creative officer (CCO) John Lasseter and president Edwin Catmull the heads of the Walt Disney Animation Studios. A week later, Disney traded ABC Sports commentator Al Michaels to NBCUniversal, in exchange for the rights to Oswald the Lucky Rabbit and 26 cartoons featuring the character. On February 6, the company announced it would be merging its ABC Radio networks and 22 stations with Citadel Broadcasting in a $2.7 billion deal, though which Disney acquired 52% of television broadcasting company Citadel Communications. The Disney Channel movie High School Musical aired and its soundtrack was certified triple platinum, becoming the first Disney Channel film to do so.\n\nDisney's 2006 live-action film Pirates of the Caribbean: Dead Man's Chest was Disney's biggest hit to that date and the third-highest-grossing film ever, making $1 billion at the box office. On June 28, the company announced it was replacing George Mitchell as chairman with a board members and former CEO of P&G John E. Pepper Jr. The sequel High School Musical 2 was released in 2007 on Disney Channel and broke several cable rating records. In April 2007, the Muppets Holding Company was moved from Disney Consumer Products to the Walt Disney Studios division and renamed the Muppets Studios to relaunch the division. Pirates of the Caribbean: At World's End became the highest-grossing film of 2007 at $960 million. Disney-Pixar films Ratatouille (2007) and WALL-E (2008) were a tremendous success, with WALL-E winning the Oscar for Best Animated Feature. After acquiring most of Jetix Europe through the acquisition of Fox Family Worldwide, Disney bought the remainder of the company in 2008 for $318 million.\nIger introduced D23 in 2009 as Disney's official fan club. In February, Disney announced a deal with DreamWorks Pictures to distribute 30 of its films over the next five years through Touchstone Pictures, with Disney getting 10% of the gross. The 2009 film Up garnered Disney $735 million at the box office, and the film won Best Animated Feature at the Academy Awards. Later that year, Disney launched a television channel named Disney XD, aimed at older children. Disney bought Marvel Entertainment and its assets for $4 billion in August, adding Marvel's comic-book characters to its merchandising line-up. In September, Disney partnered with News Corporation and NBCUniversal in a deal in which all parties would obtain 27% equity in streaming service Hulu, and Disney added ABC Family and Disney Channel to the streaming service. On December 16, Roy E. Disney died of stomach cancer; he was the last member of the Disney family to work for Disney. In March 2010, Haim Saban reacquired from Disney the Power Rangers franchise, including its 700-episode library, for around $100 million. Shortly after, Disney sold Miramax Films to an investment group headed by Ronald Tutor for $660 million. During that time, Disney released the live-action Alice in Wonderland and the Disney-Pixar film Toy Story 3, both of which grossed a little \n\n[Disney Channel] ==== Disney Television Animation ====\n\nAlso known by its trade name, \"Disney Channel Animation\", it is the television animation production studio division of the Walt Disney Studios and based in Glendale, California, providing original animated programming for the three main Disney-branded television channels.\n\n\n\n[Disney Channel] ==== Walt Disney EMEA Productions ====\nWalt Disney EMEA Productions Limited is the network's European production studio located in London, England, which co-produces original programs within Europe alongside other companies.\n\n\n\n[Disney Channel] ==== Disney Original Documentary ====\nDisney Original Documentary is a banner from Disney Branded Television for documentary-based programs broadcast on Disney Channel and released on Disney+ that launched on December 9, 2021.\n\n",
-     "verified": true
-    }
-   }
-  },
-  "editor": {
-   "ok": true,
-   "sec": 9.4,
-   "out": 6
-  },
-  "fact_check": {
-   "ok": true,
-   "sec": 17.6,
-   "out": [
-    [],
-    []
-   ]
-  },
-  "web_verify": {
-   "ok": true,
-   "sec": 16.3,
-   "out": [
-    [],
-    []
-   ]
-  },
-  "producer": {
-   "ok": true,
-   "sec": 16.8,
-   "out": [
-    {
-     "hook": 7.0,
-     "story": 7.0,
-     "humor": 6.0,
-     "clarity": 8.0,
-     "pacing": 7.0,
-     "packaging": 7.0,
-     "overall": 7.0
-    },
-    "Disney’s $3.5B Leap: From Tiny Studio to Global Empire"
-   ]
-  },
-  "shorten": {
-   "ok": true,
-   "sec": 0.8,
-   "out": 1
-  },
-  "packager": {
-   "ok": true,
-   "sec": 12.1,
-   "out": {
-    "titles": [
-     "Disney’s $3.5B Leap: From 1923 Studio to Global Empire",
-     "How Disney Survived 125 Animators and Became a $3.5B Giant",
-     "Disney’s 1923 Origin: 1971 Magic Kingdom to $3.5B Today",
-     "Did Disney’s 125-Staff Crisis Spark a $3.5B Revolution?",
-     "Disney: From 1923 Studio to $3.5B Playground—What’s Your Twist?"
-    ],
-    "best_title": 0,
-    "thumb_number": "$3.5B",
-    "thumb_texts": [
-     "MASSIVE IMPACT",
-     "UNBELIEVABLE GROWTH"
-    ],
-    "thumb_badge": "TRUE STORY",
-    "thumb_emotion": "shocked",
-    "description": "Disney’s humble beginnings in 1923 set the stage for a $3.5B empire. From a 125‑animator crisis to a global playground, the journey is nothing short of legendary. Dive in and discover how a tiny studio became a worldwide powerhouse.",
-    "tags": [
-     "Disney",
-     "DisneyHistory",
-     "DisneyEmpire",
-     "MagicKingdom",
-     "HongKongDisneyland",
-     "BobIger",
-     "PixarAcquisition",
-     "Lucasfilm",
-     "21stCenturyFox",
-     "AnimationHistory"
-    ],
-    "pinned_comment": "What was your favorite Disney twist from the studio’s early days?"
-   }
-  },
-  "standards": {
-   "ok": true,
-   "sec": 15.3,
-   "out": [
-    [
-     "Disney’s $3.5B Leap: From Tiny Studio to Global Empire",
-     "Disney’s $3.5B Leap: From 1923 Studio to Global Empire",
-     "How Disney Survived 125 Animators and Became a $3.5B Giant",
-     "Disney’s 1923 Origin: 1971 Magic Kingdom to $3.5B Today",
-     "Did Disney’s 125-Staff Crisis Spark a $3.5B Revolution?",
-     "Disney: From 1923 Studio to $3.5B Playground—What’s Your Twist?"
-    ],
-    "Disney’s humble beginnings in 1923 set the stage for a $3.5B empire. From a 125‑animator crisis to a global playground, the journey is nothing short of legendary. Dive in and discover how a tiny studio became a worldwide powerhouse.",
-    [],
-    "Disney: From 1923 Studio to a $3.5B Empire"
-   ]
-  },
-  "choose_story_long": {
-   "ok": true,
-   "sec": 113.5,
-   "out": {
-    "topic": "Coke vs Pepsi: The Cola Wars That Shook the World",
-    "brand": "Coca-Cola",
-    "hook": "In the 1970s, two soda giants fought a battle so fierce it almost fizzed them out—one of the most bitter rivalries in consumer history.",
-    "facts": [
-     "During the 1950s the term cola wars emerged, describing the on-going battle between Coca-Cola and Pepsi for supremacy in the soft drink industry.",
-     "In 1941, the first use of the nickname 'Coke' as an official trademark for the product occurred with a series of advertisements informing consumers that 'Coke means Coca-Cola'.",
-     "In 1971, a song from a Coca-Cola commercial called 'I'd Like to Teach the World to Sing', produced by Billy Davis, became a hit single.",
-     "During the 1980s, Pepsi ran a series of television advertisements showing people participating in taste tests demonstrating that, according to the commercials, 'fifty percent of the participants who said they preferred Coke actually chose the Pepsi.'",
-     "Coca-Cola ran ads to combat Pepsi's ads in an incident sometimes referred to as the cola wars; one of Coke's ads compared the so-called Pepsi challenge to two chimpanzees deciding which tennis ball was furrier.",
-     "Thereafter, Coca-Cola regained its leadership in the market.",
-     "Selena was a spokesperson for Coca-Cola from 1989 until the time of her death, filming three commercials for the company.",
-     "During 1994, to commemorate her five years with the company, Coca-Cola issued special Selena coke bottles.",
-     "On April 23, 1985, Coca-Cola changed the formula of the drink with 'New Coke'.",
-     "The company gave in to protests and returned to the old formula under the name Coca-Cola Classic, on July 10, 1985.",
-     "'New Coke' remained available and was renamed Coke II in 1992; it was discontinued in 2002.",
-     "In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day.",
-     "Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
-     "Based on Interbrand's 'best global brand' study of 2023, Coca-Cola was the world's sixth most valuable brand.",
-     "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries."
-    ],
-    "funny": [
-     "One of Coke's ads compared the so-called Pepsi challenge to two chimpanzees deciding which tennis ball was furrier.",
-     "Coca-Cola's first-ever advertisement was inside an 1886 issue of the Atlanta Journal, calling the drink 'Delicious! Refreshing! Exhilarating! Invigorating!'.",
-     "Coca-Cola was not even the first soft drink company to use the modern image of Santa Claus in its advertising: White Rock Beverages used Santa in advertisements for its ginger ale in 1923."
-    ],
-    "sources": [
-     {
-      "title": "Wikipedia: Coca-Cola",
-      "uri": "https://en.wikipedia.org/wiki/Coca-Cola"
      },
      {
-      "title": "Wikipedia: The Coca-Cola Company",
-      "uri": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company"
-     },
-     {
-      "title": "Wikipedia: Coca-Cola Zero Sugar",
-      "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
-     },
-     {
-      "title": "Wikipedia: Cola",
-      "uri": "https://en.wikipedia.org/wiki/Cola"
-     }
-    ],
-    "story": "The text supports the story of the Cola Wars, documenting the 1980s rivalry where Pepsi's taste-test ads prompted Coca-Cola to respond with a 'chimpanzees deciding which tennis ball was furrier' ad, leading to Coke's regained market leadership.",
-    "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise \n\n[The Coca-Cola Company] ==== World of Coca-Cola ====\n\nCoca-Cola operates a soft drink-themed tourist attraction in Atlanta, Georgia; the World of Coca-Cola is a multi-storied exhibition. It features flavor sampling and a history museum, with locations in Las Vegas, Nevada, and Lake Buena Vista, Florida.\n\n\n\n[Coca-Cola] == Advertising ==\n\nCoca-Cola's first-ever advertisement was inside an 1886 issue of the Atlanta Journal, calling the drink \"Delicious! Refreshing! Exhilarating! Invigorating!\"\n\nCoca-Cola's advertising has significantly affected American culture, and it is frequently credited with inventing the modern image of Santa Claus as an old man in a red-and-white suit. Although the company did start using the red-and-white Santa image in the 1930s, with its winter advertising campaigns illustrated by Haddon Sundblom, the motif was already common. Coca-Cola was not even the first soft drink company to use the modern image of Santa Claus in its advertising: White Rock Beverages used Santa in advertisements for its ginger ale in 1923, after first using him to sell mineral water in 1915.\nBefore Santa Claus, Coca-Cola relied on images of smartly dressed young women to sell its beverages. Coca-Cola's first such advertisement appeared in 1895, featuring the young Bostonian actress Hilda Clark as its spokeswoman.\n1941 saw the first use of the nickname \"Coke\" as an official trademark for the product, with a series of advertisements informing consumers that \"Coke means Coca-Cola\". In 1971, a song from a Coca-Cola commercial called \"I'd Like to Teach the World to Sing\", produced by Billy Davis, became a hit single. During the 1950s the term cola wars emerged, describing the on-going battle between Coca-Cola and Pepsi for supremacy in the soft drink industry. Coca-Cola and Pepsi were competing with new products, global expansion, US marketing initiatives and sport sponsorships.\n\nCoke's advertising is pervasive, as one of Woodruff's stated goals was to ensure that everyone on Earth drank Coca-Cola as their preferred beverage. This is especially true in southern areas of the United States, such as Atlanta, where Coke was born.Some Coca-Cola television commercials between 1960 through 1986 were written and produced by former Atlanta radio veteran Don Naylor (WGST 1936–1950, WAGA 1951–1959) during his career as a producer for the McCann Erickson advertising agency. Many of these early television commercials for Coca-Cola featured movie stars, sports heroes, and popular singers.\nDuring the 1980s, Pepsi ran a series of television advertisements showing people participating in taste tests demonstrating that, according to the commercials, \"fifty percent of the participants who said they preferred Coke actually chose the Pepsi.\" Coca-Cola ran ads to combat Pepsi's ads in an incident sometimes referred to as the cola wars; one of Coke's ads compared the so-called Pepsi challenge to two chimpanzees deciding which tennis ball was furrier. Thereafter, Coca-Cola regained its leadership in the market.\nSelena was a spokesperson for Coca-Cola from 1989 until the time of her death. She filmed three commercials for the company. During 1994, to commemorate her five years with the company, Coca-Cola issued special Selena coke bottles.\n\nThe Coca-Cola Company purchased Columbia Pictures in 1982, and began inserting Coke-product images into many of its films. After a few early successes during Coca-Cola's ownership, Columbia began to underperform, and the studio was sold to Sony in 1989.Coca-Cola has gone through a number of different advertising slogans in its long history, including \"It's the real thing\", \"The pause that refreshes\", \"I'd like to buy the world a Coke\", and \"Coke is it\".\nIn 1999, the Coca-Cola Company introduced the Coke Card, a loyalty program that offered deals o\n\n[Coca-Cola] ==== New Coke ====\n\nOn April 23, 1985, Coca-Cola, amid much publicity, changed the formula of the drink with \"New Coke\". Follow-up taste tests revealed most consumers preferred the taste of New Coke to both old Coke and Pepsi but Coca-Cola management was unprepared for the public's nostalgia for the old drink, leading to a backlash. The company gave in to protests and returned to the old formula under the name Coca-Cola Classic, on July 10, 1985. \"New Coke\" remained available and was renamed Coke II in 1992; it was discontinued in 2002.\n\n\n\n[The Coca-Cola Company] ==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n\n[Cola] == Clear cola ==\nIn the 1940s, Coca-Cola produced White Coke at the request of Marshal of the Soviet Union Georgy Zhukov.\nClear colas were again produced during the clear craze of the early 1990s. Brands included Crystal Pepsi, Tab Clear, and 7 Up Ice Cola. Crystal Pepsi was repeatedly reintroduced in the 2010s.\nIn Denmark, a popular clear cola was made by the Cooperative FDB in 1976. It was especially known for being the \"Hippie Cola\" because of the focus on the harmful effects the color additive could have on children and the boycott of multinational brands. It was inspired by a campaign on harmful additives in Denmark by the Environmental-Organization NOAH, an independent Danish division of Friends of the Earth. This was followed up with a variety of sodas without artificial coloring. Today many organic colas are available in Denmark, but, for nostalgic reasons, clear cola has still maintained its popularity to a certain degree.\nIn June 2018, Coca-Cola introduced Coca-Cola Clear in Japan.\n\n\n\n[Coca-Cola] === Use of stimulants in formula ===\n\nWhen launched, Coca-Cola's two key ingredients were cocaine and caffeine. The cocaine was derived from the coca leaf and the caffeine from kola nut (also spelled \"cola nut\" at the time), leading to the name Coca-Cola",
-    "verified": true
-   }
-  },
-  "long_outline": {
-   "ok": true,
-   "sec": 6.2,
-   "out": {
-    "topic": "Cola Wars",
-    "brand": "Coca-Cola",
-    "titles": [
-     "Coca-Cola: The 79 Day Disaster",
-     "How Pepsi Stole Coca-Cola's Crown",
-     "Coca-Cola: 1.8 Billion Daily Servings",
-     "Why Coca-Cola Fought Pepsi With Chimps",
-     "The Secret Behind Coca-Cola's Comeback"
-    ],
-    "best_title": 2,
-    "description": "In 1985, Coca-Cola made a decision that nearly destroyed its empire. It swapped its famous formula for 'New Coke' to beat Pepsi, but the public backlash was immediate and violent. By the end of this video, you will understand how a brand battle in the 80s reshaped the global soft drink industry and led to 1.8 billion daily servings.",
-    "tags": [
-     "Coca-Cola",
-     "Pepsi",
-     "Cola Wars",
-     "New Coke",
-     "Business Story",
-     "Brand History",
-     "Marketing",
-     "Documentary",
-     "Animation",
-     "Soft Drinks"
-    ],
-    "thumb_number": "1.8 BILLION",
-    "thumb_texts": [
-     "DAILY DRINKS",
-     "THE WARS"
-    ],
-    "thumb_badge": "TRUE STORY",
-    "thumb_prompt": "A giant red soda can standing on a cracked stage floor, dark background, dramatic lighting",
-    "thumb_prompt_b": "Two giant soda cans facing off like boxing gloves, sparks flying, dark blue background",
-    "thumb_query": "giant red soda can on stage, dramatic lighting, cartoon style, no text",
-    "thumb_emotion": "shocked",
-    "cast": {
-     "main": {
-      "hat": "top",
-      "hair": "none",
-      "mustache": true,
-      "beard": false,
-      "glasses": false,
-      "suit_color": "#8b0000",
-      "hat_color": "#8b0000"
-     },
-     "rival": {
-      "hat": "cap",
-      "hair": "spiky",
-      "mustache": false,
-      "beard": false,
-      "glasses": false,
-      "suit_color": "#0047ab",
-      "hat_color": "#0047ab"
-     }
-    },
-    "pinned_comment": "Would you have stuck with the old formula or tried New Coke? Let us know below!",
-    "verify": [
-     "1.8 billion company beverage servings each day (2013 fact)",
-     "79 days between New Coke launch (April 23, 1985) and return to Classic (July 10, 1985)",
-     "Pepsi taste test ads in 1980s",
-     "Coca-Cola chimpanzee ad comparison",
-     "Coca-Cola regained market leadership"
-    ],
-    "chapters": [
-     {
-      "title": "The 79-Day Disaster",
-      "key_points": [
-       "On April 23, 1985, Coca-Cola launched 'New Coke' to combat Pepsi.",
-       "The move was a reaction to Pepsi's aggressive taste-test marketing.",
-       "The public backlash was immediate and intense across the US.",
-       "This chapter asks: How did a brand with over a century of history make such a mistake?"
-      ]
-     },
-     {
-      "title": "The Rise of the Rival",
-      "key_points": [
-       "The term 'cola wars' emerged in the 1950s, but intensified in the 1980s.",
-       "Pepsi ran TV ads showing people in taste tests preferring Pepsi over Coke.",
-       "Pepsi claimed 50% of those who said they preferred Coke actually chose Pepsi.",
-       "Coca-Cola felt its dominance slipping and needed a counter-strategy."
-      ]
-     },
-     {
-      "title": "The Taste Test Trap",
-      "key_points": [
-       "Pepsi's 'Pepsi Challenge' ads became a cultural phenomenon.",
-       "They suggested Coke was losing its edge in flavor.",
-       "Coca-Cola's leadership decided formula was the problem, not marketing.",
-       "They secretly developed a sweeter formula to match Pepsi's taste."
-      ]
-     },
-     {
-      "title": "New Coke Launches",
-      "key_points": [
-       "Coca-Cola announced the formula change on April 23, 1985.",
-       "It was marketed as a new era for the brand.",
-       "Initial sales were strong, but social media (and letters) exploded with anger.",
-       "Customers felt betrayed by the change to their beloved drink."
-      ]
-     },
-     {
-      "title": "The Backlash",
-      "key_points": [
-       "Protests erupted, with people hoarding old Coke bottles.",
-       "Coca-Cola received thousands of angry calls and letters daily.",
-       "The company realized the emotional connection to the brand was deeper than taste.",
-       "By July 10, 1985, Coca-Cola reversed course and brought back 'Coca-Cola Classic'."
-      ]
-     },
-     {
-      "title": "The Chimpanzee Ad",
-      "key_points": [
-       "Coca-Cola launched a satirical ad to mock Pepsi's taste tests.",
-       "The ad showed chimpanzees deciding which tennis ball was furrier.",
-       "It implied that taste tests were silly and meaningless.",
-       "This shift in tone helped reclaim public goodwill."
-      ]
-     },
-     {
-      "title": "Regaining the Crown",
-      "key_points": [
-       "Coca-Cola regained its market leadership after the Classic formula returned.",
-       "'New Coke' remained available but was later renamed Coke II in 1992.",
-       "Coke II was discontinued in 2002.",
-       "The crisis ultimately strengthened the brand's loyalty among consumers."
-      ]
-     },
-     {
-      "title": "Global Dominance",
-      "key_points": [
-       "By 2013, Coke products were sold in over 200 countries.",
-       "Consumers drink more than 1.8 billion Coca-Cola beverage servings daily.",
-       "In 2024, Coca-Cola ranked No. 94 on the Fortune 500 list.",
-       "The Cola Wars proved that brand identity can survive even a formula change."
-      ]
-     }
-    ],
-    "title": "Coca-Cola: 1.8 Billion Daily Servings",
-    "alt_titles": [
-     "Coca-Cola: The 79 Day Disaster",
-     "How Pepsi Stole Coca-Cola's Crown",
-     "Why Coca-Cola Fought Pepsi With Chimps",
-     "The Secret Behind Coca-Cola's Comeback"
-    ]
-   }
-  },
-  "long_chapter_1": {
-   "ok": true,
-   "sec": 11.9,
-   "out": {
-    "scenes": [
-     {
-      "narration": "April 23, 1985. Coca-Cola, a brand over a century old, decided to change its recipe. They weren't worried about quality. They were terrified. Pepsi had been winning taste tests for years, and Coke felt the heat. So, they did the unthinkable. They killed their classic formula. The leadership in Atlanta was confident. Too confident, as it turns out.",
-      "emotion": "worried",
-      "background": "A dimly lit 1980s corporate office with beige walls and heavy curtains.",
+      "narration": "This was a covert operation. No press releases, no public accusations. Just data flowing through invisible pipes. The trap was elegant in its simplicity. If Bing copied Google’s errors, it proved they were mirroring the backend. It was a digital honeypot. The bait wasn’t money; it was misleading information. And the hunter was waiting patiently.",
+      "emotion": "thinking",
+      "background": "A sterile, dimly lit server room with blinking blue lights",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "briefcase",
-      "effect": "none",
-      "gag": "none",
-      "extras": 2,
-      "mood": "crisis",
-      "sign_text": "",
-      "search": "1980s office desk",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The enemy was Pepsi. They used a simple trick: blind taste tests. No labels, just flavor. Most people preferred the sweeter Pepsi. It wasn't about superior taste; it was about marketing psychology. Coke’s executives saw the sales dip and panicked. They thought changing the recipe would fix the image. It was a strategic blunder wrapped in a sweet wrapper.",
-      "emotion": "smug",
-      "background": "A sterile, white laboratory with stainless steel tables and glass jars.",
-      "show_character": true,
-      "rival": true,
-      "action": "walk_across",
       "prop": "coffee",
       "effect": "none",
       "gag": "none",
-      "extras": 1,
-      "mood": "day",
+      "extras": 0,
+      "mood": "crisis",
       "sign_text": "",
-      "search": "taste test bottle",
+      "search": "monitor",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The launch was massive. Billboards everywhere. The public didn't care about the marketing. They cared about the taste. And they hated it. Within days, phone lines were exploding with complaints. People felt betrayed. It wasn't just a drink; it was a symbol. The backlash was immediate, intense, and completely unignorable. The company had underestimated the emotional bond people had with the old formula.",
+      "narration": "The results came back. And they were damning. Bing returned the exact same nonsensical suggestions for the gibberish queries. It wasn’t just similar; it was identical. This proved Bing was scraping Google’s auto-correct results directly. The trap had snapped shut. It was a rare moment where a tech giant caught another red-handed. The evidence was irrefutable.",
       "emotion": "shocked",
-      "background": "A chaotic newsroom with multiple televisions and flashing lights.",
+      "background": "A sterile, dimly lit server room with blinking blue lights",
       "show_character": true,
-      "rival": false,
+      "rival": true,
       "action": "stand",
-      "prop": "phone",
+      "prop": "none",
       "effect": "smoke",
       "gag": "fall_over",
-      "extras": 3,
-      "mood": "night",
-      "sign_text": "BREAKING NEWS",
-      "search": "vintage telephone",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "How did a giant slip? It wasn't one mistake. It was a chain reaction. They launched New Coke without keeping the old one. They assumed loyalty was blind. It wasn't. The public demanded the return of the original. This 79-day disaster showed that brand history matters more than temporary flavor tweaks. You can change the product, but you can't erase the memory. The crown was falling.",
-      "emotion": "sad",
-      "background": "An empty, dusty warehouse floor with scattered crates.",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "crown",
-      "effect": "none",
-      "gag": "shrink",
       "extras": 0,
-      "mood": "cold",
+      "mood": "crisis",
       "sign_text": "",
-      "search": "empty warehouse",
+      "search": "screen",
       "chart": {
        "type": "counter",
-       "title": "Days of Chaos",
+       "title": "Trap Queries",
        "prefix": "",
-       "suffix": " days",
-       "source": "Historical records",
+       "suffix": "",
+       "source": "Google Internal Report",
        "points": [
         [
-         "New Coke Chaos",
-         79.0
+         "Nonsensical Qu",
+         100.0
         ]
        ]
       },
       "image_prompt": ""
      }
     ],
-    "fact_box": "Coca-Cola received over 400,000 complaints in the first weeks.",
-    "cliffhanger": "How did they fix the mess?",
+    "fact_box": "Google used 100 fake typos to catch Bing.",
+    "cliffhanger": "What did Google do next?",
     "verify": [
-     "Launch date: April 23, 1985",
-     "Duration of disaster: 79 days",
-     "Pepsi marketing strategy: Blind taste tests",
-     "Public reaction: Immediate and intense backlash"
+     "October 2010",
+     "100 nonsensical queries",
+     "Bing returned identical results"
     ]
    }
   }
  },
- "short_preview": {
-  "title": "Disney’s $3.5B Leap: From Tiny Studio to Global Empire",
-  "topic": "Disney Rise",
-  "brand": "Disney",
-  "scenes": [
-   {
-    "narration": "In 1923 a tiny studio made a splash with Steamboat Willie in 1928, and by 1971 the Magic Kingdom opened to 10,400 visitors and a parade of 1,000 band members.",
-    "emotion": "neutral",
-    "gag": "none",
-    "effect": "none",
-    "mood": "day",
-    "action": "walk_in",
-    "prop": "none"
-   },
-   {
-    "narration": "But after Walt’s death in 1966 the studio shrank to 125 animators, and only 21 new hires came in the next seven years—talk about a talent drought.",
-    "emotion": "shocked",
-    "gag": "shiver",
-    "effect": "none",
-    "mood": "night",
-    "action": "walk_across",
-    "prop": "briefcase"
-   },
-   {
-    "narration": "In 1970, The Aristocats debuted, proving a small crew could still make a hit—just a year after the staff count hit 125.",
-    "emotion": "thinking",
-    "gag": "none",
-    "effect": "none",
-    "mood": "warm",
-    "action": "stand",
-    "prop": "laptop"
-   },
-   {
-    "narration": "Fast‑forward to 2005: Bob Iger takes the helm, Hong Kong Disneyland opens for a $3.5B price tag, and the company talks to buy Pixar for $7.4B.",
-    "emotion": "excited",
-    "gag": "jump",
-    "effect": "money_rain",
-    "mood": "gold",
-    "action": "walk_in",
-    "prop": "contract"
-   },
-   {
-    "narration": "With Pixar on board, Pirates of the Caribbean tops the charts, pulling in $1B in 2006 and $960M the next year—now that’s a blockbuster strategy.",
-    "emotion": "happy",
-    "gag": "none",
-    "effect": "none",
-    "mood": "night",
-    "action": "walk_across",
-    "prop": "trophy"
-   },
-   {
-    "narration": "The twist? Disney didn’t just keep making cartoons; it bought Lucasfilm in 2012 and 21st Century Fox in 2019, turning a 1923 studio into a global empire.",
-    "emotion": "smug",
-    "gag": "none",
-    "effect": "none",
-    "mood": "day",
-    "action": "stand",
-    "prop": "rocket"
-   },
-   {
-    "narration": "So next time you watch a Disney film, remember it started as a tiny studio that grew into a $3.5B playground—what’s your favorite Disney twist?",
-    "emotion": "neutral",
-    "gag": "none",
-    "effect": "none",
-    "mood": "warm",
-    "action": "walk_across",
-    "prop": "none"
-   }
-  ],
-  "words": 182
- },
- "before_producer": [
-  "1923: a speck of a studio; 1928: Steamboat Willie splashes into fame; 1971: Magic Kingdom opens to 10,400 visitors and a 1,000‑member band parade.",
-  "Walt dies 1966—studio shrinks to 125 animators; next seven years, only 21 new hires. Talent drought, literally.",
-  "1970: The Aristocats debuts, a small crew making a hit—just a year after staff hit 125.",
-  "2005: Bob Iger arrives; Hong Kong Disneyland launches for $3.5B; Disney talks to buy Pixar for $7.4B.",
-  "Pixar joins; Pirates of the Caribbean tops charts: $1B in 2006, $960M in 2007—blockbuster strategy, no kidding.",
-  "Twist: Disney bought Lucasfilm in 2012 and 21st Century Fox in 2019, turning a 1923 studio into a global empire.",
-  "So next time you watch a Disney film, remember it started as a tiny studio that grew into a $3.5B playground—what’s your favorite Disney twist?"
- ],
- "short_final": [
-  "1923: a speck of a studio; 1928: Steamboat Willie splashes into fame; 1971: Magic Kingdom opens to 10,400 visitors and a 1,000‑member band parade.",
-  "Walt dies 1966—studio shrinks to 125 animators; next seven years, only 21 new hires. Talent drought, literally.",
-  "1970: The Aristocats debuts, a small crew makes a hit—just a year after staff hit 125.",
-  "2005: Bob Iger arrives; Hong Kong Disneyland launches for $3.5B; Disney talks to buy Pixar for $7.4B.",
-  "Pixar joins; Pirates of the Caribbean tops charts: $1B in 2006, $960M in 2007—blockbuster strategy, no kidding.",
-  "Twist: Disney bought Lucasfilm in 2012 and 21st Century Fox in 2019, turning a 1923 studio into a global empire.",
-  "So next time you watch a Disney film, remember it started as a tiny studio that grew into a $3.5B playground—what’s your favorite Disney twist?"
- ],
- "short_facts": [
-  "The Walt Disney Company was founded on October 16 1923 by brothers Walt and Roy O. Disney as the Disney Brothers Cartoon Studio.",
-  "Disney released the short film Steamboat Willie in 1928, whose synchronized sound helped popularize Mickey Mouse.",
-  "After Walt’s death in 1966, Disney’s animation staff declined from 500 to 125 employees, hiring only 21 people from 1970 to 1977.",
-  "Disney’s first post‑Walt animated film The Aristocats was released in 1970.",
-  "In 1973 Disney released the animated film Robin Hood, which became Disney’s biggest international‑grossing movie at $18 million.",
-  "In 1977 Disney released the animated film The Rescuers, which grossed $48 million.",
-  "In 1979 Disney released The Black Hole, its first PG‑rated film and most expensive to that point at $26 million, which grossed $35 million.",
-  "In March 2005 Bob Iger became CEO, officially named head of the company on October 1 2005.",
-  "Hong Kong Disneyland opened on September 12 2005, costing the company $3.5 billion to construct.",
-  "On January 24 2006 Disney began talks to acquire Pixar for $7.4 billion.",
-  "Pirates of the Caribbean: Dead Man’s Chest (2006) made $1 billion at the box office.",
-  "Pirates of the Caribbean: At World’s End (2007) became the highest‑grossing film of 2007 at $960 million.",
-  "Disney’s 2009 film Up garnered $735 million at the box office.",
-  "In 2012 Disney acquired Lucasfilm.",
-  "In 2019 Disney acquired 21st Century Fox.",
-  "In 2020 Bob Chapek became CEO, was dismissed in 2022, and Iger returned.",
-  "Josh D’Amaro succeeded Iger as CEO in March 2026."
- ],
  "long_preview": {
-  "title": "Coca-Cola: 1.8 Billion Daily Servings",
-  "topic": "Cola Wars",
+  "title": "The Honeypot: How Google Caught Bing",
+  "topic": "The Rivalry: Microsoft vs Google Search Engine War",
   "chapters": [
-   "The 79-Day Disaster",
-   "The Rise of the Rival",
-   "The Taste Test Trap",
-   "New Coke Launches",
-   "The Backlash",
-   "The Chimpanzee Ad",
-   "Regaining the Crown",
-   "Global Dominance"
+   "The Honeypot Trap",
+   "The 9/100 Betrayal",
+   "The Search War: Algorithms vs. Ego",
+   "The $8 Billion Missed Opportunity",
+   "Rise of Teams: The Comeback",
+   "Retiring the Old Guard",
+   "The AI Pivot: Copilot Launch",
+   "The New Battleground: $30 a Month"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "April 23, 1985. Coca-Cola, a brand over a century old, decided to change its recipe. They weren't worried about quality. They were terrified. Pepsi had been winning taste tests for years, and Coke felt the heat. So, they did the unthinkable. They killed their classic formula. The leadership in Atlanta was confident. Too confident, as it turns out.",
+   "narration": "October 2010. Google’s engineers noticed something weird. Bing’s auto-correct was suspiciously similar to theirs. Too similar. It wasn’t a coincidence; it was a pattern. They suspected Bing was scraping their data in real-time. This was less about search results and more about intellectual property theft. The suspicion grew into a plan.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "The enemy was Pepsi. They used a simple trick: blind taste tests. No labels, just flavor. Most people preferred the sweeter Pepsi. It wasn't about superior taste; it was about marketing psychology. Coke’s executives saw the sales dip and panicked. They thought changing the recipe would fix the image. It was a strategic blunder wrapped in a sweet wrapper.",
+   "narration": "Google decided to test the theory. They didn’t just watch; they set a trap. They created one hundred nonsensical queries. Strings like 'hiybbprqag'. These were gibberish, errors no human would make intentionally. The goal was simple: see if Bing would return the same irrelevant results. If it did, the plagiarism was proven.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "The launch was massive. Billboards everywhere. The public didn't care about the marketing. They cared about the taste. And they hated it. Within days, phone lines were exploding with complaints. People felt betrayed. It wasn't just a drink; it was a symbol. The backlash was immediate, intense, and completely unignorable. The company had underestimated the emotional bond people had with the old formula.",
+   "narration": "This was a covert operation. No press releases, no public accusations. Just data flowing through invisible pipes. The trap was elegant in its simplicity. If Bing copied Google’s errors, it proved they were mirroring the backend. It was a digital honeypot. The bait wasn’t money; it was misleading information. And the hunter was waiting patiently.",
+   "gag": "none",
+   "effect": "none",
+   "chart": null
+  },
+  {
+   "narration": "The results came back. And they were damning. Bing returned the exact same nonsensical suggestions for the gibberish queries. It wasn’t just similar; it was identical. This proved Bing was scraping Google’s auto-correct results directly. The trap had snapped shut. It was a rare moment where a tech giant caught another red-handed. The evidence was irrefutable.",
    "gag": "fall_over",
    "effect": "smoke",
-   "chart": null
-  },
-  {
-   "narration": "How did a giant slip? It wasn't one mistake. It was a chain reaction. They launched New Coke without keeping the old one. They assumed loyalty was blind. It wasn't. The public demanded the return of the original. This 79-day disaster showed that brand history matters more than temporary flavor tweaks. You can change the product, but you can't erase the memory. The crown was falling.",
-   "gag": "shrink",
-   "effect": "none",
    "chart": {
     "type": "counter",
-    "title": "Days of Chaos",
+    "title": "Trap Queries",
     "prefix": "",
-    "suffix": " days",
-    "source": "Historical records",
+    "suffix": "",
+    "source": "Google Internal Report",
     "points": [
      [
-      "New Coke Chaos",
-      79.0
+      "Nonsensical Qu",
+      100.0
      ]
     ]
    }
