@@ -31,7 +31,9 @@ SEG = 4.5  # seconds per shot: a new camera framing every ~4.5s keeps attention
 CARD_SEC = 1.7  # full-screen chapter card between chapters
 # ---------------------------------------------------------------- LLM
 def outline_prompt(used, angle, pick=None):
-    chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). Possible cold open: {pick['hook']}\n"
+    chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). "
+              + (f"In one sentence: {pick['story']}\n" if pick.get("verified") and pick.get("story")
+                 else f"Possible cold open: {pick['hook']}\n")
               + agents.fact_sheet(pick) if pick else
               "Only tell a story that really happened and is well documented. If you are not sure it is real, "
               "pick a more famous story.\n")
@@ -101,8 +103,10 @@ def chapter_prompt(o, i, titles):
         f"Now write chapter {i + 1} of {last + 1}: {ch['title']}\n"
         f"Key points: {json.dumps(ch.get('key_points', []))}\n{pos}\n"
         + agents.fact_sheet(o.get("_pick")) +
-        "Storytelling style: concrete moments (a date, a room, a decision), mix short punchy sentences with "
-        "longer ones, show cause and effect, one surprising detail per scene. Avoid filler and clichés such as "
+        "Storytelling style: build scenes from REAL moments on the fact sheet (a date, a decision, a number), mix "
+        "short punchy sentences with longer ones, show cause and effect, one surprising detail per scene. Never "
+        "invent weather, dialogue, quotes, feelings of real people or specific moments that are not documented; "
+        "describe places only in general terms (an office, a factory). Avoid filler and clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
         "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then.\n"
         "Write the narration as exactly 4 scenes. Each scene narration is 50-60 words, conversational "
@@ -319,7 +323,8 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=()):
         f"Style: Open,{fx.big_font_name()},140,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,4,60,60,0,1\n"
         + fx.stat_style(1280, 720, 110, align=4) + "\n"
         "Style: Fact,DejaVu Sans,30,&H001E1E1E,&H000000FF,&H0040D4FF,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,7,40,40,90,1\n"
-        f"Style: Question,{fx.big_font_name()},66,&H00FFFFFF,&H000000FF,&H003040E0,&H00000000,{fx.big_bold()},0,0,0,100,100,1,0,3,18,0,4,50,50,0,1\n\n"
+        f"Style: Question,{fx.big_font_name()},66,&H00FFFFFF,&H000000FF,&H003040E0,&H00000000,{fx.big_bold()},0,0,0,100,100,1,0,3,18,0,4,50,50,0,1\n"
+        f"Style: Sub,{fx.big_font_name()},44,&H00FFFFFF,&H000000FF,&H000000E6,&H00000000,{fx.big_bold()},0,0,0,100,100,1,0,3,14,0,9,40,40,40,1\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks, cur = [], []
     for w in words:
@@ -352,7 +357,10 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=()):
                      "{\\fad(150,350)\\fscx75\\fscy75\\t(0,220,\\fscx104\\fscy104)\\t(220,400,\\fscx100\\fscy100)}"
                      + clean_tok(opener.upper()))
     for t0, t1, kind, text in extras:
-        if kind == "Fact":
+        if kind == "Sub":
+            body = ("{\\fad(150,250)\\fscx60\\fscy60\\t(0,180,\\fscx108\\fscy108)\\t(180,320,\\fscx100\\fscy100)}"
+                    + clean_tok(text))
+        elif kind == "Fact":
             body = "{\\fad(200,300)\\fs24\\c&H2050C0&}DID YOU KNOW?\\N{\\fs30\\c&H1E1E1E&}" + wrap(clean_tok(text), 30)
         else:
             on_chart = any(a - 0.2 <= t0 <= b for a, b in skip)
@@ -644,6 +652,16 @@ def main():
             fx_events.append((offset, "riser"))
         print(f"Chapter {ci + 1} rendered ({mmss(offset)} so far)")
     print("Scene visuals:", kinds)
+    # one short subscribe reminder at ~20% of the video (after the viewer got value), away from charts/boxes
+    busy = chart_times + [(a, b) for a, b, _, _ in extras]
+    t_sub = offset * 0.2
+    for _ in range(40):
+        if not any(a - 1 <= t_sub <= b + 1 or a - 1 <= t_sub + 3 <= b + 1 for a, b in busy):
+            break
+        t_sub += 2.0
+    if t_sub + 3 < offset * 0.6:
+        extras.append((t_sub, t_sub + 3.0, "Sub", "SUBSCRIBE FOR A NEW STORY EVERY DAY"))
+        fx_events.append((t_sub, "pop"))
 
     for name, parts in (("video", video_parts), ("audio", audio_parts)):
         (WORK / f"{name}.txt").write_text("".join(f"file '{p}'\n" for p in parts))

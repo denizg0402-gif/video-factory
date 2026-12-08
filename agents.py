@@ -406,7 +406,7 @@ def wiki_research(ask, topic, brand, kind="Short"):
         print("Agent 'researcher' (Wikipedia) failed:", str(e)[:100])
         return None
     facts = [str(x).strip() for x in (data.get("facts") or []) if str(x).strip()][:14]
-    real = bool(data.get("real")) and len(facts) >= 4
+    real = bool(data.get("real")) and len(facts) >= 7  # thin research = bland, vague video
     print(f"Agent 'researcher' (Wikipedia): {'SUPPORTED' if real else 'NOT SUPPORTED'} - {topic} "
           f"({len(facts)} facts from {', '.join(s['title'] for s in sources)})")
     return {"real": real, "story": str(data.get("story") or ""), "facts": facts,
@@ -441,7 +441,7 @@ def google_research(topic, brand, kind="Short"):
         return None
     data = _json_in(text) or {}
     facts = [str(x).strip() for x in (data.get("facts") or []) if str(x).strip()][:14]
-    real = bool(data.get("real")) and len(facts) >= 4
+    real = bool(data.get("real")) and len(facts) >= 7
     res = {"real": real, "story": str(data.get("story") or ""), "facts": facts,
            "funny": [str(x).strip() for x in (data.get("funny") or []) if str(x).strip()][:5],
            "sources": sources[:8], "model": model}

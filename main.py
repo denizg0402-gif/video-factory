@@ -245,7 +245,9 @@ def ask(prompt, check):
 
 
 def build_prompt(used, angle, pick=None):
-    chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). Possible opening: {pick['hook']}\n"
+    chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). "
+              + (f"In one sentence: {pick['story']}\n" if pick.get("verified") and pick.get("story")
+                 else f"Possible opening: {pick['hook']}\n")
               + agents.fact_sheet(pick) if pick else
               "Only tell a story that really happened and is well documented. If you are not sure it is real, "
               "pick a more famous story.\n")
