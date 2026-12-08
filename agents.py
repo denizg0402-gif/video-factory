@@ -640,8 +640,14 @@ def clean_package(pk, known_text):
         if not good:
             good = [_calm_caps(t) for t in titles if not re.search(r"\d", t)] or [_calm_caps(titles[0])]
             print("Packaging: titles with unverified numbers removed")
-        if good != pk.get("titles"):
-            pk["titles"], pk["best_title"] = good, 0
+        # phones cut titles after ~60 characters: titles that fit come first (keeping the packager's order)
+        try:
+            first = good[int(pk.get("best_title", 0))] if good == pk.get("titles") else good[0]
+        except (TypeError, ValueError, IndexError):
+            first = good[0]
+        ordered = sorted(good, key=lambda t: (len(t) > 60, t != first))
+        if ordered != pk.get("titles"):
+            pk["titles"], pk["best_title"] = ordered, 0
     if pk.get("description"):
         sents = re.split(r"(?<=[.!?])\s+", str(pk["description"]))
         keep = [s for s in sents if _nums_ok(s, known)]
@@ -652,7 +658,7 @@ def clean_package(pk, known_text):
         print(f"Packaging: thumbnail number '{pk['thumb_number']}' not verified, using a text instead")
         pk["thumb_number"] = ""
     if isinstance(pk.get("thumb_texts"), list):
-        pk["thumb_texts"] = [x for x in pk["thumb_texts"] if _nums_ok(x, known)] or pk["thumb_texts"][:0]
+        pk["thumb_texts"] = [str(x) for x in pk["thumb_texts"] if _nums_ok(x, known) and len(str(x).split()) <= 3]
     return pk
 
 
