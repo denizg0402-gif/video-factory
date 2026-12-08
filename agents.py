@@ -62,7 +62,9 @@ def _apply(scenes, new, min_ratio=0.6, max_ratio=1.6):
             continue
         old = scenes[k]["narration"]
         ratio = len(text) / max(1, len(old))
-        if min_ratio <= ratio <= max_ratio and text != old:
+        # fact fixes on very short lines may need more words; the length-tight editor keeps its own limit
+        hi = max_ratio if (len(old) >= 90 or max_ratio < 1.5) else max(max_ratio, 140 / max(1, len(old)))
+        if min_ratio <= ratio <= hi and len(text) < 600 and text != old:
             scenes[k]["narration"] = text
             changed += 1
     return changed
