@@ -353,7 +353,7 @@ def _n_facts(kind):
     return "15-20" if "long" in str(kind).lower() else "8-12"
 
 
-def wiki_text(topic, brand, limit=14000):
+def wiki_text(topic, brand, limit=10000):
     """Text of the Wikipedia articles that best match the story: the most relevant sections first
     (history, controversies, finances). Returns (text, sources)."""
     import re
@@ -568,7 +568,7 @@ def source_check(ask, scenes, source_text):
     """The finished script checked against the research text (Wikipedia). Returns notes."""
     if not source_text:
         return []
-    prompt = (SOURCE_CHECK_RULES + "SOURCE TEXT:\n" + source_text[:12000] + "\n\nScenes (JSON):\n" +
+    prompt = (SOURCE_CHECK_RULES + "SOURCE TEXT:\n" + source_text[:9000] + "\n\nScenes (JSON):\n" +
               json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
               "\nReturn ONLY JSON: {\"fixes\": [{\"i\": 3, \"narration\": \"corrected scene\", "
               "\"why\": \"what was wrong and the correct fact\"}]}. Empty fixes if all is right.")

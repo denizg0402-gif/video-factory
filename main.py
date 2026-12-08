@@ -87,25 +87,39 @@ class RateLimited(RuntimeError):
     pass
 
 
+def _retry_after(text):
+    """Seconds from 'try again in 1h2m3.5s' / '7m12s' / '450ms' (Groq style). None if not given."""
+    mm = re.search(r"try again in ((?:\d+h)?(?:\d+m(?!s))?(?:[\d.]+(?:ms|s))?)", text)
+    if not mm or not mm.group(1):
+        return None
+    s = mm.group(1)
+    total = 0.0
+    for val, unit in re.findall(r"([\d.]+)(h|ms|m|s)", s):
+        total += float(val) * {"h": 3600, "m": 60, "s": 1, "ms": 0.001}[unit]
+    return total
+
+
 def check(r):
     if r.status_code == 429:
-        m = re.search(r"try again in ([\d.]+)(ms|s)", r.text)
-        wait = float(m.group(1)) / (1000 if m and m.group(2) == "ms" else 1) if m else 20.0
-        raise RateLimited(wait, r.text[:160])
+        wait = _retry_after(r.text)
+        if wait is None:
+            wait = 3600.0 if ("per day" in r.text or "(TPD)" in r.text or "(RPD)" in r.text) else 20.0
+        raise RateLimited(wait, r.text[:200])
     if not r.ok:
         raise RuntimeError(f"{r.status_code} {r.text[:200]}")
     return r
 
 
 def with_retry(fn, tries=3, max_wait=65):
-    """Retries a request when the provider says 'rate limited, try again in Xs'."""
+    """Retries a request when the provider says 'rate limited, try again in Xs'. A wait longer than
+    max_wait (daily limit) is not waited for: the caller switches to another model instead."""
     for k in range(tries):
         try:
             return fn()
         except RateLimited as e:
-            wait = min(max_wait, e.args[0] + 1.5)
-            if k == tries - 1:
-                raise RuntimeError(f"429 rate limited: {e.args[1]}") from None
+            if e.args[0] > max_wait or k == tries - 1:
+                raise RuntimeError(f"429 rate limited (retry in {e.args[0]:.0f}s): {e.args[1]}") from None
+            wait = e.args[0] + 1.5
             print(f"  rate limited, waiting {wait:.0f}s")
             time.sleep(wait)
 
@@ -113,22 +127,30 @@ def with_retry(fn, tries=3, max_wait=65):
 _MODELS = {}
 
 
+GROQ_PREF = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "moonshotai/kimi-k2-instruct", "openai/gpt-oss-20b",
+             "llama-3.1-8b-instant"]
+
+
 def groq_model(key):
-    if os.environ.get("GROQ_MODEL"):
+    """Best Groq model that has not hit its daily limit in this run (each model has its own daily quota)."""
+    if os.environ.get("GROQ_MODEL") and os.environ["GROQ_MODEL"] not in _MODELS.get("groq_dead", set()):
         return os.environ["GROQ_MODEL"]
-    if "groq" not in _MODELS:
+    dead = _MODELS.setdefault("groq_dead", set())
+    if "groq_ids" not in _MODELS:
         r = check(requests.get("https://api.groq.com/openai/v1/models",
                                headers={"Authorization": f"Bearer {key}"}, timeout=30))
-        ids = [m["id"] for m in r.json()["data"]]
-        skip = ("whisper", "tts", "guard", "playai", "orpheus", "distil", "safeguard", "compound")
-        pref = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "moonshotai/kimi-k2-instruct",
-                "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
-        chosen = next((p for p in pref if p in ids), None)
-        if not chosen:
-            chosen = next(i for i in ids if not any(x in i for x in skip))
+        _MODELS["groq_ids"] = [m["id"] for m in r.json()["data"]]
+    ids = _MODELS["groq_ids"]
+    skip = ("whisper", "tts", "guard", "playai", "orpheus", "distil", "safeguard", "compound")
+    chosen = next((p for p in GROQ_PREF if p in ids and p not in dead), None)
+    if not chosen:
+        chosen = next((i for i in ids if not any(x in i for x in skip) and i not in dead), None)
+    if not chosen:
+        raise RuntimeError("all Groq models hit their daily limit")
+    if _MODELS.get("groq") != chosen:
         print("Groq model:", chosen)
         _MODELS["groq"] = chosen
-    return _MODELS["groq"]
+    return chosen
 
 
 def openrouter_models():
@@ -151,22 +173,35 @@ def call_groq(prompt):
     if not key:
         raise RuntimeError("GROQ_API_KEY missing")
     url = "https://api.groq.com/openai/v1/chat/completions"
-    model = groq_model(key)
-    body = {"model": model, "temperature": 0.7,
-            "response_format": {"type": "json_object"},
-            "messages": [{"role": "user", "content": prompt}]}
-    if "gpt-oss" in model:
-        body["reasoning_effort"] = "low"  # fewer hidden tokens -> fewer rate limits
     headers = {"Authorization": f"Bearer {key}"}
+    last = None
+    for _ in range(4):  # on a daily limit, move to the next Groq model (separate quota)
+        model = groq_model(key)
+        body = {"model": model, "temperature": 0.7,
+                "response_format": {"type": "json_object"},
+                "messages": [{"role": "user", "content": prompt}]}
+        if "gpt-oss" in model:
+            body["reasoning_effort"] = "low"  # fewer hidden tokens -> fewer rate limits
 
-    def go():
-        r = requests.post(url, headers=headers, json=body, timeout=120)
-        if r.status_code == 400:
-            body.pop("response_format", None)
-            body.pop("reasoning_effort", None)
+        def go():
             r = requests.post(url, headers=headers, json=body, timeout=120)
-        return check(r).json()["choices"][0]["message"]["content"]
-    return with_retry(go)
+            if r.status_code == 400:
+                body.pop("response_format", None)
+                body.pop("reasoning_effort", None)
+                r = requests.post(url, headers=headers, json=body, timeout=120)
+            if r.status_code == 413:  # prompt too big for this model's per-minute budget
+                raise RateLimited(9999.0, r.text[:200])
+            return check(r).json()["choices"][0]["message"]["content"]
+        try:
+            return with_retry(go)
+        except RuntimeError as e:
+            last = e
+            if "429" in str(e) and "retry in" in str(e):
+                print(f"  Groq {model} hit its limit, trying the next Groq model")
+                _MODELS["groq_dead"].add(model)
+                continue
+            raise
+    raise RuntimeError(f"Groq failed: {last}")
 
 
 GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-2.5-flash", "gemini-2.5-flash-lite",
