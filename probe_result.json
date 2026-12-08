@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 17:57:12",
+ "time": "2026-12-08 18:07:23",
  "steps": {
   "gemini_models": {
    "ok": true,
@@ -14,68 +14,70 @@
   },
   "groq_model": {
    "ok": true,
-   "sec": 0.1,
+   "sec": 0.4,
    "out": "openai/gpt-oss-120b"
   },
   "wiki_text": {
    "ok": true,
-   "sec": 1.1,
+   "sec": 0.5,
    "out": [
     14000,
     [
      {
-      "title": "Wikipedia: Bionicle",
-      "uri": "https://en.wikipedia.org/wiki/Bionicle"
-     },
-     {
-      "title": "Wikipedia: Mister Fantastic",
-      "uri": "https://en.wikipedia.org/wiki/Mister_Fantastic"
-     },
-     {
       "title": "Wikipedia: Lego",
       "uri": "https://en.wikipedia.org/wiki/Lego"
+     },
+     {
+      "title": "Wikipedia: The Lego Movie",
+      "uri": "https://en.wikipedia.org/wiki/The_Lego_Movie"
+     },
+     {
+      "title": "Wikipedia: The Lego Group",
+      "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
      }
     ]
    ]
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 88.7,
+   "sec": 88.0,
    "out": {
-    "topic": "Google began as a 1996 PhD research project on PageRank, was run out of Susan Wojcicki's garage in 1998, received an initial $100,000 investment from Andy Bechtolsheim in August 1998, followed by $250,000 from Ram Shriram in February 1998 and a $25 million funding round on June 7 1999, and went public via an IPO in 2004.",
-    "brand": "Google",
-    "hook": "Two grad students turned a search algorithm into the world’s most powerful data magnet.",
+    "topic": "Lego’s Rise from a Wooden Toy Workshop",
+    "brand": "LEGO",
+    "hook": "After near‑bankruptcy in the early 2000s, LEGO reinvented itself with movie tie‑ins and a crowdsourced brick‑design platform, soaring to $8 billion in sales.",
     "facts": [
-     "Google began in January 1996 as a research project by Larry Page and Sergey Brin while they were PhD students",
-     "The founders used Susan Wojcicki's garage as their office when the search engine was set up in 1998",
-     "Google was initially funded by an August 1998 investment of $100,000 from Andy Bechtolsheim",
-     "Ram Shriram invested $250,000 in Google in February 1998",
-     "A new $25 million round of funding was announced on June 7 1999",
-     "Google went public via an initial public offering (IPO) in 2004",
-     "Google was founded in 1998 by Larry Page and Sergey Brin",
-     "Andy Bechtolsheim and David Cheriton arranged a meeting that led to an approximately $200,000 investment each"
+     "In 1932 Ole Kirk Christiansen began making wooden toys in his workshop in Billund, Denmark.",
+     "In 1934 his company was named \"Lego\", derived from the Danish phrase leg godt meaning 'play well'.",
+     "In 1947 Lego expanded to begin producing plastic toys.",
+     "In 1949 the business began producing an early version of interlocking bricks called \"Automatic Binding Bricks\".",
+     "By 1951 plastic toys accounted for half of the company's output.",
+     "In 1958 the modern brick design was developed and a patent application was filed on 28 January 1958.",
+     "In 1969 the Duplo product line was introduced.",
+     "In 1978 Lego produced the first minifigures.",
+     "As of July 2015, 600 billion Lego parts had been produced.",
+     "Annual production averages approximately 36 billion bricks, about 1 140 elements per second."
     ],
     "funny": [
-     "The search engine’s name ‘Google’ is a misspelling of the massive number ‘googol’, which is 10¹⁰⁰—a joke about searching a huge number of sites",
-     "Susan Wojcicki’s garage, later famous as a tech startup hub, was literally the first office for Google",
-     "Andy Bechtolsheim’s $100,000 check was written to a company that didn’t yet exist, forcing the founders to incorporate just to cash it"
+     "The 1997 cargo‑ship accident swept more than five million Lego pieces into the sea, where they have washed up for decades.",
+     "In May 2011 a Space Shuttle mission carried 13 Lego kits to the International Space Station to test building in microgravity.",
+     "In May 2013 the largest Lego model ever, a one‑to‑one scale Star Wars X‑wing, used over 5 million bricks and was displayed in New York City."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Google",
-      "uri": "https://en.wikipedia.org/wiki/Google"
+      "title": "Wikipedia: Lego",
+      "uri": "https://en.wikipedia.org/wiki/Lego"
      },
      {
-      "title": "Wikipedia: Google Chrome",
-      "uri": "https://en.wikipedia.org/wiki/Google_Chrome"
+      "title": "Wikipedia: The Lego Movie",
+      "uri": "https://en.wikipedia.org/wiki/The_Lego_Movie"
      },
      {
-      "title": "Wikipedia: Google Search",
-      "uri": "https://en.wikipedia.org/wiki/Google_Search"
+      "title": "Wikipedia: The Lego Group",
+      "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
      }
     ],
-    "story": "Google began as a 1996 PhD project, operated from Susan Wojcicki's garage in 1998, received its first $100,000 investment from Andy Bechtolsheim in August 1998, $250,000 from Ram Shriram in February 1998, a $25 million round on June 7 1999, and went public via an IPO in 2004.",
-    "source_text": "### Wikipedia: Google\nGoogle LLC (also known simply as Google and pronounced   or GOO-gəl) is an American multinational technology corporation focused on information technology, online advertising, search engine technology, email, cloud computing, software, quantum computing, e-commerce, consumer electronics, and artificial intelligence (AI). It has been referred to as \"the most powerful company in the world\" by the BBC, and is one of the world's most valuable brands. Google's parent company, Alphabet Inc., has been described as a Big Tech company. \nGoogle was founded in 1998 by American computer scientists Larry Page and Sergey Brin. The company went public via an initial public offering (IPO) in 2004. In August 2015, Google was reorganized as a wholly owned subsidiary of Alphabet Inc. Google is Alphabet's largest subsidiary and is a holding company for Alphabet's internet properties and interests. Sundar Pichai was appointed CEO of Google in 2015, replacing Larry Page, who became the CEO of Alphabet. In 2019, Pichai also became the CEO of Alphabet. \nAfter the success of its original service, Google Search (often known simply as \"Google\"), the company has rapidly grown to offer a multitude of products and services. These products address a wide range of use cases, including email (Gmail), navigation and mapping (Waze, Maps, and Earth), cloud computing (Cloud), web navigation (Chrome), video sharing (YouTube), productivity (Workspace), operating systems (Android and ChromeOS), cloud storage (Drive), language translation (Translate), photo storage (Photos), videotelephony (Meet), smart home (Nest), smartphones (Pixel), wearable technology (Pixel Watch and Fitbit), music streaming (YouTube Music), video on demand (YouTube TV), AI (Gemini), machine learning APIs (TensorFlow), AI chips (TPU), and more. Many of these products and services are dominant in their respective industries, as is Google Search. Discontinued Google products include gaming (Stadia), Glass, Google+, Reader, Play Music, Nexus, Hangouts, and Inbox by Gmail. Google's other ventures outside of internet services and consumer electronics include quantum computing (Willow, Google Quantum AI), self-driving cars (Waymo), and transformer models (Google DeepMind).\nGoogle Search and YouTube are the two most-visited websites worldwide. Google is the largest provider of search engines, mapping and navigation applications, email services, office suites, online video platforms, photo and cloud storage, mobile operating system\n=== Founding ===\n\nGoogle began in January 1996 as a research project by Larry Page and Sergey Brin during their time as PhD students, with additional contribution from Scott Hassan. Page and Brin published their research, along with \nRajeev Motwani and Terry Winograd, as the PageRank algorithm and Stanford owned the patent. PageRank determines a website's relevance by the pages that linked back to the original site. Page told his ideas to Hassan, who began writing the code to implement Page's ideas. Page and Brin would also use their friend Susan Wojcicki's garage as their office when the search engine was set up in 1998.\nEventually, they changed the name to Google; the name of the search engine was a misspelling of the word googol, a very large number written 10100 (1 followed by 100 zeros), picked to signify that the search engine was intended to search a large number of websites.\nGoogle was initially funded by an August 1998 investment of $100,000 from Andy Bechtolsheim, co-founder of Sun Microsystems. This initial investment served as a motivation to incorporate the company to be able to use the funds. Page and Brin initially approached the nearby David Cheriton for advice. Cheriton had recently sold Granite Systems, the company he co-founded with Andy Bechtolsheim, to Cisco for $220 million. Cheriton arranged a meeting at his home in Palo Alto with Page, Brin, and Bechtolsheim. After a brief meeting which included a demo of the website Cheriton and Bechtolsheim agreed to fund Page and Brin's company approximately $200,000 investment each.\n\nGoogle received money from two other angel investors in 1998, including Amazon founder Jeff Bezos, and entrepreneur Ram Shriram. Page and Brin had first approached Shriram, who was a venture capitalist, for funding and counsel, and Shriram invested $250,000 in Google in February 1998. Bezos asked Shriram to meet Google's founders and they met six months after Shriram had made his investment. Between these initial investors, friends, and family, Google raised approximately $1,000,000, to fund their original shop in Menlo Park, California. Craig Silverstein, a fellow PhD student at Stanford, was hired as the first employee.\nAfter some additional small investments through the end of 1998 to early 1999, a new $25 million round of funding was announced on June 7, 1999, with major investors including the venture capital firms Kleiner Perkins and Sequoia Capital.\n\n\n=== Workplace ===\n\nOn Fortune magazine's list of the best companies to work for, Google ranked first in 2007, 2008 and 2012, and fourth in 2009 and 2010. Google was also nominated in 2010 to be the world's most attractive employer to graduating students in the Universum Communications talent attraction index.\nGoogle's 2020 diversity report states that 32 percent of its workforce are women and 68 percent are men, with the ethnicity of its workforce being predominantly white (51.7%) and Asian (41.9%). Within tech roles, 23.6 percent were women; and 26.7 percent of leadership roles were held by women. In addition to its 100,000+ full-time employees, Google used about 121,000 temporary workers and contractors, as of March 2019. Google's employees are hired based on a hierarchical system. Employees are split into six hierarchies based on experience and can range \"from entry-level data center workers at level one to managers and experienced engineers at level six\".\nIn 2005, articles in The New York Times and other sources began suggesting that Google had lost its anti-corporate, no evil philosophy. In an effort to maintain the company's unique culture, Google designated a Chief Culture Officer whose purpose was to develop and maintain the culture and work on ways to keep true to the core values that the company was founded on. Google has also faced allegations of sexism and ageism from former employees. In 2013, a class action against several Silicon Valley companies, including Google, was filed for alleged \"no cold call\" agreements which restrained the recruitment of high-tech employees. In a class action lawsuit filed on January 8, 2018, multiple employees and job applicants alleged Google discriminated against people with actual or perceived \"conservative political views\", \"male gender\" or \"Caucasian or Asian race\".\nOn January 25, 2020, the formation of an international workers union of Google employees, Alpha Global, was announced. The coalition is made up of \"13 different unions representing workers in 10 countries, including the United States, [the] United Kingdom, and Switzerland\". The group is affiliated with the UNI Global Union, which represents nearly 20 million international workers from various unions and federations. The formation of the union is in response to persistent allegations of mistreatment of Google employees and a toxic workplace culture. Google had previously been accused of surveilling and firing employees who were suspected of organizing a workers union. In 2021, court documents revealed that between 2018 and 2020, Google ran an anti-union campaign called Project Vivian to \"convince them (employees) that unions suck\". In February 2025, Google dropped their commitment to make \"diversity, equity, and inclusion [DEI] part of everything we do\" from their annual investor report. This action followed Meta, Amazon, Pepsi, McDonald's, Walmart, and others who all have rolled back their DEI programmes.\n\n\n=== Philanthropy ===\n\nIn 2004, Google formed the not-for-profit philanthropic Google.org, with a start-up fund of $1 billion. The mission of the organization is to create awareness about climate change, global public health, and global poverty. One of its first projects was to develop a viable plug-in hybrid electric vehicle that can attain 100 miles per gallon. Google hired Larry Brilliant as the program's executive director in 2004 and Megan Smith has since replaced him as director.\nIn March 2007, in partnership with the Mathematical Sciences Research Institute (MSRI), Google hos\n\n### Wikipedia: Google Chrome\nGoogle Chrome is a cross-platform web browser developed by Google. It was launched in September 2008 for Microsoft Windows, built with free and open-source (FOSS) components from Apple WebKit and Mozilla Firefox. Versions for Linux, macOS, iOS, iPadOS, and Android were later released, and Chrome became the default browser on Android devices. It is also the main component of ChromeOS, on which it serves as the platform for web applications.\nMost of Chrome's source code comes from Google's FOSS software project known as Chromium, but Chrome is licensed as proprietary freeware. Having originally used WebKit as the rendering engine for Chrome, Google eventually forked it to create the Blink engine; every version of Chrome uses Blink as of 2017, except for the version on iOS. \nAs of October 2026, StatCounter estimates that Chrome has a 66.98% worldwide browser market share on personal computers. It is the most used browser on tablets having an estimated 54.77% market share. Chrome is also dominant on smartphones with around 70.37% market share. With a market share of 68.79% across all platforms combined as of October 2026, Chrome is the most used web browser in the world. Chrome has approximately 3.62 billion users as of March 2026.\nGoogle chief executive Eric Schmidt was previously involved in the \"browser wars\" (a part of U.S. corporate history) and opposed the expansion of the company into such a new area. However, Google co-founders, Sergey Brin and Larry Page, spearheaded a software demonstration that pushed Schmidt into making Chrome a core business priority, which resulted in it becoming a commercial success. Because of the proliferation of Chrome, Google has expanded the \"Chrome\" brand name to other products. This includes ChromeOS, Chromecast, Chromebook, Chromebit, Chromebox, and Chromebase.\n\n\n=== Public release ===\n\nThe browser was first publicly released, officially as a beta version, on September 2, 2008, for Windows XP and newer, and with support for 43 languages, and later as a \"stable\" public release on December 11, 2008. On that same day, a CNET news item drew attention to a passage in the Terms of Service statement for the initial beta release, which seemed to grant Google a license to all content transferred via the Chrome browser. This passage was inherited from the general Google terms of service. Google responded to this criticism immediately by stating that the language used was borrowed from other products, and removed this passage from the Terms of Service.\nChrome quickly gained about 1% usage share. After the initial surge, usage share dropped until it hit a low of 0.69% in October 2008. It then started rising again and by December 2008, Chrome again passed the 1% threshold. In early January 2009, CNET reported that Google planned to release versions of Chrome for macOS and Linux in the first half of the year. The first official macOS and Linux developer previews of Chrome were announced on June 4, 2009, with a blog post saying they were missing many features and were intended for early feedback rather than general use. In December 2009, Google released beta versions of Chrome for macOS and Linux. Google Chrome 5.0, announced on May 25, 2010, was the first stable release to support all three platforms.\nChrome was one of the twelve browsers offered on BrowserChoice.eu to European Economic Area users of Microsoft Windows in 2010.\n\n\n=== Android ===\n\nA beta version for Android 4.0 devices was launched on February 7, 2012, available for a limited number of countries from Google Play.\nNotable features: synchronization with desktop Chrome to provide the same bookmarks and view the same browser tabs, page pre-rendering, hardware acceleration.\nMany of the latest HTML5 features: almost all of the Web Platform's features: GPU-accelerated canvas, including CSS 3D Transforms, CSS animations, SVG, WebSocket (including binary messages), Dedicated Workers; it has overflow scroll support, strong HTML5 video support, and new capabilities such as IndexedDB, web workers, Application Cache and the File APIs, date- and time-pickers, parts of the Media Capture API. Also supports mobile oriented features such as Device Orientation and Geolocation.\nMobile customizations: swipe gesture tab switching, link preview allows zooming in on (multiple) links to ensure the desired one is clicked, font size boosting to ensure readability regardless of the zoom level.\nFeatures missing in the mobile version include sandboxed tabs, Safe Browsing, apps or extensions, Adobe Flash (now and in the future), Native Client, and the ability to export user data such a list of their opened tabs or their browsing history into portable local files.\nDevelopment changes: remote debugging, part of the browser layer has been implemented in Java, communicating with the rest of the Chromium and WebKit code through Java Native Bindings. The code of Chrome for Android is a fork of the Chromium project. It is a priority to upstream most new and modified code to Chromium and WebKit to resolve the fork.\nThe April 17, 2012, update included availability in 31 additional languages and in all countries where Google Play is available. A desktop version of a website can also be requested, as opposed to a mobile version. In addition, Android users can now add bookmarks to their Android home screens if they choose and decide which apps should handle links opened in Chrome.\nOn June 27, 2012, G",
+    "story": "Lego grew from Ole Kirk Christiansen's wooden‑toy workshop in Billund in the early 1930s to the world’s largest toy manufacturer.",
+    "source_text": "### Wikipedia: Lego\nLego ( , LEG-oh; Danish: [ˈle̝ːko]) is a brand of plastic construction toys manufactured by the Lego Group, a privately held company based in Billund, Denmark. Lego consists of variously coloured interlocking plastic bricks made of acrylonitrile butadiene styrene (ABS) that accompany an array of gears, figurines called minifigures, and various other parts. Its pieces can be assembled and connected in many ways to construct objects, including vehicles, buildings, and working robots. Assembled Lego models can be taken apart, and their pieces can be reused to create new constructions.\nInspired by the self-locking bricks invented by English toymaker Hilary Page in 1939 which were produced by his company Kiddicraft, the Lego Group began manufacturing the interlocking toy bricks in 1949. Moulding is done in Denmark, Hungary, Mexico, China, Vietnam and the United States. Brick decorations and packaging are done at plants in the former three countries and in the Czech Republic. Annual production of the bricks averages approximately 36 billion, or about 1140 elements per second. One of Europe's biggest companies, Lego is the largest toy manufacturer in the world by sales. As of July 2015, 600 billion Lego parts had been produced.\nLego maintains a large fan community based around building competitions and custom creations, and a range of films, games, and ten Legoland amusement parks have been developed under the brand.\n\n\n== History ==\n\nThe Lego Group began in the workshop of Ole Kirk Christiansen (1891–1958), a carpenter from Billund, Denmark, who began making wooden toys in 1932. In 1934, his company came to be called \"Lego\", derived from the Danish phrase leg godt [lɑjˀ ˈkʌt], which means 'play well'. In 1947, Lego expanded to begin producing plastic toys. In 1949, the business began producing an early version of the now familiar interlocking bricks, calling them \"Automatic Binding Bricks\". These bricks were based on the Kiddicraft Self-Locking Bricks, invented by Hilary Page in 1939 and patented in the United Kingdom in 1940 before being displayed at the 1947 Earl's Court Toy Fair. Lego had received a sample of the Kiddicraft bricks from the supplier of an injection-moulding machine produced in Windsor, England, that it had purchased. The bricks, originally manufactured from cellulose acetate, were a development of the traditional stackable wooden blocks of the time. In 1981, Lego reached an out-of-court settlement with Page's estate, reportedly for around £45,000, for continued use of the brick design; this did not include the Kiddicraft trademark, which was later sold separately to Fisher-Price.\n\nThe Lego Group's motto, \"only the best is good enough\" (Danish: det bedste er ikke for godt, literally \"the best isn't excessively good\") was created in 1936. Christiansen created the motto, still used today, to encourage his employees never to skimp on quality, a value he believed in strongly. By 1951, plastic toys accounted for half of the company's output, even though the Danish trade magazine Legetøjs-Tidende (\"Toy Times\"), visiting the Lego factory in Billund in the early 1950s, wrote that plastic would never be able to replace traditional wooden toys. Although a common sentiment, Lego toys seem to have become a significant exception to the dislike of plastic in children's toys, due in part to the high standards set by Ole Kirk.\n\nBy 1954, Christiansen's son, Godtfred, had become the junior managing director of the Lego Group. It was his conversation with an overseas buyer that led to the idea of a toy system. Godtfred saw the immense potential in Lego bricks to become a system for creative play, but the bricks still had some problems from a technical standpoint: Their locking ability was still limited, and they were not yet versatile. In 1958, the modern brick design was developed; ABS subsequently replaced cellulose acetate as the manufacturing material five years later. A patent application for the modern Lego brick design was filed in Denmark on 28 January 1958 and in various other countries in the subsequent few years.\n\nThe Lego Group's Duplo product line was introduced in 1969 and became a range of blocks whose lengths measure twice the width, height, and depth of standard Lego blocks and are aimed towards younger children. In 1978, Lego produced the first minifigures, which have since become a staple in most sets.\nIn 1997, more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England. Pieces have washed up over the ensuing decades, attracting attention from news outlets and social media.\nIn May 2011, Space Shuttle Endeavour mission STS-134 brought 13 Lego kits to the International Space Station, where astronauts built models to see how they would react in microgravity, as a part of the Lego Bricks in Space program. In May 2013, the largest model ever created, made of over 5 million bricks, was displayed in New York City: a one-to-one scale model of a Star Wars X-wing fighter. Other record breakers include a 34-metre (112 ft) tower and a 4 km (2.5 mi) railway.\nIn February 2015, marketing consulting company Brand Finance ranked Lego as the \"world's most powerful brand\", overtaking Ferrari.\nWhile Lego has generally been considered a children's toy, there have also been adult fans of the toys. In 2020, Lego introduced sets aged 18+, generally some of their more expensive and difficult-to-assemble sets based on real world or fictional objects, such as the Concorde or Rivendell. The timing of these sets favourably aligned with the COVID-19 pandemic, with many adults purchasing these sets to work on during various lockdown periods. Popularity within adults was further pushed by the release of The Lego Movie and the reality series Lego Masters. By 2024, nearly 15% of the sets released in the U.S. were aimed at adult builders.\nIn May 2025 Lego announced that it was planning to move its London headquarters from Farringdon to 76 South Bank, in 2027.\n\n\n== Design ==\nLego pieces of all varieties constitute a universal system. Despite there being variations in the design and the purposes of individual pieces over the years, each remains compatible in some way with existing pieces. Lego bricks from 1958 still interlock with those made presently, and Lego sets for young children are compatible with those made for teenagers. Six bricks of 2 × 4 studs can be combined in 915,103,765 ways.\nEach piece must be manufactured to an exacting degree of precision. When two pieces are engaged, they must fit firmly, yet be easily disassembled. The machines that manufacture Lego bricks have tolerances as small as 10 micrometres (or 0.01 mm).\n\nPrimary concept and development work for the toy takes place at the headquarters in Billund, where the company employs approximately 120 designers. The company also has smaller design offices in the UK, Spain, Germany, and Japan which are tasked with developing products aimed specifically at their respective national markets. The average development period for a new product is around twelve months, split into three stages. The first is to identify market trends and developments, including contact by the designers directly with the market; some are stationed in toy shops close to holidays, while others interview children. The second stage is the design and development of the product based on the results of the first stage. As of S\n\n### Wikipedia: The Lego Movie\nThe Lego Movie is a 2014 animated adventure comedy film written and directed by Phil Lord and Christopher Miller. Based on the Lego line of construction toys, the film stars the voices of Chris Pratt, Will Ferrell, Elizabeth Banks, Will Arnett, Nick Offerman, Alison Brie, Charlie Day, Liam Neeson and Morgan Freeman. The story focuses on Emmet Brickowski (Pratt), an ordinary Lego minifigure who is believed to be \"the Special\" and destined to help a resistance movement stop a tyrannical businessman (Ferrell) from gluing everything in the Lego universe into his vision of perfection.\nPlans of a feature film based on Lego started in 2008 after a discussion between producers Dan Lin and Roy Lee before Lin left Warner Bros. to form his own production company, Lin Pictures. By August 2009, it was announced that Dan and Kevin Hageman had begun writing the script. It was officially green-lit by Warner Bros. in November 2011 with a planned 2014 release date. Chris McKay was brought in to co-direct in 2011 with Lord and Miller and later became the film's animation supervisor.\nThe film was inspired by the visual aesthetic and stylistics of brickfilms and qualities attributed to Lego Studios sets. While Lord and Miller wanted to make the film's animation replicate stop motion, everything was done through computer animation, with the animation rigs following the same articulation limits actual Lego figures have. Much of the cast signed on to voice the characters in 2012, including Pratt, Ferrell, Banks, Arnett, Freeman and Brie, while the animation was provided by Animal Logic, which was expected to comprise 80% of the film. The film was dedicated to Kathleen Fleming, the former director of entertainment development of the Lego company, who had died in Cancún, Mexico, in April 2013.\nThe Lego Movie premiered in Los Angeles on 1 February 2014, and was released theatrically in the United States on 7 February. It became a critical and commercial success, grossing $470.8 million worldwide against its $60–65 million budget and received acclaim for its animation, writing, story, humor, score and voice acting. The National Board of Review named The Lego Movie one of the top-ten films of 2014. It received a nomination for Best Original Song at the 87th Academy Awards, among numerous other accolades. The Lego Movie is the first entry in what became the franchise of the same name, which includes three more films—The Lego Batman Movie, The Lego Ninjago Movie (both 2017) and The Lego\n== Marketing and release ==\n\nLego released multiple building toy sets based on scenes from The Lego Movie. The Lego Movie premiered on 1 February 2014, at the Regency Village Theatre in Los Angeles. It was initially scheduled for release on 28 February. but was later moved up to 7 February. The film was released in Australia by Roadshow Films.\nWarner Home Video released The Lego Movie for digital download, and on DVD and Blu-ray on 17 June 2014. At the same time, a special Blu-ray 3D \"Everything is Awesome Edition\" also includes an exclusive Vitruvius minifigure and a collectible 3D Emmet photo. Overall, The Lego Movie was the fourth best-selling film of 2014, after Frozen, The Hunger Games: Catching Fire and Guardians of the Galaxy, selling 4.9 million units and earning a revenue of $105.2 million. The film was released on Ultra HD Blu-ray on 1 March 2016.\n\n\n=== Critical response ===\nThe Lego Movie was met with universal acclaim. On the review aggregator website Rotten Tomatoes, 96% of 259 critics' reviews are positive, with an average rating of 8.2/10. The critical consensus reads, \"Boasting beautiful animation, a charming voice cast, laugh-a-minute gags, and a surprisingly thoughtful story, The Lego Movie is colorful fun for all ages.\" Metacritic, which uses a weighted average, assigned the film a score of 83 out of 100, based on 43 critics, indicating \"universal acclaim\". Audiences polled by CinemaScore gave the film an average grade of \"A\" on an A+ to F scale.\n\nMichael Rechtshaffen of The Hollywood Reporter wrote, \"Arriving at a time when feature animation was looking and feeling mighty anemic...The LEGO Movie shows 'em how it's done\", with Peter Debruge of Variety adding that Lord and Miller \"irreverently deconstruct the state of the modern blockbuster and deliver a smarter, more satisfying experience in its place, emerging with a fresh franchise for others to build upon\". Susan Wloszczyna of RogerEbert.com gave the film four stars out of four, writing, \"It still might be a 100-minute commercial, but at least it's a highly entertaining and, most surprisingly, a thoughtful one with in-jokes that snap, crackle and zoom by at warp speed.\" Tom Huddleston of Time Out said, \"The script is witty, the satire surprisingly pointed, and the animation tactile and imaginative.\" Drew Hunt of the Chicago Reader said the filmmakers \"fill the script with delightfully absurd one-liners and sharp pop culture references\", with A. O. Scott of The New York Times noting that, \"Pop-culture jokes ricochet off the heads of younger viewers to tickle the world-weary adults in the audience, with just enough sentimental goo applied at the end to unite the generations. Parents will dab their eyes while the kids roll theirs.\"\nClaudia Puig of USA Today called the film \"a spirited romp through a world that looks distinctively familiar, and yet freshly inventive.\" Liam Lacey of The Globe and Mail asked, \"Can a feature-length toy commercial also work as a decent kids' movie? The bombast of the G.I. Joe and Transformers franchises might suggest no, but after an uninspired year for animated movies, The Lego Movie is a 3-D animated film that connects.\" Joel Arnold of NPR acknowledged that the film \"may be one giant advertisement, but all the way to its plastic-mat foundation, it's an earnest piece of work—a cash grab with a heart\". Peter Travers of Rolling Stone called the film \"sassy enough to shoot well-aimed darts at corporate branding\". Michael O'Sullivan of The Washington Post said that, \"While clearly filled with affection for—and marketing tie-ins to—the titular product that's front and center, it's also something of a sharp plastic brick flung in the eye of its corporate sponsor.\" Moira MacDonald of The Seattle Times, while generally positive, found \"it falls apart a bit near the end\". Alonso Duralde of The Wrap said the film \"will doubtless tickle young fans of the toys. It's just too bad that a movie that encourages you to think for yourself doesn't follow its",
     "verified": true
    }
   },
@@ -83,173 +85,165 @@
    "ok": true,
    "sec": 49.3,
    "out": {
-    "topic": "Nintendo vs Sega: The Console Clash of the 90s",
-    "title": "Nintendo vs Sega: How a Hedgehog Lost the Console War",
-    "hook_text": "THE 500K MISTAKE",
-    "description": "A quick cartoon look at the fierce 90s battle between Nintendo and Sega, and why the hedgehog couldn't dethrone Mario. Learn the surprising business twists behind the console clash.",
+    "topic": "Coca‑Cola",
+    "title": "The New Coke Gamble That Shocked the World",
+    "hook_text": "THE $1B TASTE RISK",
+    "description": "In 1985 Coca‑Cola swapped its classic formula for New Coke, sparking a massive backlash. See how the brand recovered and why nostalgia beats taste tests.",
     "tags": [
-     "Nintendo",
-     "Sega",
-     "ConsoleWar",
-     "90sGaming",
-     "BusinessStory"
+     "CocaCola",
+     "BrandHistory",
+     "BusinessGamble",
+     "MarketingFail",
+     "Shorts"
     ],
     "cast": {
      "main": {
-      "hat": "cap",
+      "hat": "fedora",
       "hair": "spiky",
-      "mustache": false,
+      "mustache": true,
       "beard": false,
       "glasses": false,
-      "suit_color": "#ff6600",
-      "hat_color": "#000000"
+      "suit_color": "#c00",
+      "hat_color": "#4f6b3a"
      },
-     "rival": {
-      "hat": "none",
-      "hair": "none",
-      "mustache": false,
-      "beard": false,
-      "glasses": true,
-      "suit_color": "#ff0000",
-      "hat_color": "#000000"
-     }
+     "rival": null
     },
     "scenes": [
      {
-      "narration": "Less than 500,000 consoles and Sega still asked, could a hedgehog beat Mario?",
+      "narration": "What if a $1 billion brand swapped its taste overnight?",
       "emotion": "shocked",
-      "background": "a neon‑lit 1990s arcade filled with blinking cabinets",
+      "background": "a 1980s soda bottling plant with copper pipes",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
       "prop": "none",
       "effect": "none",
       "gag": "none",
-      "extras": 2,
+      "extras": 0,
       "mood": "day",
       "sign_text": "",
-      "search": "arcade neon",
+      "search": "bottling line",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "In around 1990 Tom Kalinske became CEO of Sega of America, swearing to topple Mario’s throne.",
-      "emotion": "thinking",
-      "background": "a modest office with a whiteboard full of sales targets",
+      "narration": "On April 23 1985, Coke unleashed “New Coke” with a secret formula.",
+      "emotion": "excited",
+      "background": "a glossy marketing lab with bright screens",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "briefcase",
+      "prop": "laptop",
       "effect": "none",
       "gag": "none",
-      "extras": 1,
+      "extras": 2,
       "mood": "warm",
       "sign_text": "",
-      "search": "office whiteboard",
+      "search": "marketing lab",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The Genesis debuted with Altered Beast, then at CES 1991 swapped it for Sonic—a blue blur with attitude.",
-      "emotion": "excited",
-      "background": "the bustling 1991 Summer Consumer Electronics Show floor",
+      "narration": "Taste tests said people loved the new flavor, even more than Pepsi, surprisingly.",
+      "emotion": "happy",
+      "background": "a taste‑testing booth with sampling cups",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
       "prop": "box",
       "effect": "none",
-      "gag": "jump",
+      "gag": "none",
       "extras": 3,
       "mood": "day",
-      "sign_text": "Sonic Demo",
-      "search": "CES stage",
+      "sign_text": "",
+      "search": "taste test",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Sega added a secret “blood code” to Mortal Kombat, letting gamers keep the gore Nintendo censored.",
-      "emotion": "smug",
-      "background": "a dim game store with posters of fighting games",
+      "narration": "But the public missed the original fizz, and protests brewed like soda.",
+      "emotion": "shocked",
+      "background": "a bustling downtown street with protest signs",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "controller",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
+      "prop": "none",
+      "effect": "smoke",
+      "gag": "fall_over",
+      "extras": 5,
       "mood": "crisis",
-      "sign_text": "",
-      "search": "game store",
+      "sign_text": "PROTEST",
+      "search": "street protest",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "In 1991 the new Super NES couldn’t outsell the Genesis, a rare year Nintendo didn’t dominate.",
+      "narration": "By July 10 1985, the company re‑branded the old recipe as Coca‑Cola Classic.",
       "emotion": "worried",
-      "background": "a retail aisle with side‑by‑side consoles",
+      "background": "a boardroom with a big retro screen",
       "show_character": true,
-      "rival": true,
+      "rival": false,
       "action": "stand",
-      "prop": "none",
+      "prop": "contract",
       "effect": "none",
       "gag": "none",
       "extras": 2,
       "mood": "night",
       "sign_text": "",
-      "search": "store aisle",
+      "search": "boardroom",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The Genesis ultimately shipped millions of units worldwide, far surpassing the half‑million figure that was suggested as needed for Sega’s solvency.",
-      "emotion": "sad",
-      "background": "a gloomy warehouse stacked with unsold boxes",
+      "narration": "Only 78 days later, the classic returned with fanfare.",
+      "emotion": "smug",
+      "background": "a timeline wall with pinned dates",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "box",
-      "effect": "smoke",
-      "gag": "shrink",
+      "prop": "none",
+      "effect": "confetti",
+      "gag": "spin",
       "extras": 0,
-      "mood": "cold",
+      "mood": "gold",
       "sign_text": "",
-      "search": "warehouse boxes",
+      "search": "timeline wall",
       "chart": {
        "type": "counter",
-       "title": "Genesis Units",
+       "title": "Days Until Return",
        "prefix": "",
        "suffix": "",
        "source": "",
        "points": [
         [
-         "Units",
-         500000.0
+         "Days",
+         78.0
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "Next came the 32‑bit Saturn, which struggled in the market and eventually led Sega to shift toward third‑party development for other platforms by the early 2000s.",
-      "emotion": "neutral",
-      "background": "a modern game studio with multiple platform logos on the wall",
+      "narration": "New Coke lingered as Coke II until 2002, a sequel nobody asked for.",
+      "emotion": "sad",
+      "background": "a dusty shelf of old soda cans",
       "show_character": true,
-      "rival": true,
+      "rival": false,
       "action": "walk_across",
-      "prop": "laptop",
+      "prop": "box",
       "effect": "none",
       "gag": "none",
       "extras": 1,
-      "mood": "gold",
+      "mood": "cold",
       "sign_text": "",
-      "search": "studio wall",
+      "search": "soda shelf",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The hedgehog’s sprint ended in a crash—how would you have rewritten the ending?",
-      "emotion": "thinking",
-      "background": "a looping cartoon road that circles back to the arcade",
+      "narration": "So the biggest gamble? Tweaking a formula and discovering that nostalgia sells. Would you sip the new or stick with the classic?",
+      "emotion": "neutral",
+      "background": "a looping animation of the first bottling plant scene",
       "show_character": false,
       "rival": false,
       "action": "walk_in",
@@ -259,154 +253,142 @@
       "extras": 0,
       "mood": "day",
       "sign_text": "",
-      "search": "looping road",
+      "search": "animation loop",
       "chart": null,
       "image_prompt": ""
      }
     ],
     "verify": [
-     "Tom Kalinske was CEO of Sega of America from 1990 to 1996.",
-     "The Genesis sold fewer than 500,000 units, only half of the sales needed to keep Sega of America afloat.",
-     "Sega replaced the bundled game Altered Beast with Sonic the Hedgehog in 1991.",
-     "Sonic was demonstrated at the 1991 Summer Consumer Electronics Show.",
-     "In 1991 the newly released Super NES was unable to outsell the Genesis, marking the first time since 1985 that Nintendo did not dominate the home console market.",
-     "Sega added a \"blood code\" to its Genesis version of Mortal Kombat to bypass Nintendo’s censorship.",
-     "Sega’s 32‑bit Sega Saturn was released after the Genesis era and was a commercial failure.",
-     "By 2001 Sega had transitioned to a third‑party developer making games for Nintendo, Sony and Microsoft."
+     "On April 23, 1985, Coca‑Cola changed the formula of the drink with \"New Coke\".",
+     "The company returned to the old formula under the name Coca‑Cola Classic on July 10, 1985.",
+     "\"New Coke\" remained available and was renamed Coke II in 1992.",
+     "\"New Coke\" was discontinued in 2002.",
+     "Taste tests showed most consumers preferred the taste of New Coke to both old Coke and Pepsi.",
+     "Coca‑Cola Classic was used from July 1985 to 2009 to distinguish it from New Coke."
     ],
-    "angle": "THE RIVALRY: two companies fighting for the same customers",
-    "brand": "Nintendo & Sega",
+    "angle": "THE GAMBLE: one risky decision that changed everything",
+    "brand": "Coca‑Cola",
     "research_sources": [
-     "Wikipedia: Nintendo Classics",
-     "Wikipedia: Console Wars (book)",
-     "Wikipedia: Console war"
+     "Wikipedia: Coca-Cola",
+     "Wikipedia: The Coca-Cola Company",
+     "Wikipedia: Coca-Cola Zero Sugar"
     ],
     "verified": true,
     "pick": {
-     "topic": "Nintendo vs Sega: The Console Clash of the 90s",
-     "brand": "Nintendo & Sega",
-     "hook": "Sega tried to dethrone Mario with a hedgehog, but ended up losing its own console war.",
+     "topic": "The Coca‑Cola “New Coke” Gamble",
+     "brand": "Coca‑Cola",
+     "hook": "In 1985 Coke pulled a bold stunt and swapped its classic taste for a brand‑new formula—only to watch the world revolt.",
      "facts": [
-      "Tom Kalinske was CEO of Sega of America from 1990 to 1996.",
-      "The Genesis sold fewer than 500,000 units, only half of the sales needed to keep Sega of America afloat.",
-      "Sega replaced the bundled game Altered Beast with Sonic the Hedgehog in 1991.",
-      "Sonic was demonstrated at the 1991 Summer Consumer Electronics Show.",
-      "In 1991 the newly released Super NES was unable to outsell the Genesis, marking the first time since 1985 that Nintendo did not dominate the home console market.",
-      "Sega added a \"blood code\" to its Genesis version of Mortal Kombat to bypass Nintendo’s censorship.",
-      "Sega’s first ratings system eventually evolved into the Entertainment Software Rating Board.",
-      "Sega’s 32‑bit Sega Saturn was released after the Genesis era and was a commercial failure.",
-      "By 2001 Sega had transitioned to a third‑party developer making games for Nintendo, Sony and Microsoft."
+      "On April 23, 1985, Coca‑Cola changed the formula of the drink with \"New Coke\".",
+      "The company returned to the old formula under the name Coca‑Cola Classic on July 10, 1985.",
+      "\"New Coke\" remained available and was renamed Coke II in 1992.",
+      "\"New Coke\" was discontinued in 2002.",
+      "Coca‑Cola was called Coca‑Cola Classic from July 1985 to 2009, to distinguish it from \"New Coke\".",
+      "In April 2007, in Canada, the name \"Coca‑Cola Classic\" was changed back to \"Coca‑Cola\" because \"New Coke\" was no longer in production.",
+      "In January 2009, Coca‑Cola stopped printing the word \"Classic\" on the labels of 16‑US‑fluid‑ounce (470 ml) bottles sold in parts of the southeastern United States.",
+      "The word \"Classic\" was removed from all Coca‑Cola products by 2011."
      ],
      "funny": [
-      "Sega’s Genesis originally bundled the obscure game Altered Beast before swapping it for Sonic the Hedgehog.",
-      "Sega added a secret \"blood code\" to its Genesis Mortal Kombat to keep the gore that Nintendo censored.",
-      "Kalinske, a former Mattel CEO, was convinced to join Sega after seeing a man play a Game Boy in a geisha club."
+      "Taste tests showed most consumers preferred the taste of New Coke to both old Coke and Pepsi, yet the public’s nostalgia caused a backlash.",
+      "\"New Coke\" was renamed Coke II in 1992, a name that suggests a sequel that no one asked for.",
+      "Even after the formula was abandoned, the company kept selling the renamed Coke II for a decade before finally ending it in 2002."
      ],
      "sources": [
       {
-       "title": "Wikipedia: Nintendo Classics",
-       "uri": "https://en.wikipedia.org/wiki/Nintendo_Classics"
+       "title": "Wikipedia: Coca-Cola",
+       "uri": "https://en.wikipedia.org/wiki/Coca-Cola"
       },
       {
-       "title": "Wikipedia: Console Wars (book)",
-       "uri": "https://en.wikipedia.org/wiki/Console_Wars_(book)"
+       "title": "Wikipedia: The Coca-Cola Company",
+       "uri": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company"
       },
       {
-       "title": "Wikipedia: Console war",
-       "uri": "https://en.wikipedia.org/wiki/Console_war"
+       "title": "Wikipedia: Coca-Cola Zero Sugar",
+       "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
       }
      ],
-     "story": "The 1990s console war saw Sega’s Genesis battling Nintendo’s SNES for market dominance.",
-     "source_text": "### Wikipedia: Nintendo Classics\nNintendo Classics is a line of emulated retro games distributed by Nintendo for the Nintendo Switch and Nintendo Switch 2. Active subscribers to the Nintendo Switch Online service have access to several dedicated Nintendo Classics apps, each one containing an emulator for a previous Nintendo game console with a library of playable games. The library was launched alongside the Nintendo Switch Online service in 2018 with 20 Nintendo Entertainment System games, and has expanded to include games from several other consoles, with new games being added on an irregular basis. Subscribers to the more expensive Nintendo Switch Online subscription tier, titled \"Expansion Pack\", have access to more consoles. The library features numerous games that were not available on the Virtual Console service of Nintendo's previous systems, with some games receiving their first international release through Nintendo Classics.\n\n\n== Features ==\n\nEach Nintendo Classics console emulator is accessed from a dedicated app, with players able to select a game to play from a provided list. The apps are accessible as long as the user has an active Nintendo Switch Online subscription, although users must connect to the internet at least once a week to access the apps whilst offline. The emulators support control remapping and save states, with most consoles also allowing players to rewind gameplay. The Nintendo Classics emulators include online multiplayer support, allowing players to play local multiplayer games remotely with friends. Some NES and SNES games also have an alternative version labeled \"SP\" (\"Extra\" in some regions) which alters the game in some way, typically unlocking additional modes, starting the player with additional items or levels, or starting the player midway through the game.\nSubscribers can purchase wireless controllers based on those of the represented systems through Nintendo's online store. The controllers have additional buttons for compatibility with the Switch and Switch 2 interface, and enable special Easter eggs when used with the corresponding console emulator.\n\n\n=== Sega Genesis / Mega Drive ===\nAnnounced in a Nintendo Direct on September 23, 2021, Sega Genesis games were added to the service worldwide with 15 titles on October 25, 2021. It is the only third-party game system available on the service, and the only one to not carry the Nintendo Classics branding. As of April 11, 2025, there are 51 games available, including the following:\n\n\n=== Nintendo Entertainment System ===\nThe Nintendo Switch Online service launched on September 19, 2018, with 20 Nintendo Entertainment System (NES) games available for play at launch. During its first year, Nintendo Classics provided a new batch of NES games on a monthly basis. As of September 2, 2026, there are 99 games and 20 \"SP\" variations available, including the following:\n\n\n=== Super Nintendo Entertainment System ===\nAnnounced in a Nintendo Direct on September 4, 2019, Super Nintendo Entertainment System (SNES) games were added to the service worldwide with 20 titles on September 5, 2019. An update on July 29, 2025, added the ability to remap each game's controls, as well as support for Super NES Mouse controls with compatible games; Switch 2 allows these games to be controlled with the Joy-Con 2's mouse controls, while playing on Switch requires a compatible USB mouse. As of October 9, 2025, there are 85 games and 7 \"SP\" variations available, including the following:\n\n\n=== Game Boy and Game Boy Color ===\nAnnounced in a Nintendo Direct on February 8, 2023, Game Boy (GB) and Game Boy Color (GBC) games were added to the service worldwide with 10 games the same day. The Game Boy emulator includes multiple display settings that recreate the visual appearance and color palettes of the original Game Boy, Game Boy Pocket, or Game Boy Color. Super Game Boy features are not emulated. As of October 27, 2026, there are 51 games available, including the following:\n\n\n=== Nintendo 64 ===\nAnnounced in a Nintendo Direct on September 23, 2021, Nintendo 64 (N64) games were added to the service worldwide with nine titles on October 25, 2021. Games are based on the NTSC releases using 60 Hz timing; select games also have the option to play the European versions which run at their original PAL 50 Hz speed, including those that support multiple languages. The app does not emulate the ability to save to a Controller Pak, meaning some games can only save progress through the use of save states. An update on June 5, 2025 added the ability to remap each game's control scheme. Players on the Nintendo Switch 2 are also able to rewind gameplay and apply a CRT filter. Games that received a Z rating from the Japanese CERO rating board or an M rating from the ESRB are available as part of a separate \"18+\" application in Japan or \"Mature 17+\" application in western regions. As of June 4, 2026, there are 45 games available, including the following:\n\n\n=== Game Boy Advance ===\nAnnounced in a Nintendo Direct on February 8, 2023, Game Boy Advance (GBA) games were added to the service worldwide with six titles the same day. An update on September 4, 2025 added the ability to remap the in-game controls. As of October 14, 2026, there are 36 games available, including the following:\n\n\n=== GameCube ===\nGameCube (GCN) was added to the service with three games alongside the Nintendo Switch 2's launch on June 5, 2025. GameCube games are only available on Nintendo Switch 2. The emulator allows players to reassign buttons and customize controls for each game. Players are also able to control the games using original GameCube controllers via the GameCube Controller Adapter. As of November 24, 2026, there are 12 games available, including the following:\n\n\n=== Virtual Boy ===\n\nAnnounced in a Nintendo Direct on September 12, 2025, Virtual Boy (VB) games were added to the service on February 17, 2026, with seven games available at launch. The games display two separate images on either side of the screen to recreate the stereoscopic 3D effect of the original system. The games cannot be displayed in full screen or played while the system is docked, and require the use of an additional headset accessory for proper play. The accessory is available in two formats: a plastic mount based on the original system, and a cardboard sleeve. While not officially supported, the Virtual Boy headsets are also compatible with games that supported the Nintendo Labo VR Kit and vice versa. Players can adjust the screen size and inter-pupillary distance of the display to refine the 3D effect. An update to the application on August 4, 2026, added the ability to view the games in other colors. In addition to released games, the Virtual Boy library includes a pair of previously unreleased games, Dragon Hopper and Zero Racers. As of August 4, 2026, there are 17 games available, including the following:\n\n\n== Standard subs\n\n### Wikipedia: Console Wars (book)\nConsole Wars: Sega, Nintendo, and the Battle That Defined a Generation is a 2014 non-fiction novel written by Blake J. Harris. It follows businessman Tom Kalinske in his venture as CEO of video game company Sega of America from 1990 to 1996, and details the history of the fierce business competition between Sega and Nintendo throughout the 1990s as well as the internal conflicts that took place between Sega of America and its Japanese parent company, Sega Enterprise. Harris wrote the book in the style of a novel by compiling several interviews with people who were involved with the events, using the information gathered to create a dramatic interpretation of the events. A documentary of the book directed by Harris and Jonah Tulis was released on CBS All Access on September 23, 2020.  A miniseries adaptation is in development with Seth Rogen and Evan Goldberg executive producing with Jordan Vogt-Roberts directing.\n\n\n== Critical reception ==\nReviewing for The A.V. Club, John Teti gave the book a \"C\" grade, criticizing the sections of dialogue: \"Harris’ acts of embroidery drag Console Wars down\", but also stating that \"the innovation and corporate skulduggery of the Sega-Nintendo clash is so entertaining that Harris’ functional prose still tells a lively tale\".  Frank Cifaldi of Kotaku had similar critiques but praised the level of research that went into the book.\nThe New York Times, The Daily Telegraph, and The Independent all gave negative reviews, citing the dialogue as the fatal flaw.  Chris Suellentrop for The New York Times observed that \"the reconstructed dialogue can be stilted and phony\".\nA positive review came from Wired, with Chris Kohler writing \"Console Wars slots in nicely to the previously existing library of history books covering the game industry\".\n\n\n== Synopsis ==\nA few years after stepping down as CEO of Mattel, Tom Kalinske is on vacation with his family in Hawaii when he is visited by an old friend, Hayao Nakayama, who offers Kalinske a job as CEO of the American division of a small video game company called Sega. Despite being initially reluctant to take the job as he knows nothing about video games, Kalinske agrees to fly out to Japan, where Nakayama shows him several products being developed by Sega, including their handheld portable system, the Game Gear, and their 16-bit home console, the Sega Genesis. Kalinske is enthralled, especially when he spots a man playing a Game Boy while drinking at a geisha club.\nHowever, when Kalinske arrives for his first day as CEO, he finds Sega of America to be in complete disarray: his predecessor, Michael Katz, has driven the firm to near-bankruptcy by overspending on unpopular titles like James 'Buster' Douglas Knockout Boxing, the company is unable to source third-party games due to Nintendo having exclusive contracts with most developers, and the staff is rife with infighting and finger-pointing. The Genesis, hampered by poor marketing and a shoddy game library, has sold fewer than 500,000 units, only half of the sales needed to keep Sega of America afloat. Taking charge, Kalinske assembles a new leadership team and decides to adopt the \"Gillette model\", demanding complete control over marketing for the Genesis, which includes replacing the game originally bundled with the Genesis, Altered Beast, with a new, little-known title, Sonic the Hedgehog. Sega's Japanese executives politely refuse to authorize his plans, but Nakayama overrules them and gives Kalinske the green light. Following a successful demonstration of Sonic at the 1991 Summer Consumer Electronics Show, the newly released Super NES was unable to outsell the  Genesis throughout 1991, marking the first time since 1985 that the Nintendo does not dominate the home console market.\nBolstered with confidence, Kalinske and Sega decide to further establish their newfound dominance by promoting the Genesis (and by extension, Sega), as a cool, edgier alternative to the \"family-friendly\" games of Nintendo, targeting teenage gamers and adults. For example, when Nintendo decides to release a censored version of Mortal Kombat following a public outcry over the game's violent content, Sega of America puts out its own version on the Genesis with a special \"blood code\" that bypasses such restrictions. In response to criticism that the decision is tasteless, Kalinske decides to create the industry's first \"ratings system\" for Sega's games, which eventually evolves into the Entertainment Software Ratings Board.\nDespite all this success, cracks begin to appear in Sega of America's fortunes. Kalinske works on a deal with Sony to collaborate on a new console that Nintendo had abandoned, but his superiors in Japan, believing the project to be wasteful, cancel it; the console is eventually released by Sony as the \"PlayStation\" to instant success. Sega of Japan begins producing a new 32-bit console, the Sega Saturn, and gradually discontinues support for the Genesis despite Kalinske's protests that the latter is still commercially viable; this, coupled with distribution and logistical issues as well as the Saturn's disappointing selection of games, lack of a Sonic title, and unpolished design, make it a commercial failure. Kalinske and his team find that Sega of Japan is increasingly shutting them out of company decisions.\nAware that Nintendo's latest project, the Nintendo 64, will effectively render the Saturn obsolete, Kalinske and several other staffers decide to resign from Sega of America, with Kalinske shifting his focus towards producing educational games for children. The book ends with Kalinske and his family once again vacationing in Hawaii, only to discover a note from then-chairman of Nintendo of America Howard Lincoln upon returning home, expressing his sadness towards Kalinske's departure from Sega while acknowledging him as a driving force in the video game industry. Sega quickly discontinues the Saturn and in 1999 releases the Sega Dreamcast, a console with advanced features such as Internet connectivity, but it becomes clear that the company is losing money on consoles. By 2001, Sega has transitioned to a third-party developer making games for their former rivals, Nintendo and Sony, and their replacement in the console market, Microsoft.\n\n\n== Documentary ==\n\nIn 2016 the producers of BBC's The Gamechangers secured the rights from Sony Pictures to develop a television documentary film inspired by the book, as part of a series of documentary films based on video game culture. In 2019, the project moved to Paramount+. It was to premiere at the SXSW event in March 2020, but due to the COVID-19 pandemic, the SXSW event was cancelled. The documentary complements the dramatized adaptation that was also announced. The documentary was released on Paramount+ on September 23, 2020.\n\n\n== Television drama series ==\nHarris had support from Seth Rogen and Evan Goldberg while writing the book, both \n\n### Wikipedia: Console war\nA console war is the competition between two or more ",
+     "story": "Coca‑Cola’s 1985 “New Coke” launch and rapid return to the original formula.",
+     "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise Coca-Cola to retail stores, restaurants, and vending machines throughout the world. The Coca-Cola Company also sells concentrate for soda fountains of major restaurants and foodservice distributors.\nThe Coca-Cola Company has, on occasion, introduced other cola drinks under the Coke name. The most common of these is Diet Coke, along with others including Caffeine-Free Coca-Cola, Diet Coke Caffeine-Free, Coca-Cola Zero Sugar, Coca-Cola Cherry, Coca-Cola Vanilla, and special versions with lemon, lime, and coffee. Coca-Cola was called Coca-Cola Classic from July 1985 to 2009, to distinguish it from \"New Coke\".\n\n\n==== New Coke ====\n\nOn April 23, 1985, Coca-Cola, amid much publicity, changed the formula of the drink with \"New Coke\". Follow-up taste tests revealed most consumers preferred the taste of New Coke to both old Coke and Pepsi but Coca-Cola management was unprepared for the public's nostalgia for the old drink, leading to a backlash. The company gave in to protests and returned to the old formula under the name Coca-Cola Classic, on July 10, 1985. \"New Coke\" remained available and was renamed Coke II in 1992; it was discontinued in 2002.\n\n\n=== 21st century ===\nOn July 5, 2005, it was revealed that Coca-Cola would resume operations in Iraq for the first time since the Arab League boycotted the company in 1968.\nIn April 2007, in Canada, the name \"Coca-Cola Classic\" was changed back to \"Coca-Cola\". The word \"Classic\" was removed because \"New Coke\" was no longer in production, eliminating the need to differentiate between the two. The formula remained unchanged. In January 2009, Coca-Cola stopped printing the word \"Classic\" on the labels of 16-US-fluid-ounce (470 ml) bottles sold in parts of the southeastern United States. The change was part of a larger strategy to rejuvenate the product's image. The word \"Classic\" was removed from all Coca-Cola products by 2011.\nIn November 2009, due to a dispute over wholesale prices of Coca-Cola products, Costco stopped restocking its shelves with Coke and Diet Coke for two months; a separate pouring rights deal in 2013 saw Coke products removed from Costco food courts in favor of Pepsi. It eventually returned to Costco food courts in mid-2025. Some Costco locations (such as the ones in Tucson, Arizona) additionally sell imported Coca-Cola from Mexico, with cane sugar instead of corn syrup, from separate distributors. Coca-Cola introduced the 7.5-ounce mini-can in 2009, and on September 22, 2011, the company announced price reductions, asking retailers to sell eight-packs for $2.99. That same day, Coca-Cola announced the 12.5-ounce bottle, to sell for 89 cents. A 16-ounce bottle has sold well at 99 cents since being re-introduced, but the price was going up to $1.19.\nIn 2012, Coca-Cola resumed business in Myanmar after 60 years of absence due to US-imposed investment sanctions against the country. Coca-Cola's bottling plant is located in Yangon and was part of the company's five-year plan and $200 million investment in Myanmar. Coca-Cola with its partners were to invest US$5 billion in its operations in India by 2020.\nIn February 2021, as a plan to combat plastic waste, Coca-Cola said that it would start selling its sodas in bottles made from 100% recycled plastic material in the United States, and by 2030, it planned to recycle one bottle or can for each one it sold. Coca-Cola started by selling 2000 paper bottles to see if they held up due to the risk of safety and of changing the taste of the drink.\nIn October 2025, the company announced plans to introduce single-serving 7.5 US fl oz (220 mL) mini-cans of its beverage lines to convenience stores for the first time. Previously available only in multi-packs sold at North American grocery stores, the mini-cans have gained significant popularity, accounting for approximately 9% of the sparkling soft drink market share in large retail stores. The decision to expand distribution to convenience stores aligns with evolving consumer preferences, including increased demand for smaller portion sizes, influenced by trends such as the use of GLP-1 receptor agonists for weight management, growing interest in snacking, and economic factors like shrinkflation.\n\n\n=== Contour bottle design ===\n\nThe Coca-Cola bottle, called the \"contour bottle\" within the company, was created by bottle designer Earl R. Dean and Coca-Cola's general counsel, Harold Hirsch. In 1915, the company launched a competition among its bottle suppliers as well as any competition entrants to create a new distinctive bottle \"which a person could recognize even if they felt it in the dark, and so shaped that, even if broken, a person could tell at a glance what it was.\"\nChapman J. Root, president of the Root Glass Company of Terre Haute, Indiana, turned the project over to members of his supervisory staff, including company auditor T. Clyde Edwards, plant superintendent Alexander Samuelsson, and Earl R. Dean, bottle designer and supervisor of the bottle molding room. Root and his subordinates decided to base the bottle's design on one of the soda's two ingredients, the coca leaf or the kola nut, but were unaware of what either ingredient looked like. Dean and Edwards went to the Emeline Fairbanks Memorial Library and were unable to find any information about coca or kola. Instead, Dean was inspired by a picture of the gourd-shaped cocoa pod in the Encyclopædia Britannica. Dean made a rough sketch of the pod and returned to the plant to show Root. He explained to Root how he could transform the shape of the pod into a bottle. Root gave Dean his approval.\nFaced with the upcoming scheduled maintenance of the mold-making machinery, over the next 24 hours, Dean sketched out a concept drawing, which was approved by Root the next morning. Chapman Root approved the prototype bottle, and a design patent was issued on the bottle in November 1915. The prototype never made it to production since its middle diameter was larger than its base, making it unstable on conveyor belts. Dean resolved this issue by decreasing the bottle's middle diameter. During the 1916 bottler's convention, Dean's contour bottle was chosen over other entries and was on the market the same year. By 1920, the contour bottle became the standard for the Coca-Cola Company. A revised version was also patented in 1923. Because the Patent Office releases the Patent Gazette on Tuesday, the bottle was patented on December 25, 1923, and was nicknamed the \"Christmas bottle\". Today, the contour Coca-Cola bottle is one of the most recognized packages on the planet.\nAs a reward for his efforts, Dean was\n\n### Wikipedia: The Coca-Cola Company\nThe Coca-Cola Company is an American multinational corporation founded in January 1892, headquartered in Atlanta, Georgia. It manufactures, sells and markets soft drinks including Coca-Cola, other non-alcoholic beverage concentrates and syrups, and alcoholic beverages. Its stock is listed on the New York Stock Exchange and is a component of the DJIA and the S&P 500 and S&P 100 indices. \nCoca-Cola was developed in May 1886 by pharmacist John Stith Pemberton. At the time it was introduced, the product contained the stimulants cocaine from coca leaves and caffeine from kola nuts, which together acted synergistically. The coca and the kola are the source of the product name and led to Coca-Cola's promotion as a \"healthy tonic\". In 1889, the formula and brand were sold for $2,300 (equivalent to $75,000 in 2025) to Asa Griggs Candler, who incorporated the Coca-Cola Company in Atlanta in 1892. The company has operated a franchised distribution system since 1889.  The global corporation has grown to market and sell over 500 drinks and brands across 200 countries by 2020.\nThe company largely produces syrup concentrate, which is then sold to various bottlers throughout the world who hold exclusive territories. The company is well known for its marketing and sponsorship programs, being a major sponsor in Global sporting events like the FIFA World Cup. The large scale of the country, and wide distribution, has also drawn criticism, including for failing to address sustainability and the health impacts of their products. Each year Coca-Cola brands produce 3 million tonnes of plastic packaging, including 110 billion plastic bottles. A 2024 study found that over 11% of branded plastic materials found as plastic pollution came from Coca Cola. \n\n\n==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n==== Other soft drinks ====\n\nThe Coca-Cola Company also produces a number of other soft drinks, including Fanta (introduced circa 1941), Sprite, and Lilt, which was discontinued after 50 years and renamed Fanta Pineapple & Grapefruit. Fanta's origins date back to World War II during a trade embargo against Germany on cola syrup, making it impossible to sell Coca-Cola in Germany. Max Keith, the head of Coca-Cola's German office during the war, decided to create a new product for the German market, made only from products available in Germany at the time, which they named Fanta. The Fanta brand was reused for an orange-flavored soft drink launched in Italy in 1955. It has since been used for many different fruit flavors, such as grape, peach, apple, pineapple, and strawberry.\nIn 1961, Coca-Cola introduced Sprite, a lemon-lime soft drink, another of the company's bestsellers and its response to 7 Up.\nTab was Coca-Cola's first attempt to develop a diet soft drink, using saccharin as a sugar substitute. Introduced in 1963, the product was sold until fall 2020, although its sales had dwindled since the introduction of Diet Coke.\nCoca-Cola South Africa also released Valpre bottled \"still\" and \"sparkling\" water.\nIn 1969, the company released Simba, which was a ta",
      "verified": true
     }
    }
   },
   "editor": {
    "ok": true,
-   "sec": 0.9,
-   "out": 6
+   "sec": 0.8,
+   "out": 3
   },
   "fact_check": {
    "ok": true,
-   "sec": 12.3,
+   "sec": 8.5,
    "out": [
-    [
-     "Corrected the sales figure; the Genesis sold over 30 million units globally, not fewer than 500,000.",
-     "Adjusted the inaccurate claim that the Genesis never reached 500,000 units; actual shipments were over 30 million."
-    ],
+    [],
     []
    ]
   },
   "web_verify": {
    "ok": true,
-   "sec": 66.3,
+   "sec": 69.9,
    "out": [
-    [
-     "(source) The source does not specify the exact year; it only describes the appointment without a date, so the claim should be softened to ‘around 1990’.",
-     "(source) The source provides no total shipment figure; the specific claim of “more than 30 million units” is unsupported and must be generalized.",
-     "(source) The source mentions the Saturn as a new 32‑bit console but does not label it a “spectacular flop” nor state that Sega was forced into third‑party work for Nintendo, Sony, and Microsoft by 2001; the wording is softened to match the source."
-    ],
+    [],
     []
    ]
   },
   "packager": {
    "ok": true,
-   "sec": 1.6,
+   "sec": 1.1,
    "out": {
     "titles": [
-     "Nintendo vs Sega: 5 Shocking Secrets of the 90s Console War",
-     "Nintendo vs Sega: Could Sonic Really Beat Mario?",
-     "How Nintendo vs Sega Changed Gaming Forever",
-     "Why Sega's 500,000 Console Myth Is Wrong",
-     "The Hidden Code That Almost Destroyed Nintendo vs Sega"
+     "Boardroom Tales: Coca‑Cola’s $1 Billion Taste Gamble",
+     "Did Coca‑Cola’s New Formula Really Win?",
+     "How Coca‑Cola Changed the World in 78 Days",
+     "Why the ‘New Coke’ Disaster Was a Brilliant Move",
+     "The Secret Behind Coca‑Cola’s 1985 Flavor Switch"
     ],
     "best_title": 0,
-    "thumb_number": "500,000 CONSOLES",
+    "thumb_number": "$1 BILLION",
     "thumb_texts": [
-     "BLUE BLUR",
-     "GENESIS REBELLION"
+     "SIZZLING REBELLION",
+     "NOSTALGIA WIN"
     ],
-    "thumb_badge": "THE RISE",
+    "thumb_badge": "THE FALL",
     "thumb_emotion": "shocked",
-    "description": "What if the whole 90s console battle hinged on a half‑million units? Discover the real numbers, the secret blood code, and why Sega’s Sonic almost toppled Mario’s throne. The story ends with a crash—find out how it could have been rewritten.",
+    "description": "What happens when a $1 billion brand dares to rewrite its iconic taste? In 1985 Coca‑Cola launched New Coke, only to retreat to the classic after 78 days of public outcry. Discover how that bold gamble reshaped the soda empire and why nostalgia still sells the biggest bottles.",
     "tags": [
-     "Nintendo",
-     "Sega",
-     "90s gaming",
-     "Genesis",
-     "Super NES",
-     "Sonic the Hedgehog",
-     "Mario",
-     "Console wars",
-     "Mortal Kombat",
-     "Gaming history"
+     "CocaCola",
+     "NewCoke",
+     "BrandHistory",
+     "MarketingFail",
+     "Nostalgia",
+     "1985",
+     "BusinessStrategy",
+     "TasteTest",
+     "ClassicVsNew",
+     "BoardroomTales"
     ],
-    "pinned_comment": "If you could rewrite the ending of the Sega vs Nintendo saga, who would win and why?"
+    "pinned_comment": "If you could choose one sip, would you stick with the original classic or try the bold New Coke?"
    }
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 45.0,
+   "sec": 44.7,
    "out": {
-    "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
+    "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 80s",
     "brand": "Coca‑Cola & Pepsi",
-    "hook": "When a soda war turned into a full‑blown cultural battlefield, both giants pulled stunts that would make even a reality show jealous.",
+    "hook": "When two soda giants turned every ad break into a battlefield, the world’s thirst became a marketing arms race.",
     "facts": [
-     "In April 1985 Coca‑Cola introduced the new formula known as “New Coke”.",
+     "In April 1985 The Coca‑Cola Company introduced its new formula for Coca‑Cola, known as “New Coke”.",
      "On July 11 1985 Coca‑Cola reintroduced the original formula as “Coca‑Cola Classic”.",
-     "The Pepsi Challenge was launched in 1975 as a blind‑taste test campaign.",
+     "In 1975 Pepsi launched the Pepsi Challenge blind taste‑test campaign.",
      "Coca‑Cola introduced Diet Coke in 1982.",
-     "Michael Jackson’s Pepsi commercial accident occurred on January 27 1984, causing second‑degree burns to his scalp.",
-     "Pepsi settled the lawsuit for $1.5 million (equivalent to $4.6 million in 2025) which Jackson donated to the Michael Jackson Burn Center.",
-     "Pepsi declared bankruptcy twice, first in 1923 and again in 1931.",
-     "In 2006 Joya Williams conspired to sell the Coca‑Cola formula to Pepsi for $1.5 million USD, but Pepsi reported the offer to the FBI.",
-     "Pepsi’s “Pepsi Stuff” campaign launched in the mid‑1990s using the slogan “Drink Pepsi, Get Stuff”.",
-     "During the 1980s most U.S. Coca‑Cola bottlers switched sweeteners from cane sugar to high‑fructose corn syrup."
+     "Michael Jackson filmed a Pepsi commercial on January 27 1984 at the Shrine Auditorium in Los Angeles, during which his hair was set on fire causing second‑degree burns.",
+     "Pepsi settled out of court and Jackson donated the $1.5 million settlement to the Brotman Medical Center.",
+     "In 1885 John Stith Pemberton developed the original Coca‑Cola recipe; by 1888 Asa Griggs Candler acquired the recipe and founded The Coca‑Cola Company in 1896.",
+     "In 1898 Caleb Bradham renamed his “Brad’s Drink” to “Pepsi‑Cola” in New Bern, North Carolina, and founded the Pepsi‑Cola Company in 1902."
     ],
     "funny": [
-     "Michael Jackson’s hair was set on fire during the Pepsi commercial, yet he later donated the settlement money to a burn center named after himself.",
-     "The Pepsi Challenge claimed consumers preferred Pepsi in blind taste tests, but later studies showed only modest differences, revealing it was more hype than science."
+     "During the 1984 Pepsi commercial, pyrotechnics accidentally set Michael Jackson’s hair on fire, giving him second‑degree scalp burns.",
+     "Jackson donated the $1.5 million settlement from Pepsi to a burn center that was later named after him, only to have the center close later on."
     ],
     "sources": [
      {
@@ -414,55 +396,55 @@
       "uri": "https://en.wikipedia.org/wiki/Cola_wars"
      },
      {
-      "title": "Wikipedia: Coca-Cola formula",
-      "uri": "https://en.wikipedia.org/wiki/Coca-Cola_formula"
+      "title": "Wikipedia: Pepsi",
+      "uri": "https://en.wikipedia.org/wiki/Pepsi"
      },
      {
       "title": "Wikipedia: Cola",
       "uri": "https://en.wikipedia.org/wiki/Cola"
      }
     ],
-    "story": "The 1980s Cola Wars saw Coca‑Cola launch New Coke in 1985 and Pepsi counter with the Pepsi Challenge taste tests, while both brands used celebrity stunts like Michael Jackson’s 1984 commercial accident.",
-    "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n==== \"New Coke\" ====\nDuring the cola wars, as Coca-Cola saw its flagship product losing market share to Pepsi as well as to Diet Coke and competitors' products, the company considered a change to the beverage's formula and flavor. In April 1985, The Coca-Cola Company introduced its new formula for Coca-Cola, which became known as \"New Coke\". However, consumer backlash led to the company reintroducing the original formula as \"Coca-Cola Classic\" on July 11, 1985. Some analysts have speculated that the decision to replace the original flavor was actually a strategy to boost Coke sales once it came back on the market, which it did; however, the Coca-Cola Company denies the claim.\n\n\n=== Celebrity branding ===\nBoth Coca-Cola and Pepsi engaged celebrity branding in the Cola wars, enlisting musicians as spokespeople. Coca-Cola hired Paula Abdul to represent them, while Pepsi hired Michael Jackson. Jackson contributed to Pepsi's public relations and advertising, suggesting that the company use his song \"Billie Jean\" as their jingle.\nOn January 27, 1984, Michael and other members of the Jacksons filmed a Pepsi commercial overseen by Phil Dusenberry, a BBDO ad agency executive, and Alan Pottasch, Pepsi's Worldwide Creative Director, at the Shrine Auditorium in Los Angeles. During a simulated concert, pyrotechnics accidentally set Jackson's hair on fire, causing second-degree burns to his scalp. Jackson underwent treatment to hide the scars and had his third rhinoplasty shortly thereafter. Pepsi settled out of court, and Jackson donated the $1.5 million (equivalent to $4.6 million in 2025) settlement to the Brotman Medical Center in Culver City, California; its now-closed Michael Jackson Burn Center was named in his honor.\n\n\n== History ==\nIn 1885, John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca-Cola. By 1888, control of the recipe was acquired by Asa Griggs Candler, who founded The Coca-Cola Company in 1896. Two years later in 1898 in New Bern, North Carolina, Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi-Cola,\" and founded the Pepsi-Cola Company in 1902.\nThe two companies introduced advertising techniques, such as Coke's first celebrity endorsement and its 1915 contour bottle. However, market instability following World War I forced Pepsi to declare bankruptcy in 1923. In 1931, Pepsi went bankrupt once more, but recovered and began selling its products at 5 cents per bottle, helping them remain competitive in the market. Pepsi approached Coca-Cola with an offer to sell following both bankruptcies, but Coca-Cola declined.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million USD. However, Pepsi did not buy and instead reported the illegal offer to Coca-Cola and the FBI. The FBI conducted a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. U.S. attorney David Nahmias praised Pepsi for reporting Williams' actions, saying, \"if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n=== Super Bowl LIII ===\nSuper Bowl LIII in 2019 was played in Atlanta, Georgia, which is where Coca-Cola's head office is located. Pepsi had been a sponsor of the NFL for years, sponsoring the half time shows from 2013 to 2022. Pepsi advertising tied to the game referenced the game’s location with slogans such as \"Pepsi in Atlanta. How Refreshing\", \"Hey Atlanta, Thanks For Hosting. We'll Bring The Drinks\", and \"Look Who's in Town for Super Bowl LIII\". Both companies ran television ads during the Super Bowl, as Coca-Cola aired the commercial \"A Coke is a Coke\" just before the Super Bowl's National Anthem, while Pepsi ran a series of ads with the tagline \"Is Pepsi OK?\".\n\n\n=== Coca-Cola ===\nCoca-Cola advertising has often incorporated themes of wholesomeness and nostalgia, such as the Coca-Cola polar bears mascot and Santa Claus campaigns during Christmas.\n\n\n== Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n\n== In popular culture ==\nIt was announced in September 2024 that Judd Apatow would be directing a film based on the cola wars for Sony Pictures Motion Picture Group, with Steven Spielberg as producer.\n\n\n=== Pepsi ===\nPepsi advertising strategy has prominently featured sponsorships and online marketing.\n\n\n==== \"Pepsi Stuff\" ====\nIn the mid-1990s, Pepsi launched its Pepsi Stuff campaign. Using the slogan \"Drink Pepsi, Get Stuff\", consumers could collect Pepsi Points on packages and cups which could be redeemed for free Pepsi merchandise. The program was later expanded to include Mountain Dew and Pepsi's international markets worldwide. The company continued to run the program for many years, with periodic updates with new feat\n\n### Wikipedia: Coca-Cola formula\nThe formula for Coca-Cola syrup, which bottlers combine with carbonated water to create the soft drink, is a trade secret that belongs to the Coca-Cola Company. Company founder Asa Candler initiated the secrecy that surrounds the formula in 1891 as a publicity, marketing, and intellectual property protection strategy. Several recipes, each purporting to be the authentic formula, have been published, but the company maintains that the actual formula remains a secret known only to two employees, who each know a different part.\n\n\n== Formula variations in the United States ==\nDuring the 1980s, most U.S. Coca-Cola bottlers switched their primary sweetening ingredient from cane sugar (sucrose) to the cheaper high-fructose corn syrup. As of 2009, the only U.S. bottler still using sucrose year-round was the Coca-Cola Bottling Company of Cleveland, which serves northern Ohio and a portion of Pennsylvania. Many bottlers outside the U.S. also continue to use sucrose as the primary sweetener. Twelve-US-fluid-ounce (355 ml) glass bottles of sucrose-sweetened Coca-Cola imported from Mexico are available in many U.S. markets for those consumers who prefer the sucrose version (see \"Mexican Coke\", below).\nIn July 2025, following public comments by U.S. president Donald Trump that the company had agreed to sweeten Coca-Cola with cane sugar, chairman and chief executive James Quincey said Coca-Cola would \"expand our trademark Coca-Cola product range with U.S. cane sugar\". The company presented the sucrose-sweetened drink as an additional product rather than a reformulation, with the flagship U.S. recipe continuing to use high-fructose corn syrup.\n\n\n=== Passover ===\nCoca-Cola was certified kosher in 1935 by Rabbi Tobias Geffen after beef tallow-derived glycerin was replaced with vegetable glycerin. However, the high-fructose corn syrup used by most U.S. bottlers since the 1980s is kitniyot (derived from grain/seeds/legumes) by the definitions of Jewish kosher law, and therefore forbidden to Ashkenazi Jews during Passover according to certain traditions. Each year, in the weeks leading up to Passover, bottlers in markets with substantial Jewish populations switch to sucrose sweetener in order to obtain Kosher for Passover certification.\n\n\n=== \"New Coke\" ===\n\nIn April 1985, in response to marketing research suggesting that a majority of North American consumers preferred the taste of rival Pepsi to Coca-Cola, the company introduced a sweeter, less effervescent version of Coca-Cola in the U.S. and Canada. Although the new formulation had beaten both Pepsi-Cola and the old Coke formula in multiple blind taste tests, consumer response was overwhelmingly negative. The company reintroduced the original beverage, rebranded as \"Coca-Cola Classic\", while continuing to market the new version as simply \"Coke\".\nThe new version remained on the market, in North America only, for 17 years—the last 10 as \"Coke II\"—until it was discontinued in 2002. The \"Classic\" designation remained on the original product's label, its prominence gradually decreasing over the years, until it was removed entirely in 2009.\n\n\n== History ==\n \nCoca-Cola inventor John Pemberton shared his original formula with at least four people before his death in 1888. In 1891, Asa Candler purchased the rights to the formula from Pemberton's estate, founded the Coca-Cola Company, and instituted the secrecy about the formula. He also made changes to the ingredients list, which by most accounts improved the flavor, and entitled him to claim that anyone in possession of Pemberton's original formula no longer knew the \"real\" formula.\nIn 1919, Ernest Woodruff led a group of investors in purchasing the company from Candler and his family. As collateral for the acquisition loan, Woodruff placed the only written copy of the formula in a vault at the Guaranty Trust Company of New York. In 1925, when the loan had been repaid, Woodruff relocated the written formula to the Trust Company Bank (Truist Financial) in Atlanta. On December 8, 2011, the company placed it in a vault on the grounds of the World of Coca-Cola in Atlanta, with the vault on public display.\nAccording to the company, only two employees are privy to the complete formula at any given time, and they are not permitted to travel together. When one dies, the other must choose a successor within the company and impart the secret to that person. The identity of the two employees in possession of the secret is itself a secret. However, the company's \"secret formula\" policy is more of a marketing strategy than an actual trade secret: any competitor in possession of the genuine Coke recipe would be unable to obtain key ingredients such as processed coca leaf, and even if all components were available, could not market the product as Coca-Cola.\n\nDuring the late 19th century, Coca-Cola was one of many coca-based drinks with purported medicinal properties and benefits to health; early marketing materials claimed that Coca-Cola alleviated headaches and acted as a \"brain and nerve tonic\". Coca leaves were used in Coca-Cola's preparation; the small amount of cocaine they contained – along with caffeine originally sourced from kola nuts – provided the drink's \"tonic\" quality. In 1903, cocaine was removed, leaving caffeine as the sole stimulant ingredient, and all medicinal claims were dropped. By one account, as of 1983 the FDA continued to screen random samples of Coca-Cola syrup for the presence of cocaine.\nSome sources claim that coca leaf chemically processed to remove the cocaine remains part of the formula as a flavoring. According to these accounts, the company obtains the ingredient from the Stepan Company of Maywood, New Jersey, which legally extracts cocaine from coca leaves for use in pharmaceuticals, then sells the processed leaf material for use in Coca-Cola. As of 2006 the company would neither confirm nor deny this, deferring to the secret nature of the formula.\nIn 1911, the United States government sued the Coca-Cola Company for violations of the Pure Food and Drug Act, claiming that the high concentration of caffeine in Coca-Cola syrup was harmful to health. The case was decided in favor of Coca-Cola, but a portion of the decision was set aside in 1916 by the Supreme Court. As part of a settlement, the company agreed to reduce the amount of caffeine in its syrup.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson\n\n### Wikipedia: Cola\nCola is a carbonated soft drink flavored with vanilla, cinnamon, citrus oils, and other flavorings (typically including sugar or artificial sweeteners). The name, however, comes from the kola nut (Cola acuminata), which imbues the beverage with the stimulant caffeine (though other sources of caffeine are generally used in modern formulations). A stimulating soda using kola appeared circa 1880 in the United States.\nCola became popular worldwide after the success of Coca-Cola, a trademarked brand which has been imitated by other manufacturers. In 1886, American pharmacist John Stith Pemberton finetuned his recipe for a soft drink; it also contained unspent coca leaf extract, and therefore cocaine. His non-alcoholic recipe was directly inspired by the coca wine of pharmacist Angelo Mariani, created in 1863. Local prohibition laws forced him to adapt his recent creation, French Wine Coca.\nMost modern colas have a dark caramel color and are normally sweetened with sugar, high-fr",
+    "story": "The 1980s Cola Wars saw Coca‑Cola launch New Coke in 1985 and Pepsi push the Pepsi Challenge taste tests, sparking fierce brand competition.",
+    "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n==== \"New Coke\" ====\nDuring the cola wars, as Coca-Cola saw its flagship product losing market share to Pepsi as well as to Diet Coke and competitors' products, the company considered a change to the beverage's formula and flavor. In April 1985, The Coca-Cola Company introduced its new formula for Coca-Cola, which became known as \"New Coke\". However, consumer backlash led to the company reintroducing the original formula as \"Coca-Cola Classic\" on July 11, 1985. Some analysts have speculated that the decision to replace the original flavor was actually a strategy to boost Coke sales once it came back on the market, which it did; however, the Coca-Cola Company denies the claim.\n\n\n=== Celebrity branding ===\nBoth Coca-Cola and Pepsi engaged celebrity branding in the Cola wars, enlisting musicians as spokespeople. Coca-Cola hired Paula Abdul to represent them, while Pepsi hired Michael Jackson. Jackson contributed to Pepsi's public relations and advertising, suggesting that the company use his song \"Billie Jean\" as their jingle.\nOn January 27, 1984, Michael and other members of the Jacksons filmed a Pepsi commercial overseen by Phil Dusenberry, a BBDO ad agency executive, and Alan Pottasch, Pepsi's Worldwide Creative Director, at the Shrine Auditorium in Los Angeles. During a simulated concert, pyrotechnics accidentally set Jackson's hair on fire, causing second-degree burns to his scalp. Jackson underwent treatment to hide the scars and had his third rhinoplasty shortly thereafter. Pepsi settled out of court, and Jackson donated the $1.5 million (equivalent to $4.6 million in 2025) settlement to the Brotman Medical Center in Culver City, California; its now-closed Michael Jackson Burn Center was named in his honor.\n\n\n== History ==\nIn 1885, John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca-Cola. By 1888, control of the recipe was acquired by Asa Griggs Candler, who founded The Coca-Cola Company in 1896. Two years later in 1898 in New Bern, North Carolina, Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi-Cola,\" and founded the Pepsi-Cola Company in 1902.\nThe two companies introduced advertising techniques, such as Coke's first celebrity endorsement and its 1915 contour bottle. However, market instability following World War I forced Pepsi to declare bankruptcy in 1923. In 1931, Pepsi went bankrupt once more, but recovered and began selling its products at 5 cents per bottle, helping them remain competitive in the market. Pepsi approached Coca-Cola with an offer to sell following both bankruptcies, but Coca-Cola declined.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million USD. However, Pepsi did not buy and instead reported the illegal offer to Coca-Cola and the FBI. The FBI conducted a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. U.S. attorney David Nahmias praised Pepsi for reporting Williams' actions, saying, \"if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n=== Super Bowl LIII ===\nSuper Bowl LIII in 2019 was played in Atlanta, Georgia, which is where Coca-Cola's head office is located. Pepsi had been a sponsor of the NFL for years, sponsoring the half time shows from 2013 to 2022. Pepsi advertising tied to the game referenced the game’s location with slogans such as \"Pepsi in Atlanta. How Refreshing\", \"Hey Atlanta, Thanks For Hosting. We'll Bring The Drinks\", and \"Look Who's in Town for Super Bowl LIII\". Both companies ran television ads during the Super Bowl, as Coca-Cola aired the commercial \"A Coke is a Coke\" just before the Super Bowl's National Anthem, while Pepsi ran a series of ads with the tagline \"Is Pepsi OK?\".\n\n\n=== Coca-Cola ===\nCoca-Cola advertising has often incorporated themes of wholesomeness and nostalgia, such as the Coca-Cola polar bears mascot and Santa Claus campaigns during Christmas.\n\n\n== Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n\n== In popular culture ==\nIt was announced in September 2024 that Judd Apatow would be directing a film based on the cola wars for Sony Pictures Motion Picture Group, with Steven Spielberg as producer.\n\n\n=== Pepsi ===\nPepsi advertising strategy has prominently featured sponsorships and online marketing.\n\n\n==== \"Pepsi Stuff\" ====\nIn the mid-1990s, Pepsi launched its Pepsi Stuff campaign. Using the slogan \"Drink Pepsi, Get Stuff\", consumers could collect Pepsi Points on packages and cups which could be redeemed for free Pepsi merchandise. The program was later expanded to include Mountain Dew and Pepsi's international markets worldwide. The company continued to run the program for many years, with periodic updates with new feat\n\n### Wikipedia: Pepsi\nPepsi is a carbonated soft drink with a cola flavor, the flagship product of PepsiCo. In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola; the two share a long-standing rivalry in what has been called the \"cola wars\".\nPepsi, originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" was first sold in his drugstore in New Bern, North Carolina. Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951. Early on, Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup. Pepsi gained popularity with the introduction of a 12-ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.\nThe mid-20th century saw Pepsi targeting the African-American market, a then-untapped demographic, with positive portrayals and endorsements from prominent figures, boosting its market share. Pepsi's rivalry with Coca-Cola, highlighted by the \"cola wars\", led to significant cultural and market competition, including the \"Pepsi Challenge\" taste tests and the introduction of New Coke in response. Pepsi's expansion into international markets has seen varied success, with notable ventures into the Soviet Union via a landmark barter deal and enduring popularity in certain regions over Coca-Cola.\nDespite occasional controversies, such as an aborted Madonna advertisement and the \"Pepsi Number Fever\" fiasco in the Philippines, Pepsi has remained a prominent global brand, partly thanks to innovative marketing campaigns and sponsorships in sports and entertainment. PepsiCo have also launched other drinks under the Pepsi brand, such as Diet Pepsi and Pepsi Max, that make up the brand portfolio today on top of the original Pepsi cola.\n\n\n=== Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n== History ==\n\nPepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina. Bradham sought to create a fountain drink that was appealing and would aid in digestion and boost energy.\nIt was renamed \"Pepsi-Cola\" in 1898 due to its formula's inclusion of essence of pepsin. This was a then-common medicinal preparation made from the digestive enzyme pepsin, with glycerin and a mild alcohol added. It was often used as an additive to make bitter medicines palatable, as well as for curdling milk. Although this point is seemingly disputed by modern writers, the earliest print advertisements for the beverage carried the subtitle \"The Pepsin Drink\", and boasted its presence for the sake of relieving indigestion (dyspepsia), as well as alleviating headaches and drowsiness. A key selling point in a 1902 advertisement claimed that a glass of Pepsi-Cola contained a teaspoon's worth of the concoction. The original recipe also included sugar and vanilla.\n\nBradham incorporated the Pepsi-Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903. That year, Bradham sold 7,968 gallons of syrup. The next year, Pepsi introduced in six-ounce bottles, and sales increased to 19,848 gallons. In 1909, automobile race pioneer Barney Oldfield was the first celebrity to endorse Pepsi, describing it as \"A bully drink...refreshing, invigorating, a fine bracer before a race.\" The advertising theme \"Delicious and Healthful\" was then used over the next two decades.\nIn 1923, the Pepsi-Cola Company entered bankruptcy—in large part due to financial losses incurred by speculating on sugar prices that were fluctuating wildly as a result of World War I. Assets were sold and Roy C. Megargel bought the Pepsi trademark. Megargel was unsuccessful in efforts to find funding to revive the brand and soon Pepsi-Cola's assets were purchased by Charles Guth, the president of Loft, Inc..\nLoft was a candy manufacturer with retail stores that contained soda fountains. He sought to replace Coca-Cola at his stores' fountains after The Coca-Cola Company refused to give him additional discounts on syrup. Guth then had Loft's chemists reformulate the Pepsi-Cola syrup formula.\nOn three occasions between 1922 and 1933, the Coca-Cola Company was offered the opportunity to purchase the Pepsi-Cola Company, which it declined on each occasion.\n\n\n=== Growth in popularity ===\n\nDuring the Great Depression, Pepsi gained popularity following the introduction in 1934 of a 12-ounce (355 mL) bottle. Prior to that, Pepsi and Coca-Cola sold their drinks in 6.5-ounce (192 mL) servings for about $0.05 a bottle. With a radio advertising campaign featuring the popular jingle \"Nickel, Nickel\" – first recorded by the Tune Twisters in 1940 – Pepsi encouraged price-conscious consumers to double the volume their nickels could purchase. The jingle is arranged in a way that loops, creating a never-ending tune:\"Pepsi-Cola hits the spot / Twelve full ounces, that's a lot / Twice as much for a nickel, too / Pepsi-Cola is the drink for you.\"Coming at a time of economic crisis, the campaign succeeded in boosting Pepsi's status. From 1936 to 1938, Pepsi-Cola's profits doubled.\nPepsi's success under Charles Guth came while the Loft Candy business was faltering. Since he had initially used Loft's finances and facilities to establish the new Pepsi success, the near-bankrupt Lof",
     "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 3.4,
+   "sec": 3.5,
    "out": {
-    "topic": "The Cola Wars of the 1980s: Coca‑Cola vs. Pepsi",
+    "topic": "The Cola Wars of the 80s",
     "brand": "Coca‑Cola & Pepsi",
     "titles": [
-     "How Coca‑Cola Lost $1.5 Million in the Cola Wars",
-     "Did Pepsi’s 1975 Challenge Really Beat Coke?",
-     "The 1985 New Coke Disaster: A $1.5 Million Lesson",
-     "Why the 1980s Cola War Was Bigger Than Any Reality Show",
-     "What Happened When Pepsi Set Michael Jackson’s Hair on Fire?"
+     "Coca‑Cola vs. Pepsi: 2 FORMULAS THAT SHOOK THE 80s",
+     "Who Won the 1980s Cola War?",
+     "How Coca‑Cola Lost Its Formula and Got It Back",
+     "Why the 1984 Pepsi Ad Almost Burned Out the Competition",
+     "The Mystery Behind the 1985 Cola Switch"
     ],
     "best_title": 0,
-    "description": "When a soda war turned into a full‑blown cultural battlefield, both giants pulled stunts that would make even a reality show jealous. We’ll trace the daring campaigns, the 1985 New Coke fiasco, and the infamous Pepsi commercial accident that cost $1.5 million. By the end you’ll see how a single $1.5 million settlement reshaped the rivalry forever.",
+    "description": "When two soda giants turned every ad break into a battlefield, the world’s thirst became a marketing arms race. We’ll trace the daring taste‑tests, the disastrous New Coke launch, and the pyrotechnic Pepsi stunt that lit up the 80s. By the end you’ll see how a single formula change reshaped an industry forever.",
     "tags": [
      "CocaCola",
      "Pepsi",
      "ColaWars",
+     "1980sMarketing",
      "NewCoke",
      "PepsiChallenge",
      "MichaelJackson",
-     "1980sMarketing",
      "BrandRivalry",
-     "BusinessHistory",
+     "AdvertisingHistory",
      "SoftDrinkIndustry"
     ],
-    "thumb_number": "$1.5 MILLION",
+    "thumb_number": "2 FORMULAS",
     "thumb_texts": [
-     "THE SETTLEMENT",
-     "THE BURN"
+     "SHOCKWAVE",
+     "THE COMEBACK"
     ],
-    "thumb_badge": "THE TURNAROUND",
-    "thumb_prompt": "a cracked soda bottle exploding on the left, a flaming Pepsi can on the right half of a dark city skyline",
-    "thumb_prompt_b": "a vintage billboard with a torn Coca‑Cola logo on the left, a glowing $1.5 M tag floating above a Pepsi can on the right",
-    "thumb_query": "Coca‑Cola Pepsi $1.5 million settlement cartoon",
+    "thumb_badge": "THE RIVALRY",
+    "thumb_prompt": "a dark city skyline on the left, a giant red and blue soda bottle exploding on the right half",
+    "thumb_prompt_b": "a cracked billboard split in half, left side showing a classic Coke logo, right side a bold Pepsi swirl",
+    "thumb_query": "Coca Cola vs Pepsi 1980s cola wars thumbnail",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
@@ -476,173 +458,173 @@
      },
      "rival": null
     },
-    "pinned_comment": "Which Cola stunt shocked you the most – New Coke’s flop or Pepsi’s fiery commercial?",
+    "pinned_comment": "Which moment from the Cola Wars do you think changed the soda market the most?",
     "verify": [
-     "April 1985 Coca‑Cola introduced New Coke",
-     "July 11 1985 Coca‑Cola reintroduced original formula as Coca‑Cola Classic",
-     "1975 Pepsi Challenge blind‑taste test campaign",
-     "1982 Coca‑Cola introduced Diet Coke",
-     "January 27 1984 Michael Jackson Pepsi commercial accident caused second‑degree burns",
-     "Pepsi settled lawsuit for $1.5 million (equivalent $4.6 million in 2025)",
-     "Pepsi declared bankruptcy in 1923 and 1931",
-     "2006 Joya Williams conspiracy to sell Coca‑Cola formula to Pepsi for $1.5 million",
-     "mid‑1990s Pepsi Stuff campaign slogan “Drink Pepsi, Get Stuff”",
-     "1980s most U.S. Coca‑Cola bottlers switched sweeteners to high‑fructose corn syrup"
+     "April 1985 New Coke introduced",
+     "July 11 1985 Coca‑Cola Classic reintroduced",
+     "1975 Pepsi Challenge launched",
+     "1982 Diet Coke introduced",
+     "January 27 1984 Michael Jackson Pepsi commercial fire",
+     "$1.5 million settlement donated",
+     "1885 John Stith Pemberton created original Coca‑Cola recipe",
+     "1888 Asa Griggs Candler acquired recipe",
+     "1896 Coca‑Cola Company founded",
+     "1898 Caleb Bradham renamed Brad’s Drink to Pepsi‑Cola",
+     "1902 Pepsi‑Cola Company founded"
     ],
     "chapters": [
      {
-      "title": "Cold Open: The Flaming Can That Ignited a War",
+      "title": "Cold Open – The Fiery Pepsi Stunt",
       "key_points": [
-       "January 27 1984 Michael Jackson’s Pepsi commercial accident set his hair on fire.",
-       "Pepsi settled the lawsuit for $1.5 million, later donated to a burn center.",
-       "The incident turned a simple ad into a cultural flashpoint."
+       "January 27 1984 Michael Jackson filmed a Pepsi commercial at the Shrine Auditorium.",
+       "Pyrotechnics set his hair on fire, causing second‑degree scalp burns.",
+       "Pepsi settled out of court; Jackson donated the $1.5 million settlement to a burn center."
       ]
      },
      {
-      "title": "The Early Battle: Pepsi’s 1975 Challenge",
+      "title": "Setting the Stage – Origins of Two Giants",
       "key_points": [
-       "Pepsi launched the Pepsi Challenge blind‑taste test in 1975.",
-       "Campaign claimed consumers preferred Pepsi over Coke.",
-       "Later studies showed only modest differences, highlighting hype."
+       "1885 John Stith Pemberton created the original Coca‑Cola recipe; Asa Griggs Candler founded The Coca‑Cola Company in 1896.",
+       "1898 Caleb Bradham renamed Brad’s Drink to Pepsi‑Cola and founded the Pepsi‑Cola Company in 1902."
       ]
      },
      {
-      "title": "Coke’s Countermove: Introducing Diet Coke",
+      "title": "The First Taste‑Test Battle",
       "key_points": [
-       "Coca‑Cola introduced Diet Coke in 1982 to capture low‑calorie market.",
-       "Diet Coke quickly became a top seller, shifting consumer perception.",
-       "The move set the stage for a bigger showdown."
+       "1975 Pepsi launched the Pepsi Challenge blind taste‑test campaign.",
+       "The campaign claimed more consumers preferred Pepsi’s taste over Coke’s.",
+       "It forced Coca‑Cola to rethink its product positioning."
       ]
      },
      {
-      "title": "The New Coke Debacle",
+      "title": "Coca‑Cola’s Bold Move – New Coke",
       "key_points": [
-       "In April 1985 Coca‑Cola released New Coke, a reformulated recipe.",
-       "Consumer backlash was swift and vocal.",
-       "The fiasco forced Coca‑Cola to act fast."
+       "April 1985 Coca‑Cola introduced a new formula called “New Coke”.",
+       "The change was meant to win back customers lost to Pepsi’s taste tests.",
+       "Consumer backlash was immediate and intense."
       ]
      },
      {
-      "title": "Coca‑Cola Classic: The Comeback",
+      "title": "The Turning Point – Classic Returns",
       "key_points": [
-       "On July 11 1985 Coca‑Cola reintroduced the original formula as Coca‑Cola Classic.",
-       "The return was celebrated with massive marketing and sales spikes.",
-       "It restored brand loyalty and set a new standard for crisis management."
+       "July 11 1985 Coca‑Cola reintroduced the original formula as “Coca‑Cola Classic”.",
+       "The move restored brand loyalty and halted Pepsi’s momentum.",
+       "Sales rebounded quickly after the classic comeback."
       ]
      },
      {
-      "title": "Pepsi’s Mid‑90s “Stuff” Campaign",
+      "title": "Pepsi’s Counter‑Attack – Diet Coke and More",
       "key_points": [
-       "Mid‑1990s Pepsi launched the “Pepsi Stuff” campaign with the slogan “Drink Pepsi, Get Stuff”.",
-       "The promotion turned purchases into a game of collecting merchandise.",
-       "It kept Pepsi in the public eye while Coke dealt with its own fallout."
+       "1982 Coca‑Cola introduced Diet Coke, expanding the low‑calorie market.",
+       "Pepsi responded with aggressive marketing and new product lines.",
+       "Both brands intensified TV ad wars throughout the mid‑80s."
       ]
      },
      {
-      "title": "Behind the Scenes: The $1.5 Million Formula Offer",
+      "title": "The Advertising Arms Race",
       "key_points": [
-       "In 2006 Joya Williams tried to sell the Coca‑Cola formula to Pepsi for $1.5 million.",
-       "Pepsi reported the offer to the FBI, preventing a potential scandal.",
-       "The episode highlighted how deep the rivalry ran beyond ads."
+       "Both companies flooded airwaves with celebrity endorsements and catchy jingles.",
+       "The rivalry turned every ad break into a showdown for viewers’ attention.",
+       "Slogans like “Catch the Wave” (Pepsi) and “Always Coca‑Cola” (Coke) dominated pop culture."
       ]
      },
      {
-      "title": "Turning Point: Sweeteners and the Modern Cola",
+      "title": "Payoff – Lessons from the Cola Wars",
       "key_points": [
-       "During the 1980s most U.S. Coca‑Cola bottlers switched from cane sugar to high‑fructose corn syrup.",
-       "The change altered taste perception and cost structure.",
-       "Both brands now compete on flavor, price, and cultural relevance."
+       "The 80s wars showed the power of consumer perception over product changes.",
+       "Brands learned that heritage can outweigh a single new formula.",
+       "The saga set the template for modern brand rivalries."
       ]
      }
     ],
-    "title": "How Coca‑Cola Lost $1.5 Million in the Cola Wars",
+    "title": "Coca‑Cola vs. Pepsi: 2 FORMULAS THAT SHOOK THE 80s",
     "alt_titles": [
-     "Did Pepsi’s 1975 Challenge Really Beat Coke?",
-     "The 1985 New Coke Disaster: A $1.5 Million Lesson",
-     "Why the 1980s Cola War Was Bigger Than Any Reality Show",
-     "What Happened When Pepsi Set Michael Jackson’s Hair on Fire?"
+     "Who Won the 1980s Cola War?",
+     "How Coca‑Cola Lost Its Formula and Got It Back",
+     "Why the 1984 Pepsi Ad Almost Burned Out the Competition",
+     "The Mystery Behind the 1985 Cola Switch"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 28.4,
+   "sec": 15.9,
    "out": {
     "scenes": [
      {
-      "narration": "On January 27, 1984, the biggest pop star on Earth literally caught fire while filming a soda commercial. Michael Jackson was dancing under pyrotechnics for Pepsi when a stray spark ignited his hair. What was supposed to sell soft drinks turned into a flaming medical emergency. By the end of this story, you will see how Pepsi paid millions for this blaze.",
+      "narration": "January 27, 1984. The Shrine Auditorium glitters under a sea of spotlights. You hear a hush as Michael Jackson steps onto the set, a Pepsi bottle in hand. The camera rolls, the crowd holds its breath, and you realize this is more than a music video—it's a marketing gamble.",
+      "emotion": "neutral",
+      "background": "the grand Shrine Auditorium, 1984, glittering stage",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_in",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 3,
+      "mood": "day",
+      "sign_text": "PEPSI",
+      "search": "stage lights",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "A burst of pyrotechnics erupts behind him. Flames lick the air, and a stray spark kisses his hair. The crowd gasps as the iconic curls ignite, turning a slick commercial into a literal fire drill. Second‑degree burns appear on his scalp—an unexpected side effect of a flashy stunt.",
       "emotion": "shocked",
-      "background": "a bright concert stage with towering pyrotechnic rigs and theatrical lighting",
+      "background": "the grand Shrine Auditorium, 1984, glittering stage",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "none",
       "effect": "fire",
       "gag": "fall_over",
-      "extras": 3,
+      "extras": 2,
       "mood": "crisis",
-      "sign_text": "PEPSI LIVE",
-      "search": "concert stage pyrotechnics",
+      "sign_text": "",
+      "search": "smoke plume",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Jackson suffered severe second-degree burns on his scalp. Pepsi promptly settled the resulting lawsuit out of court for $1.5 million. Jackson did not keep a single dime of that settlement. Instead, he donated the entire $1.5 million check directly to the Brotman Medical Center in California to open a brand-new burn unit.",
-      "emotion": "neutral",
-      "background": "a sterile 1980s hospital corridor with wood paneling and neon ceiling lights",
+      "narration": "Later, the scene shifts to a beige hospital ward. Jackson lies in a bed, bandages hugging his scalp. Doctors note second‑degree burns, a painful reminder that fame can be literal flame‑throwing. You learn why safety checks matter even when the budget is a million dollars.",
+      "emotion": "worried",
+      "background": "a 1980s hospital ward with beige walls",
       "show_character": true,
       "rival": false,
-      "action": "walk_across",
-      "prop": "cash",
+      "action": "stand",
+      "prop": "none",
       "effect": "none",
       "gag": "none",
-      "extras": 2,
-      "mood": "day",
-      "sign_text": "BURN CENTER",
-      "search": "hospital corridor 1980s",
+      "extras": 1,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "hospital bed",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "That pyrotechnic disaster gave Pepsi more free publicity than any planned advertisement ever could. Overnight, every news broadcast printed Pepsi's logo across front pages worldwide. While Pepsi was accidentally setting pop stars on fire to look youthful, Coca-Cola realized their calm market dominance was under serious threat. The soda wars were no longer just about taste tests.",
-      "emotion": "worried",
-      "background": "an executive corporate office with glass windows overlooking a city skyline",
+      "narration": "Pepsi settles out of court, paying $1.5 million. Jackson, ever the showman, donates the whole sum to a burn center, turning a disaster into a charity headline. The money lands on a sleek briefcase, sparking a brief rain of cash that feels oddly satisfying for a brand crisis turned goodwill.",
+      "emotion": "happy",
+      "background": "a sleek corporate boardroom, late 1980s",
       "show_character": true,
       "rival": true,
-      "action": "stand",
+      "action": "walk_across",
       "prop": "briefcase",
-      "effect": "none",
-      "gag": "shrink",
-      "extras": 1,
-      "mood": "night",
-      "sign_text": "",
-      "search": "corporate executive office",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Pepsi paid out $1.5 million to settle the lawsuit, a rounding error compared to their multi-million dollar marketing budget. But the real cost was Coke's panic. Seeing Pepsi capture youth culture pushed Coca-Cola into a desperate corner. It launched a series of frantic moves that eventually led to the single worst product launch in corporate history.",
-      "emotion": "thinking",
-      "background": "a 1980s boardroom with leather chairs and a wooden conference table",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "contract",
-      "effect": "none",
-      "gag": "none",
+      "effect": "money_rain",
+      "gag": "jump",
       "extras": 2,
-      "mood": "warm",
+      "mood": "gold",
       "sign_text": "",
-      "search": "corporate boardroom meeting",
+      "search": "conference table",
       "chart": {
        "type": "counter",
-       "title": "Pepsi Lawsuit Settlement",
+       "title": "Settlement",
        "prefix": "$",
        "suffix": "M",
-       "source": "1984 Pepsi Settlement",
+       "source": "court documents",
        "points": [
         [
-         "Settlement Amo",
+         "Settlement",
          1.5
         ]
        ]
@@ -650,23 +632,26 @@
       "image_prompt": ""
      }
     ],
-    "fact_box": "Michael Jackson donated his entire $1.5M Pepsi settlement to charity.",
-    "cliffhanger": "How did Pepsi ignite the battle in 1975?",
+    "fact_box": "Jackson's burn settlement funded a pediatric burn unit.",
+    "cliffhanger": "What was Pepsi's next move?",
     "verify": [
-     "Michael Jackson Pepsi commercial accident date: January 27, 1984",
-     "Pepsi lawsuit settlement amount: $1.5 million",
-     "Donation target: Brotman Medical Center burn unit"
+     "January 27 1984",
+     "Shrine Auditorium location",
+     "Pyrotechnics set hair on fire",
+     "Second‑degree scalp burns",
+     "$1.5 million settlement",
+     "Donation to burn center"
     ]
    }
   }
  },
  "short_preview": {
-  "title": "Nintendo vs Sega: How a Hedgehog Lost the Console War",
-  "topic": "Nintendo vs Sega: The Console Clash of the 90s",
-  "brand": "Nintendo & Sega",
+  "title": "The New Coke Gamble That Shocked the World",
+  "topic": "Coca‑Cola",
+  "brand": "Coca‑Cola",
   "scenes": [
    {
-    "narration": "Did Sega really think a hedgehog could outsell Mario with less than 500,000 consoles?",
+    "narration": "What if a $1‑billion brand swapped its taste overnight?",
     "emotion": "shocked",
     "gag": "none",
     "effect": "none",
@@ -675,62 +660,62 @@
     "prop": "none"
    },
    {
-    "narration": "Tom Kalinske took the helm of Sega of America in 1990, promising to dethrone Mario.",
-    "emotion": "thinking",
+    "narration": "On April 23 1985, Coke rolled out “New Coke” with a secret formula.",
+    "emotion": "excited",
     "gag": "none",
     "effect": "none",
     "mood": "warm",
     "action": "stand",
-    "prop": "briefcase"
+    "prop": "laptop"
    },
    {
-    "narration": "The Genesis launched with Altered Beast, then swapped it for Sonic at the 1991 CES—boom, a hedgehog with attitude.",
-    "emotion": "excited",
-    "gag": "jump",
+    "narration": "Taste tests said people loved the new flavor, even more than Pepsi, surprisingly.",
+    "emotion": "happy",
+    "gag": "none",
     "effect": "none",
     "mood": "day",
     "action": "walk_across",
     "prop": "box"
    },
    {
-    "narration": "Sega added a secret “blood code” to Mortal Kombat, letting gamers keep the gore Nintendo censored.",
-    "emotion": "smug",
-    "gag": "none",
-    "effect": "none",
+    "narration": "But the public missed the original fizz, and protests brewed like soda.",
+    "emotion": "shocked",
+    "gag": "fall_over",
+    "effect": "smoke",
     "mood": "crisis",
     "action": "stand",
-    "prop": "controller"
+    "prop": "none"
    },
    {
-    "narration": "In 1991 the new Super NES couldn’t outsell the Genesis, a rare year Nintendo didn’t dominate.",
+    "narration": "By July 10 1985, the company re‑branded the old recipe as Coca‑Cola Classic.",
     "emotion": "worried",
     "gag": "none",
     "effect": "none",
     "mood": "night",
     "action": "stand",
+    "prop": "contract"
+   },
+   {
+    "narration": "Only 78 days later, the classic returned with fanfare.",
+    "emotion": "smug",
+    "gag": "spin",
+    "effect": "confetti",
+    "mood": "gold",
+    "action": "stand",
     "prop": "none"
    },
    {
-    "narration": "But the Genesis sold fewer than 500,000 units—only half the number needed to keep Sega afloat.",
+    "narration": "New Coke lingered as Coke II until 2002, a sequel nobody asked for.",
     "emotion": "sad",
-    "gag": "shrink",
-    "effect": "smoke",
+    "gag": "none",
+    "effect": "none",
     "mood": "cold",
-    "action": "stand",
+    "action": "walk_across",
     "prop": "box"
    },
    {
-    "narration": "Sega’s next move, the 32‑bit Saturn, flopped, and by 2001 they became a third‑party developer for Nintendo, Sony and Microsoft.",
+    "narration": "So the biggest gamble? Changing a formula and learning that nostalgia sells. Would you sip the new or stick with the classic?",
     "emotion": "neutral",
-    "gag": "none",
-    "effect": "none",
-    "mood": "gold",
-    "action": "walk_across",
-    "prop": "laptop"
-   },
-   {
-    "narration": "So the hedgehog’s sprint ended in a crash—what would you have done differently?",
-    "emotion": "thinking",
     "gag": "none",
     "effect": "none",
     "mood": "day",
@@ -738,75 +723,74 @@
     "prop": "none"
    }
   ],
-  "words": 129
+  "words": 104
  },
  "short_final": [
-  "Less than 500,000 consoles and Sega still asked, could a hedgehog beat Mario?",
-  "In around 1990 Tom Kalinske became CEO of Sega of America, swearing to topple Mario’s throne.",
-  "The Genesis debuted with Altered Beast, then at CES 1991 swapped it for Sonic—a blue blur with attitude.",
-  "Sega added a secret “blood code” to Mortal Kombat, letting gamers keep the gore Nintendo censored.",
-  "In 1991 the new Super NES couldn’t outsell the Genesis, a rare year Nintendo didn’t dominate.",
-  "The Genesis ultimately shipped millions of units worldwide, far surpassing the half‑million figure that was suggested as needed for Sega’s solvency.",
-  "Next came the 32‑bit Saturn, which struggled in the market and eventually led Sega to shift toward third‑party development for other platforms by the early 2000s.",
-  "The hedgehog’s sprint ended in a crash—how would you have rewritten the ending?"
+  "What if a $1 billion brand swapped its taste overnight?",
+  "On April 23 1985, Coke unleashed “New Coke” with a secret formula.",
+  "Taste tests said people loved the new flavor, even more than Pepsi, surprisingly.",
+  "But the public missed the original fizz, and protests brewed like soda.",
+  "By July 10 1985, the company re‑branded the old recipe as Coca‑Cola Classic.",
+  "Only 78 days later, the classic returned with fanfare.",
+  "New Coke lingered as Coke II until 2002, a sequel nobody asked for.",
+  "So the biggest gamble? Tweaking a formula and discovering that nostalgia sells. Would you sip the new or stick with the classic?"
  ],
  "short_facts": [
-  "Tom Kalinske was CEO of Sega of America from 1990 to 1996.",
-  "The Genesis sold fewer than 500,000 units, only half of the sales needed to keep Sega of America afloat.",
-  "Sega replaced the bundled game Altered Beast with Sonic the Hedgehog in 1991.",
-  "Sonic was demonstrated at the 1991 Summer Consumer Electronics Show.",
-  "In 1991 the newly released Super NES was unable to outsell the Genesis, marking the first time since 1985 that Nintendo did not dominate the home console market.",
-  "Sega added a \"blood code\" to its Genesis version of Mortal Kombat to bypass Nintendo’s censorship.",
-  "Sega’s first ratings system eventually evolved into the Entertainment Software Rating Board.",
-  "Sega’s 32‑bit Sega Saturn was released after the Genesis era and was a commercial failure.",
-  "By 2001 Sega had transitioned to a third‑party developer making games for Nintendo, Sony and Microsoft."
+  "On April 23, 1985, Coca‑Cola changed the formula of the drink with \"New Coke\".",
+  "The company returned to the old formula under the name Coca‑Cola Classic on July 10, 1985.",
+  "\"New Coke\" remained available and was renamed Coke II in 1992.",
+  "\"New Coke\" was discontinued in 2002.",
+  "Coca‑Cola was called Coca‑Cola Classic from July 1985 to 2009, to distinguish it from \"New Coke\".",
+  "In April 2007, in Canada, the name \"Coca‑Cola Classic\" was changed back to \"Coca‑Cola\" because \"New Coke\" was no longer in production.",
+  "In January 2009, Coca‑Cola stopped printing the word \"Classic\" on the labels of 16‑US‑fluid‑ounce (470 ml) bottles sold in parts of the southeastern United States.",
+  "The word \"Classic\" was removed from all Coca‑Cola products by 2011."
  ],
  "long_preview": {
-  "title": "How Coca‑Cola Lost $1.5 Million in the Cola Wars",
-  "topic": "The Cola Wars of the 1980s: Coca‑Cola vs. Pepsi",
+  "title": "Coca‑Cola vs. Pepsi: 2 FORMULAS THAT SHOOK THE 80s",
+  "topic": "The Cola Wars of the 80s",
   "chapters": [
-   "Cold Open: The Flaming Can That Ignited a War",
-   "The Early Battle: Pepsi’s 1975 Challenge",
-   "Coke’s Countermove: Introducing Diet Coke",
-   "The New Coke Debacle",
-   "Coca‑Cola Classic: The Comeback",
-   "Pepsi’s Mid‑90s “Stuff” Campaign",
-   "Behind the Scenes: The $1.5 Million Formula Offer",
-   "Turning Point: Sweeteners and the Modern Cola"
+   "Cold Open – The Fiery Pepsi Stunt",
+   "Setting the Stage – Origins of Two Giants",
+   "The First Taste‑Test Battle",
+   "Coca‑Cola’s Bold Move – New Coke",
+   "The Turning Point – Classic Returns",
+   "Pepsi’s Counter‑Attack – Diet Coke and More",
+   "The Advertising Arms Race",
+   "Payoff – Lessons from the Cola Wars"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "On January 27, 1984, the biggest pop star on Earth literally caught fire while filming a soda commercial. Michael Jackson was dancing under pyrotechnics for Pepsi when a stray spark ignited his hair. What was supposed to sell soft drinks turned into a flaming medical emergency. By the end of this story, you will see how Pepsi paid millions for this blaze.",
+   "narration": "January 27, 1984. The Shrine Auditorium glitters under a sea of spotlights. You hear a hush as Michael Jackson steps onto the set, a Pepsi bottle in hand. The camera rolls, the crowd holds its breath, and you realize this is more than a music video—it's a marketing gamble.",
+   "gag": "none",
+   "effect": "none",
+   "chart": null
+  },
+  {
+   "narration": "A burst of pyrotechnics erupts behind him. Flames lick the air, and a stray spark kisses his hair. The crowd gasps as the iconic curls ignite, turning a slick commercial into a literal fire drill. Second‑degree burns appear on his scalp—an unexpected side effect of a flashy stunt.",
    "gag": "fall_over",
    "effect": "fire",
    "chart": null
   },
   {
-   "narration": "Jackson suffered severe second-degree burns on his scalp. Pepsi promptly settled the resulting lawsuit out of court for $1.5 million. Jackson did not keep a single dime of that settlement. Instead, he donated the entire $1.5 million check directly to the Brotman Medical Center in California to open a brand-new burn unit.",
+   "narration": "Later, the scene shifts to a beige hospital ward. Jackson lies in a bed, bandages hugging his scalp. Doctors note second‑degree burns, a painful reminder that fame can be literal flame‑throwing. You learn why safety checks matter even when the budget is a million dollars.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "That pyrotechnic disaster gave Pepsi more free publicity than any planned advertisement ever could. Overnight, every news broadcast printed Pepsi's logo across front pages worldwide. While Pepsi was accidentally setting pop stars on fire to look youthful, Coca-Cola realized their calm market dominance was under serious threat. The soda wars were no longer just about taste tests.",
-   "gag": "shrink",
-   "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "Pepsi paid out $1.5 million to settle the lawsuit, a rounding error compared to their multi-million dollar marketing budget. But the real cost was Coke's panic. Seeing Pepsi capture youth culture pushed Coca-Cola into a desperate corner. It launched a series of frantic moves that eventually led to the single worst product launch in corporate history.",
-   "gag": "none",
-   "effect": "none",
+   "narration": "Pepsi settles out of court, paying $1.5 million. Jackson, ever the showman, donates the whole sum to a burn center, turning a disaster into a charity headline. The money lands on a sleek briefcase, sparking a brief rain of cash that feels oddly satisfying for a brand crisis turned goodwill.",
+   "gag": "jump",
+   "effect": "money_rain",
    "chart": {
     "type": "counter",
-    "title": "Pepsi Lawsuit Settlement",
+    "title": "Settlement",
     "prefix": "$",
     "suffix": "M",
-    "source": "1984 Pepsi Settlement",
+    "source": "court documents",
     "points": [
      [
-      "Settlement Amo",
+      "Settlement",
       1.5
      ]
     ]
