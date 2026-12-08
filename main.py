@@ -683,7 +683,8 @@ def main():
                        str((data.get("pick") or {}).get("source_text", ""))])
     agents.clean_package(pk, known)
     own = agents.clean_package({"titles": [data["title"]], "description": data.get("description", "")}, known)
-    data["title"], data["description"] = own["titles"][0], own["description"]
+    data["title"] = own["titles"][0] if own.get("titles") else agents._calm_caps(data["title"])
+    data["description"] = own.get("description", data.get("description", ""))
     titles = [norm_text(t).strip() for t in (pk.get("titles") or []) if norm_text(t).strip()]
     if titles:
         try:
