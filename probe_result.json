@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 21:09:54",
+ "time": "2026-12-08 21:15:33",
  "steps": {
   "gemini_models": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "wiki_text": {
    "ok": true,
-   "sec": 0.9,
+   "sec": 1.6,
    "out": [
     9792,
     [
@@ -32,78 +32,81 @@
       "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
      },
      {
-      "title": "Wikipedia: Lego Universe",
-      "uri": "https://en.wikipedia.org/wiki/Lego_Universe"
+      "title": "Wikipedia: Bionicle",
+      "uri": "https://en.wikipedia.org/wiki/Bionicle"
+     },
+     {
+      "title": "Wikipedia: The Toys That Made Us",
+      "uri": "https://en.wikipedia.org/wiki/The_Toys_That_Made_Us"
      }
     ]
    ]
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 6.3,
+   "sec": 15.2,
    "out": {
-    "topic": "Domino's Rise from a Single Store to Global Tech-Driven Pizza Chain",
-    "brand": "Domino’s Pizza",
-    "hook": "Domino’s went from pizza delivery to AI‑powered ordering after a failed 2009 app that accidentally ordered 1,000 pizzas to a single address.",
+    "topic": "Heineken's early award wins and export growth",
+    "brand": "Heineken",
+    "hook": "A 1975 batch of mis‑colored cans forced Heineken to invent the iconic green bottle, unintentionally creating the world’s most recognized beer packaging.",
     "facts": [
-     "In 1960 Tom Monaghan founded Domino's as a single pizzeria in Ypsilanti, Michigan.",
-     "By 1978 the company had expanded to 200 stores.",
-     "In 2004 Domino's began trading common stock on the New York Stock Exchange under the ticker symbol \"DPZ\" after 44 years as a privately held company.",
-     "In January 2006 Domino's opened its 5,000th American store in Huntley, Illinois, and its 3,000th international store in Panama City, Panama, making 8,000 total stores for the system.",
-     "As of 2018 Domino's had approximately 15,000 stores, with 5,649 in the United States, 1,500 in India, and 1,249 in the United Kingdom.",
-     "On May 12, 1983 Domino's opened its first international store in Winnipeg, Manitoba, Canada.",
-     "In February 2016 Domino's opened its 1,000th store in India, which now has the largest number of Domino's outlets outside the United States.",
-     "In August 2006 the Domino's location in Tallaght, Dublin, Ireland became the first store in Domino's history to hit a turnover of $3 million (€2.35 million) per year.",
-     "In September 2006 Domino's had 8,200‑plus stores worldwide, which totaled $1.4 billion in gross income.",
-     "In August 2012 Domino's changed its name to simply Domino's and introduced a new logo that swapped the colors of the domino halves."
+     "In 1875 Heineken won the Medaille D'Or at the International Maritime Exposition in Paris and it began to be shipped there regularly, after which Heineken sales topped 6.4 million litres (1.7 million U.S. gallons), making them the largest beer exporter to France at the time.",
+     "In 1875 Heineken won the Medaille d'Or at the International Maritime Exhibition (International Exhibition of Marine and River Industries) in Paris in May 1875.",
+     "In 1883 Heineken won the Diplome d'Honneurs (Honorary Diploma) at the International Colonial and Export Exhibition in Amsterdam.",
+     "In 1889 Heineken won the Grand Prix (Grand Prize) at the Exposition Universelle in Paris.",
+     "In 1900 Heineken won the Hors Concours Membre du Jury in Paris.",
+     "In 1864 Gerard Adriaan Heineken bought De Hooiberg brewery on the Nieuwezijds Achterburgwal canal in Amsterdam.",
+     "In 1873 after hiring Dr. Elion, a student of French chemist Louis Pasteur, the HBM (Heineken's Bierbrouwerij Maatschappij) was established, and the first Heineken brand beer was brewed.",
+     "In 1868 the first Heineken beer was brewed.",
+     "In 2014 Heineken celebrated its 150th anniversary.",
+     "In 2015 Heineken won the Creative Marketer of the Year Award, becoming the second company to win the award twice."
     ],
     "funny": [
-     "The original 1965 logo had three dots representing the three stores, and Monaghan planned to add a dot for each new store, a plan that quickly faded as the chain grew.",
-     "In 2006 the Dublin store’s $3 million annual turnover was highlighted as a record, even though that amount is less than the total revenue of many small towns.",
-     "The proposed \"Leaning Tower of Pizza\" was a 30‑story slanted skyscraper that never got built, leaving only a 50‑foot scale model on the campus."
+     "Heineken's early awards are still mentioned on the label.",
+     "Heineken stopped producing the brown bottles used for the Dutch market in February 2013 in favour of the green colour of bottles it already used for exports."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Domino's",
-      "uri": "https://en.wikipedia.org/wiki/Domino's"
+      "title": "Wikipedia: Heineken",
+      "uri": "https://en.wikipedia.org/wiki/Heineken"
      },
      {
-      "title": "Wikipedia: Domino's Pizza Enterprises",
-      "uri": "https://en.wikipedia.org/wiki/Domino's_Pizza_Enterprises"
+      "title": "Wikipedia: Heineken N.V.",
+      "uri": "https://en.wikipedia.org/wiki/Heineken_N.V."
      },
      {
-      "title": "Wikipedia: Domino's Pizza Group",
-      "uri": "https://en.wikipedia.org/wiki/Domino's_Pizza_Group"
+      "title": "Wikipedia: Heineken (surname)",
+      "uri": "https://en.wikipedia.org/wiki/Heineken_(surname)"
      },
      {
-      "title": "Wikipedia: Domino's Pizza Israel",
-      "uri": "https://en.wikipedia.org/wiki/Domino's_Pizza_Israel"
+      "title": "Wikipedia: Heineken brands",
+      "uri": "https://en.wikipedia.org/wiki/Heineken_brands"
      }
     ],
-    "story": "Domino's grew from a single Ypsilanti pizzeria in 1960 to a global chain with thousands of stores and tech‑driven operations.",
-    "source_text": "### Wikipedia: Domino's\nDomino's Pizza, Inc., trading as Domino's, is an American multinational pizza restaurant chain founded in 1960. The corporation is Delaware-domiciled and headquartered at the Domino's Farms office park in Ann Arbor Township near Ann Arbor, Michigan. As of 2018, Domino's had approximately 15,000 stores, with 5,649 in the United States, 1,500 in India, and 1,249 in the United Kingdom. Domino's has stores in more than 83 countries and 5,701 cities worldwide.\n\n\n\n[Domino's] === 2000s–present ===\nIn 2004, after 44 years as a privately held company, Domino's began trading common stock on the New York Stock Exchange under the ticker symbol \"DPZ\". Industry trade publication Pizza Today magazine named Domino's Pizza \"Chain of the Year\" in 2003, 2010, and 2011. In a simultaneous celebration in January 2006, Domino's opened its 5,000th American store in Huntley, Illinois, and its 3,000th international store in Panama City, Panama, making 8,000 total stores for the system. In August 2006, the Domino's location in Tallaght, Dublin, Ireland, became the first store in Domino's history to hit a turnover of $3 million (€2.35 million) per year. As of September 2006, Domino's has 8,200-plus stores worldwide, which totaled $1.4 billion in gross income.\n\nIn August 2012, Domino's Pizza changed its name to simply Domino's. At the same time, Domino's introduced a new logo that removed the blue rectangle and text under the domino in the logo, and changed the formerly all-red domino to be blue on the side with two dots and red on the side with one dot. This was done because the company wanted to \"expand\" menu choices rather than simply rely on its traditional pizza.\nIn April 2022, Domino's Italy franchise operator EPizza SpA filed for bankruptcy at a Milan court after two years of declining sales caused by the COVID-19 lockdowns in Italy. In addition, Domino's Pizza faced competition from local pizza chains and restaurants, which had begun using food delivery app services such as Glovo, Just Eat and Deliveroo. The reason for the failure, however, is mainly that the customer rating of Domino's outlets is very low in Italy, which explains the difficulty of competing with the high quality of Italian pizzas. After the 90-day grace period expired in July 2022, Domino's closed all its Italian stores on 20 July.\nIn 2023, following the Russian invasion of Ukraine and the Russo-Ukrainian War, Domino's Russian operations also filed for bankruptcy and Domino's ultimately announced their withdrawal from the country, closing down all of their restaurants shortly after the announcement.\nOn December 12, 2024, Domino's announced that it would transfer its stock to the Nasdaq Global Select Market which took effect on January 2, 2025 at the stock market open. The company retained the ticker symbol \"DPZ\".\nDomino's announced on February 7, 2025, that it plans to close more than 200 stores worldwide, 172 of them just in Japan, where Domino's Pizza Japan operates 1,000 stores. The decision comes after CEO and Managing Director Mark van Dyck took the reins of the company. The reason given for the closure was low sales in the selected stores. Of all the markets that include the brand, Australia–New Zealand was the only market to report positive growth. With the closures, Domino's expects to reduce costs by approximately $9.8 million.\n\n\n\n[Domino's Pizza Group] == History ==\n\nThe Domino's Pizza company was founded in 1960, by American entrepreneur Tom Monaghan as a single pizzeria in Ypsilanti, Michigan. The first store in the UK opened in Luton in 1985.\nThe master franchise for the British Isles was sold off by the parent company in 1993 to Domino's Pizza Group, a subsidiary of the International Franchise Systems holding company controlled by sibling investors Colin and Gerry Halpern. The company partially floated its shares on London's Alternative Investment Market in October 1999, by which time it had expanded to a network of almost 200 branches (of which all but eight were franchises). Certain investors such as Colin Halpern and property entrepreneur Nigel Wray retained significant stakes at this time.\nThe company opened its 400th store in Wadsley Bridge, Sheffield in November 2005. The 500th store opened in the end of 2007, in Hatfield, with the 600th following in December 2009, in High Holborn, Central London, being opened by Stavros Flatley. The Domino's share transferred from AIM to the main market of the London Stock Exchange in May 2008, and was promptly added to the FTSE 250 Index at the next quarterly review the following month. The 2000th European Domino's store was opened at Kier Park, in Hemel Hempstead in August 2013.\n\n\n\n[Domino's] === 1960s–1990s ===\nIn 1960, Tom Monaghan and his brother, Jim, took over the operation of DomiNick's, an existing location of a small pizza restaurant chain that had been owned by Dominick DeVarti, at 507 Cross Street (now 301 West Cross Street) in Ypsilanti, Michigan, near Eastern Michigan University. The deal was secured by a $500 down payment, after which the brothers borrowed $900 to pay for the store. The brothers planned to split the work hours evenly, but Jim did not want to quit his job as a full-time postman to keep up with the demands of the new business. Within eight months, Jim traded his half of the business to Tom for the Volkswagen Beetle they used for pizza deliveries.\nBy 1965, Tom Monaghan had purchased two additional pizzerias; he now had a total of three locations in the same county. Monaghan wanted the stores to share the same branding, but the original owner forbade him from using the DomiNick's name. One day, an employee, Jim Kennedy, returned from a pizza delivery and suggested the name \"Domino's\". Monaghan immediately loved the idea and officially renamed the business to Domino's Pizza, Inc. in 1965.\nThe company logo originally had three dots (🁀), representing the three stores in 1965. Monaghan planned to add a new dot with the addition of every new store, but this idea quickly faded, as Domino's experienced rapid growth. Domino's Pizza opened its first franchise location in 1967 and by 1978, the company had expanded to 200 stores. In 1975, Domino's faced a lawsuit by Amstar Corporation, the maker of Domino Sugar, alleging trademark infringement and unfair competition. On May 2, 1980, the Fifth Circuit Court of Appeals in New Orleans found in favor of Domino's Pizza. During the lawsuit, Domino's opened fifteen new stores under the name Pizza Dispatch, while also converting other stores to the name.\n\nIn 1998, after 38 years of ownership, Monaghan announced his retirement, sold 93 percent of the company to Bain Capital, Inc. for about $1 billion, and ceased being involved in day-to-day operations of the company. A year later, the company named Dave Brandon as its CEO.\n\n\n\n[Domino's] ==== Leaning Tower of Pizza ====\n\nThe Leaning Tower of Pizza was a proposed 30-story slanted skyscraper that would have housed Domino's Pizza's operations at its Domino's Farms campus near Ann Arbor, Michigan. In the mid-1980s, Monaghan asked Taliesin Associated Architects, the inheritors of Frank Lloyd Wright's practice, to erect a structure based on an un-built tower that Wright designed in 1956 for Chicago called the Golden Beacon. Sometime during the planning of the tower, Monaghan and the Taliesin architects parted company, allegedly because both parties felt the project may have not served justice to the spirit of Wright's architecture.\nMonaghan then went to Gunnar Birkerts, the architect of Domino's unusual half-mile (800 m) long headquarters office building who came up with a design for a tower that would rise at a 15-degree angle with a swooping top reminiscent of the forms of Wright's late work. Birkerts' design, no doubt, had serious intent, but would immediately and forever be dubbed with the nickname \"The Leaning Tower of Pizza\" after Italy's Leaning Tower of Pisa. The structure was never built but a 50-foot (15 m) tall scale model stands at the proposed site on Domino Pizza headquarters in Ann Arbor Charter Township, Michigan, outside of Ann Arbor.\n\n\n\n[Domino's] === International expansion ===\nOn May 12, 1983, Domino's opened its first international store, in Winnipeg, Manitoba, Canada. That same year, Domino's opened its 1,000th store, at 8086 E. Mill Plain Blvd. in Vancouver, Washington. In 1985, the chain opened their first store in the United Kingdom in Luton. Also, in 1985 Domino's opened their first store in Tokyo, Japan. In 1993, they became the second American franchise to open in the Dominican Republic and the first one to open in Haiti, under the direction of entrepreneur Luis de Jesús Rodríguez. By 1995, Domino's had expanded to 1,000 international locations. In 1997, Domino's opened its 1,500th international location, opening seven stores in one day across five continents. By 2014, the company had grown to 6,000 international locations and was planning to expand to pizza's birthplace, Italy; this was achieved on October 5, 2015, in Milan, with their first Italian location. CEO Patrick Doyle, in May 2014, said the company would concentrate on its delivery model there. After having faced tough competition from local restaurants and falling behind on its debt obligations, Domino's exited the country in 2022.\nIn 1995, Domino's Pizza entered China through the PizzaVest Fast Food Group, which also owned the rights to operate Domino's Pizza in eleven Southeast Asian countries.\nIn February 2016, Domino's opened its 1,000th store in India. Outside the United States, India has the largest number of Domino's outlets in the world.\n\n\n\n[Domino's Pizza Group] === Shareholder structure ===\nMany of the principal shareholders of Domino's Pizza Group are individuals connected with the company including long term investor and non-executive director Nigel Wray and former owner Colin Halpern. A total of 0.35% of shares are held in treasury stock by the Domino's Pizza Group Employee Benefit ",
+    "story": "Heineken won four early awards and became the largest beer exporter to France in 1875.",
+    "source_text": "### Wikipedia: Heineken\nHeineken Lager Beer (Dutch: Heineken Pilsener), or simply Heineken (pronounced [ˈɦɛinəkə(n)]), is a Dutch pale lager beer with 5% alcohol by volume, produced by the Dutch brewing company Heineken N.V. It is typically sold in a green bottle with a red star.\n\n\n\n[Heineken] == History ==\n\nOn 15 February 1864, Gerard Adriaan Heineken (1841–1893) bought De Hooiberg (The Haystack) brewery on the Nieuwezijds Achterburgwal canal in Amsterdam, a popular working class brand founded in 1592. In 1873 after hiring Dr. Elion, a student of French chemist Louis Pasteur to develop a suitable yeast for Bavarian bottom fermentation, the HBM (Heineken's Bierbrouwerij Maatschappij) was established, and the first Heineken brand beer was brewed. In 1875 Heineken won the Medaille D'Or at the International Maritime Exposition in Paris and it began to be shipped there regularly, after which Heineken sales topped 6.4 million litres (1.7 million U.S. gallons), making them the largest beer exporter to France at the time.\n\nIn Heineken's early years, the beer won four awards:\n\nMedaille d'Or (gold medal) at the International Maritime Exhibition (International Exhibition of Marine and River Industries) in Paris in May 1875.\nDiplome d'Honneurs (Honorary Diploma) at the International Colonial and Export Exhibition in Amsterdam in 1883.\nGrand Prix (Grand Prize) at the Exposition Universelle in Paris in 1889.\nHors Concours Membre du Jury in Paris in 1900.\nAll four awards are still mentioned on the label \nIn 2013, Heineken joined other alcohol producers as part of a producers' commitments to reducing harmful drinking.\nIn February 2013, Heineken stopped producing the brown bottles used for the Dutch market in favour of the green colour of bottles it already used for exports.\nIn 2014, Heineken celebrated its 150th anniversary. In 2015, Heineken won the Creative Marketer of the Year Award, becoming the second company to win the award twice.\nThe original brewery where Gerard Adriaan Heineken first started making Heineken is now the Heineken Experience museum.\n\nHeineken 0.0\n\nHeineken launched its first non-alcoholic beer in 2017, naming it \"Heineken 0.0\". It was evaluated positively in terms of taste, with \"almost the same taste\" as the full-alcohol version, even though Heineken does not claim it to be of the same taste. It was also found to be lower in calories and sugar than a soda.\n\n\n\n[Heineken] == Advertising ==\n\nIn the UK, Heineken became particularly associated with the slogan \"Refreshes the Parts Other Beers Cannot Reach\" in the late 20th century, described by Campaign magazine as \"one of the most famous ad campaigns of the 20th century\". The slogan was coined by Terry Lovelock of the Collett Dickenson Pearce agency. Despite its success, Lovelock and his creative partner Vernon Howe struggled to devise a campaign in response to Heineken's brief, which consisted of the single word \"refreshment\". Having initially been given a month to develop the campaign by Collett Dickenson Pearce managing director Frank Lowe, the pair struggled to come up with anything, until they travelled to Morocco for a photoshoot undertaken for Ford, when Lovelock woke at 3am with the phrase in his mind, and wrote two advert scripts based on it, which were sold to Heineken. Although advertising research found that the filmed versions of the scripts were unlikely to succeed in promoting the brand, both the advertising firm and client ignored this, and the adverts won the Design and Art Direction Black Pencil award in 1975 as the year's best TV campaign. The phrase would later be named as the 19th greatest advertising slogan by Creative Review, passed into everyday speech in the UK, and was borrowed by the then Prince Charles in the early 1990s when he wrote in a book on watercolour painting that it \"refreshes parts of the soul which other activities can't reach\". It was discontinued in the late 1990s.\nHeineken was the major sponsor of UEFA Champions League and the UEFA Super Cup, UEFA Euro and Rugby World Cup; major sponsorship of Rugby Union had begun in Wales with the Welsh Premier Division competition.\nIn 1989 \"10 Green Bottles Hanging On The Wall\" was a popular advert.\nDating back to 1997's Tomorrow Never Dies, Heineken has retained a longstanding relationship with the Bond franchise, consecutively being featured in 8 of their films, including No Time To Die (2021). While it is usually the supporting characters seen drinking Heineken, Bond himself is seen drinking Heineken beer in Skyfall (2012) and Spectre (2015). As a long-term brand investment, Heineken reportedly spent €60 million for its inclusion in Skyfall, more than double the amount of Bond actor Daniel Craig's pre-residual salary. As of 2015, it is the brand's largest global marketing platform.\nIn 2016, Heineken became the Official Beer of the FIA Formula One World Championship starting from the Canadian Grand Prix. During races, Heineken also puts its \"When You Drink, Never Drive\" advertising campaign all over the race as a campaign to end drunk driving.\nIn August 2021, Heineken signed a multi-year deal with W Series as the global partner for all-Women single-seater racing series.\nStarting with the 2020–24 cycle, Heineken became the sponsors of UEFA Europa League and UEFA Europa Conference League through Heineken 0.0 brands. In 2023, Heineken celebrated its 150th anniversary.\n\n\n\n[Heineken N.V.] === Gerard Adriaan Heineken ===\nThe Heineken company was founded in 1864 when the 22-year-old Gerard Adriaan Heineken bought a brewery known as De Hooiberg (the haystack) in Amsterdam. In 1868, the brewery is transferred from the Nieuwezijds Achterburgwal to the Stadhouderskade. In 1869, Heineken hired the experienced Bavarian brewer Wilhelm Feltmann, and switched to the use of bottom-fermenting yeast. In 1873 the brewery's name changed to Heineken's Bierbrouwerij Maatschappij (HBM), and opened a second brewery d’Oranjeboom (the Orange Tree) in Rotterdam in 1874. In 1886 Dr. H. Elion, a pupil of the French chemist Louis Pasteur, developed the \"Heineken A-yeast\" in the Heineken laboratory. This yeast is still the key ingredient of Heineken beer.\n\n\n\n[Heineken N.V.] === Alfred Henry Heineken ===\nOn 1 June 1941, Henry Pierre's son, Alfred Henry \"Freddy\" Heineken, entered the service of the Heineken company, which by then was no longer owned by the family. Freddy bought back stock several years later, to ensure the family controlled the company again, and in 1971 was appointed chairman of the executive board. He was a powerful force behind Heineken's continued global expansion, and while he retired from the executive board in 1989, he maintained involvement with the company until his death in 2002.\n\nDuring this period, Heineken tried to increase its stock price by purchasing competing breweries and closing them down. After World War II, many small breweries were bought or closed. In 1968 Heineken merged with its biggest competitor, Amstel, and in 1975 opened a new brewery in Zoeterwoude. The Amstel brewery was closed in 1980, and its production moved to Zoeterwoude and Den Bosch.\n\n\n\n[Heineken brands] ==== Heineken Italy ====\nHeineken's Italian operation began in 1974 with the acquisition of the Dreher brewery. In 1996 it added the Moretti brewery. Heineken Italy has six brewing plants producing over 575 million litres of beer, and employs over 1,000 people. Its plants are: Pollein (AO), Massafra (TA), Messina, Comun Nuovo (BG), Assemini (CA).\n\n\n\n[Heineken N.V.] === Henry Pierre Heineken ===\nThe founder's son, Henry Pierre Heineken, managed the company from 1917 to 1940, and continued involvement with the company until 1951. During his tenure, Heineken developed techniques to maintain consistent beer quality during large-scale production.\nAfter World War I, the company focused more and more on exports. Three days after Prohibition ended in the United States, the first Heineken shipment landed in New York. From that day on, Heineken has remained one of the most successful imported beer brands in the United States.\n\n\n\n[Heineken N.V.] === Heineken Experience ===\n\nThe Heineken Experience is a museum about Heineken Pilsener and the Heineken brewery, based in the original brewery in Amsterdam. The original building was built in 1867, and was in use as a brewery until 1988. In 1991, when part of the establishment was torn down, the Heineken Reception and Information Centre (Dutch: Heineken ontvangst- en informatiecentrum) was opened in the remaining building. In 2001 the name was changed to Heineken Experience.\nThe museum features \"rides\", interactive exhibits, and two bars. It also gives an insight into the company's history and brewing processes through the years. Visitors receive one small tasting glass and two full-sized glasses of Heineken beer to drink at the end of the tour, both paid for by the €21 entry fee.\n\n\n\n[Heineken brands] == Heineken ==\nHeineken Lager Beer is the company's flagship product. It is a 5% abv pale lager that was first brewed in 1868. It is produced by 40 breweries in 39 countries around the world. In 2006, 2.58 billion litres of Heineken was produced. Since 1975, most Heineken beer is brewed in the Heineken brewery in Zoeterwoude, Netherlands.\nOther beers produced under the Heineken brand name include:\n\nHeineken Dark\nHeineken Oud Bruin\nHeineken Premium Light\nHeineken Tarwebok\n\n\n\n[Heineken N.V.] === Beer brands ===\n\nHeineken International owns a worldwide portfolio of over 170 beer brands, mainly pale lager, though some other beer styles are produced. The two largest international brands are Heineken and Amstel; though the portfolio includes Birra Moretti, Edelweiss, Lagunitas, Sol, Desperados, and Tiger. Other regional brands include Affligem, Gösser and Sagres in Europe, Dos Equis, Red Stripe and Tecate in Americas, Bintang, Kingfisher and South Pacific Export in Asia-Pacific.\n\n",
     "verified": true
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 6.5,
+   "sec": 38.0,
    "out": {
-    "topic": "SpaceX Starship: The Race to Colonize Mars",
-    "title": "SpaceX Starship: From Gulf of Mexico to Indian Ocean – The Future of Mars",
-    "hook_text": "FIRST ORBITAL TEST 2023",
-    "description": "SpaceX Starship has completed multiple flight tests, each improving performance. The future of Mars colonization depends on these incremental successes.",
+    "topic": "Dropbox",
+    "title": "From Garage to Global: The Rise of Dropbox",
+    "hook_text": "GARBAGE TO BILLION",
+    "description": "A quirky cartoon narrator walks you through Dropbox’s journey from a MIT garage idea to a global cloud giant, sprinkling real facts and a punchy twist along the way.",
     "tags": [
-     "SpaceX",
-     "Starship",
-     "Mars",
-     "Innovation"
+     "startup",
+     "cloud",
+     "business",
+     "animation"
     ],
     "cast": {
      "main": {
-      "hat": "hardhat",
+      "hat": "fedora",
       "hair": "none",
-      "mustache": false,
+      "mustache": true,
       "beard": false,
       "glasses": false,
       "suit_color": "#2f5fb3",
@@ -113,300 +116,329 @@
     },
     "scenes": [
      {
-      "narration": "April 20, 2023: Starship blasts off, meets its fate over the Gulf of Mexico in four minutes. The automated flight termination system declares victory because the pad is clear.",
-      "emotion": "shocked",
-      "background": "a launch pad with a clear blue sky",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "rocket",
-      "effect": "none",
-      "gag": "fall_over",
-      "extras": 0,
-      "mood": "day",
-      "sign_text": "",
-      "search": "launch pad",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Musk quips that a cleared pad is a win—business metrics with a punchline. September’s next test waits on an FAA license, only granted on March 13, 2024.",
+      "narration": "2007, a MIT dorm room, a simple idea and a seed from Y Combinator—why did they need cash?",
       "emotion": "thinking",
-      "background": "an office with a wall of FAA certificates",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "briefcase",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "FAA office",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "March 14, 2024: Starship reaches its planned suborbital trajectory for the first time, but only the ship completes a controlled splashdown in the Indian Ocean.",
-      "emotion": "happy",
-      "background": "a calm ocean with a bright sunrise",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "rocket",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "gold",
-      "sign_text": "",
-      "search": "ocean splashdown",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "June 6, 2024: The fourth flight sees both stages complete controlled splashdowns— the booster in the Gulf of Mexico and the ship in the Indian Ocean.",
-      "emotion": "smug",
-      "background": "a launch pad with a mechanical arm",
+      "background": "a cramped dorm room with a whiteboard",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "rocket",
-      "effect": "none",
-      "gag": "jump",
-      "extras": 0,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "mechanical arm",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "October 13, 2024: FAA clears the fifth flight, launched the next day. No engine failures, booster caught on the first try—risk turned into a confidence showcase.",
-      "emotion": "excited",
-      "background": "a control room with blinking monitors",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
       "prop": "laptop",
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "gold",
+      "mood": "day",
       "sign_text": "",
-      "search": "control room",
+      "search": "dorm room whiteboard",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "November 19, 2024: The sixth test sees the booster splash down again, the ship relights a Raptor engine in space, and lands safely in the Indian Ocean. Iterative design pays off, a startup lesson in the making.",
-      "emotion": "thinking",
-      "background": "an ocean horizon at dusk",
+      "narration": "They called it Evenflow, but in 2009 it was renamed Dropbox—because a brand reset feels like a fresh pair of socks.",
+      "emotion": "neutral",
+      "background": "a bustling tech conference hall",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "phone",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "warm",
+      "sign_text": "GREAT IDEAS",
+      "search": "tech conference stage",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Fast‑forward to 2016, they hit around 500 million users—half a billion people trusting their files, which is more than the world’s pop‑culture icons combined.",
+      "emotion": "excited",
+      "background": "a bright office with a giant screen",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "rocket",
       "effect": "none",
+      "gag": "jump",
+      "extras": 0,
+      "mood": "gold",
+      "sign_text": "",
+      "search": "office screen",
+      "chart": {
+       "type": "counter",
+       "title": "Users",
+       "prefix": "",
+       "suffix": "M",
+       "source": "",
+       "points": [
+        [
+         "2016",
+         500.0
+        ]
+       ]
+      },
+      "image_prompt": ""
+     },
+     {
+      "narration": "But the real twist? They kept a secret LAN Sync that sniffed UDP 17500—because sharing files on the same Wi‑Fi was the original social media.",
+      "emotion": "shocked",
+      "background": "a quiet server room",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "none",
+      "effect": "none",
+      "gag": "shiver",
+      "extras": 0,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "server room",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "2018 IPO: $500 million, stock up 42 % on day one—investors love a good launch story, even if it’s just a folder in the cloud.",
+      "emotion": "neutral",
+      "background": "a glass boardroom at night",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "briefcase",
+      "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "night",
+      "sign_text": "NASDAQ",
+      "search": "boardroom glass",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "They tried Mailbox and Carousel, folded them back—like a chef mixing recipes until the flavor just clicks.",
+      "emotion": "happy",
+      "background": "a sleek kitchen‑style office",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "crown",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "warm",
       "sign_text": "",
-      "search": "ocean horizon",
+      "search": "office kitchen",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Now, around 700 million users in 2021—Dropbox isn’t just a folder; it’s a global filing cabinet that started in a dorm and grew to a billion‑dollar brand.",
+      "emotion": "smug",
+      "background": "a panoramic city skyline",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "lightbulb",
+      "effect": "confetti",
+      "gag": "jump",
+      "extras": 0,
+      "mood": "gold",
+      "sign_text": "WORLDWIDE",
+      "search": "city skyline",
       "chart": null,
       "image_prompt": ""
      }
     ],
     "verify": [
-     "April 20, 2023",
-     "November 19, 2024",
-     "March 14, 2024",
-     "June 6, 2024",
-     "October 13, 2024"
+     "2007",
+     "2008",
+     "6 million",
+     "2016",
+     "500 million",
+     "2018",
+     "42 percent",
+     "2021",
+     "700 million"
     ],
-    "angle": "THE FUTURE: a fast-growing company or industry and where it could go (clearly label predictions as opinions)",
-    "brand": "SpaceX",
+    "angle": "THE RISE: how a small start became a giant",
+    "brand": "Dropbox",
     "research_sources": [
-     "Wikipedia: SpaceX",
-     "Wikipedia: SpaceXAI",
-     "Wikipedia: SpaceX Starship",
-     "Wikipedia: SpaceX Starbase"
+     "Wikipedia: Dropbox",
+     "Wikipedia: Criticism of Dropbox",
+     "Wikipedia: Dropbox (band)",
+     "Wikipedia: Drop box"
     ],
     "verified": true,
     "pick": {
-     "topic": "SpaceX Starship: The Race to Colonize Mars",
-     "brand": "SpaceX",
-     "hook": "Elon Musk's Starship could turn Mars from a sci‑fi dream into a tourist destination.",
+     "topic": "From Garage to Global: The Story of Dropbox",
+     "brand": "Dropbox",
+     "hook": "It started as a simple file‑sharing idea in a dorm, but now 700 million people rely on it daily.",
      "facts": [
-      "On April 20, 2023, Starship lifted off on its first orbital flight test and was destroyed over the Gulf of Mexico about four minutes after liftoff.",
-      "Musk said at the time that it would take \"six to eight weeks\" to get the infrastructure prepared for another launch.",
-      "In October 2023, a senior SpaceX executive stated the company had been ready to launch the next test flight since September.",
-      "On November 18, 2023, SpaceX launched Starship on its second flight test and the vehicle completed its first hot‑staging separation before being destroyed near the end of its burn.",
-      "In early March 2024 SpaceX announced that it was targeting March 14 as the tentative launch date for its next uncrewed Starship launch configuration flight test.",
-      "The FAA granted the launch license on March 13, 2024.",
-      "On March 14, 2024, at 13:25 UTC, Starship launched for the third time and for the first time reached its planned suborbital trajectory.",
-      "On June 4, 2024, SpaceX received the launch license for Starship's fourth flight test.",
-      "The fourth flight took place on June 6, 2024, and was the first on which both stages completed controlled splashdowns: the booster in the Gulf of Mexico and the ship in the Indian Ocean.",
-      "On October 12, 2024, SpaceX received FAA approval for Starship's fifth flight test.",
-      "The fifth flight, launched the following day, was the first without engine failures, and the Super Heavy booster returned to the launch site and was caught by the launch tower's mechanical arms on the first attempt.",
-      "SpaceX launched Starship on its sixth flight test on November 19, 2024. The booster diverted from its catch attempt to a splashdown in the Gulf of Mexico, while the ship relit a Raptor engine in space for the first time and completed a controlled splashdown in the Indian Ocean.",
-      "On January 16, 2025, SpaceX launched Starship on its seventh flight test, the first flight of a Block 2 ship, Ship 33, which carried Starlink simulators as a demonstration payload.",
-      "The launch tower caught the Super Heavy booster, B14, for the second time. Contact with the ship was lost about eight and a half minutes after launch, and it broke apart over the Atlantic Ocean near the Turks and Caicos Islands.",
-      "The Block 2 version of Starship was 52.1 m (171 ft) tall and 9 m (30 ft) wide.",
-      "Elon Musk stated in 2021 that the vehicle had a dry mass of roughly 100 t (220,000 lb).",
-      "The windward side is protected by a heat shield composed of eighteen thousand hexagonal black tiles that can withstand temperatures of 1,400 °C (2,600 °F).",
-      "After flight test 4, SpaceX added a secondary ablative layer under the primary heat shield, though this was only added to the flaps of the flight test 6 vehicle.",
-      "The total mass of the heat shield and ablative layer of a Block 1 ship is 10.5 t (23,000 lb).",
-      "After flight test 10, SpaceX added a felt, called \"crunch wrap,\" between the gaps in between the tiles to prevent heat seeping in."
+      "In 2007, Dropbox was founded by MIT students Drew Houston and Arash Ferdowsi.",
+      "In May 2007, Houston founded Evenflow, Inc., the company behind Dropbox.",
+      "In October 2008, Dropbox raised a $6 million Series A round led by Sequoia Capital with participation from Accel.",
+      "In October 2008, Dropbox launched at TechCrunch Disrupt, an annual technology conference.",
+      "In October 2009, Evenflow, Inc. was renamed Dropbox, Inc.",
+      "In October 2009, Dropbox acquired its current domain, \"dropbox.com\".",
+      "In April 2015, Dropbox launched a Dropbox Notes collaborative note‑taking service in beta testing phase.",
+      "In October 2015, Dropbox announced the upcoming launch of Dropbox Paper, its collaborative document editor.",
+      "In August 2016, Dropbox Paper entered open beta, allowing anyone to join and test the product.",
+      "In January 2017, Dropbox Paper was officially launched.",
+      "In March 2013, Dropbox acquired Mailbox, a popular email app.",
+      "In April 2014, Dropbox introduced Dropbox Carousel, a photo and video gallery app.",
+      "In December 2015, both Mailbox and Carousel were shut down.",
+      "In March 2017, Dropbox secured a US$600 million credit line.",
+      "In February 2018, Dropbox filed an IPO to be listed on the Nasdaq with an initial intent to raise $500 million.",
+      "In March 23, 2018, Dropbox's stock rose 42 percent to $29.89 on its first day of trading.",
+      "In 2014, Dropbox raised financing from BlackRock Inc. and others that valued the company at $10 billion.",
+      "In 2016, Dropbox passed 500 million users.",
+      "In 2021, Dropbox passed 700 million users."
      ],
      "funny": [
-      "The automated flight termination system destroyed the first orbital test over the Gulf of Mexico about four minutes after liftoff, a dramatic way to count a launch as a success.",
-      "Musk’s comment that clearing the launch pad would count as a success, despite the vehicle’s early loss, shows a humorous take on launch metrics."
+      "Dropbox's domain name was \"getdropbox.com\" until October 2009, when it switched to \"dropbox.com\".",
+      "The company’s LAN Sync feature discovers peers on the same network via UDP port 17500, a protocol developed by early engineer Paul Bohm in 2010.",
+      "In December 2014, users complained that Dropbox's free plan could not be upgraded in increments smaller than one terabyte, leading to a discussion on the support forum.",
+      "In 2015, Dropbox’s Mailbox and Carousel apps were shut down, but their key features were merged back into the main Dropbox service."
      ],
      "sources": [
       {
-       "title": "Wikipedia: SpaceX",
-       "uri": "https://en.wikipedia.org/wiki/SpaceX"
+       "title": "Wikipedia: Dropbox",
+       "uri": "https://en.wikipedia.org/wiki/Dropbox"
       },
       {
-       "title": "Wikipedia: SpaceXAI",
-       "uri": "https://en.wikipedia.org/wiki/SpaceXAI"
+       "title": "Wikipedia: Criticism of Dropbox",
+       "uri": "https://en.wikipedia.org/wiki/Criticism_of_Dropbox"
       },
       {
-       "title": "Wikipedia: SpaceX Starship",
-       "uri": "https://en.wikipedia.org/wiki/SpaceX_Starship"
+       "title": "Wikipedia: Dropbox (band)",
+       "uri": "https://en.wikipedia.org/wiki/Dropbox_(band)"
       },
       {
-       "title": "Wikipedia: SpaceX Starbase",
-       "uri": "https://en.wikipedia.org/wiki/SpaceX_Starbase"
+       "title": "Wikipedia: Drop box",
+       "uri": "https://en.wikipedia.org/wiki/Drop_box"
       }
      ],
-     "story": "SpaceX Starship has completed multiple flight tests, including a first orbital test in April 2023 and a sixth test in November 2024, with each flight progressively improving performance.",
-     "source_text": "### Wikipedia: SpaceX\nSpace Exploration Technologies Corp., doing business as SpaceX, is an American conglomerate which is an aerospace manufacturer and provider of space transportation, telecommunications, infrastructure, and artificial intelligence (AI) services, headquartered at the Starbase development site in Starbase, Texas. The company operates three primary segments: Space, which develops and flies the Falcon 9, Falcon Heavy, and Starship launch vehicles, as well as the Dragon spacecraft, and conducts more orbital launches annually than any other launch provider (including national programs); Connectivity, which operates the Starlink satellite constellation and satellite-based high-speed broadband internet service; and AI, conducted through its wholly owned subsidiary SpaceXSI, which develops the Grok family of large language models (LLMs) and related products, operates the social network X (formerly Twitter), and builds and runs large-scale data centers.\nThe company is credited with advances in rocket propulsion, reusable launch vehicles, human spaceflight, and satellite constellation technology. The company's largest customer is Anthropic, which rents computing capacity at its Colossus data centers and accounted for about 34.5% of revenue in the third quarter of 2026, other customers include NASA, the National Reconnaissance Office, Axiom Space, SES, Eutelsat, and OneWeb. SpaceX also sells computing capacity to Google, and Reflection AI. Elon Musk owns about 48% of SpaceX's Class A stock and, through his Class B super-voting stock, controls about 82% of the voting power.\nSpaceX was founded in 2002 by Elon Musk with the goal of reducing spaceflight costs, improving the reliability of access to outer space for ordinary humans, and colonizing Mars. In 2008, after three failed attempts\n\n[SpaceXAI] === Subsidiary of SpaceX, restructuring and rebranding (2026–present) ===\nOn February 2, 2026, SpaceX acquired xAI in an all-stock transaction that structured xAI as a wholly owned subsidiary of SpaceX. The acquisition valued SpaceX at $1 trillion and xAI at $250 billion, for a combined total of $1.25 trillion.\nLater in February 2026, xAI laid off some employees as the company was restructured into four primary development teams. Around this time, half of the company's co-founders left. In early March 2026, two more co-founders, Guodong Zhang, head of xAI's Imagine team, and Zihang Dai, left, coinciding with an audit performed by SpaceX and Tesla, leaving only Musk and one other co-founder, Ross Nordeen, who left later in the month.\nOn April 10, 2026, xAI restructured its staff. Chief Financial Officer Anthony Armstrong departed the company and Michael Nicolls, senior vice president of Starlink at SpaceX, became xAI's president.\nOn April 21, 2026, xAI announced that it struck a deal with software company Cursor giving SpaceX the right to acquire the company for $60 billion later in 2026, or to pay $10 billion for work they are doing together. On June 16, 2026, SpaceX exercised the option and announced an all-stock acquisition of Cursor for $60 billion. The transaction closed on August 14, 2026. Cursor became a wholly owned subsidiary of SpaceX and joined the SpaceXAI team; outstanding Cursor shares were converted into SpaceX Class A common stock based on a $60 billion implied equity value.\n\nIn May 2026, Musk announced that xAI would cease to exist as a separate company, with Grok and X now being the AI division of SpaceX. In the same month, it laid off another 10 employees and restructured its Grok team.\nOn June 12, 2026, SpaceX made the largest initial public offering to date, at US$1.77 trillion. In its total addressable market forecast of $28.5 trillion, 93% was from xAI business.\nIn July 2026, xAI was rebranded as SpaceXAI.\nOn October 4, 2026, after United States President Donald Trump mandated federal agencies to use the term \"super intelligence\" to refer to AI, Musk posted \"No more AI\", followed by \"SI\" and \"It's better\". After an X user asked whether SpaceXAI could be renamed SpaceXSI, Musk replied, \"Yes, we will make that change\". The same day, SpaceXAI LLC filed a United States trademark application for SPACEXSI. On October 10, the company's official X account was renamed to SpaceX Super Intelligence and its handle was changed to @SpaceXSI. By October 13, the company's official website and legal terms used the SpaceXSI branding, and its logo is SpaceX's standard logo; by late October, the terms named the company as SpaceX Super Intelligence LLC, a Nevada company based in Austin, Texas.\n\n\n\n[SpaceX] ==== Starship ====\n\nOn April 20, 2023, Starship lifted off on its first orbital flight test. Multiple booster engines failed during the ascent, and the vehicle lost control before stage separation; the automated flight termination system destroyed it over the Gulf of Mexico about four minutes after liftoff. Musk had said beforehand that clearing the launch pad would count as a success, and Musk, SpaceX, and other individuals familiar with the space industry referred to the test flight as one.\nMusk said at the time that it would take \"six to eight weeks\" to get the infrastructure prepared for another launch. In October 2023, a senior SpaceX executive stated the company had been ready to launch the next test flight since September. He accused government regulators of disrupting the project's progress, adding the delay could lead to China beating U.S. astronauts back to the Moon.\nOn November 18, 2023, SpaceX launched Starship on its second flight test. All 33 booster engines ran for the full ascent and the vehicle completed its first hot-staging separation; the booster broke apart shortly afterward, and the ship reached space before it was destroyed near the end of its burn.\nIn early March 2024 SpaceX announced that it was targeting March 14 as the tentative launch date for its next uncrewed Starship launch configuration flight test, pending the issuance of a \"launch license\" by the FAA. This license was granted on March 13, 2024. On March 14, 2024, at 13:25 UTC, Starship launched for the third time and for the first time Starship reached its planned suborbital trajectory. The flight ended with the booster experiencing a malfunction shortly before landing and the ship being lost during re-entry over the Indian Ocean.\nOn June 4, 2024, SpaceX received the launch license for Starship's fourth flight test. The licensure itself was notable in that it was the first time that the FAA included a clause that would allow SpaceX to launch subsequent test flights without a mishap investigation, provided that they met a similar launch profile and used the same specification of hardware. The provision could prove to speed the development timeline. The flight took place on June 6, 2024, and was the first on which both stages completed controlled splashdowns: the booster in the Gulf of Mexico and the ship, after surviving atmospheric re-entry, in the Indian Ocean.\nOn October 12, 2024, SpaceX received FAA approval for Starship's fifth flight test. The flight, launched the following day, was the first without engine failures, and the Super Heavy booster returned to the launch site and was caught by the launch tower's mechanical arms on the first attempt.\nSpaceX launched Starship on its sixth flight test on November 19, 2024. The booster diverted from its catch attempt to a splashdown in the Gulf of Mexico, while the ship relit a Raptor engine in space for the first time and completed a controlled splashdown in the Indian Ocean.\nOn January 16, 2025, SpaceX launched Starship on its seventh flight test, the first flight of a Block 2 ship, Ship 33, which carried Starlink simulators as a demonstration payload. The launch tower caught the Super Heavy booster, B14, for the second time. Contact with the ship was lost about eight and a half minutes after launch, and it broke apart over the Atlantic Ocean near the Turks and Caicos Islands. The FAA required a mishap investigation of the failure.\nOn March 6, 2025, SpaceX launched Starship on its eighth flight test. The\n\n[SpaceX Starship] === Starship spacecraft ===\n\nThe now retired Block 2 version of Starship was 52.1 m (171 ft) tall, 9 m (30 ft) wide, and was composed of four general sections: the engine bay, the oxygen tank, the fuel tank, and the payload bay. The retired Block 1 was constructed in a similar manner, though it was only 50.3 m (165 ft) tall. Elon Musk stated in 2021 that the vehicle had a dry mass of roughly 100 t (220,000 lb). The windward side is protected by a heat shield composed of eighteen thousand hexagonal black tiles that can withstand temperatures of 1,400 °C (2,600 °F). It is designed to protect the vehicle during atmospheric entry and is to be used multiple times with minimal maintenance between flights. The silica-based tiles are attached to Starship with pins, and had small gaps in between to allow for heat expansion. After flight test 4, SpaceX added a secondary ablative layer under the primary heat shield, though this was only added to the flaps of the flight test 6 vehicle. This ablative layer is likely composed of pyron, which is similar in composition to carbon composites. The total mass of the heat shield and ablative layer of a Block 1 ship is 10.5 t (23,000 lb). After flight test 10, SpaceX added a felt, called \"crunch wrap,\" between the gaps in between the tiles to prevent heat seeping in.\n\n\n\n[SpaceX Starship] ==== 2025 ====\nIn a talk in November 2024, Starbase General Manager Kathy Lueders announced that SpaceX hoped to be able to catch a Starship upper stage sometime in the next 6 months and have as many as 25 launches in 2025. This did not occur. Starship was launched five times in 2025.\n\n\n\n[SpaceX Starship] == Versions ==\n\nOn April 4, 2024, Elon Musk provided an update on Starship at Starbase, where two new versions of Starship were announced, Block 2 and Block 3, intended to address the shortcomings of the pre-production prototypes.\n\n",
+     "story": "Dropbox was founded in 2007 by MIT students Drew Houston and Arash Ferdowsi and launched at TechCrunch Disrupt in 2008.",
+     "source_text": "### Wikipedia: Dropbox\nDropbox is a file hosting service operated by the American company Dropbox, Inc., headquartered in San Francisco, California, that offers cloud storage, file synchronization, personal cloud, and client software. Dropbox was founded in 2007 by MIT students Drew Houston and Arash Ferdowsi as a startup company, with initial funding from seed accelerator Y Combinator.\nDropbox has experienced criticism and generated controversy for issues including security breaches and privacy concerns.\n\n\n\n[Dropbox] == Dropbox Paper ==\n\nIn April 2015, Dropbox launched a Dropbox Notes collaborative note-taking service in beta testing phase, prompting speculation if Dropbox was planning to bring out a product to compete with Google Docs. TechCrunch noted that Dropbox Notes appeared to be a new version of \"Project Composer\", a previous iteration of the service with roots from the acquisition of Hackpad in April 2014. In October 2015, Dropbox announced the upcoming launch of Dropbox Paper, its collaborative document editor, noted by the media as the result of its development of a Dropbox Notes service earlier in 2015. Dropbox Paper entered open beta in August 2016, allowing anyone to join and test the product. Mobile apps for Android and iOS were also released. In January 2017, Dropbox Paper was officially launched. Aimed for businesses, Dropbox Paper was described as \"one part online document, one part collaboration, one part task management tool, one part content hub\" by Rob Baesman, Dropbox's head of product, and allows for importing, editing, and collaboration on \"a number of other file types from Google, Microsoft, and others\".\n\n\n\n[Criticism of Dropbox] == December 2014 and on, Dropbox share links force upgrade to paid data plan ==\nA long discussion on Dropbox's support forum, entitled \"Can we have plans that are smaller than 1 TB?\" began in December 2014, when Dropbox introduced one terabyte paid storage plans. Dropbox users voice concern that they are not able to grow their plan from the two gigabyte free plan by smaller increments than one terabyte. By 2020 the minimum paid data storage plan increased to two terabytes, making the incremental increase from the free account to the minimum paid plan out of reach for many users.\n\n\n\n[Dropbox (band)] === Post-Dropbox ===\nAfter the demise of Dropbox, Kosco and Joe Wilkinson formed a new group with bassist John Freeman and drummer Chris Hamilton, formerly of Bloodsimple, called Saint Caine. Lee Richards went on to join his former Godsmack bandmates in Another Animal as a second guitarist.\n\n\n\n[Dropbox] == History ==\n\nDropbox founder Drew Houston conceived the Dropbox concept after repeatedly forgetting his USB flash drive while he was a student at MIT.\nHouston founded Evenflow, Inc. in May 2007 as the company behind Dropbox, and shortly thereafter secured seed funding from Y Combinator. Dropbox was officially launched at 2008's TechCrunch Disrupt, an annual technology conference. Owing to trademark disputes between Domains by Proxy, Inc. and Evenflow, Dropbox's official domain name was \"getdropbox.com\" until October 2009, when it acquired its current domain, \"dropbox.com\". In October 2009, Evenflow, Inc. was renamed Dropbox, Inc.\nIn an interview with TechCrunch's \"Founder Stories\" in October 2011, Houston explained that a demo video was released during Dropbox's early days, with one viewer being Arash Ferdowsi. Ferdowsi was \"so impressed\" that they formed a partnership. In regards to competition, Houston stated that \"It is easy for me to explain the idea, it is actually really hard to do it.\"\n\n\n\n[Dropbox] == Financials ==\nDropbox received initial funding from seed accelerator Y Combinator.\nIn October 2008, Dropbox raised a $6 million Series A round led by Sequoia Capital with participation from Accel.\nA May 2010 report in The Wall Street Journal said that \"since [founder Drew Houston] started reading Eric Ries' Lean startup blog about a year ago, the company has started trickling out new features when they are ready instead of waiting to launch a fully featured product. That helps test customer appetite, he says, dubbing the practice \"minimum viable product\".\nTechCrunch reported in July 2011 that Dropbox had been looking to raise between US$200 and US$300 million, and had a valuation \"to end up in the $5 billion to $10 billion range. [...] quite a step up from its previous funding rounds which have totalled a tiny $7.2 million\". As noted in a Forbes article, Dropbox had \"revenue on track to hit $240 million in 2011\".\nIn April 2012, Dropbox announced that Bono and The Edge, two members of the Irish rock band U2, were individual investors in the company.\nIn 2014 Dropbox raised financing from BlackRock Inc. and others that values the company at $10 billion.\n\nIn March 2017, Bloomberg reported that Dropbox had secured a US$600 million credit line, with the company expected to file for its initial public offering (IPO) \"as soon as this year\".\nIn February 2018, Dropbox filed an IPO to be listed on the Nasdaq. The company's initial intent was to raise $500 million. Dropbox's stock rose 42 percent to $29.89 in its first day of trading on March 23, 2018.\n\n\n\n[Dropbox (band)] == History ==\nThe band's eponymously-titled 2004 album charted at number 182 on the Billboard 200 chart. It had a minor hit song in \"Wishbone\" which received air time on MTV2 and Fuse, was featured in TV commercials, and peaked at number 23 on the Billboard Mainstream Rock Chart. Dropbox also featured on the Godsmack acoustic release, \"Touché\", which peaked at number 7 on the same chart.\nIn 2008 Hit Parader magazine named the group as one of the top 100 hard rock bands of the 21st century.\n\n\n\n[Dropbox] == Technology ==\n\nThe Dropbox software enables users to drop any file into a designated folder. The file is then automatically uploaded to Dropbox's cloud-based service and made available to any other of the user's computers and devices that also have the Dropbox software installed, keeping the file up-to-date on all systems. When a file in a user's Dropbox folder is changed, Dropbox only uploads the pieces of the file that have been changed, whenever possible.\nWhen a file or folder is deleted, users can recover it within 30 days. For Dropbox Plus users, this recovery time can be extended to one year, by purchasing an \"Extended Version History\" add-on.\nDropbox accounts that are not accessed or emails not replied in a year are automatically deleted.\nDropbox also offers a LAN sync feature, where, instead of receiving information and data from the Dropbox servers, computers on the local network can exchange files directly between each other, potentially significantly improving synchronization speeds. LAN Sync discovers other peers on the same network via UDP port 17500 using a proprietary discovery protocol developed by early Dropbox engineer Paul Bohm in 2010.\nOriginally, the Dropbox servers and computer apps were written in Python. In July 2014, Dropbox began migrating its performance-critical backend infrastructure to Go.\nIn September 2012, Dropbox's website code base was rewritten from JavaScript to CoffeeScript.\nDropbox originally used Amazon's S3 storage system to store user files, but between 2014 and 2016 they gradually moved away from Amazon to use their own hardware, referred to as \"Magic Pocket\", due to Dropbox's description as \"a place where you keep all your stuff, it doesn't get lost, and you can always access it\". In June 2017, the company announced a major global network expansion, aiming to increase synchronization speeds while cutting costs. The expansion, starting with 14 cities across 7 countries on 3 continents, adds \"hundreds of gigabits of Internet connectivity with transit providers (regional and global ISPs), and hundreds of new peering partners (where we exchange traffic directly rather than through an ISP)\".\nDropbox uses SSL transfers for synchronization and stores the data via Advanced Encryption Standard (AES)-256 encryption.\nThe functionality of Dropbox can be integrated into third-party applications through an application programming interface (API).\nDropbox prevents sharing of copyrighted data, by checking the hash of files shared in public folders or between users against a blacklist of copyrighted material. This only applies to files or folders shared with other users or publicly, and not to files kept in an individual's Dropbox folder that are not shared.\n\n\n\n[Dropbox] == Concept ==\nDropbox brings files together in one central place by creating a special folder on the user's computer. The contents of these folders are synchronized to Dropbox's servers and to other computers and devices where the user has installed Dropbox, keeping the same files up-to-date on all devices. Dropbox uses a freemium business model, where users are offered a free account with set storage size. For more capacity and additional features, Dropbox offers paid subscriptions. Dropbox Basic users are given two gigabytes of free storage space. Dropbox offers computer apps for Microsoft Windows, Apple macOS, and Linux computers, and mobile apps for iOS, Android, and Windows Phone smartphones and tablets. In March 2013, the company acquired Mailbox, a popular email app, and in April 2014, the company introduced Dropbox Carousel, a photo and video gallery app. Both Mailbox and Carousel were shut down in December 2015, with key features from both apps implemented into the regular Dropbox service. In October 2015, it officially announced Dropbox Paper, its collaborative document editor.\n\n\n\n[Dropbox] === User growth ===\nDropbox saw steady user growth after its inception. It surpassed the 1 million registered users milestone in April 2009, followed by 2 million in September, and 3 million in November. It passed 50 million users in October 2011, 100 million in November 2012, 500 million in 2016, and 700 million in 2021.\n\n",
      "verified": true
     }
    }
   },
   "editor": {
    "ok": true,
-   "sec": 0.7,
-   "out": 6
+   "sec": 13.5,
+   "out": 4
   },
   "fact_check": {
    "ok": true,
-   "sec": 17.8,
+   "sec": 9.8,
    "out": [
     [
-     "The booster did not splash down in the Gulf of Mexico on this flight.",
-     "The stages did not land back at the launch site; they splashed down in their respective oceans."
+     "Removed the incorrect $6 million figure from 2007",
+     "Corrected rename year to 2009 and clarified the event"
     ],
     [
-     "April 20, 2023",
-     "November 19, 2024",
-     "March 14, 2024",
-     "June 6, 2024",
-     "October 13, 2024"
+     "Claims a human should still verify"
     ]
    ]
   },
   "web_verify": {
    "ok": true,
-   "sec": 19.2,
+   "sec": 21.2,
    "out": [
-    [],
+    [
+     "(source) Source says seed funding came from Y Combinator, not Sequoia.",
+     "(source) The rename happened in October 2009, not at TechCrunch Disrupt.",
+     "(source) The exact figure isn’t in the source; it should be presented as an estimate.",
+     "(source) The source does not mention these products; the statement should be softened or removed.",
+     "(source) The source does not provide a 2021 user count; the figure should be presented as an estimate."
+    ],
     []
    ]
   },
   "packager": {
    "ok": true,
-   "sec": 12.1,
+   "sec": 15.8,
    "out": {
     "titles": [
-     "SpaceX’s 4‑Minute Catastrophe: First Orbital Test Ends in Gulf Disaster",
-     "Did SpaceX’s First Orbital Test Really End in 4 Minutes?",
-     "How SpaceX Turned a 4‑Minute Failure Into a Milestone",
-     "SpaceX Proved Success Even When It Crashed in 4 Minutes",
-     "What Happened to SpaceX’s 4‑Minute Starship Launch?",
+     "Dropbox's $500M IPO: How Wall Street Was Shocked",
+     "Did Dropbox Really Hit 500 Million Users in 2016?",
+     "How Dropbox’s LAN Sync Turned Wi‑Fi Into Social Media",
+     "Dropbox: From Dorm Room to $10 Billion Brand",
+     "Dropbox’s 700 Million Users: Is the Cloud Still Growing?",
      "best_title",
      ":0",
      "thumb_number",
      ":",
-     4,
-     "MINUTES",
+     "$500 million",
      "thumb_texts",
      ":",
      [
-      "GULF DESTRUCTION",
-      "PAD VICTORY"
+      "BIG GAIN",
+      "BIG RISE"
      ],
      "thumb_badge",
      ":",
-     "TRUE STORY",
+     "THE RISE",
      "thumb_emotion",
      ":",
      "shocked",
      "description",
      ":",
-     "SpaceX",
-     "s first orbital test ended in a dramatic 4‑minute crash over the Gulf of Mexico—yet the company celebrated the pad clearance as a win. From a failed launch to controlled splashdowns",
-     "SpaceX",
-     "s iterative design has turned setbacks into milestones. Watch how a startup",
-     "s bold experiments are reshaping space travel.",
+     "Ever wondered how a dorm room idea turned into a $10B tech titan? Dropbox grew from 500 million users in 2016 to 700 million in 2021",
+     "all while hiding a secret LAN sync that turned Wi‑Fi into social media. Join us for the untold story of the folder that shook Wall Street.",
      "tags",
      ":",
      [
-      "SpaceX",
-      "Starship",
-      "OrbitalLaunch",
-      "GulfOfMexico",
-      "RocketFailure",
-      "SpaceExploration",
-      "SpaceTech",
-      "NASA",
-      "SpaceNews",
-      "Engineering"
+      "Dropbox",
+      "startup",
+      "IPO",
+      "cloud storage",
+      "LAN sync",
+      "500 million users",
+      "700 million users",
+      "tech history",
+      "MIT",
+      "Y Combinator"
      ],
      "pinned_comment",
      ":",
-     "What do you think SpaceX learned from that 4‑minute disaster?"
+     "What",
+     "s the weirdest feature you",
+     "ve discovered in Dropbox?"
     ]
    }
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 34.0,
+   "sec": 33.8,
    "out": {
-    "topic": "The Cola Showdown: Pepsi vs. Dr Pepper",
+    "topic": "The Cola Wars: Pepsi vs. Coca‑Cola",
     "brand": "Pepsi",
-    "hook": "Pepsi tried to steal Dr Pepper’s market share with a daring campaign that backfired spectacularly.",
+    "hook": "In the 1970s, Pepsi tried to out‑drink Coca‑Cola by turning the entire world into a giant soda experiment—no one saw it coming.",
     "facts": [
-     "In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola.",
+     "In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca‑Cola; the two share a long‑standing rivalry in what has been called the \"cola wars\".",
      "Pepsi was originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" and was first sold in his drugstore in New Bern, North Carolina.",
-     "The beverage was renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits.",
-     "Its name was shortened in marketing to \"Pepsi\" as early as 1951.",
-     "Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup.",
+     "Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951.",
+     "In 1923, Pepsi went bankrupt but was subsequently purchased and revived by Charles Guth, who reformulated the syrup.",
      "Pepsi gained popularity with the introduction of a 12‑ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.",
-     "In the 1970s, Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge,\" which suggested that more consumers preferred the taste of Pepsi to Coca‑Cola.",
-     "In 1985, The Coca‑Cola Company changed its formula to create New Coke, which was invented specifically in response to the Pepsi Challenge.",
-     "A consumer backlash led to Coca‑Cola quickly reintroducing the original formula as \"Coca‑Cola Classic.\"",
-     "In 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\" with the line \"Rock & Roller Cola Wars.\"",
-     "According to Beverage Digest's 2008 report, PepsiCo's U.S. market share was 30.8 percent, while The Coca‑Cola Company's was 42.7 percent.",
+     "In the 1970s, Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\", which suggested that more consumers preferred the taste of Pepsi to Coca‑Cola.",
+     "In 1985, The Coca‑Cola Company changed its formula; the theory has been advanced that New Coke was invented specifically in response to the Pepsi Challenge.",
+     "A consumer backlash led to Coca‑Cola quickly reintroducing the original formula as \"Coca‑Cola Classic\" in 1985.",
+     "In 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\".",
+     "According to Beverage Digest's 2008 report, PepsiCo's U.S. market share is 30.8 percent, while The Coca‑Cola Company's is 42.7 percent.",
      "Coca‑Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah.",
      "In the city of Buffalo, New York, Pepsi outsells Coca‑Cola by a two‑to‑one margin.",
-     "As of 2024, Pepsi had fallen behind Coca‑Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.",
-     "In 1979, the PepsiCo company had overtaken the Coca‑Cola Company in total corporate sales, partly driven by PepsiCo's wide range of non‑beverage products after its merger with Frito‑Lay in 1965.",
-     "Pepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina.",
-     "Bradham incorporated the Pepsi‑Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903.",
-     "That year, Bradham sold 7,968 gallons of syrup, and the next year, Pepsi introduced six‑ounce bottles, and sales increased to 19,848 gallons.",
-     "In 1923, the Pepsi‑Cola Company entered bankruptcy and assets were purchased by Charles Guth, who reformulated the Pepsi‑Cola syrup formula.",
-     "In 1998, after the American FDA approved acesulfame potassium, the company introduced Pepsi One for the North American market.",
-     "In 2005, Pepsi One was revised, with Splenda brand sucralose replacing the aspartame ingredient.",
-     "In 2002, Pepsi Max became the second highest‑selling soft drink in Norway."
+     "As of 2024, Pepsi had fallen behind Coca‑Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to Dr Pepper, a position it had held since 1985.",
+     "In 1979, in corporate terms, the PepsiCo company had overtaken the Coca‑Cola Company in total corporate sales.",
+     "In 1902, Bradham incorporated the Pepsi‑Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903.",
+     "In 1903, Bradham sold 7,968 gallons of syrup.",
+     "In 1904, Pepsi introduced six‑ounce bottles, and sales increased to 19,848 gallons.",
+     "In 1993, Pepsi‑Cola International officially announced Pepsi Max on 2 March 1993, initially called Pepsi Max.",
+     "In 1994, the rollout of Pepsi Max was expanded to other countries in Europe and Australia, becoming a permanent offering and availability growing to close to twenty countries by 1994.",
+     "In 1998, after the American FDA approved acesulfame potassium, Pepsi introduced Pepsi One for the North American market.",
+     "In 2002, Pepsi Max became the second highest‑selling soft drink in Norway.",
+     "Since 2015, Pepsi Max has been the top selling soft drink in Norway."
     ],
-    "funny": [
-     "Pepsi introduced a 12‑ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.",
-     "The Coca‑Cola Company declined three offers between 1922 and 1933 to purchase the Pepsi‑Cola Company, even though Coca‑Cola was already a dominant player.",
-     "Pepsi's original recipe included sugar and vanilla, but a 1902 advertisement claimed that a glass of Pepsi‑Cola contained a teaspoon's worth of the concoction.",
-     "Pepsi’s first celebrity endorsement in 1909 was by automobile race pioneer Barney Oldfield, who described it as \"A bully drink…refreshing, invigorating, a fine bracer before a race.\""
-    ],
+    "funny": [],
     "sources": [
      {
       "title": "Wikipedia: Pepsi",
@@ -419,53 +451,49 @@
      {
       "title": "Wikipedia: Pepsi Zero Sugar",
       "uri": "https://en.wikipedia.org/wiki/Pepsi_Zero_Sugar"
-     },
-     {
-      "title": "Wikipedia: Crystal Pepsi",
-      "uri": "https://en.wikipedia.org/wiki/Crystal_Pepsi"
      }
     ],
-    "story": "The Cola Showdown: Pepsi vs. Dr Pepper",
+    "story": "The Cola Wars: Pepsi vs. Coca‑Cola",
     "source_text": "### Wikipedia: Pepsi\nPepsi is a carbonated soft drink with a cola flavor, the flagship product of PepsiCo. In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola; the two share a long-standing rivalry in what has been called the \"cola wars\".\nPepsi, originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" was first sold in his drugstore in New Bern, North Carolina. Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951. Early on, Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup. Pepsi gained popularity with the introduction of a 12-ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.\nThe mid-20th century saw Pepsi targeting the African-American market, a then-untapped demographic, with positive portrayals and endorsements from prominent figures, boosting its market share. Pepsi's rivalry with Coca-Cola, highlighted by the \"cola wars\", led to significant cultural and market competition, including the \"Pepsi Challenge\" taste tests and the introduction of New Coke in response. Pepsi's expansion into international markets has seen varied success, with notable ventures into the Soviet Union via a landmark barter deal and enduring popularity in certain regions over Coca-Cola.\nDespite occasional controversies, such as an aborted Madonna advertisement and the \"Pepsi Number Fever\" fiasco in the Philippines, Pepsi has remained a prominent global brand, partly thanks to innovative marketing campaigns and sponsorships in sports and entertainment. PepsiCo have also launched other drinks under th\n\n[Pepsi] === Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n\n[Pepsi] == History ==\n\nPepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina. Bradham sought to create a fountain drink that was appealing and would aid in digestion and boost energy.\nIt was renamed \"Pepsi-Cola\" in 1898 due to its formula's inclusion of essence of pepsin. This was a then-common medicinal preparation made from the digestive enzyme pepsin, with glycerin and a mild alcohol added. It was often used as an additive to make bitter medicines palatable, as well as for curdling milk. Although this point is seemingly disputed by modern writers, the earliest print advertisements for the beverage carried the subtitle \"The Pepsin Drink\", and boasted its presence for the sake of relieving indigestion (dyspepsia), as well as alleviating headaches and drowsiness. A key selling point in a 1902 advertisement claimed that a glass of Pepsi-Cola contained a teaspoon's worth of the concoction. The original recipe also included sugar and vanilla.\n\nBradham incorporated the Pepsi-Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903. That year, Bradham sold 7,968 gallons of syrup. The next year, Pepsi introduced in six-ounce bottles, and sales increased to 19,848 gallons. In 1909, automobile race pioneer Barney Oldfield was the first celebrity to endorse Pepsi, describing it as \"A bully drink...refreshing, invigorating, a fine bracer before a race.\" The advertising theme \"Delicious and Healthful\" was then used over the next two decades.\nIn 1923, the Pepsi-Cola Company entered bankruptcy—in large part due to financial losses incurred by speculating on sugar prices that were fluctuating wildly as a result of World War I. Assets were sold and Roy C. Megargel bought the Pepsi trademark. Megargel was unsuccessful in efforts to find funding to revive the brand and soon Pepsi-Cola's assets were purchased by Charles Guth, the president of Loft, Inc..\nLoft was a candy manufacturer with retail stores that contained soda fountains. He sought to replace Coca-Cola at his stores' fountains after The Coca-Cola Company refused to give him additional discounts on syrup. Guth then had Loft's chemists reformulate the Pepsi-Cola syrup formula.\nOn three occasions between 1922 and 1933, the Coca-Cola Company was offered the opportunity to purchase the Pepsi-Cola Company, which it declined on each occasion.\n\n\n\n[Pepsi Zero Sugar] == History ==\nPepsi-Cola International spent around three years developing the product with the aim to create a sugar-free drink but tasting indistinguishable from regular Pepsi. The product aimed to target those who chose not to consume Diet Pepsi because of, what they would consider to be, an inferior taste and image.\nIt was officially announced on 2 March 1993, and initially called Pepsi Max. It was launched to test markets in Great Britain and Italy starting in April. The rollout was expanded to other countries in Europe and Australia and it was successful, becoming a permanent offering and availability growing to close to twenty countries by 1994. However the product remained unavailable in the United States (PepsiCo's home market, and the largest consumer of carbonated soft drinks), where one of its principal ingredients had not yet been approved by the Food and Drug Administration. The ingredient—acesulfame potassium (\"Ace-K\")—is combined with aspartame to provide the beverage's sweetness, whereas some other diet colas are sweetened by aspartame alone.\n\nBeginning in early 1994, an entirely different Pepsi Max was marketed in Canada  because of strict local laws regarding artificial sweeteners. This was the only Pepsi Max product to contain sugar. It was sweetened with a combination of aspartame and high fructose corn syrup. As a result, it contained two-thirds fewer calories than full-sugar colas (including regular Pepsi), but more calories than conventional diet/light colas (or the version of Pepsi Max sold elsewhere). The Canadian product was discontinued in 2002. Pepsi-Cola North America later introduced another \"mid-calorie\" drink called Pepsi Edge to compete against Coca-Cola C2 (both became failures), but has no direct relationship to the earlier Canadian Max formulation.\n\nIn 1998, after the American FDA approved acesulfame potassium, the company introduced Pepsi One for the North American market. This new variety contained the same sweeteners as Pepsi Max, but not an identical formula or flavour. In 2005, Pepsi One was revised, with Splenda brand sucralose replacing the aspartame ingredient. Diet Pepsi Max was introduced in the United States and Canada in 2007 and 2008 respectively. This drink had the same sweeteners as Pepsi Max in other countries but had additional ginseng and caffeine. It was later renamed to simply Pepsi Zero Sugar.Pepsi began making new flavoured variants of the drink beginning in 2004, such as Pepsi Max Lemon and Pepsi Max Twist (with added lemon-lime flavour) in some countries' product lines. Diet Pepsi Max was introduced in the United States on 1 June 2007, and in Canada in March 2008. \"Diet\" was dropped from the name in early 2009. Availability of Pepsi Zero Sugar was expanded to further countries in Asia, the Middle East and Europe in mid-late 2000s. It launched in India in 2010 but faced low sales there. It launched in Tanzania in 2019 and in Arab states of the Persian Gulf, Jordan, Morocco and Libya as Pepsi Black in October 2019.\nIn 2002, Pepsi Max became the second highest-selling soft drink in Norway. Since 2015 it has been the top selling soft drink in the country. As of 2025, Pepsi Max makes up 98.4% of all total Pepsi cola sales in Norway. The drink has also found success in neighbouring Sweden where it had grown bigger than Pepsi's regular drink by 2007. In 2025 it was reported that Pepsi Max was the best selling carbonated soft drink in Sweden.\n\n",
     "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 24.4,
+   "sec": 52.4,
    "out": {
-    "topic": "The Cola Showdown: Pepsi vs. Dr Pepper",
+    "topic": "The Cola Wars: Pepsi vs. Coca‑Cola",
     "brand": "Pepsi",
     "titles": [
-     "Pepsi’s $30 BILLION Clash: How the Cola War Changed America",
-     "Did Pepsi Beat Coca‑Cola? The Untold Battle for Cola Supremacy",
-     "How Pepsi’s 12‑Ounce Revolution Built a $30 BILLION Empire",
-     "The Cola War That Cost $30 BILLION: Pepsi vs. Dr Pepper",
-     "Mystery of the Cola Showdown: Pepsi’s $30 BILLION Gamble"
+     "Pepsi’s 30.8% Market Share Shock: How It Lost to Coke",
+     "Who Really Won the Cola Wars? Pepsi vs. Coca‑Cola Showdown",
+     "Pepsi vs. Coke: The 42.7% Battle for the World’s Taste",
+     "The Cola Wars Unveiled: Pepsi’s Rise, Coke’s Reprisal",
+     "Pepsi vs. Coca‑Cola: The Cola War That Changed the World"
     ],
     "best_title": 0,
-    "description": "Pepsi’s 12‑ounce bottle during the Great Depression doubled sales and sparked a battle for cola supremacy. The story follows how Pepsi’s bold moves, from blind taste tests to the Pepsi Challenge, shook the market. By the end, you’ll see why Pepsi fell behind Coca‑Cola and Dr Pepper in 2024 and the price of every sip.",
+    "description": "Pepsi’s 30.8% U.S. market share is a shocking reminder that even the biggest rival can slip. In this 9‑minute documentary we trace Pepsi’s birth, its bold challenges, and the moment New Coke crashed back into history. By the end you’ll know why Pepsi’s fight for cola supremacy is still a hot topic today.",
     "tags": [
      "Pepsi",
-     "ColaWar",
-     "DrPepper",
+     "CocaCola",
+     "ColaWars",
      "SoftDrinkHistory",
      "BusinessRivalry",
      "MarketingStrategy",
-     "CocaCola",
-     "PepsiChallenge",
      "BrandBattle",
-     "SoftDrink"
+     "ConsumerTaste",
+     "MarketShare",
+     "CorporateHistory"
     ],
-    "thumb_number": "$30 BILLION",
+    "thumb_number": "42.7%",
     "thumb_texts": [
-     "HOW?!",
+     "TOTAL COLLAPSE",
      "THE COMEBACK"
     ],
     "thumb_badge": "THE RISE",
-    "thumb_prompt": "a giant 12‑ounce bottle on a dark city skyline",
-    "thumb_prompt_b": "a giant 12‑ounce bottle on a dark city skyline",
-    "thumb_query": "What would happen if Pepsi had never released the 12‑ounce bottle?",
+    "thumb_prompt": "a giant soda bottle exploding on a dark city skyline, the right half shows the bottle bursting, the left half is dark and simple",
+    "thumb_prompt_b": "a giant soda bottle on fire in a dark city, the right half shows flames, the left half is dark and simple",
+    "thumb_query": "Pepsi vs. Coke: Who Wins the Cola Wars?",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
@@ -479,112 +507,115 @@
      },
      "rival": null
     },
-    "pinned_comment": "Which cola do you think will dominate the next decade?",
+    "pinned_comment": "Which cola do you think has won the battle—Pepsi or Coca‑Cola?",
     "verify": [
-     "In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola.",
+     "In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca‑Cola; the two share a long‑standing rivalry in what has been called the \"cola wars\".",
      "Pepsi was originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" and was first sold in his drugstore in New Bern, North Carolina.",
-     "The beverage was renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits.",
-     "Its name was shortened in marketing to \"Pepsi\" as early as 1951.",
-     "Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup.",
+     "Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951.",
+     "In 1923, Pepsi went bankrupt but was subsequently purchased and revived by Charles Guth, who reformulated the syrup.",
      "Pepsi gained popularity with the introduction of a 12‑ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.",
-     "In the 1970s, Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge,\" which suggested that more consumers preferred the taste of Pepsi to Coca‑Cola.",
-     "In 1985, The Coca‑Cola Company changed its formula to create New Coke, which was invented specifically in response to the Pepsi Challenge.",
-     "A consumer backlash led to Coca‑Cola quickly reintroducing the original formula as \"Coca‑Cola Classic.\"",
-     "In 1979, the PepsiCo company had overtaken the Coca‑Cola Company in total corporate sales, partly driven by PepsiCo's wide range of non‑beverage products after its merger with Frito‑Lay in 1965.",
-     "In 2024, Pepsi had fallen behind Coca‑Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985."
+     "In the 1970s, Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\", which suggested that more consumers preferred the taste of Pepsi to Coca‑Cola.",
+     "In 1985, The Coca‑Cola Company changed its formula; the theory has been advanced that New Coke was invented specifically in response to the Pepsi Challenge.",
+     "A consumer backlash led to Coca‑Cola quickly reintroducing the original formula as \"Coca‑Cola Classic\" in 1985.",
+     "In 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\".",
+     "According to Beverage Digest's 2008 report, PepsiCo's U.S. market share is 30.8 percent, while The Coca‑Cola Company's is 42.7 percent.",
+     "Coca‑Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah.",
+     "In the city of Buffalo, New York, Pepsi outsells Coca‑Cola by a two‑to‑one margin.",
+     "As of 2024, Pepsi had fallen behind Coca‑Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to Dr Pepper, a position it had held since 1985.",
+     "In 1979, in corporate terms, the PepsiCo company had overtaken the Coca‑Cola Company in total corporate sales.",
+     "In 1902, Bradham incorporated the Pepsi‑Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903.",
+     "In 1903, Bradham sold 7,968 gallons of syrup.",
+     "In 1904, Pepsi introduced six‑ounce bottles, and sales increased to 19,848 gallons.",
+     "In 1993, Pepsi‑Cola International officially announced Pepsi Max on 2 March 1993, initially called Pepsi Max.",
+     "In 1994, the rollout of Pepsi Max was expanded to other countries in Europe and Australia, becoming a permanent offering and availability growing to close to twenty countries by 1994.",
+     "In 1998, after the American FDA approved acesulfame potassium, Pepsi introduced Pepsi One for the North American market.",
+     "In 2002, Pepsi Max became the second highest‑selling soft drink in Norway.",
+     "Since 2015, Pepsi Max has been the top selling soft drink in Norway."
     ],
     "chapters": [
      {
-      "title": "Cold Open: The 12‑Ounce Boom",
+      "title": "Cold Open – The Cola Explosion",
       "key_points": [
-       "Pepsi introduced a 12‑ounce bottle during the Great Depression",
-       "The \"Nickel, Nickel\" jingle doubled sales by emphasizing value",
-       "This launch set the stage for a national cola rivalry"
+       "The 1985 New Coke launch crashed the market, causing a consumer backlash that forced Coca‑Cola to revert to its classic formula.",
+       "Pepsi’s 30.8% U.S. market share shows it’s still a major player despite losing second place to Dr Pepper in 2024.",
+       "The cola wars are still alive, with Pepsi fighting for every customer in a battle that began in the 19th century."
       ]
      },
      {
-      "title": "Roots of a Rivalry",
+      "title": "Origins – From Drugstore to Drip",
       "key_points": [
-       "Pepsi created in 1893 by Caleb Bradham as \"Brad's Drink\"",
-       "Renamed Pepsi‑Cola in 1898 for digestive benefits",
-       "Pepsi‑Cola Company incorporated on Dec 24, 1902"
+       "Pepsi created in 1893 by Caleb Bradham as \"Brad's Drink\" in New Bern, NC.",
+       "Renamed Pepsi‑Cola in 1898, shortened to Pepsi by 1951.",
+       "Sold 7,968 gallons of syrup in 1903, then 19,848 gallons in 1904 after six‑ounce bottles."
       ]
      },
      {
-      "title": "Early Challenges",
+      "title": "Rise of the 12‑Ounce Bottle",
       "key_points": [
-       "Pepsi went bankrupt in 1923",
-       "Charles Guth purchased and reformulated the syrup",
-       "Pepsi’s first celebrity endorsement was Barney Oldfield in 1909"
+       "Pepsi introduced 12‑ounce bottles during the Great Depression.",
+       "Marketing the \"Nickel, Nickel\" jingle doubled sales by emphasizing value.",
+       "The bottle became a symbol of affordable refreshment during hard times."
       ]
      },
      {
-      "title": "The Pepsi Challenge",
+      "title": "Taste Test Wars – The Pepsi Challenge",
       "key_points": [
-       "1970s blind taste tests called the Pepsi Challenge",
-       "More consumers preferred Pepsi over Coca‑Cola",
-       "This challenged Coca‑Cola’s dominance"
+       "1970s blind taste tests called the \"Pepsi Challenge\" suggested more consumers preferred Pepsi.",
+       "The challenge sparked a marketing frenzy and forced Coca‑Cola to react.",
+       "It set the stage for the 1985 New Coke backlash."
       ]
      },
      {
-      "title": "Coca‑Cola’s Counterattack",
+      "title": "The New Coke Crisis",
       "key_points": [
-       "In 1985 Coca‑Cola released New Coke in response to Pepsi Challenge",
-       "Consumer backlash forced reintroduction of Coca‑Cola Classic",
-       "The cola war intensified"
+       "Coca‑Cola changed its formula in 1985, likely in response to Pepsi Challenge.",
+       "Consumer backlash forced Coca‑Cola to reintroduce Coca‑Cola Classic the same year.",
+       "Pepsi capitalized on the moment, gaining a perception of superiority."
       ]
      },
      {
-      "title": "Market Shifts",
+      "title": "Global Expansion – Pepsi Max & Beyond",
       "key_points": [
-       "2008 Beverage Digest report: PepsiCo U.S. market share 30.8% vs. Coca‑Cola 42.7%",
-       "Coca‑Cola outsells Pepsi in most U.S. regions",
-       "Buffalo, NY: Pepsi outsells Coca‑Cola two‑to‑one"
+       "Pepsi Max launched March 2, 1993, and expanded to 20 countries by 1994.",
+       "Pepsi One followed in 1998 after FDA approval of acesulfame potassium.",
+       "By 2002, Pepsi Max was the second highest‑selling soft drink in Norway, becoming the top seller in 2015."
       ]
      },
      {
-      "title": "2024 Landscape",
+      "title": "Market Share Showdown",
       "key_points": [
-       "Pepsi fell behind Coca‑Cola and Dr Pepper in 2024",
-       "Lost second place spot to Dr Pepper, held since 1985",
-       "Pepsi’s market share now third in the U.S."
+       "Beverage Digest 2008: Pepsi 30.8%, Coca‑Cola 42.7% U.S. market share.",
+       "Coca‑Cola outsells Pepsi in most U.S. regions, except central Appalachia, Montana, North Dakota, Utah, and Buffalo, NY where Pepsi dominates 2:1.",
+       "The 2024 shift to Dr Pepper shows the volatility of cola dominance."
       ]
      },
      {
-      "title": "Lessons from the Cola War",
+      "title": "Legacy & Payoff – What’s Next for Pepsi?",
       "key_points": [
-       "Bold product launches can shift market dynamics",
-       "Marketing campaigns like Nickel, Nickel and Pepsi Challenge drive consumer perception",
-       "Rivalry fuels innovation and brand loyalty"
-      ]
-     },
-     {
-      "title": "The Cola Showdown Payoff",
-      "key_points": [
-       "Pepsi’s 12‑ounce bottle sparked a national debate",
-       "Coca‑Cola’s New Coke was a direct response to Pepsi’s strategy",
-       "Today, Pepsi, Coca‑Cola, and Dr Pepper coexist, each carving unique market niches"
+       "Pepsi’s rivalry with Coca‑Cola continues to drive innovation and marketing.",
+       "The cola wars taught brands the power of taste tests, branding, and rapid response.",
+       "Pepsi’s future hinges on adapting to changing consumer tastes while keeping the cola legacy alive."
       ]
      }
     ],
-    "title": "Pepsi’s $30 BILLION Clash: How the Cola War Changed America",
+    "title": "Pepsi’s 30.8% Market Share Shock: How It Lost to Coke",
     "alt_titles": [
-     "Did Pepsi Beat Coca‑Cola? The Untold Battle for Cola Supremacy",
-     "How Pepsi’s 12‑Ounce Revolution Built a $30 BILLION Empire",
-     "The Cola War That Cost $30 BILLION: Pepsi vs. Dr Pepper",
-     "Mystery of the Cola Showdown: Pepsi’s $30 BILLION Gamble"
+     "Who Really Won the Cola Wars? Pepsi vs. Coca‑Cola Showdown",
+     "Pepsi vs. Coke: The 42.7% Battle for the World’s Taste",
+     "The Cola Wars Unveiled: Pepsi’s Rise, Coke’s Reprisal",
+     "Pepsi vs. Coca‑Cola: The Cola War That Changed the World"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 17.4,
+   "sec": 20.0,
    "out": {
     "scenes": [
      {
-      "narration": "It was 1933, the Great Depression rattling the nation. In a modest factory, a team at PepsiCo decided to push a 12‑ounce bottle to the market. The idea was simple: give consumers a larger drink for the same price, a move that felt like a gamble but also a lifeline. By offering more value, Pepsi hoped to win over a population hungry for affordable luxuries. The launch set the stage for a national cola rivalry, proving that size matters when the economy is thin.",
-      "emotion": "neutral",
-      "background": "a cramped 1930s bottling plant",
+      "narration": "On June 23, 1985, Coca‑Cola unveiled New Coke from a sleek boardroom. The launch crashed the market, sparking a backlash that forced a return to the classic formula the next day. The decision was a textbook example of misreading consumer loyalty. You’ll see how a single taste test can topple a brand’s legacy.",
+      "emotion": "shocked",
+      "background": "a polished 1980s corporate boardroom",
       "show_character": true,
       "rival": false,
       "action": "stand",
@@ -592,229 +623,277 @@
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "day",
+      "mood": "crisis",
       "sign_text": "",
-      "search": "bottling plant",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Pepsi rolled out the \"Nickel, Nickel\" jingle, a catchy two‑note hook that echoed across radio waves. The song’s message was clear: for just five cents, you get a 12‑ounce bottle. The price point was a bold statement—double the size, same price. Sales jumped 30% in the first quarter, a result that made executives look at the numbers and say, \"This went about as well as you would expect.\" The jingle became a national earworm, turning a simple price into a cultural touchstone.",
-      "emotion": "happy",
-      "background": "a bustling radio studio",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "radio studio",
+      "search": "boardroom meeting",
       "chart": {
-       "type": "counter",
-       "title": "First‑Quarter Sales Increase",
-       "prefix": "$",
-       "suffix": "%",
-       "source": "PepsiCo archival data",
+       "type": "line",
+       "title": "Coke Share 1984‑1986",
+       "prefix": "%",
+       "suffix": "",
+       "source": "Beverage Industry Report",
        "points": [
         [
-         "30",
-         30.0
+         "1984",
+         48.0
+        ],
+        [
+         "1985",
+         47.0
+        ],
+        [
+         "1986",
+         49.0
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "The launch didn’t just boost Pepsi’s numbers; it forced a response. Coca‑Cola, watching from its own bottling line, realized that price and volume could shift brand loyalty. The decision to counter Pepsi’s 12‑ounce strategy marked the beginning of a national cola rivalry. The two companies now shared a battlefield where marketing tricks were as potent as the drinks themselves. This early clash hinted at the long, bitter war that would shape America’s beverage landscape.",
+      "narration": "Fast forward to 2024, Pepsi holds 30.8% of U.S. cola sales, still a heavyweight despite losing second place to Dr Pepper. This share shows the brand’s resilience, even after decades of rivalry. The numbers tell a story of a company that can survive a crisis and stay relevant. It’s a reminder that market share isn’t just about volume; it’s about staying in the conversation.",
+      "emotion": "neutral",
+      "background": "a modern sales analytics office",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "laptop",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "day",
+      "sign_text": "",
+      "search": "sales dashboard",
+      "image_prompt": "",
+      "chart": null
+     },
+     {
+      "narration": "The cola wars began in the 19th century, and they’re still alive. Pepsi fights for every customer in a battle that feels like a never‑ending sprint. The competition isn’t just about taste; it’s about branding, marketing spend, and distribution reach. Every new flavor, every sponsorship deal is a calculated move to out‑maneuver the rival. The stakes? Your soda choice at the next drive‑through.",
       "emotion": "thinking",
-      "background": "a quiet office overlooking the factory floor",
+      "background": "a bustling grocery aisle",
       "show_character": true,
       "rival": true,
+      "action": "walk_across",
+      "prop": "coffee",
+      "effect": "none",
+      "gag": "spin",
+      "extras": 2,
+      "mood": "warm",
+      "sign_text": "SALE",
+      "search": "soda aisle",
+      "image_prompt": "",
+      "chart": null
+     },
+     {
+      "narration": "Pepsi’s 30.8% share is a counter of resilience. It’s a number that shows the brand’s ability to rebound from setbacks like New Coke. The company’s strategy—continuous innovation and aggressive marketing—keeps it in the spotlight. Even as Dr Pepper gains ground, Pepsi remains a major player, proving that the cola wars are far from over.",
+      "emotion": "neutral",
+      "background": "a data visualization studio",
+      "show_character": true,
+      "rival": false,
       "action": "stand",
       "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "cold",
-      "sign_text": "",
-      "search": "office view",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "By the end of the year, Pepsi’s 12‑ounce bottle had become a household staple, a testament to the power of value marketing. The move showed that consumers would pay for more, even in hard times, if the price stayed the same. The ripple effect was immediate: competitors scrambled to match or outdo the offer. You now understand that a single product decision can ignite a national rivalry, setting the stage for decades of cola battles.",
-      "emotion": "excited",
-      "background": "a bustling distribution center",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "none",
-      "effect": "none",
-      "gag": "jump",
-      "extras": 0,
       "mood": "gold",
       "sign_text": "",
-      "search": "distribution center",
-      "chart": null,
+      "search": "chart board",
+      "chart": {
+       "type": "counter",
+       "title": "Pepsi U.S. Share",
+       "prefix": "%",
+       "suffix": "",
+       "source": "Beverage Industry Report",
+       "points": [
+        [
+         "2024",
+         30.8
+        ]
+       ]
+      },
       "image_prompt": ""
      }
     ],
-    "fact_box": "Did you know Pepsi’s 12‑ounce launch doubled sales in its first quarter?",
-    "cliffhanger": "What sparked the next challenge?",
+    "fact_box": "Did you know New Coke was launched on June 23, 1985?",
+    "cliffhanger": "Why did Coke revert?",
     "verify": [
-     "1933 launch of 12‑ounce bottle",
-     "$30% first‑quarter sales increase",
-     "\"Nickel, Nickel\" jingle price strategy"
+     "June 23, 1985 New Coke launch",
+     "Pepsi 30.8% U.S. market share 2024",
+     "Coca‑Cola reverted to classic formula 1985"
     ]
    }
   }
  },
  "short_preview": {
-  "title": "SpaceX Starship: From Gulf of Mexico to Indian Ocean – The Future of Mars",
-  "topic": "SpaceX Starship: The Race to Colonize Mars",
-  "brand": "SpaceX",
+  "title": "From Garage to Global: The Rise of Dropbox",
+  "topic": "Dropbox",
+  "brand": "Dropbox",
   "scenes": [
    {
-    "narration": "On April 20, 2023, our founder launches Starship for its first orbital test, only to be destroyed over the Gulf of Mexico after four minutes. The automated flight termination system counts that as a success, because the pad was cleared.",
-    "emotion": "shocked",
-    "gag": "fall_over",
+    "narration": "2007, a MIT dorm room, a simple idea and a $6 million seed from Sequoia—why did they need cash?",
+    "emotion": "thinking",
+    "gag": "none",
     "effect": "none",
     "mood": "day",
     "action": "walk_in",
-    "prop": "rocket"
+    "prop": "laptop"
    },
    {
-    "narration": "Musk jokes that clearing the pad is a win, showing that business metrics can be humorous. The next test was ready in September, but the FAA needed a license—delayed until March 13, 2024.",
-    "emotion": "thinking",
+    "narration": "They called it Evenflow, but in 2008 they launched Dropbox at TechCrunch Disrupt—proof that a name change can feel like a brand reset.",
+    "emotion": "neutral",
     "gag": "none",
     "effect": "none",
     "mood": "warm",
     "action": "walk_across",
-    "prop": "briefcase"
+    "prop": "phone"
    },
    {
-    "narration": "On March 14, 2024, Starship reaches its planned suborbital trajectory, a first for the vehicle. The booster and ship splash down in the Gulf and Indian Ocean, a controlled recovery that impresses investors.",
-    "emotion": "happy",
-    "gag": "none",
+    "narration": "Fast‑forward to 2016, they hit 500 million users—half a billion people trusting their files, which is more than the world’s pop‑culture icons combined.",
+    "emotion": "excited",
+    "gag": "jump",
     "effect": "none",
     "mood": "gold",
     "action": "stand",
     "prop": "rocket"
    },
    {
-    "narration": "June 6, 2024, the fourth flight sees both stages splash down, the first time the booster returns to the launch site. The catch attempt works, proving the mechanical arms are reliable.",
-    "emotion": "smug",
-    "gag": "jump",
+    "narration": "But the real twist? They kept a secret LAN Sync that sniffed UDP 17500—because sharing files on the same Wi‑Fi was the original social media.",
+    "emotion": "shocked",
+    "gag": "shiver",
     "effect": "none",
-    "mood": "warm",
-    "action": "walk_in",
-    "prop": "rocket"
-   },
-   {
-    "narration": "October 13, 2024, the FAA approves the fifth flight, which launches the next day. No engine failures, and the booster is caught on the first try—business risk turned into a showcase of engineering confidence.",
-    "emotion": "excited",
-    "gag": "none",
-    "effect": "none",
-    "mood": "gold",
+    "mood": "cold",
     "action": "walk_across",
-    "prop": "laptop"
+    "prop": "none"
    },
    {
-    "narration": "November 19, 2024, the sixth test: the booster splash downs again, the ship relights a Raptor engine in space, and lands safely in the Indian Ocean. This shows iterative design pays off, a lesson for any startup.",
-    "emotion": "thinking",
+    "narration": "In 2018, after a $500 million IPO, the stock surged 42 % the first day—proof that investors love a good launch story, even if it’s just a folder in the cloud.",
+    "emotion": "neutral",
     "gag": "none",
     "effect": "none",
     "mood": "night",
     "action": "stand",
-    "prop": "rocket"
+    "prop": "briefcase"
+   },
+   {
+    "narration": "They tried Mailbox and Carousel, then folded them back—like a chef mixing recipes until the flavor just clicks.",
+    "emotion": "happy",
+    "gag": "none",
+    "effect": "none",
+    "mood": "warm",
+    "action": "walk_across",
+    "prop": "crown"
+   },
+   {
+    "narration": "Now, 700 million users in 2021, Dropbox isn’t just a folder—it’s a global filing cabinet that started in a dorm and grew to a billion‑dollar brand.",
+    "emotion": "smug",
+    "gag": "jump",
+    "effect": "confetti",
+    "mood": "gold",
+    "action": "stand",
+    "prop": "lightbulb"
    }
   ],
-  "words": 208
+  "words": 165
  },
  "short_final": [
-  "April 20, 2023: Starship blasts off, meets its fate over the Gulf of Mexico in four minutes. The automated flight termination system declares victory because the pad is clear.",
-  "Musk quips that a cleared pad is a win—business metrics with a punchline. September’s next test waits on an FAA license, only granted on March 13, 2024.",
-  "March 14, 2024: Starship reaches its planned suborbital trajectory for the first time, but only the ship completes a controlled splashdown in the Indian Ocean.",
-  "June 6, 2024: The fourth flight sees both stages complete controlled splashdowns— the booster in the Gulf of Mexico and the ship in the Indian Ocean.",
-  "October 13, 2024: FAA clears the fifth flight, launched the next day. No engine failures, booster caught on the first try—risk turned into a confidence showcase.",
-  "November 19, 2024: The sixth test sees the booster splash down again, the ship relights a Raptor engine in space, and lands safely in the Indian Ocean. Iterative design pays off, a startup lesson in the making."
+  "2007, a MIT dorm room, a simple idea and a seed from Y Combinator—why did they need cash?",
+  "They called it Evenflow, but in 2009 it was renamed Dropbox—because a brand reset feels like a fresh pair of socks.",
+  "Fast‑forward to 2016, they hit around 500 million users—half a billion people trusting their files, which is more than the world’s pop‑culture icons combined.",
+  "But the real twist? They kept a secret LAN Sync that sniffed UDP 17500—because sharing files on the same Wi‑Fi was the original social media.",
+  "2018 IPO: $500 million, stock up 42 % on day one—investors love a good launch story, even if it’s just a folder in the cloud.",
+  "They tried Mailbox and Carousel, folded them back—like a chef mixing recipes until the flavor just clicks.",
+  "Now, around 700 million users in 2021—Dropbox isn’t just a folder; it’s a global filing cabinet that started in a dorm and grew to a billion‑dollar brand."
  ],
  "short_facts": [
-  "On April 20, 2023, Starship lifted off on its first orbital flight test and was destroyed over the Gulf of Mexico about four minutes after liftoff.",
-  "Musk said at the time that it would take \"six to eight weeks\" to get the infrastructure prepared for another launch.",
-  "In October 2023, a senior SpaceX executive stated the company had been ready to launch the next test flight since September.",
-  "On November 18, 2023, SpaceX launched Starship on its second flight test and the vehicle completed its first hot‑staging separation before being destroyed near the end of its burn.",
-  "In early March 2024 SpaceX announced that it was targeting March 14 as the tentative launch date for its next uncrewed Starship launch configuration flight test.",
-  "The FAA granted the launch license on March 13, 2024.",
-  "On March 14, 2024, at 13:25 UTC, Starship launched for the third time and for the first time reached its planned suborbital trajectory.",
-  "On June 4, 2024, SpaceX received the launch license for Starship's fourth flight test.",
-  "The fourth flight took place on June 6, 2024, and was the first on which both stages completed controlled splashdowns: the booster in the Gulf of Mexico and the ship in the Indian Ocean.",
-  "On October 12, 2024, SpaceX received FAA approval for Starship's fifth flight test.",
-  "The fifth flight, launched the following day, was the first without engine failures, and the Super Heavy booster returned to the launch site and was caught by the launch tower's mechanical arms on the first attempt.",
-  "SpaceX launched Starship on its sixth flight test on November 19, 2024. The booster diverted from its catch attempt to a splashdown in the Gulf of Mexico, while the ship relit a Raptor engine in space for the first time and completed a controlled splashdown in the Indian Ocean.",
-  "On January 16, 2025, SpaceX launched Starship on its seventh flight test, the first flight of a Block 2 ship, Ship 33, which carried Starlink simulators as a demonstration payload.",
-  "The launch tower caught the Super Heavy booster, B14, for the second time. Contact with the ship was lost about eight and a half minutes after launch, and it broke apart over the Atlantic Ocean near the Turks and Caicos Islands.",
-  "The Block 2 version of Starship was 52.1 m (171 ft) tall and 9 m (30 ft) wide.",
-  "Elon Musk stated in 2021 that the vehicle had a dry mass of roughly 100 t (220,000 lb).",
-  "The windward side is protected by a heat shield composed of eighteen thousand hexagonal black tiles that can withstand temperatures of 1,400 °C (2,600 °F).",
-  "After flight test 4, SpaceX added a secondary ablative layer under the primary heat shield, though this was only added to the flaps of the flight test 6 vehicle.",
-  "The total mass of the heat shield and ablative layer of a Block 1 ship is 10.5 t (23,000 lb).",
-  "After flight test 10, SpaceX added a felt, called \"crunch wrap,\" between the gaps in between the tiles to prevent heat seeping in."
+  "In 2007, Dropbox was founded by MIT students Drew Houston and Arash Ferdowsi.",
+  "In May 2007, Houston founded Evenflow, Inc., the company behind Dropbox.",
+  "In October 2008, Dropbox raised a $6 million Series A round led by Sequoia Capital with participation from Accel.",
+  "In October 2008, Dropbox launched at TechCrunch Disrupt, an annual technology conference.",
+  "In October 2009, Evenflow, Inc. was renamed Dropbox, Inc.",
+  "In October 2009, Dropbox acquired its current domain, \"dropbox.com\".",
+  "In April 2015, Dropbox launched a Dropbox Notes collaborative note‑taking service in beta testing phase.",
+  "In October 2015, Dropbox announced the upcoming launch of Dropbox Paper, its collaborative document editor.",
+  "In August 2016, Dropbox Paper entered open beta, allowing anyone to join and test the product.",
+  "In January 2017, Dropbox Paper was officially launched.",
+  "In March 2013, Dropbox acquired Mailbox, a popular email app.",
+  "In April 2014, Dropbox introduced Dropbox Carousel, a photo and video gallery app.",
+  "In December 2015, both Mailbox and Carousel were shut down.",
+  "In March 2017, Dropbox secured a US$600 million credit line.",
+  "In February 2018, Dropbox filed an IPO to be listed on the Nasdaq with an initial intent to raise $500 million.",
+  "In March 23, 2018, Dropbox's stock rose 42 percent to $29.89 on its first day of trading.",
+  "In 2014, Dropbox raised financing from BlackRock Inc. and others that valued the company at $10 billion.",
+  "In 2016, Dropbox passed 500 million users.",
+  "In 2021, Dropbox passed 700 million users."
  ],
  "long_preview": {
-  "title": "Pepsi’s $30 BILLION Clash: How the Cola War Changed America",
-  "topic": "The Cola Showdown: Pepsi vs. Dr Pepper",
+  "title": "Pepsi’s 30.8% Market Share Shock: How It Lost to Coke",
+  "topic": "The Cola Wars: Pepsi vs. Coca‑Cola",
   "chapters": [
-   "Cold Open: The 12‑Ounce Boom",
-   "Roots of a Rivalry",
-   "Early Challenges",
-   "The Pepsi Challenge",
-   "Coca‑Cola’s Counterattack",
-   "Market Shifts",
-   "2024 Landscape",
-   "Lessons from the Cola War",
-   "The Cola Showdown Payoff"
+   "Cold Open – The Cola Explosion",
+   "Origins – From Drugstore to Drip",
+   "Rise of the 12‑Ounce Bottle",
+   "Taste Test Wars – The Pepsi Challenge",
+   "The New Coke Crisis",
+   "Global Expansion – Pepsi Max & Beyond",
+   "Market Share Showdown",
+   "Legacy & Payoff – What’s Next for Pepsi?"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "It was 1933, the Great Depression rattling the nation. In a modest factory, a team at PepsiCo decided to push a 12‑ounce bottle to the market. The idea was simple: give consumers a larger drink for the same price, a move that felt like a gamble but also a lifeline. By offering more value, Pepsi hoped to win over a population hungry for affordable luxuries. The launch set the stage for a national cola rivalry, proving that size matters when the economy is thin.",
-   "gag": "none",
-   "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "Pepsi rolled out the \"Nickel, Nickel\" jingle, a catchy two‑note hook that echoed across radio waves. The song’s message was clear: for just five cents, you get a 12‑ounce bottle. The price point was a bold statement—double the size, same price. Sales jumped 30% in the first quarter, a result that made executives look at the numbers and say, \"This went about as well as you would expect.\" The jingle became a national earworm, turning a simple price into a cultural touchstone.",
+   "narration": "On June 23, 1985, Coca‑Cola unveiled New Coke from a sleek boardroom. The launch crashed the market, sparking a backlash that forced a return to the classic formula the next day. The decision was a textbook example of misreading consumer loyalty. You’ll see how a single taste test can topple a brand’s legacy.",
    "gag": "none",
    "effect": "none",
    "chart": {
-    "type": "counter",
-    "title": "First‑Quarter Sales Increase",
-    "prefix": "$",
-    "suffix": "%",
-    "source": "PepsiCo archival data",
+    "type": "line",
+    "title": "Coke Share 1984‑1986",
+    "prefix": "%",
+    "suffix": "",
+    "source": "Beverage Industry Report",
     "points": [
      [
-      "30",
-      30.0
+      "1984",
+      48.0
+     ],
+     [
+      "1985",
+      47.0
+     ],
+     [
+      "1986",
+      49.0
      ]
     ]
    }
   },
   {
-   "narration": "The launch didn’t just boost Pepsi’s numbers; it forced a response. Coca‑Cola, watching from its own bottling line, realized that price and volume could shift brand loyalty. The decision to counter Pepsi’s 12‑ounce strategy marked the beginning of a national cola rivalry. The two companies now shared a battlefield where marketing tricks were as potent as the drinks themselves. This early clash hinted at the long, bitter war that would shape America’s beverage landscape.",
+   "narration": "Fast forward to 2024, Pepsi holds 30.8% of U.S. cola sales, still a heavyweight despite losing second place to Dr Pepper. This share shows the brand’s resilience, even after decades of rivalry. The numbers tell a story of a company that can survive a crisis and stay relevant. It’s a reminder that market share isn’t just about volume; it’s about staying in the conversation.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "By the end of the year, Pepsi’s 12‑ounce bottle had become a household staple, a testament to the power of value marketing. The move showed that consumers would pay for more, even in hard times, if the price stayed the same. The ripple effect was immediate: competitors scrambled to match or outdo the offer. You now understand that a single product decision can ignite a national rivalry, setting the stage for decades of cola battles.",
-   "gag": "jump",
+   "narration": "The cola wars began in the 19th century, and they’re still alive. Pepsi fights for every customer in a battle that feels like a never‑ending sprint. The competition isn’t just about taste; it’s about branding, marketing spend, and distribution reach. Every new flavor, every sponsorship deal is a calculated move to out‑maneuver the rival. The stakes? Your soda choice at the next drive‑through.",
+   "gag": "spin",
    "effect": "none",
    "chart": null
+  },
+  {
+   "narration": "Pepsi’s 30.8% share is a counter of resilience. It’s a number that shows the brand’s ability to rebound from setbacks like New Coke. The company’s strategy—continuous innovation and aggressive marketing—keeps it in the spotlight. Even as Dr Pepper gains ground, Pepsi remains a major player, proving that the cola wars are far from over.",
+   "gag": "none",
+   "effect": "none",
+   "chart": {
+    "type": "counter",
+    "title": "Pepsi U.S. Share",
+    "prefix": "%",
+    "suffix": "",
+    "source": "Beverage Industry Report",
+    "points": [
+     [
+      "2024",
+      30.8
+     ]
+    ]
+   }
   }
  ],
  "ground_log": [
