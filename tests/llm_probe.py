@@ -33,6 +33,7 @@ def step(name, fn):
 used = json.load(open("topics.json")) if os.path.exists("topics.json") else []
 step("gemini_models", lambda: agents.gemini_models(os.environ.get("GEMINI_API_KEY", ""), main.GEMINI_MODELS))
 step("groq_model", lambda: main.groq_model(os.environ.get("GROQ_API_KEY", "")))
+res["groq_ids"] = main._MODELS.get("groq_ids")
 step("wiki_text", lambda: (lambda t: (len(t[0]), t[1]))(agents.wiki_text("How LEGO came back from near bankruptcy",
                                                                            "LEGO")))
 pick = step("choose_story_short", lambda: agents.choose_story(main.ask, used, main.ANGLES[0], "Short (45 seconds)"))

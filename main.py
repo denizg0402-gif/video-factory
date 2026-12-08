@@ -131,6 +131,12 @@ GROQ_PREF = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "moonshotai/kimi-
              "llama-3.1-8b-instant"]
 
 
+def _model_size(model_id):
+    """Billions of parameters read from a model id ('qwen3-32b' -> 32), 0 if unknown."""
+    sizes = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)b(?![a-z])", model_id.lower())]
+    return max(sizes) if sizes else 0
+
+
 def groq_model(key):
     """Best Groq model that has not hit its daily limit in this run (each model has its own daily quota)."""
     if os.environ.get("GROQ_MODEL") and os.environ["GROQ_MODEL"] not in _MODELS.get("groq_dead", set()):
@@ -141,10 +147,12 @@ def groq_model(key):
                                headers={"Authorization": f"Bearer {key}"}, timeout=30))
         _MODELS["groq_ids"] = [m["id"] for m in r.json()["data"]]
     ids = _MODELS["groq_ids"]
-    skip = ("whisper", "tts", "guard", "playai", "orpheus", "distil", "safeguard", "compound")
+    skip = ("whisper", "tts", "guard", "playai", "orpheus", "distil", "safeguard", "compound", "allam", "embed",
+            "prompt", "vision", "audio")
     chosen = next((p for p in GROQ_PREF if p in ids and p not in dead), None)
-    if not chosen:
-        chosen = next((i for i in ids if not any(x in i for x in skip) and i not in dead), None)
+    if not chosen:  # Groq changes its models often: take the biggest general model that is left
+        left = [i for i in ids if not any(x in i.lower() for x in skip) and i not in dead]
+        chosen = max(left, key=_model_size, default=None)
     if not chosen:
         raise RuntimeError("all Groq models hit their daily limit")
     if _MODELS.get("groq") != chosen:
