@@ -45,6 +45,13 @@ Yapay zekâ modellerinin düzgün çalışıp çalışmadığını görmek için
 https://github.com/denizg0402-gif/video-factory/actions/workflows/llm_probe.yml > **Run workflow**.
 Video üretmez, YouTube'a bir şey yüklemez. Sonuç depodaki `probe_result.json` dosyasına yazılır.
 
+## Tam deneme (yayınlamadan)
+
+Gerçek servislerle bütün bir video üretip yayınlamadan sonucu görmek için `tests/dryrun_trigger.txt` dosyasına
+`long` ya da `short` yazıp kaydet (GitHub'da dosyayı açıp kalem simgesiyle düzenleyebilirsin). Video üretilir,
+YouTube'a yüklenmez. Kareler, kapak ve rapor `previews/` klasörüne gelir; videonun kendisi 5 gün boyunca
+Actions > Dry run > Artifacts altından indirilebilir.
+
 ## YouTube bağlantısı koparsa
 
 1. https://github.com/denizg0402-gif/video-factory/actions/workflows/yt_connect.yml adresini aç.
