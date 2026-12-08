@@ -81,9 +81,15 @@ def edit_for_retention(ask, scenes, context, max_ratio=1.25, length_rule=""):
         return 0
 
 
-def fact_check(ask, scenes, context, verify):
-    """Fact checker: rewrites only doubtful scenes. Returns list of notes for the human check list."""
-    prompt = (CHECKER_RULES + f"\nVideo: {context}\nClaims to double-check: {json.dumps(verify[:30])}\n"
+def fact_check(ask, scenes, context, verify, sheet=""):
+    """Fact checker: rewrites only doubtful scenes. Returns list of notes for the human check list.
+    With a verified fact sheet it checks the scenes against the sheet instead of its own memory."""
+    rules = CHECKER_RULES if not sheet else (
+        "You are the FACT CHECKER of 'Boardroom Tales'. The scenes must agree with the VERIFIED FACT SHEET below. "
+        "Rewrite ONLY a scene that contradicts the sheet, uses a number without its context (when/where/what), "
+        "or states a specific detail that is not on the sheet (then soften or remove that detail). Do not use "
+        "your memory to change facts that are on the sheet. Keep jokes, tone and length.\n" + sheet)
+    prompt = (rules + f"\nVideo: {context}\nClaims to double-check: {json.dumps(verify[:30])}\n"
               "Scenes (JSON):\n" + json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
               "\nReturn ONLY JSON: {\"fixes\": [{\"i\": 3, \"narration\": \"corrected scene\", \"why\": \"short reason\"}],"
               " \"still_check\": [\"claims a human should still verify\"]}. Empty fixes if all is fine.")
@@ -303,7 +309,9 @@ def _json_in(text):
 RESEARCH_RULES = (
     "You are the RESEARCHER of 'Boardroom Tales'. Use Google Search. Decide if the story below is REAL and "
     "well documented by reliable sources (company reports, major news, encyclopedias). If it is real, collect "
-    "the facts a scriptwriter needs, each with the exact numbers and dates the sources report. Also collect 2-4 "
+    "the facts a scriptwriter needs, each with the exact numbers and dates the sources report. Every fact must be "
+    "a complete sentence that keeps its context: WHEN, WHERE and of WHAT the number is (e.g. 'In its first year "
+    "in North America the Genesis sold under 500,000 units', not 'The Genesis sold under 500,000 units'). Also collect 2-4 "
     "true details that are funny, ironic or surprising (the channel uses dry humor built on real facts). If the "
     "story as described is not real, mostly rumor, or the key numbers cannot be found, answer real=false.\n"
 )
@@ -327,17 +335,23 @@ def wiki_text(topic, brand, limit=14000):
     (history, controversies, finances). Returns (text, sources)."""
     import re
     titles = []
-    for q in (f"{brand} {topic}", brand, topic):
+    bw = [w for w in _words(brand)] or list(_words(topic))[:1]
+    for q in (brand, f"{brand} {topic}", topic):
         if not str(q).strip():
             continue
         try:
-            hits = _wiki({"action": "query", "list": "search", "srsearch": q, "srlimit": 3})
+            hits = _wiki({"action": "query", "list": "search", "srsearch": q, "srlimit": 5})
         except Exception as e:  # noqa: BLE001
             print("Wikipedia search failed:", str(e)[:80])
             return "", []
         for h in hits.get("query", {}).get("search", []):
-            if h["title"] not in titles and not h["title"].startswith("List of"):
-                titles.append(h["title"])
+            t = h["title"]
+            hay = (t + " " + h.get("snippet", "")).lower()
+            if t in titles or t.startswith("List of") or "(disambiguation)" in t:
+                continue
+            if bw and not any(w in hay for w in bw):
+                continue  # must be about this brand
+            titles.append(t)
         if len(titles) >= 3:
             break
     keys = _words(topic) | _words(brand)
@@ -366,9 +380,13 @@ def wiki_text(topic, brand, limit=14000):
 WIKI_RULES = (
     "You are the RESEARCHER of 'Boardroom Tales'. Below is source text from Wikipedia. Using ONLY this text "
     "(not your memory), decide if the story is supported by it, and collect the facts a scriptwriter needs, "
-    "each with the exact numbers and dates written in the text. Also pick 2-4 true details from the text that "
+    "each with the exact numbers and dates written in the text. Every fact must be a complete sentence that "
+    "keeps its context: WHEN, WHERE and of WHAT the number is (e.g. 'In its first year in North America the "
+    "Genesis sold under 500,000 units', not 'The Genesis sold under 500,000 units'). Never merge facts about "
+    "different products or years. Also pick 2-4 true details from the text that "
     "are funny, ironic or surprising. If the text does not support the story, answer real=false and, if the "
-    "text supports a different strong story about the same brand, put it in better_story.\n"
+    "text supports a different strong story about the same brand, put its short title (max 12 words) in "
+    "better_story.\n"
 )
 
 
@@ -446,7 +464,7 @@ def choose_story(ask, used, angle, kind="Short"):
         if r["real"]:
             return dict(c, facts=r["facts"], funny=r["funny"], sources=r["sources"], story=r["story"],
                         source_text=r.get("source_text", ""), verified=True)
-        if r.get("better") and not is_repeat(r["better"], c["brand"], used, brand_window=0):
+        if r.get("better") and len(r["better"]) < 120 and not is_repeat(r["better"], c["brand"], used, brand_window=0):
             r2 = research_story(r["better"], c["brand"], kind, ask)
             if r2 and r2["real"]:
                 return dict(c, topic=r["better"], facts=r2["facts"], funny=r2["funny"], sources=r2["sources"],

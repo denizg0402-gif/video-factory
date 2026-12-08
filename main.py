@@ -619,7 +619,8 @@ def main():
     context = f"{data.get('topic')} | {data['title']} | YouTube Short, 40-55 seconds"
     agents.edit_for_retention(ask, data["scenes"], context, max_ratio=1.05,
                               length_rule="- this is a Short: make every scene SHORTER or equal, never longer.\n")
-    notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []))
+    notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []),
+                                     agents.fact_sheet(data.get("pick")))
     data["verify"] = still + data.get("verify", [])
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
     data["agent_notes"] = notes + web_notes

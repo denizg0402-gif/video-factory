@@ -45,7 +45,8 @@ if data:
         "words": sum(len(s["narration"].split()) for s in data["scenes"])}
     ctx = f"{data.get('topic')} | {data['title']} | YouTube Short"
     step("editor", lambda: agents.edit_for_retention(main.ask, data["scenes"], ctx, max_ratio=1.05))
-    step("fact_check", lambda: agents.fact_check(main.ask, data["scenes"], ctx, data.get("verify", [])))
+    step("fact_check", lambda: agents.fact_check(main.ask, data["scenes"], ctx, data.get("verify", []),
+                                                 agents.fact_sheet(data.get("pick"))))
     step("web_verify", lambda: agents.web_verify(data["scenes"], ctx, main.ask, data.get("pick")))
     step("packager", lambda: agents.package(main.ask, " ".join(s["narration"] for s in data["scenes"]),
                                             data.get("topic", "")))

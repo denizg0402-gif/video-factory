@@ -558,7 +558,7 @@ def main():
     half = len(flat) // 2
     for part_scenes in (flat[:half], flat[half:]):  # two halves keep each request small
         agents.edit_for_retention(ask, part_scenes, context)
-    notes, still = agents.fact_check(ask, flat, context, verify)
+    notes, still = agents.fact_check(ask, flat, context, verify, agents.fact_sheet(o.get("_pick")))
     verify = still + verify
     web_notes, sources = agents.web_verify(flat, context, ask, o.get("_pick"))
     notes = notes + web_notes
