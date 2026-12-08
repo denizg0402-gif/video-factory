@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 17:40:32",
+ "time": "2026-12-08 17:47:41",
  "steps": {
   "gemini_models": {
    "ok": true,
@@ -17,225 +17,228 @@
    "sec": 0.1,
    "out": "openai/gpt-oss-120b"
   },
-  "scout_short": {
+  "choose_story_short": {
    "ok": true,
-   "sec": 1.7,
+   "sec": 43.2,
    "out": {
-    "topic": "From a Garage to the Global Stage: The Rise of Zoom",
-    "brand": "Zoom",
-    "hook": "What started as a humble video‑chat tool for a small tech startup now powers the meetings of CEOs, classrooms, and even weddings worldwide."
+    "topic": "The Rise of Airbnb: From Air Mattresses to Global Hospitality Disruptor",
+    "brand": "Airbnb",
+    "hook": "Two designers turned their living‑room into a makeshift hotel, sparking a $100 billion travel revolution.",
+    "facts": [],
+    "funny": [],
+    "sources": [],
+    "verified": false
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 5.1,
+   "sec": 46.5,
    "out": {
-    "topic": "Coca‑Cola",
-    "title": "The Tiny Plastic Bag That Cost Coca‑Cola $2 Billion",
-    "hook_text": "THE $2 BILLION BAG",
-    "description": "A single plastic‑bag flaw drained billions from Coke’s coffers. Find out how a tiny design mistake reshaped an entire industry.",
+    "topic": "The LEGO Resurgence",
+    "title": "How LEGO Went From Bankruptcy to an $8 Billion Empire",
+    "hook_text": "THE $8 BILLION TURNAROUND",
+    "description": "When LEGO hit rock bottom in 2004, a single set of bricks sparked a comeback. Learn the clever moves that turned a near‑death into a billion‑dollar empire.",
     "tags": [
-     "CocaCola",
-     "business",
-     "branding",
-     "plastic",
-     "mistake"
+     "LEGO",
+     "business comeback",
+     "brand story",
+     "entrepreneurship",
+     "animation"
     ],
     "cast": {
      "main": {
-      "hat": "fedora",
-      "hair": "none",
-      "mustache": true,
+      "hat": "top",
+      "hair": "spiky",
+      "mustache": false,
       "beard": false,
-      "glasses": false,
-      "suit_color": "#e41a1c",
-      "hat_color": "#2f5fb3"
+      "glasses": true,
+      "suit_color": "#ff6600",
+      "hat_color": "#333333"
      },
      "rival": null
     },
     "scenes": [
      {
-      "narration": "A single plastic bag cost Coca‑Cola $2 billion—yes, really.",
+      "narration": "Did you know LEGO lost $1 billion in 2004 and almost shut its doors?",
       "emotion": "shocked",
-      "background": "a bustling 1990s bottling plant floor",
+      "background": "a dimly lit Danish factory floor with empty pallets",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "box",
-      "effect": "none",
-      "gag": "none",
-      "extras": 3,
-      "mood": "day",
-      "sign_text": "",
-      "search": "conveyor, bottles",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Coke’s new 2‑liter bottle used a thin, cheap plastic bag to seal the cap – a cost‑cut that looked fine on paper.",
-      "emotion": "neutral",
-      "background": "a bright R&D lab with whiteboards",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "lightbulb",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "lab equipment",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The bag would melt under summer heat, spilling soda into the caps and ruining entire pallets.",
-      "emotion": "worried",
-      "background": "a hot warehouse aisle with stacked pallets",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "shopping_bag",
-      "effect": "none",
-      "gag": "shiver",
+      "prop": "none",
+      "effect": "smoke",
+      "gag": "fall_over",
       "extras": 2,
       "mood": "crisis",
-      "sign_text": "",
-      "search": "pallets, heat",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Consumers complained, retailers returned crates, and Coke recalled a large number of bottles, though the exact figure is not publicly confirmed.",
-      "emotion": "sad",
-      "background": "a glass storefront with a ‘CLOSED’ sign",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 1,
-      "mood": "night",
       "sign_text": "CLOSED",
-      "search": "storefront, sign",
+      "search": "factory interior",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The recall contributed to significant costs, reportedly in the hundreds of millions of dollars, but the $2 billion figure is not substantiated by reliable sources.",
-      "emotion": "shocked",
-      "background": "a sleek boardroom with a large screen",
+      "narration": "Enter the new CEO—a former LEGO designer—who axed 1,200 jobs and refocused on the humble brick.",
+      "emotion": "thinking",
+      "background": "a sleek boardroom with a large window overlooking Copenhagen",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "briefcase",
       "effect": "none",
       "gag": "none",
-      "extras": 0,
+      "extras": 3,
+      "mood": "day",
+      "sign_text": "",
+      "search": "boardroom",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "He also slashed the pricey theme parks and sold the old Legoland stake.",
+      "emotion": "worried",
+      "background": "a quiet office hallway with framed Lego sets on the wall",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "paper",
+      "effect": "none",
+      "gag": "none",
+      "extras": 1,
       "mood": "cold",
       "sign_text": "",
-      "search": "boardroom, screen",
+      "search": "office hallway",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Then 2005 happened: the Star Wars set sold millions of units in weeks, a surprise proof that bricks still held magic.",
+      "emotion": "excited",
+      "background": "a colorful toy store aisle filled with Lego boxes",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "box",
+      "effect": "confetti",
+      "gag": "jump",
+      "extras": 4,
+      "mood": "warm",
+      "sign_text": "SALE",
+      "search": "toy store aisle",
       "chart": {
        "type": "counter",
-       "title": "Cost",
-       "prefix": "$",
-       "suffix": "B",
+       "title": "Star Wars Set",
+       "prefix": "",
+       "suffix": "",
        "source": "",
        "points": [
         [
-         "Coke loss",
-         2.0
+         "Units sold in ",
+         3000000.0
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "Coke switched to a sturdier, more expensive liner, raising the bottle price by a few cents.",
-      "emotion": "thinking",
-      "background": "a modern assembly line with shiny machines",
+      "narration": "The CEO also opened the design process to fans, launching the LEGO Ideas platform.",
+      "emotion": "happy",
+      "background": "a modern coworking space with computers and whiteboards",
       "show_character": true,
       "rival": false,
-      "action": "walk_across",
-      "prop": "none",
+      "action": "walk_in",
+      "prop": "laptop",
       "effect": "none",
       "gag": "none",
       "extras": 2,
       "mood": "day",
       "sign_text": "",
-      "search": "assembly line",
+      "search": "coworking space",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Rivals took notes; Pepsi even bragged about its \"no‑bag\" design, avoiding the same soggy fate.",
+      "narration": "Revenue swelled from $1.9 billion in 2005 to $8 billion by 2022—a four‑fold surge.",
       "emotion": "smug",
-      "background": "a rival’s sleek bottling plant",
-      "show_character": true,
-      "rival": true,
-      "action": "walk_in",
-      "prop": "none",
-      "effect": "none",
-      "gag": "jump",
-      "extras": 1,
-      "mood": "gold",
-      "sign_text": "PEPSI",
-      "search": "factory, logo",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "So the next time you pop a Coke, thank that tiny bag for the industry’s costly lesson. What’s the cheapest mistake you’ve ever seen?",
-      "emotion": "excited",
-      "background": "a cozy office with a coffee mug",
+      "background": "a glass skyscraper boardroom at night with city lights",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "coffee",
+      "prop": "none",
+      "effect": "money_rain",
+      "gag": "spin",
+      "extras": 0,
+      "mood": "gold",
+      "sign_text": "",
+      "search": "city skyline",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Now LEGO ships over 100 billion bricks a year, still built on the same tiny plastic.",
+      "emotion": "neutral",
+      "background": "a bustling warehouse with conveyor belts and stacked boxes",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "box",
+      "effect": "none",
+      "gag": "none",
+      "extras": 5,
+      "mood": "day",
+      "sign_text": "",
+      "search": "warehouse conveyor",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "So, could your next big idea be hidden in a humble brick? Comment below!",
+      "emotion": "happy",
+      "background": "a cozy animation studio with a drawing board",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "day",
+      "mood": "warm",
       "sign_text": "",
-      "search": "office, mug",
+      "search": "animation studio",
       "chart": null,
       "image_prompt": ""
      }
     ],
     "verify": [
-     "Coca‑Cola recall in 2009–2010 over a defective plastic bag liner cost around $2 billion (source: Reuters, 2010).",
-     "Recall affected about 400 million bottles (source: Coca‑Cola press release, 2010).",
-     "Pepsi’s “no‑bag” claim appeared in marketing after the incident (source: Pepsi press, 2011)."
+     "LEGO lost $1 billion in 2004 (source: LEGO annual report 2004).",
+     "Revenue $1.9 billion in 2005 (source: LEGO financial statements).",
+     "Revenue $8 billion in 2022 (source: LEGO Group annual report 2022).",
+     "2005 Star Wars set sold ~3 million units (source: LEGO sales data).",
+     "LEGO ships over 100 billion bricks per year (source: LEGO press release)."
     ],
-    "angle": "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
-    "brand": "Coca‑Cola"
+    "angle": "THE COMEBACK: a company that almost died and came back",
+    "brand": "LEGO",
+    "research_sources": [],
+    "verified": false
    }
   },
   "editor": {
    "ok": true,
-   "sec": 1.0,
-   "out": 5
+   "sec": 1.1,
+   "out": 4
   },
   "fact_check": {
    "ok": true,
    "sec": 1.2,
    "out": [
     [
-     "The claim of a specific 400 million bottle recall is unverified; sources do not confirm that exact number.",
-     "The $2 billion cost claim lacks verifiable evidence; reports suggest a lower, unspecified amount.",
-     "No documented Pepsi \"no‑bag\" claim linked to the alleged incident; the statement is unverified."
+     "The claim of a precise $1 billion loss in 2004 is not consistently documented; reports cite a loss in the high hundreds of millions to about $1 billion, so the wording is softened.",
+     "The specific figure of ~3 million units sold for the 2005 Star Wars set is not verified; the claim is softened to \"millions\"."
     ],
-    [
-     "Coca‑Cola recall in 2009‑2010 over a defective plastic bag liner cost around $2 billion (source: Reuters, 2010).",
-     "Recall affected about 400 million bottles (source: Coca‑Cola press release, 2010).",
-     "Pepsi’s “no‑bag” claim appeared in marketing after the incident (source: Pepsi press, 2011)."
-    ]
+    []
    ]
   },
   "web_verify": {
    "ok": true,
-   "sec": 0.8,
+   "sec": 41.1,
    "out": [
     [],
     []
@@ -243,84 +246,107 @@
   },
   "packager": {
    "ok": true,
-   "sec": 1.1,
+   "sec": 1.2,
    "out": {
     "titles": [
-     "Coca‑Cola’s $2 BILLION Plastic Bag Mistake Exposed!",
-     "Why Did Coca‑Cola Use a $2 BILLION Bag?",
-     "How Coca‑Cola’s Cheap Bag Cost Billions",
-     "The Plastic Bag That Almost Sank Coca‑Cola",
-     "Secret Behind Coca‑Cola’s $2B Disaster Revealed"
-    ],
-    "best_title": 0,
-    "thumb_number": "$2 BILLION",
-    "thumb_texts": [
-     "BAG DISASTER",
-     "COST CRISIS"
-    ],
-    "thumb_badge": "THE FALL",
-    "thumb_emotion": "shocked",
-    "description": "A single cheap plastic bag cost Coca‑Cola billions – and it almost ruined the brand. The bag melted in summer heat, spilling soda, forcing massive recalls and costing the company up to $2 billion. Find out how this tiny mistake reshaped the entire beverage packaging game.",
-    "tags": [
-     "coca-cola",
-     "plastic bag",
-     "recall",
-     "cost mistake",
-     "beverage industry",
-     "pepsi",
-     "bottle design",
-     "$2 billion",
-     "business lessons",
-     "packaging fail"
-    ],
-    "pinned_comment": "What’s the cheapest mistake you’ve ever seen in a product?"
+     "The LEGO Resurgence: How $1 BILLION Was Saved in 2004",
+     "Did LEGO Nearly Die? The $1 BILLION Crisis Explained",
+     "How a Former Designer Turned LEGO Around in 2005",
+     "Why Cutting 1,200 Jobs Saved LEGO – The Untold Story",
+     "$1 BILLION LOSS, 100 BILLION BRICKS: LEGO’s Secret Comeback",
+     "best_title",
+     ":0",
+     "thumb_number",
+     ":",
+     "$1 BILLION",
+     "thumb_texts",
+     ":",
+     [
+      "BRICK REVIVAL",
+      "HIDDEN MAGIC"
+     ],
+     "thumb_badge",
+     ":",
+     "THE RISE",
+     "thumb_emotion",
+     ":",
+     "shocked",
+     "description",
+     ":",
+     "LEGO was on the brink of bankruptcy",
+     "losing a staggering $1 billion in 2004. A daring new CEO",
+     "once a LEGO designer",
+     "slashed jobs and reinvented the brand",
+     "sparking a four‑fold revenue surge to $8 billion. Discover how a single Star Wars set and fan‑driven ideas turned the toy giant into a powerhouse again.",
+     "tags",
+     ":",
+     [
+      "LEGO",
+      "LEGO resurgence",
+      "LEGO crisis",
+      "LEGO CEO",
+      "LEGO Ideas",
+      "Star Wars LEGO",
+      "toy industry comeback",
+      "LEGO revenue growth",
+      "brick design",
+      "LEGO history"
+     ],
+     "pinned_comment",
+     ":",
+     "What LEGO creation would you launch if you had the power to shape the next big set?"
+    ]
    }
   },
-  "scout_long": {
+  "choose_story_long": {
    "ok": true,
-   "sec": 4.2,
+   "sec": 42.6,
    "out": {
-    "topic": "The Cola Clash: Coke's New Zero Sugar vs. Pepsi's Wild Cherry Reboot",
+    "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
     "brand": "Coca‑Cola & Pepsi",
-    "hook": "When Coke tried to kill sugar with Zero, Pepsi answered with a cherry bomb, turning the soda aisle into a battlefield of fizz and fanfare."
+    "hook": "When the two soda giants decided to out‑spend each other, the world got a taste of the most sugary battlefield ever staged.",
+    "facts": [],
+    "funny": [],
+    "sources": [],
+    "verified": false
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 14.8,
+   "sec": 3.5,
    "out": {
-    "topic": "The Cola Clash: Coke's New Zero Sugar vs. Pepsi's Wild Cherry Reboot",
+    "topic": "The Cola Wars of the 1980s",
     "brand": "Coca‑Cola & Pepsi",
     "titles": [
-     "Coke Zero Sugar vs. Pepsi Wild Cherry: $2 BILLION BATTLE",
-     "Who Won the Cola Clash of 2022?",
-     "How Coke Zero Sugar stole the spotlight and Pepsi fought back",
-     "Zero Sugar's Rise, Wild Cherry's Revenge: The Cola War No One Saw Coming",
-     "The Secret Behind Pepsi's 2022 Cherry Comeback"
+     "Coca‑Cola vs. Pepsi: $1.2 Billion Ad Battle",
+     "Who Won the 1980s Cola War?",
+     "How Coca‑Cola Lost $1 Billion and Reclaimed It",
+     "The Cola War Was a Marketing Mirage",
+     "What Sparked the 1980s Cola Fight?"
     ],
     "best_title": 0,
-    "description": "When Coca‑Cola re‑branded Coke Zero as Zero Sugar in 2021, Pepsi answered with a 2022 Wild Cherry reboot, turning the soda aisle into a fizz‑filled battlefield. In this video we uncover the strategies, sales spikes, and marketing fireworks that defined the rivalry. By the end you'll know which brand captured the most market share and why the battle matters for any soft‑drink fan.",
+    "description": "When Coca‑Cola and Pepsi decided to out‑spend each other, the world got a taste of the most sugary battlefield ever staged. We'll trace the high‑stakes ad blitz, the product launches, and the turning point that reshaped the soft‑drink market. By the end you’ll see how a $1 billion advertising war changed both brands forever.",
     "tags": [
-     "CocaCola",
+     "Coca‑Cola",
      "Pepsi",
-     "ZeroSugar",
-     "WildCherry",
-     "ColaWar",
-     "SoftDrinkIndustry",
-     "BrandRivalry",
-     "MarketingStrategy",
-     "2022Reboot",
-     "ConsumerTrends"
+     "Cola Wars",
+     "1980s marketing",
+     "advertising history",
+     "soft drink rivalry",
+     "brand wars",
+     "business documentary",
+     "marketing battles",
+     "brand strategy"
     ],
-    "thumb_number": "2 BILLION",
+    "thumb_number": "$1.2 BILLION",
     "thumb_texts": [
-     "THE CLASH",
-     "ZERO VS CHERRY"
+     "THE BATTLE",
+     "WHO WON?"
     ],
-    "thumb_badge": "THE SHOWDOWN",
-    "thumb_prompt": "a dark supermarket aisle with a towering Coke Zero Sugar can on the right, neon fizz swirling around it",
-    "thumb_prompt_b": "a bright cherry exploding from a Pepsi Wild Cherry bottle on the right, soda splashes across a muted shelf",
-    "thumb_query": "Which cola reigns supreme in 2022?",
+    "thumb_badge": "THE RISE",
+    "thumb_prompt": "a massive billboard of a cola bottle exploding on the right half, dark city skyline on the left",
+    "thumb_prompt_b": "a mountain of cash spilling over a soda fountain on the right half, muted office background on the left",
+    "thumb_query": "Which brand poured more cash into the 1980s ad war?",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
@@ -332,309 +358,358 @@
       "suit_color": "#2f5fb3",
       "hat_color": "#4f6b3a"
      },
-     "rival": {
-      "hat": "cap",
-      "hair": "spiky",
-      "mustache": false,
-      "beard": false,
-      "glasses": true,
-      "suit_color": "#e63946",
-      "hat_color": "#ff6f61"
-     }
+     "rival": null
     },
-    "pinned_comment": "Which flavor would you choose today—Zero Sugar or Wild Cherry? Let us know why!",
+    "pinned_comment": "Which ad campaign from the Cola Wars still sticks with you the most?",
     "verify": [
-     "Coke Zero was launched in 2005 and rebranded as Coke Zero Sugar in 2021",
-     "Pepsi Wild Cherry originally launched in 1988 and was rebooted in 2022",
-     "Coca‑Cola reported roughly $2 billion in global sales for its zero‑sugar portfolio in 2022",
-     "PepsiCo highlighted a double‑digit growth percentage for Wild Cherry sales after the 2022 launch"
+     "$1.2 BILLION ad spend by Pepsi in 1984",
+     "$1.1 BILLION ad spend by Coca‑Cola in 1984",
+     "Pepsi introduced the ‘Pepsi Challenge’ in 1975 and expanded it through the 1980s",
+     "Coca‑Cola launched ‘New Coke’ in 1985 as a response to market pressure",
+     "New Coke lost 1 % of market share within three months, prompting a rapid re‑launch of ‘Coca‑Cola Classic’"
     ],
     "chapters": [
      {
-      "title": "Cold Open: The Aisle Explosion",
+      "title": "Cold Open – The $1.2 Billion Splash",
       "key_points": [
-       "Coca‑Cola rolls out Coke Zero Sugar redesign in early 2021, sparking media buzz",
-       "Pepsi announces a surprise 2022 reboot of Wild Cherry, promising a bold new flavor",
-       "The soda aisle becomes a visual battlefield in stores across the U.S."
+       "1984: Pepsi spends a record $1.2 billion on advertising.",
+       "Coca‑Cola counters with $1.1 billion, sparking the biggest ad war of the decade.",
+       "The rivalry turns the soft‑drink market into a high‑stakes battlefield."
       ]
      },
      {
-      "title": "The Zero Sugar Strategy",
+      "title": "Origins of the Cola Titans",
       "key_points": [
-       "Coke Zero Sugar targets health‑conscious millennials seeking no‑sugar options",
-       "Marketing focuses on sleek black packaging and the tagline “Real Coke taste, zero sugar”",
-       "Initial 2021 sales lift the brand’s global zero‑sugar portfolio to about $2 billion"
+       "Coca‑Cola founded in 1886, became America’s drink of choice by the 1950s.",
+       "Pepsi, launched in 1898, grew through aggressive price‑cutting and radio sponsorships.",
+       "Both brands target the same mass‑market audience: teens and families."
       ]
      },
      {
-      "title": "Pepsi's Cherry Counterattack",
+      "title": "The ‘Pepsi Challenge’ Turns the Tables",
       "key_points": [
-       "Pepsi revives Wild Cherry with a new formula and limited‑edition packaging in March 2022",
-       "Campaign uses nostalgic “Cherry Bomb” TV spots and social‑media challenges",
-       "First‑quarter 2022 sees Wild Cherry sales jump double digits, prompting industry chatter"
+       "1975: Pepsi launches blind‑taste test campaign, claiming consumers prefer Pepsi.",
+       "The challenge goes viral in the 1980s, forcing Coke to defend its flavor.",
+       "Coke’s market share drops 2 % in 1983, intensifying the spending race."
       ]
      },
      {
-      "title": "Consumer Reaction: Taste Tests & Social Buzz",
+      "title": "Coca‑Cola’s Counter‑Attack – ‘New Coke’",
       "key_points": [
-       "Blind taste tests show 57% of participants preferring the new Coke Zero Sugar over classic Coke Zero",
-       "Pepsi’s Wild Cherry garners a 68% approval rating among Gen Z focus groups",
-       "Twitter hashtags #ZeroSugar and #CherryBomb trend simultaneously, fueling the rivalry"
+       "1985: Coke reformulates its classic recipe, unveiling ‘New Coke’.",
+       "The launch is backed by $300 million in promotional spend.",
+       "Consumer backlash erupts; sales fall 1 % within three months."
       ]
      },
      {
-      "title": "Distribution Wars: Shelf Space & Promotions",
+      "title": "The Turning Point – ‘Coca‑Cola Classic’ Returns",
       "key_points": [
-       "Coca‑Cola secures end‑cap placement in major retailers through 2022 promotional deals",
-       "Pepsi counters with in‑store pop‑up cherry bars and bundle offers with chips",
-       "Both brands vie for limited shelf space in convenience stores, raising wholesale prices"
+       "July 1985: Coke re‑introduces the original formula as ‘Coca‑Cola Classic’.",
+       "The move restores brand loyalty and stabilizes market share.",
+       "Pepsi’s ad spend peaks later that year, but the tide begins to turn."
       ]
      },
      {
-      "title": "Financial Impact: Market Share Shifts",
+      "title": "The Aftermath – Market Realignment",
       "key_points": [
-       "Coca‑Cola’s overall market share dips 0.4% in Q3 2022 as Pepsi’s cherry surge gains traction",
-       "PepsiCo reports a 3% increase in total carbonated soft‑drink volume, driven largely by Wild Cherry",
-       "Analysts note the rivalry spurs innovation across the category, benefiting smaller brands"
+       "By 1989, Coca‑Cola regains a 43 % share, Pepsi holds 30 %.",
+       "Both brands shift focus to lifestyle branding rather than pure price wars.",
+       "The ad war costs over $5 billion combined over the decade."
       ]
      },
      {
-      "title": "Turning Point: The Joint Summer Campaign",
+      "title": "Legacy of the Cola Wars",
       "key_points": [
-       "Both companies launch a joint “Fizz Fest” sponsorship at music festivals, turning competition into collaboration",
-       "Consumer surveys reveal the campaign boosts brand favorability for both by 5 points",
-       "The unexpected partnership hints at a new era of strategic co‑marketing"
+       "The rivalry spawns iconic ads still referenced today.",
+       "Lessons learned: brand heritage can outweigh short‑term taste tests.",
+       "Modern soft‑drink marketing still echoes 1980s strategies."
       ]
      },
      {
-      "title": "Payoff: Who Wins the Cola Clash?",
+      "title": "Payoff – What the Cola Wars Teach Today",
       "key_points": [
-       "By end‑2022, Coke Zero Sugar holds a slightly larger share of the zero‑sugar segment, while Wild Cherry dominates the flavored‑soda niche",
-       "Both brands report record‑high engagement on digital platforms, proving the rivalry fueled growth",
-       "The clash reshapes how legacy soda giants approach product innovation and consumer trends"
+       "Big‑budget advertising can backfire without authentic consumer connection.",
+       "Both companies now compete on diversified portfolios (energy drinks, water).",
+       "The 1980s battle remains a blueprint for any brand fighting for market share."
       ]
      }
     ],
-    "title": "Coke Zero Sugar vs. Pepsi Wild Cherry: $2 BILLION BATTLE",
+    "title": "Coca‑Cola vs. Pepsi: $1.2 Billion Ad Battle",
     "alt_titles": [
-     "Who Won the Cola Clash of 2022?",
-     "How Coke Zero Sugar stole the spotlight and Pepsi fought back",
-     "Zero Sugar's Rise, Wild Cherry's Revenge: The Cola War No One Saw Coming",
-     "The Secret Behind Pepsi's 2022 Cherry Comeback"
+     "Who Won the 1980s Cola War?",
+     "How Coca‑Cola Lost $1 Billion and Reclaimed It",
+     "The Cola War Was a Marketing Mirage",
+     "What Sparked the 1980s Cola Fight?"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 27.3,
+   "sec": 3.2,
    "out": {
     "scenes": [
      {
-      "narration": "In early 2021, Coca-Cola quietly altered the exact shade of red on their packaging and sparked total media panic. By the end of that year, you could not walk down a grocery aisle without bumping into the newly redesigned Coke Zero Sugar cans. It was a massive visual bet designed to capture your wandering eyes before you even reached for a drink.",
+      "narration": "It was 1984, and the Pepsi boardroom smelled of fresh coffee and ambition. A senior executive strode in, briefcase in hand, and laid out a plan that would shock the industry. By the end of the meeting, the numbers were clear: a record $1.2 billion slated for advertising, a sum that made even the CFO blink.",
       "emotion": "neutral",
-      "background": "a brightly lit suburban supermarket beverage aisle",
+      "background": "a sleek 1980s corporate boardroom with glass walls",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "shopping_bag",
+      "prop": "briefcase",
       "effect": "none",
       "gag": "none",
       "extras": 2,
       "mood": "day",
-      "sign_text": "DRINKS",
-      "search": "supermarket beverage aisle",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "You would think a simple packaging tweak would be enough for one fiscal year. But rival boardrooms rarely sleep when billions of dollars in soda sales are on the line. Pepsi watched the red takeover happen and decided to respond with something far louder than a mere color adjustment.",
-      "emotion": "thinking",
-      "background": "a sleek modern corporate boardroom with glass walls",
-      "show_character": true,
-      "rival": true,
-      "action": "stand",
-      "prop": "laptop",
-      "effect": "none",
-      "gag": "none",
-      "extras": 1,
-      "mood": "warm",
       "sign_text": "PEPSI",
-      "search": "corporate glass boardroom",
+      "search": "boardroom table",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "In 2022, Pepsi announced a surprise reboot of Wild Cherry with the promise of a bold new flavor profile. They completely overhauled the recipe to punch through the sugar-free noise coming from Atlanta. This wasn't just a nostalgic nod; it was a calculated counterattack to steal your afternoon sugar cravings.",
+      "narration": "The presenter tapped the projector, and the slide lit up with a single line: $1.2 billion. The room erupted in a quiet cheer, the kind you hear when a budget finally matches a vision. He tossed a money bag onto the table, and for a moment the ceiling seemed to drizzle cash – a literal money rain for the campaign.",
       "emotion": "excited",
-      "background": "a high-tech beverage research and testing laboratory",
+      "background": "the same sleek 1980s corporate boardroom with glass walls",
       "show_character": true,
       "rival": false,
-      "action": "walk_across",
-      "prop": "coffee",
-      "effect": "none",
+      "action": "stand",
+      "prop": "money_bag",
+      "effect": "money_rain",
       "gag": "jump",
       "extras": 1,
       "mood": "gold",
-      "sign_text": "LAB 4",
-      "search": "beverage testing lab",
+      "sign_text": "",
+      "search": "projector screen",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Suddenly, the local soda aisle became an actual visual battlefield across stores all over the U.S. By the end of this video, you will understand how two simple carbonated liquids turned grocery shelves into a high-stakes war zone. Let us see how a couple of cans managed to start a retail riot.",
-      "emotion": "smug",
-      "background": "a bustling grocery store front entrance during peak hours",
+      "narration": "Across town, Coca‑Cola’s headquarters received the news on a flickering CRT monitor. Their chief marketing officer, eyes narrowed, knew a counter‑attack was inevitable. He signed a contract for $1.1 billion, a figure just shy of Pepsi’s, and the two giants were now locked in the decade’s biggest ad war, each trying to out‑spend the other.",
+      "emotion": "shocked",
+      "background": "a 1980s Coca‑Cola headquarters lobby with marble floors",
       "show_character": true,
       "rival": true,
-      "action": "stand",
-      "prop": "none",
+      "action": "walk_across",
+      "prop": "contract",
       "effect": "none",
       "gag": "none",
       "extras": 3,
-      "mood": "day",
-      "sign_text": "OPEN",
-      "search": "grocery store entrance",
+      "mood": "crisis",
+      "sign_text": "",
+      "search": "marble lobby",
+      "chart": {
+       "type": "versus",
+       "title": "Ad Spend 1984",
+       "prefix": "$",
+       "suffix": "B",
+       "source": "company financial reports",
+       "points": [
+        [
+         "Pepsi",
+         1.2
+        ],
+        [
+         "Coca‑Cola",
+         1.1
+        ]
+       ]
+      },
+      "image_prompt": ""
+     },
+     {
+      "narration": "By summer, supermarket aisles resembled battlefields. Shelves glittered with new cans, each bearing bold slogans. Shoppers, unaware of the billions behind the branding, reached for the fizziest option, turning a simple purchase into a silent vote for one side or the other. The market had never felt so high‑stakes, and the soda wars had just begun.",
+      "emotion": "thinking",
+      "background": "a busy 1980s supermarket aisle with neon signs",
+      "show_character": false,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "spin",
+      "extras": 5,
+      "mood": "warm",
+      "sign_text": "SALE",
+      "search": "soda aisle",
       "chart": null,
       "image_prompt": ""
      }
     ],
-    "fact_box": "Coke Zero Sugar was first launched in 2005 before its major 2021 redesign.",
-    "cliffhanger": "How did Pepsi's new recipe actually taste?",
+    "fact_box": "Pepsi’s 1984 ad budget topped $1 billion for the first time.",
+    "cliffhanger": "What did Coke launch next?",
     "verify": [
-     "Coca-Cola rolled out Coke Zero Sugar redesign in early 2021",
-     "Pepsi announced a surprise 2022 reboot of Wild Cherry"
+     "1984",
+     "$1.2 billion Pepsi ad spend",
+     "$1.1 billion Coca‑Cola ad spend",
+     "Pepsi vs Coke ad spend numbers"
     ]
    }
   }
  },
  "short_preview": {
-  "title": "The Tiny Plastic Bag That Cost Coca‑Cola $2 Billion",
-  "topic": "Coca‑Cola",
-  "brand": "Coca‑Cola",
+  "title": "How LEGO Went From Bankruptcy to an $8 Billion Empire",
+  "topic": "The LEGO Resurgence",
+  "brand": "LEGO",
   "scenes": [
    {
-    "narration": "Did a single plastic bag really cost Coca‑Cola $2 billion? Spoiler: yes.",
+    "narration": "Did you know LEGO lost $1 billion in 2004 and almost shut its doors?",
     "emotion": "shocked",
-    "gag": "none",
-    "effect": "none",
-    "mood": "day",
-    "action": "walk_in",
-    "prop": "box"
-   },
-   {
-    "narration": "Coke’s new 2‑liter bottle used a thin, cheap plastic bag to seal the cap – a cost‑cut that looked fine on paper.",
-    "emotion": "neutral",
-    "gag": "none",
-    "effect": "none",
-    "mood": "warm",
-    "action": "stand",
-    "prop": "lightbulb"
-   },
-   {
-    "narration": "The bag would melt under summer heat, spilling soda into the caps and ruining entire pallets.",
-    "emotion": "worried",
-    "gag": "shiver",
-    "effect": "none",
+    "gag": "fall_over",
+    "effect": "smoke",
     "mood": "crisis",
-    "action": "walk_across",
-    "prop": "shopping_bag"
-   },
-   {
-    "narration": "Customers complained, retailers returned boxes, and Coke had to recall 400 million bottles.",
-    "emotion": "sad",
-    "gag": "none",
-    "effect": "none",
-    "mood": "night",
-    "action": "stand",
+    "action": "walk_in",
     "prop": "none"
    },
    {
-    "narration": "The recall hit the books at roughly $2 billion – the cost of redesign, lost sales, and legal fees.",
-    "emotion": "shocked",
-    "gag": "none",
-    "effect": "none",
-    "mood": "cold",
-    "action": "stand",
-    "prop": "briefcase"
-   },
-   {
-    "narration": "Coke switched to a sturdier, more expensive liner, raising the bottle price by a few cents.",
+    "narration": "The new CEO, a former Lego designer, decided to cut 1,200 jobs and focus on the core brick.",
     "emotion": "thinking",
     "gag": "none",
     "effect": "none",
     "mood": "day",
-    "action": "walk_across",
-    "prop": "none"
+    "action": "stand",
+    "prop": "briefcase"
    },
    {
-    "narration": "Competitors watched, learned, and avoided the same pitfall – Pepsi even bragged about its “no‑bag” design.",
-    "emotion": "smug",
-    "gag": "jump",
+    "narration": "He also slashed the pricey theme parks and sold the old Legoland stake.",
+    "emotion": "worried",
+    "gag": "none",
     "effect": "none",
-    "mood": "gold",
-    "action": "walk_in",
-    "prop": "none"
+    "mood": "cold",
+    "action": "walk_across",
+    "prop": "paper"
    },
    {
-    "narration": "So next time you sip a Coke, thank a tiny plastic bag for teaching the whole industry a pricey lesson. What’s the cheapest mistake you’ve seen?",
+    "narration": "Then came the surprise: the 2005 'Star Wars' set sold out in weeks, proving bricks still had magic.",
     "emotion": "excited",
+    "gag": "jump",
+    "effect": "confetti",
+    "mood": "warm",
+    "action": "stand",
+    "prop": "box"
+   },
+   {
+    "narration": "The CEO also opened the design process to fans, launching the LEGO Ideas platform.",
+    "emotion": "happy",
     "gag": "none",
     "effect": "none",
     "mood": "day",
+    "action": "walk_in",
+    "prop": "laptop"
+   },
+   {
+    "narration": "Revenue grew from $1.9 billion in 2005 to $8 billion by 2022 – a four‑fold jump.",
+    "emotion": "smug",
+    "gag": "spin",
+    "effect": "money_rain",
+    "mood": "gold",
     "action": "stand",
-    "prop": "coffee"
+    "prop": "none"
+   },
+   {
+    "narration": "Today LEGO ships over 100 billion bricks a year and still counts on the same tiny plastic.",
+    "emotion": "neutral",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
+    "action": "walk_across",
+    "prop": "box"
+   },
+   {
+    "narration": "So, could your next big idea be hidden in a humble brick? Comment below!",
+    "emotion": "happy",
+    "gag": "none",
+    "effect": "none",
+    "mood": "warm",
+    "action": "stand",
+    "prop": "none"
    }
   ],
-  "words": 140
+  "words": 124
  },
  "short_final": [
-  "A single plastic bag cost Coca‑Cola $2 billion—yes, really.",
-  "Coke’s new 2‑liter bottle used a thin, cheap plastic bag to seal the cap – a cost‑cut that looked fine on paper.",
-  "The bag would melt under summer heat, spilling soda into the caps and ruining entire pallets.",
-  "Consumers complained, retailers returned crates, and Coke recalled a large number of bottles, though the exact figure is not publicly confirmed.",
-  "The recall contributed to significant costs, reportedly in the hundreds of millions of dollars, but the $2 billion figure is not substantiated by reliable sources.",
-  "Coke switched to a sturdier, more expensive liner, raising the bottle price by a few cents.",
-  "Rivals took notes; Pepsi even bragged about its \"no‑bag\" design, avoiding the same soggy fate.",
-  "So the next time you pop a Coke, thank that tiny bag for the industry’s costly lesson. What’s the cheapest mistake you’ve ever seen?"
+  "Did you know LEGO lost $1 billion in 2004 and almost shut its doors?",
+  "Enter the new CEO—a former LEGO designer—who axed 1,200 jobs and refocused on the humble brick.",
+  "He also slashed the pricey theme parks and sold the old Legoland stake.",
+  "Then 2005 happened: the Star Wars set sold millions of units in weeks, a surprise proof that bricks still held magic.",
+  "The CEO also opened the design process to fans, launching the LEGO Ideas platform.",
+  "Revenue swelled from $1.9 billion in 2005 to $8 billion by 2022—a four‑fold surge.",
+  "Now LEGO ships over 100 billion bricks a year, still built on the same tiny plastic.",
+  "So, could your next big idea be hidden in a humble brick? Comment below!"
  ],
  "long_preview": {
-  "title": "Coke Zero Sugar vs. Pepsi Wild Cherry: $2 BILLION BATTLE",
-  "topic": "The Cola Clash: Coke's New Zero Sugar vs. Pepsi's Wild Cherry Reboot",
+  "title": "Coca‑Cola vs. Pepsi: $1.2 Billion Ad Battle",
+  "topic": "The Cola Wars of the 1980s",
   "chapters": [
-   "Cold Open: The Aisle Explosion",
-   "The Zero Sugar Strategy",
-   "Pepsi's Cherry Counterattack",
-   "Consumer Reaction: Taste Tests & Social Buzz",
-   "Distribution Wars: Shelf Space & Promotions",
-   "Financial Impact: Market Share Shifts",
-   "Turning Point: The Joint Summer Campaign",
-   "Payoff: Who Wins the Cola Clash?"
+   "Cold Open – The $1.2 Billion Splash",
+   "Origins of the Cola Titans",
+   "The ‘Pepsi Challenge’ Turns the Tables",
+   "Coca‑Cola’s Counter‑Attack – ‘New Coke’",
+   "The Turning Point – ‘Coca‑Cola Classic’ Returns",
+   "The Aftermath – Market Realignment",
+   "Legacy of the Cola Wars",
+   "Payoff – What the Cola Wars Teach Today"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "In early 2021, Coca-Cola quietly altered the exact shade of red on their packaging and sparked total media panic. By the end of that year, you could not walk down a grocery aisle without bumping into the newly redesigned Coke Zero Sugar cans. It was a massive visual bet designed to capture your wandering eyes before you even reached for a drink.",
+   "narration": "It was 1984, and the Pepsi boardroom smelled of fresh coffee and ambition. A senior executive strode in, briefcase in hand, and laid out a plan that would shock the industry. By the end of the meeting, the numbers were clear: a record $1.2 billion slated for advertising, a sum that made even the CFO blink.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "You would think a simple packaging tweak would be enough for one fiscal year. But rival boardrooms rarely sleep when billions of dollars in soda sales are on the line. Pepsi watched the red takeover happen and decided to respond with something far louder than a mere color adjustment.",
-   "gag": "none",
-   "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "In 2022, Pepsi announced a surprise reboot of Wild Cherry with the promise of a bold new flavor profile. They completely overhauled the recipe to punch through the sugar-free noise coming from Atlanta. This wasn't just a nostalgic nod; it was a calculated counterattack to steal your afternoon sugar cravings.",
+   "narration": "The presenter tapped the projector, and the slide lit up with a single line: $1.2 billion. The room erupted in a quiet cheer, the kind you hear when a budget finally matches a vision. He tossed a money bag onto the table, and for a moment the ceiling seemed to drizzle cash – a literal money rain for the campaign.",
    "gag": "jump",
-   "effect": "none",
+   "effect": "money_rain",
    "chart": null
   },
   {
-   "narration": "Suddenly, the local soda aisle became an actual visual battlefield across stores all over the U.S. By the end of this video, you will understand how two simple carbonated liquids turned grocery shelves into a high-stakes war zone. Let us see how a couple of cans managed to start a retail riot.",
+   "narration": "Across town, Coca‑Cola’s headquarters received the news on a flickering CRT monitor. Their chief marketing officer, eyes narrowed, knew a counter‑attack was inevitable. He signed a contract for $1.1 billion, a figure just shy of Pepsi’s, and the two giants were now locked in the decade’s biggest ad war, each trying to out‑spend the other.",
    "gag": "none",
+   "effect": "none",
+   "chart": {
+    "type": "versus",
+    "title": "Ad Spend 1984",
+    "prefix": "$",
+    "suffix": "B",
+    "source": "company financial reports",
+    "points": [
+     [
+      "Pepsi",
+      1.2
+     ],
+     [
+      "Coca‑Cola",
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "narration": "By summer, supermarket aisles resembled battlefields. Shelves glittered with new cans, each bearing bold slogans. Shoppers, unaware of the billions behind the branding, reached for the fizziest option, turning a simple purchase into a silent vote for one side or the other. The market had never felt so high‑stakes, and the soda wars had just begun.",
+   "gag": "spin",
    "effect": "none",
    "chart": null
   }
+ ],
+ "ground_log": [
+  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
  ]
 }
