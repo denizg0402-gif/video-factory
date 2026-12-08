@@ -1,0 +1,92 @@
+Story angle: THE COLLAPSE: how a giant fell
+Agent 'story scout': Enron - The Collapse of Enron – Energy Trading, Lies, and the $74 Billion Crash (37); Yahoo! - The Fall of Yahoo! – From Search King to Junkyard (37); Lehman Brothers - The Downfall of Lehman Brothers – The Investment Bank That Broke the World (35); BlackBerry - The Crash of BlackBerry – From Business Icon to Irrelevant Phone (34)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Collapse of Enron – Energy Trading, Lies, and the $74 Billion Crash (0 facts from Wikipedia: Enron, Wikipedia: Enron scandal, Wikipedia: Enron: The Smartest Guys in the Room)
+Agent 'researcher' (Wikipedia): SUPPORTED - Enron's $63.4 B Bankruptcy and $101 B Revenue Collapse (8 facts from Wikipedia: Enron, Wikipedia: Enron scandal, Wikipedia: Enron: The Smartest Guys in the Room)
+Topic: The Collapse: How Enron Fell | Enron's $101 Billion Collapse: The Biggest Bankruptcy Ever | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+Agent 'retention editor': improved 16 of 16 scenes
+Agent 'retention editor': improved 16 of 16 scenes
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+Agent 'fact checker': corrected 1 scenes
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+Agent 'source checker': corrected 0 scenes against the research text
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+Agent 'source checker': corrected 1 scenes against the research text
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+Agent 'source checker': corrected 2 scenes against the research text
+Agent 'source checker': corrected 0 scenes against the research text
+Agent 'web fact checker' unavailable: ['gemini-3.6-flash: 429 {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do']
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+  "error": {
+  "error": {
+  "error": {
+call_gemini failed: all Gemini models failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortl')
+call_groq failed: 429 rate limited: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6v6yh7gjvhd2cv` service tier `on_demand` on tokens per 
+Agent 'packager': new titles and thumbnail text
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (07:07)
+SECONDS: 2255
+QUALITY CHECK PASSED
+QC_RC: 0
+-----
+TITLE:
+How Enron Turned $101 Billion Into Pennies Overnight
+
+OTHER TITLE OPTIONS (pick one if you like it more):
+- Did Enron's $63.4 Billion Empire Deserve To Fall So Fast?
+- The Inside Story of Enron and the $924 Million Stock Cashing Out
+- Enron Went From $90 Shares to Pennies. How Did It Happen?
+- Enron's $101 Billion Illusion That Fooled the Entire Market
+
+DESCRIPTION:
+Discover how Enron grew from a modest utility merger into a $101 billion giant before collapsing into the largest bankruptcy in U.S. history. Uncover the creative accounting tricks, the massive stock sell-offs, and the stunning drop from $90 to pennies. Watch how a corporate titan vanished and left creditors fighting for a fraction of their debt.
+
+CHAPTERS:
+00:00 Cold Open: The Day Enron Crumbled
+01:00 From Houston Gas to Energy Giant
+01:57 The Aggressive Growth Playbook
+02:58 The House of Cards: Accounting Tricks
+03:54 The Unraveling Begins
+04:42 Bankruptcy and the Fallout
+05:31 Aftermath: Creditors and Recovery
+06:17 Lessons Learned and the Legacy
+
+#business #brandstory #businesshistory
+
+TAGS:
+Enron, Enron Scandal, Business Collapse, Corporate Fraud, Chapter 11 Bankruptcy, Wall Street, Accounting Trick, Stock Market Crash, Financial History, Boardroom Tales
+
+PINNED COMMENT (post it right after upload):
+If you saw a company claiming $101 billion in revenue while its stock plummeted from $90 to pennies, would you have trusted the numbers?
+
+THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
+
+STORY ANGLE: THE COLLAPSE: how a giant fell
+SCENE VISUALS: {'ai background': 25, 'chart': 7}
+
+FACT CHECKER AGENT CORRECTED:
+- Scene 16 falsely claimed Enron hid $101 billion in revenue and whispered a secret $63.4 billion debt, which contradicts the sheet.
+- (source) The text states Enron had claimed revenues of nearly $101 billion during 2000 and $63.4 billion in assets, and that the bankruptcy was filed in late 2001 rather than 'early 2001'.
+- (source) The source text states Enron employed approximately 20,600 staff before bankruptcy, not that they all vanished overnight.
+- (source) The source text does not mention the total wound size in the context of the CrossCountry Energy sale comparison; the $63.4 billion figure refers to its assets at bankruptcy.
+
+CHECK BEFORE UPLOAD (verify these facts online):
+- $101 billion revenue in 2000
+- $63.4 billion assets at bankruptcy
+- Bankruptcy filed December 2 2001
+- 20,600 staff before bankruptcy
+- Share price fell from $90 to pennies
+- Largest Chapter 11 filing at the time
+- CrossCountry Energy sold for $2.45 billion
+- May 2011 $21.8 billion distributed to creditors
+- $101 billion revenue in 2000
+- $63.4 billion assets at bankruptcy
+- Bankruptcy filed December 2 2001
+- Largest Chapter 11 filing at the time
+- CrossCountry Energy sold for $2.45 billion
+- May 2011 $21.8 billion distributed to creditors
+- Enron filed for bankruptcy on December 2, 2001
+- Enron held $63.4 billion in assets
+- Share price fell from $90 in summer 2000 to pennies by late 2001
+- 1985 merger of Houston Natural Gas and InterNorth
