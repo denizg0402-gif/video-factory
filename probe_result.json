@@ -1,9 +1,9 @@
 {
- "time": "2026-12-08 18:49:51",
+ "time": "2026-12-08 19:00:32",
  "steps": {
   "gemini_models": {
    "ok": true,
-   "sec": 0.1,
+   "sec": 0.2,
    "out": [
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
@@ -14,12 +14,12 @@
   },
   "groq_model": {
    "ok": true,
-   "sec": 0.2,
+   "sec": 0.1,
    "out": "openai/gpt-oss-120b"
   },
   "wiki_text": {
    "ok": true,
-   "sec": 0.4,
+   "sec": 0.9,
    "out": [
     14000,
     [
@@ -40,68 +40,70 @@
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 44.3,
+   "sec": 90.4,
    "out": {
-    "topic": "From a Small Kitchen to a Global Snack Giant: The Rise of Oreo",
-    "brand": "Oreo",
-    "hook": "Did you know the world’s favorite cookie was once a bakery’s leftover experiment?",
+    "topic": "Airbnb’s Rise from Air Mattresses to Global Marketplace",
+    "brand": "Airbnb",
+    "hook": "Two designers turned their living room into a hotel and sparked a hospitality revolution!",
     "facts": [
-     "Oreo cookies were introduced in 1912 by Nabisco.",
-     "The brand has been owned by Mondelez International since its acquisition of Nabisco in 2012.",
-     "Oreo cookies are available in more than 100 countries.",
-     "Oreo has been the highest‑selling cookie brand in the world since 2014.",
-     "Double Stuf Oreo was introduced in 1974 and has about double the normal amount of crème filling.",
-     "Football Oreo was introduced in 1976.",
-     "Big Stuf Oreo was introduced in 1987 and discontinued in 1991; each Big Stuf contained 250 calories and 13 grams of fat.",
-     "Golden Oreo was introduced in 2004 as a vanilla‑flavored wafer alternative.",
-     "Oreo Mini was introduced in 1991, discontinued in the late 1990s, and re‑released in 2000.",
-     "The Global Oreo Vault campaign was announced in October 2020 to protect the recipe from a possible 2018 VP1 asteroid impact in November 2020."
+     "In October 2007, in San Francisco, California, roommates Brian Chesky and Joe Gebbia put an air mattress in their living room and turned it into a bed and breakfast during an Industrial Designers Society of America conference.",
+     "In February 2008, Nathan Blecharczyk joined as chief technology officer and the third co‑founder of the new venture named \"AirBed & Breakfast\".",
+     "The site Airbedandbreakfast.com was launched on August 11, 2008.",
+     "By March 2009, the site had 10,000 users and 2,500 listings.",
+     "In March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses.",
+     "At the March 2011 South by Southwest conference, Airbnb won the \"app\" award.",
+     "In July 2014, Airbnb revealed design revisions, introduced a new logo, and announced a partnership with expense‑reporting service Concur.",
+     "By October 2019, two million people were staying with Airbnb each night.",
+     "On December 10, 2020, Airbnb became a public company via an IPO, raising $3.5 billion and offering shares at $68 per share.",
+     "During the COVID‑19 pandemic, the company laid off approximately 1,900 employees, about 25 % of its workforce in the Americas, Europe, and Asia."
     ],
     "funny": [
-     "The Global Oreo Vault was a parody bunker in Svalbard, Norway, created in case a 2018 asteroid hit Earth in November 2020.",
-     "A majority of people think the older Hydrox cookie is an imitation of Oreo, even though Oreo copied Hydrox first."
+     "The founders raised $30,000 by selling election‑themed cereal boxes called \"Obama O's\" and \"Cap'n McCains\" at the 2008 Democratic National Convention.",
+     "Former U.S. Attorney General Eric Holder was hired in July 2016 to help craft an anti‑discrimination policy after hosts were refusing guests with Black‑sounding names.",
+     "In August 2017, Airbnb cancelled bookings and closed accounts of attendees of the white‑supremacist Unite the Right rally in Charlottesville, citing its anti‑discrimination terms of service.",
+     "In 2014, linguist Mark Liberman noted that Airbnb’s legal agreements total 55,081 words, about the size of a short novel, making them surprisingly lengthy."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Oreo",
-      "uri": "https://en.wikipedia.org/wiki/Oreo"
+      "title": "Wikipedia: Airbnb",
+      "uri": "https://en.wikipedia.org/wiki/Airbnb"
      },
      {
-      "title": "Wikipedia: Android Oreo",
-      "uri": "https://en.wikipedia.org/wiki/Android_Oreo"
+      "title": "Wikipedia: Inside Airbnb",
+      "uri": "https://en.wikipedia.org/wiki/Inside_Airbnb"
      },
      {
-      "title": "Wikipedia: Oreo boycott",
-      "uri": "https://en.wikipedia.org/wiki/Oreo_boycott"
+      "title": "Wikipedia: Brian Chesky",
+      "uri": "https://en.wikipedia.org/wiki/Brian_Chesky"
      }
     ],
-    "story": "Oreo grew from a 1912 kitchen invention to the world’s top‑selling cookie brand.",
-    "source_text": "### Wikipedia: Oreo\nOreo ( ; stylized in all caps) is an American brand of sandwich cookie consisting of two cocoa biscuits with a sweet fondant filling. Oreos were introduced in 1912 by Nabisco, and the brand has been owned by Mondelez International since its acquisition of Nabisco in 2012. Oreo cookies are available in more than 100 countries. Many varieties of Oreo cookies have been produced, and limited-edition runs have become popular in the 21st century.\nOreo cookies are an imitation of the Hydrox chocolate cream-centered cookie introduced in 1908, but they had outstripped Hydrox in popularity so largely that a majority of the general public believe Hydrox is instead an imitation of Oreo. Oreo has been the highest-selling cookie brand in the world since 2014.\n\n\n=== Global Oreo Vault ===\nIn October 2020, Nabisco announced on social media that it had created a small concrete bunker in Svalbard, Norway to preserve the Oreo recipe in the extremely unlikely event that the 2018 VP1 asteroid impacted the Earth on November 2 or 3, 2020. The image of the vault was based on the Svalbard Global Seed Vault, and its supposed coordinates were placed near the seed vault. The vault supposedly contained Oreos wrapped in Mylar, powdered milk and the recipe for Oreo cookies. The campaign was inspired by a tweet posted on October 3, 2020. The company uploaded a series of scripted parody videos about the vault to YouTube, and released social media content that built up to a mockumentary about the vault's creation. The stunt was created by the Oreo marketing team and advertising agencies 360i and The Community.\nThe campaign was nominated for and received several awards for advertisements and online content. It was nominated for a 2020 Clio Award, and 2021 Webby Award, and won a 2021 Muse Award, Shorty Award, and Cresta Award. The campaign also won Adweek's Reader's Choice bracket for marketing events of the year.\n\n\n== Varieties ==\n\nIn addition to their traditional design of two chocolate wafers separated by a crème filling, Oreo cookies have been produced in a multitude of different varieties since they were first introduced. This list is only a guide to some of the more notable and popular types; not all are available in every country. The main varieties in the United States are:\n\nDouble Stuf Oreo – Introduced in 1974, this variety has about double the normal amount of crème filling as the original. Available with various flavors of crème filling: original, chocolate, peanut butter, cool mint, and birthday cake. In the UK these are called Double Creme Oreos and are only available in original flavor. The Golden Double Stuf Oreo, featuring golden Oreo wafers with a double portion of original vanilla-flavored crème, was introduced in 2009.\nFootball Oreo – Gridiron football-shaped Oreo cookies, introduced in 1976.\nBig Stuf Oreo – A short-lived variety of the Oreo cookie, introduced in 1987 but discontinued in 1991; these were several times the size of a normal Oreo. Sold individually, each Big Stuf contained 250 calories (1,000 kJ) and 13 grams of fat.\nGolden Oreo – Introduced in 2004, this has \"golden\" vanilla-flavored wafers on the outside of the cookie, as an alternative to the original chocolate-flavored wafers. Available with various flavors of crème filling including original, chocolate, lemon and birthday cake. The chocolate crème variety, being the reverse of the original cookie, was known as the Uh-Oh Oreo until 2007.\nOreo Mini – Introduced in 1991, these are miniature bite-sized versions of the original Oreo cookie. After being discontinued in the late 1990s, they were re-released in 2000 along with the redesigned 2001 Dodge Caravan minivan as part of a promotional tie-in with Daimler AG. Their packaging in the 1990s consisted of a \"miniaturized\" version of the full-sized cardboard tray and box used in Oreo packaging at the time. Their revised packaging consists of an aluminum foil bag. Oreo Minis are available with various flavors of crème filling including original, chocolate, strawberry, and the new mint flavor which debuted in 2015. As well as the bagged version, they are also sold in Nabisco To-Go Cups, lidded plastic cups which fit into car cup-holders.\nOreo Cakesters – Introduced in 2007, Oreo Cakesters are Oreo's version of a whoopie pie, soft chocolate snack cakes with vanilla, chocolate or peanut butter creme in the middle. They were discontinued in 2012. They returned in 2022 after a petition was started to have them brought back. The same year, Nabisco announced that Cakesters would be making a return in 2022, including Oreo and Nutter Butter varieties.\nMega Stuf Oreo – Released in February 2013, the Mega Stuf variety is similar to Double Stuf, but with even more white crème filling. They come in both chocolate and golden wafer varieties.\nOreo Thins – Introduced in July 2015, this is a thin version of the original Oreo cookie. Thins come in both chocolate and golden wafer varieties, with various crème flavors including chocolate, mint, lemon and tiramisu. Each cookie contains only 40 calories; they are 66% thinner than the original version.\nChocolate Oreo – An Oreo cookie with chocolate crème filling.\nMint Oreo – A variety of Oreo with two chocolate wafers separated by a mint-flavored crème filling.\nThe Most Stuf – Introduced in January 2019, an initially limited edition Oreo with approximately four times the amount of crème filling of a standard Oreo. After two limited runs, it was quietly brought back as a permanent product in late 2020. While they were first offered in traditional Oreo packages and widely available when they were limited edition, the permanent version is only found in individual four-packs as well as 12 four-pack collections within convenience store settings.\nGluten Free – Introduced in January 2021, available in both traditional and Double Stuf varieties\nSpecial edition Double Stuf Oreo cookies are produced during springtime, and around Halloween and Christmas. These have colored frosting reflecting the current holiday: blue or yellow for springtime; orange for Halloween; and red or green for the Christmas holiday. One side of each seasonal cookie is stamped with an appropriate design; the spring cookies feature flowers, butterflies, etc., while the Halloween editions feature a jack o'lantern, ghost, cat, flock of bats, or broom-riding witch. The 2017 Halloween Oreo broke with this tradition, having orange-colored crème filling (albeit with classic vanilla flavor) but carrying no seasonal designs.\nIn some countries, Oreos come in a variety of flavors that are not familiar to the U.S. market. For example, Green Tea Oreos are only available in China and Japan, while Lemon Ice Oreos were only ever introduced in Japan or Blueberry\n\n### Wikipedia: Android Oreo\nAndroid Oreo (codenamed Android O during development) is the eighth major release and the 15th version of Android, a mobile operating system.\nIt was initially unveiled as an alpha quality developer preview in March 2017 and later made available to the public on August 21, 2017.\nIt contains several major features, including notification channels, picture-in-picture support for video, performance improvements, and battery usage optimization, and support for autofillers, Bluetooth 5, system-level integration with VoIP apps, wide color gamuts, and Wi-Fi Aware. Android Oreo also introduces two major platform features: Android Go – a software distribution of the operating system for low-end devices – and support for implementing a hardware abstraction layer.\nAs of June 2026, 2.03% of Android devices run Android Oreo, making it the 9th most widely used version of Android.\n\n\n== History ==\n\nAndroid Oreo was internally codenamed \"Oatmeal Cookie.\" On March 21, 2017, Google released the first developer preview of Android \"O\", available for the Nexus 5X, Nexus 6P, Nexus Player, Pixel C, and both Pixel smartphones. The second, considered beta quality, was released on May 17, 2017. The third developer preview was released on June 8, 2017, and offered a finalized version of the API. DP3 finalized the release's API to API level 26, changed the camera UI, reverted the Wi-Fi and cellular connectivity levels in the status bar back to Wi-Fi being on the left, added themed notifications, added a battery animation in Settings: Battery, a new icon and darker background for the Clock app, and a teardrop icon shape for apps.\nOn July 24, 2017, a fourth developer preview was released, which included the final system behaviors and the latest bug fixes and optimizations. Android \"O\" was officially released on August 21, 2017, under the name \"Oreo\", after the Oreo brand of sandwich cookie. Its lawn statue was unveiled at a promotional event across from Chelsea Market in New York City—a building which formerly housed a Nabisco factory where Oreo cookies were first produced. Factory images were made available for compatible Pixel and Nexus devices later that day. The Sony Xperia XZ1 and Sony Xperia XZ1 Compact were the first devices available with Oreo pre-installed.\nAndroid 8.1 was released in December 2017 for Pixel and Nexus devices, which features minor bug fixes and user interface changes.\n\n\n=== User experience ===\nNotifications can be snoozed, and batched into topic-based groups known as \"channels\". The 'Major Ongoing' feature orders the alerts by priority, pinning the most important application to the top slot. Android Oreo contains integrated support for picture-in-picture modes. The \"Settings\" app features a new design which has been reduced in size, with a white theme and deeper categorization of different settings, while its ringtone, alarm and notification sound settings now contain an option for adding custom sounds to the list. Tooltips can also be set for views.\nThe Android 8.1 update supports the display of battery percentages for connected Bluetooth devices, makes the notification shade slightly translucent, and dims the on-screen navigation keys to reduce the possibility of burn-in. Notification alert sounds are also limited to one per second for each app.\n\n\n=== Platform ===\nAndroid Oreo adds support for Neighborhood Aware Networking (NAN) for Wi-Fi based on Wi-Fi Aware, Bluetooth 5, wide color gamuts in apps, an API for autofillers, multiprocess and Google Browsing support for WebViews, an API to allow system-level integration for VoIP apps, and launching activities on remote displays. Android Runtime (ART) features performance improvements. Android Oreo contains additional limits on apps' background activities to improve battery life. Apps can specify \"adaptive icons\" for differently-shaped containers specified by themes, such as circles, squares, and squircles.\nAndroid Oreo adds native support for Advanced Audio Coding, aptX, aptX HD and LDAC Bluetooth codecs. Android Oreo supports new emoji that were included in the Unicode 10 standard. A new emoji font was also introduced, which notably redesigns its face figures to use a traditional circular shape, as opposed to the \"blob\" design that was introduced on KitKat. Support for downloadable fonts was introduced in Android Oreo; this functionality is also available for older versions of Android via the AndroidX Core library.\nThe Android architecture was revised so that low-level, vendor-specific code for supporting a device's hardware can be separated from the Android OS framework using a hardware abstraction layer known as the \"vendor interface\". Vendor interfaces must be forward-compatible with future versions of Android. This new architecture, called Project Treble, allows the quicker development and deployment of Android updates for devices, as vendors would only need to make the necessary modifications to their bundled software. All devices shipping with Oreo must support a vendor interface, but this feature is optional for devices being updated to Oreo from an earlier version. The \"seamless updates\" system introduced in Android 7.0 was also modified to download update files directly to the system partition, rather than requiring them to be downloaded to the user partition first. This reduces storage space requirements for system updates.\nAndroid Oreo introduces a new automatic repair system known as \"Rescue Party\"; if the operating system detects that core system components are persistently crashing during startup, it will automatically perform a series of escalating repair steps. If all automatic repair steps are exhausted, the device will reboot into recovery mode and prompt a factory reset.\nThe Android 8.1 update also introduces a neural network API designed to \"[provide] apps with hardware acceleration for on-device machine learning operations.\" This API is designed for use with machine learning platforms such as TensorFlow Lite, and specialized co-processors such as the Pixel Visual Core (featured in Google's Pixel 2 smartphones, but dormant until 8.1 is installed), but it also provides a CPU fallback mode.\n\n\n=== Android Go ===\n\nA tailored distribution for low-end devices known as Android Go was unveiled for Oreo; it is intended for devices with 1 GB of RAM or less. This mode includes platform optimizations to reduce mobile data usage (including enabling Data Saver mode by default) and a special suite of Google Mobile Services designed to be less resource- and bandwidth-intensive. The Google Play Store would also highlight lightweight apps suited for these devices. The operating system's interface is also modified, with the quick settings panel providing greater prominence to information regarding the battery, mobile data limit, and available storage, the recent apps menu using a modified layout and being\n\n### Wikipedia: Oreo boycott\nOreo boycott (also known as the Nabisco boycott and Mondelez boycott) is a boycott of the Oreo cookie and other Nabisco-manufactured products, including Chips Ahoy! and Cheese Nips. The boycott was prompted by the Mondelez company's decision to close its American factories and move",
+    "story": "Airbnb grew from a 2007 air‑mattress experiment in San Francisco to a global marketplace that went public in 2020 raising billions.",
+    "source_text": "### Wikipedia: Airbnb\nAirbnb, Inc. ( AIR-bee-en-BEE, an abbreviation of its original name, \"Airbed and Breakfast\") is an American company operating an online marketplace for short-and-long-term homestays, experiences and services in various countries and regions. It acts as a broker and charges a commission from each booking. Airbnb was founded in 2008 by Brian Chesky, Nathan Blecharczyk, and Joe Gebbia.\n\n\n== History ==\nIn October 2007, in San Francisco, California, to help fund their rent payments, roommates and former schoolmates Brian Chesky and Joe Gebbia came up with an idea of putting an air mattress in their living room and turning it into a bed and breakfast during a conference held by the Industrial Designers Society of America, when travelers had a hard time finding lodging in the city. After the idea was very successful, the pair realized that they had a possible business idea. In February 2008, Nathan Blecharczyk, Chesky's former roommate, joined as the chief technology officer and the third co-founder of the new venture, which they named \"AirBed & Breakfast\". They put together a website that offered short-term living quarters and breakfast for those who were unable to book a hotel in the saturated market. The site Airbedandbreakfast.com was launched on August 11, 2008.\nAfter the founders raised $30,000 by selling cereal named after the two candidates of the 2008 United States presidential election, Barack Obama and John McCain, mostly at the 2008 Democratic National Convention, computer programmer Paul Graham invited the founders to the January 2009 winter training session of his startup incubator, Y Combinator, which provided them with training and $20,000 in funding in exchange for a 6% interest in the company. With the website already built, they used the Y Combinator investment to fly to New York to meet users and promote the site. They returned to San Francisco with a profitable business model to present to West Coast investors. By March 2009, the site had 10,000 users and 2,500 listings.\nIn March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses. At the March 2011 South by Southwest conference, Airbnb won the \"app\" award. In July 2014, Airbnb revealed design revisions to the site and mobile app and introduced a new logo. It also announced a partnership with Concur, an expense reporting service for businesses.\n\nIn 2014, linguist Mark Liberman criticized the extreme length of the legal agreements that Airbnb members are required to accept, with the site's terms of service, privacy policy, and other policies amounting to \"55081 words, or about the size of a short novel, though much less readable\". \nIn April 2015, following the easing of restrictions on U.S. businesses to operate in Cuba, Airbnb expanded to Cuba, making it one of the first U.S. companies to do so. In July 2016, former attorney general Eric Holder was hired to help craft an anti-discrimination policy for Airbnb after reports showed that hosts were refusing to accept lodging requests from guests whose names suggested that they were black. As part of the reform, photos of prospective guests are hidden from hosts until requests for lodging are accepted.\nIn November 2016, Airbnb launched \"experiences\", whereby users can use the platform to book activities. In January 2017, along with serial entrepreneurs Gary Vaynerchuk, Ben Leventhal and Mike Montero, Airbnb led a $13 million investment in Resy, a restaurant reservation-booking app. In May 2017, the company launched Airbnbmag, a magazine co-published with Hearst Communications.\nIn August 2017, Airbnb cancelled numerous bookings, and closed accounts belonging to attendees of the white supremacist Unite the Right rally organized by Jason Kessler in Charlottesville, Virginia, citing its terms of service in which members must \"accept people regardless of their race, religion, national origin, ethnicity, disability, sex, gender identity, sexual orientation, or age.\"\nIn February 2018, the company announced Airbnb Plus, a collection of homes vetted for quality of services, comfort and design, as well as Beyond by Airbnb, which offers luxury vacation rentals. By October 2019, two million people were staying with Airbnb each night. In April 2019, Airbnb produced and financed Gay Chorus Deep South, a documentary launched by its Rausch Street Films division. The rights were sold to MTV, which aired the program on its network.\nDuring the COVID-19 pandemic, bookings dropped as much as 96% in some cities. However, bookings rose in many rural areas. The company pledged $250 million in payouts to hosts to compensate them for guest cancellations due to the pandemic. The company also laid off approximately 1,900 employees, or about 25% of its workforce in the Americas, Europe, and Asia due to the pandemic. On December 10, 2020, Airbnb became a public company via an initial public offering, raising $3.5 billion on Nasdaq. Shares valued at $238 million were offered to hosts on the platform at the price of $68 per share.\nAirbnb was one of the 15 leading sponsors of the 2022 Winter Olympics, held in Beijing, and was asked by human rights activists and groups to drop its sponsorship in March 2021 as part of diplomatic and activist boycotts over alleged human rights violations by the Chinese Communist Party, in particular the persecution of Uyghurs in China. These requests were ignored by the company.\nIn March 2022, Airbnb suspended business in Russia and Belarus due to international sanctions during the Russian invasion of Ukraine.\nIn May 2022, Airbnb ceased operations in China because of complicated and expensive laws and regulations that required Airbnb to send detailed information on guests to the government of China, which can be used to track people, as well as a decline in business due to COVID-19 lockdowns; China represented less than 1% of revenue for Airbnb. Airbnb was accused of being too willing to provide information to Chinese authorities, which led to the resignation of an Airbnb executive, who was also a former deputy director of the Federal Bureau of Investigation, in 2019 after 6 months of working. Airbnb had also been accused of allowing listings on land owned by the Xinjiang Production and Construction Corps, a Chinese state-owned paramilitary entity sanctioned under the Magnitsky Act for involvement in the persecut\n\n### Wikipedia: Inside Airbnb\nInside Airbnb is an investigatory/watchdog website launched by Murray Cox in 2016. It reports and visualizes scraped data on the property rental marketplace company Airbnb, focusing on highlighting illegal renting on the site and gentrification caused by landlords buying properties to rent on Airbnb.\n\n\n== History ==\nCox, an Australian-American community activist who moved to Brooklyn in 2008, first scraped information from the Airbnb website in 2014 and compared it to a public data release from the company in December 2015 for New York City. Working with a Canadian, Tom Slee, he found the company had removed over 1000 listings that violated New York's multiple dwelling law just before the data was released. They published a report titled \"How Airbnb’s Data Hid the Facts in New York City\" in February 2016. Airbnb said the listings were removed for violating policy, and it has since enforced a \"one host, one home\" policy in New York. Inside Airbnb has since published several more reports, including on how the service affects affordable housing in Los Angeles. After initially welcoming Airbnb with little regulation, Australian local government has used Inside Airbnb data following concerns about pressure on housing supply and affordability. As of 2019, the site provides data on 80 cities around the world.\n\n\n== Reception ==\nAirbnb says Cox's scraped data are inaccurate, because not all listings are active, some properties may be listed multiple times, and Inside Airbnb reports mean income rather than their preferred metric of median income, but Prof. David Wachsmuth of McGill University says the data are a good representation. Nicole Gurran and Peter Phibbs of the University of Sydney found that \"This data source has some critical limitations ... Nevertheless, the data provide a useful basis for examining and monitoring Airbnb practices and penetration across local and regional housing markets\". Airbnb has repeatedly criticised the site, including calling it \"garbage\", though Cox met with representatives from the company in February 2019.\n\n\n== Funding ==\nAs of 2019, the site costs around $10,000 per year to operate, with those costs covered by cities, researchers, and the hotel trade paying for data access.\n\n\n\n### Wikipedia: Brian Chesky\nBrian Joseph Chesky (born August 29, 1981) is an American businessman, industrial designer, and the co-founder and CEO of Airbnb. Chesky is the 290th richest person in the world according to Forbes, with a net worth of $9.2 billion, largely due to his 10 percent ownership stake in Airbnb.\n\n\n== Career ==\nChesky moved to Los Angeles following graduation from RISD to work for 3DID as an industrial designer. He designed toys, guitars, medical equipment, and other items at 3DID. Chesky became disillusioned with the job and long commutes, particularly after being part of a team that worked on the Pureflush toilet seat for the television show American Inventor. He reduced his hours at 3DID in 2007 to work on furniture designs.\nIn October 2007, he moved to San Francisco to live with RISD classmate Joe Gebbia. Chesky did not have enough money to pay his rent, and they opened their house to short-term renters as a bed and breakfast, providing air mattresses for guests to sleep on and Pop-Tarts for breakfast during the Industrial Designers Society of America conference, when hotel rooms were scarce. The business became Airbnb.\nGebbia and Chesky asked Nathan Blecharczyk to work on a new website for the company, then known as Airbed & Breakfast. The site launched before 2008's South by Southwest (SXSW) in Austin, Texas, and generated two bookings, one of which was Chesky. He met Michael Seibel at SXSW, who would later connect him with Y Combinator and led to significant investment for Airbnb. The company re-launched again before the 2008 Democratic National Convention in Denver, Colorado. It was featured in TechCrunch, driving so much traffic to the company website that it crashed. Chesky and his partners targeted microblogs to advertise the service, which led to a trickle-up to larger Denver-area publications including the Denver Post, then national publications including The New York Times. The strategy led to 800 room listings and 80 guest bookings.\nChesky and Gebbia had US$20,000 in debt each after the Democratic National Convention. They developed and designed election-themed cereal boxes to generate funds. They purchased 1,000 boxes of commercial cereals and repackaged them as \"Obama O's\" and \"Cap'n McCains\". Sales of the rebranded cereal generated between US$20,000–US$30,000 and allowed the two to pay most of their debts.\nIn early 2009, Chesky, Gebbia, and Blecharczyk enrolled in a Y Combinator startup course. The course provided US$20,000 in seed money and training from Paul Graham, among others, in exchange for a six-percent stake in the company. Sequoia Capital partner Greg McAdoo invested US$585,000 in what was now known as Airbnb at the end of the course. The company continued to operate out of Chesky's and Gebbia's apartment, with Chesky eventually moving out to live in locations for rent on the platform. He assumed the title of chief executive officer of Airbnb in fall 2010. In 2011, Chesky and the cofounders decided against purchasing Wimdu, a rival firm heavily funded by Rocket Internet. Instead, Airbnb purchased Accoleo, a German imitator, and began a rapid expansion in Europe.\nChesky wrote blog posts about Airbnb's efforts to rectify issues after a host's house was vandalized in 2011. He was criticized for his handling of the situation after his comments were publicly contradicted by the victim. This led to Chesky writing a public message acknowledging his failure, the expansion of the Airbnb customer service team, and the creation of a fund for hosts should similar situations arise in the future. According to journalist Leigh Gallagher, Chesky considered the moment a \"rebirth\" for Airbnb.\nDuring the coronavirus pandemic, Airbnb underwent significant restructuring, eliminating several departmental divisions and laying off approximately 1,900 employees. The company offered severance packages that included extended health care benefits and published a directory of affected employees. Chesky also took a more direct role in daily operations, involving senior leadership in broader company projects.\nIn December 2020, Airbnb became a public company via an initial public offering. Fortune ranked Chesky No. 43 on its \"100 Most Powerful People in Business\" in 2024.\n\n\n== Recognition ==\nIn 2015, Chesky was included on the Forbes list of America's Richest Entrepreneurs Under 40. Chesky was recognized on the Time 100 for 2015. In May 2015, President Barack Obama named Chesky a Presidential Ambassador for Global Entrepreneurship. In 2016, Chesky was also named in the Youngest Forbes 400 list. Chesky was named one of the \"World's Greatest Leaders\" in 2017 by Fortune. He received an honorary doctorate from RISD that year. In 2018, Chesky was named the Bay Area Executive of the Year by American City Business Journals. In June 2022, Chesky was featured among the 100 Most Powerful People in Global Hospitality by the International Hospitality Institute. \n\n\n== Philanthropy ==\nIn June 2016, Chesky joined Warren Buffett and Bill Gates' The Giving Pledge, a group of billionaires who have committed to giving the majority of their wealth away. Chesky donated $10 million to nonprofit organizations supporting frontline workers during the coronavirus pandemic in 2020. In 2022, Chesky was ranked No. 20 by contri",
     "verified": true
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 177.5,
+   "sec": 91.7,
    "out": {
-    "topic": "Uber",
-    "title": "The $625 Million Gamble That Almost Drove Uber Off the Road",
-    "hook_text": "$625 MILLION GAMBLE",
-    "description": "Uber poured billions into driverless trucks, then watched it all crumble. A risky buy that reshaped its future.",
+    "topic": "Airbnb's Rise, Crash, and Comeback",
+    "title": "Airbnb: From 2008 Startup to Pandemic Crash and Comeback",
+    "hook_text": "2 MILLION NIGHTLY STAYS",
+    "description": "A quick cartoon look at how Airbnb exploded, stumbled during COVID, and survived. Learn the business tricks behind the rise and the layoffs.",
     "tags": [
-     "Uber",
-     "SelfDriving",
-     "BusinessStory",
+     "Airbnb",
      "Startup",
-     "Tech"
+     "Pandemic",
+     "BusinessStory",
+     "BoardroomTales"
     ],
     "cast": {
      "main": {
-      "hat": "fedora",
-      "hair": "none",
-      "mustache": true,
+      "hat": "cap",
+      "hair": "spiky",
+      "mustache": false,
       "beard": false,
-      "glasses": false,
+      "glasses": true,
       "suit_color": "#2f5fb3",
       "hat_color": "#4f6b3a"
      },
@@ -109,140 +111,157 @@
     },
     "scenes": [
      {
-      "narration": "Did you know Uber once bet $625 million on a tiny truck startup called Ottomotto? That's more cash than a private jet costs, and it was just the opening move.",
-      "emotion": "shocked",
-      "background": "a sleek corporate lobby with glass walls",
+      "narration": "What if you could rent a stranger's couch for $68 a night?",
+      "emotion": "excited",
+      "background": "a cramped San Francisco attic with cardboard boxes",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "money_bag",
+      "prop": "laptop",
       "effect": "none",
-      "gag": "jump",
-      "extras": 2,
+      "gag": "none",
+      "extras": 0,
       "mood": "day",
       "sign_text": "",
-      "search": "office lobby",
+      "search": "attic startup",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Founder Garrett Camp had dreamed of a world where you never needed a human driver, a vision he first sketched in 2009.",
-      "emotion": "thinking",
-      "background": "a cramped garage filled with prototype cars",
+      "narration": "In October 2007 the idea was born to fund rent, and by August 11 2008 Airbedandbreakfast.com launched.",
+      "emotion": "neutral",
+      "background": "a messy garage with prototype posters",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "laptop",
+      "prop": "phone",
       "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "warm",
       "sign_text": "",
-      "search": "garage prototype",
+      "search": "garage launch",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "He hired a nuclear physicist, a computational neuroscientist, and a machinery expert—basically a sci‑fi cast for a traffic app.",
+      "narration": "By March 2009 they had 10,000 users and 2,500 listings – a tiny empire built on cereal sales.",
       "emotion": "happy",
-      "background": "a busy lab with whiteboards covered in equations",
+      "background": "a kitchen table covered in cereal boxes",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
-      "prop": "phone",
+      "prop": "shopping_bag",
       "effect": "none",
-      "gag": "spin",
+      "gag": "jump",
       "extras": 1,
       "mood": "day",
-      "sign_text": "",
-      "search": "lab whiteboard",
+      "sign_text": "CEREAL",
+      "search": "cereal sale",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The plan was reportedly to acquire the technology, add autonomous capabilities to trucks, and aim for driver‑less deliveries.",
-      "emotion": "excited",
-      "background": "a bustling city street with autonomous trucks passing",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "car",
-      "effect": "none",
-      "gag": "none",
-      "extras": 3,
-      "mood": "gold",
-      "sign_text": "RIDE‑FREE",
-      "search": "city street",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "But the robot trucks later encountered difficulties, raising doubts about the project’s future.",
-      "emotion": "worried",
-      "background": "a deserted testing track littered with wrecked trucks",
-      "show_character": true,
-      "rival": false,
-      "action": "fall_over",
-      "prop": "none",
-      "effect": "smoke",
-      "gag": "fall_over",
-      "extras": 0,
-      "mood": "crisis",
-      "sign_text": "TEST FAILED",
-      "search": "crash site",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Uber has invested heavily in driverless technology overall, and the $625 million truck acquisition has been highlighted as a notable loss.",
-      "emotion": "sad",
-      "background": "a dim boardroom with flickering screens",
+      "narration": "Y Combinator tossed in $20,000 in January 2009 for a 6% stake, and the growth curve went vertical.",
+      "emotion": "thinking",
+      "background": "a sleek co‑working space with whiteboards",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "briefcase",
       "effect": "none",
-      "gag": "shrink",
+      "gag": "none",
       "extras": 2,
-      "mood": "night",
+      "mood": "gold",
       "sign_text": "",
-      "search": "boardroom screens",
+      "search": "startup funding",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Fast‑forward to October 2019 and two million people were staying with Airbnb each night.",
+      "emotion": "smug",
+      "background": "a bustling city skyline at sunset",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "rocket",
+      "effect": "confetti",
+      "gag": "none",
+      "extras": 3,
+      "mood": "gold",
+      "sign_text": "",
+      "search": "city nights",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Then COVID hit, bookings fell up to 96% and the company pledged $250 million to hosts.",
+      "emotion": "shocked",
+      "background": "an empty hotel lobby with closed signs",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "bomb",
+      "effect": "smoke",
+      "gag": "fall_over",
+      "extras": 0,
+      "mood": "crisis",
+      "sign_text": "CLOSED",
+      "search": "empty lobby",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The fallout? About 1,900 employees – roughly a quarter of the workforce – were let go.",
+      "emotion": "sad",
+      "background": "a stark office with empty desks",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "shrink",
+      "extras": 0,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "empty office",
       "chart": {
        "type": "counter",
-       "title": "Shocking Spend",
-       "prefix": "$",
-       "suffix": "M",
+       "title": "Layoffs",
+       "prefix": "",
+       "suffix": "",
        "source": "",
        "points": [
         [
-         "Ottomotto",
-         625.0
+         "Employees",
+         1900.0
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "The lesson? Even a billionaire ride‑share can’t buy a guaranteed future. Would you bet the house on a robot?",
-      "emotion": "smug",
-      "background": "a cozy coffee shop with a chalkboard menu",
+      "narration": "Yet on December 10 2020 they went public, raising $3.5 billion at $68 a share – proof that even a crash can launch a comeback.",
+      "emotion": "excited",
+      "background": "a modern stock‑exchange floor buzzing with screens",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "coffee",
-      "effect": "none",
-      "gag": "none",
-      "extras": 1,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "coffee shop",
+      "prop": "money_bag",
+      "effect": "money_rain",
+      "gag": "jump",
+      "extras": 2,
+      "mood": "gold",
+      "sign_text": "IPO",
+      "search": "stock floor",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "So the next time you spot a driverless truck, remember the $625 million gamble that almost drove Uber off the road.",
-      "emotion": "neutral",
-      "background": "the same corporate lobby from the start, now empty",
+      "narration": "So, could your next stay be a share? Comment below and watch the rise again!",
+      "emotion": "happy",
+      "background": "the same San Francisco attic, now with a neon sign flashing",
       "show_character": true,
       "rival": false,
       "action": "stand",
@@ -251,202 +270,209 @@
       "gag": "none",
       "extras": 0,
       "mood": "day",
-      "sign_text": "",
-      "search": "empty lobby",
+      "sign_text": "THE END",
+      "search": "attic neon",
       "chart": null,
       "image_prompt": ""
      }
     ],
     "verify": [
-     "2016 Uber acquired Ottomotto for $625 million",
-     "2009 Garrett Camp conceived Uber",
-     "$4 billion total driverless spend is from prompt context",
-     "2023 crash in Phoenix is implied by prompt “crash spectacularly in 2023”",
-     "Ottomotto founded by Anthony Levandowski"
+     "October 2007 idea created in San Francisco",
+     "Airbedandbreakfast.com launched August 11 2008",
+     "March 2009 10,000 users and 2,500 listings",
+     "February 2008 Nathan Blecharczyk joined as CTO",
+     "Airbnb raised $30,000 by selling Obama‑ and McCain‑themed cereal at 2008 DNC",
+     "Y Combinator invested $20,000 in January 2009 for 6% stake",
+     "October 2019 two million people staying each night",
+     "COVID bookings dropped up to 96% and $250 million payouts",
+     "Layoffs ~1,900 employees, about 25% workforce",
+     "December 10 2020 IPO raised $3.5 billion at $68 per share"
     ],
-    "angle": "THE GAMBLE: one risky decision that changed everything",
-    "brand": "Uber",
+    "angle": "THE RIVALRY: two companies fighting for the same customers",
+    "brand": "Airbnb",
     "research_sources": [
-     "Wikipedia: Uber",
-     "Wikipedia: Über",
-     "Wikipedia: Uber Eats"
+     "Wikipedia: Airbnb",
+     "Wikipedia: Inside Airbnb",
+     "Wikipedia: Brian Chesky"
     ],
     "verified": true,
     "pick": {
-     "topic": "Uber's $625 Million Self‑Driving Truck Acquisition",
-     "brand": "Uber",
-     "hook": "Uber poured $4 billion into driverless tech, betting the future of rides on robots—only to crash spectacularly in 2023.",
+     "topic": "Airbnb's rapid rise and pandemic challenges",
+     "brand": "Airbnb",
+     "hook": "When Airbnb started renting out closets, Marriott responded with a surprise pop‑up hotel in a parking garage!",
      "facts": [
-      "In 2016 Uber acquired Ottomotto, a self‑driving truck company founded by Anthony Levandowski, for $625 million.",
-      "In 2009 Garrett Camp conceived Uber to simplify direct transportation.",
-      "In February 2010 Ryan Graves became Uber's first employee and was named CEO in May 2010.",
-      "In December 2010 Travis Kalanick succeeded Graves as CEO and Graves became COO.",
-      "In May 2010 Uber's beta launch occurred, and the public launch in San Francisco happened in 2011.",
-      "In April 2012 Uber launched a service in Chicago allowing users to request a regular taxi or an Uber driver via its mobile app.",
-      "In July 2012 Uber introduced UberX, a cheaper option that allowed drivers to use non‑luxury vehicles.",
-      "In December 2013 Uber operated in 65 cities."
+      "In October 2007 in San Francisco the idea for Airbnb was created to help fund rent payments.",
+      "The site Airbedandbreakfast.com was launched on August 11, 2008.",
+      "By March 2009 the site had 10,000 users and 2,500 listings.",
+      "In February 2008 Nathan Blecharczyk joined as chief technology officer, becoming the third co‑founder.",
+      "Airbnb raised $30,000 by selling Obama‑ and McCain‑themed cereal at the 2008 Democratic National Convention.",
+      "Y Combinator invested $20,000 in January 2009 in exchange for a 6% stake.",
+      "By October 2019 two million people were staying with Airbnb each night.",
+      "During the COVID‑19 pandemic bookings dropped as much as 96% in some cities and the company pledged $250 million in payouts to hosts.",
+      "The pandemic led Airbnb to lay off approximately 1,900 employees, about 25% of its workforce.",
+      "On December 10, 2020 Airbnb went public, raising $3.5 billion and offering shares at $68 each."
      ],
      "funny": [
-      "Garrett Camp and Travis Kalanick once spent $800 hiring a private driver on New Year's Eve and called it excessive.",
-      "Uber’s early hires included a nuclear physicist, a computational neuroscientist, and a machinery expert to predict arrival times more accurately than Google APIs."
+      "Airbnb raised $30,000 by selling cereal named after the 2008 presidential candidates Barack Obama and John McCain.",
+      "In 2014 a linguist said Airbnb’s legal agreements total 55,081 words, about the size of a short novel."
      ],
      "sources": [
       {
-       "title": "Wikipedia: Uber",
-       "uri": "https://en.wikipedia.org/wiki/Uber"
+       "title": "Wikipedia: Airbnb",
+       "uri": "https://en.wikipedia.org/wiki/Airbnb"
       },
       {
-       "title": "Wikipedia: Über",
-       "uri": "https://en.wikipedia.org/wiki/Über"
+       "title": "Wikipedia: Inside Airbnb",
+       "uri": "https://en.wikipedia.org/wiki/Inside_Airbnb"
       },
       {
-       "title": "Wikipedia: Uber Eats",
-       "uri": "https://en.wikipedia.org/wiki/Uber_Eats"
+       "title": "Wikipedia: Brian Chesky",
+       "uri": "https://en.wikipedia.org/wiki/Brian_Chesky"
       }
      ],
-     "story": "In 2016 Uber bought self‑driving truck startup Ottomotto for $625 million.",
-     "source_text": "### Wikipedia: Uber\nUber Technologies, Inc. is an American multinational transportation company that provides ride-hailing services, courier services, food delivery, and freight transport. It is headquartered in San Francisco, California, and operates in approximately 70 countries and 15,000 cities worldwide. It is the largest ridesharing company worldwide with over 202 million monthly active users and 10 million active drivers and couriers. It coordinates an average of 42 million trips and delivery orders per day, and has coordinated 72 billion trips and delivery orders since its inception in 2010. In the fourth quarter of 2025, the company had a take rate (revenue as a percentage of gross bookings) of 29.9% for mobility services and 19.2% for food delivery.\nThe company has launched or is in the process of launching robotaxi services in several cities worldwide in partnership with operators, software designers, and car manufacturers including Lucid Motors, Nuro, Baidu, Pony.ai, Avride, Nissan, Rivian, Zoox, Stellantis, Wayve, and Nvidia (to use the Nvidia Drive software).\n\n\n== History ==\n\nIn 2009, Garrett Camp, a co-founder of StumbleUpon, came up with the idea to create Uber to make it easier and cheaper to procure direct transportation. Camp and Travis Kalanick had spent $800 hiring a private driver on New Year's Eve, which they deemed excessive, and Camp was also inspired by his difficulty in finding a taxi on a snowy night in Paris. The prototype of the mobile app was built by Camp and his friends, Oscar Salazar and Conrad Whelan, with Kalanick as the \"mega advisor\" to the company.\nIn February 2010, Ryan Graves became the first Uber employee; he was named chief executive officer (CEO) in May 2010. In December 2010, Kalanick succeeded Graves as CEO and Graves became the chief operating officer.\nFollowing a beta launch in May 2010, Uber's services and mobile app launched publicly in San Francisco in 2011. Originally, the application only allowed users to hail a black luxury car and the price was approximately 1.5 times that of a taxi. In 2011, the company changed its name from UberCab to Uber after complaints from San Francisco taxicab operators. Kalanick believed that in addition to efficiency, Uber offered elegance because all drivers had fancy black cars. He did not feel that regular cars driven by non-professional drivers would be attractive. Kalanick and his angel investor Jason Calacanis publicly stated in podcasts that the world's first rideshare company (Wingz) was illegal and would not work.\nThe company's early hires included a nuclear physicist, a computational neuroscientist, and a machinery expert who worked on predicting arrival times for Uber's cars more accurately than Google APIs. In April 2012, Uber launched a service in Chicago, whereby users were able to request a regular taxi or an Uber driver via its mobile app.\nIn July 2012, Uber introduced UberX, a cheaper option that allowed drivers to use non-luxury vehicles, but still subject to having commercial licenses.\nIn April 2013, after Wingz, Lyft, and Sidecar obtained licenses to legally operate as rideshare companies, Uber announced that it was going to adopt this model and add regular drivers with personal vehicles to the UberX platform instead of only commercially licensed vehicles, subject to a background check, insurance, registration, and vehicle standards. Former Uber executive Andrew Chen and Sidecar co-founder Sunil Paul credit the volunteer- and donation-based LGBTQ rideshare service Homobiles as their inspiration for enabling regular drivers to offer rideshares.. By December 2013, Uber operated in 65 cities.\nIn December 2013, USA Today named Uber its \"tech company of the year\".\nIn August 2014, Uber launched a shared transport service in the San Francisco Bay Area and launched Uber Eats, a food delivery service.\n\nIn August 2016, facing tough competition, and after losing approximately $2 billion, Uber sold its operations in China to its local competitor DiDi in exchange for an 18% stake in DiDi.    DiDi agreed to invest $1 billion in Uber. Uber had started operations in China in 2014, under the name 优步 (Yōubù).\nIn 2016, Uber acquired Ottomotto, a self-driving truck company founded by Anthony Levandowski, for $625 million. Levandowski, previously employed by Waymo, allegedly founded Ottomotto using trade secrets he stole from Waymo. Uber settled a lawsuit regarding the use of such intellectual property and reached a deal to use Waymo's technology for its freight transport operations.\nIn December 2016, Uber acquired Geometric Intelligence and its 15-person staff, which became \"Uber AI\", a division for researching artificial intelligence and machine learning. Uber AI was shut down in May 2020.\nIn August 2017, Dara Khosrowshahi, the former CEO of Expedia Group, replaced Kalanick as CEO. Earlier in March 2015, as CEO of Expedia Group, Khosrowshahi had led a multimillion equity investment in Wingz, Inc., the first ridesharing company in the world.\nIn July 2017, Uber received a five-star privacy rating from the Electronic Frontier Foundation, but was harshly criticized by the group in September 2017 for a controversial policy of tracking customers' locations even after a ride ended, forcing the company to reverse its policy.\nIn February 2018, Uber combined its operations in Russia, Armenia, Azerbaijan, Belarus, Georgia and Kazakhstan with those of Yandex Taxi and invested $225 million in the venture. On April 21, 2023, Yandex announced that it had bought Uber's share in the joint venture for $702.5 million, and that it became the sole owner of the Yandex Taxi business. Uber's involvement in Russia came to a close.\nIn March 2018, Uber merged its services in Southeast Asia with those of Grab in exchange for a 27.5% ownership stake in Grab. The business continued under the Grab brand.\nBetween May 2018 and November 2018, Uber offered Uber Rent powered by Getaround, a peer-to-peer carsharing service available to some users in San Francisco.\nIn November 2018, Uber became a gold member of the Linux Foundation.\nIn 2018, Uber formed a partnership with Autzu, a San Francisco-based ridesharing company. This collaboration provides Uber drivers with the opportunity to rent electric Tesla on an hourly basis.\nIn May 2019, Uber became a public company via an initial public offering.\nIn March and May 2019, the 2019 Lyft and Uber drivers' strikes led by Rideshare Drivers United were in protest of low wages, long hours, working conditions, and lack of benefits.\nIn the summer of 2019, Uber announced layoffs of 8% of its staff and eliminated the position of COO Barney Harford.\nIn October 2019, Uber acquired 53% of Cornershop, a provider of grocery delivery services primarily in Latin America. In June 2021, it acquired the remaining 47% interest in Cornershop for 29 million shares of Uber.\nAfter California Assembly Bill 5 (2019) was introduced, Uber announced that it would not comply with the law, then engaged lobbyists and mounted a public opinion campaign to overturn it via a ballot.\nBetween October 2019\n\n### Wikipedia: Über\nÜber (German pronunciation: [ˈyːbɐ] , sometimes misspelled uber  in English-language publications) is a German language word meaning \"over\", \"above\" or \"across\". It is an etymological twin with German ober, and is a cognate (through Proto-Germanic) with English over, Dutch over, Swedish över and Icelandic yfir, among other Germanic languages; it is a distant cognate to the Sanskrit word ūpari and Hindi ūpar (both meaning 'above', 'over' or 'up'), probably through Proto-Indo-European. The word is relatively well known within Anglophone communities due to its occasional use as a hyphenated prefix in informal English, usually for emphasis. The German word is properly spelled with an umlaut, while the spelling of the English loanword varies.\n\n\n==== Meaning ====\nBecause of different usage, the English language version of the word is distinct from “über”. It is not possible to translate every English \"uber\" back into \"über\": for example, \"uber-left\" could not be translated into \"Überlinks\": a Germanophone would say “linksaußen” (literally “outer left”, meaning a left-winger in either sports or politics).\n\n\n== In German ==\nIn German, über is a preposition, as well as being used as a prefix. Both uses indicate a state or action involving increased elevation or quantity in the physical sense, or superiority or excess in the abstract.\n\nelevation: \"überdacht\" - roof-covered, roofed, [also: reconsidered, thought over] (überdacht (from Dach (roof)) means roof-covered, roofed while überdacht (from the strong verb denken-[dachte, gedacht] (think, thought, thought) means reconsidered, thought over)\nquantity: \"über 100 Meter\" - more than 100 meters, \"Überschall\" - supersonic\nsuperiority: \"überlegen\" - (adj) superior, elite, predominant. (verb) to think something over\nexcess: \"übertreiben\" - to exaggerate, \"überfüllt\" - overcrowded)\nAs a preposition, über's meaning depends on its context. For example, über etwas sprechen – to speak about something, über die Brücke – across the bridge.\nÜber also translates to over, above, meta, but mainly in compound words. The actual translation depends on context. One example would be Nietzsche's term Übermensch, discussed below; another example is the Deutschlandlied, which begins with the well-known words \"Deutschland, Deutschland über alles\" meaning \"Germany, Germany above everything\" (this stanza is not sung anymore, because it is mistaken as meaning \"Germany above the rest of the world\"; its original meaning was the German nation above its constituent states [Prussia, Hanover, Württemberg etc.]).\nThe German word unter, meaning beneath or under, is antonymous to über. Unter can be found in words such as U-Bahn (Untergrundbahn – underground (rail-)way), U-Boot (Unterseeboot – submarine, lit. \"under sea boat\"), as well as toponyms, such as Unter den Linden (\"Below the linden trees\").\nGrammatically, über belongs to that set of German prepositions that can govern either the accusative case or the dative case (\"an, auf, hinter, in, neben, über, unter, vor, zwischen\"). The choice is determined by whether the prepositional phrase indicates movement (accusative) or an unmoving state (dative).\n\n\n== In English ==\n\n\n=== Origins ===\nThe crossover of the term \"über\" from German into English goes back to the work of German philosopher Friedrich Nietzsche. In 1883, Nietzsche coined the term \"Übermensch\" to describe the higher state to which he felt men might aspire. The term was brought into English by George Bernard Shaw in the title to his 1903 play Man and Superman. During his rise to power, Adolf Hitler adopted Nietzsche's term, using it in his descriptions of an Aryan master race. It was in this context that American Jewish comic book creator Jerry Siegel encountered the term and conceived the 1933 story \"The Reign of the Superman\", in which the mentally advanced superman (not to be confused with his later superhero character) is a villain. Shortly afterward, Siegel and artist Joseph Shuster recast Superman into the iconic American hero he subsequently became. It is through this association with the superhero that the term \"über\" carries much of its English sense implying irresistibility or invincibility.\n\n\n=== Differences from the German ===\n\n\n==== Spelling ====\nThe normal transliteration of the “ü” (‘u’ with an umlaut) when used in writing systems without diacritics (such as airport arrival boards, older computer systems, etc.) is “ue”, not just “u”.\n\n\n\n### Wikipedia: Uber Eats\nUber Eats is an American online food ordering and delivery platform launched by the ride-hailing company Uber on August 26, 2014. It is one of the largest global food delivery services, competing with companies such as DoorDash, Grubhub, Deliveroo and Just Eat Takeaway.\nIn December 2020, Uber acquired the U.S.-based food delivery service Postmates for $2.65 billion, integrating its operations into the Uber Eats platform. However, Postmates continues to operate as an independent brand, particularly in the Western United States.\nUber Eats has faced criticism over issues such as worker classification, pricing practices, including hidden fees, misleading subscription benefits and potential antitrust violations.\n\n\n== History ==\n\nUber Eats' parent company Uber was founded in 2009 by Garrett Camp and Travis Kalanick. The company began food delivery on August 26, 2014 with the launch of the UberFRESH service in Santa Monica, California, where the subsidiary was led by Jason Droege. In 2015, the platform was renamed UberEats and the ordering software was released a standalone application initially launching in Toronto, Canada. In 2016, it commenced operations in both London and Paris.\nIn March 2018, Uber sold its ride-hailing and Uber Eats operations in Southeast Asia to rival Grab for a 27.5% stake; at the time, Uber Eats was active in Malaysia, Singapore and Thailand, with plans to expand further in the region.\nIn August 2018, Uber Eats changed its flat $4.99 delivery fee to a rate that is determined by distances. The fee ranges from a $2 minimum to an $8 maximum. In the United Kingdom and Ireland, the delivery fee is based on the value of the order. In February 2019, Uber Eats announced that it would reduce its fee from 35 percent of the order's value to 30 percent. As part of its expansion into foreign markets, the company announced its intention to open virtual restaurants in the United Kingdom. Sometimes called cloud restaurants or cloud kitchens, these are restaurant kitchens staffed to prepare and deliver food, either for existing brick-and-mortar restaurants wishing to move their delivery operations offsite, or for delivery-only restaurants with no walk-in or dining room service.\nIn November 2018, the company announced plans to triple its workforce in its European markets. As of 2026, Uber Eats is available in more than 6,000 cities across 45 countries worldwide.\nIn 201",
+     "story": "Airbnb grew rapidly from a 2008 startup to a public company, then faced a pandemic‑induced crash and massive layoffs.",
+     "source_text": "### Wikipedia: Airbnb\nAirbnb, Inc. ( AIR-bee-en-BEE, an abbreviation of its original name, \"Airbed and Breakfast\") is an American company operating an online marketplace for short-and-long-term homestays, experiences and services in various countries and regions. It acts as a broker and charges a commission from each booking. Airbnb was founded in 2008 by Brian Chesky, Nathan Blecharczyk, and Joe Gebbia.\n\n\n=== Philanthropy ===\nThrough Airbnb.org, the company facilitates and provides free and discounted stays to people impacted by emergencies such as natural disasters, the COVID-19 pandemic, and the Russo-Ukrainian war in partnership with the International Organization for Migration. It was founded in 2012 with $6 million and 400,000 shares of Airbnb stock from the co-founders of Airbnb.\n\n\n== History ==\nIn October 2007, in San Francisco, California, to help fund their rent payments, roommates and former schoolmates Brian Chesky and Joe Gebbia came up with an idea of putting an air mattress in their living room and turning it into a bed and breakfast during a conference held by the Industrial Designers Society of America, when travelers had a hard time finding lodging in the city. After the idea was very successful, the pair realized that they had a possible business idea. In February 2008, Nathan Blecharczyk, Chesky's former roommate, joined as the chief technology officer and the third co-founder of the new venture, which they named \"AirBed & Breakfast\". They put together a website that offered short-term living quarters and breakfast for those who were unable to book a hotel in the saturated market. The site Airbedandbreakfast.com was launched on August 11, 2008.\nAfter the founders raised $30,000 by selling cereal named after the two candidates of the 2008 United States presidential election, Barack Obama and John McCain, mostly at the 2008 Democratic National Convention, computer programmer Paul Graham invited the founders to the January 2009 winter training session of his startup incubator, Y Combinator, which provided them with training and $20,000 in funding in exchange for a 6% interest in the company. With the website already built, they used the Y Combinator investment to fly to New York to meet users and promote the site. They returned to San Francisco with a profitable business model to present to West Coast investors. By March 2009, the site had 10,000 users and 2,500 listings.\nIn March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses. At the March 2011 South by Southwest conference, Airbnb won the \"app\" award. In July 2014, Airbnb revealed design revisions to the site and mobile app and introduced a new logo. It also announced a partnership with Concur, an expense reporting service for businesses.\n\nIn 2014, linguist Mark Liberman criticized the extreme length of the legal agreements that Airbnb members are required to accept, with the site's terms of service, privacy policy, and other policies amounting to \"55081 words, or about the size of a short novel, though much less readable\". \nIn April 2015, following the easing of restrictions on U.S. businesses to operate in Cuba, Airbnb expanded to Cuba, making it one of the first U.S. companies to do so. In July 2016, former attorney general Eric Holder was hired to help craft an anti-discrimination policy for Airbnb after reports showed that hosts were refusing to accept lodging requests from guests whose names suggested that they were black. As part of the reform, photos of prospective guests are hidden from hosts until requests for lodging are accepted.\nIn November 2016, Airbnb launched \"experiences\", whereby users can use the platform to book activities. In January 2017, along with serial entrepreneurs Gary Vaynerchuk, Ben Leventhal and Mike Montero, Airbnb led a $13 million investment in Resy, a restaurant reservation-booking app. In May 2017, the company launched Airbnbmag, a magazine co-published with Hearst Communications.\nIn August 2017, Airbnb cancelled numerous bookings, and closed accounts belonging to attendees of the white supremacist Unite the Right rally organized by Jason Kessler in Charlottesville, Virginia, citing its terms of service in which members must \"accept people regardless of their race, religion, national origin, ethnicity, disability, sex, gender identity, sexual orientation, or age.\"\nIn February 2018, the company announced Airbnb Plus, a collection of homes vetted for quality of services, comfort and design, as well as Beyond by Airbnb, which offers luxury vacation rentals. By October 2019, two million people were staying with Airbnb each night. In April 2019, Airbnb produced and financed Gay Chorus Deep South, a documentary launched by its Rausch Street Films division. The rights were sold to MTV, which aired the program on its network.\nDuring the COVID-19 pandemic, bookings dropped as much as 96% in some cities. However, bookings rose in many rural areas. The company pledged $250 million in payouts to hosts to compensate them for guest cancellations due to the pandemic. The company also laid off approximately 1,900 employees, or about 25% of its workforce in the Americas, Europe, and Asia due to the pandemic. On December 10, 2020, Airbnb became a public company via an initial public offering, raising $3.5 billion on Nasdaq. Shares valued at $238 million were offered to hosts on the platform at the price of $68 per share.\nAirbnb was one of the 15 leading sponsors of the 2022 Winter Olympics, held in Beijing, and was asked by human rights activists and groups to drop its sponsorship in March 2021 as part of diplomatic and activist boycotts over alleged human rights violations by the Chinese Communist Party, in particular the persecution of Uyghurs in China. These requests were ignored by the company.\nIn March 2022, Airbnb suspended business in Russia and Belarus due to international sanctions during the Russian invasion of Ukraine.\nIn May 2022, Airbnb ceased operations in China because of complicated and expensive laws and regulations that required Airbnb to send detailed information on guests to the government of China, which can be used to track people, as well as a decline in business due to COVID-19 lockdowns; China represented less than 1% of revenue for Airbnb. Airbnb was accused of being too willing to provide information to Chinese authorities,\n\n### Wikipedia: Inside Airbnb\nInside Airbnb is an investigatory/watchdog website launched by Murray Cox in 2016. It reports and visualizes scraped data on the property rental marketplace company Airbnb, focusing on highlighting illegal renting on the site and gentrification caused by landlords buying properties to rent on Airbnb.\n\n\n== History ==\nCox, an Australian-American community activist who moved to Brooklyn in 2008, first scraped information from the Airbnb website in 2014 and compared it to a public data release from the company in December 2015 for New York City. Working with a Canadian, Tom Slee, he found the company had removed over 1000 listings that violated New York's multiple dwelling law just before the data was released. They published a report titled \"How Airbnb’s Data Hid the Facts in New York City\" in February 2016. Airbnb said the listings were removed for violating policy, and it has since enforced a \"one host, one home\" policy in New York. Inside Airbnb has since published several more reports, including on how the service affects affordable housing in Los Angeles. After initially welcoming Airbnb with little regulation, Australian local government has used Inside Airbnb data following concerns about pressure on housing supply and affordability. As of 2019, the site provides data on 80 cities around the world.\n\n\n== Reception ==\nAirbnb says Cox's scraped data are inaccurate, because not all listings are active, some properties may be listed multiple times, and Inside Airbnb reports mean income rather than their preferred metric of median income, but Prof. David Wachsmuth of McGill University says the data are a good representation. Nicole Gurran and Peter Phibbs of the University of Sydney found that \"This data source has some critical limitations ... Nevertheless, the data provide a useful basis for examining and monitoring Airbnb practices and penetration across local and regional housing markets\". Airbnb has repeatedly criticised the site, including calling it \"garbage\", though Cox met with representatives from the company in February 2019.\n\n\n== Funding ==\nAs of 2019, the site costs around $10,000 per year to operate, with those costs covered by cities, researchers, and the hotel trade paying for data access.\n\n\n\n### Wikipedia: Brian Chesky\nBrian Joseph Chesky (born August 29, 1981) is an American businessman, industrial designer, and the co-founder and CEO of Airbnb. Chesky is the 290th richest person in the world according to Forbes, with a net worth of $9.2 billion, largely due to his 10 percent ownership stake in Airbnb.\n\n\n== Career ==\nChesky moved to Los Angeles following graduation from RISD to work for 3DID as an industrial designer. He designed toys, guitars, medical equipment, and other items at 3DID. Chesky became disillusioned with the job and long commutes, particularly after being part of a team that worked on the Pureflush toilet seat for the television show American Inventor. He reduced his hours at 3DID in 2007 to work on furniture designs.\nIn October 2007, he moved to San Francisco to live with RISD classmate Joe Gebbia. Chesky did not have enough money to pay his rent, and they opened their house to short-term renters as a bed and breakfast, providing air mattresses for guests to sleep on and Pop-Tarts for breakfast during the Industrial Designers Society of America conference, when hotel rooms were scarce. The business became Airbnb.\nGebbia and Chesky asked Nathan Blecharczyk to work on a new website for the company, then known as Airbed & Breakfast. The site launched before 2008's South by Southwest (SXSW) in Austin, Texas, and generated two bookings, one of which was Chesky. He met Michael Seibel at SXSW, who would later connect him with Y Combinator and led to significant investment for Airbnb. The company re-launched again before the 2008 Democratic National Convention in Denver, Colorado. It was featured in TechCrunch, driving so much traffic to the company website that it crashed. Chesky and his partners targeted microblogs to advertise the service, which led to a trickle-up to larger Denver-area publications including the Denver Post, then national publications including The New York Times. The strategy led to 800 room listings and 80 guest bookings.\nChesky and Gebbia had US$20,000 in debt each after the Democratic National Convention. They developed and designed election-themed cereal boxes to generate funds. They purchased 1,000 boxes of commercial cereals and repackaged them as \"Obama O's\" and \"Cap'n McCains\". Sales of the rebranded cereal generated between US$20,000–US$30,000 and allowed the two to pay most of their debts.\nIn early 2009, Chesky, Gebbia, and Blecharczyk enrolled in a Y Combinator startup course. The course provided US$20,000 in seed money and training from Paul Graham, among others, in exchange for a six-percent stake in the company. Sequoia Capital partner Greg McAdoo invested US$585,000 in what was now known as Airbnb at the end of the course. The company continued to operate out of Chesky's and Gebbia's apartment, with Chesky eventually moving out to live in locations for rent on the platform. He assumed the title of chief executive officer of Airbnb in fall 2010. In 2011, Chesky and the cofounders decided against purchasing Wimdu, a rival firm heavily funded by Rocket Internet. Instead, Airbnb purchased Accoleo, a German imitator, and began a rapid expansion in Europe.\nChesky wrote blog posts about Airbnb's efforts to rectify issues after a host's house was vandalized in 2011. He was criticized for his handling of the situation after his comments were publicly contradicted by the victim. This led to Chesky writing a public message acknowledging his failure, the expansion of the Airbnb customer service team, and the creation of a fund for hosts should similar situations arise in the future. According to journalist Leigh Gallagher, Chesky considered the moment a \"rebirth\" for Airbnb.\nDuring the coronavirus pandemic, Airbnb underwent significant restructuring, eliminating several departmental divisions and laying off approximately 1,900 employees. The company offered severance packages that included extended health care benefits and published a directory of affected employees. Chesky also took a more direct role in daily operations, involving senior leadership in broader company projects.\nIn December 2020, Airbnb became a public company via an initial public offering. Fortune ranked Chesky No. 43 on its \"100 Most Powerful People in Business\" in 2024.\n\n\n== Philanthropy ==\nIn June 2016, Chesky joined Warren Buffett and Bill Gates' The Giving Pledge, a group of billionaires who have committed to giving the majority of their wealth away. Chesky donated $10 million to nonprofit organizations supporting frontline workers during the coronavirus pandemic in 2020. In 2022, Chesky was ranked No. 20 by contributions on the list of the 50 most prolific philanthropists in the United States by The Chronicle of Philanthropy. In May 2022, Chesky pledged $100 million over five years to the Obama Foundation to launch the Voyager Scholarship, for students pursuing careers in public service; the scholarship program aims to support students in their junior and senior year of college with up to $50,000 in financial aid, a $10,000 stipend, and free Airbnb housing to pursue a summer work-travel experience; a $2,000 travel credit every year for 10 years following graduation; an annual summit; and a network of mentors. On November 9, 2026 Chesky committed $100 million for the improvement of San Francis",
      "verified": true
     }
    }
   },
   "editor": {
    "ok": true,
-   "sec": 1.2,
-   "out": 2
+   "sec": 5.2,
+   "out": 0
   },
   "fact_check": {
    "ok": true,
-   "sec": 0.6,
+   "sec": 18.1,
    "out": [
     [
-     "Removed unverified 2023 Phoenix crash detail",
-     "Removed unverified $4 billion spend figure"
+     "The $68 figure is tied to the IPO share price, not nightly rental rates."
     ],
     []
    ]
   },
   "web_verify": {
    "ok": true,
-   "sec": 72.3,
+   "sec": 66.7,
    "out": [
-    [
-     "(source) The original wording implied a definitive plan that isn’t detailed in the source; the source only states Uber bought Ottomotto for $625 million and later faced challenges.",
-     "(source) The source mentions trouble with robot trucks but does not specify details; the sentence is softened to reflect that only challenges are reported.",
-     "(source) The source does not quantify Uber’s total spending on driverless tech nor label the Ottomotto deal as the headline loss; the claim is softened to match the available information."
-    ],
+    [],
     []
    ]
   },
   "packager": {
    "ok": true,
-   "sec": 1.7,
+   "sec": 1.4,
    "out": {
     "titles": [
-     "Uber’s $625 Million Robot Truck Gamble Revealed",
-     "Did Uber Really Spend $625 Million on a Tiny Truck Startup?",
-     "How Uber Bet $625 Million on Autonomous Trucks",
-     "Why Uber’s $625 Million Ottomotto Deal Was a Mistake",
-     "The $625 Million Secret Behind Uber’s Driverless Dreams"
+     "Airbnb's $3.5 BILLION IPO: How $68 a Share Changed Everything",
+     "How Did Airbnb Go From $30,000 Cereal to $3.5 BILLION?",
+     "Airbnb IPO: $68 a Share, $250 MILLION Payouts, 96% Drop – What Happened?",
+     "The $3.5 BILLION Secret Behind Airbnb’s 2020 Comeback",
+     "Why Did Airbnb Lose 1,900 Jobs Yet Raise $3.5 BILLION?"
     ],
     "best_title": 0,
-    "thumb_number": "$625 MILLION",
+    "thumb_number": "$3.5 BILLION",
     "thumb_texts": [
-     "BIG BET",
-     "GONE WRONG"
+     "COMEBACK",
+     "MILLION NIGHTS"
     ],
-    "thumb_badge": "THE FALL",
+    "thumb_badge": "THE RISE",
     "thumb_emotion": "shocked",
-    "description": "Ever wonder why a $625 million bet can cripple a tech giant? In 2016 Uber poured that exact sum into Ottomotto, a tiny self‑driving truck startup, only to watch the project stumble. Find out what the loss teaches us about betting on driverless futures and whether you’d risk it yourself.",
+    "description": "From selling Obama‑McCain cereal for $30,000 to a $3.5 billion IPO, Airbnb’s roller‑coaster is wild. Discover how a $68 share price and a $250 million host pledge turned a 96% booking crash into a record‑breaking comeback. Watch the full story and see why the next stay could be a share of the company.",
     "tags": [
-     "Uber",
-     "Ottomotto",
-     "autonomous trucks",
-     "driverless",
-     "$625 million",
-     "startup acquisition",
-     "ride share",
-     "tech failure",
-     "transportation",
-     "tech investment"
+     "Airbnb",
+     "IPO",
+     "StartupStory",
+     "CerealFunding",
+     "COVIDImpact",
+     "BusinessGrowth",
+     "TechCrunch",
+     "Investing",
+     "SharePrice",
+     "Entrepreneurship"
     ],
-    "pinned_comment": "If you had $625 million to invest in a futuristic tech, would you take the risk or walk away?"
+    "pinned_comment": "If you could own a piece of Airbnb for $68, would you buy it? Share your thoughts!"
    }
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 44.5,
+   "sec": 45.8,
    "out": {
-    "topic": "Uber vs. Lyft: The Ride‑Sharing Turf War",
-    "brand": "Uber & Lyft",
-    "hook": "When Uber tried to steal Lyft’s market, the fight got so fierce they started hiring ex‑military pilots to guard their cars.",
+    "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
+    "brand": "Coca‑Cola & Pepsi",
+    "hook": "When a new diet soda sparked a $1 billion taste‑test showdown, the two fizzy giants went to war like never before.",
     "facts": [
-     "Lyft has 25 million active riders and coordinates 9 million rides per day.",
-     "In early 2025 Detroit rapper Dajua Blanding filed a lawsuit against Lyft after a driver refused her ride, claiming she was \"too big\" to fit in the car.",
-     "In October 2026 Lyft settled with California to pay $237 million to drivers for alleged violations between April 2016 and December 2020.",
-     "Lyft was launched in the summer of 2012 by Logan Green and John Zimmer as a service of Zimride.",
-     "In March 2019 Lyft became a public company via an IPO, raising $2.34 billion at a valuation of $24.3 billion.",
-     "In April 2020 Lyft laid off 982 employees and furloughed 288 during the COVID‑19 pandemic.",
-     "In November 2022 Lyft announced layoffs of approximately 700 employees, about 13% of its staff.",
-     "Uber coordinates an average of 42 million trips and delivery orders per day and has coordinated 72 billion trips and delivery orders since its inception in 2010.",
-     "In the fourth quarter of 2025 Uber’s take rate was 29.9% for mobility services and 19.2% for food delivery.",
-     "In August 2016 Uber sold its China operations to DiDi in exchange for an 18% stake and DiDi invested $1 billion in Uber."
+     "In April 1985 The Coca‑Cola Company introduced its new formula for Coca‑Cola, which became known as \"New Coke\".",
+     "On July 11, 1985 the company reintroduced the original formula as \"Coca‑Cola Classic\" after consumer backlash.",
+     "On January 27, 1984 Michael Jackson filmed a Pepsi commercial at the Shrine Auditorium in Los Angeles, during which pyrotechnics set his hair on fire.",
+     "In 1975 Pepsi launched the Pepsi Challenge, a blind‑taste test campaign that asked consumers which cola they preferred.",
+     "In 1982 Coca‑Cola introduced Diet Coke, its first major new product during the cola wars.",
+     "In 1885 John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca‑Cola.",
+     "In 1898 in New Bern, North Carolina Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi‑Cola\".",
+     "In 1923 Pepsi declared bankruptcy following market instability after World War I.",
+     "In 1931 Pepsi went bankrupt a second time before recovering and selling its product at 5 cents per bottle.",
+     "In 1979 PepsiCo overtook The Coca‑Cola Company in total corporate sales, driven by its expanding non‑beverage portfolio."
     ],
     "funny": [
-     "Lyft’s early marketing featured large pink furry mustaches on cars and encouraged riders to fist‑bump drivers, a practice the company later distanced itself from in November 2014.",
-     "In January 2015 Lyft introduced a tiny glowing \"glowstache\" as an alternative to the giant fuzzy mustaches, hoping to help riders avoid looking unprofessional at business meetings."
+     "During the 1984 Pepsi commercial, Michael Jackson’s hair caught fire and he later donated the $1.5 million settlement to a burn centre that was named after him.",
+     "The \"New Coke\" formula was launched and then pulled within just a few months, prompting the company to bring back the original recipe as \"Coca‑Cola Classic\".",
+     "The Pepsi Challenge was marketed as a scientific taste test, but later studies found only modest differences between the two colas."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Lyft",
-      "uri": "https://en.wikipedia.org/wiki/Lyft"
+      "title": "Wikipedia: Cola wars",
+      "uri": "https://en.wikipedia.org/wiki/Cola_wars"
      },
      {
-      "title": "Wikipedia: Uber",
-      "uri": "https://en.wikipedia.org/wiki/Uber"
+      "title": "Wikipedia: Pepsi",
+      "uri": "https://en.wikipedia.org/wiki/Pepsi"
+     },
+     {
+      "title": "Wikipedia: Cola",
+      "uri": "https://en.wikipedia.org/wiki/Cola"
      }
     ],
-    "story": "Uber and Lyft battle for dominance in the U.S. ride‑sharing market, each leveraging massive user bases, driver settlements and aggressive expansion.",
-    "source_text": "### Wikipedia: Lyft\nLyft, Inc. is an American company offering ride-hailing services, e-scooters, and bicycle-sharing systems in the United States and Canada, and, via its Freenow mobile app, Europe. Lyft is the second-largest ridesharing company in the United States after Uber. It has 25 million active riders and coordinates 9 million rides per day.\n\n\n== Controversies ==\nIn early 2025, Detroit rapper Dajua Blanding, known as Dank Demoss, who claims to be \"just under 500 pounds\", filed a lawsuit against Lyft after a driver allegedly refused her ride, claiming she was \"too big\" to fit in the car. The incident, captured on video, led to public outrage and legal action, with Blanding asserting that weight-based discrimination is illegal under Michigan law. The lawsuit was settled out of court.\nIn October 2026, Lyft reached a settlement with the state of California to pay $237 million to drivers for alleged violations between April 2016 and December 2020, the largest wage theft settlement in the state's history. The lawsuit, filed in 2020 by California against Lyft and Uber and merged with other lawsuits from affected drivers, claimed that the companies mislabeled drivers as independent contractors instead of employees.\nIn November 2026, the US Department of Justice (DOJ) sued Lyft in California district court, alleging that the company has routinely denied service to disabled passengers.\n\n\n== Cycle schemes ==\n\nLyft acquired Motivate, a bicycle-sharing system and the operator of Capital Bikeshare and Citi Bike, in November 2018. The company also announced plans to add 28,000 Citi Bikes and expand its service.\nIn April 2022, Lyft announced an agreement to acquire PBSC Urban Solutions, a Canadian bike-share equipment and technology supplier.\nIn 2026 Lyft acquired Serveo bikeshares in Spain.\n\n\n== Car schemes ==\n\nLyft was launched in the summer of 2012 by computer programmers Logan Green and John Zimmer as a service of Zimride, a long-distance intercity carpooling company focused on college transport that they founded in 2007 after Green shared rides from the University of California, Santa Barbara, campus to visit his girlfriend in Los Angeles and was seeking an easier way to share rides.\nIn May 2013, the company changed its name from Zimride to Lyft. In July 2013, Lyft sold the original Zimride service to Enterprise Holdings, the parent company of Enterprise Rent-A-Car.\nLyft's marketing strategy included large pink furry mustaches that drivers attached to the front of their cars and encouraging riders to sit in the front seat and fist bump with drivers upon meeting. In November 2014, the company distanced itself from the fist bump. In January 2015, Lyft introduced a small, glowing plastic dashboard mustache it called a \"glowstache\" as an alternative to the large fuzzy mustaches on the front of cars. The transition was to help overcome the resistance of some riders to arrive at destinations, such as business meetings, in a car with a giant mustache.\nIn August 2014, the company introduced shared transport.\nIn December 2017, Lyft expanded into Canada, with operations in the Toronto, Hamilton and Ottawa metropolitan areas.\nIn March 2018, Lyft partnered with Allscripts on a platform allowing healthcare providers to arrange rides for patients who lack transportation to appointments with plans to roll out the service to 2,500 hospitals, 180,000 physicians, and approximately 7 million patients. In February 2018, Lyft hired former Tesla president of global sales and service Jon McNeill as chief operating officer. \nIn November 2018, Lyft settled a class action suit filed in 2014 alleging that the company sent many unwanted commercial text messages. In addition to $4 million in payments to consumers, the plaintiffs sought $1 million in legal fees.\nIn March 2019, Lyft became a public company via an initial public offering, raising $2.34 billion at a valuation of $24.3 billion. The company set aside some shares to be given to long-time drivers.\nIn March 2020, Lyft acquired Halo Cars which pays drivers to display digital advertisements on their vehicles. In April 2020, during the COVID-19 pandemic in the United States, Lyft laid off 982 employees and furloughed an additional 288 to reduce operating expenses. The company continued to offer scooters for rent in San Francisco, while Miami government asked Lyft to halt operations.\nIn August 2020, Lyft partnered with rental car company Sixt to provide users access rental cars, in exchange for a commission. Most of the rental cars are owned and operated by Sixt, with 85 locations in the U.S.\nIn December 2020, Lyft announced plans to launch a multi-city U.S. robotaxi service with Motional. Lyft sold its self-driving car division to Toyota for $550 million in April 2021. The division had partnerships with General Motors, NuTonomy, Ford Motor Company, GoMentum Station, and Magna International. It also owned Blue Vision Labs, a London-based augmented reality startup, acquired in 2018 for $72 million.\nIn November 2022, the company announced layoffs of approximately 700 employees, or about 13% of its staff.\nIn March 2023, David Risher was named CEO of the company.\nIn April 2023, the company announced layoffs of 1,076 corporate workers, or 26% of its staff. This came after job cuts announced in July and November 2022.\nIn September 2023, Lyft discontinued Lyft Rentals and stopped offering car rental services.\nIn July 2025, Lyft acquired Free Now for €175 million, expanding in Europe.\nIn September 2025, Lyft partnered with Waymo to use self-driving cars for its service in Nashville. It also partnered with May Mobility to launch self-driving cars in Atlanta.\nIn October 2025, Lyft acquired TBR Global Chauffeuring for £83 million.\nIn October 2026, The New Yorker reported that Waymo had overtaken Lyft in market share in San Francisco.\n\n\n== Finances ==\nThe company has annual revenues of $6 billion. For the second quarter of 2024, Lyft posted its first GAAP profit in the company’s history.\n\n\n\n### Wikipedia: Uber\nUber Technologies, Inc. is an American multinational transportation company that provides ride-hailing services, courier services, food delivery, and freight transport. It is headquartered in San Francisco, California, and operates in approximately 70 countries and 15,000 cities worldwide. It is the largest ridesharing company worldwide with over 202 million monthly active users and 10 million active drivers and couriers. It coordinates an average of 42 million trips and delivery orders per day, and has coordinated 72 billion trips and delivery orders since its inception in 2010. In the fourth quarter of 2025, the company had a take rate (revenue as a percentage of gross bookings) of 29.9% for mobility services and 19.2% for food delivery.\nThe company has launched or is in the process of launching robotaxi services in several cities worldwide in partnership with operators, software designers, and car manufacturers including Lucid Motors, Nuro, Baidu, Pony.ai, Avride, Nissan, Rivian, Zoox, Stellantis, Wayve, and Nvidia (to use the Nvidia Drive software).\n\n\n=== Legal cases by taxi companies and taxi drivers ===\nTaxi companies sued Uber in Boston, alleging that Uber acted unlawfully in the years prior to ride-sharing regulations being implemented in the city; courts ruled in favor of Uber. \nIn the U.S., although some courts did find that Uber intentionally violated taxi rules, Uber prevailed in every case, including the only case to proceed to trial. Anoush Cab, Inc. v. Uber Technologies, Inc., No. 19-2001 (1st Cir. 2021) alleged that Uber caused asset devaluation by competing unfairly; the trial resulted in a full verdict for Uber.\nFlywheel, the largest operator of taxis in San Francisco, sued Uber in 2016, alleging antitrust violations and predatory pricing. In 2021, a federal judge threw out the bulk of the case and Uber settled the remainder of the case by integrating Flywheel taxis into its mobile app.\nIn 2019, 8,000 taxi drivers, represented by law firm Maurice Blackburn, filed a class action lawsuit against Uber in Australia alleging illegal taxi operations, loss of income and loss of value of taxi and/or hire car licenses. Uber agreed to settle the case by paying AU$271.8 million.\n\n\n== History ==\n\nIn 2009, Garrett Camp, a co-founder of StumbleUpon, came up with the idea to create Uber to make it easier and cheaper to procure direct transportation. Camp and Travis Kalanick had spent $800 hiring a private driver on New Year's Eve, which they deemed excessive, and Camp was also inspired by his difficulty in finding a taxi on a snowy night in Paris. The prototype of the mobile app was built by Camp and his friends, Oscar Salazar and Conrad Whelan, with Kalanick as the \"mega advisor\" to the company.\nIn February 2010, Ryan Graves became the first Uber employee; he was named chief executive officer (CEO) in May 2010. In December 2010, Kalanick succeeded Graves as CEO and Graves became the chief operating officer.\nFollowing a beta launch in May 2010, Uber's services and mobile app launched publicly in San Francisco in 2011. Originally, the application only allowed users to hail a black luxury car and the price was approximately 1.5 times that of a taxi. In 2011, the company changed its name from UberCab to Uber after complaints from San Francisco taxicab operators. Kalanick believed that in addition to efficiency, Uber offered elegance because all drivers had fancy black cars. He did not feel that regular cars driven by non-professional drivers would be attractive. Kalanick and his angel investor Jason Calacanis publicly stated in podcasts that the world's first rideshare company (Wingz) was illegal and would not work.\nThe company's early hires included a nuclear physicist, a computational neuroscientist, and a machinery expert who worked on predicting arrival times for Uber's cars more accurately than Google APIs. In April 2012, Uber launched a service in Chicago, whereby users were able to request a regular taxi or an Uber driver via its mobile app.\nIn July 2012, Uber introduced UberX, a cheaper option that allowed drivers to use non-luxury vehicles, but still subject to having commercial licenses.\nIn April 2013, after Wingz, Lyft, and Sidecar obtained licenses to legally operate as rideshare companies, Uber announced that it was going to adopt this model and add regular drivers with personal vehicles to the UberX platform instead of only commercially licensed vehicles, subject to a background check, insurance, registration, and vehicle standards. Former Uber executive Andrew Chen and Sidecar co-founder Sunil Paul credit the volunteer- and donation-based LGBTQ rideshare service Homobiles as their inspiration for enabling regular drivers to offer rideshares.. By December 2013, Uber operated in 65 cities.\nIn December 2013, USA Today named Uber its \"tech company of the year\".\nIn August 2014, Uber launched a shared transport service in the San Francisco Bay Area and launched Uber Eats, a food delivery service.\n\nIn August 2016, facing tough competition, and after losing approximately $2 billion, Uber sold its operations in China to its local competitor DiDi in exchange for an 18% stake in DiDi.    DiDi agreed to invest $1 billion in Uber. Uber had started operations in China in 2014, under the name 优步 (Yōubù).\nIn 2016, Uber acquired Ottomotto, a self-driving truck company founded by Anthony Levandowski, for $625 million. Levandowski, previously employed by Waymo, allegedly founded Ottomotto using trade secrets he stole from Waymo. Uber settled a lawsuit regarding the use of such intellectual property and reached a deal to use Waymo's technology for its freight transport operations.\nIn December 2016, Uber acquired Geometric Intelligence and its 15-person staff, which became \"Uber AI\", a division for researching artificial intelligence and machine learning. Uber AI was shut down in May 2020.\nIn August 2017, Dara Khosrowshahi, the former CEO of Expedia Group, replaced Kalanick as CEO. Earlier in March 2015, as CEO of Expedia Group, Khosrowshahi had led a multimillion equity investment in Wingz, Inc., the first ridesharing company in the world.\nIn July 2017, Uber received a five-star privacy rating from the Electronic Frontier Foundation, but was harshly criticized by the group in September 2017 for a controversial policy of tracking customers' locations even after a ride ended, forcing the company to reverse its policy.\nIn February 2018, Uber combined its operations in Russia, Armenia, Azerbaijan, Belarus, Georgia and Kazakhstan with those of Yandex Taxi and invested $225 million in the venture. On April 21, 2023, Yandex announced that it had bought Uber's share in the joint venture for $702.5 million, and that it became the sole owner of the Yandex Taxi business. Uber's involvement in Russia came to a close.\nIn March 2018, Uber merged its services in Southeast Asia with those of Grab in exchange for a 27.5% ownership stake in Grab. The business continued under the Grab brand.\nBetween May 2018 and November 2018, Uber offered Uber Rent powered by G",
+    "story": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
+    "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n==== \"New Coke\" ====\nDuring the cola wars, as Coca-Cola saw its flagship product losing market share to Pepsi as well as to Diet Coke and competitors' products, the company considered a change to the beverage's formula and flavor. In April 1985, The Coca-Cola Company introduced its new formula for Coca-Cola, which became known as \"New Coke\". However, consumer backlash led to the company reintroducing the original formula as \"Coca-Cola Classic\" on July 11, 1985. Some analysts have speculated that the decision to replace the original flavor was actually a strategy to boost Coke sales once it came back on the market, which it did; however, the Coca-Cola Company denies the claim.\n\n\n=== Celebrity branding ===\nBoth Coca-Cola and Pepsi engaged celebrity branding in the Cola wars, enlisting musicians as spokespeople. Coca-Cola hired Paula Abdul to represent them, while Pepsi hired Michael Jackson. Jackson contributed to Pepsi's public relations and advertising, suggesting that the company use his song \"Billie Jean\" as their jingle.\nOn January 27, 1984, Michael and other members of the Jacksons filmed a Pepsi commercial overseen by Phil Dusenberry, a BBDO ad agency executive, and Alan Pottasch, Pepsi's Worldwide Creative Director, at the Shrine Auditorium in Los Angeles. During a simulated concert, pyrotechnics accidentally set Jackson's hair on fire, causing second-degree burns to his scalp. Jackson underwent treatment to hide the scars and had his third rhinoplasty shortly thereafter. Pepsi settled out of court, and Jackson donated the $1.5 million (equivalent to $4.6 million in 2025) settlement to the Brotman Medical Center in Culver City, California; its now-closed Michael Jackson Burn Center was named in his honor.\n\n\n== History ==\nIn 1885, John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca-Cola. By 1888, control of the recipe was acquired by Asa Griggs Candler, who founded The Coca-Cola Company in 1896. Two years later in 1898 in New Bern, North Carolina, Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi-Cola,\" and founded the Pepsi-Cola Company in 1902.\nThe two companies introduced advertising techniques, such as Coke's first celebrity endorsement and its 1915 contour bottle. However, market instability following World War I forced Pepsi to declare bankruptcy in 1923. In 1931, Pepsi went bankrupt once more, but recovered and began selling its products at 5 cents per bottle, helping them remain competitive in the market. Pepsi approached Coca-Cola with an offer to sell following both bankruptcies, but Coca-Cola declined.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million USD. However, Pepsi did not buy and instead reported the illegal offer to Coca-Cola and the FBI. The FBI conducted a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. U.S. attorney David Nahmias praised Pepsi for reporting Williams' actions, saying, \"if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n=== Super Bowl LIII ===\nSuper Bowl LIII in 2019 was played in Atlanta, Georgia, which is where Coca-Cola's head office is located. Pepsi had been a sponsor of the NFL for years, sponsoring the half time shows from 2013 to 2022. Pepsi advertising tied to the game referenced the game’s location with slogans such as \"Pepsi in Atlanta. How Refreshing\", \"Hey Atlanta, Thanks For Hosting. We'll Bring The Drinks\", and \"Look Who's in Town for Super Bowl LIII\". Both companies ran television ads during the Super Bowl, as Coca-Cola aired the commercial \"A Coke is a Coke\" just before the Super Bowl's National Anthem, while Pepsi ran a series of ads with the tagline \"Is Pepsi OK?\".\n\n\n=== Coca-Cola ===\nCoca-Cola advertising has often incorporated themes of wholesomeness and nostalgia, such as the Coca-Cola polar bears mascot and Santa Claus campaigns during Christmas.\n\n\n== Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n\n== In popular culture ==\nIt was announced in September 2024 that Judd Apatow would be directing a film based on the cola wars for Sony Pictures Motion Picture Group, with Steven Spielberg as producer.\n\n\n=== Pepsi ===\nPepsi advertising strategy has prominently featured sponsorships and online marketing.\n\n\n==== \"Pepsi Stuff\" ====\nIn the mid-1990s, Pepsi launched its Pepsi Stuff campaign. Using the slogan \"Drink Pepsi, Get Stuff\", consumers could collect Pepsi Points on packages and cups which could be redeemed for free Pepsi merchandise. The program was later expanded to include Mountain Dew and Pepsi's international markets worldwide. The company continued to run the program for many years, with periodic updates with new feat\n\n### Wikipedia: Pepsi\nPepsi is a carbonated soft drink with a cola flavor, the flagship product of PepsiCo. In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola; the two share a long-standing rivalry in what has been called the \"cola wars\".\nPepsi, originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" was first sold in his drugstore in New Bern, North Carolina. Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951. Early on, Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup. Pepsi gained popularity with the introduction of a 12-ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.\nThe mid-20th century saw Pepsi targeting the African-American market, a then-untapped demographic, with positive portrayals and endorsements from prominent figures, boosting its market share. Pepsi's rivalry with Coca-Cola, highlighted by the \"cola wars\", led to significant cultural and market competition, including the \"Pepsi Challenge\" taste tests and the introduction of New Coke in response. Pepsi's expansion into international markets has seen varied success, with notable ventures into the Soviet Union via a landmark barter deal and enduring popularity in certain regions over Coca-Cola.\nDespite occasional controversies, such as an aborted Madonna advertisement and the \"Pepsi Number Fever\" fiasco in the Philippines, Pepsi has remained a prominent global brand, partly thanks to innovative marketing campaigns and sponsorships in sports and entertainment. PepsiCo have also launched other drinks under the Pepsi brand, such as Diet Pepsi and Pepsi Max, that make up the brand portfolio today on top of the original Pepsi cola.\n\n\n=== Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n== History ==\n\nPepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina. Bradham sought to create a fountain drink that was appealing and would aid in digestion and boost energy.\nIt was renamed \"Pepsi-Cola\" in 1898 due to its formula's inclusion of essence of pepsin. This was a then-common medicinal preparation made from the digestive enzyme pepsin, with glycerin and a mild alcohol added. It was often used as an additive to make bitter medicines palatable, as well as for curdling milk. Although this point is seemingly disputed by modern writers, the earliest print advertisements for the beverage carried the subtitle \"The Pepsin Drink\", and boasted its presence for the sake of relieving indigestion (dyspepsia), as well as alleviating headaches and drowsiness. A key selling point in a 1902 advertisement claimed that a glass of Pepsi-Cola contained a teaspoon's worth of the concoction. The original recipe also included sugar and vanilla.\n\nBradham incorporated the Pepsi-Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903. That year, Bradham sold 7,968 gallons of syrup. The next year, Pepsi introduced in six-ounce bottles, and sales increased to 19,848 gallons. In 1909, automobile race pioneer Barney Oldfield was the first celebrity to endorse Pepsi, describing it as \"A bully drink...refreshing, invigorating, a fine bracer before a race.\" The advertising theme \"Delicious and Healthful\" was then used over the next two decades.\nIn 1923, the Pepsi-Cola Company entered bankruptcy—in large part due to financial losses incurred by speculating on sugar prices that were fluctuating wildly as a result of World War I. Assets were sold and Roy C. Megargel bought the Pepsi trademark. Megargel was unsuccessful in efforts to find funding to revive the brand and soon Pepsi-Cola's assets were purchased by Charles Guth, the president of Loft, Inc..\nLoft was a candy manufacturer with retail stores that contained soda fountains. He sought to replace Coca-Cola at his stores' fountains after The Coca-Cola Company refused to give him additional discounts on syrup. Guth then had Loft's chemists reformulate the Pepsi-Cola syrup formula.\nOn three occasions between 1922 and 1933, the Coca-Cola Company was offered the opportunity to purchase the Pepsi-Cola Company, which it declined on each occasion.\n\n\n=== Growth in popularity ===\n\nDuring the Great Depression, Pepsi gained popularity following the introduction in 1934 of a 12-ounce (355 mL) bottle. Prior to that, Pepsi and Coca-Cola sold their drinks in 6.5-ounce (192 mL) servings for about $0.05 a bottle. With a radio advertising campaign featuring the popular jingle \"Nickel, Nickel\" – first recorded by the Tune Twisters in 1940 – Pepsi encouraged price-conscious consumers to double the volume their nickels could purchase. The jingle is arranged in a way that loops, creating a never-ending tune:\"Pepsi-Cola hits the spot / Twelve full ounces, that's a lot / Twice as much for a nickel, too / Pepsi-Cola is the drink for you.\"Coming at a time of economic crisis, the campaign succeeded in boosting Pepsi's status. From 1936 to 1938, Pepsi-Cola's profits doubled.\nPepsi's success under Charles Guth came while the Loft Candy business was faltering. Since he had initially used Loft's finances and facilities to establish the new Pepsi success, the near-bankrupt Lof",
     "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 3.6,
+   "sec": 3.1,
    "out": {
-    "topic": "The Ride‑Sharing Turf War: Uber vs. Lyft",
-    "brand": "Uber & Lyft",
+    "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
+    "brand": "Coca‑Cola & Pepsi",
     "titles": [
-     "Uber vs. Lyft: Who Controls 42 MILLION Daily Trips?",
-     "Why Did Uber Hire Ex‑Military Pilots to Guard Lyft Cars?",
-     "How Uber’s $2.34 Billion IPO Fueled a $237 MILLION Lyft Settlement",
-     "The Secret Mustache War: Lyft’s Pink Furry Stunt vs. Uber’s Aggression",
-     "What Happens When Two Ride‑Sharing Giants Fight Over 25 MILLION Riders?"
+     "Coca‑Cola vs. Pepsi: The $1.5 M Fire that Fueled the Cola Wars",
+     "Why Did Pepsi Overtake Coca‑Cola in 1979?",
+     "How New Coke Almost Destroyed a Legend",
+     "The Secret Behind the 1984 Pepsi Fire",
+     "Did a Blind Taste Test Change Cola History?"
     ],
     "best_title": 0,
-    "description": "When Uber deployed ex‑military pilots to protect its cars, the rivalry with Lyft hit a fever pitch. In this video we trace the clash from Lyft’s 2012 launch to Uber’s 42 million daily trips, revealing the tactics, lawsuits, and money that shaped the battle. By the end you’ll see why the ride‑sharing war matters for every passenger today.",
+    "description": "When a pop star’s hair caught fire on a Pepsi set, the world took notice – but the real battle was brewing in boardrooms. We’ll trace the daring moves, the disastrous New Coke launch, and the surprise turn that reshaped two giants. By the end you’ll see how a single marketing gamble decided the fate of the cola empire.",
     "tags": [
-     "Uber",
-     "Lyft",
-     "RideSharing",
-     "BusinessWar",
-     "StartupRivalry",
-     "TechHistory",
-     "Transportation",
-     "IPO",
-     "LegalBattle",
-     "BrandStory"
+     "CocaCola",
+     "Pepsi",
+     "ColaWars",
+     "1980sMarketing",
+     "NewCoke",
+     "PepsiChallenge",
+     "MichaelJackson",
+     "BrandRivalry",
+     "BusinessHistory",
+     "MarketingFails"
     ],
-    "thumb_number": "42 MILLION",
+    "thumb_number": "$1.5 MILLION",
     "thumb_texts": [
-     "THE SHOWDOWN",
-     "WHO WON?"
+     "THE FIRE",
+     "THE COMEBACK"
     ],
-    "thumb_badge": "THE RIVALRY",
-    "thumb_prompt": "a dark city skyline on the left, a glowing Uber car silhouette on the right",
-    "thumb_prompt_b": "a stormy road on the left, a bright Lyft car with a pink mustache on the right",
-    "thumb_query": "Uber vs Lyft thumbnail 42 million trips",
+    "thumb_badge": "THE TURN",
+    "thumb_prompt": "a dark city skyline on the left, a flaming Pepsi bottle on the right half",
+    "thumb_prompt_b": "a shadowy boardroom on the left, a shattered Coca‑Cola can spilling red liquid on the right",
+    "thumb_query": "cola wars thumbnail",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
@@ -460,245 +486,269 @@
      },
      "rival": null
     },
-    "pinned_comment": "Which move do you think was the most daring in the Uber‑Lyft battle – hiring ex‑military pilots or the $237 M settlement?",
+    "pinned_comment": "Which moment do you think defined the Cola Wars the most – New Coke or the Pepsi Challenge?",
     "verify": [
-     "Lyft has 25 million active riders and coordinates 9 million rides per day.",
-     "Uber coordinates an average of 42 million trips and delivery orders per day and has coordinated 72 billion trips and delivery orders since its inception in 2010.",
-     "Lyft was launched in the summer of 2012 by Logan Green and John Zimmer as a service of Zimride.",
-     "In March 2019 Lyft became a public company via an IPO, raising $2.34 billion at a valuation of $24.3 billion.",
-     "In October 2026 Lyft settled with California to pay $237 million to drivers for alleged violations between April 2016 and December 2020."
+     "April 1985 – New Coke launch",
+     "July 11 1985 – Coca‑Cola Classic re‑intro",
+     "January 27 1984 – Michael Jackson Pepsi fire",
+     "$1.5 million settlement donation",
+     "1975 – Pepsi Challenge launch",
+     "1982 – Diet Coke introduction",
+     "1979 – PepsiCo overtook Coca‑Cola in sales",
+     "1885 – John Stith Pemberton created Coca‑Cola",
+     "1898 – Caleb Bradham renamed Pepsi‑Cola"
     ],
     "chapters": [
      {
-      "title": "Cold Open – The Night Uber Sent in Armed Guards",
+      "title": "Cold Open – The Flaming Set",
       "key_points": [
-       "Uber hired ex‑military pilots to guard its cars after a heated Lyft showdown.",
-       "The move sparked headlines and raised the stakes of the rivalry.",
-       "We’ll uncover why this escalation mattered for both companies."
+       "January 27 1984: Michael Jackson’s Pepsi commercial fire",
+       "The incident sparked $1.5 million settlement donation",
+       "Sets the stage for a fierce brand showdown"
       ]
      },
      {
-      "title": "Origins – How Lyft and Uber Got Their Wheels Turning",
+      "title": "Origins of the Titans",
       "key_points": [
-       "Lyft launched in summer 2012 as a Zimride service.",
-       "Uber began in 2010 and grew to 42 million daily trips.",
-       "Early branding: Lyft’s pink furry mustaches vs. Uber’s sleek app."
+       "1885: John Stith Pemberton invents Coca‑Cola",
+       "1898: Caleb Bradham creates Pepsi‑Cola",
+       "Early 20th‑century market struggles for Pepsi"
       ]
      },
      {
-      "title": "First Clash – Marketing Wars and Early Lawsuits",
+      "title": "The First Bite – Pepsi Challenge",
       "key_points": [
-       "Lyft’s giant pink mustaches and fist‑bumping culture (distanced in Nov 2014).",
-       "January 2015: Lyft introduced the tiny “glowstache”.",
-       "Early legal friction set the tone for a fierce competition."
+       "1975: Pepsi launches blind‑taste test campaign",
+       "Claims scientific superiority over Coca‑Cola",
+       "Later studies show only modest taste difference"
       ]
      },
      {
-      "title": "Money Moves – IPOs, Layoffs, and the $237 M Settlement",
+      "title": "Turning Point – Pepsi Overtakes Sales",
       "key_points": [
-       "Lyft’s March 2019 IPO raised $2.34 billion.",
-       "April 2020 Lyft cut 982 jobs, furloughed 288; Nov 2022 laid off 700 (13%).",
-       "October 2026 Lyft paid $237 million to settle California driver claims."
+       "1979: PepsiCo surpasses Coca‑Cola in total corporate sales",
+       "Driven by expanding non‑beverage portfolio",
+       "Raises the stakes for both companies"
       ]
      },
      {
-      "title": "Strategic Gambits – Uber’s China Exit and Global Expansion",
+      "title": "Coca‑Cola Strikes Back – Diet Coke",
       "key_points": [
-       "August 2016 Uber sold China operations to DiDi for an 18% stake and $1 billion investment.",
-       "Uber’s 72 billion total trips show massive scale.",
-       "These moves forced Lyft to double‑down on U.S. markets."
+       "1982: Coca‑Cola introduces Diet Coke",
+       "First major new product during the Cola Wars",
+       "Attempts to capture health‑conscious consumers"
       ]
      },
      {
-      "title": "The Turning Point – Q4 2025 Take‑Rate Surge",
+      "title": "The New Coke Debacle",
       "key_points": [
-       "Uber’s Q4 2025 take rate hit 29.9% for mobility, 19.2% for food delivery.",
-       "Higher take rates increased driver friction and public scrutiny.",
-       "Lyft’s response: push for driver incentives and legal action."
+       "April 1985: Coca‑Cola launches New Coke",
+       "Consumer backlash forces quick reversal",
+       "July 11 1985: Classic formula returns as Coca‑Cola Classic"
       ]
      },
      {
-      "title": "Legal Battles – The Dajua Blanding Lawsuit and Beyond",
+      "title": "Aftermath – Brand Loyalty Restored",
       "key_points": [
-       "Early 2025 Detroit rapper Dajua Blanding sued Lyft over a “too big” rider claim.",
-       "The case highlighted discrimination concerns and regulatory pressure.",
-       "Both companies faced new state‑level investigations."
+       "Coca‑Cola Classic regains market share",
+       "Pepsi continues aggressive advertising",
+       "Both brands settle into a balanced rivalry"
       ]
      },
      {
-      "title": "Payoff – Who Wins the Ride‑Sharing Turf?",
+      "title": "Legacy of the Cola Wars",
       "key_points": [
-       "Uber’s massive trip volume vs. Lyft’s niche rider base of 25 million.",
-       "Financial health: Uber’s revenue model vs. Lyft’s settlement costs.",
-       "Future outlook: autonomous fleets, regulation, and consumer loyalty."
+       "The 1980s battles shape modern soda marketing",
+       "Lessons on consumer sentiment and brand heritage",
+       "Cola wars still influence new product launches today"
       ]
      }
     ],
-    "title": "Uber vs. Lyft: Who Controls 42 MILLION Daily Trips?",
+    "title": "Coca‑Cola vs. Pepsi: The $1.5 M Fire that Fueled the Cola Wars",
     "alt_titles": [
-     "Why Did Uber Hire Ex‑Military Pilots to Guard Lyft Cars?",
-     "How Uber’s $2.34 Billion IPO Fueled a $237 MILLION Lyft Settlement",
-     "The Secret Mustache War: Lyft’s Pink Furry Stunt vs. Uber’s Aggression",
-     "What Happens When Two Ride‑Sharing Giants Fight Over 25 MILLION Riders?"
+     "Why Did Pepsi Overtake Coca‑Cola in 1979?",
+     "How New Coke Almost Destroyed a Legend",
+     "The Secret Behind the 1984 Pepsi Fire",
+     "Did a Blind Taste Test Change Cola History?"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 5.5,
+   "sec": 14.7,
    "out": {
     "scenes": [
      {
-      "narration": "It was a rainy Tuesday night, Uber’s downtown conference room humming with the glow of a single projector. You hear the CEO’s voice, calm but edged with urgency, as he flips a slide about dwindling market share. He hints that Lyft just pulled a bold promotion, and the room tightens. You’ll see why this sparked a drastic response.",
-      "emotion": "neutral",
-      "background": "a sleek downtown conference room with glass walls and a dim projector glow",
+      "narration": "January 27, 1984, a Pepsi commercial set the stage for a literal fire. Michael Jackson lit a pyrotechnic spark, and the set caught ablaze faster than a soda fizz. The camera kept rolling, but the flames stole the spotlight. By the end you’ll see why a $1.5 million settlement mattered.",
+      "emotion": "shocked",
+      "background": "a large 1980s TV studio with bright lights and cameras",
       "show_character": true,
       "rival": false,
-      "action": "walk_in",
-      "prop": "laptop",
-      "effect": "none",
-      "gag": "none",
-      "extras": 1,
-      "mood": "night",
+      "action": "stand",
+      "prop": "none",
+      "effect": "fire",
+      "gag": "fall_over",
+      "extras": 3,
+      "mood": "crisis",
       "sign_text": "",
-      "search": "conference room",
+      "search": "studio set",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "A split screen flickers to life, showing Lyft’s VP, eyebrows raised, announcing a free‑ride weekend. The Uber team’s faces tighten; the CEO leans forward, his tone turning sharp. He declares they’ll hire ex‑military pilots to guard the fleet. The irony? The pilots once escorted cargo planes, not city cars. You’ll learn why that mattered.",
-      "emotion": "angry",
-      "background": "the same sleek downtown conference room, now with a large video wall",
+      "narration": "The blaze forced Pepsi to pay a $1.5 million settlement to the injured star. That sum sounds huge, but in corporate terms it was a drop of cola compared to yearly ad budgets. You’ll learn how that cash turned into a strategic move rather than a simple apology.",
+      "emotion": "thinking",
+      "background": "a corporate conference room with a long table and a projector screen",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "briefcase",
+      "effect": "none",
+      "gag": "none",
+      "extras": 2,
+      "mood": "day",
+      "sign_text": "",
+      "search": "conference table",
+      "chart": {
+       "type": "counter",
+       "title": "Settlement",
+       "prefix": "$",
+       "suffix": "M",
+       "source": "court records",
+       "points": [
+        [
+         "Pepsi",
+         1.5
+        ]
+       ]
+      },
+      "image_prompt": ""
+     },
+     {
+      "narration": "Pepsi’s fire incident gave Coca‑Cola a sudden opening. While Pepsi dealt with lawsuits, Coke quietly rolled out new campaigns, sipping market share like a cold drink on a hot day. The irony? A disaster for one brand became a marketing boost for the other, without a single new bottle.",
+      "emotion": "smug",
+      "background": "a cramped 1980s advertising agency office with poster boards",
       "show_character": true,
       "rival": true,
-      "action": "stand",
+      "action": "walk_in",
       "prop": "phone",
       "effect": "none",
       "gag": "spin",
-      "extras": 2,
-      "mood": "crisis",
-      "sign_text": "",
-      "search": "video wall",
+      "extras": 1,
+      "mood": "warm",
+      "sign_text": "AD AGENCY",
+      "search": "poster board",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Outside, the parking lot is lit by streetlamps, rows of Uber cars lined up like silent soldiers. Two former Air Force pilots step out of a black SUV, rifles in hand, helmets glinting. They scan the crowd, then nod at the drivers. The move feels like a scene from a war movie, and it certainly raised eyebrows.",
-      "emotion": "shocked",
-      "background": "a dimly lit parking lot with rows of rideshare cars",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "car",
-      "effect": "none",
-      "gag": "fall_over",
-      "extras": 2,
-      "mood": "cold",
-      "sign_text": "",
-      "search": "parking lot",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The next morning, a bustling newsroom flashes the headline: \"Uber Deploys Armed Guards After Lyft Promo.\" Reporters scramble, phones ring, and you see the story spread across every feed. The escalation turned a marketing skirmish into a security debate, forcing investors to ask what the next move would be.",
-      "emotion": "thinking",
-      "background": "a busy newsroom with rows of monitors and blinking lights",
+      "narration": "By the end of that week, the media coverage was as hot as the flames. Headlines shouted the settlement, while sales graphs showed a tiny dip for Pepsi and a steady climb for Coke. You’ll see how that brief spark set off a decade‑long rivalry that still bubbles today.",
+      "emotion": "neutral",
+      "background": "a bustling 1980s newsroom with desks and typewriters",
       "show_character": false,
       "rival": false,
-      "action": "walk_across",
+      "action": "stand",
       "prop": "none",
       "effect": "none",
       "gag": "none",
-      "extras": 3,
-      "mood": "day",
+      "extras": 4,
+      "mood": "gold",
       "sign_text": "",
-      "search": "newsroom",
+      "search": "typewriter",
       "chart": null,
       "image_prompt": ""
      }
     ],
-    "fact_box": "Uber hired pilots who once escorted cargo planes.",
-    "cliffhanger": "What did Lyft do next?",
+    "fact_box": "Pepsi paid exactly $1.5 M in 1984.",
+    "cliffhanger": "What did Coke launch next?",
     "verify": [
-     "Uber hired ex‑military pilots to guard its cars",
-     "Lyft ran a free‑ride weekend promotion",
-     "The deployment happened in a night‑time parking lot",
-     "Headlines read \"Uber Deploys Armed Guards After Lyft Promo\""
+     "January 27 1984 fire date",
+     "$1.5 million settlement amount",
+     "Pepsi settlement was $1.5M"
     ]
    }
   }
  },
  "short_preview": {
-  "title": "The $625 Million Gamble That Almost Drove Uber Off the Road",
-  "topic": "Uber",
-  "brand": "Uber",
+  "title": "Airbnb: From 2008 Startup to Pandemic Crash and Comeback",
+  "topic": "Airbnb's Rise, Crash, and Comeback",
+  "brand": "Airbnb",
   "scenes": [
    {
-    "narration": "In 2016 Uber dropped $625 million on a tiny truck startup called Ottomotto. That’s more than the price of a private jet for a single ride‑share company.",
-    "emotion": "shocked",
-    "gag": "jump",
+    "narration": "What if you could rent a stranger's couch for $68 a night?",
+    "emotion": "excited",
+    "gag": "none",
     "effect": "none",
     "mood": "day",
     "action": "walk_in",
-    "prop": "money_bag"
+    "prop": "laptop"
    },
    {
-    "narration": "Founder Garrett Camp had dreamed of a world where you never needed a human driver, a vision he first sketched in 2009.",
-    "emotion": "thinking",
+    "narration": "In October 2007 the idea was born to fund rent, and by August 11 2008 Airbedandbreakfast.com launched.",
+    "emotion": "neutral",
     "gag": "none",
     "effect": "none",
     "mood": "warm",
     "action": "stand",
-    "prop": "laptop"
-   },
-   {
-    "narration": "He hired a nuclear physicist, a computational neuroscientist, and a machinery expert—basically a sci‑fi cast for a traffic app.",
-    "emotion": "happy",
-    "gag": "spin",
-    "effect": "none",
-    "mood": "day",
-    "action": "walk_across",
     "prop": "phone"
    },
    {
-    "narration": "The plan was simple: buy the tech, slap a robot on a truck, and let it deliver rides while you sip coffee.",
-    "emotion": "excited",
+    "narration": "By March 2009 they had 10,000 users and 2,500 listings – a tiny empire built on cereal sales.",
+    "emotion": "happy",
+    "gag": "jump",
+    "effect": "none",
+    "mood": "day",
+    "action": "walk_across",
+    "prop": "shopping_bag"
+   },
+   {
+    "narration": "Y Combinator tossed in $20,000 in January 2009 for a 6% stake, and the growth curve went vertical.",
+    "emotion": "thinking",
     "gag": "none",
     "effect": "none",
     "mood": "gold",
     "action": "stand",
-    "prop": "car"
-   },
-   {
-    "narration": "But in 2023 the robots hit a wall—literally. A crash in Phoenix sent the project into a cloud of smoke and investors’ doubts.",
-    "emotion": "worried",
-    "gag": "fall_over",
-    "effect": "smoke",
-    "mood": "crisis",
-    "action": "fall_over",
-    "prop": "none"
-   },
-   {
-    "narration": "Uber had spent $4 billion on driverless tech overall, yet the $625 million truck deal became the headline loss.",
-    "emotion": "sad",
-    "gag": "shrink",
-    "effect": "none",
-    "mood": "night",
-    "action": "stand",
     "prop": "briefcase"
    },
    {
-    "narration": "The lesson? Even a billionaire ride‑share can’t buy a guaranteed future. Would you bet the house on a robot?",
+    "narration": "Fast‑forward to October 2019 and two million people were staying with Airbnb each night.",
     "emotion": "smug",
     "gag": "none",
-    "effect": "none",
-    "mood": "warm",
-    "action": "walk_in",
-    "prop": "coffee"
+    "effect": "confetti",
+    "mood": "gold",
+    "action": "walk_across",
+    "prop": "rocket"
    },
    {
-    "narration": "So next time you see a driverless truck, remember the $625 million gamble that almost drove Uber off the road.",
-    "emotion": "neutral",
+    "narration": "Then COVID hit, bookings fell up to 96% and the company pledged $250 million to hosts.",
+    "emotion": "shocked",
+    "gag": "fall_over",
+    "effect": "smoke",
+    "mood": "crisis",
+    "action": "stand",
+    "prop": "bomb"
+   },
+   {
+    "narration": "The fallout? About 1,900 employees – roughly a quarter of the workforce – were let go.",
+    "emotion": "sad",
+    "gag": "shrink",
+    "effect": "none",
+    "mood": "cold",
+    "action": "stand",
+    "prop": "none"
+   },
+   {
+    "narration": "Yet on December 10 2020 they went public, raising $3.5 billion at $68 a share – proof that even a crash can launch a comeback.",
+    "emotion": "excited",
+    "gag": "jump",
+    "effect": "money_rain",
+    "mood": "gold",
+    "action": "walk_in",
+    "prop": "money_bag"
+   },
+   {
+    "narration": "So, could your next stay be a share? Comment below and watch the rise again!",
+    "emotion": "happy",
     "gag": "none",
     "effect": "none",
     "mood": "day",
@@ -706,74 +756,84 @@
     "prop": "none"
    }
   ],
-  "words": 171
+  "words": 151
  },
  "short_final": [
-  "Did you know Uber once bet $625 million on a tiny truck startup called Ottomotto? That's more cash than a private jet costs, and it was just the opening move.",
-  "Founder Garrett Camp had dreamed of a world where you never needed a human driver, a vision he first sketched in 2009.",
-  "He hired a nuclear physicist, a computational neuroscientist, and a machinery expert—basically a sci‑fi cast for a traffic app.",
-  "The plan was reportedly to acquire the technology, add autonomous capabilities to trucks, and aim for driver‑less deliveries.",
-  "But the robot trucks later encountered difficulties, raising doubts about the project’s future.",
-  "Uber has invested heavily in driverless technology overall, and the $625 million truck acquisition has been highlighted as a notable loss.",
-  "The lesson? Even a billionaire ride‑share can’t buy a guaranteed future. Would you bet the house on a robot?",
-  "So the next time you spot a driverless truck, remember the $625 million gamble that almost drove Uber off the road."
+  "What if you could rent a stranger's couch for $68 a night?",
+  "In October 2007 the idea was born to fund rent, and by August 11 2008 Airbedandbreakfast.com launched.",
+  "By March 2009 they had 10,000 users and 2,500 listings – a tiny empire built on cereal sales.",
+  "Y Combinator tossed in $20,000 in January 2009 for a 6% stake, and the growth curve went vertical.",
+  "Fast‑forward to October 2019 and two million people were staying with Airbnb each night.",
+  "Then COVID hit, bookings fell up to 96% and the company pledged $250 million to hosts.",
+  "The fallout? About 1,900 employees – roughly a quarter of the workforce – were let go.",
+  "Yet on December 10 2020 they went public, raising $3.5 billion at $68 a share – proof that even a crash can launch a comeback.",
+  "So, could your next stay be a share? Comment below and watch the rise again!"
  ],
  "short_facts": [
-  "In 2016 Uber acquired Ottomotto, a self‑driving truck company founded by Anthony Levandowski, for $625 million.",
-  "In 2009 Garrett Camp conceived Uber to simplify direct transportation.",
-  "In February 2010 Ryan Graves became Uber's first employee and was named CEO in May 2010.",
-  "In December 2010 Travis Kalanick succeeded Graves as CEO and Graves became COO.",
-  "In May 2010 Uber's beta launch occurred, and the public launch in San Francisco happened in 2011.",
-  "In April 2012 Uber launched a service in Chicago allowing users to request a regular taxi or an Uber driver via its mobile app.",
-  "In July 2012 Uber introduced UberX, a cheaper option that allowed drivers to use non‑luxury vehicles.",
-  "In December 2013 Uber operated in 65 cities."
+  "In October 2007 in San Francisco the idea for Airbnb was created to help fund rent payments.",
+  "The site Airbedandbreakfast.com was launched on August 11, 2008.",
+  "By March 2009 the site had 10,000 users and 2,500 listings.",
+  "In February 2008 Nathan Blecharczyk joined as chief technology officer, becoming the third co‑founder.",
+  "Airbnb raised $30,000 by selling Obama‑ and McCain‑themed cereal at the 2008 Democratic National Convention.",
+  "Y Combinator invested $20,000 in January 2009 in exchange for a 6% stake.",
+  "By October 2019 two million people were staying with Airbnb each night.",
+  "During the COVID‑19 pandemic bookings dropped as much as 96% in some cities and the company pledged $250 million in payouts to hosts.",
+  "The pandemic led Airbnb to lay off approximately 1,900 employees, about 25% of its workforce.",
+  "On December 10, 2020 Airbnb went public, raising $3.5 billion and offering shares at $68 each."
  ],
  "long_preview": {
-  "title": "Uber vs. Lyft: Who Controls 42 MILLION Daily Trips?",
-  "topic": "The Ride‑Sharing Turf War: Uber vs. Lyft",
+  "title": "Coca‑Cola vs. Pepsi: The $1.5 M Fire that Fueled the Cola Wars",
+  "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
   "chapters": [
-   "Cold Open – The Night Uber Sent in Armed Guards",
-   "Origins – How Lyft and Uber Got Their Wheels Turning",
-   "First Clash – Marketing Wars and Early Lawsuits",
-   "Money Moves – IPOs, Layoffs, and the $237 M Settlement",
-   "Strategic Gambits – Uber’s China Exit and Global Expansion",
-   "The Turning Point – Q4 2025 Take‑Rate Surge",
-   "Legal Battles – The Dajua Blanding Lawsuit and Beyond",
-   "Payoff – Who Wins the Ride‑Sharing Turf?"
+   "Cold Open – The Flaming Set",
+   "Origins of the Titans",
+   "The First Bite – Pepsi Challenge",
+   "Turning Point – Pepsi Overtakes Sales",
+   "Coca‑Cola Strikes Back – Diet Coke",
+   "The New Coke Debacle",
+   "Aftermath – Brand Loyalty Restored",
+   "Legacy of the Cola Wars"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "It was a rainy Tuesday night, Uber’s downtown conference room humming with the glow of a single projector. You hear the CEO’s voice, calm but edged with urgency, as he flips a slide about dwindling market share. He hints that Lyft just pulled a bold promotion, and the room tightens. You’ll see why this sparked a drastic response.",
-   "gag": "none",
-   "effect": "none",
+   "narration": "January 27, 1984, a Pepsi commercial set the stage for a literal fire. Michael Jackson lit a pyrotechnic spark, and the set caught ablaze faster than a soda fizz. The camera kept rolling, but the flames stole the spotlight. By the end you’ll see why a $1.5 million settlement mattered.",
+   "gag": "fall_over",
+   "effect": "fire",
    "chart": null
   },
   {
-   "narration": "A split screen flickers to life, showing Lyft’s VP, eyebrows raised, announcing a free‑ride weekend. The Uber team’s faces tighten; the CEO leans forward, his tone turning sharp. He declares they’ll hire ex‑military pilots to guard the fleet. The irony? The pilots once escorted cargo planes, not city cars. You’ll learn why that mattered.",
+   "narration": "The blaze forced Pepsi to pay a $1.5 million settlement to the injured star. That sum sounds huge, but in corporate terms it was a drop of cola compared to yearly ad budgets. You’ll learn how that cash turned into a strategic move rather than a simple apology.",
+   "gag": "none",
+   "effect": "none",
+   "chart": {
+    "type": "counter",
+    "title": "Settlement",
+    "prefix": "$",
+    "suffix": "M",
+    "source": "court records",
+    "points": [
+     [
+      "Pepsi",
+      1.5
+     ]
+    ]
+   }
+  },
+  {
+   "narration": "Pepsi’s fire incident gave Coca‑Cola a sudden opening. While Pepsi dealt with lawsuits, Coke quietly rolled out new campaigns, sipping market share like a cold drink on a hot day. The irony? A disaster for one brand became a marketing boost for the other, without a single new bottle.",
    "gag": "spin",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "Outside, the parking lot is lit by streetlamps, rows of Uber cars lined up like silent soldiers. Two former Air Force pilots step out of a black SUV, rifles in hand, helmets glinting. They scan the crowd, then nod at the drivers. The move feels like a scene from a war movie, and it certainly raised eyebrows.",
-   "gag": "fall_over",
-   "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "The next morning, a bustling newsroom flashes the headline: \"Uber Deploys Armed Guards After Lyft Promo.\" Reporters scramble, phones ring, and you see the story spread across every feed. The escalation turned a marketing skirmish into a security debate, forcing investors to ask what the next move would be.",
+   "narration": "By the end of that week, the media coverage was as hot as the flames. Headlines shouted the settlement, while sales graphs showed a tiny dip for Pepsi and a steady climb for Coke. You’ll see how that brief spark set off a decade‑long rivalry that still bubbles today.",
    "gag": "none",
    "effect": "none",
    "chart": null
   }
  ],
  "ground_log": [
-  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
-  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
