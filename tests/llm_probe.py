@@ -1,0 +1,62 @@
+"""Script-only probe with the REAL language models (no video, no upload, history untouched).
+Checks that the story scout, the writer, the agents and the web fact check work with today's models.
+Results go to probe_result.json (committed by the workflow so they can be read later)."""
+import json
+import os
+import sys
+import time
+import traceback
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
+
+import agents  # noqa: E402
+import long_video as lv  # noqa: E402
+import main  # noqa: E402
+
+res = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "steps": {}}
+
+
+def step(name, fn):
+    t = time.time()
+    try:
+        out = fn()
+        res["steps"][name] = {"ok": True, "sec": round(time.time() - t, 1), "out": out}
+        return out
+    except BaseException as e:  # noqa: BLE001
+        res["steps"][name] = {"ok": False, "sec": round(time.time() - t, 1), "error": str(e)[:400],
+                              "trace": traceback.format_exc()[-1500:]}
+        return None
+
+
+used = json.load(open("topics.json")) if os.path.exists("topics.json") else []
+step("gemini_models", lambda: agents.gemini_models(os.environ.get("GEMINI_API_KEY", ""), main.GEMINI_MODELS))
+step("groq_model", lambda: main.groq_model(os.environ.get("GROQ_API_KEY", "")))
+pick = step("scout_short", lambda: agents.scout_topic(main.ask, used, main.ANGLES[0], "Short (45 seconds)"))
+data = step("short_script", lambda: main.generate_script(used))
+if data:
+    res["short_preview"] = {
+        "title": data.get("title"), "topic": data.get("topic"), "brand": data.get("brand"),
+        "scenes": [{k: s.get(k) for k in ("narration", "emotion", "gag", "effect", "mood", "action", "prop")}
+                   for s in data["scenes"]],
+        "words": sum(len(s["narration"].split()) for s in data["scenes"])}
+    ctx = f"{data.get('topic')} | {data['title']} | YouTube Short"
+    step("editor", lambda: agents.edit_for_retention(main.ask, data["scenes"], ctx, max_ratio=1.05))
+    step("fact_check", lambda: agents.fact_check(main.ask, data["scenes"], ctx, data.get("verify", [])))
+    step("web_verify", lambda: agents.web_verify(data["scenes"], ctx))
+    step("packager", lambda: agents.package(main.ask, " ".join(s["narration"] for s in data["scenes"]),
+                                            data.get("topic", "")))
+    res["short_final"] = [s["narration"] for s in data["scenes"]]
+pick_l = step("scout_long", lambda: agents.scout_topic(main.ask, used, main.ANGLES[3], "long video (9-10 minutes)"))
+o = step("long_outline", lambda: main.ask(lv.outline_prompt(used, main.ANGLES[3], pick_l), lv.ok_outline))
+if o:
+    res["long_preview"] = {"title": o.get("title") or (o.get("titles") or [""])[0], "topic": o.get("topic"),
+                           "chapters": [c.get("title") for c in o.get("chapters", [])]}
+    titles = [c["title"] for c in o["chapters"]]
+    ch = step("long_chapter_1", lambda: main.ask(lv.chapter_prompt(o, 0, titles), lv.ok_chapter))
+    if ch:
+        res["long_chapter_1"] = [{k: s.get(k) for k in ("narration", "gag", "effect", "chart")}
+                                 for s in ch.get("scenes", [])]
+json.dump(res, open("probe_result.json", "w"), indent=1, ensure_ascii=False, default=str)
+print(json.dumps({k: v.get("ok") for k, v in res["steps"].items()}, indent=1))

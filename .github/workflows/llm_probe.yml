@@ -1,0 +1,38 @@
+name: LLM probe
+
+# Script-only check with the real language models: no video, no upload, topic history untouched.
+# Runs when tests/probe_trigger.txt changes (or by hand). Result: probe_result.json.
+on:
+  push:
+    paths: ["tests/probe_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Probe
+        run: python tests/llm_probe.py
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "video-factory"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -- topics.json 2>/dev/null || true
+          git add probe_result.json
+          git commit -m "LLM probe result" || exit 0
+          git pull --rebase -X ours
+          git push
