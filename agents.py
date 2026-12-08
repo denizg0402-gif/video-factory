@@ -40,6 +40,8 @@ PACKAGER_RULES = (
     "- thumb_badge: 1-2 words ALL CAPS (THE FALL, THE RISE, TRUE STORY...);\n"
     "- thumb_emotion: shocked|excited|worried|smug|angry;\n"
     "- description: 3 sentences, the first one is a hook; tags: 10; pinned_comment: one engaging question.\n"
+    "- every number in titles and thumbnail texts must appear in the script (or the verified fact sheet); never "
+    "invent or round up a number; never put the channel name in a title.\n"
 )
 
 
@@ -531,9 +533,9 @@ def web_verify(scenes, context, ask=None, pick=None):
     return notes, [s["title"] for s in sources][:8]
 
 
-def package(ask, script_text, brand_hint=""):
+def package(ask, script_text, brand_hint="", sheet=""):
     """Packager: titles/thumbnail/description written from the FINAL script. Returns dict or {}."""
-    prompt = (PACKAGER_RULES + (f"Brand: {brand_hint}\n" if brand_hint else "") +
+    prompt = (PACKAGER_RULES + (f"Brand: {brand_hint}\n" if brand_hint else "") + sheet +
               "FINAL SCRIPT:\n" + script_text[:9000] +
               "\nReturn ONLY JSON: {\"titles\": [\"...\"], \"best_title\": 0, \"thumb_number\": \"...\", "
               "\"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", \"thumb_emotion\": \"shocked\", "

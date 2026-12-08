@@ -49,7 +49,8 @@ if data:
                                                  agents.fact_sheet(data.get("pick"))))
     step("web_verify", lambda: agents.web_verify(data["scenes"], ctx, main.ask, data.get("pick")))
     step("packager", lambda: agents.package(main.ask, " ".join(s["narration"] for s in data["scenes"]),
-                                            data.get("topic", "")))
+                                            data.get("brand") or data.get("topic", ""),
+                                            agents.fact_sheet(data.get("pick"))))
     res["short_final"] = [s["narration"] for s in data["scenes"]]
     res["short_facts"] = (data.get("pick") or {}).get("facts")
 pick_l = step("choose_story_long", lambda: agents.choose_story(main.ask, used, main.ANGLES[3], "long video (9-10 minutes)"))

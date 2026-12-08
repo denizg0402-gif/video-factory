@@ -293,7 +293,8 @@ def build_prompt(used, angle, pick=None):
         "\"title\": \"short title\", \"prefix\": \"$ or empty\", \"suffix\": \"B, M, % or empty\", "
         "\"points\": [[\"label\", number], ...]}. Only numbers you are sure about.\n"
         "- Title max 70 characters, curiosity-driven, includes the brand name, no clickbait lies.\n"
-        "- hook_text: 2-5 words ALL CAPS shown on screen during the first 3 seconds (e.g. 'THE $1 BILLION MISTAKE').\n"
+        "- hook_text: 2-5 words ALL CAPS shown on screen during the first 3 seconds (e.g. 'THE $1 BILLION MISTAKE'). "
+        "Any number in it must be a real number from the story (fact sheet), never invented.\n"
         "- verify: every number, date and claim in the script (including chart numbers).\n"
         "Return ONLY JSON in this shape:\n"
         '{"topic": "...", "title": "...", "hook_text": "...", "description": "2 sentences", "tags": ["..."], '
@@ -625,7 +626,8 @@ def main():
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
-    pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("topic", ""))
+    pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),
+                        agents.fact_sheet(data.get("pick")))
     titles = [norm_text(t).strip() for t in (pk.get("titles") or []) if norm_text(t).strip()]
     if titles:
         try:

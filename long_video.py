@@ -57,7 +57,7 @@ def outline_prompt(used, angle, pick=None):
         "prefer one with a concrete number.\n"
         "THUMBNAIL (most important for clicks):\n"
         "- thumb_number: the single most dramatic TRUE number of the story, very short, e.g. '$30 BILLION', "
-        "'600 STORES CLOSED', '1 BAD DECISION'. Max 3 words. Must be a fact you are sure about.\n"
+        "'600 STORES CLOSED', '1 BAD DECISION'. Max 3 words. Must be a real number from the story (on the verified fact sheet when there is one), never invented or rounded up.\n"
         "- thumb_texts: 2 options, each 1-3 words ALL CAPS, emotional (e.g. 'HOW?!', 'TOTAL COLLAPSE', "
         "'THE COMEBACK'). The brand name may be used. Do not just repeat the title.\n"
         "- thumb_badge: 1-2 words ALL CAPS label such as THE FALL, THE RISE, TRUE STORY.\n"
@@ -564,7 +564,7 @@ def main():
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
-    pk = agents.package(ask, script_text, o.get("brand", ""))
+    pk = agents.package(ask, script_text, o.get("brand", ""), agents.fact_sheet(o.get("_pick")))
     if pk:
         merged = dict(o, **{k: v for k, v in pk.items() if v})
         merged["chapters"] = o["chapters"]
