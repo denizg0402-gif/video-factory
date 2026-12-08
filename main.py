@@ -668,6 +668,7 @@ def main():
     data["verify"] = still + data.get("verify", [])
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
     agents.validate_charts(data["scenes"], data.get("pick"))
+    agents.shorten(ask, data["scenes"], 125)  # ~45-50 seconds at Shorts speed
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),

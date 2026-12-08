@@ -70,6 +70,27 @@ def _apply(scenes, new, min_ratio=0.6, max_ratio=1.6):
     return changed
 
 
+def shorten(ask, scenes, max_words):
+    """Cuts the script to max_words in total (Shorts that are too long lose viewers before the end)."""
+    total = sum(len(s["narration"].split()) for s in scenes)
+    if total <= max_words:
+        return 0
+    prompt = (f"Shorten this YouTube Short script to AT MOST {max_words} words in total (now {total}). Keep the "
+              "same number of scenes, the hook, every key number, the best jokes and the ending. Cut filler words "
+              "and side details first. Do not add anything new.\nScenes (JSON):\n" +
+              json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
+              "\nReturn ONLY JSON: {\"scenes\": [{\"i\": 0, \"narration\": \"...\"}, ...]} with ALL scenes.")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("scenes"), list) and len(d["scenes"]) >= len(scenes) - 1)
+        n = _apply(scenes, data.get("scenes"), 0.3, 1.0)
+        new_total = sum(len(s["narration"].split()) for s in scenes)
+        print(f"Agent 'editor': shortened {total} -> {new_total} words")
+        return n
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Shortening skipped:", str(e)[:100])
+        return 0
+
+
 def edit_for_retention(ask, scenes, context, max_ratio=1.25, length_rule=""):
     """Retention editor. scenes: flat list of scene dicts (narration is updated in place)."""
     prompt = (EDITOR_RULES + length_rule + f"\nVideo: {context}\n"
