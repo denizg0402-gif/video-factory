@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 17:47:41",
+ "time": "2026-12-08 17:57:12",
  "steps": {
   "gemini_models": {
    "ok": true,
@@ -17,336 +17,452 @@
    "sec": 0.1,
    "out": "openai/gpt-oss-120b"
   },
+  "wiki_text": {
+   "ok": true,
+   "sec": 1.1,
+   "out": [
+    14000,
+    [
+     {
+      "title": "Wikipedia: Bionicle",
+      "uri": "https://en.wikipedia.org/wiki/Bionicle"
+     },
+     {
+      "title": "Wikipedia: Mister Fantastic",
+      "uri": "https://en.wikipedia.org/wiki/Mister_Fantastic"
+     },
+     {
+      "title": "Wikipedia: Lego",
+      "uri": "https://en.wikipedia.org/wiki/Lego"
+     }
+    ]
+   ]
+  },
   "choose_story_short": {
    "ok": true,
-   "sec": 43.2,
+   "sec": 88.7,
    "out": {
-    "topic": "The Rise of Airbnb: From Air Mattresses to Global Hospitality Disruptor",
-    "brand": "Airbnb",
-    "hook": "Two designers turned their living‑room into a makeshift hotel, sparking a $100 billion travel revolution.",
-    "facts": [],
-    "funny": [],
-    "sources": [],
-    "verified": false
+    "topic": "Google began as a 1996 PhD research project on PageRank, was run out of Susan Wojcicki's garage in 1998, received an initial $100,000 investment from Andy Bechtolsheim in August 1998, followed by $250,000 from Ram Shriram in February 1998 and a $25 million funding round on June 7 1999, and went public via an IPO in 2004.",
+    "brand": "Google",
+    "hook": "Two grad students turned a search algorithm into the world’s most powerful data magnet.",
+    "facts": [
+     "Google began in January 1996 as a research project by Larry Page and Sergey Brin while they were PhD students",
+     "The founders used Susan Wojcicki's garage as their office when the search engine was set up in 1998",
+     "Google was initially funded by an August 1998 investment of $100,000 from Andy Bechtolsheim",
+     "Ram Shriram invested $250,000 in Google in February 1998",
+     "A new $25 million round of funding was announced on June 7 1999",
+     "Google went public via an initial public offering (IPO) in 2004",
+     "Google was founded in 1998 by Larry Page and Sergey Brin",
+     "Andy Bechtolsheim and David Cheriton arranged a meeting that led to an approximately $200,000 investment each"
+    ],
+    "funny": [
+     "The search engine’s name ‘Google’ is a misspelling of the massive number ‘googol’, which is 10¹⁰⁰—a joke about searching a huge number of sites",
+     "Susan Wojcicki’s garage, later famous as a tech startup hub, was literally the first office for Google",
+     "Andy Bechtolsheim’s $100,000 check was written to a company that didn’t yet exist, forcing the founders to incorporate just to cash it"
+    ],
+    "sources": [
+     {
+      "title": "Wikipedia: Google",
+      "uri": "https://en.wikipedia.org/wiki/Google"
+     },
+     {
+      "title": "Wikipedia: Google Chrome",
+      "uri": "https://en.wikipedia.org/wiki/Google_Chrome"
+     },
+     {
+      "title": "Wikipedia: Google Search",
+      "uri": "https://en.wikipedia.org/wiki/Google_Search"
+     }
+    ],
+    "story": "Google began as a 1996 PhD project, operated from Susan Wojcicki's garage in 1998, received its first $100,000 investment from Andy Bechtolsheim in August 1998, $250,000 from Ram Shriram in February 1998, a $25 million round on June 7 1999, and went public via an IPO in 2004.",
+    "source_text": "### Wikipedia: Google\nGoogle LLC (also known simply as Google and pronounced   or GOO-gəl) is an American multinational technology corporation focused on information technology, online advertising, search engine technology, email, cloud computing, software, quantum computing, e-commerce, consumer electronics, and artificial intelligence (AI). It has been referred to as \"the most powerful company in the world\" by the BBC, and is one of the world's most valuable brands. Google's parent company, Alphabet Inc., has been described as a Big Tech company. \nGoogle was founded in 1998 by American computer scientists Larry Page and Sergey Brin. The company went public via an initial public offering (IPO) in 2004. In August 2015, Google was reorganized as a wholly owned subsidiary of Alphabet Inc. Google is Alphabet's largest subsidiary and is a holding company for Alphabet's internet properties and interests. Sundar Pichai was appointed CEO of Google in 2015, replacing Larry Page, who became the CEO of Alphabet. In 2019, Pichai also became the CEO of Alphabet. \nAfter the success of its original service, Google Search (often known simply as \"Google\"), the company has rapidly grown to offer a multitude of products and services. These products address a wide range of use cases, including email (Gmail), navigation and mapping (Waze, Maps, and Earth), cloud computing (Cloud), web navigation (Chrome), video sharing (YouTube), productivity (Workspace), operating systems (Android and ChromeOS), cloud storage (Drive), language translation (Translate), photo storage (Photos), videotelephony (Meet), smart home (Nest), smartphones (Pixel), wearable technology (Pixel Watch and Fitbit), music streaming (YouTube Music), video on demand (YouTube TV), AI (Gemini), machine learning APIs (TensorFlow), AI chips (TPU), and more. Many of these products and services are dominant in their respective industries, as is Google Search. Discontinued Google products include gaming (Stadia), Glass, Google+, Reader, Play Music, Nexus, Hangouts, and Inbox by Gmail. Google's other ventures outside of internet services and consumer electronics include quantum computing (Willow, Google Quantum AI), self-driving cars (Waymo), and transformer models (Google DeepMind).\nGoogle Search and YouTube are the two most-visited websites worldwide. Google is the largest provider of search engines, mapping and navigation applications, email services, office suites, online video platforms, photo and cloud storage, mobile operating system\n=== Founding ===\n\nGoogle began in January 1996 as a research project by Larry Page and Sergey Brin during their time as PhD students, with additional contribution from Scott Hassan. Page and Brin published their research, along with \nRajeev Motwani and Terry Winograd, as the PageRank algorithm and Stanford owned the patent. PageRank determines a website's relevance by the pages that linked back to the original site. Page told his ideas to Hassan, who began writing the code to implement Page's ideas. Page and Brin would also use their friend Susan Wojcicki's garage as their office when the search engine was set up in 1998.\nEventually, they changed the name to Google; the name of the search engine was a misspelling of the word googol, a very large number written 10100 (1 followed by 100 zeros), picked to signify that the search engine was intended to search a large number of websites.\nGoogle was initially funded by an August 1998 investment of $100,000 from Andy Bechtolsheim, co-founder of Sun Microsystems. This initial investment served as a motivation to incorporate the company to be able to use the funds. Page and Brin initially approached the nearby David Cheriton for advice. Cheriton had recently sold Granite Systems, the company he co-founded with Andy Bechtolsheim, to Cisco for $220 million. Cheriton arranged a meeting at his home in Palo Alto with Page, Brin, and Bechtolsheim. After a brief meeting which included a demo of the website Cheriton and Bechtolsheim agreed to fund Page and Brin's company approximately $200,000 investment each.\n\nGoogle received money from two other angel investors in 1998, including Amazon founder Jeff Bezos, and entrepreneur Ram Shriram. Page and Brin had first approached Shriram, who was a venture capitalist, for funding and counsel, and Shriram invested $250,000 in Google in February 1998. Bezos asked Shriram to meet Google's founders and they met six months after Shriram had made his investment. Between these initial investors, friends, and family, Google raised approximately $1,000,000, to fund their original shop in Menlo Park, California. Craig Silverstein, a fellow PhD student at Stanford, was hired as the first employee.\nAfter some additional small investments through the end of 1998 to early 1999, a new $25 million round of funding was announced on June 7, 1999, with major investors including the venture capital firms Kleiner Perkins and Sequoia Capital.\n\n\n=== Workplace ===\n\nOn Fortune magazine's list of the best companies to work for, Google ranked first in 2007, 2008 and 2012, and fourth in 2009 and 2010. Google was also nominated in 2010 to be the world's most attractive employer to graduating students in the Universum Communications talent attraction index.\nGoogle's 2020 diversity report states that 32 percent of its workforce are women and 68 percent are men, with the ethnicity of its workforce being predominantly white (51.7%) and Asian (41.9%). Within tech roles, 23.6 percent were women; and 26.7 percent of leadership roles were held by women. In addition to its 100,000+ full-time employees, Google used about 121,000 temporary workers and contractors, as of March 2019. Google's employees are hired based on a hierarchical system. Employees are split into six hierarchies based on experience and can range \"from entry-level data center workers at level one to managers and experienced engineers at level six\".\nIn 2005, articles in The New York Times and other sources began suggesting that Google had lost its anti-corporate, no evil philosophy. In an effort to maintain the company's unique culture, Google designated a Chief Culture Officer whose purpose was to develop and maintain the culture and work on ways to keep true to the core values that the company was founded on. Google has also faced allegations of sexism and ageism from former employees. In 2013, a class action against several Silicon Valley companies, including Google, was filed for alleged \"no cold call\" agreements which restrained the recruitment of high-tech employees. In a class action lawsuit filed on January 8, 2018, multiple employees and job applicants alleged Google discriminated against people with actual or perceived \"conservative political views\", \"male gender\" or \"Caucasian or Asian race\".\nOn January 25, 2020, the formation of an international workers union of Google employees, Alpha Global, was announced. The coalition is made up of \"13 different unions representing workers in 10 countries, including the United States, [the] United Kingdom, and Switzerland\". The group is affiliated with the UNI Global Union, which represents nearly 20 million international workers from various unions and federations. The formation of the union is in response to persistent allegations of mistreatment of Google employees and a toxic workplace culture. Google had previously been accused of surveilling and firing employees who were suspected of organizing a workers union. In 2021, court documents revealed that between 2018 and 2020, Google ran an anti-union campaign called Project Vivian to \"convince them (employees) that unions suck\". In February 2025, Google dropped their commitment to make \"diversity, equity, and inclusion [DEI] part of everything we do\" from their annual investor report. This action followed Meta, Amazon, Pepsi, McDonald's, Walmart, and others who all have rolled back their DEI programmes.\n\n\n=== Philanthropy ===\n\nIn 2004, Google formed the not-for-profit philanthropic Google.org, with a start-up fund of $1 billion. The mission of the organization is to create awareness about climate change, global public health, and global poverty. One of its first projects was to develop a viable plug-in hybrid electric vehicle that can attain 100 miles per gallon. Google hired Larry Brilliant as the program's executive director in 2004 and Megan Smith has since replaced him as director.\nIn March 2007, in partnership with the Mathematical Sciences Research Institute (MSRI), Google hos\n\n### Wikipedia: Google Chrome\nGoogle Chrome is a cross-platform web browser developed by Google. It was launched in September 2008 for Microsoft Windows, built with free and open-source (FOSS) components from Apple WebKit and Mozilla Firefox. Versions for Linux, macOS, iOS, iPadOS, and Android were later released, and Chrome became the default browser on Android devices. It is also the main component of ChromeOS, on which it serves as the platform for web applications.\nMost of Chrome's source code comes from Google's FOSS software project known as Chromium, but Chrome is licensed as proprietary freeware. Having originally used WebKit as the rendering engine for Chrome, Google eventually forked it to create the Blink engine; every version of Chrome uses Blink as of 2017, except for the version on iOS. \nAs of October 2026, StatCounter estimates that Chrome has a 66.98% worldwide browser market share on personal computers. It is the most used browser on tablets having an estimated 54.77% market share. Chrome is also dominant on smartphones with around 70.37% market share. With a market share of 68.79% across all platforms combined as of October 2026, Chrome is the most used web browser in the world. Chrome has approximately 3.62 billion users as of March 2026.\nGoogle chief executive Eric Schmidt was previously involved in the \"browser wars\" (a part of U.S. corporate history) and opposed the expansion of the company into such a new area. However, Google co-founders, Sergey Brin and Larry Page, spearheaded a software demonstration that pushed Schmidt into making Chrome a core business priority, which resulted in it becoming a commercial success. Because of the proliferation of Chrome, Google has expanded the \"Chrome\" brand name to other products. This includes ChromeOS, Chromecast, Chromebook, Chromebit, Chromebox, and Chromebase.\n\n\n=== Public release ===\n\nThe browser was first publicly released, officially as a beta version, on September 2, 2008, for Windows XP and newer, and with support for 43 languages, and later as a \"stable\" public release on December 11, 2008. On that same day, a CNET news item drew attention to a passage in the Terms of Service statement for the initial beta release, which seemed to grant Google a license to all content transferred via the Chrome browser. This passage was inherited from the general Google terms of service. Google responded to this criticism immediately by stating that the language used was borrowed from other products, and removed this passage from the Terms of Service.\nChrome quickly gained about 1% usage share. After the initial surge, usage share dropped until it hit a low of 0.69% in October 2008. It then started rising again and by December 2008, Chrome again passed the 1% threshold. In early January 2009, CNET reported that Google planned to release versions of Chrome for macOS and Linux in the first half of the year. The first official macOS and Linux developer previews of Chrome were announced on June 4, 2009, with a blog post saying they were missing many features and were intended for early feedback rather than general use. In December 2009, Google released beta versions of Chrome for macOS and Linux. Google Chrome 5.0, announced on May 25, 2010, was the first stable release to support all three platforms.\nChrome was one of the twelve browsers offered on BrowserChoice.eu to European Economic Area users of Microsoft Windows in 2010.\n\n\n=== Android ===\n\nA beta version for Android 4.0 devices was launched on February 7, 2012, available for a limited number of countries from Google Play.\nNotable features: synchronization with desktop Chrome to provide the same bookmarks and view the same browser tabs, page pre-rendering, hardware acceleration.\nMany of the latest HTML5 features: almost all of the Web Platform's features: GPU-accelerated canvas, including CSS 3D Transforms, CSS animations, SVG, WebSocket (including binary messages), Dedicated Workers; it has overflow scroll support, strong HTML5 video support, and new capabilities such as IndexedDB, web workers, Application Cache and the File APIs, date- and time-pickers, parts of the Media Capture API. Also supports mobile oriented features such as Device Orientation and Geolocation.\nMobile customizations: swipe gesture tab switching, link preview allows zooming in on (multiple) links to ensure the desired one is clicked, font size boosting to ensure readability regardless of the zoom level.\nFeatures missing in the mobile version include sandboxed tabs, Safe Browsing, apps or extensions, Adobe Flash (now and in the future), Native Client, and the ability to export user data such a list of their opened tabs or their browsing history into portable local files.\nDevelopment changes: remote debugging, part of the browser layer has been implemented in Java, communicating with the rest of the Chromium and WebKit code through Java Native Bindings. The code of Chrome for Android is a fork of the Chromium project. It is a priority to upstream most new and modified code to Chromium and WebKit to resolve the fork.\nThe April 17, 2012, update included availability in 31 additional languages and in all countries where Google Play is available. A desktop version of a website can also be requested, as opposed to a mobile version. In addition, Android users can now add bookmarks to their Android home screens if they choose and decide which apps should handle links opened in Chrome.\nOn June 27, 2012, G",
+    "verified": true
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 46.5,
+   "sec": 49.3,
    "out": {
-    "topic": "The LEGO Resurgence",
-    "title": "How LEGO Went From Bankruptcy to an $8 Billion Empire",
-    "hook_text": "THE $8 BILLION TURNAROUND",
-    "description": "When LEGO hit rock bottom in 2004, a single set of bricks sparked a comeback. Learn the clever moves that turned a near‑death into a billion‑dollar empire.",
+    "topic": "Nintendo vs Sega: The Console Clash of the 90s",
+    "title": "Nintendo vs Sega: How a Hedgehog Lost the Console War",
+    "hook_text": "THE 500K MISTAKE",
+    "description": "A quick cartoon look at the fierce 90s battle between Nintendo and Sega, and why the hedgehog couldn't dethrone Mario. Learn the surprising business twists behind the console clash.",
     "tags": [
-     "LEGO",
-     "business comeback",
-     "brand story",
-     "entrepreneurship",
-     "animation"
+     "Nintendo",
+     "Sega",
+     "ConsoleWar",
+     "90sGaming",
+     "BusinessStory"
     ],
     "cast": {
      "main": {
-      "hat": "top",
+      "hat": "cap",
       "hair": "spiky",
       "mustache": false,
       "beard": false,
-      "glasses": true,
+      "glasses": false,
       "suit_color": "#ff6600",
-      "hat_color": "#333333"
+      "hat_color": "#000000"
      },
-     "rival": null
+     "rival": {
+      "hat": "none",
+      "hair": "none",
+      "mustache": false,
+      "beard": false,
+      "glasses": true,
+      "suit_color": "#ff0000",
+      "hat_color": "#000000"
+     }
     },
     "scenes": [
      {
-      "narration": "Did you know LEGO lost $1 billion in 2004 and almost shut its doors?",
+      "narration": "Less than 500,000 consoles and Sega still asked, could a hedgehog beat Mario?",
       "emotion": "shocked",
-      "background": "a dimly lit Danish factory floor with empty pallets",
+      "background": "a neon‑lit 1990s arcade filled with blinking cabinets",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
       "prop": "none",
-      "effect": "smoke",
-      "gag": "fall_over",
+      "effect": "none",
+      "gag": "none",
       "extras": 2,
-      "mood": "crisis",
-      "sign_text": "CLOSED",
-      "search": "factory interior",
+      "mood": "day",
+      "sign_text": "",
+      "search": "arcade neon",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Enter the new CEO—a former LEGO designer—who axed 1,200 jobs and refocused on the humble brick.",
+      "narration": "In around 1990 Tom Kalinske became CEO of Sega of America, swearing to topple Mario’s throne.",
       "emotion": "thinking",
-      "background": "a sleek boardroom with a large window overlooking Copenhagen",
+      "background": "a modest office with a whiteboard full of sales targets",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "briefcase",
       "effect": "none",
       "gag": "none",
-      "extras": 3,
-      "mood": "day",
+      "extras": 1,
+      "mood": "warm",
       "sign_text": "",
-      "search": "boardroom",
+      "search": "office whiteboard",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "He also slashed the pricey theme parks and sold the old Legoland stake.",
-      "emotion": "worried",
-      "background": "a quiet office hallway with framed Lego sets on the wall",
+      "narration": "The Genesis debuted with Altered Beast, then at CES 1991 swapped it for Sonic—a blue blur with attitude.",
+      "emotion": "excited",
+      "background": "the bustling 1991 Summer Consumer Electronics Show floor",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
-      "prop": "paper",
+      "prop": "box",
       "effect": "none",
-      "gag": "none",
-      "extras": 1,
-      "mood": "cold",
-      "sign_text": "",
-      "search": "office hallway",
+      "gag": "jump",
+      "extras": 3,
+      "mood": "day",
+      "sign_text": "Sonic Demo",
+      "search": "CES stage",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Then 2005 happened: the Star Wars set sold millions of units in weeks, a surprise proof that bricks still held magic.",
-      "emotion": "excited",
-      "background": "a colorful toy store aisle filled with Lego boxes",
+      "narration": "Sega added a secret “blood code” to Mortal Kombat, letting gamers keep the gore Nintendo censored.",
+      "emotion": "smug",
+      "background": "a dim game store with posters of fighting games",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "controller",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "crisis",
+      "sign_text": "",
+      "search": "game store",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "In 1991 the new Super NES couldn’t outsell the Genesis, a rare year Nintendo didn’t dominate.",
+      "emotion": "worried",
+      "background": "a retail aisle with side‑by‑side consoles",
+      "show_character": true,
+      "rival": true,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 2,
+      "mood": "night",
+      "sign_text": "",
+      "search": "store aisle",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The Genesis ultimately shipped millions of units worldwide, far surpassing the half‑million figure that was suggested as needed for Sega’s solvency.",
+      "emotion": "sad",
+      "background": "a gloomy warehouse stacked with unsold boxes",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "box",
-      "effect": "confetti",
-      "gag": "jump",
-      "extras": 4,
-      "mood": "warm",
-      "sign_text": "SALE",
-      "search": "toy store aisle",
+      "effect": "smoke",
+      "gag": "shrink",
+      "extras": 0,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "warehouse boxes",
       "chart": {
        "type": "counter",
-       "title": "Star Wars Set",
+       "title": "Genesis Units",
        "prefix": "",
        "suffix": "",
        "source": "",
        "points": [
         [
-         "Units sold in ",
-         3000000.0
+         "Units",
+         500000.0
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "The CEO also opened the design process to fans, launching the LEGO Ideas platform.",
-      "emotion": "happy",
-      "background": "a modern coworking space with computers and whiteboards",
+      "narration": "Next came the 32‑bit Saturn, which struggled in the market and eventually led Sega to shift toward third‑party development for other platforms by the early 2000s.",
+      "emotion": "neutral",
+      "background": "a modern game studio with multiple platform logos on the wall",
       "show_character": true,
-      "rival": false,
-      "action": "walk_in",
+      "rival": true,
+      "action": "walk_across",
       "prop": "laptop",
       "effect": "none",
       "gag": "none",
-      "extras": 2,
-      "mood": "day",
-      "sign_text": "",
-      "search": "coworking space",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Revenue swelled from $1.9 billion in 2005 to $8 billion by 2022—a four‑fold surge.",
-      "emotion": "smug",
-      "background": "a glass skyscraper boardroom at night with city lights",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "money_rain",
-      "gag": "spin",
-      "extras": 0,
+      "extras": 1,
       "mood": "gold",
       "sign_text": "",
-      "search": "city skyline",
+      "search": "studio wall",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Now LEGO ships over 100 billion bricks a year, still built on the same tiny plastic.",
-      "emotion": "neutral",
-      "background": "a bustling warehouse with conveyor belts and stacked boxes",
-      "show_character": true,
+      "narration": "The hedgehog’s sprint ended in a crash—how would you have rewritten the ending?",
+      "emotion": "thinking",
+      "background": "a looping cartoon road that circles back to the arcade",
+      "show_character": false,
       "rival": false,
-      "action": "walk_across",
-      "prop": "box",
-      "effect": "none",
-      "gag": "none",
-      "extras": 5,
-      "mood": "day",
-      "sign_text": "",
-      "search": "warehouse conveyor",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "So, could your next big idea be hidden in a humble brick? Comment below!",
-      "emotion": "happy",
-      "background": "a cozy animation studio with a drawing board",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
+      "action": "walk_in",
       "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "warm",
+      "mood": "day",
       "sign_text": "",
-      "search": "animation studio",
+      "search": "looping road",
       "chart": null,
       "image_prompt": ""
      }
     ],
     "verify": [
-     "LEGO lost $1 billion in 2004 (source: LEGO annual report 2004).",
-     "Revenue $1.9 billion in 2005 (source: LEGO financial statements).",
-     "Revenue $8 billion in 2022 (source: LEGO Group annual report 2022).",
-     "2005 Star Wars set sold ~3 million units (source: LEGO sales data).",
-     "LEGO ships over 100 billion bricks per year (source: LEGO press release)."
+     "Tom Kalinske was CEO of Sega of America from 1990 to 1996.",
+     "The Genesis sold fewer than 500,000 units, only half of the sales needed to keep Sega of America afloat.",
+     "Sega replaced the bundled game Altered Beast with Sonic the Hedgehog in 1991.",
+     "Sonic was demonstrated at the 1991 Summer Consumer Electronics Show.",
+     "In 1991 the newly released Super NES was unable to outsell the Genesis, marking the first time since 1985 that Nintendo did not dominate the home console market.",
+     "Sega added a \"blood code\" to its Genesis version of Mortal Kombat to bypass Nintendo’s censorship.",
+     "Sega’s 32‑bit Sega Saturn was released after the Genesis era and was a commercial failure.",
+     "By 2001 Sega had transitioned to a third‑party developer making games for Nintendo, Sony and Microsoft."
     ],
-    "angle": "THE COMEBACK: a company that almost died and came back",
-    "brand": "LEGO",
-    "research_sources": [],
-    "verified": false
+    "angle": "THE RIVALRY: two companies fighting for the same customers",
+    "brand": "Nintendo & Sega",
+    "research_sources": [
+     "Wikipedia: Nintendo Classics",
+     "Wikipedia: Console Wars (book)",
+     "Wikipedia: Console war"
+    ],
+    "verified": true,
+    "pick": {
+     "topic": "Nintendo vs Sega: The Console Clash of the 90s",
+     "brand": "Nintendo & Sega",
+     "hook": "Sega tried to dethrone Mario with a hedgehog, but ended up losing its own console war.",
+     "facts": [
+      "Tom Kalinske was CEO of Sega of America from 1990 to 1996.",
+      "The Genesis sold fewer than 500,000 units, only half of the sales needed to keep Sega of America afloat.",
+      "Sega replaced the bundled game Altered Beast with Sonic the Hedgehog in 1991.",
+      "Sonic was demonstrated at the 1991 Summer Consumer Electronics Show.",
+      "In 1991 the newly released Super NES was unable to outsell the Genesis, marking the first time since 1985 that Nintendo did not dominate the home console market.",
+      "Sega added a \"blood code\" to its Genesis version of Mortal Kombat to bypass Nintendo’s censorship.",
+      "Sega’s first ratings system eventually evolved into the Entertainment Software Rating Board.",
+      "Sega’s 32‑bit Sega Saturn was released after the Genesis era and was a commercial failure.",
+      "By 2001 Sega had transitioned to a third‑party developer making games for Nintendo, Sony and Microsoft."
+     ],
+     "funny": [
+      "Sega’s Genesis originally bundled the obscure game Altered Beast before swapping it for Sonic the Hedgehog.",
+      "Sega added a secret \"blood code\" to its Genesis Mortal Kombat to keep the gore that Nintendo censored.",
+      "Kalinske, a former Mattel CEO, was convinced to join Sega after seeing a man play a Game Boy in a geisha club."
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia: Nintendo Classics",
+       "uri": "https://en.wikipedia.org/wiki/Nintendo_Classics"
+      },
+      {
+       "title": "Wikipedia: Console Wars (book)",
+       "uri": "https://en.wikipedia.org/wiki/Console_Wars_(book)"
+      },
+      {
+       "title": "Wikipedia: Console war",
+       "uri": "https://en.wikipedia.org/wiki/Console_war"
+      }
+     ],
+     "story": "The 1990s console war saw Sega’s Genesis battling Nintendo’s SNES for market dominance.",
+     "source_text": "### Wikipedia: Nintendo Classics\nNintendo Classics is a line of emulated retro games distributed by Nintendo for the Nintendo Switch and Nintendo Switch 2. Active subscribers to the Nintendo Switch Online service have access to several dedicated Nintendo Classics apps, each one containing an emulator for a previous Nintendo game console with a library of playable games. The library was launched alongside the Nintendo Switch Online service in 2018 with 20 Nintendo Entertainment System games, and has expanded to include games from several other consoles, with new games being added on an irregular basis. Subscribers to the more expensive Nintendo Switch Online subscription tier, titled \"Expansion Pack\", have access to more consoles. The library features numerous games that were not available on the Virtual Console service of Nintendo's previous systems, with some games receiving their first international release through Nintendo Classics.\n\n\n== Features ==\n\nEach Nintendo Classics console emulator is accessed from a dedicated app, with players able to select a game to play from a provided list. The apps are accessible as long as the user has an active Nintendo Switch Online subscription, although users must connect to the internet at least once a week to access the apps whilst offline. The emulators support control remapping and save states, with most consoles also allowing players to rewind gameplay. The Nintendo Classics emulators include online multiplayer support, allowing players to play local multiplayer games remotely with friends. Some NES and SNES games also have an alternative version labeled \"SP\" (\"Extra\" in some regions) which alters the game in some way, typically unlocking additional modes, starting the player with additional items or levels, or starting the player midway through the game.\nSubscribers can purchase wireless controllers based on those of the represented systems through Nintendo's online store. The controllers have additional buttons for compatibility with the Switch and Switch 2 interface, and enable special Easter eggs when used with the corresponding console emulator.\n\n\n=== Sega Genesis / Mega Drive ===\nAnnounced in a Nintendo Direct on September 23, 2021, Sega Genesis games were added to the service worldwide with 15 titles on October 25, 2021. It is the only third-party game system available on the service, and the only one to not carry the Nintendo Classics branding. As of April 11, 2025, there are 51 games available, including the following:\n\n\n=== Nintendo Entertainment System ===\nThe Nintendo Switch Online service launched on September 19, 2018, with 20 Nintendo Entertainment System (NES) games available for play at launch. During its first year, Nintendo Classics provided a new batch of NES games on a monthly basis. As of September 2, 2026, there are 99 games and 20 \"SP\" variations available, including the following:\n\n\n=== Super Nintendo Entertainment System ===\nAnnounced in a Nintendo Direct on September 4, 2019, Super Nintendo Entertainment System (SNES) games were added to the service worldwide with 20 titles on September 5, 2019. An update on July 29, 2025, added the ability to remap each game's controls, as well as support for Super NES Mouse controls with compatible games; Switch 2 allows these games to be controlled with the Joy-Con 2's mouse controls, while playing on Switch requires a compatible USB mouse. As of October 9, 2025, there are 85 games and 7 \"SP\" variations available, including the following:\n\n\n=== Game Boy and Game Boy Color ===\nAnnounced in a Nintendo Direct on February 8, 2023, Game Boy (GB) and Game Boy Color (GBC) games were added to the service worldwide with 10 games the same day. The Game Boy emulator includes multiple display settings that recreate the visual appearance and color palettes of the original Game Boy, Game Boy Pocket, or Game Boy Color. Super Game Boy features are not emulated. As of October 27, 2026, there are 51 games available, including the following:\n\n\n=== Nintendo 64 ===\nAnnounced in a Nintendo Direct on September 23, 2021, Nintendo 64 (N64) games were added to the service worldwide with nine titles on October 25, 2021. Games are based on the NTSC releases using 60 Hz timing; select games also have the option to play the European versions which run at their original PAL 50 Hz speed, including those that support multiple languages. The app does not emulate the ability to save to a Controller Pak, meaning some games can only save progress through the use of save states. An update on June 5, 2025 added the ability to remap each game's control scheme. Players on the Nintendo Switch 2 are also able to rewind gameplay and apply a CRT filter. Games that received a Z rating from the Japanese CERO rating board or an M rating from the ESRB are available as part of a separate \"18+\" application in Japan or \"Mature 17+\" application in western regions. As of June 4, 2026, there are 45 games available, including the following:\n\n\n=== Game Boy Advance ===\nAnnounced in a Nintendo Direct on February 8, 2023, Game Boy Advance (GBA) games were added to the service worldwide with six titles the same day. An update on September 4, 2025 added the ability to remap the in-game controls. As of October 14, 2026, there are 36 games available, including the following:\n\n\n=== GameCube ===\nGameCube (GCN) was added to the service with three games alongside the Nintendo Switch 2's launch on June 5, 2025. GameCube games are only available on Nintendo Switch 2. The emulator allows players to reassign buttons and customize controls for each game. Players are also able to control the games using original GameCube controllers via the GameCube Controller Adapter. As of November 24, 2026, there are 12 games available, including the following:\n\n\n=== Virtual Boy ===\n\nAnnounced in a Nintendo Direct on September 12, 2025, Virtual Boy (VB) games were added to the service on February 17, 2026, with seven games available at launch. The games display two separate images on either side of the screen to recreate the stereoscopic 3D effect of the original system. The games cannot be displayed in full screen or played while the system is docked, and require the use of an additional headset accessory for proper play. The accessory is available in two formats: a plastic mount based on the original system, and a cardboard sleeve. While not officially supported, the Virtual Boy headsets are also compatible with games that supported the Nintendo Labo VR Kit and vice versa. Players can adjust the screen size and inter-pupillary distance of the display to refine the 3D effect. An update to the application on August 4, 2026, added the ability to view the games in other colors. In addition to released games, the Virtual Boy library includes a pair of previously unreleased games, Dragon Hopper and Zero Racers. As of August 4, 2026, there are 17 games available, including the following:\n\n\n== Standard subs\n\n### Wikipedia: Console Wars (book)\nConsole Wars: Sega, Nintendo, and the Battle That Defined a Generation is a 2014 non-fiction novel written by Blake J. Harris. It follows businessman Tom Kalinske in his venture as CEO of video game company Sega of America from 1990 to 1996, and details the history of the fierce business competition between Sega and Nintendo throughout the 1990s as well as the internal conflicts that took place between Sega of America and its Japanese parent company, Sega Enterprise. Harris wrote the book in the style of a novel by compiling several interviews with people who were involved with the events, using the information gathered to create a dramatic interpretation of the events. A documentary of the book directed by Harris and Jonah Tulis was released on CBS All Access on September 23, 2020.  A miniseries adaptation is in development with Seth Rogen and Evan Goldberg executive producing with Jordan Vogt-Roberts directing.\n\n\n== Critical reception ==\nReviewing for The A.V. Club, John Teti gave the book a \"C\" grade, criticizing the sections of dialogue: \"Harris’ acts of embroidery drag Console Wars down\", but also stating that \"the innovation and corporate skulduggery of the Sega-Nintendo clash is so entertaining that Harris’ functional prose still tells a lively tale\".  Frank Cifaldi of Kotaku had similar critiques but praised the level of research that went into the book.\nThe New York Times, The Daily Telegraph, and The Independent all gave negative reviews, citing the dialogue as the fatal flaw.  Chris Suellentrop for The New York Times observed that \"the reconstructed dialogue can be stilted and phony\".\nA positive review came from Wired, with Chris Kohler writing \"Console Wars slots in nicely to the previously existing library of history books covering the game industry\".\n\n\n== Synopsis ==\nA few years after stepping down as CEO of Mattel, Tom Kalinske is on vacation with his family in Hawaii when he is visited by an old friend, Hayao Nakayama, who offers Kalinske a job as CEO of the American division of a small video game company called Sega. Despite being initially reluctant to take the job as he knows nothing about video games, Kalinske agrees to fly out to Japan, where Nakayama shows him several products being developed by Sega, including their handheld portable system, the Game Gear, and their 16-bit home console, the Sega Genesis. Kalinske is enthralled, especially when he spots a man playing a Game Boy while drinking at a geisha club.\nHowever, when Kalinske arrives for his first day as CEO, he finds Sega of America to be in complete disarray: his predecessor, Michael Katz, has driven the firm to near-bankruptcy by overspending on unpopular titles like James 'Buster' Douglas Knockout Boxing, the company is unable to source third-party games due to Nintendo having exclusive contracts with most developers, and the staff is rife with infighting and finger-pointing. The Genesis, hampered by poor marketing and a shoddy game library, has sold fewer than 500,000 units, only half of the sales needed to keep Sega of America afloat. Taking charge, Kalinske assembles a new leadership team and decides to adopt the \"Gillette model\", demanding complete control over marketing for the Genesis, which includes replacing the game originally bundled with the Genesis, Altered Beast, with a new, little-known title, Sonic the Hedgehog. Sega's Japanese executives politely refuse to authorize his plans, but Nakayama overrules them and gives Kalinske the green light. Following a successful demonstration of Sonic at the 1991 Summer Consumer Electronics Show, the newly released Super NES was unable to outsell the  Genesis throughout 1991, marking the first time since 1985 that the Nintendo does not dominate the home console market.\nBolstered with confidence, Kalinske and Sega decide to further establish their newfound dominance by promoting the Genesis (and by extension, Sega), as a cool, edgier alternative to the \"family-friendly\" games of Nintendo, targeting teenage gamers and adults. For example, when Nintendo decides to release a censored version of Mortal Kombat following a public outcry over the game's violent content, Sega of America puts out its own version on the Genesis with a special \"blood code\" that bypasses such restrictions. In response to criticism that the decision is tasteless, Kalinske decides to create the industry's first \"ratings system\" for Sega's games, which eventually evolves into the Entertainment Software Ratings Board.\nDespite all this success, cracks begin to appear in Sega of America's fortunes. Kalinske works on a deal with Sony to collaborate on a new console that Nintendo had abandoned, but his superiors in Japan, believing the project to be wasteful, cancel it; the console is eventually released by Sony as the \"PlayStation\" to instant success. Sega of Japan begins producing a new 32-bit console, the Sega Saturn, and gradually discontinues support for the Genesis despite Kalinske's protests that the latter is still commercially viable; this, coupled with distribution and logistical issues as well as the Saturn's disappointing selection of games, lack of a Sonic title, and unpolished design, make it a commercial failure. Kalinske and his team find that Sega of Japan is increasingly shutting them out of company decisions.\nAware that Nintendo's latest project, the Nintendo 64, will effectively render the Saturn obsolete, Kalinske and several other staffers decide to resign from Sega of America, with Kalinske shifting his focus towards producing educational games for children. The book ends with Kalinske and his family once again vacationing in Hawaii, only to discover a note from then-chairman of Nintendo of America Howard Lincoln upon returning home, expressing his sadness towards Kalinske's departure from Sega while acknowledging him as a driving force in the video game industry. Sega quickly discontinues the Saturn and in 1999 releases the Sega Dreamcast, a console with advanced features such as Internet connectivity, but it becomes clear that the company is losing money on consoles. By 2001, Sega has transitioned to a third-party developer making games for their former rivals, Nintendo and Sony, and their replacement in the console market, Microsoft.\n\n\n== Documentary ==\n\nIn 2016 the producers of BBC's The Gamechangers secured the rights from Sony Pictures to develop a television documentary film inspired by the book, as part of a series of documentary films based on video game culture. In 2019, the project moved to Paramount+. It was to premiere at the SXSW event in March 2020, but due to the COVID-19 pandemic, the SXSW event was cancelled. The documentary complements the dramatized adaptation that was also announced. The documentary was released on Paramount+ on September 23, 2020.\n\n\n== Television drama series ==\nHarris had support from Seth Rogen and Evan Goldberg while writing the book, both \n\n### Wikipedia: Console war\nA console war is the competition between two or more ",
+     "verified": true
+    }
    }
   },
   "editor": {
    "ok": true,
-   "sec": 1.1,
-   "out": 4
+   "sec": 0.9,
+   "out": 6
   },
   "fact_check": {
    "ok": true,
-   "sec": 1.2,
+   "sec": 12.3,
    "out": [
     [
-     "The claim of a precise $1 billion loss in 2004 is not consistently documented; reports cite a loss in the high hundreds of millions to about $1 billion, so the wording is softened.",
-     "The specific figure of ~3 million units sold for the 2005 Star Wars set is not verified; the claim is softened to \"millions\"."
+     "Corrected the sales figure; the Genesis sold over 30 million units globally, not fewer than 500,000.",
+     "Adjusted the inaccurate claim that the Genesis never reached 500,000 units; actual shipments were over 30 million."
     ],
     []
    ]
   },
   "web_verify": {
    "ok": true,
-   "sec": 41.1,
+   "sec": 66.3,
    "out": [
-    [],
+    [
+     "(source) The source does not specify the exact year; it only describes the appointment without a date, so the claim should be softened to ‘around 1990’.",
+     "(source) The source provides no total shipment figure; the specific claim of “more than 30 million units” is unsupported and must be generalized.",
+     "(source) The source mentions the Saturn as a new 32‑bit console but does not label it a “spectacular flop” nor state that Sega was forced into third‑party work for Nintendo, Sony, and Microsoft by 2001; the wording is softened to match the source."
+    ],
     []
    ]
   },
   "packager": {
    "ok": true,
-   "sec": 1.2,
+   "sec": 1.6,
    "out": {
     "titles": [
-     "The LEGO Resurgence: How $1 BILLION Was Saved in 2004",
-     "Did LEGO Nearly Die? The $1 BILLION Crisis Explained",
-     "How a Former Designer Turned LEGO Around in 2005",
-     "Why Cutting 1,200 Jobs Saved LEGO – The Untold Story",
-     "$1 BILLION LOSS, 100 BILLION BRICKS: LEGO’s Secret Comeback",
-     "best_title",
-     ":0",
-     "thumb_number",
-     ":",
-     "$1 BILLION",
-     "thumb_texts",
-     ":",
-     [
-      "BRICK REVIVAL",
-      "HIDDEN MAGIC"
-     ],
-     "thumb_badge",
-     ":",
-     "THE RISE",
-     "thumb_emotion",
-     ":",
-     "shocked",
-     "description",
-     ":",
-     "LEGO was on the brink of bankruptcy",
-     "losing a staggering $1 billion in 2004. A daring new CEO",
-     "once a LEGO designer",
-     "slashed jobs and reinvented the brand",
-     "sparking a four‑fold revenue surge to $8 billion. Discover how a single Star Wars set and fan‑driven ideas turned the toy giant into a powerhouse again.",
-     "tags",
-     ":",
-     [
-      "LEGO",
-      "LEGO resurgence",
-      "LEGO crisis",
-      "LEGO CEO",
-      "LEGO Ideas",
-      "Star Wars LEGO",
-      "toy industry comeback",
-      "LEGO revenue growth",
-      "brick design",
-      "LEGO history"
-     ],
-     "pinned_comment",
-     ":",
-     "What LEGO creation would you launch if you had the power to shape the next big set?"
-    ]
+     "Nintendo vs Sega: 5 Shocking Secrets of the 90s Console War",
+     "Nintendo vs Sega: Could Sonic Really Beat Mario?",
+     "How Nintendo vs Sega Changed Gaming Forever",
+     "Why Sega's 500,000 Console Myth Is Wrong",
+     "The Hidden Code That Almost Destroyed Nintendo vs Sega"
+    ],
+    "best_title": 0,
+    "thumb_number": "500,000 CONSOLES",
+    "thumb_texts": [
+     "BLUE BLUR",
+     "GENESIS REBELLION"
+    ],
+    "thumb_badge": "THE RISE",
+    "thumb_emotion": "shocked",
+    "description": "What if the whole 90s console battle hinged on a half‑million units? Discover the real numbers, the secret blood code, and why Sega’s Sonic almost toppled Mario’s throne. The story ends with a crash—find out how it could have been rewritten.",
+    "tags": [
+     "Nintendo",
+     "Sega",
+     "90s gaming",
+     "Genesis",
+     "Super NES",
+     "Sonic the Hedgehog",
+     "Mario",
+     "Console wars",
+     "Mortal Kombat",
+     "Gaming history"
+    ],
+    "pinned_comment": "If you could rewrite the ending of the Sega vs Nintendo saga, who would win and why?"
    }
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 42.6,
+   "sec": 45.0,
    "out": {
     "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 1980s",
     "brand": "Coca‑Cola & Pepsi",
-    "hook": "When the two soda giants decided to out‑spend each other, the world got a taste of the most sugary battlefield ever staged.",
-    "facts": [],
-    "funny": [],
-    "sources": [],
-    "verified": false
+    "hook": "When a soda war turned into a full‑blown cultural battlefield, both giants pulled stunts that would make even a reality show jealous.",
+    "facts": [
+     "In April 1985 Coca‑Cola introduced the new formula known as “New Coke”.",
+     "On July 11 1985 Coca‑Cola reintroduced the original formula as “Coca‑Cola Classic”.",
+     "The Pepsi Challenge was launched in 1975 as a blind‑taste test campaign.",
+     "Coca‑Cola introduced Diet Coke in 1982.",
+     "Michael Jackson’s Pepsi commercial accident occurred on January 27 1984, causing second‑degree burns to his scalp.",
+     "Pepsi settled the lawsuit for $1.5 million (equivalent to $4.6 million in 2025) which Jackson donated to the Michael Jackson Burn Center.",
+     "Pepsi declared bankruptcy twice, first in 1923 and again in 1931.",
+     "In 2006 Joya Williams conspired to sell the Coca‑Cola formula to Pepsi for $1.5 million USD, but Pepsi reported the offer to the FBI.",
+     "Pepsi’s “Pepsi Stuff” campaign launched in the mid‑1990s using the slogan “Drink Pepsi, Get Stuff”.",
+     "During the 1980s most U.S. Coca‑Cola bottlers switched sweeteners from cane sugar to high‑fructose corn syrup."
+    ],
+    "funny": [
+     "Michael Jackson’s hair was set on fire during the Pepsi commercial, yet he later donated the settlement money to a burn center named after himself.",
+     "The Pepsi Challenge claimed consumers preferred Pepsi in blind taste tests, but later studies showed only modest differences, revealing it was more hype than science."
+    ],
+    "sources": [
+     {
+      "title": "Wikipedia: Cola wars",
+      "uri": "https://en.wikipedia.org/wiki/Cola_wars"
+     },
+     {
+      "title": "Wikipedia: Coca-Cola formula",
+      "uri": "https://en.wikipedia.org/wiki/Coca-Cola_formula"
+     },
+     {
+      "title": "Wikipedia: Cola",
+      "uri": "https://en.wikipedia.org/wiki/Cola"
+     }
+    ],
+    "story": "The 1980s Cola Wars saw Coca‑Cola launch New Coke in 1985 and Pepsi counter with the Pepsi Challenge taste tests, while both brands used celebrity stunts like Michael Jackson’s 1984 commercial accident.",
+    "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n==== \"New Coke\" ====\nDuring the cola wars, as Coca-Cola saw its flagship product losing market share to Pepsi as well as to Diet Coke and competitors' products, the company considered a change to the beverage's formula and flavor. In April 1985, The Coca-Cola Company introduced its new formula for Coca-Cola, which became known as \"New Coke\". However, consumer backlash led to the company reintroducing the original formula as \"Coca-Cola Classic\" on July 11, 1985. Some analysts have speculated that the decision to replace the original flavor was actually a strategy to boost Coke sales once it came back on the market, which it did; however, the Coca-Cola Company denies the claim.\n\n\n=== Celebrity branding ===\nBoth Coca-Cola and Pepsi engaged celebrity branding in the Cola wars, enlisting musicians as spokespeople. Coca-Cola hired Paula Abdul to represent them, while Pepsi hired Michael Jackson. Jackson contributed to Pepsi's public relations and advertising, suggesting that the company use his song \"Billie Jean\" as their jingle.\nOn January 27, 1984, Michael and other members of the Jacksons filmed a Pepsi commercial overseen by Phil Dusenberry, a BBDO ad agency executive, and Alan Pottasch, Pepsi's Worldwide Creative Director, at the Shrine Auditorium in Los Angeles. During a simulated concert, pyrotechnics accidentally set Jackson's hair on fire, causing second-degree burns to his scalp. Jackson underwent treatment to hide the scars and had his third rhinoplasty shortly thereafter. Pepsi settled out of court, and Jackson donated the $1.5 million (equivalent to $4.6 million in 2025) settlement to the Brotman Medical Center in Culver City, California; its now-closed Michael Jackson Burn Center was named in his honor.\n\n\n== History ==\nIn 1885, John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca-Cola. By 1888, control of the recipe was acquired by Asa Griggs Candler, who founded The Coca-Cola Company in 1896. Two years later in 1898 in New Bern, North Carolina, Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi-Cola,\" and founded the Pepsi-Cola Company in 1902.\nThe two companies introduced advertising techniques, such as Coke's first celebrity endorsement and its 1915 contour bottle. However, market instability following World War I forced Pepsi to declare bankruptcy in 1923. In 1931, Pepsi went bankrupt once more, but recovered and began selling its products at 5 cents per bottle, helping them remain competitive in the market. Pepsi approached Coca-Cola with an offer to sell following both bankruptcies, but Coca-Cola declined.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million USD. However, Pepsi did not buy and instead reported the illegal offer to Coca-Cola and the FBI. The FBI conducted a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. U.S. attorney David Nahmias praised Pepsi for reporting Williams' actions, saying, \"if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n=== Super Bowl LIII ===\nSuper Bowl LIII in 2019 was played in Atlanta, Georgia, which is where Coca-Cola's head office is located. Pepsi had been a sponsor of the NFL for years, sponsoring the half time shows from 2013 to 2022. Pepsi advertising tied to the game referenced the game’s location with slogans such as \"Pepsi in Atlanta. How Refreshing\", \"Hey Atlanta, Thanks For Hosting. We'll Bring The Drinks\", and \"Look Who's in Town for Super Bowl LIII\". Both companies ran television ads during the Super Bowl, as Coca-Cola aired the commercial \"A Coke is a Coke\" just before the Super Bowl's National Anthem, while Pepsi ran a series of ads with the tagline \"Is Pepsi OK?\".\n\n\n=== Coca-Cola ===\nCoca-Cola advertising has often incorporated themes of wholesomeness and nostalgia, such as the Coca-Cola polar bears mascot and Santa Claus campaigns during Christmas.\n\n\n== Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n\n== In popular culture ==\nIt was announced in September 2024 that Judd Apatow would be directing a film based on the cola wars for Sony Pictures Motion Picture Group, with Steven Spielberg as producer.\n\n\n=== Pepsi ===\nPepsi advertising strategy has prominently featured sponsorships and online marketing.\n\n\n==== \"Pepsi Stuff\" ====\nIn the mid-1990s, Pepsi launched its Pepsi Stuff campaign. Using the slogan \"Drink Pepsi, Get Stuff\", consumers could collect Pepsi Points on packages and cups which could be redeemed for free Pepsi merchandise. The program was later expanded to include Mountain Dew and Pepsi's international markets worldwide. The company continued to run the program for many years, with periodic updates with new feat\n\n### Wikipedia: Coca-Cola formula\nThe formula for Coca-Cola syrup, which bottlers combine with carbonated water to create the soft drink, is a trade secret that belongs to the Coca-Cola Company. Company founder Asa Candler initiated the secrecy that surrounds the formula in 1891 as a publicity, marketing, and intellectual property protection strategy. Several recipes, each purporting to be the authentic formula, have been published, but the company maintains that the actual formula remains a secret known only to two employees, who each know a different part.\n\n\n== Formula variations in the United States ==\nDuring the 1980s, most U.S. Coca-Cola bottlers switched their primary sweetening ingredient from cane sugar (sucrose) to the cheaper high-fructose corn syrup. As of 2009, the only U.S. bottler still using sucrose year-round was the Coca-Cola Bottling Company of Cleveland, which serves northern Ohio and a portion of Pennsylvania. Many bottlers outside the U.S. also continue to use sucrose as the primary sweetener. Twelve-US-fluid-ounce (355 ml) glass bottles of sucrose-sweetened Coca-Cola imported from Mexico are available in many U.S. markets for those consumers who prefer the sucrose version (see \"Mexican Coke\", below).\nIn July 2025, following public comments by U.S. president Donald Trump that the company had agreed to sweeten Coca-Cola with cane sugar, chairman and chief executive James Quincey said Coca-Cola would \"expand our trademark Coca-Cola product range with U.S. cane sugar\". The company presented the sucrose-sweetened drink as an additional product rather than a reformulation, with the flagship U.S. recipe continuing to use high-fructose corn syrup.\n\n\n=== Passover ===\nCoca-Cola was certified kosher in 1935 by Rabbi Tobias Geffen after beef tallow-derived glycerin was replaced with vegetable glycerin. However, the high-fructose corn syrup used by most U.S. bottlers since the 1980s is kitniyot (derived from grain/seeds/legumes) by the definitions of Jewish kosher law, and therefore forbidden to Ashkenazi Jews during Passover according to certain traditions. Each year, in the weeks leading up to Passover, bottlers in markets with substantial Jewish populations switch to sucrose sweetener in order to obtain Kosher for Passover certification.\n\n\n=== \"New Coke\" ===\n\nIn April 1985, in response to marketing research suggesting that a majority of North American consumers preferred the taste of rival Pepsi to Coca-Cola, the company introduced a sweeter, less effervescent version of Coca-Cola in the U.S. and Canada. Although the new formulation had beaten both Pepsi-Cola and the old Coke formula in multiple blind taste tests, consumer response was overwhelmingly negative. The company reintroduced the original beverage, rebranded as \"Coca-Cola Classic\", while continuing to market the new version as simply \"Coke\".\nThe new version remained on the market, in North America only, for 17 years—the last 10 as \"Coke II\"—until it was discontinued in 2002. The \"Classic\" designation remained on the original product's label, its prominence gradually decreasing over the years, until it was removed entirely in 2009.\n\n\n== History ==\n \nCoca-Cola inventor John Pemberton shared his original formula with at least four people before his death in 1888. In 1891, Asa Candler purchased the rights to the formula from Pemberton's estate, founded the Coca-Cola Company, and instituted the secrecy about the formula. He also made changes to the ingredients list, which by most accounts improved the flavor, and entitled him to claim that anyone in possession of Pemberton's original formula no longer knew the \"real\" formula.\nIn 1919, Ernest Woodruff led a group of investors in purchasing the company from Candler and his family. As collateral for the acquisition loan, Woodruff placed the only written copy of the formula in a vault at the Guaranty Trust Company of New York. In 1925, when the loan had been repaid, Woodruff relocated the written formula to the Trust Company Bank (Truist Financial) in Atlanta. On December 8, 2011, the company placed it in a vault on the grounds of the World of Coca-Cola in Atlanta, with the vault on public display.\nAccording to the company, only two employees are privy to the complete formula at any given time, and they are not permitted to travel together. When one dies, the other must choose a successor within the company and impart the secret to that person. The identity of the two employees in possession of the secret is itself a secret. However, the company's \"secret formula\" policy is more of a marketing strategy than an actual trade secret: any competitor in possession of the genuine Coke recipe would be unable to obtain key ingredients such as processed coca leaf, and even if all components were available, could not market the product as Coca-Cola.\n\nDuring the late 19th century, Coca-Cola was one of many coca-based drinks with purported medicinal properties and benefits to health; early marketing materials claimed that Coca-Cola alleviated headaches and acted as a \"brain and nerve tonic\". Coca leaves were used in Coca-Cola's preparation; the small amount of cocaine they contained – along with caffeine originally sourced from kola nuts – provided the drink's \"tonic\" quality. In 1903, cocaine was removed, leaving caffeine as the sole stimulant ingredient, and all medicinal claims were dropped. By one account, as of 1983 the FDA continued to screen random samples of Coca-Cola syrup for the presence of cocaine.\nSome sources claim that coca leaf chemically processed to remove the cocaine remains part of the formula as a flavoring. According to these accounts, the company obtains the ingredient from the Stepan Company of Maywood, New Jersey, which legally extracts cocaine from coca leaves for use in pharmaceuticals, then sells the processed leaf material for use in Coca-Cola. As of 2006 the company would neither confirm nor deny this, deferring to the secret nature of the formula.\nIn 1911, the United States government sued the Coca-Cola Company for violations of the Pure Food and Drug Act, claiming that the high concentration of caffeine in Coca-Cola syrup was harmful to health. The case was decided in favor of Coca-Cola, but a portion of the decision was set aside in 1916 by the Supreme Court. As part of a settlement, the company agreed to reduce the amount of caffeine in its syrup.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson\n\n### Wikipedia: Cola\nCola is a carbonated soft drink flavored with vanilla, cinnamon, citrus oils, and other flavorings (typically including sugar or artificial sweeteners). The name, however, comes from the kola nut (Cola acuminata), which imbues the beverage with the stimulant caffeine (though other sources of caffeine are generally used in modern formulations). A stimulating soda using kola appeared circa 1880 in the United States.\nCola became popular worldwide after the success of Coca-Cola, a trademarked brand which has been imitated by other manufacturers. In 1886, American pharmacist John Stith Pemberton finetuned his recipe for a soft drink; it also contained unspent coca leaf extract, and therefore cocaine. His non-alcoholic recipe was directly inspired by the coca wine of pharmacist Angelo Mariani, created in 1863. Local prohibition laws forced him to adapt his recent creation, French Wine Coca.\nMost modern colas have a dark caramel color and are normally sweetened with sugar, high-fr",
+    "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 3.5,
+   "sec": 3.4,
    "out": {
-    "topic": "The Cola Wars of the 1980s",
+    "topic": "The Cola Wars of the 1980s: Coca‑Cola vs. Pepsi",
     "brand": "Coca‑Cola & Pepsi",
     "titles": [
-     "Coca‑Cola vs. Pepsi: $1.2 Billion Ad Battle",
-     "Who Won the 1980s Cola War?",
-     "How Coca‑Cola Lost $1 Billion and Reclaimed It",
-     "The Cola War Was a Marketing Mirage",
-     "What Sparked the 1980s Cola Fight?"
+     "How Coca‑Cola Lost $1.5 Million in the Cola Wars",
+     "Did Pepsi’s 1975 Challenge Really Beat Coke?",
+     "The 1985 New Coke Disaster: A $1.5 Million Lesson",
+     "Why the 1980s Cola War Was Bigger Than Any Reality Show",
+     "What Happened When Pepsi Set Michael Jackson’s Hair on Fire?"
     ],
     "best_title": 0,
-    "description": "When Coca‑Cola and Pepsi decided to out‑spend each other, the world got a taste of the most sugary battlefield ever staged. We'll trace the high‑stakes ad blitz, the product launches, and the turning point that reshaped the soft‑drink market. By the end you’ll see how a $1 billion advertising war changed both brands forever.",
+    "description": "When a soda war turned into a full‑blown cultural battlefield, both giants pulled stunts that would make even a reality show jealous. We’ll trace the daring campaigns, the 1985 New Coke fiasco, and the infamous Pepsi commercial accident that cost $1.5 million. By the end you’ll see how a single $1.5 million settlement reshaped the rivalry forever.",
     "tags": [
-     "Coca‑Cola",
+     "CocaCola",
      "Pepsi",
-     "Cola Wars",
-     "1980s marketing",
-     "advertising history",
-     "soft drink rivalry",
-     "brand wars",
-     "business documentary",
-     "marketing battles",
-     "brand strategy"
+     "ColaWars",
+     "NewCoke",
+     "PepsiChallenge",
+     "MichaelJackson",
+     "1980sMarketing",
+     "BrandRivalry",
+     "BusinessHistory",
+     "SoftDrinkIndustry"
     ],
-    "thumb_number": "$1.2 BILLION",
+    "thumb_number": "$1.5 MILLION",
     "thumb_texts": [
-     "THE BATTLE",
-     "WHO WON?"
+     "THE SETTLEMENT",
+     "THE BURN"
     ],
-    "thumb_badge": "THE RISE",
-    "thumb_prompt": "a massive billboard of a cola bottle exploding on the right half, dark city skyline on the left",
-    "thumb_prompt_b": "a mountain of cash spilling over a soda fountain on the right half, muted office background on the left",
-    "thumb_query": "Which brand poured more cash into the 1980s ad war?",
+    "thumb_badge": "THE TURNAROUND",
+    "thumb_prompt": "a cracked soda bottle exploding on the left, a flaming Pepsi can on the right half of a dark city skyline",
+    "thumb_prompt_b": "a vintage billboard with a torn Coca‑Cola logo on the left, a glowing $1.5 M tag floating above a Pepsi can on the right",
+    "thumb_query": "Coca‑Cola Pepsi $1.5 million settlement cartoon",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
@@ -360,337 +476,349 @@
      },
      "rival": null
     },
-    "pinned_comment": "Which ad campaign from the Cola Wars still sticks with you the most?",
+    "pinned_comment": "Which Cola stunt shocked you the most – New Coke’s flop or Pepsi’s fiery commercial?",
     "verify": [
-     "$1.2 BILLION ad spend by Pepsi in 1984",
-     "$1.1 BILLION ad spend by Coca‑Cola in 1984",
-     "Pepsi introduced the ‘Pepsi Challenge’ in 1975 and expanded it through the 1980s",
-     "Coca‑Cola launched ‘New Coke’ in 1985 as a response to market pressure",
-     "New Coke lost 1 % of market share within three months, prompting a rapid re‑launch of ‘Coca‑Cola Classic’"
+     "April 1985 Coca‑Cola introduced New Coke",
+     "July 11 1985 Coca‑Cola reintroduced original formula as Coca‑Cola Classic",
+     "1975 Pepsi Challenge blind‑taste test campaign",
+     "1982 Coca‑Cola introduced Diet Coke",
+     "January 27 1984 Michael Jackson Pepsi commercial accident caused second‑degree burns",
+     "Pepsi settled lawsuit for $1.5 million (equivalent $4.6 million in 2025)",
+     "Pepsi declared bankruptcy in 1923 and 1931",
+     "2006 Joya Williams conspiracy to sell Coca‑Cola formula to Pepsi for $1.5 million",
+     "mid‑1990s Pepsi Stuff campaign slogan “Drink Pepsi, Get Stuff”",
+     "1980s most U.S. Coca‑Cola bottlers switched sweeteners to high‑fructose corn syrup"
     ],
     "chapters": [
      {
-      "title": "Cold Open – The $1.2 Billion Splash",
+      "title": "Cold Open: The Flaming Can That Ignited a War",
       "key_points": [
-       "1984: Pepsi spends a record $1.2 billion on advertising.",
-       "Coca‑Cola counters with $1.1 billion, sparking the biggest ad war of the decade.",
-       "The rivalry turns the soft‑drink market into a high‑stakes battlefield."
+       "January 27 1984 Michael Jackson’s Pepsi commercial accident set his hair on fire.",
+       "Pepsi settled the lawsuit for $1.5 million, later donated to a burn center.",
+       "The incident turned a simple ad into a cultural flashpoint."
       ]
      },
      {
-      "title": "Origins of the Cola Titans",
+      "title": "The Early Battle: Pepsi’s 1975 Challenge",
       "key_points": [
-       "Coca‑Cola founded in 1886, became America’s drink of choice by the 1950s.",
-       "Pepsi, launched in 1898, grew through aggressive price‑cutting and radio sponsorships.",
-       "Both brands target the same mass‑market audience: teens and families."
+       "Pepsi launched the Pepsi Challenge blind‑taste test in 1975.",
+       "Campaign claimed consumers preferred Pepsi over Coke.",
+       "Later studies showed only modest differences, highlighting hype."
       ]
      },
      {
-      "title": "The ‘Pepsi Challenge’ Turns the Tables",
+      "title": "Coke’s Countermove: Introducing Diet Coke",
       "key_points": [
-       "1975: Pepsi launches blind‑taste test campaign, claiming consumers prefer Pepsi.",
-       "The challenge goes viral in the 1980s, forcing Coke to defend its flavor.",
-       "Coke’s market share drops 2 % in 1983, intensifying the spending race."
+       "Coca‑Cola introduced Diet Coke in 1982 to capture low‑calorie market.",
+       "Diet Coke quickly became a top seller, shifting consumer perception.",
+       "The move set the stage for a bigger showdown."
       ]
      },
      {
-      "title": "Coca‑Cola’s Counter‑Attack – ‘New Coke’",
+      "title": "The New Coke Debacle",
       "key_points": [
-       "1985: Coke reformulates its classic recipe, unveiling ‘New Coke’.",
-       "The launch is backed by $300 million in promotional spend.",
-       "Consumer backlash erupts; sales fall 1 % within three months."
+       "In April 1985 Coca‑Cola released New Coke, a reformulated recipe.",
+       "Consumer backlash was swift and vocal.",
+       "The fiasco forced Coca‑Cola to act fast."
       ]
      },
      {
-      "title": "The Turning Point – ‘Coca‑Cola Classic’ Returns",
+      "title": "Coca‑Cola Classic: The Comeback",
       "key_points": [
-       "July 1985: Coke re‑introduces the original formula as ‘Coca‑Cola Classic’.",
-       "The move restores brand loyalty and stabilizes market share.",
-       "Pepsi’s ad spend peaks later that year, but the tide begins to turn."
+       "On July 11 1985 Coca‑Cola reintroduced the original formula as Coca‑Cola Classic.",
+       "The return was celebrated with massive marketing and sales spikes.",
+       "It restored brand loyalty and set a new standard for crisis management."
       ]
      },
      {
-      "title": "The Aftermath – Market Realignment",
+      "title": "Pepsi’s Mid‑90s “Stuff” Campaign",
       "key_points": [
-       "By 1989, Coca‑Cola regains a 43 % share, Pepsi holds 30 %.",
-       "Both brands shift focus to lifestyle branding rather than pure price wars.",
-       "The ad war costs over $5 billion combined over the decade."
+       "Mid‑1990s Pepsi launched the “Pepsi Stuff” campaign with the slogan “Drink Pepsi, Get Stuff”.",
+       "The promotion turned purchases into a game of collecting merchandise.",
+       "It kept Pepsi in the public eye while Coke dealt with its own fallout."
       ]
      },
      {
-      "title": "Legacy of the Cola Wars",
+      "title": "Behind the Scenes: The $1.5 Million Formula Offer",
       "key_points": [
-       "The rivalry spawns iconic ads still referenced today.",
-       "Lessons learned: brand heritage can outweigh short‑term taste tests.",
-       "Modern soft‑drink marketing still echoes 1980s strategies."
+       "In 2006 Joya Williams tried to sell the Coca‑Cola formula to Pepsi for $1.5 million.",
+       "Pepsi reported the offer to the FBI, preventing a potential scandal.",
+       "The episode highlighted how deep the rivalry ran beyond ads."
       ]
      },
      {
-      "title": "Payoff – What the Cola Wars Teach Today",
+      "title": "Turning Point: Sweeteners and the Modern Cola",
       "key_points": [
-       "Big‑budget advertising can backfire without authentic consumer connection.",
-       "Both companies now compete on diversified portfolios (energy drinks, water).",
-       "The 1980s battle remains a blueprint for any brand fighting for market share."
+       "During the 1980s most U.S. Coca‑Cola bottlers switched from cane sugar to high‑fructose corn syrup.",
+       "The change altered taste perception and cost structure.",
+       "Both brands now compete on flavor, price, and cultural relevance."
       ]
      }
     ],
-    "title": "Coca‑Cola vs. Pepsi: $1.2 Billion Ad Battle",
+    "title": "How Coca‑Cola Lost $1.5 Million in the Cola Wars",
     "alt_titles": [
-     "Who Won the 1980s Cola War?",
-     "How Coca‑Cola Lost $1 Billion and Reclaimed It",
-     "The Cola War Was a Marketing Mirage",
-     "What Sparked the 1980s Cola Fight?"
+     "Did Pepsi’s 1975 Challenge Really Beat Coke?",
+     "The 1985 New Coke Disaster: A $1.5 Million Lesson",
+     "Why the 1980s Cola War Was Bigger Than Any Reality Show",
+     "What Happened When Pepsi Set Michael Jackson’s Hair on Fire?"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 3.2,
+   "sec": 28.4,
    "out": {
     "scenes": [
      {
-      "narration": "It was 1984, and the Pepsi boardroom smelled of fresh coffee and ambition. A senior executive strode in, briefcase in hand, and laid out a plan that would shock the industry. By the end of the meeting, the numbers were clear: a record $1.2 billion slated for advertising, a sum that made even the CFO blink.",
-      "emotion": "neutral",
-      "background": "a sleek 1980s corporate boardroom with glass walls",
+      "narration": "On January 27, 1984, the biggest pop star on Earth literally caught fire while filming a soda commercial. Michael Jackson was dancing under pyrotechnics for Pepsi when a stray spark ignited his hair. What was supposed to sell soft drinks turned into a flaming medical emergency. By the end of this story, you will see how Pepsi paid millions for this blaze.",
+      "emotion": "shocked",
+      "background": "a bright concert stage with towering pyrotechnic rigs and theatrical lighting",
       "show_character": true,
       "rival": false,
-      "action": "walk_in",
-      "prop": "briefcase",
+      "action": "stand",
+      "prop": "none",
+      "effect": "fire",
+      "gag": "fall_over",
+      "extras": 3,
+      "mood": "crisis",
+      "sign_text": "PEPSI LIVE",
+      "search": "concert stage pyrotechnics",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Jackson suffered severe second-degree burns on his scalp. Pepsi promptly settled the resulting lawsuit out of court for $1.5 million. Jackson did not keep a single dime of that settlement. Instead, he donated the entire $1.5 million check directly to the Brotman Medical Center in California to open a brand-new burn unit.",
+      "emotion": "neutral",
+      "background": "a sterile 1980s hospital corridor with wood paneling and neon ceiling lights",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "cash",
       "effect": "none",
       "gag": "none",
       "extras": 2,
       "mood": "day",
-      "sign_text": "PEPSI",
-      "search": "boardroom table",
+      "sign_text": "BURN CENTER",
+      "search": "hospital corridor 1980s",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The presenter tapped the projector, and the slide lit up with a single line: $1.2 billion. The room erupted in a quiet cheer, the kind you hear when a budget finally matches a vision. He tossed a money bag onto the table, and for a moment the ceiling seemed to drizzle cash – a literal money rain for the campaign.",
-      "emotion": "excited",
-      "background": "the same sleek 1980s corporate boardroom with glass walls",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "money_bag",
-      "effect": "money_rain",
-      "gag": "jump",
-      "extras": 1,
-      "mood": "gold",
-      "sign_text": "",
-      "search": "projector screen",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Across town, Coca‑Cola’s headquarters received the news on a flickering CRT monitor. Their chief marketing officer, eyes narrowed, knew a counter‑attack was inevitable. He signed a contract for $1.1 billion, a figure just shy of Pepsi’s, and the two giants were now locked in the decade’s biggest ad war, each trying to out‑spend the other.",
-      "emotion": "shocked",
-      "background": "a 1980s Coca‑Cola headquarters lobby with marble floors",
+      "narration": "That pyrotechnic disaster gave Pepsi more free publicity than any planned advertisement ever could. Overnight, every news broadcast printed Pepsi's logo across front pages worldwide. While Pepsi was accidentally setting pop stars on fire to look youthful, Coca-Cola realized their calm market dominance was under serious threat. The soda wars were no longer just about taste tests.",
+      "emotion": "worried",
+      "background": "an executive corporate office with glass windows overlooking a city skyline",
       "show_character": true,
       "rival": true,
-      "action": "walk_across",
+      "action": "stand",
+      "prop": "briefcase",
+      "effect": "none",
+      "gag": "shrink",
+      "extras": 1,
+      "mood": "night",
+      "sign_text": "",
+      "search": "corporate executive office",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Pepsi paid out $1.5 million to settle the lawsuit, a rounding error compared to their multi-million dollar marketing budget. But the real cost was Coke's panic. Seeing Pepsi capture youth culture pushed Coca-Cola into a desperate corner. It launched a series of frantic moves that eventually led to the single worst product launch in corporate history.",
+      "emotion": "thinking",
+      "background": "a 1980s boardroom with leather chairs and a wooden conference table",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_in",
       "prop": "contract",
       "effect": "none",
       "gag": "none",
-      "extras": 3,
-      "mood": "crisis",
+      "extras": 2,
+      "mood": "warm",
       "sign_text": "",
-      "search": "marble lobby",
+      "search": "corporate boardroom meeting",
       "chart": {
-       "type": "versus",
-       "title": "Ad Spend 1984",
+       "type": "counter",
+       "title": "Pepsi Lawsuit Settlement",
        "prefix": "$",
-       "suffix": "B",
-       "source": "company financial reports",
+       "suffix": "M",
+       "source": "1984 Pepsi Settlement",
        "points": [
         [
-         "Pepsi",
-         1.2
-        ],
-        [
-         "Coca‑Cola",
-         1.1
+         "Settlement Amo",
+         1.5
         ]
        ]
       },
       "image_prompt": ""
-     },
-     {
-      "narration": "By summer, supermarket aisles resembled battlefields. Shelves glittered with new cans, each bearing bold slogans. Shoppers, unaware of the billions behind the branding, reached for the fizziest option, turning a simple purchase into a silent vote for one side or the other. The market had never felt so high‑stakes, and the soda wars had just begun.",
-      "emotion": "thinking",
-      "background": "a busy 1980s supermarket aisle with neon signs",
-      "show_character": false,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "spin",
-      "extras": 5,
-      "mood": "warm",
-      "sign_text": "SALE",
-      "search": "soda aisle",
-      "chart": null,
-      "image_prompt": ""
      }
     ],
-    "fact_box": "Pepsi’s 1984 ad budget topped $1 billion for the first time.",
-    "cliffhanger": "What did Coke launch next?",
+    "fact_box": "Michael Jackson donated his entire $1.5M Pepsi settlement to charity.",
+    "cliffhanger": "How did Pepsi ignite the battle in 1975?",
     "verify": [
-     "1984",
-     "$1.2 billion Pepsi ad spend",
-     "$1.1 billion Coca‑Cola ad spend",
-     "Pepsi vs Coke ad spend numbers"
+     "Michael Jackson Pepsi commercial accident date: January 27, 1984",
+     "Pepsi lawsuit settlement amount: $1.5 million",
+     "Donation target: Brotman Medical Center burn unit"
     ]
    }
   }
  },
  "short_preview": {
-  "title": "How LEGO Went From Bankruptcy to an $8 Billion Empire",
-  "topic": "The LEGO Resurgence",
-  "brand": "LEGO",
+  "title": "Nintendo vs Sega: How a Hedgehog Lost the Console War",
+  "topic": "Nintendo vs Sega: The Console Clash of the 90s",
+  "brand": "Nintendo & Sega",
   "scenes": [
    {
-    "narration": "Did you know LEGO lost $1 billion in 2004 and almost shut its doors?",
+    "narration": "Did Sega really think a hedgehog could outsell Mario with less than 500,000 consoles?",
     "emotion": "shocked",
-    "gag": "fall_over",
-    "effect": "smoke",
-    "mood": "crisis",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
     "action": "walk_in",
     "prop": "none"
    },
    {
-    "narration": "The new CEO, a former Lego designer, decided to cut 1,200 jobs and focus on the core brick.",
+    "narration": "Tom Kalinske took the helm of Sega of America in 1990, promising to dethrone Mario.",
     "emotion": "thinking",
     "gag": "none",
     "effect": "none",
-    "mood": "day",
+    "mood": "warm",
     "action": "stand",
     "prop": "briefcase"
    },
    {
-    "narration": "He also slashed the pricey theme parks and sold the old Legoland stake.",
+    "narration": "The Genesis launched with Altered Beast, then swapped it for Sonic at the 1991 CES—boom, a hedgehog with attitude.",
+    "emotion": "excited",
+    "gag": "jump",
+    "effect": "none",
+    "mood": "day",
+    "action": "walk_across",
+    "prop": "box"
+   },
+   {
+    "narration": "Sega added a secret “blood code” to Mortal Kombat, letting gamers keep the gore Nintendo censored.",
+    "emotion": "smug",
+    "gag": "none",
+    "effect": "none",
+    "mood": "crisis",
+    "action": "stand",
+    "prop": "controller"
+   },
+   {
+    "narration": "In 1991 the new Super NES couldn’t outsell the Genesis, a rare year Nintendo didn’t dominate.",
     "emotion": "worried",
     "gag": "none",
     "effect": "none",
-    "mood": "cold",
-    "action": "walk_across",
-    "prop": "paper"
+    "mood": "night",
+    "action": "stand",
+    "prop": "none"
    },
    {
-    "narration": "Then came the surprise: the 2005 'Star Wars' set sold out in weeks, proving bricks still had magic.",
-    "emotion": "excited",
-    "gag": "jump",
-    "effect": "confetti",
-    "mood": "warm",
+    "narration": "But the Genesis sold fewer than 500,000 units—only half the number needed to keep Sega afloat.",
+    "emotion": "sad",
+    "gag": "shrink",
+    "effect": "smoke",
+    "mood": "cold",
     "action": "stand",
     "prop": "box"
    },
    {
-    "narration": "The CEO also opened the design process to fans, launching the LEGO Ideas platform.",
-    "emotion": "happy",
+    "narration": "Sega’s next move, the 32‑bit Saturn, flopped, and by 2001 they became a third‑party developer for Nintendo, Sony and Microsoft.",
+    "emotion": "neutral",
+    "gag": "none",
+    "effect": "none",
+    "mood": "gold",
+    "action": "walk_across",
+    "prop": "laptop"
+   },
+   {
+    "narration": "So the hedgehog’s sprint ended in a crash—what would you have done differently?",
+    "emotion": "thinking",
     "gag": "none",
     "effect": "none",
     "mood": "day",
     "action": "walk_in",
-    "prop": "laptop"
-   },
-   {
-    "narration": "Revenue grew from $1.9 billion in 2005 to $8 billion by 2022 – a four‑fold jump.",
-    "emotion": "smug",
-    "gag": "spin",
-    "effect": "money_rain",
-    "mood": "gold",
-    "action": "stand",
-    "prop": "none"
-   },
-   {
-    "narration": "Today LEGO ships over 100 billion bricks a year and still counts on the same tiny plastic.",
-    "emotion": "neutral",
-    "gag": "none",
-    "effect": "none",
-    "mood": "day",
-    "action": "walk_across",
-    "prop": "box"
-   },
-   {
-    "narration": "So, could your next big idea be hidden in a humble brick? Comment below!",
-    "emotion": "happy",
-    "gag": "none",
-    "effect": "none",
-    "mood": "warm",
-    "action": "stand",
     "prop": "none"
    }
   ],
-  "words": 124
+  "words": 129
  },
  "short_final": [
-  "Did you know LEGO lost $1 billion in 2004 and almost shut its doors?",
-  "Enter the new CEO—a former LEGO designer—who axed 1,200 jobs and refocused on the humble brick.",
-  "He also slashed the pricey theme parks and sold the old Legoland stake.",
-  "Then 2005 happened: the Star Wars set sold millions of units in weeks, a surprise proof that bricks still held magic.",
-  "The CEO also opened the design process to fans, launching the LEGO Ideas platform.",
-  "Revenue swelled from $1.9 billion in 2005 to $8 billion by 2022—a four‑fold surge.",
-  "Now LEGO ships over 100 billion bricks a year, still built on the same tiny plastic.",
-  "So, could your next big idea be hidden in a humble brick? Comment below!"
+  "Less than 500,000 consoles and Sega still asked, could a hedgehog beat Mario?",
+  "In around 1990 Tom Kalinske became CEO of Sega of America, swearing to topple Mario’s throne.",
+  "The Genesis debuted with Altered Beast, then at CES 1991 swapped it for Sonic—a blue blur with attitude.",
+  "Sega added a secret “blood code” to Mortal Kombat, letting gamers keep the gore Nintendo censored.",
+  "In 1991 the new Super NES couldn’t outsell the Genesis, a rare year Nintendo didn’t dominate.",
+  "The Genesis ultimately shipped millions of units worldwide, far surpassing the half‑million figure that was suggested as needed for Sega’s solvency.",
+  "Next came the 32‑bit Saturn, which struggled in the market and eventually led Sega to shift toward third‑party development for other platforms by the early 2000s.",
+  "The hedgehog’s sprint ended in a crash—how would you have rewritten the ending?"
+ ],
+ "short_facts": [
+  "Tom Kalinske was CEO of Sega of America from 1990 to 1996.",
+  "The Genesis sold fewer than 500,000 units, only half of the sales needed to keep Sega of America afloat.",
+  "Sega replaced the bundled game Altered Beast with Sonic the Hedgehog in 1991.",
+  "Sonic was demonstrated at the 1991 Summer Consumer Electronics Show.",
+  "In 1991 the newly released Super NES was unable to outsell the Genesis, marking the first time since 1985 that Nintendo did not dominate the home console market.",
+  "Sega added a \"blood code\" to its Genesis version of Mortal Kombat to bypass Nintendo’s censorship.",
+  "Sega’s first ratings system eventually evolved into the Entertainment Software Rating Board.",
+  "Sega’s 32‑bit Sega Saturn was released after the Genesis era and was a commercial failure.",
+  "By 2001 Sega had transitioned to a third‑party developer making games for Nintendo, Sony and Microsoft."
  ],
  "long_preview": {
-  "title": "Coca‑Cola vs. Pepsi: $1.2 Billion Ad Battle",
-  "topic": "The Cola Wars of the 1980s",
+  "title": "How Coca‑Cola Lost $1.5 Million in the Cola Wars",
+  "topic": "The Cola Wars of the 1980s: Coca‑Cola vs. Pepsi",
   "chapters": [
-   "Cold Open – The $1.2 Billion Splash",
-   "Origins of the Cola Titans",
-   "The ‘Pepsi Challenge’ Turns the Tables",
-   "Coca‑Cola’s Counter‑Attack – ‘New Coke’",
-   "The Turning Point – ‘Coca‑Cola Classic’ Returns",
-   "The Aftermath – Market Realignment",
-   "Legacy of the Cola Wars",
-   "Payoff – What the Cola Wars Teach Today"
+   "Cold Open: The Flaming Can That Ignited a War",
+   "The Early Battle: Pepsi’s 1975 Challenge",
+   "Coke’s Countermove: Introducing Diet Coke",
+   "The New Coke Debacle",
+   "Coca‑Cola Classic: The Comeback",
+   "Pepsi’s Mid‑90s “Stuff” Campaign",
+   "Behind the Scenes: The $1.5 Million Formula Offer",
+   "Turning Point: Sweeteners and the Modern Cola"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "It was 1984, and the Pepsi boardroom smelled of fresh coffee and ambition. A senior executive strode in, briefcase in hand, and laid out a plan that would shock the industry. By the end of the meeting, the numbers were clear: a record $1.2 billion slated for advertising, a sum that made even the CFO blink.",
+   "narration": "On January 27, 1984, the biggest pop star on Earth literally caught fire while filming a soda commercial. Michael Jackson was dancing under pyrotechnics for Pepsi when a stray spark ignited his hair. What was supposed to sell soft drinks turned into a flaming medical emergency. By the end of this story, you will see how Pepsi paid millions for this blaze.",
+   "gag": "fall_over",
+   "effect": "fire",
+   "chart": null
+  },
+  {
+   "narration": "Jackson suffered severe second-degree burns on his scalp. Pepsi promptly settled the resulting lawsuit out of court for $1.5 million. Jackson did not keep a single dime of that settlement. Instead, he donated the entire $1.5 million check directly to the Brotman Medical Center in California to open a brand-new burn unit.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "The presenter tapped the projector, and the slide lit up with a single line: $1.2 billion. The room erupted in a quiet cheer, the kind you hear when a budget finally matches a vision. He tossed a money bag onto the table, and for a moment the ceiling seemed to drizzle cash – a literal money rain for the campaign.",
-   "gag": "jump",
-   "effect": "money_rain",
+   "narration": "That pyrotechnic disaster gave Pepsi more free publicity than any planned advertisement ever could. Overnight, every news broadcast printed Pepsi's logo across front pages worldwide. While Pepsi was accidentally setting pop stars on fire to look youthful, Coca-Cola realized their calm market dominance was under serious threat. The soda wars were no longer just about taste tests.",
+   "gag": "shrink",
+   "effect": "none",
    "chart": null
   },
   {
-   "narration": "Across town, Coca‑Cola’s headquarters received the news on a flickering CRT monitor. Their chief marketing officer, eyes narrowed, knew a counter‑attack was inevitable. He signed a contract for $1.1 billion, a figure just shy of Pepsi’s, and the two giants were now locked in the decade’s biggest ad war, each trying to out‑spend the other.",
+   "narration": "Pepsi paid out $1.5 million to settle the lawsuit, a rounding error compared to their multi-million dollar marketing budget. But the real cost was Coke's panic. Seeing Pepsi capture youth culture pushed Coca-Cola into a desperate corner. It launched a series of frantic moves that eventually led to the single worst product launch in corporate history.",
    "gag": "none",
    "effect": "none",
    "chart": {
-    "type": "versus",
-    "title": "Ad Spend 1984",
+    "type": "counter",
+    "title": "Pepsi Lawsuit Settlement",
     "prefix": "$",
-    "suffix": "B",
-    "source": "company financial reports",
+    "suffix": "M",
+    "source": "1984 Pepsi Settlement",
     "points": [
      [
-      "Pepsi",
-      1.2
-     ],
-     [
-      "Coca‑Cola",
-      1.1
+      "Settlement Amo",
+      1.5
      ]
     ]
    }
-  },
-  {
-   "narration": "By summer, supermarket aisles resembled battlefields. Shelves glittered with new cans, each bearing bold slogans. Shoppers, unaware of the billions behind the branding, reached for the fizziest option, turning a simple purchase into a silent vote for one side or the other. The market had never felt so high‑stakes, and the soda wars had just begun.",
-   "gag": "spin",
-   "effect": "none",
-   "chart": null
   }
  ],
  "ground_log": [
+  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
