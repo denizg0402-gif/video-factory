@@ -12,6 +12,8 @@ EDITOR_RULES = (
     "- the first sentence of the video must hook within 2 seconds (surprising number, conflict or question);\n"
     "- every scene must add something new: a twist, a number, a consequence, a question;\n"
     "- short punchy sentences mixed with longer ones; concrete details; spoken, natural English;\n"
+    "- keep (or add) the channel's dry, witty humor: small jokes that come from REAL facts (irony, absurd "
+    "contrast, understatement). A viewer should smile at least every 15 seconds;\n"
     "- cut filler and cliches ('jaw-dropping', 'buckle up', 'let's dive in', 'game-changer', 'in today's video');\n"
     "- keep EVERY fact, number, name and date exactly as given; do not add new facts;\n"
     "- keep each scene about the same length (+/- 15%) and keep the same number of scenes.\n"

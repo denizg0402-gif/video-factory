@@ -11,7 +11,7 @@ WHITE = (255, 255, 255, 255)
 
 PROPS = ["money_bag", "cash", "coins", "phone", "laptop", "coffee", "shopping_bag", "contract", "trophy",
          "briefcase", "rocket", "lightbulb", "box", "burger", "sneaker", "car", "crown", "bomb"]
-EFFECTS = ["money_rain", "confetti", "sparkles", "none"]
+EFFECTS = ["money_rain", "confetti", "sparkles", "smoke", "fire", "none"]
 
 
 def clean_prop(p):
@@ -158,14 +158,36 @@ class Particles:
     def __init__(self, kind, w, h, seed=0, n=None):
         self.kind, self.w, self.h = kind, w, h
         rnd = random.Random(seed)
-        n = n or (26 if kind == "money_rain" else 70 if kind == "confetti" else 18)
+        n = n or {"money_rain": 26, "confetti": 70, "smoke": 22, "fire": 40}.get(kind, 18)
         self.p = [(rnd.uniform(0, w), rnd.uniform(-h, 0), rnd.uniform(0.6, 1.4), rnd.uniform(0, 6.28),
                    rnd.choice([(230, 72, 51), (36, 123, 160), (242, 177, 52), (91, 170, 98), (142, 84, 170)]))
                   for _ in range(n)]
 
     def draw(self, frame, t):
-        d = ImageDraw.Draw(frame)
+        d = ImageDraw.Draw(frame, "RGBA")
         w, h = self.w, self.h
+        if self.kind in ("smoke", "fire"):
+            # rising puffs from the bottom of the frame (a business 'going up in smoke'), drawn small,
+            # blurred and blended so they look soft instead of like bubbles
+            from PIL import ImageFilter
+            q = 4
+            layer = Image.new("RGBA", (w // q, h // q), (0, 0, 0, 0))
+            dl = ImageDraw.Draw(layer)
+            for k, (x, y0, sp, ph, col) in enumerate(self.p):
+                life = ((t * 0.45 * sp + (y0 / -h)) % 1.0)
+                cx = (x + math.sin(t * 1.5 + ph) * w * 0.03 + (life * w * 0.04 if k % 2 else -life * w * 0.04)) / q
+                cy = h * (1.05 - life * (0.9 if self.kind == "smoke" else 0.45)) / q
+                if self.kind == "smoke":
+                    r = h * (0.05 + life * 0.14) / q
+                    g = int(70 + life * 60)
+                    dl.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(g, g, g + 6, int(120 * (1 - life))))
+                else:
+                    r = h * (0.05 * (1 - life) + 0.012) / q
+                    c = (255, int(230 - life * 150), int(90 - life * 80), int(230 * (1 - life)))
+                    dl.ellipse((cx - r * 0.8, cy - r * 1.4, cx + r * 0.8, cy + r), fill=c)
+            layer = layer.filter(ImageFilter.GaussianBlur(3 if self.kind == "smoke" else 1.5)).resize((w, h))
+            frame.paste(layer, (0, 0), layer)
+            return
         for x, y0, sp, ph, col in self.p:
             if self.kind == "sparkles":
                 tw = (math.sin(t * 6 + ph) + 1) / 2

@@ -98,6 +98,7 @@ def chapter_prompt(o, i, titles):
         "Storytelling style: concrete moments (a date, a room, a decision), mix short punchy sentences with "
         "longer ones, show cause and effect, one surprising detail per scene. Avoid filler and clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
+        "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then.\n"
         "Write the narration as exactly 4 scenes. Each scene narration is 50-60 words, conversational "
         "English meant to be spoken aloud, short punchy sentences, no stage directions. Use only the key "
         "points and other facts you are certain about. Never invent numbers or quotes.\n"
@@ -112,7 +113,9 @@ def chapter_prompt(o, i, titles):
         "- 'prop': one object shown next to the character, from: money_bag, cash, coins, phone, laptop, coffee, "
         "shopping_bag, contract, trophy, briefcase, rocket, lightbulb, box, burger, sneaker, car, crown, bomb, "
         "or none.\n"
-        "- 'effect' for big moments only: money_rain, confetti, sparkles, or none.\n"
+        "- 'effect' for big moments only: money_rain, confetti, sparkles, smoke (failure), fire (disaster), "
+        "or none.\n"
+        "- 'gag': whole-body cartoon reaction of the main character on the funniest or most dramatic beat: jump (joy, a win), fall_over (shock, a disaster), spin (sudden change of plan), shiver (fear), shrink (embarrassed, losing), or none. Use gags in about 1 of every 3 scenes.\n"
         "- 'extras': 0-3 background people (staff, customers, investors) when the place would be busy.\n"
         "- 'mood': light of the beat: day, warm, gold (success), night, crisis (trouble), cold (collapse). "
         "Use 3-5 different moods across the video.\n"
@@ -131,7 +134,7 @@ def chapter_prompt(o, i, titles):
         "Also give 'verify': the specific numbers, dates or claims from this chapter (including chart numbers).\n"
         "Return ONLY JSON: {\"scenes\": [{\"narration\": \"...\", \"emotion\": \"...\", \"background\": \"...\", "
         "\"show_character\": true, \"rival\": false, \"action\": \"stand\", \"prop\": \"none\", "
-        "\"effect\": \"none\", \"extras\": 0, \"mood\": \"day\", \"sign_text\": \"\", \"search\": \"...\", "
+        "\"effect\": \"none\", \"gag\": \"none\", \"extras\": 0, \"mood\": \"day\", \"sign_text\": \"\", \"search\": \"...\", "
         "\"chart\": null}], \"fact_box\": \"...\", \"cliffhanger\": \"...\", \"verify\": [\"...\"]}"
     )
 

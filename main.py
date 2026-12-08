@@ -222,6 +222,8 @@ ANGLES = [
     "THE BIG MISTAKE: a famous business blunder and what it cost",
     "THE HIDDEN MACHINE: how a company really makes its money",
     "THE NUMBERS: how fast a company grew or shrank, year by year",
+    "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
+    "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
     "THE FUTURE: a fast-growing company or industry and where it could go (clearly label predictions as opinions)",
 ]
 
@@ -249,6 +251,7 @@ def build_prompt(used, angle):
         "Pick ONE well-known company or brand story that is NOT in this list of used topics: "
         + json.dumps(used[-60:]) + "\n"
         "Rules:\n"
+        "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then.\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
         "- Total narration 105-130 words (about 45 seconds), 7-9 scenes, conversational English, short punchy sentences, "
@@ -271,7 +274,9 @@ def build_prompt(used, angle):
         "  * 'prop': one object shown next to the character, from: money_bag, cash, coins, phone, laptop, coffee, "
         "shopping_bag, contract, trophy, briefcase, rocket, lightbulb, box, burger, sneaker, car, crown, bomb, "
         "or none.\n"
-        "  * 'effect' for big moments only: money_rain, confetti, sparkles, or none.\n"
+        "  * 'effect' for big moments only: money_rain, confetti, sparkles, smoke (failure, things going up in "
+        "smoke), fire (a disaster), or none.\n"
+        "  * 'gag': whole-body cartoon reaction of the main character on the funniest or most dramatic beat: jump (joy, a win), fall_over (shock, a disaster), spin (sudden change of plan), shiver (fear), shrink (embarrassed, losing), or none. Use gags in about 1 of every 3 scenes.\n"
         "  * 'extras': 0-3 background people (staff, customers, investors) when the place would be busy.\n"
         "  * 'mood': light of the beat: day, warm, gold (success), night, crisis (trouble), cold (collapse). "
         "Use 3-5 different moods across the video.\n"
@@ -290,7 +295,7 @@ def build_prompt(used, angle):
         '"cast": {"main": {"hat": "fedora", "hair": "none", "mustache": true, "beard": false, "glasses": false, '
         '"suit_color": "#2f5fb3", "hat_color": "#4f6b3a"}, "rival": null}, '
         '"scenes": [{"narration": "...", "emotion": "...", "background": "...", "show_character": true, '
-        '"rival": false, "action": "walk_in", "prop": "none", "effect": "none", "extras": 0, "mood": "day", "sign_text": "", '
+        '"rival": false, "action": "walk_in", "prop": "none", "effect": "none", "gag": "none", "extras": 0, "mood": "day", "sign_text": "", '
         '"search": "...", "chart": null}], "verify": ["..."]}'
     )
 

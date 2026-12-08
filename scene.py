@@ -215,7 +215,8 @@ def _camera(framing, w, h, char_box, p):
 # ---------------------------------------------------------------- rendering
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
                  punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None, whip=False,
-                 prop=None, effect=None, extras=(), first_framing=None):
+                 prop=None, effect=None, extras=(), first_framing=None, gag=None, gag_at=None,
+                 foreground=None):
     """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
     walk=(x_from, x_to, t_from, t_to) optional}. voice: mono samples of the narration (drives the mouth).
     prop: name from props.PROPS shown next to the main character; effect: money_rain/confetti/sparkles;
@@ -263,6 +264,9 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         shot_poses.append([c["pose"] if k == 0 else rig.pick_pose(c["emotion"], rnd) for c in cast])
     char_box = ((main[1], main[2] - main[3] * 0.667, main[2] - main[3] * 0.45) if main else (None, None, None))
     char_box_live = {}
+    gag_t = gag_at if gag_at is not None else sec * 0.45
+    fg = foreground_sprite(foreground, w, h, seed) if foreground else None
+    fg_side = (1 if (not main or main[1] < w * 0.5) else -1) if fg is not None else 0
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-frames:v", str(frames),
                              "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
@@ -313,8 +317,8 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                                   (a_, shear * a_, bx0 - shear * a_ * hy, 0, e_, y0), Image.BILINEAR)
             emph = any(0 <= t - pt < 0.7 for pt in punch_times) or any(0 <= t - st < 0.9 for st in shake_times)
 
-            def paste_world(spr_, wx_, wy_, size_):
-                scale_ = z * size_ / spr_.size[1]
+            def paste_world(spr_, wx_, wy_, size_, ref_h=None):
+                scale_ = z * size_ / (ref_h or spr_.size[1])
                 sw_, sh_ = max(1, int(spr_.size[0] * scale_)), max(1, int(spr_.size[1] * scale_))
                 sx_, sy_ = int((wx_ - x0) * z - sw_ / 2), int((wy_ - y0) * z - sh_)
                 if sx_ > w or sy_ > h or sx_ + sw_ < 0 or sy_ + sh_ < 0:
@@ -348,7 +352,17 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                         char_box_live[k] = wx
                 spr = pup.act(t + k * 0.37, emo, shot_poses[s_idx][k], m, pup.blink_at(t), walking=walking,
                               facing=facing)
-                paste_world(spr, wx, wy, size)
+                ref_h = None
+                if gag and k == 0:
+                    ref_h = spr.size[1]
+                    spr, wx, wy = apply_gag(spr, gag, t - gag_t, wx, wy, size,
+                                            dirn=-1 if wx > w * 0.55 else 1, max_ang=50 if vertical else 80)
+                paste_world(spr, wx, wy, size, ref_h)
+            if fg is not None and framing != "close":
+                # foreground object close to the camera: blurred, moves MORE than everything else (depth)
+                fx_ = (w * (0.5 + fg_side * 0.5)) - (x0 + vw / 2 - w / 2) * z * 1.5 + fg_side * fg.size[0] * 0.05
+                fy_ = h - fg.size[1] + (z - 1.05) * h * 0.25
+                frame.paste(fg, (int(fx_ - fg.size[0] / 2), int(fy_)), fg)
             if parts_fx is not None:
                 parts_fx.draw(frame, t)
             if whip and fi < 6:
@@ -368,6 +382,89 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         proc.stdin.close()
         if proc.wait() != 0:
             raise SystemExit("scene render failed")
+
+
+# ---------------------------------------------------------------- physical gags + foreground depth
+GAGS = ("jump", "fall_over", "spin", "shiver", "shrink", "none")
+
+
+def clean_gag(g):
+    g = str(g or "").lower().strip().replace(" ", "_")
+    return g if g in GAGS and g != "none" else None
+
+
+def apply_gag(spr, gag, dt, wx, wy, size, dirn=1, max_ang=82):
+    """Whole-body cartoon acting on top of the puppet: returns (sprite, x, y). dt = seconds since the gag."""
+    if dt < 0:
+        return spr, wx, wy
+    if gag == "jump" and dt < 0.7:
+        q = dt / 0.7
+        lift = math.sin(math.pi * q) * size * 0.22
+        sq = 1 + (0.12 * math.sin(math.pi * q) if 0.1 < q < 0.9 else -0.1)  # stretch in the air, squash on land
+        sw, sh = spr.size
+        spr = spr.resize((max(1, int(sw / sq)), max(1, int(sh * sq))), Image.BILINEAR)
+        return spr, wx, wy - lift
+    if gag == "fall_over":
+        q = min(1.0, dt / 0.45)
+        ang = max_ang * (q ** 2) if dt < 1.6 else max_ang * max(0.0, 1 - (dt - 1.6) / 0.4)  # tips, lies, gets up
+        if ang <= 0:
+            return spr, wx, wy
+        # pivot on the feet: put them in the middle of a square canvas, rotate, keep the top half
+        sw, sh = spr.size
+        sq = Image.new("RGBA", (2 * sh, 2 * sh), (0, 0, 0, 0))
+        sq.paste(spr, (sh - sw // 2, 0), spr)
+        rot = sq.rotate(-ang * dirn, resample=Image.BILINEAR, center=(sh, sh)).crop((0, 0, 2 * sh, sh))
+        return rot, wx, wy
+    if gag == "spin" and dt < 0.8:
+        k = abs(math.cos(dt / 0.8 * 2 * math.pi))
+        sw, sh = spr.size
+        spr = spr.resize((max(2, int(sw * max(0.08, k))), sh), Image.BILINEAR)
+        if math.cos(dt / 0.8 * 2 * math.pi) < 0:
+            spr = spr.transpose(Image.FLIP_LEFT_RIGHT)
+        return spr, wx, wy
+    if gag == "shiver" and dt < 1.4:
+        return spr, wx + math.sin(dt * 70) * size * 0.012, wy
+    if gag == "shrink" and dt < 2.2:
+        q = min(1.0, dt / 0.35) if dt < 1.6 else max(0.0, 1 - (dt - 1.6) / 0.6)
+        f = 1 - 0.45 * q
+        sw, sh = spr.size
+        return spr.resize((max(1, int(sw * f)), max(1, int(sh * f))), Image.BILINEAR), wx, wy
+    return spr, wx, wy
+
+
+_fg_cache = {}
+
+
+def foreground_sprite(kind, w, h, seed=0):
+    """A blurred object right in front of the camera (plant, lamp, chair back, rope post)."""
+    key = (kind, w, h, seed)
+    if key in _fg_cache:
+        return _fg_cache[key]
+    rnd = random.Random(seed)
+    S = int(h * (0.55 if w > h else 0.38))
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if kind == "plant":
+        d.rectangle((S * 0.35, S * 0.62, S * 0.65, S), fill=(150, 80, 55, 255))
+        for k in range(14):
+            a = -math.pi / 2 + rnd.uniform(-1.3, 1.3)
+            ln = S * rnd.uniform(0.3, 0.55)
+            x1, y1 = S * 0.5 + math.cos(a) * ln, S * 0.62 + math.sin(a) * ln
+            g = rnd.randint(70, 120)
+            d.line((S * 0.5, S * 0.62, x1, y1), fill=(30, g, 45, 255), width=int(S * 0.05))
+            d.ellipse((x1 - S * 0.07, y1 - S * 0.04, x1 + S * 0.07, y1 + S * 0.04), fill=(40, g + 20, 55, 255))
+    elif kind == "lamp":
+        d.rectangle((S * 0.46, S * 0.3, S * 0.54, S), fill=(40, 36, 44, 255))
+        d.polygon([(S * 0.25, S * 0.32), (S * 0.75, S * 0.32), (S * 0.62, S * 0.05), (S * 0.38, S * 0.05)],
+                  fill=(240, 200, 120, 255))
+    else:  # chair back / rope post silhouette
+        d.rounded_rectangle((S * 0.15, S * 0.25, S * 0.85, S * 1.1), radius=int(S * 0.12), fill=(50, 40, 48, 255))
+    img = img.filter(ImageFilter.GaussianBlur(max(2, S // 40)))  # out of focus: it is close to the lens
+    _fg_cache[key] = img
+    return img
+
+
+FOREGROUNDS = ("plant", "lamp", "chair")
 
 
 # ---------------------------------------------------------------- one call per scene (used by both pipelines)
@@ -483,18 +580,27 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
         look = rig.clean_look({}, seed * 7 + k)
         extras.append(rig.Puppet(look, int(h * (0.5 if not vertical else 0.34)), seed * 7 + k,
                                  facing=rnd.choice([-1, 1])))
+    horizon = bg.info.get("horizon")
     bg = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
     bg = apply_mood(bg, scene.get("mood"))
     if scene.get("sign_text"):
         bg = add_sign(bg, scene["sign_text"], seed)
+    if horizon is not None:
+        bg.info["horizon"] = horizon
     samples = None
     if voice_wav:
         data, sr = fx.read_wav(voice_wav)
         samples = data[:, 0]
     punches, shakes = scene_effect_times(words)
+    gag = clean_gag(scene.get("gag")) if members else None
+    gag_at = (shakes[0] if shakes else (punches[0] if punches else length * 0.45)) if gag else None
+    if gag_at is not None:
+        gag_at = min(gag_at, max(0.0, length - 1.0))
+    foreground = rnd.choice(FOREGROUNDS) if (members and rnd.random() < 0.45) else None
     render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
                  punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
-                 prop=prop, effect=effect, extras=extras, first_framing=first_framing)
+                 prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
+                 foreground=foreground)
     return punches, shakes
 
 
