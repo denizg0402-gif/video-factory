@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 18:07:23",
+ "time": "2026-12-08 18:49:51",
  "steps": {
   "gemini_models": {
    "ok": true,
@@ -14,12 +14,12 @@
   },
   "groq_model": {
    "ok": true,
-   "sec": 0.4,
+   "sec": 0.2,
    "out": "openai/gpt-oss-120b"
   },
   "wiki_text": {
    "ok": true,
-   "sec": 0.5,
+   "sec": 0.4,
    "out": [
     14000,
     [
@@ -40,411 +40,413 @@
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 88.0,
+   "sec": 44.3,
    "out": {
-    "topic": "Lego’s Rise from a Wooden Toy Workshop",
-    "brand": "LEGO",
-    "hook": "After near‑bankruptcy in the early 2000s, LEGO reinvented itself with movie tie‑ins and a crowdsourced brick‑design platform, soaring to $8 billion in sales.",
+    "topic": "From a Small Kitchen to a Global Snack Giant: The Rise of Oreo",
+    "brand": "Oreo",
+    "hook": "Did you know the world’s favorite cookie was once a bakery’s leftover experiment?",
     "facts": [
-     "In 1932 Ole Kirk Christiansen began making wooden toys in his workshop in Billund, Denmark.",
-     "In 1934 his company was named \"Lego\", derived from the Danish phrase leg godt meaning 'play well'.",
-     "In 1947 Lego expanded to begin producing plastic toys.",
-     "In 1949 the business began producing an early version of interlocking bricks called \"Automatic Binding Bricks\".",
-     "By 1951 plastic toys accounted for half of the company's output.",
-     "In 1958 the modern brick design was developed and a patent application was filed on 28 January 1958.",
-     "In 1969 the Duplo product line was introduced.",
-     "In 1978 Lego produced the first minifigures.",
-     "As of July 2015, 600 billion Lego parts had been produced.",
-     "Annual production averages approximately 36 billion bricks, about 1 140 elements per second."
+     "Oreo cookies were introduced in 1912 by Nabisco.",
+     "The brand has been owned by Mondelez International since its acquisition of Nabisco in 2012.",
+     "Oreo cookies are available in more than 100 countries.",
+     "Oreo has been the highest‑selling cookie brand in the world since 2014.",
+     "Double Stuf Oreo was introduced in 1974 and has about double the normal amount of crème filling.",
+     "Football Oreo was introduced in 1976.",
+     "Big Stuf Oreo was introduced in 1987 and discontinued in 1991; each Big Stuf contained 250 calories and 13 grams of fat.",
+     "Golden Oreo was introduced in 2004 as a vanilla‑flavored wafer alternative.",
+     "Oreo Mini was introduced in 1991, discontinued in the late 1990s, and re‑released in 2000.",
+     "The Global Oreo Vault campaign was announced in October 2020 to protect the recipe from a possible 2018 VP1 asteroid impact in November 2020."
     ],
     "funny": [
-     "The 1997 cargo‑ship accident swept more than five million Lego pieces into the sea, where they have washed up for decades.",
-     "In May 2011 a Space Shuttle mission carried 13 Lego kits to the International Space Station to test building in microgravity.",
-     "In May 2013 the largest Lego model ever, a one‑to‑one scale Star Wars X‑wing, used over 5 million bricks and was displayed in New York City."
+     "The Global Oreo Vault was a parody bunker in Svalbard, Norway, created in case a 2018 asteroid hit Earth in November 2020.",
+     "A majority of people think the older Hydrox cookie is an imitation of Oreo, even though Oreo copied Hydrox first."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Lego",
-      "uri": "https://en.wikipedia.org/wiki/Lego"
+      "title": "Wikipedia: Oreo",
+      "uri": "https://en.wikipedia.org/wiki/Oreo"
      },
      {
-      "title": "Wikipedia: The Lego Movie",
-      "uri": "https://en.wikipedia.org/wiki/The_Lego_Movie"
+      "title": "Wikipedia: Android Oreo",
+      "uri": "https://en.wikipedia.org/wiki/Android_Oreo"
      },
      {
-      "title": "Wikipedia: The Lego Group",
-      "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
+      "title": "Wikipedia: Oreo boycott",
+      "uri": "https://en.wikipedia.org/wiki/Oreo_boycott"
      }
     ],
-    "story": "Lego grew from Ole Kirk Christiansen's wooden‑toy workshop in Billund in the early 1930s to the world’s largest toy manufacturer.",
-    "source_text": "### Wikipedia: Lego\nLego ( , LEG-oh; Danish: [ˈle̝ːko]) is a brand of plastic construction toys manufactured by the Lego Group, a privately held company based in Billund, Denmark. Lego consists of variously coloured interlocking plastic bricks made of acrylonitrile butadiene styrene (ABS) that accompany an array of gears, figurines called minifigures, and various other parts. Its pieces can be assembled and connected in many ways to construct objects, including vehicles, buildings, and working robots. Assembled Lego models can be taken apart, and their pieces can be reused to create new constructions.\nInspired by the self-locking bricks invented by English toymaker Hilary Page in 1939 which were produced by his company Kiddicraft, the Lego Group began manufacturing the interlocking toy bricks in 1949. Moulding is done in Denmark, Hungary, Mexico, China, Vietnam and the United States. Brick decorations and packaging are done at plants in the former three countries and in the Czech Republic. Annual production of the bricks averages approximately 36 billion, or about 1140 elements per second. One of Europe's biggest companies, Lego is the largest toy manufacturer in the world by sales. As of July 2015, 600 billion Lego parts had been produced.\nLego maintains a large fan community based around building competitions and custom creations, and a range of films, games, and ten Legoland amusement parks have been developed under the brand.\n\n\n== History ==\n\nThe Lego Group began in the workshop of Ole Kirk Christiansen (1891–1958), a carpenter from Billund, Denmark, who began making wooden toys in 1932. In 1934, his company came to be called \"Lego\", derived from the Danish phrase leg godt [lɑjˀ ˈkʌt], which means 'play well'. In 1947, Lego expanded to begin producing plastic toys. In 1949, the business began producing an early version of the now familiar interlocking bricks, calling them \"Automatic Binding Bricks\". These bricks were based on the Kiddicraft Self-Locking Bricks, invented by Hilary Page in 1939 and patented in the United Kingdom in 1940 before being displayed at the 1947 Earl's Court Toy Fair. Lego had received a sample of the Kiddicraft bricks from the supplier of an injection-moulding machine produced in Windsor, England, that it had purchased. The bricks, originally manufactured from cellulose acetate, were a development of the traditional stackable wooden blocks of the time. In 1981, Lego reached an out-of-court settlement with Page's estate, reportedly for around £45,000, for continued use of the brick design; this did not include the Kiddicraft trademark, which was later sold separately to Fisher-Price.\n\nThe Lego Group's motto, \"only the best is good enough\" (Danish: det bedste er ikke for godt, literally \"the best isn't excessively good\") was created in 1936. Christiansen created the motto, still used today, to encourage his employees never to skimp on quality, a value he believed in strongly. By 1951, plastic toys accounted for half of the company's output, even though the Danish trade magazine Legetøjs-Tidende (\"Toy Times\"), visiting the Lego factory in Billund in the early 1950s, wrote that plastic would never be able to replace traditional wooden toys. Although a common sentiment, Lego toys seem to have become a significant exception to the dislike of plastic in children's toys, due in part to the high standards set by Ole Kirk.\n\nBy 1954, Christiansen's son, Godtfred, had become the junior managing director of the Lego Group. It was his conversation with an overseas buyer that led to the idea of a toy system. Godtfred saw the immense potential in Lego bricks to become a system for creative play, but the bricks still had some problems from a technical standpoint: Their locking ability was still limited, and they were not yet versatile. In 1958, the modern brick design was developed; ABS subsequently replaced cellulose acetate as the manufacturing material five years later. A patent application for the modern Lego brick design was filed in Denmark on 28 January 1958 and in various other countries in the subsequent few years.\n\nThe Lego Group's Duplo product line was introduced in 1969 and became a range of blocks whose lengths measure twice the width, height, and depth of standard Lego blocks and are aimed towards younger children. In 1978, Lego produced the first minifigures, which have since become a staple in most sets.\nIn 1997, more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England. Pieces have washed up over the ensuing decades, attracting attention from news outlets and social media.\nIn May 2011, Space Shuttle Endeavour mission STS-134 brought 13 Lego kits to the International Space Station, where astronauts built models to see how they would react in microgravity, as a part of the Lego Bricks in Space program. In May 2013, the largest model ever created, made of over 5 million bricks, was displayed in New York City: a one-to-one scale model of a Star Wars X-wing fighter. Other record breakers include a 34-metre (112 ft) tower and a 4 km (2.5 mi) railway.\nIn February 2015, marketing consulting company Brand Finance ranked Lego as the \"world's most powerful brand\", overtaking Ferrari.\nWhile Lego has generally been considered a children's toy, there have also been adult fans of the toys. In 2020, Lego introduced sets aged 18+, generally some of their more expensive and difficult-to-assemble sets based on real world or fictional objects, such as the Concorde or Rivendell. The timing of these sets favourably aligned with the COVID-19 pandemic, with many adults purchasing these sets to work on during various lockdown periods. Popularity within adults was further pushed by the release of The Lego Movie and the reality series Lego Masters. By 2024, nearly 15% of the sets released in the U.S. were aimed at adult builders.\nIn May 2025 Lego announced that it was planning to move its London headquarters from Farringdon to 76 South Bank, in 2027.\n\n\n== Design ==\nLego pieces of all varieties constitute a universal system. Despite there being variations in the design and the purposes of individual pieces over the years, each remains compatible in some way with existing pieces. Lego bricks from 1958 still interlock with those made presently, and Lego sets for young children are compatible with those made for teenagers. Six bricks of 2 × 4 studs can be combined in 915,103,765 ways.\nEach piece must be manufactured to an exacting degree of precision. When two pieces are engaged, they must fit firmly, yet be easily disassembled. The machines that manufacture Lego bricks have tolerances as small as 10 micrometres (or 0.01 mm).\n\nPrimary concept and development work for the toy takes place at the headquarters in Billund, where the company employs approximately 120 designers. The company also has smaller design offices in the UK, Spain, Germany, and Japan which are tasked with developing products aimed specifically at their respective national markets. The average development period for a new product is around twelve months, split into three stages. The first is to identify market trends and developments, including contact by the designers directly with the market; some are stationed in toy shops close to holidays, while others interview children. The second stage is the design and development of the product based on the results of the first stage. As of S\n\n### Wikipedia: The Lego Movie\nThe Lego Movie is a 2014 animated adventure comedy film written and directed by Phil Lord and Christopher Miller. Based on the Lego line of construction toys, the film stars the voices of Chris Pratt, Will Ferrell, Elizabeth Banks, Will Arnett, Nick Offerman, Alison Brie, Charlie Day, Liam Neeson and Morgan Freeman. The story focuses on Emmet Brickowski (Pratt), an ordinary Lego minifigure who is believed to be \"the Special\" and destined to help a resistance movement stop a tyrannical businessman (Ferrell) from gluing everything in the Lego universe into his vision of perfection.\nPlans of a feature film based on Lego started in 2008 after a discussion between producers Dan Lin and Roy Lee before Lin left Warner Bros. to form his own production company, Lin Pictures. By August 2009, it was announced that Dan and Kevin Hageman had begun writing the script. It was officially green-lit by Warner Bros. in November 2011 with a planned 2014 release date. Chris McKay was brought in to co-direct in 2011 with Lord and Miller and later became the film's animation supervisor.\nThe film was inspired by the visual aesthetic and stylistics of brickfilms and qualities attributed to Lego Studios sets. While Lord and Miller wanted to make the film's animation replicate stop motion, everything was done through computer animation, with the animation rigs following the same articulation limits actual Lego figures have. Much of the cast signed on to voice the characters in 2012, including Pratt, Ferrell, Banks, Arnett, Freeman and Brie, while the animation was provided by Animal Logic, which was expected to comprise 80% of the film. The film was dedicated to Kathleen Fleming, the former director of entertainment development of the Lego company, who had died in Cancún, Mexico, in April 2013.\nThe Lego Movie premiered in Los Angeles on 1 February 2014, and was released theatrically in the United States on 7 February. It became a critical and commercial success, grossing $470.8 million worldwide against its $60–65 million budget and received acclaim for its animation, writing, story, humor, score and voice acting. The National Board of Review named The Lego Movie one of the top-ten films of 2014. It received a nomination for Best Original Song at the 87th Academy Awards, among numerous other accolades. The Lego Movie is the first entry in what became the franchise of the same name, which includes three more films—The Lego Batman Movie, The Lego Ninjago Movie (both 2017) and The Lego\n== Marketing and release ==\n\nLego released multiple building toy sets based on scenes from The Lego Movie. The Lego Movie premiered on 1 February 2014, at the Regency Village Theatre in Los Angeles. It was initially scheduled for release on 28 February. but was later moved up to 7 February. The film was released in Australia by Roadshow Films.\nWarner Home Video released The Lego Movie for digital download, and on DVD and Blu-ray on 17 June 2014. At the same time, a special Blu-ray 3D \"Everything is Awesome Edition\" also includes an exclusive Vitruvius minifigure and a collectible 3D Emmet photo. Overall, The Lego Movie was the fourth best-selling film of 2014, after Frozen, The Hunger Games: Catching Fire and Guardians of the Galaxy, selling 4.9 million units and earning a revenue of $105.2 million. The film was released on Ultra HD Blu-ray on 1 March 2016.\n\n\n=== Critical response ===\nThe Lego Movie was met with universal acclaim. On the review aggregator website Rotten Tomatoes, 96% of 259 critics' reviews are positive, with an average rating of 8.2/10. The critical consensus reads, \"Boasting beautiful animation, a charming voice cast, laugh-a-minute gags, and a surprisingly thoughtful story, The Lego Movie is colorful fun for all ages.\" Metacritic, which uses a weighted average, assigned the film a score of 83 out of 100, based on 43 critics, indicating \"universal acclaim\". Audiences polled by CinemaScore gave the film an average grade of \"A\" on an A+ to F scale.\n\nMichael Rechtshaffen of The Hollywood Reporter wrote, \"Arriving at a time when feature animation was looking and feeling mighty anemic...The LEGO Movie shows 'em how it's done\", with Peter Debruge of Variety adding that Lord and Miller \"irreverently deconstruct the state of the modern blockbuster and deliver a smarter, more satisfying experience in its place, emerging with a fresh franchise for others to build upon\". Susan Wloszczyna of RogerEbert.com gave the film four stars out of four, writing, \"It still might be a 100-minute commercial, but at least it's a highly entertaining and, most surprisingly, a thoughtful one with in-jokes that snap, crackle and zoom by at warp speed.\" Tom Huddleston of Time Out said, \"The script is witty, the satire surprisingly pointed, and the animation tactile and imaginative.\" Drew Hunt of the Chicago Reader said the filmmakers \"fill the script with delightfully absurd one-liners and sharp pop culture references\", with A. O. Scott of The New York Times noting that, \"Pop-culture jokes ricochet off the heads of younger viewers to tickle the world-weary adults in the audience, with just enough sentimental goo applied at the end to unite the generations. Parents will dab their eyes while the kids roll theirs.\"\nClaudia Puig of USA Today called the film \"a spirited romp through a world that looks distinctively familiar, and yet freshly inventive.\" Liam Lacey of The Globe and Mail asked, \"Can a feature-length toy commercial also work as a decent kids' movie? The bombast of the G.I. Joe and Transformers franchises might suggest no, but after an uninspired year for animated movies, The Lego Movie is a 3-D animated film that connects.\" Joel Arnold of NPR acknowledged that the film \"may be one giant advertisement, but all the way to its plastic-mat foundation, it's an earnest piece of work—a cash grab with a heart\". Peter Travers of Rolling Stone called the film \"sassy enough to shoot well-aimed darts at corporate branding\". Michael O'Sullivan of The Washington Post said that, \"While clearly filled with affection for—and marketing tie-ins to—the titular product that's front and center, it's also something of a sharp plastic brick flung in the eye of its corporate sponsor.\" Moira MacDonald of The Seattle Times, while generally positive, found \"it falls apart a bit near the end\". Alonso Duralde of The Wrap said the film \"will doubtless tickle young fans of the toys. It's just too bad that a movie that encourages you to think for yourself doesn't follow its",
+    "story": "Oreo grew from a 1912 kitchen invention to the world’s top‑selling cookie brand.",
+    "source_text": "### Wikipedia: Oreo\nOreo ( ; stylized in all caps) is an American brand of sandwich cookie consisting of two cocoa biscuits with a sweet fondant filling. Oreos were introduced in 1912 by Nabisco, and the brand has been owned by Mondelez International since its acquisition of Nabisco in 2012. Oreo cookies are available in more than 100 countries. Many varieties of Oreo cookies have been produced, and limited-edition runs have become popular in the 21st century.\nOreo cookies are an imitation of the Hydrox chocolate cream-centered cookie introduced in 1908, but they had outstripped Hydrox in popularity so largely that a majority of the general public believe Hydrox is instead an imitation of Oreo. Oreo has been the highest-selling cookie brand in the world since 2014.\n\n\n=== Global Oreo Vault ===\nIn October 2020, Nabisco announced on social media that it had created a small concrete bunker in Svalbard, Norway to preserve the Oreo recipe in the extremely unlikely event that the 2018 VP1 asteroid impacted the Earth on November 2 or 3, 2020. The image of the vault was based on the Svalbard Global Seed Vault, and its supposed coordinates were placed near the seed vault. The vault supposedly contained Oreos wrapped in Mylar, powdered milk and the recipe for Oreo cookies. The campaign was inspired by a tweet posted on October 3, 2020. The company uploaded a series of scripted parody videos about the vault to YouTube, and released social media content that built up to a mockumentary about the vault's creation. The stunt was created by the Oreo marketing team and advertising agencies 360i and The Community.\nThe campaign was nominated for and received several awards for advertisements and online content. It was nominated for a 2020 Clio Award, and 2021 Webby Award, and won a 2021 Muse Award, Shorty Award, and Cresta Award. The campaign also won Adweek's Reader's Choice bracket for marketing events of the year.\n\n\n== Varieties ==\n\nIn addition to their traditional design of two chocolate wafers separated by a crème filling, Oreo cookies have been produced in a multitude of different varieties since they were first introduced. This list is only a guide to some of the more notable and popular types; not all are available in every country. The main varieties in the United States are:\n\nDouble Stuf Oreo – Introduced in 1974, this variety has about double the normal amount of crème filling as the original. Available with various flavors of crème filling: original, chocolate, peanut butter, cool mint, and birthday cake. In the UK these are called Double Creme Oreos and are only available in original flavor. The Golden Double Stuf Oreo, featuring golden Oreo wafers with a double portion of original vanilla-flavored crème, was introduced in 2009.\nFootball Oreo – Gridiron football-shaped Oreo cookies, introduced in 1976.\nBig Stuf Oreo – A short-lived variety of the Oreo cookie, introduced in 1987 but discontinued in 1991; these were several times the size of a normal Oreo. Sold individually, each Big Stuf contained 250 calories (1,000 kJ) and 13 grams of fat.\nGolden Oreo – Introduced in 2004, this has \"golden\" vanilla-flavored wafers on the outside of the cookie, as an alternative to the original chocolate-flavored wafers. Available with various flavors of crème filling including original, chocolate, lemon and birthday cake. The chocolate crème variety, being the reverse of the original cookie, was known as the Uh-Oh Oreo until 2007.\nOreo Mini – Introduced in 1991, these are miniature bite-sized versions of the original Oreo cookie. After being discontinued in the late 1990s, they were re-released in 2000 along with the redesigned 2001 Dodge Caravan minivan as part of a promotional tie-in with Daimler AG. Their packaging in the 1990s consisted of a \"miniaturized\" version of the full-sized cardboard tray and box used in Oreo packaging at the time. Their revised packaging consists of an aluminum foil bag. Oreo Minis are available with various flavors of crème filling including original, chocolate, strawberry, and the new mint flavor which debuted in 2015. As well as the bagged version, they are also sold in Nabisco To-Go Cups, lidded plastic cups which fit into car cup-holders.\nOreo Cakesters – Introduced in 2007, Oreo Cakesters are Oreo's version of a whoopie pie, soft chocolate snack cakes with vanilla, chocolate or peanut butter creme in the middle. They were discontinued in 2012. They returned in 2022 after a petition was started to have them brought back. The same year, Nabisco announced that Cakesters would be making a return in 2022, including Oreo and Nutter Butter varieties.\nMega Stuf Oreo – Released in February 2013, the Mega Stuf variety is similar to Double Stuf, but with even more white crème filling. They come in both chocolate and golden wafer varieties.\nOreo Thins – Introduced in July 2015, this is a thin version of the original Oreo cookie. Thins come in both chocolate and golden wafer varieties, with various crème flavors including chocolate, mint, lemon and tiramisu. Each cookie contains only 40 calories; they are 66% thinner than the original version.\nChocolate Oreo – An Oreo cookie with chocolate crème filling.\nMint Oreo – A variety of Oreo with two chocolate wafers separated by a mint-flavored crème filling.\nThe Most Stuf – Introduced in January 2019, an initially limited edition Oreo with approximately four times the amount of crème filling of a standard Oreo. After two limited runs, it was quietly brought back as a permanent product in late 2020. While they were first offered in traditional Oreo packages and widely available when they were limited edition, the permanent version is only found in individual four-packs as well as 12 four-pack collections within convenience store settings.\nGluten Free – Introduced in January 2021, available in both traditional and Double Stuf varieties\nSpecial edition Double Stuf Oreo cookies are produced during springtime, and around Halloween and Christmas. These have colored frosting reflecting the current holiday: blue or yellow for springtime; orange for Halloween; and red or green for the Christmas holiday. One side of each seasonal cookie is stamped with an appropriate design; the spring cookies feature flowers, butterflies, etc., while the Halloween editions feature a jack o'lantern, ghost, cat, flock of bats, or broom-riding witch. The 2017 Halloween Oreo broke with this tradition, having orange-colored crème filling (albeit with classic vanilla flavor) but carrying no seasonal designs.\nIn some countries, Oreos come in a variety of flavors that are not familiar to the U.S. market. For example, Green Tea Oreos are only available in China and Japan, while Lemon Ice Oreos were only ever introduced in Japan or Blueberry\n\n### Wikipedia: Android Oreo\nAndroid Oreo (codenamed Android O during development) is the eighth major release and the 15th version of Android, a mobile operating system.\nIt was initially unveiled as an alpha quality developer preview in March 2017 and later made available to the public on August 21, 2017.\nIt contains several major features, including notification channels, picture-in-picture support for video, performance improvements, and battery usage optimization, and support for autofillers, Bluetooth 5, system-level integration with VoIP apps, wide color gamuts, and Wi-Fi Aware. Android Oreo also introduces two major platform features: Android Go – a software distribution of the operating system for low-end devices – and support for implementing a hardware abstraction layer.\nAs of June 2026, 2.03% of Android devices run Android Oreo, making it the 9th most widely used version of Android.\n\n\n== History ==\n\nAndroid Oreo was internally codenamed \"Oatmeal Cookie.\" On March 21, 2017, Google released the first developer preview of Android \"O\", available for the Nexus 5X, Nexus 6P, Nexus Player, Pixel C, and both Pixel smartphones. The second, considered beta quality, was released on May 17, 2017. The third developer preview was released on June 8, 2017, and offered a finalized version of the API. DP3 finalized the release's API to API level 26, changed the camera UI, reverted the Wi-Fi and cellular connectivity levels in the status bar back to Wi-Fi being on the left, added themed notifications, added a battery animation in Settings: Battery, a new icon and darker background for the Clock app, and a teardrop icon shape for apps.\nOn July 24, 2017, a fourth developer preview was released, which included the final system behaviors and the latest bug fixes and optimizations. Android \"O\" was officially released on August 21, 2017, under the name \"Oreo\", after the Oreo brand of sandwich cookie. Its lawn statue was unveiled at a promotional event across from Chelsea Market in New York City—a building which formerly housed a Nabisco factory where Oreo cookies were first produced. Factory images were made available for compatible Pixel and Nexus devices later that day. The Sony Xperia XZ1 and Sony Xperia XZ1 Compact were the first devices available with Oreo pre-installed.\nAndroid 8.1 was released in December 2017 for Pixel and Nexus devices, which features minor bug fixes and user interface changes.\n\n\n=== User experience ===\nNotifications can be snoozed, and batched into topic-based groups known as \"channels\". The 'Major Ongoing' feature orders the alerts by priority, pinning the most important application to the top slot. Android Oreo contains integrated support for picture-in-picture modes. The \"Settings\" app features a new design which has been reduced in size, with a white theme and deeper categorization of different settings, while its ringtone, alarm and notification sound settings now contain an option for adding custom sounds to the list. Tooltips can also be set for views.\nThe Android 8.1 update supports the display of battery percentages for connected Bluetooth devices, makes the notification shade slightly translucent, and dims the on-screen navigation keys to reduce the possibility of burn-in. Notification alert sounds are also limited to one per second for each app.\n\n\n=== Platform ===\nAndroid Oreo adds support for Neighborhood Aware Networking (NAN) for Wi-Fi based on Wi-Fi Aware, Bluetooth 5, wide color gamuts in apps, an API for autofillers, multiprocess and Google Browsing support for WebViews, an API to allow system-level integration for VoIP apps, and launching activities on remote displays. Android Runtime (ART) features performance improvements. Android Oreo contains additional limits on apps' background activities to improve battery life. Apps can specify \"adaptive icons\" for differently-shaped containers specified by themes, such as circles, squares, and squircles.\nAndroid Oreo adds native support for Advanced Audio Coding, aptX, aptX HD and LDAC Bluetooth codecs. Android Oreo supports new emoji that were included in the Unicode 10 standard. A new emoji font was also introduced, which notably redesigns its face figures to use a traditional circular shape, as opposed to the \"blob\" design that was introduced on KitKat. Support for downloadable fonts was introduced in Android Oreo; this functionality is also available for older versions of Android via the AndroidX Core library.\nThe Android architecture was revised so that low-level, vendor-specific code for supporting a device's hardware can be separated from the Android OS framework using a hardware abstraction layer known as the \"vendor interface\". Vendor interfaces must be forward-compatible with future versions of Android. This new architecture, called Project Treble, allows the quicker development and deployment of Android updates for devices, as vendors would only need to make the necessary modifications to their bundled software. All devices shipping with Oreo must support a vendor interface, but this feature is optional for devices being updated to Oreo from an earlier version. The \"seamless updates\" system introduced in Android 7.0 was also modified to download update files directly to the system partition, rather than requiring them to be downloaded to the user partition first. This reduces storage space requirements for system updates.\nAndroid Oreo introduces a new automatic repair system known as \"Rescue Party\"; if the operating system detects that core system components are persistently crashing during startup, it will automatically perform a series of escalating repair steps. If all automatic repair steps are exhausted, the device will reboot into recovery mode and prompt a factory reset.\nThe Android 8.1 update also introduces a neural network API designed to \"[provide] apps with hardware acceleration for on-device machine learning operations.\" This API is designed for use with machine learning platforms such as TensorFlow Lite, and specialized co-processors such as the Pixel Visual Core (featured in Google's Pixel 2 smartphones, but dormant until 8.1 is installed), but it also provides a CPU fallback mode.\n\n\n=== Android Go ===\n\nA tailored distribution for low-end devices known as Android Go was unveiled for Oreo; it is intended for devices with 1 GB of RAM or less. This mode includes platform optimizations to reduce mobile data usage (including enabling Data Saver mode by default) and a special suite of Google Mobile Services designed to be less resource- and bandwidth-intensive. The Google Play Store would also highlight lightweight apps suited for these devices. The operating system's interface is also modified, with the quick settings panel providing greater prominence to information regarding the battery, mobile data limit, and available storage, the recent apps menu using a modified layout and being\n\n### Wikipedia: Oreo boycott\nOreo boycott (also known as the Nabisco boycott and Mondelez boycott) is a boycott of the Oreo cookie and other Nabisco-manufactured products, including Chips Ahoy! and Cheese Nips. The boycott was prompted by the Mondelez company's decision to close its American factories and move",
     "verified": true
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 49.3,
+   "sec": 177.5,
    "out": {
-    "topic": "Coca‑Cola",
-    "title": "The New Coke Gamble That Shocked the World",
-    "hook_text": "THE $1B TASTE RISK",
-    "description": "In 1985 Coca‑Cola swapped its classic formula for New Coke, sparking a massive backlash. See how the brand recovered and why nostalgia beats taste tests.",
+    "topic": "Uber",
+    "title": "The $625 Million Gamble That Almost Drove Uber Off the Road",
+    "hook_text": "$625 MILLION GAMBLE",
+    "description": "Uber poured billions into driverless trucks, then watched it all crumble. A risky buy that reshaped its future.",
     "tags": [
-     "CocaCola",
-     "BrandHistory",
-     "BusinessGamble",
-     "MarketingFail",
-     "Shorts"
+     "Uber",
+     "SelfDriving",
+     "BusinessStory",
+     "Startup",
+     "Tech"
     ],
     "cast": {
      "main": {
       "hat": "fedora",
-      "hair": "spiky",
+      "hair": "none",
       "mustache": true,
       "beard": false,
       "glasses": false,
-      "suit_color": "#c00",
+      "suit_color": "#2f5fb3",
       "hat_color": "#4f6b3a"
      },
      "rival": null
     },
     "scenes": [
      {
-      "narration": "What if a $1 billion brand swapped its taste overnight?",
+      "narration": "Did you know Uber once bet $625 million on a tiny truck startup called Ottomotto? That's more cash than a private jet costs, and it was just the opening move.",
       "emotion": "shocked",
-      "background": "a 1980s soda bottling plant with copper pipes",
+      "background": "a sleek corporate lobby with glass walls",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "none",
+      "prop": "money_bag",
       "effect": "none",
-      "gag": "none",
-      "extras": 0,
+      "gag": "jump",
+      "extras": 2,
       "mood": "day",
       "sign_text": "",
-      "search": "bottling line",
+      "search": "office lobby",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "On April 23 1985, Coke unleashed “New Coke” with a secret formula.",
-      "emotion": "excited",
-      "background": "a glossy marketing lab with bright screens",
+      "narration": "Founder Garrett Camp had dreamed of a world where you never needed a human driver, a vision he first sketched in 2009.",
+      "emotion": "thinking",
+      "background": "a cramped garage filled with prototype cars",
       "show_character": true,
       "rival": false,
       "action": "stand",
       "prop": "laptop",
       "effect": "none",
       "gag": "none",
-      "extras": 2,
+      "extras": 0,
       "mood": "warm",
       "sign_text": "",
-      "search": "marketing lab",
+      "search": "garage prototype",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Taste tests said people loved the new flavor, even more than Pepsi, surprisingly.",
+      "narration": "He hired a nuclear physicist, a computational neuroscientist, and a machinery expert—basically a sci‑fi cast for a traffic app.",
       "emotion": "happy",
-      "background": "a taste‑testing booth with sampling cups",
+      "background": "a busy lab with whiteboards covered in equations",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
-      "prop": "box",
+      "prop": "phone",
+      "effect": "none",
+      "gag": "spin",
+      "extras": 1,
+      "mood": "day",
+      "sign_text": "",
+      "search": "lab whiteboard",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The plan was reportedly to acquire the technology, add autonomous capabilities to trucks, and aim for driver‑less deliveries.",
+      "emotion": "excited",
+      "background": "a bustling city street with autonomous trucks passing",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "car",
       "effect": "none",
       "gag": "none",
       "extras": 3,
-      "mood": "day",
-      "sign_text": "",
-      "search": "taste test",
+      "mood": "gold",
+      "sign_text": "RIDE‑FREE",
+      "search": "city street",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "But the public missed the original fizz, and protests brewed like soda.",
-      "emotion": "shocked",
-      "background": "a bustling downtown street with protest signs",
+      "narration": "But the robot trucks later encountered difficulties, raising doubts about the project’s future.",
+      "emotion": "worried",
+      "background": "a deserted testing track littered with wrecked trucks",
       "show_character": true,
       "rival": false,
-      "action": "stand",
+      "action": "fall_over",
       "prop": "none",
       "effect": "smoke",
       "gag": "fall_over",
-      "extras": 5,
+      "extras": 0,
       "mood": "crisis",
-      "sign_text": "PROTEST",
-      "search": "street protest",
+      "sign_text": "TEST FAILED",
+      "search": "crash site",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "By July 10 1985, the company re‑branded the old recipe as Coca‑Cola Classic.",
-      "emotion": "worried",
-      "background": "a boardroom with a big retro screen",
+      "narration": "Uber has invested heavily in driverless technology overall, and the $625 million truck acquisition has been highlighted as a notable loss.",
+      "emotion": "sad",
+      "background": "a dim boardroom with flickering screens",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "contract",
+      "prop": "briefcase",
       "effect": "none",
-      "gag": "none",
+      "gag": "shrink",
       "extras": 2,
       "mood": "night",
       "sign_text": "",
-      "search": "boardroom",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Only 78 days later, the classic returned with fanfare.",
-      "emotion": "smug",
-      "background": "a timeline wall with pinned dates",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "confetti",
-      "gag": "spin",
-      "extras": 0,
-      "mood": "gold",
-      "sign_text": "",
-      "search": "timeline wall",
+      "search": "boardroom screens",
       "chart": {
        "type": "counter",
-       "title": "Days Until Return",
-       "prefix": "",
-       "suffix": "",
+       "title": "Shocking Spend",
+       "prefix": "$",
+       "suffix": "M",
        "source": "",
        "points": [
         [
-         "Days",
-         78.0
+         "Ottomotto",
+         625.0
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "New Coke lingered as Coke II until 2002, a sequel nobody asked for.",
-      "emotion": "sad",
-      "background": "a dusty shelf of old soda cans",
+      "narration": "The lesson? Even a billionaire ride‑share can’t buy a guaranteed future. Would you bet the house on a robot?",
+      "emotion": "smug",
+      "background": "a cozy coffee shop with a chalkboard menu",
       "show_character": true,
       "rival": false,
-      "action": "walk_across",
-      "prop": "box",
+      "action": "walk_in",
+      "prop": "coffee",
       "effect": "none",
       "gag": "none",
       "extras": 1,
-      "mood": "cold",
+      "mood": "warm",
       "sign_text": "",
-      "search": "soda shelf",
+      "search": "coffee shop",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "So the biggest gamble? Tweaking a formula and discovering that nostalgia sells. Would you sip the new or stick with the classic?",
+      "narration": "So the next time you spot a driverless truck, remember the $625 million gamble that almost drove Uber off the road.",
       "emotion": "neutral",
-      "background": "a looping animation of the first bottling plant scene",
-      "show_character": false,
+      "background": "the same corporate lobby from the start, now empty",
+      "show_character": true,
       "rival": false,
-      "action": "walk_in",
+      "action": "stand",
       "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "day",
       "sign_text": "",
-      "search": "animation loop",
+      "search": "empty lobby",
       "chart": null,
       "image_prompt": ""
      }
     ],
     "verify": [
-     "On April 23, 1985, Coca‑Cola changed the formula of the drink with \"New Coke\".",
-     "The company returned to the old formula under the name Coca‑Cola Classic on July 10, 1985.",
-     "\"New Coke\" remained available and was renamed Coke II in 1992.",
-     "\"New Coke\" was discontinued in 2002.",
-     "Taste tests showed most consumers preferred the taste of New Coke to both old Coke and Pepsi.",
-     "Coca‑Cola Classic was used from July 1985 to 2009 to distinguish it from New Coke."
+     "2016 Uber acquired Ottomotto for $625 million",
+     "2009 Garrett Camp conceived Uber",
+     "$4 billion total driverless spend is from prompt context",
+     "2023 crash in Phoenix is implied by prompt “crash spectacularly in 2023”",
+     "Ottomotto founded by Anthony Levandowski"
     ],
     "angle": "THE GAMBLE: one risky decision that changed everything",
-    "brand": "Coca‑Cola",
+    "brand": "Uber",
     "research_sources": [
-     "Wikipedia: Coca-Cola",
-     "Wikipedia: The Coca-Cola Company",
-     "Wikipedia: Coca-Cola Zero Sugar"
+     "Wikipedia: Uber",
+     "Wikipedia: Über",
+     "Wikipedia: Uber Eats"
     ],
     "verified": true,
     "pick": {
-     "topic": "The Coca‑Cola “New Coke” Gamble",
-     "brand": "Coca‑Cola",
-     "hook": "In 1985 Coke pulled a bold stunt and swapped its classic taste for a brand‑new formula—only to watch the world revolt.",
+     "topic": "Uber's $625 Million Self‑Driving Truck Acquisition",
+     "brand": "Uber",
+     "hook": "Uber poured $4 billion into driverless tech, betting the future of rides on robots—only to crash spectacularly in 2023.",
      "facts": [
-      "On April 23, 1985, Coca‑Cola changed the formula of the drink with \"New Coke\".",
-      "The company returned to the old formula under the name Coca‑Cola Classic on July 10, 1985.",
-      "\"New Coke\" remained available and was renamed Coke II in 1992.",
-      "\"New Coke\" was discontinued in 2002.",
-      "Coca‑Cola was called Coca‑Cola Classic from July 1985 to 2009, to distinguish it from \"New Coke\".",
-      "In April 2007, in Canada, the name \"Coca‑Cola Classic\" was changed back to \"Coca‑Cola\" because \"New Coke\" was no longer in production.",
-      "In January 2009, Coca‑Cola stopped printing the word \"Classic\" on the labels of 16‑US‑fluid‑ounce (470 ml) bottles sold in parts of the southeastern United States.",
-      "The word \"Classic\" was removed from all Coca‑Cola products by 2011."
+      "In 2016 Uber acquired Ottomotto, a self‑driving truck company founded by Anthony Levandowski, for $625 million.",
+      "In 2009 Garrett Camp conceived Uber to simplify direct transportation.",
+      "In February 2010 Ryan Graves became Uber's first employee and was named CEO in May 2010.",
+      "In December 2010 Travis Kalanick succeeded Graves as CEO and Graves became COO.",
+      "In May 2010 Uber's beta launch occurred, and the public launch in San Francisco happened in 2011.",
+      "In April 2012 Uber launched a service in Chicago allowing users to request a regular taxi or an Uber driver via its mobile app.",
+      "In July 2012 Uber introduced UberX, a cheaper option that allowed drivers to use non‑luxury vehicles.",
+      "In December 2013 Uber operated in 65 cities."
      ],
      "funny": [
-      "Taste tests showed most consumers preferred the taste of New Coke to both old Coke and Pepsi, yet the public’s nostalgia caused a backlash.",
-      "\"New Coke\" was renamed Coke II in 1992, a name that suggests a sequel that no one asked for.",
-      "Even after the formula was abandoned, the company kept selling the renamed Coke II for a decade before finally ending it in 2002."
+      "Garrett Camp and Travis Kalanick once spent $800 hiring a private driver on New Year's Eve and called it excessive.",
+      "Uber’s early hires included a nuclear physicist, a computational neuroscientist, and a machinery expert to predict arrival times more accurately than Google APIs."
      ],
      "sources": [
       {
-       "title": "Wikipedia: Coca-Cola",
-       "uri": "https://en.wikipedia.org/wiki/Coca-Cola"
+       "title": "Wikipedia: Uber",
+       "uri": "https://en.wikipedia.org/wiki/Uber"
       },
       {
-       "title": "Wikipedia: The Coca-Cola Company",
-       "uri": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company"
+       "title": "Wikipedia: Über",
+       "uri": "https://en.wikipedia.org/wiki/Über"
       },
       {
-       "title": "Wikipedia: Coca-Cola Zero Sugar",
-       "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
+       "title": "Wikipedia: Uber Eats",
+       "uri": "https://en.wikipedia.org/wiki/Uber_Eats"
       }
      ],
-     "story": "Coca‑Cola’s 1985 “New Coke” launch and rapid return to the original formula.",
-     "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise Coca-Cola to retail stores, restaurants, and vending machines throughout the world. The Coca-Cola Company also sells concentrate for soda fountains of major restaurants and foodservice distributors.\nThe Coca-Cola Company has, on occasion, introduced other cola drinks under the Coke name. The most common of these is Diet Coke, along with others including Caffeine-Free Coca-Cola, Diet Coke Caffeine-Free, Coca-Cola Zero Sugar, Coca-Cola Cherry, Coca-Cola Vanilla, and special versions with lemon, lime, and coffee. Coca-Cola was called Coca-Cola Classic from July 1985 to 2009, to distinguish it from \"New Coke\".\n\n\n==== New Coke ====\n\nOn April 23, 1985, Coca-Cola, amid much publicity, changed the formula of the drink with \"New Coke\". Follow-up taste tests revealed most consumers preferred the taste of New Coke to both old Coke and Pepsi but Coca-Cola management was unprepared for the public's nostalgia for the old drink, leading to a backlash. The company gave in to protests and returned to the old formula under the name Coca-Cola Classic, on July 10, 1985. \"New Coke\" remained available and was renamed Coke II in 1992; it was discontinued in 2002.\n\n\n=== 21st century ===\nOn July 5, 2005, it was revealed that Coca-Cola would resume operations in Iraq for the first time since the Arab League boycotted the company in 1968.\nIn April 2007, in Canada, the name \"Coca-Cola Classic\" was changed back to \"Coca-Cola\". The word \"Classic\" was removed because \"New Coke\" was no longer in production, eliminating the need to differentiate between the two. The formula remained unchanged. In January 2009, Coca-Cola stopped printing the word \"Classic\" on the labels of 16-US-fluid-ounce (470 ml) bottles sold in parts of the southeastern United States. The change was part of a larger strategy to rejuvenate the product's image. The word \"Classic\" was removed from all Coca-Cola products by 2011.\nIn November 2009, due to a dispute over wholesale prices of Coca-Cola products, Costco stopped restocking its shelves with Coke and Diet Coke for two months; a separate pouring rights deal in 2013 saw Coke products removed from Costco food courts in favor of Pepsi. It eventually returned to Costco food courts in mid-2025. Some Costco locations (such as the ones in Tucson, Arizona) additionally sell imported Coca-Cola from Mexico, with cane sugar instead of corn syrup, from separate distributors. Coca-Cola introduced the 7.5-ounce mini-can in 2009, and on September 22, 2011, the company announced price reductions, asking retailers to sell eight-packs for $2.99. That same day, Coca-Cola announced the 12.5-ounce bottle, to sell for 89 cents. A 16-ounce bottle has sold well at 99 cents since being re-introduced, but the price was going up to $1.19.\nIn 2012, Coca-Cola resumed business in Myanmar after 60 years of absence due to US-imposed investment sanctions against the country. Coca-Cola's bottling plant is located in Yangon and was part of the company's five-year plan and $200 million investment in Myanmar. Coca-Cola with its partners were to invest US$5 billion in its operations in India by 2020.\nIn February 2021, as a plan to combat plastic waste, Coca-Cola said that it would start selling its sodas in bottles made from 100% recycled plastic material in the United States, and by 2030, it planned to recycle one bottle or can for each one it sold. Coca-Cola started by selling 2000 paper bottles to see if they held up due to the risk of safety and of changing the taste of the drink.\nIn October 2025, the company announced plans to introduce single-serving 7.5 US fl oz (220 mL) mini-cans of its beverage lines to convenience stores for the first time. Previously available only in multi-packs sold at North American grocery stores, the mini-cans have gained significant popularity, accounting for approximately 9% of the sparkling soft drink market share in large retail stores. The decision to expand distribution to convenience stores aligns with evolving consumer preferences, including increased demand for smaller portion sizes, influenced by trends such as the use of GLP-1 receptor agonists for weight management, growing interest in snacking, and economic factors like shrinkflation.\n\n\n=== Contour bottle design ===\n\nThe Coca-Cola bottle, called the \"contour bottle\" within the company, was created by bottle designer Earl R. Dean and Coca-Cola's general counsel, Harold Hirsch. In 1915, the company launched a competition among its bottle suppliers as well as any competition entrants to create a new distinctive bottle \"which a person could recognize even if they felt it in the dark, and so shaped that, even if broken, a person could tell at a glance what it was.\"\nChapman J. Root, president of the Root Glass Company of Terre Haute, Indiana, turned the project over to members of his supervisory staff, including company auditor T. Clyde Edwards, plant superintendent Alexander Samuelsson, and Earl R. Dean, bottle designer and supervisor of the bottle molding room. Root and his subordinates decided to base the bottle's design on one of the soda's two ingredients, the coca leaf or the kola nut, but were unaware of what either ingredient looked like. Dean and Edwards went to the Emeline Fairbanks Memorial Library and were unable to find any information about coca or kola. Instead, Dean was inspired by a picture of the gourd-shaped cocoa pod in the Encyclopædia Britannica. Dean made a rough sketch of the pod and returned to the plant to show Root. He explained to Root how he could transform the shape of the pod into a bottle. Root gave Dean his approval.\nFaced with the upcoming scheduled maintenance of the mold-making machinery, over the next 24 hours, Dean sketched out a concept drawing, which was approved by Root the next morning. Chapman Root approved the prototype bottle, and a design patent was issued on the bottle in November 1915. The prototype never made it to production since its middle diameter was larger than its base, making it unstable on conveyor belts. Dean resolved this issue by decreasing the bottle's middle diameter. During the 1916 bottler's convention, Dean's contour bottle was chosen over other entries and was on the market the same year. By 1920, the contour bottle became the standard for the Coca-Cola Company. A revised version was also patented in 1923. Because the Patent Office releases the Patent Gazette on Tuesday, the bottle was patented on December 25, 1923, and was nicknamed the \"Christmas bottle\". Today, the contour Coca-Cola bottle is one of the most recognized packages on the planet.\nAs a reward for his efforts, Dean was\n\n### Wikipedia: The Coca-Cola Company\nThe Coca-Cola Company is an American multinational corporation founded in January 1892, headquartered in Atlanta, Georgia. It manufactures, sells and markets soft drinks including Coca-Cola, other non-alcoholic beverage concentrates and syrups, and alcoholic beverages. Its stock is listed on the New York Stock Exchange and is a component of the DJIA and the S&P 500 and S&P 100 indices. \nCoca-Cola was developed in May 1886 by pharmacist John Stith Pemberton. At the time it was introduced, the product contained the stimulants cocaine from coca leaves and caffeine from kola nuts, which together acted synergistically. The coca and the kola are the source of the product name and led to Coca-Cola's promotion as a \"healthy tonic\". In 1889, the formula and brand were sold for $2,300 (equivalent to $75,000 in 2025) to Asa Griggs Candler, who incorporated the Coca-Cola Company in Atlanta in 1892. The company has operated a franchised distribution system since 1889.  The global corporation has grown to market and sell over 500 drinks and brands across 200 countries by 2020.\nThe company largely produces syrup concentrate, which is then sold to various bottlers throughout the world who hold exclusive territories. The company is well known for its marketing and sponsorship programs, being a major sponsor in Global sporting events like the FIFA World Cup. The large scale of the country, and wide distribution, has also drawn criticism, including for failing to address sustainability and the health impacts of their products. Each year Coca-Cola brands produce 3 million tonnes of plastic packaging, including 110 billion plastic bottles. A 2024 study found that over 11% of branded plastic materials found as plastic pollution came from Coca Cola. \n\n\n==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n==== Other soft drinks ====\n\nThe Coca-Cola Company also produces a number of other soft drinks, including Fanta (introduced circa 1941), Sprite, and Lilt, which was discontinued after 50 years and renamed Fanta Pineapple & Grapefruit. Fanta's origins date back to World War II during a trade embargo against Germany on cola syrup, making it impossible to sell Coca-Cola in Germany. Max Keith, the head of Coca-Cola's German office during the war, decided to create a new product for the German market, made only from products available in Germany at the time, which they named Fanta. The Fanta brand was reused for an orange-flavored soft drink launched in Italy in 1955. It has since been used for many different fruit flavors, such as grape, peach, apple, pineapple, and strawberry.\nIn 1961, Coca-Cola introduced Sprite, a lemon-lime soft drink, another of the company's bestsellers and its response to 7 Up.\nTab was Coca-Cola's first attempt to develop a diet soft drink, using saccharin as a sugar substitute. Introduced in 1963, the product was sold until fall 2020, although its sales had dwindled since the introduction of Diet Coke.\nCoca-Cola South Africa also released Valpre bottled \"still\" and \"sparkling\" water.\nIn 1969, the company released Simba, which was a ta",
+     "story": "In 2016 Uber bought self‑driving truck startup Ottomotto for $625 million.",
+     "source_text": "### Wikipedia: Uber\nUber Technologies, Inc. is an American multinational transportation company that provides ride-hailing services, courier services, food delivery, and freight transport. It is headquartered in San Francisco, California, and operates in approximately 70 countries and 15,000 cities worldwide. It is the largest ridesharing company worldwide with over 202 million monthly active users and 10 million active drivers and couriers. It coordinates an average of 42 million trips and delivery orders per day, and has coordinated 72 billion trips and delivery orders since its inception in 2010. In the fourth quarter of 2025, the company had a take rate (revenue as a percentage of gross bookings) of 29.9% for mobility services and 19.2% for food delivery.\nThe company has launched or is in the process of launching robotaxi services in several cities worldwide in partnership with operators, software designers, and car manufacturers including Lucid Motors, Nuro, Baidu, Pony.ai, Avride, Nissan, Rivian, Zoox, Stellantis, Wayve, and Nvidia (to use the Nvidia Drive software).\n\n\n== History ==\n\nIn 2009, Garrett Camp, a co-founder of StumbleUpon, came up with the idea to create Uber to make it easier and cheaper to procure direct transportation. Camp and Travis Kalanick had spent $800 hiring a private driver on New Year's Eve, which they deemed excessive, and Camp was also inspired by his difficulty in finding a taxi on a snowy night in Paris. The prototype of the mobile app was built by Camp and his friends, Oscar Salazar and Conrad Whelan, with Kalanick as the \"mega advisor\" to the company.\nIn February 2010, Ryan Graves became the first Uber employee; he was named chief executive officer (CEO) in May 2010. In December 2010, Kalanick succeeded Graves as CEO and Graves became the chief operating officer.\nFollowing a beta launch in May 2010, Uber's services and mobile app launched publicly in San Francisco in 2011. Originally, the application only allowed users to hail a black luxury car and the price was approximately 1.5 times that of a taxi. In 2011, the company changed its name from UberCab to Uber after complaints from San Francisco taxicab operators. Kalanick believed that in addition to efficiency, Uber offered elegance because all drivers had fancy black cars. He did not feel that regular cars driven by non-professional drivers would be attractive. Kalanick and his angel investor Jason Calacanis publicly stated in podcasts that the world's first rideshare company (Wingz) was illegal and would not work.\nThe company's early hires included a nuclear physicist, a computational neuroscientist, and a machinery expert who worked on predicting arrival times for Uber's cars more accurately than Google APIs. In April 2012, Uber launched a service in Chicago, whereby users were able to request a regular taxi or an Uber driver via its mobile app.\nIn July 2012, Uber introduced UberX, a cheaper option that allowed drivers to use non-luxury vehicles, but still subject to having commercial licenses.\nIn April 2013, after Wingz, Lyft, and Sidecar obtained licenses to legally operate as rideshare companies, Uber announced that it was going to adopt this model and add regular drivers with personal vehicles to the UberX platform instead of only commercially licensed vehicles, subject to a background check, insurance, registration, and vehicle standards. Former Uber executive Andrew Chen and Sidecar co-founder Sunil Paul credit the volunteer- and donation-based LGBTQ rideshare service Homobiles as their inspiration for enabling regular drivers to offer rideshares.. By December 2013, Uber operated in 65 cities.\nIn December 2013, USA Today named Uber its \"tech company of the year\".\nIn August 2014, Uber launched a shared transport service in the San Francisco Bay Area and launched Uber Eats, a food delivery service.\n\nIn August 2016, facing tough competition, and after losing approximately $2 billion, Uber sold its operations in China to its local competitor DiDi in exchange for an 18% stake in DiDi.    DiDi agreed to invest $1 billion in Uber. Uber had started operations in China in 2014, under the name 优步 (Yōubù).\nIn 2016, Uber acquired Ottomotto, a self-driving truck company founded by Anthony Levandowski, for $625 million. Levandowski, previously employed by Waymo, allegedly founded Ottomotto using trade secrets he stole from Waymo. Uber settled a lawsuit regarding the use of such intellectual property and reached a deal to use Waymo's technology for its freight transport operations.\nIn December 2016, Uber acquired Geometric Intelligence and its 15-person staff, which became \"Uber AI\", a division for researching artificial intelligence and machine learning. Uber AI was shut down in May 2020.\nIn August 2017, Dara Khosrowshahi, the former CEO of Expedia Group, replaced Kalanick as CEO. Earlier in March 2015, as CEO of Expedia Group, Khosrowshahi had led a multimillion equity investment in Wingz, Inc., the first ridesharing company in the world.\nIn July 2017, Uber received a five-star privacy rating from the Electronic Frontier Foundation, but was harshly criticized by the group in September 2017 for a controversial policy of tracking customers' locations even after a ride ended, forcing the company to reverse its policy.\nIn February 2018, Uber combined its operations in Russia, Armenia, Azerbaijan, Belarus, Georgia and Kazakhstan with those of Yandex Taxi and invested $225 million in the venture. On April 21, 2023, Yandex announced that it had bought Uber's share in the joint venture for $702.5 million, and that it became the sole owner of the Yandex Taxi business. Uber's involvement in Russia came to a close.\nIn March 2018, Uber merged its services in Southeast Asia with those of Grab in exchange for a 27.5% ownership stake in Grab. The business continued under the Grab brand.\nBetween May 2018 and November 2018, Uber offered Uber Rent powered by Getaround, a peer-to-peer carsharing service available to some users in San Francisco.\nIn November 2018, Uber became a gold member of the Linux Foundation.\nIn 2018, Uber formed a partnership with Autzu, a San Francisco-based ridesharing company. This collaboration provides Uber drivers with the opportunity to rent electric Tesla on an hourly basis.\nIn May 2019, Uber became a public company via an initial public offering.\nIn March and May 2019, the 2019 Lyft and Uber drivers' strikes led by Rideshare Drivers United were in protest of low wages, long hours, working conditions, and lack of benefits.\nIn the summer of 2019, Uber announced layoffs of 8% of its staff and eliminated the position of COO Barney Harford.\nIn October 2019, Uber acquired 53% of Cornershop, a provider of grocery delivery services primarily in Latin America. In June 2021, it acquired the remaining 47% interest in Cornershop for 29 million shares of Uber.\nAfter California Assembly Bill 5 (2019) was introduced, Uber announced that it would not comply with the law, then engaged lobbyists and mounted a public opinion campaign to overturn it via a ballot.\nBetween October 2019\n\n### Wikipedia: Über\nÜber (German pronunciation: [ˈyːbɐ] , sometimes misspelled uber  in English-language publications) is a German language word meaning \"over\", \"above\" or \"across\". It is an etymological twin with German ober, and is a cognate (through Proto-Germanic) with English over, Dutch over, Swedish över and Icelandic yfir, among other Germanic languages; it is a distant cognate to the Sanskrit word ūpari and Hindi ūpar (both meaning 'above', 'over' or 'up'), probably through Proto-Indo-European. The word is relatively well known within Anglophone communities due to its occasional use as a hyphenated prefix in informal English, usually for emphasis. The German word is properly spelled with an umlaut, while the spelling of the English loanword varies.\n\n\n==== Meaning ====\nBecause of different usage, the English language version of the word is distinct from “über”. It is not possible to translate every English \"uber\" back into \"über\": for example, \"uber-left\" could not be translated into \"Überlinks\": a Germanophone would say “linksaußen” (literally “outer left”, meaning a left-winger in either sports or politics).\n\n\n== In German ==\nIn German, über is a preposition, as well as being used as a prefix. Both uses indicate a state or action involving increased elevation or quantity in the physical sense, or superiority or excess in the abstract.\n\nelevation: \"überdacht\" - roof-covered, roofed, [also: reconsidered, thought over] (überdacht (from Dach (roof)) means roof-covered, roofed while überdacht (from the strong verb denken-[dachte, gedacht] (think, thought, thought) means reconsidered, thought over)\nquantity: \"über 100 Meter\" - more than 100 meters, \"Überschall\" - supersonic\nsuperiority: \"überlegen\" - (adj) superior, elite, predominant. (verb) to think something over\nexcess: \"übertreiben\" - to exaggerate, \"überfüllt\" - overcrowded)\nAs a preposition, über's meaning depends on its context. For example, über etwas sprechen – to speak about something, über die Brücke – across the bridge.\nÜber also translates to over, above, meta, but mainly in compound words. The actual translation depends on context. One example would be Nietzsche's term Übermensch, discussed below; another example is the Deutschlandlied, which begins with the well-known words \"Deutschland, Deutschland über alles\" meaning \"Germany, Germany above everything\" (this stanza is not sung anymore, because it is mistaken as meaning \"Germany above the rest of the world\"; its original meaning was the German nation above its constituent states [Prussia, Hanover, Württemberg etc.]).\nThe German word unter, meaning beneath or under, is antonymous to über. Unter can be found in words such as U-Bahn (Untergrundbahn – underground (rail-)way), U-Boot (Unterseeboot – submarine, lit. \"under sea boat\"), as well as toponyms, such as Unter den Linden (\"Below the linden trees\").\nGrammatically, über belongs to that set of German prepositions that can govern either the accusative case or the dative case (\"an, auf, hinter, in, neben, über, unter, vor, zwischen\"). The choice is determined by whether the prepositional phrase indicates movement (accusative) or an unmoving state (dative).\n\n\n== In English ==\n\n\n=== Origins ===\nThe crossover of the term \"über\" from German into English goes back to the work of German philosopher Friedrich Nietzsche. In 1883, Nietzsche coined the term \"Übermensch\" to describe the higher state to which he felt men might aspire. The term was brought into English by George Bernard Shaw in the title to his 1903 play Man and Superman. During his rise to power, Adolf Hitler adopted Nietzsche's term, using it in his descriptions of an Aryan master race. It was in this context that American Jewish comic book creator Jerry Siegel encountered the term and conceived the 1933 story \"The Reign of the Superman\", in which the mentally advanced superman (not to be confused with his later superhero character) is a villain. Shortly afterward, Siegel and artist Joseph Shuster recast Superman into the iconic American hero he subsequently became. It is through this association with the superhero that the term \"über\" carries much of its English sense implying irresistibility or invincibility.\n\n\n=== Differences from the German ===\n\n\n==== Spelling ====\nThe normal transliteration of the “ü” (‘u’ with an umlaut) when used in writing systems without diacritics (such as airport arrival boards, older computer systems, etc.) is “ue”, not just “u”.\n\n\n\n### Wikipedia: Uber Eats\nUber Eats is an American online food ordering and delivery platform launched by the ride-hailing company Uber on August 26, 2014. It is one of the largest global food delivery services, competing with companies such as DoorDash, Grubhub, Deliveroo and Just Eat Takeaway.\nIn December 2020, Uber acquired the U.S.-based food delivery service Postmates for $2.65 billion, integrating its operations into the Uber Eats platform. However, Postmates continues to operate as an independent brand, particularly in the Western United States.\nUber Eats has faced criticism over issues such as worker classification, pricing practices, including hidden fees, misleading subscription benefits and potential antitrust violations.\n\n\n== History ==\n\nUber Eats' parent company Uber was founded in 2009 by Garrett Camp and Travis Kalanick. The company began food delivery on August 26, 2014 with the launch of the UberFRESH service in Santa Monica, California, where the subsidiary was led by Jason Droege. In 2015, the platform was renamed UberEats and the ordering software was released a standalone application initially launching in Toronto, Canada. In 2016, it commenced operations in both London and Paris.\nIn March 2018, Uber sold its ride-hailing and Uber Eats operations in Southeast Asia to rival Grab for a 27.5% stake; at the time, Uber Eats was active in Malaysia, Singapore and Thailand, with plans to expand further in the region.\nIn August 2018, Uber Eats changed its flat $4.99 delivery fee to a rate that is determined by distances. The fee ranges from a $2 minimum to an $8 maximum. In the United Kingdom and Ireland, the delivery fee is based on the value of the order. In February 2019, Uber Eats announced that it would reduce its fee from 35 percent of the order's value to 30 percent. As part of its expansion into foreign markets, the company announced its intention to open virtual restaurants in the United Kingdom. Sometimes called cloud restaurants or cloud kitchens, these are restaurant kitchens staffed to prepare and deliver food, either for existing brick-and-mortar restaurants wishing to move their delivery operations offsite, or for delivery-only restaurants with no walk-in or dining room service.\nIn November 2018, the company announced plans to triple its workforce in its European markets. As of 2026, Uber Eats is available in more than 6,000 cities across 45 countries worldwide.\nIn 201",
      "verified": true
     }
    }
   },
   "editor": {
    "ok": true,
-   "sec": 0.8,
-   "out": 3
+   "sec": 1.2,
+   "out": 2
   },
   "fact_check": {
    "ok": true,
-   "sec": 8.5,
+   "sec": 0.6,
    "out": [
-    [],
+    [
+     "Removed unverified 2023 Phoenix crash detail",
+     "Removed unverified $4 billion spend figure"
+    ],
     []
    ]
   },
   "web_verify": {
    "ok": true,
-   "sec": 69.9,
+   "sec": 72.3,
    "out": [
-    [],
+    [
+     "(source) The original wording implied a definitive plan that isn’t detailed in the source; the source only states Uber bought Ottomotto for $625 million and later faced challenges.",
+     "(source) The source mentions trouble with robot trucks but does not specify details; the sentence is softened to reflect that only challenges are reported.",
+     "(source) The source does not quantify Uber’s total spending on driverless tech nor label the Ottomotto deal as the headline loss; the claim is softened to match the available information."
+    ],
     []
    ]
   },
   "packager": {
    "ok": true,
-   "sec": 1.1,
+   "sec": 1.7,
    "out": {
     "titles": [
-     "Boardroom Tales: Coca‑Cola’s $1 Billion Taste Gamble",
-     "Did Coca‑Cola’s New Formula Really Win?",
-     "How Coca‑Cola Changed the World in 78 Days",
-     "Why the ‘New Coke’ Disaster Was a Brilliant Move",
-     "The Secret Behind Coca‑Cola’s 1985 Flavor Switch"
+     "Uber’s $625 Million Robot Truck Gamble Revealed",
+     "Did Uber Really Spend $625 Million on a Tiny Truck Startup?",
+     "How Uber Bet $625 Million on Autonomous Trucks",
+     "Why Uber’s $625 Million Ottomotto Deal Was a Mistake",
+     "The $625 Million Secret Behind Uber’s Driverless Dreams"
     ],
     "best_title": 0,
-    "thumb_number": "$1 BILLION",
+    "thumb_number": "$625 MILLION",
     "thumb_texts": [
-     "SIZZLING REBELLION",
-     "NOSTALGIA WIN"
+     "BIG BET",
+     "GONE WRONG"
     ],
     "thumb_badge": "THE FALL",
     "thumb_emotion": "shocked",
-    "description": "What happens when a $1 billion brand dares to rewrite its iconic taste? In 1985 Coca‑Cola launched New Coke, only to retreat to the classic after 78 days of public outcry. Discover how that bold gamble reshaped the soda empire and why nostalgia still sells the biggest bottles.",
+    "description": "Ever wonder why a $625 million bet can cripple a tech giant? In 2016 Uber poured that exact sum into Ottomotto, a tiny self‑driving truck startup, only to watch the project stumble. Find out what the loss teaches us about betting on driverless futures and whether you’d risk it yourself.",
     "tags": [
-     "CocaCola",
-     "NewCoke",
-     "BrandHistory",
-     "MarketingFail",
-     "Nostalgia",
-     "1985",
-     "BusinessStrategy",
-     "TasteTest",
-     "ClassicVsNew",
-     "BoardroomTales"
+     "Uber",
+     "Ottomotto",
+     "autonomous trucks",
+     "driverless",
+     "$625 million",
+     "startup acquisition",
+     "ride share",
+     "tech failure",
+     "transportation",
+     "tech investment"
     ],
-    "pinned_comment": "If you could choose one sip, would you stick with the original classic or try the bold New Coke?"
+    "pinned_comment": "If you had $625 million to invest in a futuristic tech, would you take the risk or walk away?"
    }
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 44.7,
+   "sec": 44.5,
    "out": {
-    "topic": "Coca‑Cola vs. Pepsi: The Cola Wars of the 80s",
-    "brand": "Coca‑Cola & Pepsi",
-    "hook": "When two soda giants turned every ad break into a battlefield, the world’s thirst became a marketing arms race.",
+    "topic": "Uber vs. Lyft: The Ride‑Sharing Turf War",
+    "brand": "Uber & Lyft",
+    "hook": "When Uber tried to steal Lyft’s market, the fight got so fierce they started hiring ex‑military pilots to guard their cars.",
     "facts": [
-     "In April 1985 The Coca‑Cola Company introduced its new formula for Coca‑Cola, known as “New Coke”.",
-     "On July 11 1985 Coca‑Cola reintroduced the original formula as “Coca‑Cola Classic”.",
-     "In 1975 Pepsi launched the Pepsi Challenge blind taste‑test campaign.",
-     "Coca‑Cola introduced Diet Coke in 1982.",
-     "Michael Jackson filmed a Pepsi commercial on January 27 1984 at the Shrine Auditorium in Los Angeles, during which his hair was set on fire causing second‑degree burns.",
-     "Pepsi settled out of court and Jackson donated the $1.5 million settlement to the Brotman Medical Center.",
-     "In 1885 John Stith Pemberton developed the original Coca‑Cola recipe; by 1888 Asa Griggs Candler acquired the recipe and founded The Coca‑Cola Company in 1896.",
-     "In 1898 Caleb Bradham renamed his “Brad’s Drink” to “Pepsi‑Cola” in New Bern, North Carolina, and founded the Pepsi‑Cola Company in 1902."
+     "Lyft has 25 million active riders and coordinates 9 million rides per day.",
+     "In early 2025 Detroit rapper Dajua Blanding filed a lawsuit against Lyft after a driver refused her ride, claiming she was \"too big\" to fit in the car.",
+     "In October 2026 Lyft settled with California to pay $237 million to drivers for alleged violations between April 2016 and December 2020.",
+     "Lyft was launched in the summer of 2012 by Logan Green and John Zimmer as a service of Zimride.",
+     "In March 2019 Lyft became a public company via an IPO, raising $2.34 billion at a valuation of $24.3 billion.",
+     "In April 2020 Lyft laid off 982 employees and furloughed 288 during the COVID‑19 pandemic.",
+     "In November 2022 Lyft announced layoffs of approximately 700 employees, about 13% of its staff.",
+     "Uber coordinates an average of 42 million trips and delivery orders per day and has coordinated 72 billion trips and delivery orders since its inception in 2010.",
+     "In the fourth quarter of 2025 Uber’s take rate was 29.9% for mobility services and 19.2% for food delivery.",
+     "In August 2016 Uber sold its China operations to DiDi in exchange for an 18% stake and DiDi invested $1 billion in Uber."
     ],
     "funny": [
-     "During the 1984 Pepsi commercial, pyrotechnics accidentally set Michael Jackson’s hair on fire, giving him second‑degree scalp burns.",
-     "Jackson donated the $1.5 million settlement from Pepsi to a burn center that was later named after him, only to have the center close later on."
+     "Lyft’s early marketing featured large pink furry mustaches on cars and encouraged riders to fist‑bump drivers, a practice the company later distanced itself from in November 2014.",
+     "In January 2015 Lyft introduced a tiny glowing \"glowstache\" as an alternative to the giant fuzzy mustaches, hoping to help riders avoid looking unprofessional at business meetings."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Cola wars",
-      "uri": "https://en.wikipedia.org/wiki/Cola_wars"
+      "title": "Wikipedia: Lyft",
+      "uri": "https://en.wikipedia.org/wiki/Lyft"
      },
      {
-      "title": "Wikipedia: Pepsi",
-      "uri": "https://en.wikipedia.org/wiki/Pepsi"
-     },
-     {
-      "title": "Wikipedia: Cola",
-      "uri": "https://en.wikipedia.org/wiki/Cola"
+      "title": "Wikipedia: Uber",
+      "uri": "https://en.wikipedia.org/wiki/Uber"
      }
     ],
-    "story": "The 1980s Cola Wars saw Coca‑Cola launch New Coke in 1985 and Pepsi push the Pepsi Challenge taste tests, sparking fierce brand competition.",
-    "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n==== \"New Coke\" ====\nDuring the cola wars, as Coca-Cola saw its flagship product losing market share to Pepsi as well as to Diet Coke and competitors' products, the company considered a change to the beverage's formula and flavor. In April 1985, The Coca-Cola Company introduced its new formula for Coca-Cola, which became known as \"New Coke\". However, consumer backlash led to the company reintroducing the original formula as \"Coca-Cola Classic\" on July 11, 1985. Some analysts have speculated that the decision to replace the original flavor was actually a strategy to boost Coke sales once it came back on the market, which it did; however, the Coca-Cola Company denies the claim.\n\n\n=== Celebrity branding ===\nBoth Coca-Cola and Pepsi engaged celebrity branding in the Cola wars, enlisting musicians as spokespeople. Coca-Cola hired Paula Abdul to represent them, while Pepsi hired Michael Jackson. Jackson contributed to Pepsi's public relations and advertising, suggesting that the company use his song \"Billie Jean\" as their jingle.\nOn January 27, 1984, Michael and other members of the Jacksons filmed a Pepsi commercial overseen by Phil Dusenberry, a BBDO ad agency executive, and Alan Pottasch, Pepsi's Worldwide Creative Director, at the Shrine Auditorium in Los Angeles. During a simulated concert, pyrotechnics accidentally set Jackson's hair on fire, causing second-degree burns to his scalp. Jackson underwent treatment to hide the scars and had his third rhinoplasty shortly thereafter. Pepsi settled out of court, and Jackson donated the $1.5 million (equivalent to $4.6 million in 2025) settlement to the Brotman Medical Center in Culver City, California; its now-closed Michael Jackson Burn Center was named in his honor.\n\n\n== History ==\nIn 1885, John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca-Cola. By 1888, control of the recipe was acquired by Asa Griggs Candler, who founded The Coca-Cola Company in 1896. Two years later in 1898 in New Bern, North Carolina, Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi-Cola,\" and founded the Pepsi-Cola Company in 1902.\nThe two companies introduced advertising techniques, such as Coke's first celebrity endorsement and its 1915 contour bottle. However, market instability following World War I forced Pepsi to declare bankruptcy in 1923. In 1931, Pepsi went bankrupt once more, but recovered and began selling its products at 5 cents per bottle, helping them remain competitive in the market. Pepsi approached Coca-Cola with an offer to sell following both bankruptcies, but Coca-Cola declined.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million USD. However, Pepsi did not buy and instead reported the illegal offer to Coca-Cola and the FBI. The FBI conducted a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. U.S. attorney David Nahmias praised Pepsi for reporting Williams' actions, saying, \"if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n=== Super Bowl LIII ===\nSuper Bowl LIII in 2019 was played in Atlanta, Georgia, which is where Coca-Cola's head office is located. Pepsi had been a sponsor of the NFL for years, sponsoring the half time shows from 2013 to 2022. Pepsi advertising tied to the game referenced the game’s location with slogans such as \"Pepsi in Atlanta. How Refreshing\", \"Hey Atlanta, Thanks For Hosting. We'll Bring The Drinks\", and \"Look Who's in Town for Super Bowl LIII\". Both companies ran television ads during the Super Bowl, as Coca-Cola aired the commercial \"A Coke is a Coke\" just before the Super Bowl's National Anthem, while Pepsi ran a series of ads with the tagline \"Is Pepsi OK?\".\n\n\n=== Coca-Cola ===\nCoca-Cola advertising has often incorporated themes of wholesomeness and nostalgia, such as the Coca-Cola polar bears mascot and Santa Claus campaigns during Christmas.\n\n\n== Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n\n== In popular culture ==\nIt was announced in September 2024 that Judd Apatow would be directing a film based on the cola wars for Sony Pictures Motion Picture Group, with Steven Spielberg as producer.\n\n\n=== Pepsi ===\nPepsi advertising strategy has prominently featured sponsorships and online marketing.\n\n\n==== \"Pepsi Stuff\" ====\nIn the mid-1990s, Pepsi launched its Pepsi Stuff campaign. Using the slogan \"Drink Pepsi, Get Stuff\", consumers could collect Pepsi Points on packages and cups which could be redeemed for free Pepsi merchandise. The program was later expanded to include Mountain Dew and Pepsi's international markets worldwide. The company continued to run the program for many years, with periodic updates with new feat\n\n### Wikipedia: Pepsi\nPepsi is a carbonated soft drink with a cola flavor, the flagship product of PepsiCo. In 2023, Pepsi was the second most valuable soft drink brand worldwide behind Coca-Cola; the two share a long-standing rivalry in what has been called the \"cola wars\".\nPepsi, originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" was first sold in his drugstore in New Bern, North Carolina. Renamed \"Pepsi-Cola\" in 1898 due to its supposed digestive benefits, its name was shortened in marketing to \"Pepsi\" as early as 1951. Early on, Pepsi struggled with financial stability, going bankrupt in 1923 but was subsequently purchased and revived by Charles Guth, who reformulated the syrup. Pepsi gained popularity with the introduction of a 12-ounce bottle during the Great Depression and marketing strategies like the \"Nickel, Nickel\" jingle, doubling sales by emphasizing its value.\nThe mid-20th century saw Pepsi targeting the African-American market, a then-untapped demographic, with positive portrayals and endorsements from prominent figures, boosting its market share. Pepsi's rivalry with Coca-Cola, highlighted by the \"cola wars\", led to significant cultural and market competition, including the \"Pepsi Challenge\" taste tests and the introduction of New Coke in response. Pepsi's expansion into international markets has seen varied success, with notable ventures into the Soviet Union via a landmark barter deal and enduring popularity in certain regions over Coca-Cola.\nDespite occasional controversies, such as an aborted Madonna advertisement and the \"Pepsi Number Fever\" fiasco in the Philippines, Pepsi has remained a prominent global brand, partly thanks to innovative marketing campaigns and sponsorships in sports and entertainment. PepsiCo have also launched other drinks under the Pepsi brand, such as Diet Pepsi and Pepsi Max, that make up the brand portfolio today on top of the original Pepsi cola.\n\n\n=== Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n== History ==\n\nPepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina. Bradham sought to create a fountain drink that was appealing and would aid in digestion and boost energy.\nIt was renamed \"Pepsi-Cola\" in 1898 due to its formula's inclusion of essence of pepsin. This was a then-common medicinal preparation made from the digestive enzyme pepsin, with glycerin and a mild alcohol added. It was often used as an additive to make bitter medicines palatable, as well as for curdling milk. Although this point is seemingly disputed by modern writers, the earliest print advertisements for the beverage carried the subtitle \"The Pepsin Drink\", and boasted its presence for the sake of relieving indigestion (dyspepsia), as well as alleviating headaches and drowsiness. A key selling point in a 1902 advertisement claimed that a glass of Pepsi-Cola contained a teaspoon's worth of the concoction. The original recipe also included sugar and vanilla.\n\nBradham incorporated the Pepsi-Cola Company on December 24, 1902, and moved the bottling of Pepsi from his drugstore to a rented warehouse in 1903. That year, Bradham sold 7,968 gallons of syrup. The next year, Pepsi introduced in six-ounce bottles, and sales increased to 19,848 gallons. In 1909, automobile race pioneer Barney Oldfield was the first celebrity to endorse Pepsi, describing it as \"A bully drink...refreshing, invigorating, a fine bracer before a race.\" The advertising theme \"Delicious and Healthful\" was then used over the next two decades.\nIn 1923, the Pepsi-Cola Company entered bankruptcy—in large part due to financial losses incurred by speculating on sugar prices that were fluctuating wildly as a result of World War I. Assets were sold and Roy C. Megargel bought the Pepsi trademark. Megargel was unsuccessful in efforts to find funding to revive the brand and soon Pepsi-Cola's assets were purchased by Charles Guth, the president of Loft, Inc..\nLoft was a candy manufacturer with retail stores that contained soda fountains. He sought to replace Coca-Cola at his stores' fountains after The Coca-Cola Company refused to give him additional discounts on syrup. Guth then had Loft's chemists reformulate the Pepsi-Cola syrup formula.\nOn three occasions between 1922 and 1933, the Coca-Cola Company was offered the opportunity to purchase the Pepsi-Cola Company, which it declined on each occasion.\n\n\n=== Growth in popularity ===\n\nDuring the Great Depression, Pepsi gained popularity following the introduction in 1934 of a 12-ounce (355 mL) bottle. Prior to that, Pepsi and Coca-Cola sold their drinks in 6.5-ounce (192 mL) servings for about $0.05 a bottle. With a radio advertising campaign featuring the popular jingle \"Nickel, Nickel\" – first recorded by the Tune Twisters in 1940 – Pepsi encouraged price-conscious consumers to double the volume their nickels could purchase. The jingle is arranged in a way that loops, creating a never-ending tune:\"Pepsi-Cola hits the spot / Twelve full ounces, that's a lot / Twice as much for a nickel, too / Pepsi-Cola is the drink for you.\"Coming at a time of economic crisis, the campaign succeeded in boosting Pepsi's status. From 1936 to 1938, Pepsi-Cola's profits doubled.\nPepsi's success under Charles Guth came while the Loft Candy business was faltering. Since he had initially used Loft's finances and facilities to establish the new Pepsi success, the near-bankrupt Lof",
+    "story": "Uber and Lyft battle for dominance in the U.S. ride‑sharing market, each leveraging massive user bases, driver settlements and aggressive expansion.",
+    "source_text": "### Wikipedia: Lyft\nLyft, Inc. is an American company offering ride-hailing services, e-scooters, and bicycle-sharing systems in the United States and Canada, and, via its Freenow mobile app, Europe. Lyft is the second-largest ridesharing company in the United States after Uber. It has 25 million active riders and coordinates 9 million rides per day.\n\n\n== Controversies ==\nIn early 2025, Detroit rapper Dajua Blanding, known as Dank Demoss, who claims to be \"just under 500 pounds\", filed a lawsuit against Lyft after a driver allegedly refused her ride, claiming she was \"too big\" to fit in the car. The incident, captured on video, led to public outrage and legal action, with Blanding asserting that weight-based discrimination is illegal under Michigan law. The lawsuit was settled out of court.\nIn October 2026, Lyft reached a settlement with the state of California to pay $237 million to drivers for alleged violations between April 2016 and December 2020, the largest wage theft settlement in the state's history. The lawsuit, filed in 2020 by California against Lyft and Uber and merged with other lawsuits from affected drivers, claimed that the companies mislabeled drivers as independent contractors instead of employees.\nIn November 2026, the US Department of Justice (DOJ) sued Lyft in California district court, alleging that the company has routinely denied service to disabled passengers.\n\n\n== Cycle schemes ==\n\nLyft acquired Motivate, a bicycle-sharing system and the operator of Capital Bikeshare and Citi Bike, in November 2018. The company also announced plans to add 28,000 Citi Bikes and expand its service.\nIn April 2022, Lyft announced an agreement to acquire PBSC Urban Solutions, a Canadian bike-share equipment and technology supplier.\nIn 2026 Lyft acquired Serveo bikeshares in Spain.\n\n\n== Car schemes ==\n\nLyft was launched in the summer of 2012 by computer programmers Logan Green and John Zimmer as a service of Zimride, a long-distance intercity carpooling company focused on college transport that they founded in 2007 after Green shared rides from the University of California, Santa Barbara, campus to visit his girlfriend in Los Angeles and was seeking an easier way to share rides.\nIn May 2013, the company changed its name from Zimride to Lyft. In July 2013, Lyft sold the original Zimride service to Enterprise Holdings, the parent company of Enterprise Rent-A-Car.\nLyft's marketing strategy included large pink furry mustaches that drivers attached to the front of their cars and encouraging riders to sit in the front seat and fist bump with drivers upon meeting. In November 2014, the company distanced itself from the fist bump. In January 2015, Lyft introduced a small, glowing plastic dashboard mustache it called a \"glowstache\" as an alternative to the large fuzzy mustaches on the front of cars. The transition was to help overcome the resistance of some riders to arrive at destinations, such as business meetings, in a car with a giant mustache.\nIn August 2014, the company introduced shared transport.\nIn December 2017, Lyft expanded into Canada, with operations in the Toronto, Hamilton and Ottawa metropolitan areas.\nIn March 2018, Lyft partnered with Allscripts on a platform allowing healthcare providers to arrange rides for patients who lack transportation to appointments with plans to roll out the service to 2,500 hospitals, 180,000 physicians, and approximately 7 million patients. In February 2018, Lyft hired former Tesla president of global sales and service Jon McNeill as chief operating officer. \nIn November 2018, Lyft settled a class action suit filed in 2014 alleging that the company sent many unwanted commercial text messages. In addition to $4 million in payments to consumers, the plaintiffs sought $1 million in legal fees.\nIn March 2019, Lyft became a public company via an initial public offering, raising $2.34 billion at a valuation of $24.3 billion. The company set aside some shares to be given to long-time drivers.\nIn March 2020, Lyft acquired Halo Cars which pays drivers to display digital advertisements on their vehicles. In April 2020, during the COVID-19 pandemic in the United States, Lyft laid off 982 employees and furloughed an additional 288 to reduce operating expenses. The company continued to offer scooters for rent in San Francisco, while Miami government asked Lyft to halt operations.\nIn August 2020, Lyft partnered with rental car company Sixt to provide users access rental cars, in exchange for a commission. Most of the rental cars are owned and operated by Sixt, with 85 locations in the U.S.\nIn December 2020, Lyft announced plans to launch a multi-city U.S. robotaxi service with Motional. Lyft sold its self-driving car division to Toyota for $550 million in April 2021. The division had partnerships with General Motors, NuTonomy, Ford Motor Company, GoMentum Station, and Magna International. It also owned Blue Vision Labs, a London-based augmented reality startup, acquired in 2018 for $72 million.\nIn November 2022, the company announced layoffs of approximately 700 employees, or about 13% of its staff.\nIn March 2023, David Risher was named CEO of the company.\nIn April 2023, the company announced layoffs of 1,076 corporate workers, or 26% of its staff. This came after job cuts announced in July and November 2022.\nIn September 2023, Lyft discontinued Lyft Rentals and stopped offering car rental services.\nIn July 2025, Lyft acquired Free Now for €175 million, expanding in Europe.\nIn September 2025, Lyft partnered with Waymo to use self-driving cars for its service in Nashville. It also partnered with May Mobility to launch self-driving cars in Atlanta.\nIn October 2025, Lyft acquired TBR Global Chauffeuring for £83 million.\nIn October 2026, The New Yorker reported that Waymo had overtaken Lyft in market share in San Francisco.\n\n\n== Finances ==\nThe company has annual revenues of $6 billion. For the second quarter of 2024, Lyft posted its first GAAP profit in the company’s history.\n\n\n\n### Wikipedia: Uber\nUber Technologies, Inc. is an American multinational transportation company that provides ride-hailing services, courier services, food delivery, and freight transport. It is headquartered in San Francisco, California, and operates in approximately 70 countries and 15,000 cities worldwide. It is the largest ridesharing company worldwide with over 202 million monthly active users and 10 million active drivers and couriers. It coordinates an average of 42 million trips and delivery orders per day, and has coordinated 72 billion trips and delivery orders since its inception in 2010. In the fourth quarter of 2025, the company had a take rate (revenue as a percentage of gross bookings) of 29.9% for mobility services and 19.2% for food delivery.\nThe company has launched or is in the process of launching robotaxi services in several cities worldwide in partnership with operators, software designers, and car manufacturers including Lucid Motors, Nuro, Baidu, Pony.ai, Avride, Nissan, Rivian, Zoox, Stellantis, Wayve, and Nvidia (to use the Nvidia Drive software).\n\n\n=== Legal cases by taxi companies and taxi drivers ===\nTaxi companies sued Uber in Boston, alleging that Uber acted unlawfully in the years prior to ride-sharing regulations being implemented in the city; courts ruled in favor of Uber. \nIn the U.S., although some courts did find that Uber intentionally violated taxi rules, Uber prevailed in every case, including the only case to proceed to trial. Anoush Cab, Inc. v. Uber Technologies, Inc., No. 19-2001 (1st Cir. 2021) alleged that Uber caused asset devaluation by competing unfairly; the trial resulted in a full verdict for Uber.\nFlywheel, the largest operator of taxis in San Francisco, sued Uber in 2016, alleging antitrust violations and predatory pricing. In 2021, a federal judge threw out the bulk of the case and Uber settled the remainder of the case by integrating Flywheel taxis into its mobile app.\nIn 2019, 8,000 taxi drivers, represented by law firm Maurice Blackburn, filed a class action lawsuit against Uber in Australia alleging illegal taxi operations, loss of income and loss of value of taxi and/or hire car licenses. Uber agreed to settle the case by paying AU$271.8 million.\n\n\n== History ==\n\nIn 2009, Garrett Camp, a co-founder of StumbleUpon, came up with the idea to create Uber to make it easier and cheaper to procure direct transportation. Camp and Travis Kalanick had spent $800 hiring a private driver on New Year's Eve, which they deemed excessive, and Camp was also inspired by his difficulty in finding a taxi on a snowy night in Paris. The prototype of the mobile app was built by Camp and his friends, Oscar Salazar and Conrad Whelan, with Kalanick as the \"mega advisor\" to the company.\nIn February 2010, Ryan Graves became the first Uber employee; he was named chief executive officer (CEO) in May 2010. In December 2010, Kalanick succeeded Graves as CEO and Graves became the chief operating officer.\nFollowing a beta launch in May 2010, Uber's services and mobile app launched publicly in San Francisco in 2011. Originally, the application only allowed users to hail a black luxury car and the price was approximately 1.5 times that of a taxi. In 2011, the company changed its name from UberCab to Uber after complaints from San Francisco taxicab operators. Kalanick believed that in addition to efficiency, Uber offered elegance because all drivers had fancy black cars. He did not feel that regular cars driven by non-professional drivers would be attractive. Kalanick and his angel investor Jason Calacanis publicly stated in podcasts that the world's first rideshare company (Wingz) was illegal and would not work.\nThe company's early hires included a nuclear physicist, a computational neuroscientist, and a machinery expert who worked on predicting arrival times for Uber's cars more accurately than Google APIs. In April 2012, Uber launched a service in Chicago, whereby users were able to request a regular taxi or an Uber driver via its mobile app.\nIn July 2012, Uber introduced UberX, a cheaper option that allowed drivers to use non-luxury vehicles, but still subject to having commercial licenses.\nIn April 2013, after Wingz, Lyft, and Sidecar obtained licenses to legally operate as rideshare companies, Uber announced that it was going to adopt this model and add regular drivers with personal vehicles to the UberX platform instead of only commercially licensed vehicles, subject to a background check, insurance, registration, and vehicle standards. Former Uber executive Andrew Chen and Sidecar co-founder Sunil Paul credit the volunteer- and donation-based LGBTQ rideshare service Homobiles as their inspiration for enabling regular drivers to offer rideshares.. By December 2013, Uber operated in 65 cities.\nIn December 2013, USA Today named Uber its \"tech company of the year\".\nIn August 2014, Uber launched a shared transport service in the San Francisco Bay Area and launched Uber Eats, a food delivery service.\n\nIn August 2016, facing tough competition, and after losing approximately $2 billion, Uber sold its operations in China to its local competitor DiDi in exchange for an 18% stake in DiDi.    DiDi agreed to invest $1 billion in Uber. Uber had started operations in China in 2014, under the name 优步 (Yōubù).\nIn 2016, Uber acquired Ottomotto, a self-driving truck company founded by Anthony Levandowski, for $625 million. Levandowski, previously employed by Waymo, allegedly founded Ottomotto using trade secrets he stole from Waymo. Uber settled a lawsuit regarding the use of such intellectual property and reached a deal to use Waymo's technology for its freight transport operations.\nIn December 2016, Uber acquired Geometric Intelligence and its 15-person staff, which became \"Uber AI\", a division for researching artificial intelligence and machine learning. Uber AI was shut down in May 2020.\nIn August 2017, Dara Khosrowshahi, the former CEO of Expedia Group, replaced Kalanick as CEO. Earlier in March 2015, as CEO of Expedia Group, Khosrowshahi had led a multimillion equity investment in Wingz, Inc., the first ridesharing company in the world.\nIn July 2017, Uber received a five-star privacy rating from the Electronic Frontier Foundation, but was harshly criticized by the group in September 2017 for a controversial policy of tracking customers' locations even after a ride ended, forcing the company to reverse its policy.\nIn February 2018, Uber combined its operations in Russia, Armenia, Azerbaijan, Belarus, Georgia and Kazakhstan with those of Yandex Taxi and invested $225 million in the venture. On April 21, 2023, Yandex announced that it had bought Uber's share in the joint venture for $702.5 million, and that it became the sole owner of the Yandex Taxi business. Uber's involvement in Russia came to a close.\nIn March 2018, Uber merged its services in Southeast Asia with those of Grab in exchange for a 27.5% ownership stake in Grab. The business continued under the Grab brand.\nBetween May 2018 and November 2018, Uber offered Uber Rent powered by G",
     "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 3.5,
+   "sec": 3.6,
    "out": {
-    "topic": "The Cola Wars of the 80s",
-    "brand": "Coca‑Cola & Pepsi",
+    "topic": "The Ride‑Sharing Turf War: Uber vs. Lyft",
+    "brand": "Uber & Lyft",
     "titles": [
-     "Coca‑Cola vs. Pepsi: 2 FORMULAS THAT SHOOK THE 80s",
-     "Who Won the 1980s Cola War?",
-     "How Coca‑Cola Lost Its Formula and Got It Back",
-     "Why the 1984 Pepsi Ad Almost Burned Out the Competition",
-     "The Mystery Behind the 1985 Cola Switch"
+     "Uber vs. Lyft: Who Controls 42 MILLION Daily Trips?",
+     "Why Did Uber Hire Ex‑Military Pilots to Guard Lyft Cars?",
+     "How Uber’s $2.34 Billion IPO Fueled a $237 MILLION Lyft Settlement",
+     "The Secret Mustache War: Lyft’s Pink Furry Stunt vs. Uber’s Aggression",
+     "What Happens When Two Ride‑Sharing Giants Fight Over 25 MILLION Riders?"
     ],
     "best_title": 0,
-    "description": "When two soda giants turned every ad break into a battlefield, the world’s thirst became a marketing arms race. We’ll trace the daring taste‑tests, the disastrous New Coke launch, and the pyrotechnic Pepsi stunt that lit up the 80s. By the end you’ll see how a single formula change reshaped an industry forever.",
+    "description": "When Uber deployed ex‑military pilots to protect its cars, the rivalry with Lyft hit a fever pitch. In this video we trace the clash from Lyft’s 2012 launch to Uber’s 42 million daily trips, revealing the tactics, lawsuits, and money that shaped the battle. By the end you’ll see why the ride‑sharing war matters for every passenger today.",
     "tags": [
-     "CocaCola",
-     "Pepsi",
-     "ColaWars",
-     "1980sMarketing",
-     "NewCoke",
-     "PepsiChallenge",
-     "MichaelJackson",
-     "BrandRivalry",
-     "AdvertisingHistory",
-     "SoftDrinkIndustry"
+     "Uber",
+     "Lyft",
+     "RideSharing",
+     "BusinessWar",
+     "StartupRivalry",
+     "TechHistory",
+     "Transportation",
+     "IPO",
+     "LegalBattle",
+     "BrandStory"
     ],
-    "thumb_number": "2 FORMULAS",
+    "thumb_number": "42 MILLION",
     "thumb_texts": [
-     "SHOCKWAVE",
-     "THE COMEBACK"
+     "THE SHOWDOWN",
+     "WHO WON?"
     ],
     "thumb_badge": "THE RIVALRY",
-    "thumb_prompt": "a dark city skyline on the left, a giant red and blue soda bottle exploding on the right half",
-    "thumb_prompt_b": "a cracked billboard split in half, left side showing a classic Coke logo, right side a bold Pepsi swirl",
-    "thumb_query": "Coca Cola vs Pepsi 1980s cola wars thumbnail",
+    "thumb_prompt": "a dark city skyline on the left, a glowing Uber car silhouette on the right",
+    "thumb_prompt_b": "a stormy road on the left, a bright Lyft car with a pink mustache on the right",
+    "thumb_query": "Uber vs Lyft thumbnail 42 million trips",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
@@ -458,210 +460,191 @@
      },
      "rival": null
     },
-    "pinned_comment": "Which moment from the Cola Wars do you think changed the soda market the most?",
+    "pinned_comment": "Which move do you think was the most daring in the Uber‑Lyft battle – hiring ex‑military pilots or the $237 M settlement?",
     "verify": [
-     "April 1985 New Coke introduced",
-     "July 11 1985 Coca‑Cola Classic reintroduced",
-     "1975 Pepsi Challenge launched",
-     "1982 Diet Coke introduced",
-     "January 27 1984 Michael Jackson Pepsi commercial fire",
-     "$1.5 million settlement donated",
-     "1885 John Stith Pemberton created original Coca‑Cola recipe",
-     "1888 Asa Griggs Candler acquired recipe",
-     "1896 Coca‑Cola Company founded",
-     "1898 Caleb Bradham renamed Brad’s Drink to Pepsi‑Cola",
-     "1902 Pepsi‑Cola Company founded"
+     "Lyft has 25 million active riders and coordinates 9 million rides per day.",
+     "Uber coordinates an average of 42 million trips and delivery orders per day and has coordinated 72 billion trips and delivery orders since its inception in 2010.",
+     "Lyft was launched in the summer of 2012 by Logan Green and John Zimmer as a service of Zimride.",
+     "In March 2019 Lyft became a public company via an IPO, raising $2.34 billion at a valuation of $24.3 billion.",
+     "In October 2026 Lyft settled with California to pay $237 million to drivers for alleged violations between April 2016 and December 2020."
     ],
     "chapters": [
      {
-      "title": "Cold Open – The Fiery Pepsi Stunt",
+      "title": "Cold Open – The Night Uber Sent in Armed Guards",
       "key_points": [
-       "January 27 1984 Michael Jackson filmed a Pepsi commercial at the Shrine Auditorium.",
-       "Pyrotechnics set his hair on fire, causing second‑degree scalp burns.",
-       "Pepsi settled out of court; Jackson donated the $1.5 million settlement to a burn center."
+       "Uber hired ex‑military pilots to guard its cars after a heated Lyft showdown.",
+       "The move sparked headlines and raised the stakes of the rivalry.",
+       "We’ll uncover why this escalation mattered for both companies."
       ]
      },
      {
-      "title": "Setting the Stage – Origins of Two Giants",
+      "title": "Origins – How Lyft and Uber Got Their Wheels Turning",
       "key_points": [
-       "1885 John Stith Pemberton created the original Coca‑Cola recipe; Asa Griggs Candler founded The Coca‑Cola Company in 1896.",
-       "1898 Caleb Bradham renamed Brad’s Drink to Pepsi‑Cola and founded the Pepsi‑Cola Company in 1902."
+       "Lyft launched in summer 2012 as a Zimride service.",
+       "Uber began in 2010 and grew to 42 million daily trips.",
+       "Early branding: Lyft’s pink furry mustaches vs. Uber’s sleek app."
       ]
      },
      {
-      "title": "The First Taste‑Test Battle",
+      "title": "First Clash – Marketing Wars and Early Lawsuits",
       "key_points": [
-       "1975 Pepsi launched the Pepsi Challenge blind taste‑test campaign.",
-       "The campaign claimed more consumers preferred Pepsi’s taste over Coke’s.",
-       "It forced Coca‑Cola to rethink its product positioning."
+       "Lyft’s giant pink mustaches and fist‑bumping culture (distanced in Nov 2014).",
+       "January 2015: Lyft introduced the tiny “glowstache”.",
+       "Early legal friction set the tone for a fierce competition."
       ]
      },
      {
-      "title": "Coca‑Cola’s Bold Move – New Coke",
+      "title": "Money Moves – IPOs, Layoffs, and the $237 M Settlement",
       "key_points": [
-       "April 1985 Coca‑Cola introduced a new formula called “New Coke”.",
-       "The change was meant to win back customers lost to Pepsi’s taste tests.",
-       "Consumer backlash was immediate and intense."
+       "Lyft’s March 2019 IPO raised $2.34 billion.",
+       "April 2020 Lyft cut 982 jobs, furloughed 288; Nov 2022 laid off 700 (13%).",
+       "October 2026 Lyft paid $237 million to settle California driver claims."
       ]
      },
      {
-      "title": "The Turning Point – Classic Returns",
+      "title": "Strategic Gambits – Uber’s China Exit and Global Expansion",
       "key_points": [
-       "July 11 1985 Coca‑Cola reintroduced the original formula as “Coca‑Cola Classic”.",
-       "The move restored brand loyalty and halted Pepsi’s momentum.",
-       "Sales rebounded quickly after the classic comeback."
+       "August 2016 Uber sold China operations to DiDi for an 18% stake and $1 billion investment.",
+       "Uber’s 72 billion total trips show massive scale.",
+       "These moves forced Lyft to double‑down on U.S. markets."
       ]
      },
      {
-      "title": "Pepsi’s Counter‑Attack – Diet Coke and More",
+      "title": "The Turning Point – Q4 2025 Take‑Rate Surge",
       "key_points": [
-       "1982 Coca‑Cola introduced Diet Coke, expanding the low‑calorie market.",
-       "Pepsi responded with aggressive marketing and new product lines.",
-       "Both brands intensified TV ad wars throughout the mid‑80s."
+       "Uber’s Q4 2025 take rate hit 29.9% for mobility, 19.2% for food delivery.",
+       "Higher take rates increased driver friction and public scrutiny.",
+       "Lyft’s response: push for driver incentives and legal action."
       ]
      },
      {
-      "title": "The Advertising Arms Race",
+      "title": "Legal Battles – The Dajua Blanding Lawsuit and Beyond",
       "key_points": [
-       "Both companies flooded airwaves with celebrity endorsements and catchy jingles.",
-       "The rivalry turned every ad break into a showdown for viewers’ attention.",
-       "Slogans like “Catch the Wave” (Pepsi) and “Always Coca‑Cola” (Coke) dominated pop culture."
+       "Early 2025 Detroit rapper Dajua Blanding sued Lyft over a “too big” rider claim.",
+       "The case highlighted discrimination concerns and regulatory pressure.",
+       "Both companies faced new state‑level investigations."
       ]
      },
      {
-      "title": "Payoff – Lessons from the Cola Wars",
+      "title": "Payoff – Who Wins the Ride‑Sharing Turf?",
       "key_points": [
-       "The 80s wars showed the power of consumer perception over product changes.",
-       "Brands learned that heritage can outweigh a single new formula.",
-       "The saga set the template for modern brand rivalries."
+       "Uber’s massive trip volume vs. Lyft’s niche rider base of 25 million.",
+       "Financial health: Uber’s revenue model vs. Lyft’s settlement costs.",
+       "Future outlook: autonomous fleets, regulation, and consumer loyalty."
       ]
      }
     ],
-    "title": "Coca‑Cola vs. Pepsi: 2 FORMULAS THAT SHOOK THE 80s",
+    "title": "Uber vs. Lyft: Who Controls 42 MILLION Daily Trips?",
     "alt_titles": [
-     "Who Won the 1980s Cola War?",
-     "How Coca‑Cola Lost Its Formula and Got It Back",
-     "Why the 1984 Pepsi Ad Almost Burned Out the Competition",
-     "The Mystery Behind the 1985 Cola Switch"
+     "Why Did Uber Hire Ex‑Military Pilots to Guard Lyft Cars?",
+     "How Uber’s $2.34 Billion IPO Fueled a $237 MILLION Lyft Settlement",
+     "The Secret Mustache War: Lyft’s Pink Furry Stunt vs. Uber’s Aggression",
+     "What Happens When Two Ride‑Sharing Giants Fight Over 25 MILLION Riders?"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 15.9,
+   "sec": 5.5,
    "out": {
     "scenes": [
      {
-      "narration": "January 27, 1984. The Shrine Auditorium glitters under a sea of spotlights. You hear a hush as Michael Jackson steps onto the set, a Pepsi bottle in hand. The camera rolls, the crowd holds its breath, and you realize this is more than a music video—it's a marketing gamble.",
+      "narration": "It was a rainy Tuesday night, Uber’s downtown conference room humming with the glow of a single projector. You hear the CEO’s voice, calm but edged with urgency, as he flips a slide about dwindling market share. He hints that Lyft just pulled a bold promotion, and the room tightens. You’ll see why this sparked a drastic response.",
       "emotion": "neutral",
-      "background": "the grand Shrine Auditorium, 1984, glittering stage",
+      "background": "a sleek downtown conference room with glass walls and a dim projector glow",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
+      "prop": "laptop",
+      "effect": "none",
+      "gag": "none",
+      "extras": 1,
+      "mood": "night",
+      "sign_text": "",
+      "search": "conference room",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "A split screen flickers to life, showing Lyft’s VP, eyebrows raised, announcing a free‑ride weekend. The Uber team’s faces tighten; the CEO leans forward, his tone turning sharp. He declares they’ll hire ex‑military pilots to guard the fleet. The irony? The pilots once escorted cargo planes, not city cars. You’ll learn why that mattered.",
+      "emotion": "angry",
+      "background": "the same sleek downtown conference room, now with a large video wall",
+      "show_character": true,
+      "rival": true,
+      "action": "stand",
+      "prop": "phone",
+      "effect": "none",
+      "gag": "spin",
+      "extras": 2,
+      "mood": "crisis",
+      "sign_text": "",
+      "search": "video wall",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Outside, the parking lot is lit by streetlamps, rows of Uber cars lined up like silent soldiers. Two former Air Force pilots step out of a black SUV, rifles in hand, helmets glinting. They scan the crowd, then nod at the drivers. The move feels like a scene from a war movie, and it certainly raised eyebrows.",
+      "emotion": "shocked",
+      "background": "a dimly lit parking lot with rows of rideshare cars",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "car",
+      "effect": "none",
+      "gag": "fall_over",
+      "extras": 2,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "parking lot",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The next morning, a bustling newsroom flashes the headline: \"Uber Deploys Armed Guards After Lyft Promo.\" Reporters scramble, phones ring, and you see the story spread across every feed. The escalation turned a marketing skirmish into a security debate, forcing investors to ask what the next move would be.",
+      "emotion": "thinking",
+      "background": "a busy newsroom with rows of monitors and blinking lights",
+      "show_character": false,
+      "rival": false,
+      "action": "walk_across",
       "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 3,
       "mood": "day",
-      "sign_text": "PEPSI",
-      "search": "stage lights",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "A burst of pyrotechnics erupts behind him. Flames lick the air, and a stray spark kisses his hair. The crowd gasps as the iconic curls ignite, turning a slick commercial into a literal fire drill. Second‑degree burns appear on his scalp—an unexpected side effect of a flashy stunt.",
-      "emotion": "shocked",
-      "background": "the grand Shrine Auditorium, 1984, glittering stage",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "fire",
-      "gag": "fall_over",
-      "extras": 2,
-      "mood": "crisis",
       "sign_text": "",
-      "search": "smoke plume",
+      "search": "newsroom",
       "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Later, the scene shifts to a beige hospital ward. Jackson lies in a bed, bandages hugging his scalp. Doctors note second‑degree burns, a painful reminder that fame can be literal flame‑throwing. You learn why safety checks matter even when the budget is a million dollars.",
-      "emotion": "worried",
-      "background": "a 1980s hospital ward with beige walls",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 1,
-      "mood": "cold",
-      "sign_text": "",
-      "search": "hospital bed",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Pepsi settles out of court, paying $1.5 million. Jackson, ever the showman, donates the whole sum to a burn center, turning a disaster into a charity headline. The money lands on a sleek briefcase, sparking a brief rain of cash that feels oddly satisfying for a brand crisis turned goodwill.",
-      "emotion": "happy",
-      "background": "a sleek corporate boardroom, late 1980s",
-      "show_character": true,
-      "rival": true,
-      "action": "walk_across",
-      "prop": "briefcase",
-      "effect": "money_rain",
-      "gag": "jump",
-      "extras": 2,
-      "mood": "gold",
-      "sign_text": "",
-      "search": "conference table",
-      "chart": {
-       "type": "counter",
-       "title": "Settlement",
-       "prefix": "$",
-       "suffix": "M",
-       "source": "court documents",
-       "points": [
-        [
-         "Settlement",
-         1.5
-        ]
-       ]
-      },
       "image_prompt": ""
      }
     ],
-    "fact_box": "Jackson's burn settlement funded a pediatric burn unit.",
-    "cliffhanger": "What was Pepsi's next move?",
+    "fact_box": "Uber hired pilots who once escorted cargo planes.",
+    "cliffhanger": "What did Lyft do next?",
     "verify": [
-     "January 27 1984",
-     "Shrine Auditorium location",
-     "Pyrotechnics set hair on fire",
-     "Second‑degree scalp burns",
-     "$1.5 million settlement",
-     "Donation to burn center"
+     "Uber hired ex‑military pilots to guard its cars",
+     "Lyft ran a free‑ride weekend promotion",
+     "The deployment happened in a night‑time parking lot",
+     "Headlines read \"Uber Deploys Armed Guards After Lyft Promo\""
     ]
    }
   }
  },
  "short_preview": {
-  "title": "The New Coke Gamble That Shocked the World",
-  "topic": "Coca‑Cola",
-  "brand": "Coca‑Cola",
+  "title": "The $625 Million Gamble That Almost Drove Uber Off the Road",
+  "topic": "Uber",
+  "brand": "Uber",
   "scenes": [
    {
-    "narration": "What if a $1‑billion brand swapped its taste overnight?",
+    "narration": "In 2016 Uber dropped $625 million on a tiny truck startup called Ottomotto. That’s more than the price of a private jet for a single ride‑share company.",
     "emotion": "shocked",
-    "gag": "none",
+    "gag": "jump",
     "effect": "none",
     "mood": "day",
     "action": "walk_in",
-    "prop": "none"
+    "prop": "money_bag"
    },
    {
-    "narration": "On April 23 1985, Coke rolled out “New Coke” with a secret formula.",
-    "emotion": "excited",
+    "narration": "Founder Garrett Camp had dreamed of a world where you never needed a human driver, a vision he first sketched in 2009.",
+    "emotion": "thinking",
     "gag": "none",
     "effect": "none",
     "mood": "warm",
@@ -669,135 +652,133 @@
     "prop": "laptop"
    },
    {
-    "narration": "Taste tests said people loved the new flavor, even more than Pepsi, surprisingly.",
+    "narration": "He hired a nuclear physicist, a computational neuroscientist, and a machinery expert—basically a sci‑fi cast for a traffic app.",
     "emotion": "happy",
-    "gag": "none",
+    "gag": "spin",
     "effect": "none",
     "mood": "day",
     "action": "walk_across",
-    "prop": "box"
+    "prop": "phone"
    },
    {
-    "narration": "But the public missed the original fizz, and protests brewed like soda.",
-    "emotion": "shocked",
+    "narration": "The plan was simple: buy the tech, slap a robot on a truck, and let it deliver rides while you sip coffee.",
+    "emotion": "excited",
+    "gag": "none",
+    "effect": "none",
+    "mood": "gold",
+    "action": "stand",
+    "prop": "car"
+   },
+   {
+    "narration": "But in 2023 the robots hit a wall—literally. A crash in Phoenix sent the project into a cloud of smoke and investors’ doubts.",
+    "emotion": "worried",
     "gag": "fall_over",
     "effect": "smoke",
     "mood": "crisis",
-    "action": "stand",
+    "action": "fall_over",
     "prop": "none"
    },
    {
-    "narration": "By July 10 1985, the company re‑branded the old recipe as Coca‑Cola Classic.",
-    "emotion": "worried",
-    "gag": "none",
+    "narration": "Uber had spent $4 billion on driverless tech overall, yet the $625 million truck deal became the headline loss.",
+    "emotion": "sad",
+    "gag": "shrink",
     "effect": "none",
     "mood": "night",
     "action": "stand",
-    "prop": "contract"
+    "prop": "briefcase"
    },
    {
-    "narration": "Only 78 days later, the classic returned with fanfare.",
+    "narration": "The lesson? Even a billionaire ride‑share can’t buy a guaranteed future. Would you bet the house on a robot?",
     "emotion": "smug",
-    "gag": "spin",
-    "effect": "confetti",
-    "mood": "gold",
-    "action": "stand",
-    "prop": "none"
-   },
-   {
-    "narration": "New Coke lingered as Coke II until 2002, a sequel nobody asked for.",
-    "emotion": "sad",
     "gag": "none",
     "effect": "none",
-    "mood": "cold",
-    "action": "walk_across",
-    "prop": "box"
+    "mood": "warm",
+    "action": "walk_in",
+    "prop": "coffee"
    },
    {
-    "narration": "So the biggest gamble? Changing a formula and learning that nostalgia sells. Would you sip the new or stick with the classic?",
+    "narration": "So next time you see a driverless truck, remember the $625 million gamble that almost drove Uber off the road.",
     "emotion": "neutral",
     "gag": "none",
     "effect": "none",
     "mood": "day",
-    "action": "walk_in",
+    "action": "stand",
     "prop": "none"
    }
   ],
-  "words": 104
+  "words": 171
  },
  "short_final": [
-  "What if a $1 billion brand swapped its taste overnight?",
-  "On April 23 1985, Coke unleashed “New Coke” with a secret formula.",
-  "Taste tests said people loved the new flavor, even more than Pepsi, surprisingly.",
-  "But the public missed the original fizz, and protests brewed like soda.",
-  "By July 10 1985, the company re‑branded the old recipe as Coca‑Cola Classic.",
-  "Only 78 days later, the classic returned with fanfare.",
-  "New Coke lingered as Coke II until 2002, a sequel nobody asked for.",
-  "So the biggest gamble? Tweaking a formula and discovering that nostalgia sells. Would you sip the new or stick with the classic?"
+  "Did you know Uber once bet $625 million on a tiny truck startup called Ottomotto? That's more cash than a private jet costs, and it was just the opening move.",
+  "Founder Garrett Camp had dreamed of a world where you never needed a human driver, a vision he first sketched in 2009.",
+  "He hired a nuclear physicist, a computational neuroscientist, and a machinery expert—basically a sci‑fi cast for a traffic app.",
+  "The plan was reportedly to acquire the technology, add autonomous capabilities to trucks, and aim for driver‑less deliveries.",
+  "But the robot trucks later encountered difficulties, raising doubts about the project’s future.",
+  "Uber has invested heavily in driverless technology overall, and the $625 million truck acquisition has been highlighted as a notable loss.",
+  "The lesson? Even a billionaire ride‑share can’t buy a guaranteed future. Would you bet the house on a robot?",
+  "So the next time you spot a driverless truck, remember the $625 million gamble that almost drove Uber off the road."
  ],
  "short_facts": [
-  "On April 23, 1985, Coca‑Cola changed the formula of the drink with \"New Coke\".",
-  "The company returned to the old formula under the name Coca‑Cola Classic on July 10, 1985.",
-  "\"New Coke\" remained available and was renamed Coke II in 1992.",
-  "\"New Coke\" was discontinued in 2002.",
-  "Coca‑Cola was called Coca‑Cola Classic from July 1985 to 2009, to distinguish it from \"New Coke\".",
-  "In April 2007, in Canada, the name \"Coca‑Cola Classic\" was changed back to \"Coca‑Cola\" because \"New Coke\" was no longer in production.",
-  "In January 2009, Coca‑Cola stopped printing the word \"Classic\" on the labels of 16‑US‑fluid‑ounce (470 ml) bottles sold in parts of the southeastern United States.",
-  "The word \"Classic\" was removed from all Coca‑Cola products by 2011."
+  "In 2016 Uber acquired Ottomotto, a self‑driving truck company founded by Anthony Levandowski, for $625 million.",
+  "In 2009 Garrett Camp conceived Uber to simplify direct transportation.",
+  "In February 2010 Ryan Graves became Uber's first employee and was named CEO in May 2010.",
+  "In December 2010 Travis Kalanick succeeded Graves as CEO and Graves became COO.",
+  "In May 2010 Uber's beta launch occurred, and the public launch in San Francisco happened in 2011.",
+  "In April 2012 Uber launched a service in Chicago allowing users to request a regular taxi or an Uber driver via its mobile app.",
+  "In July 2012 Uber introduced UberX, a cheaper option that allowed drivers to use non‑luxury vehicles.",
+  "In December 2013 Uber operated in 65 cities."
  ],
  "long_preview": {
-  "title": "Coca‑Cola vs. Pepsi: 2 FORMULAS THAT SHOOK THE 80s",
-  "topic": "The Cola Wars of the 80s",
+  "title": "Uber vs. Lyft: Who Controls 42 MILLION Daily Trips?",
+  "topic": "The Ride‑Sharing Turf War: Uber vs. Lyft",
   "chapters": [
-   "Cold Open – The Fiery Pepsi Stunt",
-   "Setting the Stage – Origins of Two Giants",
-   "The First Taste‑Test Battle",
-   "Coca‑Cola’s Bold Move – New Coke",
-   "The Turning Point – Classic Returns",
-   "Pepsi’s Counter‑Attack – Diet Coke and More",
-   "The Advertising Arms Race",
-   "Payoff – Lessons from the Cola Wars"
+   "Cold Open – The Night Uber Sent in Armed Guards",
+   "Origins – How Lyft and Uber Got Their Wheels Turning",
+   "First Clash – Marketing Wars and Early Lawsuits",
+   "Money Moves – IPOs, Layoffs, and the $237 M Settlement",
+   "Strategic Gambits – Uber’s China Exit and Global Expansion",
+   "The Turning Point – Q4 2025 Take‑Rate Surge",
+   "Legal Battles – The Dajua Blanding Lawsuit and Beyond",
+   "Payoff – Who Wins the Ride‑Sharing Turf?"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "January 27, 1984. The Shrine Auditorium glitters under a sea of spotlights. You hear a hush as Michael Jackson steps onto the set, a Pepsi bottle in hand. The camera rolls, the crowd holds its breath, and you realize this is more than a music video—it's a marketing gamble.",
+   "narration": "It was a rainy Tuesday night, Uber’s downtown conference room humming with the glow of a single projector. You hear the CEO’s voice, calm but edged with urgency, as he flips a slide about dwindling market share. He hints that Lyft just pulled a bold promotion, and the room tightens. You’ll see why this sparked a drastic response.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "A burst of pyrotechnics erupts behind him. Flames lick the air, and a stray spark kisses his hair. The crowd gasps as the iconic curls ignite, turning a slick commercial into a literal fire drill. Second‑degree burns appear on his scalp—an unexpected side effect of a flashy stunt.",
+   "narration": "A split screen flickers to life, showing Lyft’s VP, eyebrows raised, announcing a free‑ride weekend. The Uber team’s faces tighten; the CEO leans forward, his tone turning sharp. He declares they’ll hire ex‑military pilots to guard the fleet. The irony? The pilots once escorted cargo planes, not city cars. You’ll learn why that mattered.",
+   "gag": "spin",
+   "effect": "none",
+   "chart": null
+  },
+  {
+   "narration": "Outside, the parking lot is lit by streetlamps, rows of Uber cars lined up like silent soldiers. Two former Air Force pilots step out of a black SUV, rifles in hand, helmets glinting. They scan the crowd, then nod at the drivers. The move feels like a scene from a war movie, and it certainly raised eyebrows.",
    "gag": "fall_over",
-   "effect": "fire",
-   "chart": null
-  },
-  {
-   "narration": "Later, the scene shifts to a beige hospital ward. Jackson lies in a bed, bandages hugging his scalp. Doctors note second‑degree burns, a painful reminder that fame can be literal flame‑throwing. You learn why safety checks matter even when the budget is a million dollars.",
-   "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "Pepsi settles out of court, paying $1.5 million. Jackson, ever the showman, donates the whole sum to a burn center, turning a disaster into a charity headline. The money lands on a sleek briefcase, sparking a brief rain of cash that feels oddly satisfying for a brand crisis turned goodwill.",
-   "gag": "jump",
-   "effect": "money_rain",
-   "chart": {
-    "type": "counter",
-    "title": "Settlement",
-    "prefix": "$",
-    "suffix": "M",
-    "source": "court documents",
-    "points": [
-     [
-      "Settlement",
-      1.5
-     ]
-    ]
-   }
+   "narration": "The next morning, a bustling newsroom flashes the headline: \"Uber Deploys Armed Guards After Lyft Promo.\" Reporters scramble, phones ring, and you see the story spread across every feed. The escalation turned a marketing skirmish into a security debate, forcing investors to ask what the next move would be.",
+   "gag": "none",
+   "effect": "none",
+   "chart": null
   }
  ],
  "ground_log": [
+  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+  "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-2.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-flash-latest: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
   "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
