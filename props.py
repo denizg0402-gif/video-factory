@@ -158,7 +158,7 @@ class Particles:
     def __init__(self, kind, w, h, seed=0, n=None):
         self.kind, self.w, self.h = kind, w, h
         rnd = random.Random(seed)
-        n = n or {"money_rain": 26, "confetti": 70, "smoke": 22, "fire": 40}.get(kind, 18)
+        n = n or {"money_rain": 26, "confetti": 70, "smoke": 22, "fire": 40, "dust": 26}.get(kind, 18)
         self.p = [(rnd.uniform(0, w), rnd.uniform(-h, 0), rnd.uniform(0.6, 1.4), rnd.uniform(0, 6.28),
                    rnd.choice([(230, 72, 51), (36, 123, 160), (242, 177, 52), (91, 170, 98), (142, 84, 170)]))
                   for _ in range(n)]
@@ -166,6 +166,15 @@ class Particles:
     def draw(self, frame, t):
         d = ImageDraw.Draw(frame, "RGBA")
         w, h = self.w, self.h
+        if self.kind == "dust":
+            # tiny specks of dust floating in the light: slow drift, soft twinkle
+            for k, (x, y0, sp, ph, col) in enumerate(self.p):
+                cx = (x + t * w * 0.012 * sp + math.sin(t * 0.7 + ph) * w * 0.01) % w
+                cy = ((y0 % h) - t * h * 0.02 * sp + math.cos(t * 0.5 + ph) * h * 0.01) % h
+                r = h * (0.0025 + 0.002 * (k % 3))
+                a = int(70 + 60 * (math.sin(t * 1.3 + ph) + 1) / 2)
+                d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 245, 220, a))
+            return
         if self.kind in ("smoke", "fire"):
             # rising puffs from the bottom of the frame (a business 'going up in smoke'), drawn small,
             # blurred and blended so they look soft instead of like bubbles

@@ -227,6 +227,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
     horizon = float(bg.info.get("horizon", 0.45)) if hasattr(bg, "info") else 0.45
     world = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
     world_soft = world.filter(ImageFilter.GaussianBlur(3))  # depth of field for medium / close shots
+    light = scene_light(world)
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
     walking_start = any(c.get("walk") for c in cast)
     shots = plan_shots(sec, shot_len, bool(cast), rnd, first_wide=flash_at_start or walking_start,
@@ -250,6 +251,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         if len(placed) > 1:
             prop_x = (main[1] + placed[1][1]) / 2
     parts_fx = props_mod.Particles(effect, w, h, seed) if effect else None
+    dust = props_mod.Particles("dust", w, h, seed + 7) if not effect else None  # the air is never dead still
     crowd = []
     for k, pup in enumerate(extras):
         # background people stand on the side away from the main character, a bit further back
@@ -317,21 +319,23 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                                   (a_, shear * a_, bx0 - shear * a_ * hy, 0, e_, y0), Image.BILINEAR)
             emph = any(0 <= t - pt < 0.7 for pt in punch_times) or any(0 <= t - st < 0.9 for st in shake_times)
 
-            def paste_world(spr_, wx_, wy_, size_, ref_h=None):
+            def paste_world(spr_, wx_, wy_, size_, ref_h=None, lit=False):
                 scale_ = z * size_ / (ref_h or spr_.size[1])
                 sw_, sh_ = max(1, int(spr_.size[0] * scale_)), max(1, int(spr_.size[1] * scale_))
                 sx_, sy_ = int((wx_ - x0) * z - sw_ / 2), int((wy_ - y0) * z - sh_)
                 if sx_ > w or sy_ > h or sx_ + sw_ < 0 or sy_ + sh_ < 0:
                     return
                 spr2_ = spr_.resize((sw_, sh_), Image.BILINEAR) if (sw_, sh_) != spr_.size else spr_
+                if lit and light is not None:
+                    spr2_ = apply_light(spr2_, light)
                 frame.paste(spr2_, (sx_, sy_), spr2_)
 
             for k, (pup, cxw, fyw, csz, emo_c) in enumerate(crowd):  # background people
-                paste_world(pup.act(t + k, emo_c, "down", 0, pup.blink_at(t + k)), cxw, fyw, csz)
+                paste_world(pup.act(t + k, emo_c, "down", 0, pup.blink_at(t + k)), cxw, fyw, csz, lit=True)
             if prop_img is not None:
                 bob = math.sin(t * 2.2) * h * 0.006
                 paste_world(prop_shadow, prop_x, main[2] - h * 0.005, prop_shadow.size[1])
-                paste_world(prop_img, prop_x, main[2] - h * 0.02 + bob, prop_img.size[1])
+                paste_world(prop_img, prop_x, main[2] - h * 0.02 + bob, prop_img.size[1], lit=True)
             for k, (c, wx, wy, size) in enumerate(placed):
                 pup = c["puppet"]
                 talking = c.get("talks", k == 0)
@@ -357,12 +361,14 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                     ref_h = spr.size[1]
                     spr, wx, wy = apply_gag(spr, gag, t - gag_t, wx, wy, size,
                                             dirn=-1 if wx > w * 0.55 else 1, max_ang=50 if vertical else 80)
-                paste_world(spr, wx, wy, size, ref_h)
+                paste_world(spr, wx, wy, size, ref_h, lit=True)
             if fg is not None and framing != "close":
                 # foreground object close to the camera: blurred, moves MORE than everything else (depth)
                 fx_ = (w * (0.5 + fg_side * 0.5)) - (x0 + vw / 2 - w / 2) * z * 1.5 + fg_side * fg.size[0] * 0.05
                 fy_ = h - fg.size[1] + (z - 1.05) * h * 0.25
                 frame.paste(fg, (int(fx_ - fg.size[0] / 2), int(fy_)), fg)
+            if dust is not None:
+                dust.draw(frame, t)
             if parts_fx is not None:
                 parts_fx.draw(frame, t)
             if whip and fi < 6:
@@ -382,6 +388,27 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         proc.stdin.close()
         if proc.wait() != 0:
             raise SystemExit("scene render failed")
+
+
+# ---------------------------------------------------------------- characters lit by the scene
+def scene_light(bg):
+    """Colour and brightness of the light in the set, so the 2D characters sit IN it instead of on top:
+    returns (r, g, b) multipliers (1.0 = unchanged) or None for a neutral, bright set."""
+    small = np.asarray(bg.convert("RGB").resize((32, 18), Image.BILINEAR)).astype(np.float32)
+    avg = small.reshape(-1, 3).mean(0)
+    lum = float(avg @ np.array([0.299, 0.587, 0.114]))
+    tint = avg / max(1.0, avg.max())                      # hue of the light, brightest channel = 1
+    bright = min(1.0, max(0.8, lum / 160.0))             # dark sets (night, crisis) darken the cast
+    mult = (0.84 + 0.16 * tint) * bright                  # gentle: characters stay readable
+    if np.all(np.abs(mult - 1.0) < 0.04):
+        return None
+    return tuple(float(x) for x in mult)
+
+
+def apply_light(spr, mult):
+    r, g, b, a = spr.split()
+    lut = lambda m: [min(255, int(v * m)) for v in range(256)]  # noqa: E731
+    return Image.merge("RGBA", (r.point(lut(mult[0])), g.point(lut(mult[1])), b.point(lut(mult[2])), a))
 
 
 # ---------------------------------------------------------------- physical gags + foreground depth

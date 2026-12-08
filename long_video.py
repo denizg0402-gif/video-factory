@@ -352,8 +352,11 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=()):
         if kind == "Fact":
             body = "{\\fad(200,300)\\fs24\\c&H2050C0&}DID YOU KNOW?\\N{\\fs30\\c&H1E1E1E&}" + wrap(clean_tok(text), 30)
         else:
-            body = ("{\\fad(150,200)\\fscx70\\fscy70\\t(0,200,\\fscx105\\fscy105)\\t(200,350,\\fscx100\\fscy100)}"
-                    + wrap(clean_tok(text.upper()), 18))
+            on_chart = any(a - 0.2 <= t0 <= b for a, b in skip)
+            # over a chart the question becomes a centred card (looks intended, never half-covers the bars)
+            pos = "\\an5\\pos(640,330)" if on_chart else ""
+            body = ("{" + pos + "\\fad(150,200)\\fscx70\\fscy70\\t(0,200,\\fscx105\\fscy105)\\t(200,350,\\fscx100\\fscy100)}"
+                    + wrap(clean_tok(text.upper()), 18 if not on_chart else 24))
         lines.append(f"Dialogue: 3,{ass_time(t0)},{ass_time(t1)},{kind},,0,0,0,,{body}")
     for t0, t1, text in fx.stat_events(stats, dur=2.0):
         lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Stat,,0,0,0,,{text}")

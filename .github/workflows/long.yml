@@ -133,7 +133,9 @@ jobs:
           PAGE="https://github.com/${{ github.repository }}/releases/tag/long-${{ github.run_number }}"
           MSG="$TITLE"
           if [ -n "$YT" ]; then MSG="$MSG | YouTube: $YT ($YTMSG)"; elif [ -n "$YTMSG" ]; then MSG="$MSG | YouTube: $YTMSG"; fi
-          curl -s -H "Title: Long video is ready - tap to download" -H "Click: $ZIP" -H "Tags: movie_camera" \
+          HEAD="Long video is ready - upload it by hand (tap to download)"; CLICK="$ZIP"
+          if [ -n "$YT" ]; then HEAD="Long video uploaded to YouTube - goes public 18:00"; CLICK="$YT"; fi
+          curl -s -H "Title: $HEAD" -H "Click: $CLICK" -H "Tags: movie_camera" \
             -H "Actions: view, Open page, $PAGE" --data-raw "$MSG" "https://ntfy.sh/$NTFY_TOPIC"
 
       - name: Notify tablet (failure)
