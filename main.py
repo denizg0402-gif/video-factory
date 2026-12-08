@@ -676,7 +676,7 @@ def main():
     agents.validate_charts(data["scenes"], data.get("pick"))
     scores, better_title = agents.producer_review(ask, data["scenes"], data["title"], data.get("hook_text", ""),
                                                   "YouTube Short (45 seconds)", agents.fact_sheet(data.get("pick")),
-                                                  max_fix=3, max_ratio=1.1)
+                                                  max_fix=3, max_ratio=1.4)
     data["producer"] = scores
     if better_title:
         data["title"] = better_title

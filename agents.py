@@ -674,7 +674,8 @@ PRODUCER_RULES = (
     "- packaging: do the title and on-screen hook promise exactly what the script delivers, and make people curious?\n"
     "Then ALWAYS rewrite the {max_fix} weakest scenes to raise the scores (the hook first if it is not a 9; a dull "
     "scene gets one real, observational joke). Rules for rewrites: keep every fact "
-    "and number exactly as it is; never add a fact or number that is not in the script or the fact sheet; keep "
+    "and number exactly as it is and with the same meaning; never add a fact or number that is not in the script or "
+    "the fact sheet; keep "
     "about the same length. You may also suggest a better title (max 65 characters, contains the brand).\n"
 )
 
@@ -747,8 +748,9 @@ CLAIM_RULES = (
     "misleading titles, and viewers leave when a title lies. Check every title, the on-screen text and the "
     "description against the FACT SHEET and the SCRIPT. A text is FALSE if it states or implies something they do "
     "not support (wrong company, wrong animal/object, an event that did not happen, a cause the facts do not show, "
-    "an exaggeration like 'saved' or 'destroyed' that the facts do not back). Curiosity and drama are fine; "
-    "untrue claims are not.\n"
+    "an exaggeration like 'saved' or 'destroyed' that the facts do not back, or a NUMBER USED WITH ANOTHER MEANING: "
+    "if the facts say a park cost $3.5B, a title calling the company a '$3.5B empire' is FALSE). Curiosity and "
+    "drama are fine; untrue claims are not. For each title, name the fact that proves it; no proving fact = false.\n"
 )
 
 
@@ -762,7 +764,9 @@ def claim_check(ask, titles, description, screen_texts, sheet, script):
               "\nTITLES:\n" + "\n".join(f"{i}: {t}" for i, t in enumerate(titles)) +
               "\nON-SCREEN TEXTS: " + json.dumps([str(x) for x in screen_texts if x], ensure_ascii=False) +
               "\nDESCRIPTION: " + str(description) +
-              "\nReturn ONLY JSON: {\"false_titles\": [1], \"false_screen_texts\": [\"...\"], "
+              "\nReturn ONLY JSON: {\"checks\": [{\"i\": 0, \"claim\": \"what the title says\", \"proof\": "
+              "\"the fact that proves it, or NONE\", \"true\": false}], \"false_titles\": [0], "
+              "\"false_screen_texts\": [\"...\"], "
               "\"description_ok\": true, \"fixed_description\": \"\", \"safe_title\": \"a true, curious "
               "title, max 60 characters, contains the brand\", \"why\": \"...\"}")
     try:
@@ -774,6 +778,13 @@ def claim_check(ask, titles, description, screen_texts, sheet, script):
     for i in data.get("false_titles") or []:
         try:
             bad.add(int(i))
+        except (TypeError, ValueError):
+            pass
+    for c in data.get("checks") or []:
+        try:
+            if isinstance(c, dict) and (c.get("true") is False or str(c.get("proof", "")).strip().upper()
+                                        in ("NONE", "", "N/A")):
+                bad.add(int(c.get("i")))
         except (TypeError, ValueError):
             pass
     good = [t for i, t in enumerate(titles) if i not in bad]
