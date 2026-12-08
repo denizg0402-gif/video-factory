@@ -629,13 +629,18 @@ def clean_package(pk, known_text):
     if not isinstance(pk, dict):
         return pk
     known = _numbers(known_text)
-    titles = [str(t) for t in (pk.get("titles") or []) if str(t).strip()]
+    junk = {"best_title", "thumb_number", "thumb_texts", "thumb_badge", "thumb_emotion", "description", "tags",
+            "pinned_comment", "titles"}
+    titles = [str(t).strip() for t in (pk.get("titles") or []) if isinstance(t, str)]
+    titles = [t for t in titles if len(t) >= 15 and " " in t and t.strip(":") not in junk]  # broken JSON leftovers
+    if pk.get("titles") and not titles:
+        pk["titles"] = []  # nothing usable: the writer's own title is kept
     if titles:
         good = [_calm_caps(t) for t in titles if _nums_ok(t, known)]
         if not good:
             good = [_calm_caps(t) for t in titles if not re.search(r"\d", t)] or [_calm_caps(titles[0])]
             print("Packaging: titles with unverified numbers removed")
-        if good != titles:
+        if good != pk.get("titles"):
             pk["titles"], pk["best_title"] = good, 0
     if pk.get("description"):
         sents = re.split(r"(?<=[.!?])\s+", str(pk["description"]))
