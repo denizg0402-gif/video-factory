@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 22:32:40",
+ "time": "2026-12-08 22:41:16",
  "steps": {
   "gemini_models": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "wiki_text": {
    "ok": true,
-   "sec": 0.6,
+   "sec": 1.0,
    "out": [
     9792,
     [
@@ -40,28 +40,29 @@
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 3.5,
+   "sec": 4.0,
    "out": {
-    "topic": "The Rise of TikTok: From Chinese Lip‑Sync App to Global Culture Engine",
+    "topic": "The Rise of TikTok: From Chinese Lip‑Sync App to Global Youth Empire",
     "brand": "TikTok",
-    "hook": "A short‑video platform hidden behind a Chinese name exploded worldwide after a quirky algorithm mistake made 15‑second dances go viral.",
+    "hook": "A 15‑second video platform exploded into a cultural juggernaut in just five years.",
     "facts": [
      "TikTok was launched in the international market in September 2017.",
-     "On 9 November 2017, ByteDance spent nearly $1 billion to purchase Musical.ly.",
+     "On 9 November 2017, ByteDance spent nearly $1 billion to purchase Musical.ly.",
+     "Musical.ly was initially released in August 2014.",
      "TikTok merged with Musical.ly on 2 August 2018 with existing accounts and data consolidated into one app, keeping the title TikTok.",
      "On 23 January 2018, the TikTok app ranked first among free application downloads on app stores in Thailand and other countries.",
-     "TikTok has been downloaded more than 130 million times in the United States and has reached 2 billion downloads worldwide, according to data from mobile research firm Sensor Tower.",
-     "In July 2020, TikTok, excluding Douyin, reported close to 800 million monthly active users worldwide after less than four years of existence.",
+     "TikTok has been downloaded more than 130 million times in the United States and has reached 2 billion downloads worldwide, according to data from mobile research firm Sensor Tower.",
+     "In July 2020, TikTok, excluding Douyin, reported close to 800 million monthly active users worldwide after less than four years of existence.",
      "In May 2021, TikTok appointed Shou Zi Chew as their new CEO who assumed the position from interim CEO Vanessa Pappas, following the resignation of Kevin A. Mayer on 27 August 2020.",
-     "In September 2021, TikTok reported that it had reached 1 billion users.",
-     "In 2021, TikTok earned $4 billion in advertising revenue.",
+     "In September 2021, TikTok reported that it had reached 1 billion users.",
+     "In 2021, TikTok earned $4 billion in advertising revenue.",
      "In October 2022, TikTok was reported to be planning an expansion into the e-commerce market in the US, following the launch of TikTok Shop in the United Kingdom.",
-     "According to estimates from research group Insider Intelligence, TikTok is projected to generate $14.15 billion in revenue in 2023, up from $9.89 billion in 2022.",
+     "In March 2023, advertising on TikTok in the US grew by 11% according to Sensor Tower.",
      "In March 2024, The Wall Street Journal reported that TikTok's growth in the US had stagnated."
     ],
     "funny": [
-     "TikTok blocks users in mainland China and Hong Kong via Internet geolocation and country codes of SIM cards, while the domestic version Douyin is available to shield Chinese users from politically sensitive content posted by foreign users.",
-     "In 2026, police in Hubei Province, China announced that a man was warned and fined for “unauthorized use” of a Honor phone at home to connect to a VPN, browsing the foreign TikTok app."
+     "TikTok blocks users in mainland China and Hong Kong via Internet geolocation and country codes of SIM cards, yet its domestic version Douyin is available to shield Chinese users from politically sensitive content posted by foreign users.",
+     "In 2026, police in Hubei Province announced that a man was warned and fined for ‘unauthorized use’ of a Honor phone at home to connect to a VPN, browsing the foreign TikTok app."
     ],
     "sources": [
      {
@@ -81,23 +82,23 @@
       "uri": "https://en.wikipedia.org/wiki/TikTok_USDS"
      }
     ],
-    "story": "TikTok was launched internationally in September 2017, merged with Musical.ly in August 2018, and by 2020 had nearly 800 million monthly active users worldwide.",
-    "source_text": "### Wikipedia: TikTok\nTikTok is a Chinese social networking service and short-form online video platform. It hosts user-submitted videos, which range in duration from three seconds to 60 minutes. It can be accessed through a mobile app or through its website. Despite being a Chinese-made app, TikTok is blocked in mainland China and Hong Kong, with Douyin being available there instead. While TikTok and Douyin share a similar user interface, the platforms operate separately. \nSince its launch, TikTok has become one of the world's most popular social media platforms, using recommendation algorithms to connect content creators and influencers with new audiences. In April 2020, TikTok surpassed two billion mobile downloads worldwide. The popularity of TikTok has allowed viral trends in food, fashion, and music to take off and increase the platform's cultural impact worldwide.\nTikTok has come under scrutiny due to data privacy violations, mental health concerns, misinformation, offensive content, addictive algorithm, its role during the Gaza war, and, following its 2026 divestiture in the U.S., alleged censorship of criticism of Donald Trump and discussions of Jeffrey Epstein. While TikTok remains accessible to users in most countries, a minority of countries (including China, India and Afghanistan) have implemented full or partial bans. Many other countries limit TikTok's use on government-issued devices for security or privacy reasons.\n\n\n\n[TikTok] === TikTok ===\nByteDance planned on Douyin expanding overseas. The founder of ByteDance, Zhang Yiming, stated that \"China is home to only one-fifth of Internet users globally. If we don't expand on a global scale, we are bound to lose to peers eyeing the four-fifths. So, going global is a must.\"\nByteDance created TikTok as an overseas version of Douyin. TikTok was launched in the international market in September 2017. On 9 November 2017, ByteDance spent nearly $1 billion to purchase Musical.ly, a startup headquartered in Shanghai with an overseas office in Santa Monica, California. Musical.ly was a social media video platform that allowed users to create short lip-sync and comedy videos, initially released in August 2014. TikTok merged with Musical.ly on 2 August 2018 with existing accounts and data consolidated into one app, keeping the title TikTok.\nOn 23 January 2018, the TikTok app ranked first among free application downloads on app stores in Thailand and other countries. TikTok has been downloaded more than 130 million times in the United States and has reached 2 billion downloads worldwide, according to data from mobile research firm Sensor Tower (those numbers exclude Android users in China).\nIn the United States, Jimmy Fallon, Tony Hawk, and other celebrities began using the app in 2018. Other celebrities like Jennifer Lopez, Jessica Alba, Will Smith, and Justin Bieber joined TikTok. In January 2019, TikTok allowed creators to embed merchandise sale links into their videos. On 3 September 2019, TikTok and the US National Football League (NFL) announced a multi-year partnership. The agreement came just two days before the NFL's 100th season kick-off at Soldier Field in Chicago where TikTok hosted activities for fans in honor of the deal. The partnership entails the launch of an official NFL TikTok account, which is to bring about new marketing opportunities such as sponsored videos and hashtag challenges. In July 2020, TikTok, excluding Douyin, reported close to 800 million monthly active users worldwide after less than four years of existence.\nIn May 2021, TikTok appointed Shou Zi Chew as their new CEO who assumed the position from interim CEO Vanessa Pappas, following the resignation of Kevin A. Mayer on 27 August 2020. In September 2021, TikTok reported that it had reached 1 billion users. In 2021, TikTok earned $4 billion in advertising revenue.\nIn October 2022, TikTok was reported to be planning an expansion into the e-commerce market in the US, following the launch of TikTok Shop in the United Kingdom. The company posted job listings for staff for a series of order fulfillment centers in the US and was reportedly planning to start the new live shopping business before the end of the year. The Financial Times reported that TikTok will launch a video gaming channel, but the report was denied in a statement to Digiday, with TikTok instead aiming to be a social hub for the gaming community. According to data from app analytics group Sensor Tower, advertising on TikTok in the US grew by 11% in March 2023, with companies including Pepsi, DoorDash, Amazon, and Apple among the top spenders. According to estimates from research group Insider Intelligence, TikTok is projected to generate $14.15 billion in revenue in 2023, up from $9.89 billion in 2022. In March 2024, The Wall Street Journal reported that TikTok's growth in the US had stagnated.\n\n\n\n[TikTok] ==== Plans to sell TikTok's US operations ====\nSince at least 2020, following calls to ban TikTok in the country, the Committee on Foreign Investment in the United States (CFIUS) has been investigating the company's 2017 merger with Musical.ly but has not finalized any of its negotiations with TikTok, such as the Project Texas proposal, waiting instead for Congress to act.\nIn January 2025, Chinese officials began preliminary talks about potentially selling TikTok's US operations to Elon Musk if the app faced an impending ban due to national security concerns. While Beijing preferred TikTok remain under ByteDance's control, the sale could happen through a competitive process or with US government involvement. One possibility involved Musk's platform, X, taking over TikTok's US business. The move came ahead of a Supreme Court case that upheld the constitutionality of a law that would force a sale or ban of TikTok in the US by 19 January 2025, due to national security concerns regarding its ties to China.\nOther potential buyers included Project Liberty's \"The People's Bid For TikTok\" consortium of Frank McCourt with Kevin O'Leary, Steven Mnuchin, and Bobby Kotick, and an investor consortium led by Employer.com founder Jesse Tinsley that included Roblox CEO David Baszucki and YouTuber MrBeast and claimed to have secured over US$20 billion in commitments. The seriousness of these potential buyers was unclear. The day before the impending ban, California-based conversational search engine company Perplexity AI submitted a bid for a merger with TikTok US.\nOn 14 September 2025, the Wall Street Journal reported the US and China have reached the \"framework of a deal\" for the US operations of TikTok to be sold to a consortium of investors in the US including close Trump ally Larry Ellison of Oracle. The deal was completed by 22 January 2026, with a consortium of investors—including Oracle, Silver Lake, MGX, and others including the personal investment entity for Michael Dell—owning more than 80% of the new venture. ByteDance retained 19.9% ownership. Under the deal, the app would remain the same, and the algorithm would be adjusted over time to favor American topics for those users.\n\n\n\n[TikTok] === TikTok Notes ===\nIn April 2024, TikTok users started receiving notifications that their current and future picture posts would be shown on a new app called TikTok Notes. The app was not released yet; however, TikTok confirmed it was being worked on. TikTok Notes was a direct competitor to Instagram for photo sharing. Jasmine Enberg, a principal social media analyst at eMarketer, observes that launching Notes as a separate app, instead of as a new feature in TikTok, may have been done in response to regulatory and consumer scrutiny. On 18 April 2024, Notes first released to users in Canada and Australia for limited testing. On 1 April 2025, it was announced that Notes would be shut down on 8 May. It went defunct on 8 May 2025.\n\n\n\n[TikTok] === Potential data collection by the Chinese government ===\nConcerns have been raised about the potential control and influence of the Chinese government over TikTok's owner, ByteDance, in particular the extraterritorial implications of China's 2017 National Intelligence Law. An article in the law insists that all organizations and citizens shall \"support, assist and cooperate with national intelligence efforts.\" Analysts differ in their assessments of the data collection risks. Jim Lewis of the Center for Strategic and International Studies said TikTok would have no right to appeal requests for data made by the Chinese government. Some cybersecurity experts say individual users are not at risk. The United States has not offered any evidence of TikTok sharing such information with Chinese authorities. Keeping user data within the United States became the motivation behind TikTok's Project Texas.\n\n\n\n[TikTok] === China ===\nDespite being a Chinese-made app, TikTok blocks users in mainland China and Hong Kong via Internet geolocation and country codes of SIM cards. Instead, the domestic version Douyin is available, presumably to shield Chinese users from politically sensitive content posted by foreign users. The international version can sometimes be accessed by removing mainland China and Hong Kong SIM cards and using a VPN service or data roaming with an overseas SIM card. In 2026, police in Hubei Province, China have announced that a man was warned and fined for “unauthorized use” of a Honor phone at home to connect to a VPN, browsing the foreign TikTok app.\n\n\n\n[TikTok] === United States ===\n\nIn January 2020, the United States Army and Navy banned TikTok on government devices after the Defense Department labeled it a security risk. Recruiters had been using the app to help fill quotas, and some continue to maintain a level of engagement through their personal accounts.\nAccording to a 2020 article in The New York Times, Central Intelligence Agency analysts determined that while it is possible the Chinese government could obtain user information from the app, there was no evidence it had done so.\n\n",
+    "story": "TikTok was launched internationally in September 2017 and merged with Musical.ly on 2 August 2018.",
+    "source_text": "### Wikipedia: TikTok\nTikTok is a Chinese social networking service and short-form online video platform. It hosts user-submitted videos, which range in duration from three seconds to 60 minutes. It can be accessed through a mobile app or through its website. Despite being a Chinese-made app, TikTok is blocked in mainland China and Hong Kong, with Douyin being available there instead. While TikTok and Douyin share a similar user interface, the platforms operate separately. \nSince its launch, TikTok has become one of the world's most popular social media platforms, using recommendation algorithms to connect content creators and influencers with new audiences. In April 2020, TikTok surpassed two billion mobile downloads worldwide. The popularity of TikTok has allowed viral trends in food, fashion, and music to take off and increase the platform's cultural impact worldwide.\nTikTok has come under scrutiny due to data privacy violations, mental health concerns, misinformation, offensive content, addictive algorithm, its role during the Gaza war, and, following its 2026 divestiture in the U.S., alleged censorship of criticism of Donald Trump and discussions of Jeffrey Epstein. While TikTok remains accessible to users in most countries, a minority of countries (including China, India and Afghanistan) have implemented full or partial bans. Many other countries limit TikTok's use on government-issued devices for security or privacy reasons.\n\n\n\n[TikTok] === TikTok ===\nByteDance planned on Douyin expanding overseas. The founder of ByteDance, Zhang Yiming, stated that \"China is home to only one-fifth of Internet users globally. If we don't expand on a global scale, we are bound to lose to peers eyeing the four-fifths. So, going global is a must.\"\nByteDance created TikTok as an overseas version of Douyin. TikTok was launched in the international market in September 2017. On 9 November 2017, ByteDance spent nearly $1 billion to purchase Musical.ly, a startup headquartered in Shanghai with an overseas office in Santa Monica, California. Musical.ly was a social media video platform that allowed users to create short lip-sync and comedy videos, initially released in August 2014. TikTok merged with Musical.ly on 2 August 2018 with existing accounts and data consolidated into one app, keeping the title TikTok.\nOn 23 January 2018, the TikTok app ranked first among free application downloads on app stores in Thailand and other countries. TikTok has been downloaded more than 130 million times in the United States and has reached 2 billion downloads worldwide, according to data from mobile research firm Sensor Tower (those numbers exclude Android users in China).\nIn the United States, Jimmy Fallon, Tony Hawk, and other celebrities began using the app in 2018. Other celebrities like Jennifer Lopez, Jessica Alba, Will Smith, and Justin Bieber joined TikTok. In January 2019, TikTok allowed creators to embed merchandise sale links into their videos. On 3 September 2019, TikTok and the US National Football League (NFL) announced a multi-year partnership. The agreement came just two days before the NFL's 100th season kick-off at Soldier Field in Chicago where TikTok hosted activities for fans in honor of the deal. The partnership entails the launch of an official NFL TikTok account, which is to bring about new marketing opportunities such as sponsored videos and hashtag challenges. In July 2020, TikTok, excluding Douyin, reported close to 800 million monthly active users worldwide after less than four years of existence.\nIn May 2021, TikTok appointed Shou Zi Chew as their new CEO who assumed the position from interim CEO Vanessa Pappas, following the resignation of Kevin A. Mayer on 27 August 2020. In September 2021, TikTok reported that it had reached 1 billion users. In 2021, TikTok earned $4 billion in advertising revenue.\nIn October 2022, TikTok was reported to be planning an expansion into the e-commerce market in the US, following the launch of TikTok Shop in the United Kingdom. The company posted job listings for staff for a series of order fulfillment centers in the US and was reportedly planning to start the new live shopping business before the end of the year. The Financial Times reported that TikTok will launch a video gaming channel, but the report was denied in a statement to Digiday, with TikTok instead aiming to be a social hub for the gaming community. According to data from app analytics group Sensor Tower, advertising on TikTok in the US grew by 11% in March 2023, with companies including Pepsi, DoorDash, Amazon, and Apple among the top spenders. According to estimates from research group Insider Intelligence, TikTok is projected to generate $14.15 billion in revenue in 2023, up from $9.89 billion in 2022. In March 2024, The Wall Street Journal reported that TikTok's growth in the US had stagnated.\n\n\n\n[TikTok] === Censorship and moderation ===\n\nTikTok's and Douyin's censorship policies have been criticized as non-transparent. Internal guidelines against the promotion of violence, separatism, and \"demonization of countries\" could be used to prohibit content related to the 1989 Tiananmen Square protests and massacre, Falun Gong, the Cambodian genocide, the 1998 Indonesian riots, Kurdish nationalism, ethnic conflicts between blacks and whites or between different Islamic sects, and independence movements in Tibet, Taiwan, Chechnya and Northern Ireland. A more specific list banned criticisms against world leaders, including past and present ones from Russia, the United States, Japan, North and South Korea, India, Indonesia, and Turkey. In 2019, The Guardian reported that TikTok had censored videos of topics not favored by the Chinese government. That year, TikTok took down a video about human rights abuses in the Xinjiang re-education camps against Uyghurs but restored it after 50 minutes as well as the creator's account, saying that the action was a mistake and triggered by a brief \"satirical\" image of Osama bin Laden in another post. Other human rights activists have also said that their TikTok videos discussing human rights violations of the Uyghurs have been taken down.\nTikTok moderators were instructed to suppress posts from \"For You\" recommendations if the users shown were deemed \"too ugly, poor, or disabled\". The consumption of alcohol, full or partial nudity, LGBT, and intersex contents were restricted even in places where they are legal. TikTok has since apologized and instituted a ban against anti-LGBTQ ideology, but censorship continues on Douyin due to regulations in China.\nByteDance said its early guidelines were global and aimed at reducing online harassment and divisiveness when its platforms were still growing. They have been replaced by versions customized by local teams for users in different regions. A March 2021 study by the Citizen Lab found that TikTok did not censor searches politically but was inconclusive about whether posts are. A 2023 paper by the Internet Governance Project at Georgia Institute of Technology concluded that TikTok is \"not exporting censorship, either directly by blocking material, or indirectly via its recommendation algorithm.\"\nAfter increased scrutiny, TikTok said it is granting some outside experts access to the platform's anonymized data sets and protocols, including filters, keywords, criteria for heating, and source code. A December 2023 study by the Network Contagion Research Institute (NCRI) found a \"strong possibility that content on TikTok is either amplified or suppressed based on its alignment with the interests of the Chinese government.\" According to its director, the NCRI is an independent non-profit research organization funded by Rutgers University, the British government, and private donors. The New York Times commented that \"[a]lready, there is evidence that China uses TikTok as a propaganda tool. Posts related to subjects that the Chinese government wants to suppress — like Hong Kong protests and Tibet — are strangely missing from the platform.\" TikTok subsequently restricted the number of hashtags that can be searched under its Creative Center, saying it was \"misused to draw inaccurate conclusions\".\nA historian from the Cato Institute said that there were \"basic errors\" in the Rutgers University study and criticized the uncritical news coverage that followed. The study compares data\n\n[TikTok] === TikTok Notes ===\nIn April 2024, TikTok users started receiving notifications that their current and future picture posts would be shown on a new app called TikTok Notes. The app was not released yet; however, TikTok confirmed it was being worked on. TikTok Notes was a direct competitor to Instagram for photo sharing. Jasmine Enberg, a principal social media analyst at eMarketer, observes that launching Notes as a separate app, instead of as a new feature in TikTok, may have been done in response to regulatory and consumer scrutiny. On 18 April 2024, Notes first released to users in Canada and Australia for limited testing. On 1 April 2025, it was announced that Notes would be shut down on 8 May. It went defunct on 8 May 2025.\n\n\n\n[TikTok] === China ===\nDespite being a Chinese-made app, TikTok blocks users in mainland China and Hong Kong via Internet geolocation and country codes of SIM cards. Instead, the domestic version Douyin is available, presumably to shield Chinese users from politically sensitive content posted by foreign users. The international version can sometimes be accessed by removing mainland China and Hong Kong SIM cards and using a VPN service or data roaming with an overseas SIM card. In 2026, police in Hubei Province, China have announced that a man was warned and fined for “unauthorized use” of a Honor phone at home to connect to a VPN, browsing the foreign TikTok app.\n\n",
     "verified": true
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 14.3,
+   "sec": 15.2,
    "out": {
-    "topic": "Disney’s ‘Mickey Mouse’ Was Almost a Cartoon Cat",
-    "title": "How Disney’s ‘Mickey Mouse’ Was Almost a Cartoon Cat",
-    "hook_text": "MORTIMER TO MICKY",
-    "description": "Walt Disney almost released a cat named Mortimer Mouse, but his wife changed the name, saving a brand that would later make more money from merchandise than films.",
+    "topic": "Disney Rise",
+    "title": "Disney’s $3.5B Leap: From Tiny Studio to Global Empire",
+    "hook_text": "DISNEY’S $3.5B EXPANSION",
+    "description": "A quick cartoon tale of how a small 1923 studio grew into a worldwide brand, using real numbers and a few laughs.",
     "tags": [
      "Disney",
-     "BrandStory",
-     "CartoonHistory"
+     "Animation",
+     "BusinessStory"
     ],
     "cast": {
      "main": {
@@ -113,9 +114,9 @@
     },
     "scenes": [
      {
-      "narration": "Imagine a 1928 studio where a mouse named Mortimer Mouse was about to make his debut.",
-      "emotion": "thinking",
-      "background": "a cramped early‑20th‑century animation studio",
+      "narration": "1923: a speck of a studio; 1928: Steamboat Willie splashes into fame; 1971: Magic Kingdom opens to 10,400 visitors and a 1,000‑member band parade.",
+      "emotion": "neutral",
+      "background": "a bustling theme park entrance at dawn",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
@@ -124,122 +125,130 @@
       "gag": "none",
       "extras": 0,
       "mood": "day",
-      "sign_text": "",
-      "search": "animation studio",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Walt’s wife, Lillian, slammed the desk: \"Mortimer? Pompous. Mickey? Much better.\"",
-      "emotion": "shocked",
-      "background": "the same studio, a desk with sketches",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "none",
-      "effect": "none",
-      "gag": "shiver",
-      "extras": 0,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "sketches",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "She was right: the name change helped the short, Steamboat Willie, become an instant hit in 1928.",
-      "emotion": "excited",
-      "background": "the studio’s screen showing the cartoon",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "trophy",
-      "effect": "none",
-      "gag": "jump",
-      "extras": 0,
-      "mood": "gold",
-      "sign_text": "",
-      "search": "cartoon screen",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "But it wasn’t just the name—Disney’s merchandising in 1934 made more money than the films.",
-      "emotion": "neutral",
-      "background": "a bustling storefront with Mickey toys",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "money_bag",
-      "effect": "none",
-      "gag": "none",
-      "extras": 3,
-      "mood": "warm",
-      "sign_text": "SALE",
-      "search": "toy store",
+      "sign_text": "GRAND OPENING",
+      "search": "theme park entrance",
       "chart": {
-       "type": "counter",
-       "title": "Mickey Merch Revenue",
+       "type": "bar",
+       "title": "Box‑Office Hits",
        "prefix": "$",
        "suffix": "M",
        "source": "",
        "points": [
         [
-         "1934",
-         5.0
+         "Robin Hood",
+         18.0
+        ],
+        [
+         "The Rescuers",
+         48.0
+        ],
+        [
+         "The Black Hole",
+         35.0
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "That tiny tweak saved a company that would later own a watch that rescued a clock factory from bankruptcy during the Great Depression.",
-      "emotion": "happy",
-      "background": "a factory floor with clocks",
+      "narration": "Walt dies 1966—studio shrinks to 125 animators; next seven years, only 21 new hires. Talent drought, literally.",
+      "emotion": "shocked",
+      "background": "a quiet studio hallway with empty desks",
       "show_character": true,
       "rival": false,
       "action": "walk_across",
-      "prop": "crown",
+      "prop": "briefcase",
       "effect": "none",
-      "gag": "spin",
+      "gag": "shiver",
       "extras": 0,
-      "mood": "warm",
+      "mood": "night",
       "sign_text": "",
-      "search": "clock factory",
+      "search": "empty studio",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "So next time you see a mouse, remember: he almost had a tail—thanks to a wife’s eye for a better name.",
-      "emotion": "smug",
-      "background": "the studio’s wall of framed cartoons",
+      "narration": "1970: The Aristocats debuts, a small crew makes a hit—just a year after staff hit 125.",
+      "emotion": "thinking",
+      "background": "a modest animation studio room",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "none",
+      "prop": "laptop",
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "day",
+      "mood": "warm",
       "sign_text": "",
-      "search": "framed cartoons",
+      "search": "animation studio",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "What would you name your next icon?",
-      "emotion": "neutral",
-      "background": "the studio’s empty office",
+      "narration": "2005: Bob Iger arrives; Hong Kong Disneyland launches for $3.5B; Disney talks to buy Pixar for $7.4B.",
+      "emotion": "excited",
+      "background": "a gleaming boardroom with a giant world map",
       "show_character": true,
       "rival": false,
       "action": "walk_in",
-      "prop": "none",
+      "prop": "contract",
+      "effect": "money_rain",
+      "gag": "jump",
+      "extras": 0,
+      "mood": "gold",
+      "sign_text": "NEW CEO",
+      "search": "boardroom map",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Pixar joins; Pirates of the Caribbean tops charts: $1B in 2006, $960M in 2007—blockbuster strategy, no kidding.",
+      "emotion": "happy",
+      "background": "a cinema marquee lit at night",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "trophy",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "night",
+      "sign_text": "BOX OFFICE",
+      "search": "movie marquee",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Twist: Disney bought Lucasfilm in 2012 and 21st Century Fox in 2019, turning a 1923 studio into a global empire.",
+      "emotion": "smug",
+      "background": "a corporate office with a giant “M&A” sign",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "rocket",
       "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "day",
+      "sign_text": "MERGED",
+      "search": "corporate office",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "So next time you watch a Disney film, remember it started as a tiny studio that grew into a $3.5B playground—what’s your favorite Disney twist?",
+      "emotion": "neutral",
+      "background": "a quiet studio hallway with a single spotlight",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "warm",
       "sign_text": "",
-      "search": "empty office",
+      "search": "spotlight",
       "chart": null,
       "image_prompt": ""
      }
@@ -247,14 +256,23 @@
     "verify": [
      "1923",
      "1928",
-     "1929",
-     "1934",
-     "Mortimer Mouse",
-     "Mickey Mouse",
-     "Steamboat Willie",
-     "Lillian Disney"
+     "1970",
+     "1973 18",
+     "1977 48",
+     "1979 35",
+     "2005",
+     "2005 3.5B",
+     "2006 7.4B",
+     "2006 1B",
+     "2007 960M",
+     "2009 735M",
+     "2012",
+     "2019",
+     "2020",
+     "2022",
+     "2026"
     ],
-    "angle": "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
+    "angle": "THE RISE: how a small start became a giant",
     "brand": "Disney",
     "research_sources": [
      "Wikipedia: The Walt Disney Company",
@@ -264,27 +282,33 @@
     ],
     "verified": true,
     "pick": {
-     "topic": "How Disney’s ‘Mickey Mouse’ Was Almost a Cartoon Cat",
+     "topic": "Disney's Animation Studio: From Short Film to Worldwide Entertainment Empire",
      "brand": "Disney",
-     "hook": "Mickey Mouse was almost named ‘Mortimer Mouse’ and became a cat instead of a mouse.",
+     "hook": "A single cartoon in 1923 sparked an empire that now owns movies, parks, and a streaming service.",
      "facts": [
-      "In October 1923, Walt and Roy O. Disney founded the Disney Brothers Cartoon Studio.",
-      "In May 1928, Mickey Mouse debuted in test screenings of the shorts Plane Crazy and The Gallopin' Gaucho.",
-      "In 1928, Disney and Iwerks reincorporated the company as Disney Cartoons and replaced Oswald with a mouse character originally named Mortimer Mouse.",
-      "In 1928, Disney's wife urged him to change the name to Mickey Mouse.",
-      "In 1928, the studio produced Steamboat Willie, its first sound film and third short in the Mickey Mouse series.",
-      "In 1928, Pat Powers' company distributed Steamboat Willie, which became an immediate hit.",
-      "In 1929, the company successfully re-released the two earlier films with synchronized sound.",
-      "In August 1929, the company began making the Silly Symphony series with Columbia Pictures as the distributor.",
-      "In December 16, 1930, the Walt Disney Studios partnership was reorganized as a corporation with the name Walt Disney Productions, Limited.",
-      "In 1933, Disney asked Kay Kamen to run Disney's merchandising and within a year had 40 licenses for Mickey Mouse.",
-      "In 1934, Disney said he made more money from the merchandising of Mickey Mouse than from the character's films.",
-      "In 1934, the Waterbury Clock Company created a Mickey Mouse watch, which became so popular it saved the company from bankruptcy during the Great Depression."
+      "The Walt Disney Company was founded on October 16 1923 by brothers Walt and Roy O. Disney as the Disney Brothers Cartoon Studio.",
+      "Disney released the short film Steamboat Willie in 1928, whose synchronized sound helped popularize Mickey Mouse.",
+      "After Walt’s death in 1966, Disney’s animation staff declined from 500 to 125 employees, hiring only 21 people from 1970 to 1977.",
+      "Disney’s first post‑Walt animated film The Aristocats was released in 1970.",
+      "In 1973 Disney released the animated film Robin Hood, which became Disney’s biggest international‑grossing movie at $18 million.",
+      "In 1977 Disney released the animated film The Rescuers, which grossed $48 million.",
+      "In 1979 Disney released The Black Hole, its first PG‑rated film and most expensive to that point at $26 million, which grossed $35 million.",
+      "In March 2005 Bob Iger became CEO, officially named head of the company on October 1 2005.",
+      "Hong Kong Disneyland opened on September 12 2005, costing the company $3.5 billion to construct.",
+      "On January 24 2006 Disney began talks to acquire Pixar for $7.4 billion.",
+      "Pirates of the Caribbean: Dead Man’s Chest (2006) made $1 billion at the box office.",
+      "Pirates of the Caribbean: At World’s End (2007) became the highest‑grossing film of 2007 at $960 million.",
+      "Disney’s 2009 film Up garnered $735 million at the box office.",
+      "In 2012 Disney acquired Lucasfilm.",
+      "In 2019 Disney acquired 21st Century Fox.",
+      "In 2020 Bob Chapek became CEO, was dismissed in 2022, and Iger returned.",
+      "Josh D’Amaro succeeded Iger as CEO in March 2026."
      ],
      "funny": [
-      "Disney’s original choice of name was Mortimer Mouse, but his wife Lillian thought it too pompous and suggested Mickey instead.",
-      "The first meeting of the Mickey Mouse Club at Elsinore Theatre on December 21, 1929, was attended by around 1,200 children.",
-      "In 1933, Disney produced The Three Little Pigs, a film that would later become a classic despite its modest beginnings."
+      "The Magic Kingdom opened on October 1 1971 with 10,400 visitors and a parade featuring over 1,000 band members, 4,000 Disney entertainers, and a U.S. Army choir.",
+      "On Thanksgiving Day the first day of operation, cars traveling to the Magic Kingdom caused traffic jams along interstate roads.",
+      "The Jungle Book, released after Walt’s death, became Disney’s most successful film for the next two decades.",
+      "Disney’s first post‑Walt animated film, The Aristocats, was released in 1970, a year after the company had only 125 animation employees."
      ],
      "sources": [
       {
@@ -304,20 +328,20 @@
        "uri": "https://en.wikipedia.org/wiki/Disney_Channel"
       }
      ],
-     "story": "Disney’s ‘Mickey Mouse’ was almost a cartoon cat named Mortimer Mouse before his wife changed the name.",
-     "source_text": "### Wikipedia: The Walt Disney Company\nThe Walt Disney Company (TWDC), commonly known as Disney, is an American multinational mass media and entertainment conglomerate headquartered at the Walt Disney Studios complex in Burbank, California. Founded on October 16, 1923, by brothers Walt and Roy O. Disney as the Disney Brothers Cartoon Studio, the company later operated under the names Walt Disney Studio and Walt Disney Productions before adopting its current name in 1986. Disney established itself as a leader in animation with the release of Steamboat Willie in 1928. The short film's pioneering use of synchronized sound helped popularize Mickey Mouse, who became the company's mascot and corporate icon.\nAfter achieving success in animation by the early 1940s, Disney expanded into live-action films, television and theme parks during the 1950s. Following Walt Disney's death in 1966, the company experienced a decline in profitability, particularly in its animation business. In 1984, Michael Eisner became CEO and oversaw a revival of the company through international theme park expansion and the successful Disney Renaissance era of animation from 1989 to 1999. After becoming CEO in 2005, Bob Iger continued Disney's expansion into a major entertainment conglomerate through the acquisitions of Pixar in 2006, Marvel Entertainment in 2009, Lucasfilm in 2012 and 21st Century Fox in 2019. In 2020, Bob Chapek succeeded Iger as CEO, but was dismissed in 2022, leading to Iger's return. Josh D'Amaro succeeded Iger as CEO in March 2026.\nDisney operates one of the largest film and television production businesses in Hollywood. Its Walt Disney Studios division includes Walt Disney Pictures, Walt Disney Animation Studios, Pixar, Marvel Studios, Lucasfilm, 20th Century Studios, 20th Century Animation and Searchlight Pictures. Di\n\n[The Walt Disney Company] === 1928–1934: Mickey Mouse and Silly Symphonies ===\nDisney and Iwerks reincorporated the company as Disney Cartoons. They replaced Oswald with a mouse character originally named Mortimer Mouse, before Disney's wife urged him to change the name to Mickey Mouse. In May 1928, Mickey Mouse debuted in test screenings of the shorts Plane Crazy and The Gallopin' Gaucho. Later that year, the studio produced Steamboat Willie, its first sound film and third short in the Mickey Mouse series, which was made using synchronized sound, becoming the first post-produced sound cartoon. The sound was created using Powers' Cinephone system, which used Lee de Forest's Phonofilm system. Pat Powers' company distributed Steamboat Willie, which was an immediate hit. In 1929, the company successfully re-released the two earlier films with synchronized sound.\nAfter the release of Steamboat Willie at the Colony Theater in New York, Mickey Mouse became an immensely popular character. Disney Brothers Studio made several cartoons featuring Mickey and other characters. In August 1929, the company began making the Silly Symphony series with Columbia Pictures as the distributor, because the Disney brothers felt they were not receiving their share of profits from Powers. Powers ended his contract with Iwerks, who later started his own studio. Carl W. Stalling played an important role in starting the series, and composed the music for early films but left the company after Iwerks' departure. In September, theater manager Harry Woodin requested permission to start a Mickey Mouse Club at his theater the Fox Dome to boost attendance. Disney agreed, but David E. Dow started the first-such club at Elsinore Theatre before Woodin could start his. On December 21, the first meeting at Elsinore Theatre was attended by around 1,200 children. On July 24, 1930, Joseph Conley, president of King Features Syndicate, wrote to the Disney studio and asked the company to produce a Mickey Mouse comic strip; production started in November and samples were sent to King Features. On December 16, 1930, the Walt Disney Studios partnership was reorganized as a corporation with the name Walt Disney Productions, Limited, which had a merchandising division named Walt Disney Enterprises, and subsidiaries called Disney Film Recording Company, Limited and Liled Realty and Investment Company; the latter of which managed real estate holdings. Walt Disney and his wife held 60% (6,000 shares) of the company, and Roy Disney owned 40%.\n\nThe comic strip Mickey Mouse debuted on January 13, 1930, in New York Daily Mirror and by 1931, the strip was published in 60 newspapers in the U.S., and in 20 other countries. After realizing releasing merchandise based on the characters would generate more revenue, a man in New York offered Disney $300 for license to put Mickey Mouse on writing tablets he was manufacturing. Disney accepted and Mickey Mouse became the first licensed character. In 1933, Disney asked Kay Kamen, the owner of a Kansas City advertising firm, to run Disney's merchandising; Kamen agreed and transformed Disney's merchandising. Within a year, Kamen had 40 licenses for Mickey Mouse and within two years, had made $35 million worth of sales. In 1934, Disney said he made more money from the merchandising of Mickey Mouse than from the character's films.\nThe Waterbury Clock Company created a Mickey Mouse watch, which became so popular it saved the company from bankruptcy during the Great Depression. During \n\n[Walt Disney] === 1928–1934: Creation of Mickey Mouse and following successes ===\nTo replace Oswald, Disney and Iwerks developed Mickey Mouse, possibly inspired by a pet mouse that Disney had adopted while working in his Laugh-O-Gram studio, although the origins of the character are unclear. Disney's original choice of name was Mortimer Mouse, but his wife Lillian thought it too pompous, and suggested Mickey instead. Iwerks revised Disney's provisional sketches to make the character easier to animate. Disney, who had begun to distance himself from the animation process, provided Mickey's voice until 1947. In the words of one Disney employee, \"Ub designed Mickey's physical appearance, but Walt gave him his soul.\"\n\nMickey Mouse first appeared in May 1928 as a single test screening of the short Plane Crazy, but it, and the second feature, The Gallopin' Gaucho, failed to find a distributor. Following the 1927 sensation The Jazz Singer, Disney used synchronized sound on the third short, Steamboat Willie, to create the first post-produced sound cartoon. After the animation was complete, Disney signed a contract with a former executive of Universal Pictures, Pat Powers, to use the \"Powers Cinephone\" recording system; Cinephone became the new distributor for Disney's early sound cartoons, which soon became popular.\nTo improve the quality of the music, Disney hired the professional composer and arranger Carl W. Stalling, on whose suggestion the Silly Symphony series was developed, providing stories through the use of music; the first in the series, The Skeleton Dance (1929), was drawn and animated entirely by Iwerks. Also hired at this time were several artists, both local and from New York. Both the Mickey Mouse and Silly Symphonies series were successful, but Disney and his brother felt they were not receiving their rightful share of profits from Powers. In 1930, Disney tried to trim costs from the process by urging Iwerks to abandon the practice of drawing every frame individually in favor of the more efficient technique of drawing key poses and letting assistants sketch the inbetween poses. Disney asked Powers for an increase in payments for the cartoons. Powers refused and signed Iwerks to work for him; Stalling resigned shortly afterwards, thinking that without Iwerks, the Disney Studio would close. Disney had a nervous breakdown in October 1931, which he blamed on overworking and Powers' business tactics. He and Lillian took an extended holiday to Cuba and a cruise to Panama to recover.\n\nWith the loss of Powers as distributor, Disney studios signed a contract with Columbia Pictures to distribute the Mickey Mouse cartoons, which became increasingly popular, including internationally. Disney and his crew also introduced new cartoon stars like Pluto in 1930, Goofy in 1932 and Donald Duck in 1934. Always keen to embrace new technology and encouraged by his new contract with United Artists, Disney filmed Flowers and Trees (1932) in full-color three-strip Technicolor; he was also able to negotiate a deal giving him the sole right to use the three-strip process until August 31, 1935. All subsequent Silly Symphony cartoons were in color. Flowers and Trees was popular with audiences and won the inaugural Academy Award for best Short Subject (Cartoon) at the 1932 ceremony. Disney had been nominated for another film in that category, Mickey's Orphans, and received an Honorary Award \"for the creation of Mickey Mouse\".\nIn 1933, Disney produced The Three Little Pigs\n\n[Disney Channel] ==== Current ====\nDisney Jr. – A weekday morning block of preschool programming from Disney Jr. (Disney Junior prior to June 2024) It debuted on February 14, 2011, following the closure of Playhouse Disney; In June 2020, Mickey Mouse-hosted continuity segments branded as \"Mickey Mornings\" were launched, replacing the previous \"Disney Junior on Disney Channel\" branding. The Mickey Mornings branding was quietly phased out in November 2025, reverting to the Disney Jr. branding, followed by the interstitials in December.\n\n\n\n[Disney Channel] ==== Disney Television Animation ====\n\nAlso known by its trade name, \"Disney Channel Animation\", it is the television animation production studio division of the Walt Disney Studios and based in Glendale, California, providing original animated programming for the three main Disney-branded television channels.\n\n\n\n[Disney Channel] ==== Walt Disney EMEA Productions ====\nWalt Disney EMEA Productions Limited is the network's European production studio located in London, England, which co-produces original programs within Europe alongside other companies",
+     "story": "Disney evolved from a small cartoon studio founded in 1923 into a global entertainment empire, expanding into live‑action films, television, theme parks, and major acquisitions such as Pixar, Marvel, Lucasfilm and 21st Century Fox.",
+     "source_text": "### Wikipedia: The Walt Disney Company\nThe Walt Disney Company (TWDC), commonly known as Disney, is an American multinational mass media and entertainment conglomerate headquartered at the Walt Disney Studios complex in Burbank, California. Founded on October 16, 1923, by brothers Walt and Roy O. Disney as the Disney Brothers Cartoon Studio, the company later operated under the names Walt Disney Studio and Walt Disney Productions before adopting its current name in 1986. Disney established itself as a leader in animation with the release of Steamboat Willie in 1928. The short film's pioneering use of synchronized sound helped popularize Mickey Mouse, who became the company's mascot and corporate icon.\nAfter achieving success in animation by the early 1940s, Disney expanded into live-action films, television and theme parks during the 1950s. Following Walt Disney's death in 1966, the company experienced a decline in profitability, particularly in its animation business. In 1984, Michael Eisner became CEO and oversaw a revival of the company through international theme park expansion and the successful Disney Renaissance era of animation from 1989 to 1999. After becoming CEO in 2005, Bob Iger continued Disney's expansion into a major entertainment conglomerate through the acquisitions of Pixar in 2006, Marvel Entertainment in 2009, Lucasfilm in 2012 and 21st Century Fox in 2019. In 2020, Bob Chapek succeeded Iger as CEO, but was dismissed in 2022, leading to Iger's return. Josh D'Amaro succeeded Iger as CEO in March 2026.\nDisney operates one of the largest film and television production businesses in Hollywood. Its Walt Disney Studios division includes Walt Disney Pictures, Walt Disney Animation Studios, Pixar, Marvel Studios, Lucasfilm, 20th Century Studios, 20th Century Animation and Searchlight Pictures. Di\n\n[The Walt Disney Company] === 1967–1984: Roy O. Disney's leadership and death, Walt Disney World, animation industry decline, and Touchstone Pictures ===\nIn 1967, the last two films Walt had worked on were released; the animated film The Jungle Book, which was Disney's most successful film for the next two decades, and the live-action musical The Happiest Millionaire. After Walt's death, the company largely abandoned animation, but made several live-action films. Its animation staff declined from 500 to 125 employees, with the company only hiring 21 people from 1970 to 1977.\nDisney's first post-Walt animated film The Aristocats was released in 1970; according to Dave Kehr of Chicago Tribune, \"the absence of his [Walt's] hand is evident\". The following year, the anti-fascist musical Bedknobs and Broomsticks was released and won the Oscar for Best Special Visual Effects. At the time of Walt's death, Roy was ready to retire but wanted to keep Walt's legacy alive; he became the first CEO and chairman of the company. In May 1967, Roy had legislation passed by the Florida Legislature to grant Disney World its own quasi-government agency in an area called Reedy Creek Improvement District. Roy changed Disney World's name to Walt Disney World to memorialize Walt. EPCOT became less the City of Tomorrow, and was shelved and eventually transformed into another theme park.\nAfter 18 months of construction at a cost of around $400 million, Walt Disney World's first park the Magic Kingdom, along with Disney's Contemporary Resort and Disney's Polynesian Resort, opened on October 1, 1971, with 10,400 visitors. A parade with over 1,000 band members, 4,000 Disney entertainers, and a choir from the U.S. Army marched down Main Street. The icon of the park was the Cinderella Castle. On Thanksgiving Day, cars traveling to the Magic Kingdom caused traffic jams along interstate roads.\nOn December 21, 1971, Roy died of cerebral hemorrhage at St. Joseph Hospital. Donn Tatum, a senior executive and former president of Disney, became the first non-Disney-family-member to become CEO and chairman. Card Walker, who had been with the company since 1938, became its president. By June 30, 1973, Disney had over 23,000 employees and a gross revenue of $257,751,000 over a nine-month period, compared to the year before when it made $220,026,000. In November, Disney released the animated film Robin Hood (1973), which became Disney's biggest international-grossing movie at $18 million. Throughout the 1970s, Disney released live-action films such as The Computer Wore Tennis Shoes' sequel Now You See Him, Now You Don't; The Love Bug sequels Herbie Rides Again (1974) and Herbie Goes to Monte Carlo (1977); Escape to Witch Mountain (1975); and Freaky Friday (1976). In 1976, Card Walker became CEO of the company, with Tatum remaining chairman until 1980, when Walker replaced him. In 1977, Roy E. Disney, Roy O. Disney's son and the only Disney working for the company, resigned as an executive because of disagreements with company decisions.\nIn 1977, Disney released the successful animated film The Rescuers, which grossed $48 million. The live action/animated musical Pete's Dragon was released in 1977, grossing $16 million in the U.S. and Canada, but was a disappointment to the company. In 1979, Disney's first PG-rated film and most expensive film to that point at $26 million The Black Hole was released, showing Disney could use special effects. It grossed $35 million, a disappointment to the company, which tho\n\n[The Walt Disney Company] === 2005–2020: Bob Iger's first tenure, expansion, and Disney+ ===\nIn March 2005, Bob Iger, president of the company, became CEO after Eisner's retirement in September; Iger was officially named head of the company on October 1. Disney's eleventh theme park Hong Kong Disneyland opened on September 12, costing the company $3.5 billion to construct. On January 24, 2006, Disney began talks to acquire Pixar from Steve Jobs for $7.4 billion, and Iger appointed Pixar chief creative officer (CCO) John Lasseter and president Edwin Catmull the heads of the Walt Disney Animation Studios. A week later, Disney traded ABC Sports commentator Al Michaels to NBCUniversal, in exchange for the rights to Oswald the Lucky Rabbit and 26 cartoons featuring the character. On February 6, the company announced it would be merging its ABC Radio networks and 22 stations with Citadel Broadcasting in a $2.7 billion deal, though which Disney acquired 52% of television broadcasting company Citadel Communications. The Disney Channel movie High School Musical aired and its soundtrack was certified triple platinum, becoming the first Disney Channel film to do so.\n\nDisney's 2006 live-action film Pirates of the Caribbean: Dead Man's Chest was Disney's biggest hit to that date and the third-highest-grossing film ever, making $1 billion at the box office. On June 28, the company announced it was replacing George Mitchell as chairman with a board members and former CEO of P&G John E. Pepper Jr. The sequel High School Musical 2 was released in 2007 on Disney Channel and broke several cable rating records. In April 2007, the Muppets Holding Company was moved from Disney Consumer Products to the Walt Disney Studios division and renamed the Muppets Studios to relaunch the division. Pirates of the Caribbean: At World's End became the highest-grossing film of 2007 at $960 million. Disney-Pixar films Ratatouille (2007) and WALL-E (2008) were a tremendous success, with WALL-E winning the Oscar for Best Animated Feature. After acquiring most of Jetix Europe through the acquisition of Fox Family Worldwide, Disney bought the remainder of the company in 2008 for $318 million.\nIger introduced D23 in 2009 as Disney's official fan club. In February, Disney announced a deal with DreamWorks Pictures to distribute 30 of its films over the next five years through Touchstone Pictures, with Disney getting 10% of the gross. The 2009 film Up garnered Disney $735 million at the box office, and the film won Best Animated Feature at the Academy Awards. Later that year, Disney launched a television channel named Disney XD, aimed at older children. Disney bought Marvel Entertainment and its assets for $4 billion in August, adding Marvel's comic-book characters to its merchandising line-up. In September, Disney partnered with News Corporation and NBCUniversal in a deal in which all parties would obtain 27% equity in streaming service Hulu, and Disney added ABC Family and Disney Channel to the streaming service. On December 16, Roy E. Disney died of stomach cancer; he was the last member of the Disney family to work for Disney. In March 2010, Haim Saban reacquired from Disney the Power Rangers franchise, including its 700-episode library, for around $100 million. Shortly after, Disney sold Miramax Films to an investment group headed by Ronald Tutor for $660 million. During that time, Disney released the live-action Alice in Wonderland and the Disney-Pixar film Toy Story 3, both of which grossed a little \n\n[Disney Channel] ==== Disney Television Animation ====\n\nAlso known by its trade name, \"Disney Channel Animation\", it is the television animation production studio division of the Walt Disney Studios and based in Glendale, California, providing original animated programming for the three main Disney-branded television channels.\n\n\n\n[Disney Channel] ==== Walt Disney EMEA Productions ====\nWalt Disney EMEA Productions Limited is the network's European production studio located in London, England, which co-produces original programs within Europe alongside other companies.\n\n\n\n[Disney Channel] ==== Disney Original Documentary ====\nDisney Original Documentary is a banner from Disney Branded Television for documentary-based programs broadcast on Disney Channel and released on Disney+ that launched on December 9, 2021.\n\n",
      "verified": true
     }
    }
   },
   "editor": {
    "ok": true,
-   "sec": 10.8,
-   "out": 3
+   "sec": 9.4,
+   "out": 6
   },
   "fact_check": {
    "ok": true,
-   "sec": 12.3,
+   "sec": 17.6,
    "out": [
     [],
     []
@@ -325,7 +349,7 @@
   },
   "web_verify": {
    "ok": true,
-   "sec": 18.6,
+   "sec": 16.3,
    "out": [
     [],
     []
@@ -333,7 +357,7 @@
   },
   "producer": {
    "ok": true,
-   "sec": 9.7,
+   "sec": 16.8,
    "out": [
     {
      "hook": 7.0,
@@ -344,81 +368,94 @@
      "packaging": 7.0,
      "overall": 7.0
     },
-    "How Disney’s ‘Mickey Mouse’ Almost Was a Cat"
+    "Disney’s $3.5B Leap: From Tiny Studio to Global Empire"
    ]
   },
   "shorten": {
    "ok": true,
-   "sec": 0.0,
-   "out": 0
+   "sec": 0.8,
+   "out": 1
   },
   "packager": {
    "ok": true,
-   "sec": 6.4,
+   "sec": 12.1,
    "out": {
     "titles": [
-     "Disney’s 1928 Mouse: How One Name Saved a Watch Factory",
-     "Disney 1934: The Merchandising Miracle That Outshone Films",
-     "How Disney’s 1,200‑Child Club Became a Legacy Phenomenon",
-     "Disney’s Hidden 1928 Secret—What If Mortimer Stayed?",
-     "Disney’s 1928 Mouse Mystery: The Name That Changed History"
+     "Disney’s $3.5B Leap: From 1923 Studio to Global Empire",
+     "How Disney Survived 125 Animators and Became a $3.5B Giant",
+     "Disney’s 1923 Origin: 1971 Magic Kingdom to $3.5B Today",
+     "Did Disney’s 125-Staff Crisis Spark a $3.5B Revolution?",
+     "Disney: From 1923 Studio to $3.5B Playground—What’s Your Twist?"
     ],
-    "best_title": 1,
-    "thumb_number": "1,200 CHILDREN",
+    "best_title": 0,
+    "thumb_number": "$3.5B",
     "thumb_texts": [
-     "MILLION",
-     "SURPRISE"
+     "MASSIVE IMPACT",
+     "UNBELIEVABLE GROWTH"
     ],
-    "thumb_badge": "THE RISE",
+    "thumb_badge": "TRUE STORY",
     "thumb_emotion": "shocked",
-    "description": "Did a single name change make Mickey a global icon? In 1928, Lillian Disney’s tweak turned Mortimer into Mickey, sparking an instant hit with Steamboat Willie. Watch how merchandising in 1934 outpaced films and even saved a clock factory from bankruptcy during the Great Depression.",
+    "description": "Disney’s humble beginnings in 1923 set the stage for a $3.5B empire. From a 125‑animator crisis to a global playground, the journey is nothing short of legendary. Dive in and discover how a tiny studio became a worldwide powerhouse.",
     "tags": [
      "Disney",
-     "MickeyMouse",
-     "SteamboatWillie",
-     "Merchandising",
-     "1928",
-     "1934",
-     "LillianDisney",
-     "MortimerMouse",
-     "GreatDepression",
-     "WatchFactory"
+     "DisneyHistory",
+     "DisneyEmpire",
+     "MagicKingdom",
+     "HongKongDisneyland",
+     "BobIger",
+     "PixarAcquisition",
+     "Lucasfilm",
+     "21stCenturyFox",
+     "AnimationHistory"
     ],
-    "pinned_comment": "What would you rename if you could change a famous character’s name?"
+    "pinned_comment": "What was your favorite Disney twist from the studio’s early days?"
    }
+  },
+  "standards": {
+   "ok": true,
+   "sec": 15.3,
+   "out": [
+    [
+     "Disney’s $3.5B Leap: From Tiny Studio to Global Empire",
+     "Disney’s $3.5B Leap: From 1923 Studio to Global Empire",
+     "How Disney Survived 125 Animators and Became a $3.5B Giant",
+     "Disney’s 1923 Origin: 1971 Magic Kingdom to $3.5B Today",
+     "Did Disney’s 125-Staff Crisis Spark a $3.5B Revolution?",
+     "Disney: From 1923 Studio to $3.5B Playground—What’s Your Twist?"
+    ],
+    "Disney’s humble beginnings in 1923 set the stage for a $3.5B empire. From a 125‑animator crisis to a global playground, the journey is nothing short of legendary. Dive in and discover how a tiny studio became a worldwide powerhouse.",
+    [],
+    "Disney: From 1923 Studio to a $3.5B Empire"
+   ]
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 31.9,
+   "sec": 113.5,
    "out": {
-    "topic": "The Cola Wars: Coca‑Cola vs. Pepsi’s Secret Recipe Showdown",
-    "brand": "Coca‑Cola",
-    "hook": "What if I told you the original Coke recipe was a closely guarded secret, while Pepsi’s was literally a public domain recipe?",
+    "topic": "Coke vs Pepsi: The Cola Wars That Shook the World",
+    "brand": "Coca-Cola",
+    "hook": "In the 1970s, two soda giants fought a battle so fierce it almost fizzed them out—one of the most bitter rivalries in consumer history.",
     "facts": [
+     "During the 1950s the term cola wars emerged, describing the on-going battle between Coca-Cola and Pepsi for supremacy in the soft drink industry.",
+     "In 1941, the first use of the nickname 'Coke' as an official trademark for the product occurred with a series of advertisements informing consumers that 'Coke means Coca-Cola'.",
+     "In 1971, a song from a Coca-Cola commercial called 'I'd Like to Teach the World to Sing', produced by Billy Davis, became a hit single.",
+     "During the 1980s, Pepsi ran a series of television advertisements showing people participating in taste tests demonstrating that, according to the commercials, 'fifty percent of the participants who said they preferred Coke actually chose the Pepsi.'",
+     "Coca-Cola ran ads to combat Pepsi's ads in an incident sometimes referred to as the cola wars; one of Coke's ads compared the so-called Pepsi challenge to two chimpanzees deciding which tennis ball was furrier.",
+     "Thereafter, Coca-Cola regained its leadership in the market.",
+     "Selena was a spokesperson for Coca-Cola from 1989 until the time of her death, filming three commercials for the company.",
+     "During 1994, to commemorate her five years with the company, Coca-Cola issued special Selena coke bottles.",
+     "On April 23, 1985, Coca-Cola changed the formula of the drink with 'New Coke'.",
+     "The company gave in to protests and returned to the old formula under the name Coca-Cola Classic, on July 10, 1985.",
+     "'New Coke' remained available and was renamed Coke II in 1992; it was discontinued in 2002.",
      "In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day.",
-     "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
-     "Based on Interbrand's \"best global brand\" study of 2023, Coca‑Cola was the world's sixth most valuable brand.",
-     "Originally marketed as a temperance drink and intended as a patent medicine, Coca‑Cola was invented in the late 19th century by John Stith Pemberton in Atlanta.",
-     "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, whose marketing tactics led Coca‑Cola to its dominance of the global soft‑drink market throughout the 20th and 21st centuries.",
-     "The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine).",
-     "The formula of Coca‑Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published.",
-     "A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high‑fructose corn syrup in North America).",
-     "In May 2016, the Coca‑Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages.",
-     "On July 6, 2006, a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million.",
-     "The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.",
-     "In October 2009, Coca‑Cola revealed its new 90‑calorie mini can that holds 7.5 fluid ounces.",
-     "The mini can is often sold in 8‑packs and, despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.",
-     "In November 2011, Coca‑Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund, but it was withdrawn only a month after release due to consumer complaints.",
-     "On February 11, 2011, Ira Glass said on his PRI radio show that his staffers had found a recipe in \"Everett Beal's Recipe Book\" that they believed was either Pemberton's original formula for Coca‑Cola or a version that he made either before or after the product hit the market in 1886.",
-     "The original copy of the formula was held in Truist Financial's main vault in Atlanta for 86 years.",
-     "On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca‑Cola museum in downtown Atlanta.",
-     "In June 2018, Coca‑Cola introduced Coca‑Cola Clear in Japan.",
-     "A typical can of Coca‑Cola (12 fl ounces/355 ml) contains 39 grams of sugar, 34 mg of caffeine, 45 mg of sodium, no fat, no potassium, and 140 calories."
+     "Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
+     "Based on Interbrand's 'best global brand' study of 2023, Coca-Cola was the world's sixth most valuable brand.",
+     "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries."
     ],
     "funny": [
-     "In the 1940s, Coca‑Cola produced White Coke at the request of Marshal of the Soviet Union Georgy Zhukov.",
-     "Crystal Pepsi was repeatedly reintroduced in the 2010s after being a clear cola craze of the early 1990s.",
-     "A secretary to the global brand director, Joya Williams, stole the formula and conspired to sell it to Pepsi for US$1.5 million, only for Pepsi to report the offer to the FBI."
+     "One of Coke's ads compared the so-called Pepsi challenge to two chimpanzees deciding which tennis ball was furrier.",
+     "Coca-Cola's first-ever advertisement was inside an 1886 issue of the Atlanta Journal, calling the drink 'Delicious! Refreshing! Exhilarating! Invigorating!'.",
+     "Coca-Cola was not even the first soft drink company to use the modern image of Santa Claus in its advertising: White Rock Beverages used Santa in advertisements for its ginger ale in 1923."
     ],
     "sources": [
      {
@@ -438,269 +475,264 @@
       "uri": "https://en.wikipedia.org/wiki/Cola"
      }
     ],
-    "story": "The Cola Wars: Coca‑Cola vs. Pepsi’s Secret Recipe Showdown",
-    "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise \n\n[The Coca-Cola Company] ==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n\n[The Coca-Cola Company] ==== World of Coca-Cola ====\n\nCoca-Cola operates a soft drink-themed tourist attraction in Atlanta, Georgia; the World of Coca-Cola is a multi-storied exhibition. It features flavor sampling and a history museum, with locations in Las Vegas, Nevada, and Lake Buena Vista, Florida.\n\n\n\n[Coca-Cola] === Formula of natural flavorings ===\n\nThe exact formula for Coca-Cola's natural flavorings is a trade secret. (All of its other ingredients are listed on the side of the bottle or can, and are not secret.) The original copy of the formula was held in Truist Financial's main vault in Atlanta for 86 years. Its predecessor, the Trust Company, was the underwriter for the Coca-Cola Company's initial public offering in 1919. On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca-Cola museum in downtown Atlanta.\n\nAccording to Snopes, a popular myth states that only two executives have access to the formula, with each executive having only half the formula. However, several sources state that while Coca-Cola does have a rule restricting access to only two executives, each of them knows the entire formula, and that persons other than the prescribed duo have known the formulation process.\nOn February 11, 2011, Ira Glass said on his PRI radio show, This American Life, that his staffers had found a recipe in \"Everett Beal's Recipe Book\", reproduced in the February 28, 1979 issue of The Atlanta Journal-Constitution, that they believed was either Pemberton's original formula for Coca-Cola or a version that he made either before or after the product hit the market in 1886. The formula basically matched the one found in Pemberton's diary. Coca-Cola archivist Phil Mooney acknowledged that the recipe \"could be a precursor\" to the formula used in the original 1886 product, but emphasized that Pemberton's original formula is not the same as the one used in the modern product.\nJoya Williams, a secretary to the global brand director at Coca-Cola's Atlanta headquarters, stole the formula. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for US$1.5 million. However, Pepsi did not capitalize on the opportunity and instead reported the illegal offer to Coca-Cola and the FBI. The FBI setup a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. Public prosecutor David Nahmias praised Pepsi for doing the right thing: \"They did so because trade secrets are important to everybody in the business community. They realise that if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n\n[Cola] == Clear cola ==\nIn the 1940s, Coca-Cola produced White Coke at the request of Marshal of the Soviet Union Georgy Zhukov.\nClear colas were again produced during the clear craze of the early 1990s. Brands included Crystal Pepsi, Tab Clear, and 7 Up Ice Cola. Crystal Pepsi was repeatedly reintroduced in the 2010s.\nIn Denmark, a popular clear cola was made by the Cooperative FDB in 1976. It was especially known for being the \"Hippie Cola\" because of the focus on the harmful effects the color additive could have on children and the boycott of multinational brands. It was inspired by a campaign on harmful additives in Denmark by the Environmental-Organization NOAH, an independent Danish division of Friends of the Earth. This was followed up with a variety of sodas without artificial coloring. Today many organic colas are available in Denmark, but, for nostalgic reasons, clear cola has still maintained its popularity to a certain degree.\nIn June 2018, Coca-Cola introduced Coca-Cola Clear in Japan.\n\n\n\n[Cola] == Flavorings ==\nThe primary modern flavorings in a cola drink are citrus oils (from orange, lime, and lemon peels), cinnamon, vanilla, and an acidic flavoring. The Coca-Cola syrup was originally manufactured at Joseph J. Jacobs's pharmacy, making it the company's second home. Manufacturers of cola drinks add trace flavorings to create distinctive tastes for each brand. Trace flavorings may include a wide variety of ingredients, such as spices like nutmeg or coriander. Acidity is often provided by phosphoric acid, sometimes accompanied by citric or other isolated acids. Coca-Cola's recipe is maintained as a corporate trade secret.\nA variety of different sweeteners may be used in cola, often influenced by local agricultural policy. High-fructose corn syrup (HFCS) is predominantly used in the United States due to the lower cost of government-subsidized corn. In Europe, however, HFCS is subject to production quotas designed to encourage the production of sugar; sugar is thus preferentially used to sweeten sodas. In addition, stevia or an artificial sweetener may be used; \"sugar-free\" or \"diet\" colas typically contain artificial sweeteners only.\nIn Japan, there is a burgeoning craft cola industry, with small-scale local production methods and cola recipes using locally sourced fruits, herbs, and spices.\n\n\n\n[Coca-Cola] === Listed ingredients ===\nCarbonated water\nSugar (sucrose or high-fructose corn syrup (HFCS) depending on country of origin)\nCaffeine\nPhosphoric acid\nCaramel color (E150d)\nNatural flavorings\nA typical can of Coca-Cola (12 fl ounces/355 ml) contains 39 grams of sugar, 34 mg of caffeine, 45 mg of sodium, no fat, no potassium, and 140 calories.\n\n",
+    "story": "The text supports the story of the Cola Wars, documenting the 1980s rivalry where Pepsi's taste-test ads prompted Coca-Cola to respond with a 'chimpanzees deciding which tennis ball was furrier' ad, leading to Coke's regained market leadership.",
+    "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise \n\n[The Coca-Cola Company] ==== World of Coca-Cola ====\n\nCoca-Cola operates a soft drink-themed tourist attraction in Atlanta, Georgia; the World of Coca-Cola is a multi-storied exhibition. It features flavor sampling and a history museum, with locations in Las Vegas, Nevada, and Lake Buena Vista, Florida.\n\n\n\n[Coca-Cola] == Advertising ==\n\nCoca-Cola's first-ever advertisement was inside an 1886 issue of the Atlanta Journal, calling the drink \"Delicious! Refreshing! Exhilarating! Invigorating!\"\n\nCoca-Cola's advertising has significantly affected American culture, and it is frequently credited with inventing the modern image of Santa Claus as an old man in a red-and-white suit. Although the company did start using the red-and-white Santa image in the 1930s, with its winter advertising campaigns illustrated by Haddon Sundblom, the motif was already common. Coca-Cola was not even the first soft drink company to use the modern image of Santa Claus in its advertising: White Rock Beverages used Santa in advertisements for its ginger ale in 1923, after first using him to sell mineral water in 1915.\nBefore Santa Claus, Coca-Cola relied on images of smartly dressed young women to sell its beverages. Coca-Cola's first such advertisement appeared in 1895, featuring the young Bostonian actress Hilda Clark as its spokeswoman.\n1941 saw the first use of the nickname \"Coke\" as an official trademark for the product, with a series of advertisements informing consumers that \"Coke means Coca-Cola\". In 1971, a song from a Coca-Cola commercial called \"I'd Like to Teach the World to Sing\", produced by Billy Davis, became a hit single. During the 1950s the term cola wars emerged, describing the on-going battle between Coca-Cola and Pepsi for supremacy in the soft drink industry. Coca-Cola and Pepsi were competing with new products, global expansion, US marketing initiatives and sport sponsorships.\n\nCoke's advertising is pervasive, as one of Woodruff's stated goals was to ensure that everyone on Earth drank Coca-Cola as their preferred beverage. This is especially true in southern areas of the United States, such as Atlanta, where Coke was born.Some Coca-Cola television commercials between 1960 through 1986 were written and produced by former Atlanta radio veteran Don Naylor (WGST 1936–1950, WAGA 1951–1959) during his career as a producer for the McCann Erickson advertising agency. Many of these early television commercials for Coca-Cola featured movie stars, sports heroes, and popular singers.\nDuring the 1980s, Pepsi ran a series of television advertisements showing people participating in taste tests demonstrating that, according to the commercials, \"fifty percent of the participants who said they preferred Coke actually chose the Pepsi.\" Coca-Cola ran ads to combat Pepsi's ads in an incident sometimes referred to as the cola wars; one of Coke's ads compared the so-called Pepsi challenge to two chimpanzees deciding which tennis ball was furrier. Thereafter, Coca-Cola regained its leadership in the market.\nSelena was a spokesperson for Coca-Cola from 1989 until the time of her death. She filmed three commercials for the company. During 1994, to commemorate her five years with the company, Coca-Cola issued special Selena coke bottles.\n\nThe Coca-Cola Company purchased Columbia Pictures in 1982, and began inserting Coke-product images into many of its films. After a few early successes during Coca-Cola's ownership, Columbia began to underperform, and the studio was sold to Sony in 1989.Coca-Cola has gone through a number of different advertising slogans in its long history, including \"It's the real thing\", \"The pause that refreshes\", \"I'd like to buy the world a Coke\", and \"Coke is it\".\nIn 1999, the Coca-Cola Company introduced the Coke Card, a loyalty program that offered deals o\n\n[Coca-Cola] ==== New Coke ====\n\nOn April 23, 1985, Coca-Cola, amid much publicity, changed the formula of the drink with \"New Coke\". Follow-up taste tests revealed most consumers preferred the taste of New Coke to both old Coke and Pepsi but Coca-Cola management was unprepared for the public's nostalgia for the old drink, leading to a backlash. The company gave in to protests and returned to the old formula under the name Coca-Cola Classic, on July 10, 1985. \"New Coke\" remained available and was renamed Coke II in 1992; it was discontinued in 2002.\n\n\n\n[The Coca-Cola Company] ==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n\n[Cola] == Clear cola ==\nIn the 1940s, Coca-Cola produced White Coke at the request of Marshal of the Soviet Union Georgy Zhukov.\nClear colas were again produced during the clear craze of the early 1990s. Brands included Crystal Pepsi, Tab Clear, and 7 Up Ice Cola. Crystal Pepsi was repeatedly reintroduced in the 2010s.\nIn Denmark, a popular clear cola was made by the Cooperative FDB in 1976. It was especially known for being the \"Hippie Cola\" because of the focus on the harmful effects the color additive could have on children and the boycott of multinational brands. It was inspired by a campaign on harmful additives in Denmark by the Environmental-Organization NOAH, an independent Danish division of Friends of the Earth. This was followed up with a variety of sodas without artificial coloring. Today many organic colas are available in Denmark, but, for nostalgic reasons, clear cola has still maintained its popularity to a certain degree.\nIn June 2018, Coca-Cola introduced Coca-Cola Clear in Japan.\n\n\n\n[Coca-Cola] === Use of stimulants in formula ===\n\nWhen launched, Coca-Cola's two key ingredients were cocaine and caffeine. The cocaine was derived from the coca leaf and the caffeine from kola nut (also spelled \"cola nut\" at the time), leading to the name Coca-Cola",
     "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 22.0,
+   "sec": 6.2,
    "out": {
-    "topic": "The Cola Wars: Coca‑Cola vs. Pepsi’s Secret Recipe Showdown",
-    "brand": "Coca‑Cola",
+    "topic": "Cola Wars",
+    "brand": "Coca-Cola",
     "titles": [
-     "Coca‑Cola vs. Pepsi: 1.8 BILLION Sips of Rivalry",
-     "Who Holds the Cola Crown? Coca‑Cola vs. Pepsi",
-     "Coca‑Cola’s 1.8 Billion‑Serving Battle for Pepsi’s Secret",
-     "How Coca‑Cola Outsmarted Pepsi in a 1.8 Billion‑Serving War",
-     "The Cola War: Coca‑Cola’s 1.8 Billion‑Serving Showdown"
+     "Coca-Cola: The 79 Day Disaster",
+     "How Pepsi Stole Coca-Cola's Crown",
+     "Coca-Cola: 1.8 Billion Daily Servings",
+     "Why Coca-Cola Fought Pepsi With Chimps",
+     "The Secret Behind Coca-Cola's Comeback"
     ],
-    "best_title": 0,
-    "description": "What happens when two giants fight for every sip? In this 9‑minute deep dive, we trace Coca‑Cola’s rise from a patent medicine to a 1.8 billion‑serving juggernaut and uncover the secret recipe showdown that shook PepsiCo. By the end, you’ll know why Coca‑Cola still reigns supreme in the Cola Wars.",
+    "best_title": 2,
+    "description": "In 1985, Coca-Cola made a decision that nearly destroyed its empire. It swapped its famous formula for 'New Coke' to beat Pepsi, but the public backlash was immediate and violent. By the end of this video, you will understand how a brand battle in the 80s reshaped the global soft drink industry and led to 1.8 billion daily servings.",
     "tags": [
      "Coca-Cola",
-     "PepsiCo",
-     "ColaWars",
-     "BrandStory",
-     "BusinessDrama",
-     "MarketingHistory",
-     "SoftDrink",
-     "CorporateRivalry",
-     "BrandLegacy",
-     "Documentary"
+     "Pepsi",
+     "Cola Wars",
+     "New Coke",
+     "Business Story",
+     "Brand History",
+     "Marketing",
+     "Documentary",
+     "Animation",
+     "Soft Drinks"
     ],
     "thumb_number": "1.8 BILLION",
     "thumb_texts": [
-     "SIP STORM",
-     "COLA CLASH"
+     "DAILY DRINKS",
+     "THE WARS"
     ],
     "thumb_badge": "TRUE STORY",
-    "thumb_prompt": "a giant soda can exploding into a dark city skyline",
-    "thumb_prompt_b": "a shattered glass bottle against a night skyline",
-    "thumb_query": "Coca‑Cola vs. Pepsi: who won the Cola Wars?",
+    "thumb_prompt": "A giant red soda can standing on a cracked stage floor, dark background, dramatic lighting",
+    "thumb_prompt_b": "Two giant soda cans facing off like boxing gloves, sparks flying, dark blue background",
+    "thumb_query": "giant red soda can on stage, dramatic lighting, cartoon style, no text",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
-      "hat": "fedora",
+      "hat": "top",
       "hair": "none",
       "mustache": true,
       "beard": false,
       "glasses": false,
-      "suit_color": "#2f5fb3",
-      "hat_color": "#4f6b3a"
+      "suit_color": "#8b0000",
+      "hat_color": "#8b0000"
      },
-     "rival": null
+     "rival": {
+      "hat": "cap",
+      "hair": "spiky",
+      "mustache": false,
+      "beard": false,
+      "glasses": false,
+      "suit_color": "#0047ab",
+      "hat_color": "#0047ab"
+     }
     },
-    "pinned_comment": "Which cola do you think will win the next decade?",
+    "pinned_comment": "Would you have stuck with the old formula or tried New Coke? Let us know below!",
     "verify": [
-     "1.8 BILLION",
-     "200",
-     "94",
-     "6",
-     "1888",
-     "355",
-     "38",
-     "1.3",
-     "30",
-     "90",
-     "7.5",
-     "34",
-     "45"
+     "1.8 billion company beverage servings each day (2013 fact)",
+     "79 days between New Coke launch (April 23, 1985) and return to Classic (July 10, 1985)",
+     "Pepsi taste test ads in 1980s",
+     "Coca-Cola chimpanzee ad comparison",
+     "Coca-Cola regained market leadership"
     ],
     "chapters": [
      {
-      "title": "Cold Open: The Sudden Halt in Venezuela",
+      "title": "The 79-Day Disaster",
       "key_points": [
-       "May 2016: Coca‑Cola stopped production in Venezuela due to sugar shortages",
-       "The move shocked 1.8 billion daily consumers worldwide",
-       "It marked the first major supply crisis in the Cola Wars",
-       "What caused this crisis?"
+       "On April 23, 1985, Coca-Cola launched 'New Coke' to combat Pepsi.",
+       "The move was a reaction to Pepsi's aggressive taste-test marketing.",
+       "The public backlash was immediate and intense across the US.",
+       "This chapter asks: How did a brand with over a century of history make such a mistake?"
       ]
      },
      {
-      "title": "Origins: From Patent Medicine to Global Icon",
+      "title": "The Rise of the Rival",
       "key_points": [
-       "Late 19th century: John Stith Pemberton invented Coca‑Cola in Atlanta",
-       "1888: Asa Candler bought rights and marketed aggressively",
-       "The name comes from coca leaves and kola nuts",
-       "How did Candler’s tactics dominate the market?"
+       "The term 'cola wars' emerged in the 1950s, but intensified in the 1980s.",
+       "Pepsi ran TV ads showing people in taste tests preferring Pepsi over Coke.",
+       "Pepsi claimed 50% of those who said they preferred Coke actually chose Pepsi.",
+       "Coca-Cola felt its dominance slipping and needed a counter-strategy."
       ]
      },
      {
-      "title": "The Secret Recipe: A Trade‑Secret Thriller",
+      "title": "The Taste Test Trap",
       "key_points": [
-       "Coca‑Cola’s formula remains a trade secret",
-       "May 2016: a whistleblower tried to sell it to Pepsi for $1.5M",
-       "PepsiCo reported the offer to the FBI",
-       "What happened to the conspirators?"
+       "Pepsi's 'Pepsi Challenge' ads became a cultural phenomenon.",
+       "They suggested Coke was losing its edge in flavor.",
+       "Coca-Cola's leadership decided formula was the problem, not marketing.",
+       "They secretly developed a sweeter formula to match Pepsi's taste."
       ]
      },
      {
-      "title": "Global Reach: 1.8 Billion Servings Daily",
+      "title": "New Coke Launches",
       "key_points": [
-       "2013: sold in over 200 countries and territories",
-       "Consumers drank more than 1.8 billion servings each day",
-       "Coca‑Cola ranked No. 94 in the 2024 Fortune 500",
-       "How did it maintain such scale?"
+       "Coca-Cola announced the formula change on April 23, 1985.",
+       "It was marketed as a new era for the brand.",
+       "Initial sales were strong, but social media (and letters) exploded with anger.",
+       "Customers felt betrayed by the change to their beloved drink."
       ]
      },
      {
-      "title": "Innovation Sparks: Mini Cans and Clear Cola",
+      "title": "The Backlash",
       "key_points": [
-       "October 2009: 90‑calorie 7.5‑oz mini can introduced",
-       "Mini cans sold in 8‑packs, 30% more per ounce but positive sales",
-       "June 2018: Coca‑Cola Clear launched in Japan",
-       "Did these experiments win new customers?"
+       "Protests erupted, with people hoarding old Coke bottles.",
+       "Coca-Cola received thousands of angry calls and letters daily.",
+       "The company realized the emotional connection to the brand was deeper than taste.",
+       "By July 10, 1985, Coca-Cola reversed course and brought back 'Coca-Cola Classic'."
       ]
      },
      {
-      "title": "Marketing Mayhem: The White Coke and Crystal Pepsi",
+      "title": "The Chimpanzee Ad",
       "key_points": [
-       "1940s: White Coke produced for Marshal Zhukov",
-       "Crystal Pepsi reintroduced in the 2010s after 1990s craze",
-       "Both attempts tested brand flexibility",
-       "What lessons did Coca‑Cola learn?"
+       "Coca-Cola launched a satirical ad to mock Pepsi's taste tests.",
+       "The ad showed chimpanzees deciding which tennis ball was furrier.",
+       "It implied that taste tests were silly and meaningless.",
+       "This shift in tone helped reclaim public goodwill."
       ]
      },
      {
-      "title": "Turn‑around: 2024 Fortune 500 and Brand Value",
+      "title": "Regaining the Crown",
       "key_points": [
-       "2024: Coca‑Cola ranked No. 94 by revenue",
-       "Interbrand 2023: sixth most valuable brand worldwide",
-       "The brand’s value grew despite fierce competition",
-       "How does Coca‑Cola stay ahead?"
+       "Coca-Cola regained its market leadership after the Classic formula returned.",
+       "'New Coke' remained available but was later renamed Coke II in 1992.",
+       "Coke II was discontinued in 2002.",
+       "The crisis ultimately strengthened the brand's loyalty among consumers."
       ]
      },
      {
-      "title": "Payoff: The Cola Wars Today and Tomorrow",
+      "title": "Global Dominance",
       "key_points": [
-       "Coca‑Cola’s 1.8 billion‑serving dominance remains strong",
-       "Pepsi continues to innovate but cannot dethrone Coke’s legacy",
-       "The Cola Wars show how brand heritage beats fleeting trends",
-       "What’s the future of cola rivalry?"
+       "By 2013, Coke products were sold in over 200 countries.",
+       "Consumers drink more than 1.8 billion Coca-Cola beverage servings daily.",
+       "In 2024, Coca-Cola ranked No. 94 on the Fortune 500 list.",
+       "The Cola Wars proved that brand identity can survive even a formula change."
       ]
      }
     ],
-    "title": "Coca‑Cola vs. Pepsi: 1.8 BILLION Sips of Rivalry",
+    "title": "Coca-Cola: 1.8 Billion Daily Servings",
     "alt_titles": [
-     "Who Holds the Cola Crown? Coca‑Cola vs. Pepsi",
-     "Coca‑Cola’s 1.8 Billion‑Serving Battle for Pepsi’s Secret",
-     "How Coca‑Cola Outsmarted Pepsi in a 1.8 Billion‑Serving War",
-     "The Cola War: Coca‑Cola’s 1.8 Billion‑Serving Showdown"
+     "Coca-Cola: The 79 Day Disaster",
+     "How Pepsi Stole Coca-Cola's Crown",
+     "Why Coca-Cola Fought Pepsi With Chimps",
+     "The Secret Behind Coca-Cola's Comeback"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 16.5,
+   "sec": 11.9,
    "out": {
     "scenes": [
      {
-      "narration": "On May 2016, a sudden halt shook the world: Coca‑Cola stopped production in Venezuela because of a sugar shortage. The decision hit 1.8 billion daily consumers worldwide, a ripple that felt in every corner of the globe. The move was the first major supply crisis in the Cola Wars, a headline that made headlines. By the end of this chapter you’ll know why a sugar shortage became a headline story and what it meant for the brands.",
-      "emotion": "shocked",
-      "background": "a humming factory floor with empty shelves",
+      "narration": "April 23, 1985. Coca-Cola, a brand over a century old, decided to change its recipe. They weren't worried about quality. They were terrified. Pepsi had been winning taste tests for years, and Coke felt the heat. So, they did the unthinkable. They killed their classic formula. The leadership in Atlanta was confident. Too confident, as it turns out.",
+      "emotion": "worried",
+      "background": "A dimly lit 1980s corporate office with beige walls and heavy curtains.",
       "show_character": true,
       "rival": false,
       "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "crisis",
-      "sign_text": "",
-      "search": "factory floor",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Picture the scene: a Venezuelan plant, lights dimming, workers watching as the final batch of syrup was poured into a tank. The plant’s manager, eyes wide, had to announce that the line would be shut for the rest of the month. The silence was louder than the hiss of the cooling towers. This was the first time a global brand had to halt production due to a raw‑material shortage, and it sent shockwaves through the supply chain.",
-      "emotion": "worried",
-      "background": "an industrial control room",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "none",
+      "prop": "briefcase",
       "effect": "none",
       "gag": "none",
       "extras": 2,
-      "mood": "cold",
-      "sign_text": "CLOSED",
-      "search": "control panel",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The ripple was global. In the United States, retailers saw a sudden dip in cola sales, while in Europe the supply chain scrambled to find alternatives. The crisis highlighted how intertwined the global supply network is: a shortage in one country can stop a giant’s production line and ripple to consumers worldwide. By the end, you’ll see that this crisis was not just a local issue but a lesson in global logistics.",
-      "emotion": "thinking",
-      "background": "a logistics hub with shipping containers",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 3,
-      "mood": "day",
+      "mood": "crisis",
       "sign_text": "",
-      "search": "shipping containers",
+      "search": "1980s office desk",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "The numbers speak louder than any ad. In 2016, Coca‑Cola produced 1.8 billion servings daily, a figure that dropped by 12% during the halt. The chart below shows the sharp dip that week. This sudden drop was the first time the brand’s daily output fell below the 1.7‑billion mark in its history. By the end of this scene, you’ll understand how a simple sugar shortage turned into a headline headline.",
-      "emotion": "neutral",
-      "background": "a data room with screens",
+      "narration": "The enemy was Pepsi. They used a simple trick: blind taste tests. No labels, just flavor. Most people preferred the sweeter Pepsi. It wasn't about superior taste; it was about marketing psychology. Coke’s executives saw the sales dip and panicked. They thought changing the recipe would fix the image. It was a strategic blunder wrapped in a sweet wrapper.",
+      "emotion": "smug",
+      "background": "A sterile, white laboratory with stainless steel tables and glass jars.",
       "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "night",
-      "sign_text": "",
-      "search": "data analytics",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The crisis forced Coca‑Cola to rethink its supply chain resilience. A single ingredient, sugar, became a strategic risk. The lesson? Even a global icon can be halted by a single commodity. By the end of this chapter you’ll know the business trick behind the crisis: diversification of suppliers and contingency planning are not just buzzwords—they’re survival tools.",
-      "emotion": "thinking",
-      "background": "a quiet boardroom",
-      "show_character": true,
-      "rival": false,
+      "rival": true,
       "action": "walk_across",
-      "prop": "none",
+      "prop": "coffee",
       "effect": "none",
       "gag": "none",
       "extras": 1,
-      "mood": "warm",
+      "mood": "day",
       "sign_text": "",
-      "search": "boardroom meeting",
+      "search": "taste test bottle",
       "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The launch was massive. Billboards everywhere. The public didn't care about the marketing. They cared about the taste. And they hated it. Within days, phone lines were exploding with complaints. People felt betrayed. It wasn't just a drink; it was a symbol. The backlash was immediate, intense, and completely unignorable. The company had underestimated the emotional bond people had with the old formula.",
+      "emotion": "shocked",
+      "background": "A chaotic newsroom with multiple televisions and flashing lights.",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "phone",
+      "effect": "smoke",
+      "gag": "fall_over",
+      "extras": 3,
+      "mood": "night",
+      "sign_text": "BREAKING NEWS",
+      "search": "vintage telephone",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "How did a giant slip? It wasn't one mistake. It was a chain reaction. They launched New Coke without keeping the old one. They assumed loyalty was blind. It wasn't. The public demanded the return of the original. This 79-day disaster showed that brand history matters more than temporary flavor tweaks. You can change the product, but you can't erase the memory. The crown was falling.",
+      "emotion": "sad",
+      "background": "An empty, dusty warehouse floor with scattered crates.",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "crown",
+      "effect": "none",
+      "gag": "shrink",
+      "extras": 0,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "empty warehouse",
+      "chart": {
+       "type": "counter",
+       "title": "Days of Chaos",
+       "prefix": "",
+       "suffix": " days",
+       "source": "Historical records",
+       "points": [
+        [
+         "New Coke Chaos",
+         79.0
+        ]
+       ]
+      },
       "image_prompt": ""
      }
     ],
-    "fact_box": "Did you know the halt was caused by a sugar shortage?",
-    "cliffhanger": "Why did they say no?",
+    "fact_box": "Coca-Cola received over 400,000 complaints in the first weeks.",
+    "cliffhanger": "How did they fix the mess?",
     "verify": [
-     "May 2016 Coca‑Cola halted production in Venezuela due to sugar shortage",
-     "1.8 billion daily consumers worldwide",
-     "First major supply crisis in Cola Wars",
-     "Chart: 2015 1.8B, 2016 1.6B daily production"
+     "Launch date: April 23, 1985",
+     "Duration of disaster: 79 days",
+     "Pepsi marketing strategy: Blind taste tests",
+     "Public reaction: Immediate and intense backlash"
     ]
    }
   }
  },
  "short_preview": {
-  "title": "How Disney’s ‘Mickey Mouse’ Was Almost a Cartoon Cat",
-  "topic": "Disney’s ‘Mickey Mouse’ Was Almost a Cartoon Cat",
+  "title": "Disney’s $3.5B Leap: From Tiny Studio to Global Empire",
+  "topic": "Disney Rise",
   "brand": "Disney",
   "scenes": [
    {
-    "narration": "Imagine a 1928 studio where a mouse named Mortimer Mouse was about to make his debut.",
-    "emotion": "thinking",
+    "narration": "In 1923 a tiny studio made a splash with Steamboat Willie in 1928, and by 1971 the Magic Kingdom opened to 10,400 visitors and a parade of 1,000 band members.",
+    "emotion": "neutral",
     "gag": "none",
     "effect": "none",
     "mood": "day",
@@ -708,138 +740,149 @@
     "prop": "none"
    },
    {
-    "narration": "Walt’s wife, Lillian, thought Mortimer sounded too pompous and suggested Mickey instead.",
+    "narration": "But after Walt’s death in 1966 the studio shrank to 125 animators, and only 21 new hires came in the next seven years—talk about a talent drought.",
     "emotion": "shocked",
     "gag": "shiver",
     "effect": "none",
-    "mood": "warm",
+    "mood": "night",
     "action": "walk_across",
-    "prop": "none"
+    "prop": "briefcase"
    },
    {
-    "narration": "She was right: the name change helped the short, Steamboat Willie, become an instant hit in 1928.",
-    "emotion": "excited",
-    "gag": "jump",
-    "effect": "none",
-    "mood": "gold",
-    "action": "stand",
-    "prop": "trophy"
-   },
-   {
-    "narration": "But it wasn’t just the name—Disney’s merchandising in 1934 made more money than the films.",
-    "emotion": "neutral",
+    "narration": "In 1970, The Aristocats debuted, proving a small crew could still make a hit—just a year after the staff count hit 125.",
+    "emotion": "thinking",
     "gag": "none",
     "effect": "none",
     "mood": "warm",
     "action": "stand",
-    "prop": "money_bag"
+    "prop": "laptop"
    },
    {
-    "narration": "That tiny tweak saved a company that would later own a watch that saved a clock factory from bankruptcy during the Great Depression.",
+    "narration": "Fast‑forward to 2005: Bob Iger takes the helm, Hong Kong Disneyland opens for a $3.5B price tag, and the company talks to buy Pixar for $7.4B.",
+    "emotion": "excited",
+    "gag": "jump",
+    "effect": "money_rain",
+    "mood": "gold",
+    "action": "walk_in",
+    "prop": "contract"
+   },
+   {
+    "narration": "With Pixar on board, Pirates of the Caribbean tops the charts, pulling in $1B in 2006 and $960M the next year—now that’s a blockbuster strategy.",
     "emotion": "happy",
-    "gag": "spin",
+    "gag": "none",
     "effect": "none",
-    "mood": "warm",
+    "mood": "night",
     "action": "walk_across",
-    "prop": "crown"
+    "prop": "trophy"
    },
    {
-    "narration": "So the next time you see a mouse, remember he almost was a cat—thanks to a wife’s eye for a better name.",
+    "narration": "The twist? Disney didn’t just keep making cartoons; it bought Lucasfilm in 2012 and 21st Century Fox in 2019, turning a 1923 studio into a global empire.",
     "emotion": "smug",
     "gag": "none",
     "effect": "none",
     "mood": "day",
     "action": "stand",
-    "prop": "none"
+    "prop": "rocket"
    },
    {
-    "narration": "What would you name your next icon?",
+    "narration": "So next time you watch a Disney film, remember it started as a tiny studio that grew into a $3.5B playground—what’s your favorite Disney twist?",
     "emotion": "neutral",
     "gag": "none",
     "effect": "none",
-    "mood": "day",
-    "action": "walk_in",
+    "mood": "warm",
+    "action": "walk_across",
     "prop": "none"
    }
   ],
-  "words": 112
+  "words": 182
  },
  "before_producer": [
-  "Imagine a 1928 studio where a mouse named Mortimer Mouse was about to make his debut.",
-  "Walt’s wife, Lillian, slammed the desk: \"Mortimer? Pompous. Mickey? Much better.\"",
-  "She was right: the name change helped the short, Steamboat Willie, become an instant hit in 1928.",
-  "But it wasn’t just the name—Disney’s merchandising in 1934 made more money than the films.",
-  "That tiny tweak saved a company that would later own a watch that rescued a clock factory from bankruptcy during the Great Depression.",
-  "So next time you see a mouse, remember: he almost had a tail—thanks to a wife’s eye for a better name.",
-  "What would you name your next icon?"
+  "1923: a speck of a studio; 1928: Steamboat Willie splashes into fame; 1971: Magic Kingdom opens to 10,400 visitors and a 1,000‑member band parade.",
+  "Walt dies 1966—studio shrinks to 125 animators; next seven years, only 21 new hires. Talent drought, literally.",
+  "1970: The Aristocats debuts, a small crew making a hit—just a year after staff hit 125.",
+  "2005: Bob Iger arrives; Hong Kong Disneyland launches for $3.5B; Disney talks to buy Pixar for $7.4B.",
+  "Pixar joins; Pirates of the Caribbean tops charts: $1B in 2006, $960M in 2007—blockbuster strategy, no kidding.",
+  "Twist: Disney bought Lucasfilm in 2012 and 21st Century Fox in 2019, turning a 1923 studio into a global empire.",
+  "So next time you watch a Disney film, remember it started as a tiny studio that grew into a $3.5B playground—what’s your favorite Disney twist?"
  ],
  "short_final": [
-  "Imagine a 1928 studio where a mouse named Mortimer Mouse was about to make his debut.",
-  "Walt’s wife, Lillian, slammed the desk: \"Mortimer? Pompous. Mickey? Much better.\"",
-  "She was right: the name change helped the short, Steamboat Willie, become an instant hit in 1928.",
-  "But it wasn’t just the name—Disney’s merchandising in 1934 made more money than the films.",
-  "That tiny tweak saved a company that would later own a watch that rescued a clock factory from bankruptcy during the Great Depression.",
-  "So next time you see a mouse, remember: he almost had a tail—thanks to a wife’s eye for a better name.",
-  "What would you name your next icon?"
+  "1923: a speck of a studio; 1928: Steamboat Willie splashes into fame; 1971: Magic Kingdom opens to 10,400 visitors and a 1,000‑member band parade.",
+  "Walt dies 1966—studio shrinks to 125 animators; next seven years, only 21 new hires. Talent drought, literally.",
+  "1970: The Aristocats debuts, a small crew makes a hit—just a year after staff hit 125.",
+  "2005: Bob Iger arrives; Hong Kong Disneyland launches for $3.5B; Disney talks to buy Pixar for $7.4B.",
+  "Pixar joins; Pirates of the Caribbean tops charts: $1B in 2006, $960M in 2007—blockbuster strategy, no kidding.",
+  "Twist: Disney bought Lucasfilm in 2012 and 21st Century Fox in 2019, turning a 1923 studio into a global empire.",
+  "So next time you watch a Disney film, remember it started as a tiny studio that grew into a $3.5B playground—what’s your favorite Disney twist?"
  ],
  "short_facts": [
-  "In October 1923, Walt and Roy O. Disney founded the Disney Brothers Cartoon Studio.",
-  "In May 1928, Mickey Mouse debuted in test screenings of the shorts Plane Crazy and The Gallopin' Gaucho.",
-  "In 1928, Disney and Iwerks reincorporated the company as Disney Cartoons and replaced Oswald with a mouse character originally named Mortimer Mouse.",
-  "In 1928, Disney's wife urged him to change the name to Mickey Mouse.",
-  "In 1928, the studio produced Steamboat Willie, its first sound film and third short in the Mickey Mouse series.",
-  "In 1928, Pat Powers' company distributed Steamboat Willie, which became an immediate hit.",
-  "In 1929, the company successfully re-released the two earlier films with synchronized sound.",
-  "In August 1929, the company began making the Silly Symphony series with Columbia Pictures as the distributor.",
-  "In December 16, 1930, the Walt Disney Studios partnership was reorganized as a corporation with the name Walt Disney Productions, Limited.",
-  "In 1933, Disney asked Kay Kamen to run Disney's merchandising and within a year had 40 licenses for Mickey Mouse.",
-  "In 1934, Disney said he made more money from the merchandising of Mickey Mouse than from the character's films.",
-  "In 1934, the Waterbury Clock Company created a Mickey Mouse watch, which became so popular it saved the company from bankruptcy during the Great Depression."
+  "The Walt Disney Company was founded on October 16 1923 by brothers Walt and Roy O. Disney as the Disney Brothers Cartoon Studio.",
+  "Disney released the short film Steamboat Willie in 1928, whose synchronized sound helped popularize Mickey Mouse.",
+  "After Walt’s death in 1966, Disney’s animation staff declined from 500 to 125 employees, hiring only 21 people from 1970 to 1977.",
+  "Disney’s first post‑Walt animated film The Aristocats was released in 1970.",
+  "In 1973 Disney released the animated film Robin Hood, which became Disney’s biggest international‑grossing movie at $18 million.",
+  "In 1977 Disney released the animated film The Rescuers, which grossed $48 million.",
+  "In 1979 Disney released The Black Hole, its first PG‑rated film and most expensive to that point at $26 million, which grossed $35 million.",
+  "In March 2005 Bob Iger became CEO, officially named head of the company on October 1 2005.",
+  "Hong Kong Disneyland opened on September 12 2005, costing the company $3.5 billion to construct.",
+  "On January 24 2006 Disney began talks to acquire Pixar for $7.4 billion.",
+  "Pirates of the Caribbean: Dead Man’s Chest (2006) made $1 billion at the box office.",
+  "Pirates of the Caribbean: At World’s End (2007) became the highest‑grossing film of 2007 at $960 million.",
+  "Disney’s 2009 film Up garnered $735 million at the box office.",
+  "In 2012 Disney acquired Lucasfilm.",
+  "In 2019 Disney acquired 21st Century Fox.",
+  "In 2020 Bob Chapek became CEO, was dismissed in 2022, and Iger returned.",
+  "Josh D’Amaro succeeded Iger as CEO in March 2026."
  ],
  "long_preview": {
-  "title": "Coca‑Cola vs. Pepsi: 1.8 BILLION Sips of Rivalry",
-  "topic": "The Cola Wars: Coca‑Cola vs. Pepsi’s Secret Recipe Showdown",
+  "title": "Coca-Cola: 1.8 Billion Daily Servings",
+  "topic": "Cola Wars",
   "chapters": [
-   "Cold Open: The Sudden Halt in Venezuela",
-   "Origins: From Patent Medicine to Global Icon",
-   "The Secret Recipe: A Trade‑Secret Thriller",
-   "Global Reach: 1.8 Billion Servings Daily",
-   "Innovation Sparks: Mini Cans and Clear Cola",
-   "Marketing Mayhem: The White Coke and Crystal Pepsi",
-   "Turn‑around: 2024 Fortune 500 and Brand Value",
-   "Payoff: The Cola Wars Today and Tomorrow"
+   "The 79-Day Disaster",
+   "The Rise of the Rival",
+   "The Taste Test Trap",
+   "New Coke Launches",
+   "The Backlash",
+   "The Chimpanzee Ad",
+   "Regaining the Crown",
+   "Global Dominance"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "On May 2016, a sudden halt shook the world: Coca‑Cola stopped production in Venezuela because of a sugar shortage. The decision hit 1.8 billion daily consumers worldwide, a ripple that felt in every corner of the globe. The move was the first major supply crisis in the Cola Wars, a headline that made headlines. By the end of this chapter you’ll know why a sugar shortage became a headline story and what it meant for the brands.",
+   "narration": "April 23, 1985. Coca-Cola, a brand over a century old, decided to change its recipe. They weren't worried about quality. They were terrified. Pepsi had been winning taste tests for years, and Coke felt the heat. So, they did the unthinkable. They killed their classic formula. The leadership in Atlanta was confident. Too confident, as it turns out.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "Picture the scene: a Venezuelan plant, lights dimming, workers watching as the final batch of syrup was poured into a tank. The plant’s manager, eyes wide, had to announce that the line would be shut for the rest of the month. The silence was louder than the hiss of the cooling towers. This was the first time a global brand had to halt production due to a raw‑material shortage, and it sent shockwaves through the supply chain.",
+   "narration": "The enemy was Pepsi. They used a simple trick: blind taste tests. No labels, just flavor. Most people preferred the sweeter Pepsi. It wasn't about superior taste; it was about marketing psychology. Coke’s executives saw the sales dip and panicked. They thought changing the recipe would fix the image. It was a strategic blunder wrapped in a sweet wrapper.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "The ripple was global. In the United States, retailers saw a sudden dip in cola sales, while in Europe the supply chain scrambled to find alternatives. The crisis highlighted how intertwined the global supply network is: a shortage in one country can stop a giant’s production line and ripple to consumers worldwide. By the end, you’ll see that this crisis was not just a local issue but a lesson in global logistics.",
-   "gag": "none",
-   "effect": "none",
+   "narration": "The launch was massive. Billboards everywhere. The public didn't care about the marketing. They cared about the taste. And they hated it. Within days, phone lines were exploding with complaints. People felt betrayed. It wasn't just a drink; it was a symbol. The backlash was immediate, intense, and completely unignorable. The company had underestimated the emotional bond people had with the old formula.",
+   "gag": "fall_over",
+   "effect": "smoke",
    "chart": null
   },
   {
-   "narration": "The numbers speak louder than any ad. In 2016, Coca‑Cola produced 1.8 billion servings daily, a figure that dropped by 12% during the halt. The chart below shows the sharp dip that week. This sudden drop was the first time the brand’s daily output fell below the 1.7‑billion mark in its history. By the end of this scene, you’ll understand how a simple sugar shortage turned into a headline headline.",
-   "gag": "none",
+   "narration": "How did a giant slip? It wasn't one mistake. It was a chain reaction. They launched New Coke without keeping the old one. They assumed loyalty was blind. It wasn't. The public demanded the return of the original. This 79-day disaster showed that brand history matters more than temporary flavor tweaks. You can change the product, but you can't erase the memory. The crown was falling.",
+   "gag": "shrink",
    "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "The crisis forced Coca‑Cola to rethink its supply chain resilience. A single ingredient, sugar, became a strategic risk. The lesson? Even a global icon can be halted by a single commodity. By the end of this chapter you’ll know the business trick behind the crisis: diversification of suppliers and contingency planning are not just buzzwords—they’re survival tools.",
-   "gag": "none",
-   "effect": "none",
-   "chart": null
+   "chart": {
+    "type": "counter",
+    "title": "Days of Chaos",
+    "prefix": "",
+    "suffix": " days",
+    "source": "Historical records",
+    "points": [
+     [
+      "New Coke Chaos",
+      79.0
+     ]
+    ]
+   }
   }
  ],
  "ground_log": [
