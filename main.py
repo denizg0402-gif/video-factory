@@ -178,6 +178,8 @@ def call_gemini(prompt):
     if not key:
         raise RuntimeError("GEMINI_API_KEY missing")
     last = None
+    if agents.GEMINI_STATE["dead"]:
+        raise RuntimeError("Gemini key is out of quota today")
     for model in agents.gemini_models(key, GEMINI_MODELS):
         try:
             r = requests.post(
@@ -185,11 +187,15 @@ def call_gemini(prompt):
                 headers={"x-goog-api-key": key},
                 json={"contents": [{"parts": [{"text": prompt}]}],
                       "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}},
-                timeout=120)
+                timeout=60)
+            if agents.gemini_quota_gone(r.status_code, r.text):
+                raise RuntimeError("Gemini key is out of quota today")
             return check(r).json()["candidates"][0]["content"]["parts"][0]["text"]
         except Exception as e:  # noqa: BLE001  (503 busy / 404 retired / 429 quota -> next model)
             last = e
             print(f"  gemini {model}: {str(e)[:90]}")
+            if agents.GEMINI_STATE["dead"]:
+                break
     raise RuntimeError(f"all Gemini models failed: {last}")
 
 
@@ -626,6 +632,7 @@ def main():
                                      agents.fact_sheet(data.get("pick")))
     data["verify"] = still + data.get("verify", [])
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
+    agents.validate_charts(data["scenes"], data.get("pick"))
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),

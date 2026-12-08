@@ -241,6 +241,16 @@ WEB_MODELS = [os.environ.get("GEMINI_SEARCH_MODEL"), "gemini-2.5-flash", "gemini
 
 
 GROUND_LOG = []  # what the grounded (Google Search) calls answered, for the run log / probe
+GEMINI_STATE = {"dead": False}  # set when the key is out of quota: no more waiting on Gemini in this run
+
+
+def gemini_quota_gone(status, text):
+    if status == 429 and ("exceeded your current quota" in text or "RESOURCE_EXHAUSTED" in text):
+        if not GEMINI_STATE["dead"]:
+            print("Gemini: key is out of quota, skipping Gemini for the rest of this run")
+        GEMINI_STATE["dead"] = True
+        return True
+    return False
 
 
 def grounded(prompt, temperature=0.2):
@@ -251,17 +261,22 @@ def grounded(prompt, temperature=0.2):
     if not key:
         GROUND_LOG.append("no GEMINI_API_KEY")
         return None, [], None
+    if GEMINI_STATE["dead"]:
+        return None, [], None
     for model in gemini_models(key, WEB_MODELS):
         for attempt in range(2):
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                                  headers={"x-goog-api-key": key}, timeout=180,
+                                  headers={"x-goog-api-key": key}, timeout=90,
                                   json={"contents": [{"parts": [{"text": prompt}]}],
                                         "tools": [{"google_search": {}}],
                                         "generationConfig": {"temperature": temperature}})
             except Exception as e:  # noqa: BLE001
                 GROUND_LOG.append(f"{model}: {str(e)[:120]}")
                 break
+            if gemini_quota_gone(r.status_code, r.text):
+                GROUND_LOG.append(f"{model}: out of quota")
+                return None, [], None
             if r.status_code in (429, 503) and attempt == 0:
                 time.sleep(8)
                 continue
@@ -334,6 +349,10 @@ def _wiki(params):
     return r.json()
 
 
+def _n_facts(kind):
+    return "15-20" if "long" in str(kind).lower() else "8-12"
+
+
 def wiki_text(topic, brand, limit=14000):
     """Text of the Wikipedia articles that best match the story: the most relevant sections first
     (history, controversies, finances). Returns (text, sources)."""
@@ -400,14 +419,14 @@ def wiki_research(ask, topic, brand, kind="Short"):
         return None
     prompt = (WIKI_RULES + f"Story: {topic} (brand: {brand}). Video format: {kind}.\n\nSOURCE TEXT:\n{text}\n\n"
               "Return ONLY JSON: {\"real\": true, \"story\": \"one accurate sentence\", \"facts\": "
-              "[\"8-12 short facts with numbers and years, copied faithfully from the text\"], "
+              f"[\"{_n_facts(kind)} short facts with numbers and years, copied faithfully from the text\"], "
               "\"funny\": [\"2-4 true details\"], \"better_story\": \"\"}")
     try:
         data = ask(prompt, lambda d: isinstance(d.get("facts", []), list))
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Agent 'researcher' (Wikipedia) failed:", str(e)[:100])
         return None
-    facts = [str(x).strip() for x in (data.get("facts") or []) if str(x).strip()][:14]
+    facts = [str(x).strip() for x in (data.get("facts") or []) if str(x).strip()][:22]
     real = bool(data.get("real")) and len(facts) >= 7  # thin research = bland, vague video
     print(f"Agent 'researcher' (Wikipedia): {'SUPPORTED' if real else 'NOT SUPPORTED'} - {topic} "
           f"({len(facts)} facts from {', '.join(s['title'] for s in sources)})")
@@ -437,12 +456,13 @@ def google_research(topic, brand, kind="Short"):
     {'real': bool, 'story', 'facts', 'funny', 'sources'} or None when search is not available."""
     prompt = (RESEARCH_RULES + f"Story: {topic} (brand: {brand}). Video format: {kind}.\n"
               "Answer with ONLY this JSON (no markdown): {\"real\": true, \"story\": \"one accurate sentence\", "
-              "\"facts\": [\"8-12 short facts with numbers and years\"], \"funny\": [\"2-4 true funny details\"]}")
+              f"\"facts\": [\"{_n_facts(kind)} short facts with numbers and years\"], "
+              "\"funny\": [\"2-4 true funny details\"]}")
     text, sources, model = grounded(prompt)
     if text is None:
         return None
     data = _json_in(text) or {}
-    facts = [str(x).strip() for x in (data.get("facts") or []) if str(x).strip()][:14]
+    facts = [str(x).strip() for x in (data.get("facts") or []) if str(x).strip()][:22]
     real = bool(data.get("real")) and len(facts) >= 7
     res = {"real": real, "story": str(data.get("story") or ""), "facts": facts,
            "funny": [str(x).strip() for x in (data.get("funny") or []) if str(x).strip()][:5],
@@ -474,6 +494,54 @@ def choose_story(ask, used, angle, kind="Short"):
                 return dict(c, topic=r["better"], facts=r2["facts"], funny=r2["funny"], sources=r2["sources"],
                             story=r2["story"], source_text=r2.get("source_text", ""), verified=True)
     return None
+
+
+def _numbers(text):
+    """All numbers in a text, also scaled (2.45 billion -> 2.45 and 2.45e9), for chart checks."""
+    import re
+    out = set()
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|m\b|b\b|k\b|%)?",
+                         str(text).lower()):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        out.add(v)
+        scale = {"trillion": 1e12, "billion": 1e9, "bn": 1e9, "b": 1e9, "million": 1e6, "m": 1e6,
+                 "thousand": 1e3, "k": 1e3}.get(m.group(2) or "", 1)
+        out.add(v * scale)
+    return out
+
+
+def validate_charts(scenes, pick):
+    """A chart is only shown when EVERY number on it is in the verified research. Charts with a number
+    that cannot be found are dropped (the scene is drawn as a normal cartoon scene). Returns dropped count."""
+    if not pick or not pick.get("facts"):
+        return 0
+    known = _numbers(" ".join(pick["facts"]) + " " + str(pick.get("source_text", "")))
+    mult = {"B": 1e9, "M": 1e6, "K": 1e3, "T": 1e12, "%": 1, "": 1}
+    dropped = 0
+    for s in scenes:
+        ch = s.get("chart")
+        if not ch:
+            continue
+        suf = str(ch.get("suffix", "")).strip().upper()[:1]
+        ok = True
+        for p in ch.get("points") or []:
+            try:
+                v = float(p[1])
+            except (TypeError, ValueError, IndexError):
+                ok = False
+                break
+            cands = {v, v * mult.get(suf, 1)}
+            if not any(abs(c - k) <= max(0.015 * abs(k), 1e-9) for c in cands for k in known if k):
+                ok = False
+                break
+        if not ok:
+            print(f"Chart dropped (number not in the research): {ch.get('title')} {ch.get('points')}")
+            s["chart"] = None
+            dropped += 1
+    return dropped
 
 
 def fact_sheet(pick):

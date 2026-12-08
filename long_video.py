@@ -109,7 +109,7 @@ def chapter_prompt(o, i, titles):
         "describe places only in general terms (an office, a factory). Avoid filler and clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
         "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then.\n"
-        "Write the narration as exactly 4 scenes. Each scene narration is 50-60 words, conversational "
+        "Write the narration as exactly 4 scenes. Each scene narration is 65-80 words, conversational "
         "English meant to be spoken aloud, short punchy sentences, no stage directions. Use only the key "
         "points and other facts you are certain about. Never invent numbers or quotes.\n"
         "Each scene gets:\n"
@@ -569,6 +569,7 @@ def main():
     notes, still = agents.fact_check(ask, flat, context, verify, agents.fact_sheet(o.get("_pick")))
     verify = still + verify
     web_notes, sources = agents.web_verify(flat, context, ask, o.get("_pick"))
+    agents.validate_charts(flat, o.get("_pick"))
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))

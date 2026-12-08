@@ -78,11 +78,17 @@ jobs:
       - name: Make the long video
         run: |
           # up to 2 attempts: a video that fails the quality check is made again from scratch
+          START=$(date +%s)
           for attempt in 1 2; do
+            if [ $attempt -eq 2 ] && [ $(( $(date +%s) - START )) -gt 2400 ]; then
+              echo "No time for a second attempt; the next scheduled run will try again"; break
+            fi
             if python long_video.py; then
               rc=0; python qc.py long || rc=$?
               if [ $rc -eq 0 ]; then exit 0; fi
-              if [ $rc -eq 2 ] && [ $attempt -eq 2 ]; then echo "Small flaws accepted on the last attempt"; exit 0; fi
+              if [ $rc -eq 2 ] && { [ $attempt -eq 2 ] || [ $(( $(date +%s) - START )) -gt 2400 ]; }; then
+                echo "Small flaws accepted (last attempt)"; exit 0
+              fi
             fi
             echo "Attempt $attempt failed, trying again"; rm -rf output work
           done
