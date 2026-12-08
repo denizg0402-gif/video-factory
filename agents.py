@@ -656,6 +656,63 @@ def clean_package(pk, known_text):
     return pk
 
 
+PRODUCER_RULES = (
+    "You are the PRODUCER of 'Boardroom Tales', a channel of true business stories told as cartoons with dry, "
+    "observational humor (the style of the top cartoon-story channels). Judge this {kind} script the way a "
+    "demanding YouTube producer would, scoring 1-10:\n"
+    "- hook: does the first line stop a viewer from scrolling (a surprising true claim or question)?\n"
+    "- story: one clear thread with cause and effect and a twist, not a list of facts?\n"
+    "- humor: real, observational jokes about what actually happened (irony, understatement)?\n"
+    "- clarity: would a 12-year-old follow it? no jargon without a simple explanation?\n"
+    "- pacing: every scene adds something new, no filler?\n"
+    "- packaging: do the title and on-screen hook promise exactly what the script delivers, and make people curious?\n"
+    "Then rewrite ONLY the weakest scenes (max {max_fix}) to raise the scores. Rules for rewrites: keep every fact "
+    "and number exactly as it is; never add a fact or number that is not in the script or the fact sheet; keep "
+    "about the same length. You may also suggest a better title (max 65 characters, contains the brand).\n"
+)
+
+
+def producer_review(ask, scenes, title, hook_text, kind, sheet="", max_fix=3, max_ratio=1.25):
+    """The producer scores the script and fixes the weakest scenes when the score is low.
+    Returns (scores dict, better_title or '')."""
+    known = _numbers(" ".join(s["narration"] for s in scenes) + " " + sheet)
+    prompt = (PRODUCER_RULES.format(kind=kind, max_fix=max_fix) + sheet +
+              f"\nTitle: {title}\nOn-screen hook: {hook_text}\nScenes (JSON):\n" +
+              json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
+              "\nReturn ONLY JSON: {\"scores\": {\"hook\": 7, \"story\": 7, \"humor\": 6, \"clarity\": 8, "
+              "\"pacing\": 7, \"packaging\": 7}, \"weakest\": \"one sentence\", \"fixes\": [{\"i\": 0, "
+              "\"narration\": \"...\", \"why\": \"...\"}], \"better_title\": \"\"}")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("scores"), dict))
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'producer' skipped:", str(e)[:100])
+        return {}, ""
+    scores = {}
+    for k, v in (data.get("scores") or {}).items():
+        try:
+            scores[k] = max(1.0, min(10.0, float(v)))
+        except (TypeError, ValueError):
+            pass
+    overall = sum(scores.values()) / max(1, len(scores)) if scores else 10
+    scores["overall"] = round(overall, 1)
+    fixes = []
+    if overall < 7.5:
+        for f in (data.get("fixes") or [])[:max_fix]:
+            if isinstance(f, dict) and _nums_ok(f.get("narration", ""), known):
+                fixes.append(f)
+            elif isinstance(f, dict):
+                print("Agent 'producer': a rewrite added an unverified number, ignored")
+        n = _apply(scenes, fixes, 0.6, max_ratio)
+    else:
+        n = 0
+    better = str(data.get("better_title") or "").strip()
+    if better and (len(better) > 70 or not _nums_ok(better, known)):
+        better = ""
+    print(f"Agent 'producer': scores {scores} - rewrote {n} scenes"
+          + (f" | weakest: {str(data.get('weakest', ''))[:120]}" if data.get("weakest") else ""))
+    return scores, better
+
+
 def fact_sheet(pick):
     """The verified facts as prompt text for the writer."""
     if not pick or not pick.get("facts"):

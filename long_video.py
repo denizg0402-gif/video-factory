@@ -570,6 +570,11 @@ def main():
     verify = still + verify
     web_notes, sources = agents.web_verify(flat, context, ask, o.get("_pick"))
     agents.validate_charts(flat, o.get("_pick"))
+    # the producer judges the opening (cold open + chapter 2): that is where most viewers decide to stay
+    scores, better_title = agents.producer_review(ask, flat[:8], o.get("title", ""), o.get("thumb_number", ""),
+                                                  "long YouTube video (opening chapters)",
+                                                  agents.fact_sheet(o.get("_pick")), max_fix=3, max_ratio=1.25)
+    o["producer"] = scores
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
@@ -709,6 +714,7 @@ def main():
             f"PINNED COMMENT (post it right after upload):\n{o['pinned_comment']}\n\n"
             "THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)\n\n"
             f"STORY ANGLE: {o.get('angle', '')}\nSCENE VISUALS: {kinds}\n\n"
+            f"PRODUCER SCORES (opening): {o.get('producer') or '-'}\n\n"
             "FACT CHECKER AGENT CORRECTED:\n" + ("\n".join(f"- {n}" for n in o.get("agent_notes", [])) or "- nothing")
             + "\n\nCHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")

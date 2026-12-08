@@ -59,6 +59,12 @@ def fake_ask(prompt, check):
                  "still_check": ["opening year"]}
         else:
             d = {"scenes": [{"i": s["i"], "narration": s["narration"].replace("tiny", "small")} for s in scenes]}
+    elif "You are the PRODUCER" in prompt:
+        d = {"scores": {"hook": 6, "story": 7, "humor": 5, "clarity": 8, "pacing": 7, "packaging": 6},
+             "weakest": "the hook", "fixes": [{"i": 0, "narration": "In 1971, three friends opened one tiny shop. "
+                                                                  "Nobody expected what came next.", "why": "hook"},
+                                               {"i": 1, "narration": "It made $999 trillion.", "why": "bad number"}],
+             "better_title": "Starbucks: The Shop That Shrank To Grow"}
     elif "STORY SCOUT" in prompt:
         d = {"candidates": [{"topic": "How Starbucks closed 600 stores", "brand": "Starbucks", "hook": "h",
                              "fame": 9, "twist": 8, "funny": 6, "facts": 9},

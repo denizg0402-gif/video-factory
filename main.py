@@ -674,6 +674,12 @@ def main():
     data["verify"] = still + data.get("verify", [])
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
     agents.validate_charts(data["scenes"], data.get("pick"))
+    scores, better_title = agents.producer_review(ask, data["scenes"], data["title"], data.get("hook_text", ""),
+                                                  "YouTube Short (45 seconds)", agents.fact_sheet(data.get("pick")),
+                                                  max_fix=3, max_ratio=1.1)
+    data["producer"] = scores
+    if better_title:
+        data["title"] = better_title
     agents.shorten(ask, data["scenes"], 125)  # ~45-50 seconds at Shorts speed
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
@@ -755,6 +761,7 @@ def main():
                if data.get("alt_titles") else "") +
             f"STORY ANGLE: {data.get('angle', '')}\n"
             "FACT CHECKER AGENT CORRECTED: " + ("; ".join(data.get("agent_notes", [])) or "nothing") + "\n"
+            f"PRODUCER SCORES: {data.get('producer') or '-'}\n"
             f"AI IMAGES USED: {visuals._state['used']} | SCENES: {kinds}\n\n"
             "CHECK BEFORE UPLOAD (verify these facts online):\n"
             + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
