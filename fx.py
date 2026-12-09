@@ -11,7 +11,10 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.path.join(ROOT, "fonts")
 ANTON = os.path.join(FONT_DIR, "Anton-Regular.ttf")
-DEJAVU = "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"
+# bundled copy first (no system font package needed), the system one as backup
+DEJAVU = next((p for p in (os.path.join(FONT_DIR, "DejaVuSansCondensed-Bold.ttf"),
+                           "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf") if os.path.exists(p)),
+              "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf")
 SR = 44100
 
 UNITS = {"billion", "million", "trillion", "thousand", "percent", "%", "stores", "shops", "employees",

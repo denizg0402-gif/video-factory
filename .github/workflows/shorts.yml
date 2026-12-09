@@ -59,9 +59,11 @@ jobs:
         # a slow package mirror must never hang the run: time limit + 3 tries
         timeout-minutes: 15
         run: |
+          # the fonts are bundled in fonts/, only ffmpeg is needed; skip when the runner already has it
+          if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then ffmpeg -version | head -1; exit 0; fi
           for i in 1 2 3; do
             if timeout 240 sudo apt-get update -o Acquire::Retries=3 -o Acquire::http::Timeout=30 && \
-               timeout 300 sudo apt-get install -y ffmpeg fonts-dejavu-core; then exit 0; fi
+               timeout 300 sudo apt-get install -y ffmpeg; then exit 0; fi
             echo "package install attempt $i failed, retrying"; sleep 20
           done
           exit 1
