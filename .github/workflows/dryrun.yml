@@ -71,7 +71,8 @@ jobs:
             echo "-----"; [ -f output/meta.json ] && cat output/meta.json; } > previews/${KIND}_report.txt
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
-          git checkout -- topics.json 2>/dev/null || true
+          git checkout -- topics.json produced.json 2>/dev/null || true
+          git checkout -- . 2>/dev/null || true
           git add previews
           git commit -m "Dry run previews ($KIND)" || exit 0
           git pull --rebase -X ours
