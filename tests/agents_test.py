@@ -154,7 +154,21 @@ check("comedy writer adds a joke", agents.punch_up(fake_comedy, s) == 1 and "for
 check("comedy writer cannot add numbers", "$50" not in s[2]["narration"])
 check("comedy writer fails safe", agents.punch_up(fake_broken, sc(STORY)) == 0)
 
-# 7. number checks used by every agent
+# 7. length editor: only when short, more words, no new numbers
+def fake_len(prompt, check_fn):
+    d = {"scenes": [{"i": i, "narration": x + " Because toys were cheap and the plan was simple, it worked."}
+                    for i, x in enumerate(STORY)]}
+    d["scenes"][0]["narration"] += " It earned $70 million."
+    assert check_fn(d)
+    return d
+
+
+s = sc(STORY)
+check("length editor lengthens a short chapter", agents.expand(fake_len, s, 200) == 5)
+check("length editor cannot add numbers", "$70" not in s[0]["narration"])
+check("length editor leaves long chapters alone", agents.expand(fake_len, sc(STORY), 40) == 0)
+
+# 8. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 

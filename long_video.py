@@ -30,6 +30,7 @@ W, H = 1280, 720
 N_CHAPTERS = 8
 SEG = 4.5  # seconds per shot: a new camera framing every ~4.5s keeps attention
 CARD_SEC = 1.7  # full-screen chapter card between chapters
+TARGET_WORDS = 1500  # about 9.5 minutes of narration at the voice's speed
 # ---------------------------------------------------------------- LLM
 def outline_prompt(used, angle, pick=None):
     chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). "
@@ -571,7 +572,13 @@ def main():
         print(f"Chapter {i + 1}/{len(o['chapters'])} written")
         time.sleep(2)
 
-    # ---- agent team: retention editor -> fact checker -> packager
+    # ---- agent team: length -> story -> comedy -> retention editor -> fact checkers -> producer -> packager
+    total = sum(len(sc["narration"].split()) for scenes in chapters for sc in scenes)
+    print(f"Script: {total} words (target {TARGET_WORDS})")
+    if total < TARGET_WORDS * 0.9:  # too short for 9-10 minutes: lengthen the shortest chapters with true detail
+        per = TARGET_WORDS // max(1, len(chapters))
+        for scenes in sorted(chapters, key=lambda c: sum(len(s["narration"].split()) for s in c))[:4]:
+            agents.expand(ask, scenes, per, agents.fact_sheet(o.get("_pick")))
     context = f"{o['topic']} | {o['title']} | angle: {angle}"
     for scenes in chapters:  # the story editor only steps in when a chapter reads like a dated list
         agents.story_shape(ask, scenes, agents.fact_sheet(o.get("_pick")), "documentary chapter", max_ratio=1.3)
