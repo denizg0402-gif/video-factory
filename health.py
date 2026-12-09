@@ -44,15 +44,19 @@ def gemini():
              if "generateContent" in m.get("supportedGenerationMethods", [])] if lst.ok else []
     # Google retires model names often: test a flash model that the key really has
     flash = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "exp", "audio"))]
+    flash.sort(key=lambda n: "lite" not in n)  # the light model answers fastest
     model = (flash or names or ["models/gemini-2.5-flash"])[0]
-    r = requests.post(f"{base}/{model}:generateContent", headers=hdr, timeout=T,
-                      json={"contents": [{"parts": [{"text": "Reply with OK"}]}]})
+    try:
+        r = requests.post(f"{base}/{model}:generateContent", headers=hdr, timeout=60,
+                          json={"contents": [{"parts": [{"text": "Reply with OK"}]}]})
+    except requests.RequestException as e:
+        print("Gemini slow / no answer (videos still work without it):", str(e)[:80])
+        return True
     if r.ok:
         return True
-    if r.status_code == 429:
-        return ("kota dolu (429). Bir gün bekle; yarın da sürerse bu anahtarın ücretsiz kotası yok demektir: "
-                "aistudio.google.com > Get API key > Create API key in new project")
-    return f"hata {r.status_code}"
+    # Gemini is only a backup (research also uses Wikipedia): a full quota is printed, not sent to the tablet
+    print(f"Gemini {model}: {r.status_code} - backup unavailable this week, videos still work")
+    return True if r.status_code in (429, 404, 500, 503) else f"hata {r.status_code}"
 
 
 def openrouter():
