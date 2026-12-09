@@ -715,6 +715,12 @@ def make_cast(data, h, w=None):
     looks = data.get("cast") or {}
     seed = sum(map(ord, data.get("topic", "x")))
     main_look = rig.clean_look(looks.get("main"), seed)
+    colors = rig.brand_colors(data.get("brand"))
+    if colors and not (looks.get("main") or {}).get("suit_color"):
+        suit, tie = colors
+        if sum(rig._hex(tie, (0, 0, 0, 255))[:3]) > 640:  # a white tie would vanish on the white shirt
+            tie = "#1a1a1a"
+        main_look["suit"], main_look["tie"] = rig._hex(suit, main_look["suit"]), rig._hex(tie, main_look["tie"])
     cast = {"main": rig.Puppet(main_look, int(h * 0.9), seed)}
     cast["rival"] = (rig.Puppet(rig.clean_look(looks["rival"], seed + 1), int(h * 0.9), seed + 1, facing=-1)
                      if looks.get("rival") else None)

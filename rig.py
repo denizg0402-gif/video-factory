@@ -48,12 +48,50 @@ SUITS = ["#2f5fb3", "#3b3b48", "#7a2e3a", "#2d6a4f", "#b5651d", "#5b3f8c", "#1f4
 HATCOL = ["#4f6b3a", "#2b2b2b", "#8c2f2f", "#c9a227", "#3d5a80", "#6d4c41"]
 
 
+# the main character wears the brand's colours: viewers read 'that's the Coca-Cola guy' in a split second
+BRAND_COLORS = {
+    "coca-cola": ("#c8102e", "#ffffff"), "coke": ("#c8102e", "#ffffff"), "pepsi": ("#004b93", "#e32934"),
+    "starbucks": ("#00704a", "#ffffff"), "mcdonald": ("#da291c", "#ffc72c"), "burger king": ("#502314", "#f5ebdc"),
+    "kfc": ("#a3080c", "#ffffff"), "wendy": ("#e2203d", "#ffffff"), "subway": ("#008c15", "#ffc20e"),
+    "domino": ("#006491", "#e31837"), "pizza hut": ("#c8102e", "#000000"), "taco bell": ("#702082", "#f2a900"),
+    "nike": ("#111111", "#ffffff"), "adidas": ("#000000", "#ffffff"), "puma": ("#1d1d1b", "#e10600"),
+    "apple": ("#3a3a3c", "#e8e8ed"), "microsoft": ("#2f2f2f", "#00a4ef"), "google": ("#4285f4", "#fbbc05"),
+    "amazon": ("#232f3e", "#ff9900"), "netflix": ("#141414", "#e50914"), "tesla": ("#171a20", "#cc0000"),
+    "facebook": ("#1877f2", "#ffffff"), "meta": ("#0467df", "#ffffff"), "twitter": ("#1da1f2", "#ffffff"),
+    "instagram": ("#c13584", "#fcaf45"), "youtube": ("#282828", "#ff0000"), "spotify": ("#191414", "#1db954"),
+    "samsung": ("#1428a0", "#ffffff"), "nokia": ("#124191", "#ffffff"), "blackberry": ("#1a1a1a", "#bbbbbb"),
+    "sony": ("#000000", "#ffffff"), "nintendo": ("#e60012", "#ffffff"), "sega": ("#17569b", "#ffffff"),
+    "xbox": ("#107c10", "#ffffff"), "playstation": ("#003791", "#ffffff"), "intel": ("#0071c5", "#ffffff"),
+    "nvidia": ("#1a1a1a", "#76b900"), "ibm": ("#1f70c1", "#ffffff"), "kodak": ("#e30613", "#ffb700"),
+    "blockbuster": ("#0a2d6e", "#ffd600"), "toys r us": ("#0062a3", "#ffd200"), "walmart": ("#0071ce", "#ffc220"),
+    "target": ("#cc0000", "#ffffff"), "ikea": ("#0058a3", "#ffdb00"), "lego": ("#d01012", "#ffcf00"),
+    "disney": ("#113ccf", "#ffffff"), "pixar": ("#1a1a1a", "#f5f5f5"), "marvel": ("#ec1d24", "#ffffff"),
+    "mattel": ("#e4002b", "#ffffff"), "barbie": ("#e0218a", "#ffffff"), "red bull": ("#1e2a4a", "#db0a40"),
+    "uber": ("#000000", "#ffffff"), "airbnb": ("#ff5a5f", "#ffffff"), "ferrari": ("#d40000", "#fff200"),
+    "lamborghini": ("#1a1a1a", "#ddb321"), "ford": ("#003478", "#ffffff"), "toyota": ("#eb0a1e", "#ffffff"),
+    "volkswagen": ("#001e50", "#ffffff"), "bmw": ("#1c69d4", "#ffffff"), "boeing": ("#0033a1", "#ffffff"),
+    "fedex": ("#4d148c", "#ff6600"), "ups": ("#351c15", "#ffb500"), "dhl": ("#d40511", "#ffcc00"),
+    "heinz": ("#c8102e", "#ffffff"), "nestl": ("#63513d", "#ffffff"), "cadbury": ("#3c1053", "#ffd700"),
+    "oreo": ("#0058a8", "#ffffff"), "pringles": ("#c8102e", "#ffffff"), "harley": ("#000000", "#fa6600"),
+    "rolex": ("#006039", "#a37e2c"), "louis vuitton": ("#4b3621", "#d4af37"), "gucci": ("#1b4d3e", "#c8102e"),
+    "enron": ("#2b2b2b", "#d71920"), "theranos": ("#1a1a1a", "#bbbbbb"), "wework": ("#000000", "#ffffff"),
+    "ftx": ("#11a9bc", "#ffffff"), "zoom": ("#2d8cff", "#ffffff"), "paypal": ("#003087", "#009cde"),
+    "ebay": ("#0064d2", "#f5af02"), "tiktok": ("#010101", "#25f4ee"), "snapchat": ("#fffc00", "#000000"),
+}
+
+
+def brand_colors(brand):
+    """(suit, tie) hex colours for a brand, or None."""
+    b = str(brand or "").lower()
+    return next((v for k, v in BRAND_COLORS.items() if k in b), None)
+
+
 def clean_look(look, seed=None):
     """Validates a character look from the script writer (any missing field gets a sensible default)."""
     rnd = random.Random(seed)
     look = look if isinstance(look, dict) else {}
     out = {
-        "hat": look.get("hat") if look.get("hat") in HATS else rnd.choice(HATS),
+        "hat": look.get("hat") if look.get("hat") in HATS else rnd.choice([h for h in HATS if h != "hardhat"]),
         "hair": look.get("hair") if look.get("hair") in HAIRS else rnd.choice(HAIRS),
         "mustache": bool(look.get("mustache")) if "mustache" in look else rnd.random() < 0.4,
         "beard": bool(look.get("beard")) if "beard" in look else rnd.random() < 0.15,
