@@ -84,7 +84,7 @@ def fake_ask(prompt, check):
                              "facts": 8}]}
     elif "PACKAGING EXPERT" in prompt:
         d = {"titles": ["Starbucks: The $10 Billion Comeback", "Why Starbucks Shrank"], "best_title": 0,
-             "thumb_number": "$10 BILLION", "thumb_texts": ["ALMOST DIED", "THE COMEBACK"], "thumb_badge": "TRUE STORY",
+             "thumb_number": "$10 BILLION", "thumb_texts": ["UNBELIEVABLE!", "THE COMEBACK"], "thumb_badge": "TRUE STORY",
              "thumb_emotion": "shocked", "description": "Hook. Two. Three.", "tags": ["starbucks"],
              "pinned_comment": "What would you do?"}
     elif "Plan a documentary" in prompt:

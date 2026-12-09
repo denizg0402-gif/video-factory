@@ -60,9 +60,11 @@ def outline_prompt(used, angle, pick=None):
         "prefer one with a concrete number.\n"
         "THUMBNAIL (most important for clicks):\n"
         "- thumb_number: the single most dramatic TRUE number of the story, very short, e.g. '$30 BILLION', "
-        "'600 STORES CLOSED', '1 BAD DECISION'. Max 3 words. Must be a real number from the story (on the verified fact sheet when there is one), never invented or rounded up.\n"
-        "- thumb_texts: 2 options, each 1-3 words ALL CAPS, emotional (e.g. 'HOW?!', 'TOTAL COLLAPSE', "
-        "'THE COMEBACK'). The brand name may be used. Do not just repeat the title.\n"
+        "'600 STORES CLOSED', '1 BAD DECISION'. Max 3 words. It must say WHAT is counted: '$36 BILLION' or "
+        "'36 BILLION BRICKS', never a bare '36 BILLION'. Must be a real number from the story (on the verified fact sheet when there is one), never invented or rounded up.\n"
+        "- thumb_texts: 2 options, each 1-3 words ALL CAPS, specific to THIS story (e.g. 'HOW?!', 'TOTAL "
+        "COLLAPSE', 'ONE TYPO', 'SOLD FOR $1'). The brand name may be used. Never empty hype words like "
+        "UNBELIEVABLE, SHOCKING, INSANE. Do not just repeat the title.\n"
         "- thumb_badge: 1-2 words ALL CAPS label such as THE FALL, THE RISE, TRUE STORY.\n"
         "- thumb_prompt and thumb_prompt_b: two DIFFERENT sentences describing a dramatic cartoon BACKGROUND "
         "(no people) with one iconic prop of the story, e.g. 'a giant coffee cup on fire in a dark city', "
@@ -174,6 +176,10 @@ def ok_outline(d):
     tt = [norm_text(x).strip() for x in (tt if isinstance(tt, list) else [tt]) if x]
     while len(tt) < 2:
         tt.append(tt[0] if tt else (d["brand"] or d["title"].split(":")[0])[:20])
+    # empty hype words tell the viewer nothing: the brand name works better on a thumbnail
+    tt = [x for x in tt if x.upper().strip("!?. ") not in HYPE] or [(d["brand"] or "TRUE STORY").upper()[:20]]
+    while len(tt) < 2:
+        tt.append(tt[0])
     d["thumb_texts"] = tt[:2]
     if len(d["thumb_number"].split()) > 4:
         d["thumb_number"] = ""
@@ -507,6 +513,10 @@ def fetch_thumb_images(o):
                          important=True)
     print("Thumbnail AI images:", int(bool(a)) + int(bool(b)), "of 2")
     return a, b
+
+
+HYPE = {"UNBELIEVABLE", "SHOCKING", "INSANE", "CRAZY", "WOW", "AMAZING", "INCREDIBLE", "MIND-BLOWING",
+        "MIND BLOWING", "EPIC", "OMG", "WILD", "STUNNING", "JAW-DROPPING", "UNREAL", "MUST WATCH"}
 
 
 def thumbnails(o, plain_video, ai_bgs):
