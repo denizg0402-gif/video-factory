@@ -5,10 +5,11 @@ on:
     # Long video and Short ALTERNATE every day (even day number = long, odd = short), so the
     # channel never posts the same type two days in a row, even across weeks.
     # GitHub sometimes skips scheduled runs, so there are backup times:
-    # 05:00 / 07:30 / 10:00 UTC = 08:00 / 10:30 / 13:00 Turkey time. Only one video per day is made.
-    - cron: "0 5 * * *"
-    - cron: "30 7 * * *"
-    - cron: "0 10 * * *"
+    # 04:43 / 07:37 / 10:07 UTC = 07:43 / 10:37 / 13:07 Turkey time (off the full hour:
+    # GitHub delays or skips many scheduled runs at :00). Only one video per day is made.
+    - cron: "43 4 * * *"
+    - cron: "37 7 * * *"
+    - cron: "7 10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -177,4 +178,4 @@ jobs:
           if [ -z "$NTFY_TOPIC" ]; then exit 0; fi
           curl -s -H "Title: Long video FAILED" -H "Tags: warning" \
             -H "Click: https://github.com/${{ github.repository }}/actions" \
-            -d "This attempt failed. A backup run will try again automatically later today (10:30 / 13:00 Turkey)." "https://ntfy.sh/$NTFY_TOPIC"
+            -d "This attempt failed. A backup run will try again automatically later today (10:37 / 13:07 Turkey)." "https://ntfy.sh/$NTFY_TOPIC"

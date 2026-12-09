@@ -5,7 +5,7 @@ Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
 
 ## Her gün ne olur
 
-- 08:00'de video üretilir (bir gün uzun video, ertesi gün Shorts). Olmazsa 10:30 ve 13:00'te tekrar denenir.
+- 07:43'te video üretilir (bir gün uzun video, ertesi gün Shorts). Olmazsa 10:37 ve 13:07'de tekrar denenir.
 - Video kalite kontrolünden geçer, sorun varsa baştan üretilir.
 - YouTube denetimi onaylandıysa video kendiliğinden yüklenir ve 18:00'de yayına girer.
 - Onaylanmadıysa zip dosyası gelir, videoyu elle yüklersin.
