@@ -198,7 +198,10 @@ def scout_topic(ask, used, angle, kind="Short"):
 
 def scout_candidates(ask, used, angle, kind="Short"):
     """Returns NEW candidate stories ranked best first: [{'topic', 'brand', 'hook'}]."""
-    prompt = (SCOUT_RULES + f"Format: YouTube {kind}.\nAngle: {angle}\nUsed (newest first): {used_digest(used)}\n"
+    import trends
+    recent = [str(u).split(" - ")[0] for u in used[-12:]]
+    prompt = (SCOUT_RULES + trends.hint(recent) +
+              f"Format: YouTube {kind}.\nAngle: {angle}\nUsed (newest first): {used_digest(used)}\n"
               "Score each candidate 1-10 on: fame (how many people know the brand), twist (how surprising), "
               "funny (real absurd detail), facts (how well documented, be strict).\n"
               "Return ONLY JSON: {\"candidates\": [{\"topic\": \"short story title\", \"brand\": \"...\", "
