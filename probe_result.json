@@ -1,9 +1,9 @@
 {
- "time": "2026-12-09 17:50:27",
+ "time": "2026-12-09 17:57:14",
  "steps": {
   "gemini_models": {
    "ok": true,
-   "sec": 0.2,
+   "sec": 0.1,
    "out": [
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
@@ -14,50 +14,17 @@
   },
   "groq_model": {
    "ok": true,
-   "sec": 0.2,
+   "sec": 0.1,
    "out": "openai/gpt-oss-120b"
   },
   "trends": {
    "ok": true,
-   "sec": 0.4,
-   "out": [
-    [
-     "ChatGPT",
-     110763
-    ],
-    [
-     "YouTube",
-     103607
-    ],
-    [
-     "Wikipedia",
-     72750
-    ],
-    [
-     "Google",
-     54816
-    ],
-    [
-     "Theranos",
-     51589
-    ],
-    [
-     "Instagram",
-     45465
-    ],
-    [
-     "Facebook",
-     44043
-    ],
-    [
-     "Nvidia",
-     38381
-    ]
-   ]
+   "sec": 0.9,
+   "out": []
   },
   "wiki_text": {
    "ok": true,
-   "sec": 1.6,
+   "sec": 0.9,
    "out": [
     9792,
     [
@@ -82,466 +49,66 @@
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 7.2,
+   "sec": 7.5,
    "out": {
-    "topic": "Google's 1998 Angel Investments Launch",
-    "brand": "Google",
-    "hook": "In a cramped garage, two grad students convinced a venture capitalist to bet on a crazy algorithm called PageRank.",
+    "topic": "Lego’s long history of innovation",
+    "brand": "LEGO",
+    "hook": "LEGO’s 2004 decision to license Star Wars sets opened a blue‑ocean market and rescued the company from bankruptcy.",
     "facts": [
-     "In August 1998 Google was initially funded by an investment of $100,000 from Andy Bechtolsheim, co‑founder of Sun Microsystems.",
-     "In February 1998 Ram Shriram invested $250,000 in Google.",
-     "In 1998 Jeff Bezos, founder of Amazon, was one of two other angel investors in Google.",
-     "Between these initial investors, friends, and family Google raised approximately $1,000,000 to fund their original shop in Menlo Park, California.",
-     "On June 7 1999 a new $25 million round of funding was announced.",
-     "Google began in January 1996 as a research project by Larry Page and Sergey Brin while they were PhD students at Stanford.",
-     "The name Google is a misspelling of the word googol, a very large number written as 10^100 (1 followed by 100 zeros).",
-     "Google was founded in 1998 by Larry Page and Sergey Brin.",
-     "The company went public via an initial public offering in 2004."
+     "In 1949, the Lego Group began producing an early version of the now familiar interlocking bricks, calling them \"Automatic Binding Bricks\".",
+     "In 1958, the modern brick design was developed; ABS subsequently replaced cellulose acetate as the manufacturing material five years later.",
+     "The Lego Group's Duplo product line was introduced in 1969 and became a range of blocks whose lengths measure twice the width, height, and depth of standard Lego blocks and are aimed towards younger children.",
+     "In 1978, Lego produced the first minifigures, which have since become a staple in most sets.",
+     "In 1989, for the launch of Pirates theme, some minifigures also included hooks for hands, as well as peg legs; this was the first departure from the traditional body parts.",
+     "In 2003, the first minifigures with naturalistic skin tones were released, as part of the Lego Basketball theme; these minifigures were also created in the likeness of living people.",
+     "By 2006, Lego had reportedly produced 4 billion minifigures.",
+     "In 2011, Space Shuttle Endeavour mission STS-134 brought 13 Lego kits to the International Space Station.",
+     "In 2015, as of July 2015, 600 billion Lego parts had been produced.",
+     "In 1997, more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England.",
+     "In 2003, the first minifigures with naturalistic skin tones were released, as part of the Lego Basketball theme; these minifigures were also created in the likeness of living people.",
+     "In 2019, the number of Lego Star Wars minifigures has surpassed 1000, with the Battlefront II protagonist Iden Versio (bearing code sw1000)."
     ],
     "funny": [
-     "The company’s name Google comes from a misspelling of “googol,” a 1 followed by 100 zeros, yet the startup began with just $100,000 of angel cash.",
-     "Future YouTube CEO Susan Wojcicki’s garage served as Google’s office when the search engine was set up in 1998.",
-     "Amazon founder Jeff Bezos was an early angel investor in Google, long before Amazon became the e‑commerce giant it is today."
+     "The first minifigures were released in 1978 and had solid torsos without separate movable arms, solid lower body pieces that were not moveable, and heads without printed features.",
+     "In 1989, minifigures included hooks for hands and peg legs, the first departure from the traditional body parts, and later even had facial hair, eye patches, feminine makeup, and sunglasses."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Google",
-      "uri": "https://en.wikipedia.org/wiki/Google"
+      "title": "Wikipedia: Lego",
+      "uri": "https://en.wikipedia.org/wiki/Lego"
      },
      {
-      "title": "Wikipedia: Google Chrome",
-      "uri": "https://en.wikipedia.org/wiki/Google_Chrome"
+      "title": "Wikipedia: The Lego Group",
+      "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
      },
      {
-      "title": "Wikipedia: Google Search",
-      "uri": "https://en.wikipedia.org/wiki/Google_Search"
+      "title": "Wikipedia: History of Lego",
+      "uri": "https://en.wikipedia.org/wiki/History_of_Lego"
      },
      {
-      "title": "Wikipedia: Google Maps",
-      "uri": "https://en.wikipedia.org/wiki/Google_Maps"
+      "title": "Wikipedia: Lego minifigure",
+      "uri": "https://en.wikipedia.org/wiki/Lego_minifigure"
      }
     ],
-    "story": "Google's 1998 Angel Investments Launch",
-    "source_text": "### Wikipedia: Google\nGoogle LLC (also known simply as Google and pronounced   or GOO-gəl) is an American multinational technology corporation focused on information technology, online advertising, search engine technology, email, cloud computing, software, quantum computing, e-commerce, consumer electronics, and artificial intelligence (AI). It has been referred to as \"the most powerful company in the world\" by the BBC, and is one of the world's most valuable brands. Google's parent company, Alphabet Inc., has been described as a Big Tech company. \nGoogle was founded in 1998 by American computer scientists Larry Page and Sergey Brin. The company went public via an initial public offering (IPO) in 2004. In August 2015, Google was reorganized as a wholly owned subsidiary of Alphabet Inc. Google is Alphabet's largest subsidiary and is a holding company for Alphabet's internet properties and interests. Sundar Pichai was appointed CEO of Google in 2015, replacing Larry Page, who became the CEO of Alphabet. In 2019, Pichai also became the CEO of Alphabet. \nAfter the success of its original service, Google Search (often known simply as \"Google\"), the company has rapidly grown to offer a multitude of products and services. These products address a wide range of use cases, including email (Gmail), navigation and mapping (Waze, Maps, and Earth), cloud computing (Cloud), web navigation (Chrome), video sharing (YouTube), productivity (Workspace), operating systems (Android and ChromeOS), cloud storage (Drive), language translation (Translate), photo storage (Photos), videotelephony (Meet), smart home (Nest), smartphones (Pixel), wearable technology (Pixel Watch and Fitbit), music streaming (YouTube Music), video on demand (YouTube TV), AI (Gemini), machine learning APIs (TensorFlow), AI chips (TPU), an\n\n[Google] === Founding ===\n\nGoogle began in January 1996 as a research project by Larry Page and Sergey Brin during their time as PhD students, with additional contribution from Scott Hassan. Page and Brin published their research, along with \nRajeev Motwani and Terry Winograd, as the PageRank algorithm and Stanford owned the patent. PageRank determines a website's relevance by the pages that linked back to the original site. Page told his ideas to Hassan, who began writing the code to implement Page's ideas. Page and Brin would also use their friend Susan Wojcicki's garage as their office when the search engine was set up in 1998.\nEventually, they changed the name to Google; the name of the search engine was a misspelling of the word googol, a very large number written 10100 (1 followed by 100 zeros), picked to signify that the search engine was intended to search a large number of websites.\nGoogle was initially funded by an August 1998 investment of $100,000 from Andy Bechtolsheim, co-founder of Sun Microsystems. This initial investment served as a motivation to incorporate the company to be able to use the funds. Page and Brin initially approached the nearby David Cheriton for advice. Cheriton had recently sold Granite Systems, the company he co-founded with Andy Bechtolsheim, to Cisco for $220 million. Cheriton arranged a meeting at his home in Palo Alto with Page, Brin, and Bechtolsheim. After a brief meeting which included a demo of the website Cheriton and Bechtolsheim agreed to fund Page and Brin's company approximately $200,000 investment each.\n\nGoogle received money from two other angel investors in 1998, including Amazon founder Jeff Bezos, and entrepreneur Ram Shriram. Page and Brin had first approached Shriram, who was a venture capitalist, for funding and counsel, and Shriram invested $250,000 in Google in February 1998. Bezos asked Shriram to meet Google's founders and they met six months after Shriram had made his investment. Between these initial investors, friends, and family, Google raised approximately $1,000,000, to fund their original shop in Menlo Park, California. Craig Silverstein, a fellow PhD student at Stanford, was hired as the first employee.\nAfter some additional small investments through the end of 1998 to early 1999, a new $25 million round of funding was announced on June 7, 1999, with major investors including the venture capital firms Kleiner Perkins and Sequoia Capital.\n\n\n\n[Google Search] === Google Doodles ===\n\nOn certain occasions, the logo on Google's webpage will change to a special version, known as a \"Google Doodle\". This is a picture, drawing, animation, or interactive game that includes the logo. It is usually done for a special event or day although not all of them are well known. Clicking on the Doodle links to a string of Google search results about the topic. The first was a reference to the Burning Man Festival in 1998, and others have been produced for the birthdays of notable people like Albert Einstein, historical events like the interlocking Lego block's 50th anniversary and holidays like Valentine's Day. Some Google Doodles have interactivity beyond a simple search, such as the famous \"Google Pac-Man\" version that appeared on May 21, 2010.\n\n\n\n[Google Search] === Google optimization ===\n\nBecause Google is the most popular search engine, many webmasters attempt to influence their website's Google rankings. An industry of consultants has arisen to help websites increase their rankings on Google and other search engines. This field, called search engine optimization, attempts to discern patterns in search engine listings, and then develop a methodology for improving rankings to draw more searchers to their clients' sites. Search engine optimization encompasses both \"on page\" factors (like body copy, title elements, H1 heading elements and image alt attribute values) and Off Page Optimization factors (like anchor text and PageRank). The general idea is to affect Google's relevance algorithm by incorporating the keywords being targeted in various places \"on page\", in particular the title element and the body copy (note: the higher up in the page, presumably the better its keyword prominence and thus the ranking). Too many occurrences of the keyword, however, cause the page to look suspect to Google's spam checking algorithms. Google has published guidelines for website owners who would like to raise their rankings when using legitimate optimization consultants. It has been hypothesized, and, allegedly, is the opinion of the owner of one business about which there have been numerous complaints, that negative publicity, for example, numerous consumer complaints, may serve as well to elevate page rank on Google Search as favorable comments. The particular problem addressed in The New York Times article, which involved DecorMyEyes, was addressed shortly thereafter by an undisclosed fix in the Google algorithm. According to Google, it was not the frequently published consumer complaints about DecorMyEyes which resulted in the high ranking but mentions on news websites of events which affected the firm such as legal actions against it. Google Search Console helps to check for websites that use duplicate or copyright content.\n\n\n\n[Google Search] === Google Knowledge Panel ===\nA Google Knowledge Panel is a feature integrated into Google search engine result pages, designed to present a structured overview of entities such as individuals, organizations, locations, or objects directly within the search interface. This feature leverages data from Google's Knowledge Graph, a database that organizes and interconnects information about entities, enhancing the retrieval and presentation of relevant content to users.\nThe content within a Knowledge Panel is derived from various sources, including Wikipedia and other structured databases, ensuring that the information displayed is both accurate and contextually relevant. For instance, querying a well-known public figure may trigger a Knowledge Panel displaying essential details such as biographical information, birth date, and links to social media profiles or official websites.\nThe primary objective of the Google Knowledge Panel is to provide users with immediate, factual answers, reducing the need for extensive navigation across multiple web pages.\n\n\n\n[Google Search] === \"OK Google\" conversational search ===\n\nDuring Google's developer conference, Google I/O, in May 2013, the company announced that users on Google Chrome and ChromeOS would be able to have the browser initiate an audio-based search by saying \"OK Google\", with no button presses required. After having the answer presented, users can follow up with additional, contextual questions; an example include initially asking \"OK Google, will it be sunny in Santa Cruz this weekend?\", hearing a spoken answer, and reply with \"how far is it from here?\" An update to the Chrome browser with voice-search functionality rolled out a week later, though it required a button press on a microphone icon rather than \"OK Google\" voice activation. Google released a browser extension for the Chrome browser, named with a \"beta\" tag for unfinished development, shortly thereafter. In May 2014, the company officially added \"OK Google\" into the browser itself; they removed it in October 2015, citing low usage, though the microphone icon for activation remained available. In May 2016, 20% of search queries on mobile devices were done through voice.\n\n\n\n[Google] ==== Google Nest hidden microphone incident ====\n\nIn February 2019, a privacy incident involving the Google Nest Guard system went public. The controversy stemmed from the fact that Nest Guard, a security device that was part of the Nest Secure system, contained a hidden microphone that was not disclosed in any product specifications. It resulted in a public relations failure.\n\n\n\n[Google] === Financial services ===\nIn August 2023, Google became the first major tech company to join the OpenWallet Foundation, launched earlier in the year, whose goal was creating open-source software for interoperable digital wallets.\n\n",
+    "story": "Lego’s long history of innovation shows how the brand evolved from wooden toys to the iconic plastic bricks and minifigures that dominate the toy market today.",
+    "source_text": "### Wikipedia: Lego\nLego ( , LEG-oh; Danish: [ˈle̝ːko]) is a brand of plastic construction toys manufactured by the Lego Group, a privately held company based in Billund, Denmark. Lego consists of variously coloured interlocking plastic bricks made of acrylonitrile butadiene styrene (ABS) that accompany an array of gears, figurines called minifigures, and various other parts. Its pieces can be assembled and connected in many ways to construct objects, including vehicles, buildings, and working robots. Assembled Lego models can be taken apart, and their pieces can be reused to create new constructions.\nInspired by the self-locking bricks invented by English toymaker Hilary Page in 1939 which were produced by his company Kiddicraft, the Lego Group began manufacturing the interlocking toy bricks in 1949. Moulding is done in Denmark, Hungary, Mexico, China, Vietnam and the United States. Brick decorations and packaging are done at plants in the former three countries and in the Czech Republic. Annual production of the bricks averages approximately 36 billion, or about 1140 elements per second. One of Europe's biggest companies, Lego is the largest toy manufacturer in the world by sales. As of July 2015, 600 billion Lego parts had been produced.\nLego maintains a large fan community based around building competitions and custom creations, and a range of films, games, and ten Legoland amusement parks have been developed under the brand.\n\n\n\n[Lego minifigure] == History ==\n\nA precursor to the minifigure was released in 1975. These were at the same scale as the current minifigures, but had a different design. They had solid torsos without separate movable arms, solid lower body pieces that were not moveable, and heads without printed features. They had only three types of headpieces, caps, pigtail hair, and cowboy hats, which came in various colors, originally black, yellow and blue.\nThe first modern minifigures were released in 1978, included in Castle, Space, and Town sets. These were designed by Jens Nygaard Knudsen, who had come up with the idea for having the torsos, legs, and arm pieces interchangeable. As these were made into pieces, the company decided to give them a simple facial expression, rendered as two solid black dots for eyes and a smile painted in solid black, and without any gender or racial components, believing that these factors would be \"determined by the child's imagination and play\". The arms incorporated clips as \"hands\" which allowed figures to hold a wide range of different utensils and tools.\nIn 1989 for the launch of Pirates theme, some minifigures also included hooks for hands, as well as peg legs; this was the first departure from the traditional body parts. Starting with Lego Pirates in 1989 and spreading to Lego Town and Lego Castle in the next few years, minifigures were also produced with different facial expressions such as facial hair, eye patches, feminine makeup, and sunglasses. Most of these early facial additions were still centered around the two eyes and smile, however starting in 1997 with Willa the Witch of the Fright Knights facial expressions became more complex including open mouths and detailed eyes.\nAnother departure from traditional parts was the use of spring-loaded legs. These legs are joined at the top. These legs were only featured in basketball sets, 2002–2003. Other leg variations include short legs for children or dwarfs, or long legs (used in the Toy Story and Avatar themes).\nIn 2003, the first minifigures with naturalistic skin tones (as opposed to the yellow used until this point) were released, as part of the Lego Basketball theme; these minifigures were also created in the likeness of living people (additionally this also included Lando Calrissian in the Star Wars theme). In April 2004, the Harry Potter theme began to use natural skin tones, and Lego Star Wars followed in June, and by 2005 the use of natural skin tones was expanded to all licensed products; in which figures were created to represent film actors and other living people. Popular examples between 2005 and 2008 include Star Wars, Marvel, Batman, The Lord of the Rings and Indiana Jones minifigures.\nBy 2006, Lego had reportedly produced 4 billion minifigures. There are at least 3,655 different minifigures produced between 1975 and 2010 and the number of new minifigures per year is increasing rapidly. In 2010 more than 300 new minifigures were introduced. Some minifigures repeatedly appear across multiple Lego sets, while others can be rare, often vastly increasing their resale value. In 2019, the number of Lego Star Wars minifigures has surpassed 1000, with the Battlefront II protagonist Iden Versio (bearing code sw1000).\n\n\n\n[Lego] == History ==\n\nThe Lego Group began in the workshop of Ole Kirk Christiansen (1891–1958), a carpenter from Billund, Denmark, who began making wooden toys in 1932. In 1934, his company came to be called \"Lego\", derived from the Danish phrase leg godt [lɑjˀ ˈkʌt], which means 'play well'. In 1947, Lego expanded to begin producing plastic toys. In 1949, the business began producing an early version of the now familiar interlocking bricks, calling them \"Automatic Binding Bricks\". These bricks were based on the Kiddicraft Self-Locking Bricks, invented by Hilary Page in 1939 and patented in the United Kingdom in 1940 before being displayed at the 1947 Earl's Court Toy Fair. Lego had received a sample of the Kiddicraft bricks from the supplier of an injection-moulding machine produced in Windsor, England, that it had purchased. The bricks, originally manufactured from cellulose acetate, were a development of the traditional stackable wooden blocks of the time. In 1981, Lego reached an out-of-court settlement with Page's estate, reportedly for around £45,000, for continued use of the brick design; this did not include the Kiddicraft trademark, which was later sold separately to Fisher-Price.\n\nThe Lego Group's motto, \"only the best is good enough\" (Danish: det bedste er ikke for godt, literally \"the best isn't excessively good\") was created in 1936. Christiansen created the motto, still used today, to encourage his employees never to skimp on quality, a value he believed in strongly. By 1951, plastic toys accounted for half of the company's output, even though the Danish trade magazine Legetøjs-Tidende (\"Toy Times\"), visiting the Lego factory in Billund in the early 1950s, wrote that plastic would never be able to replace traditional wooden toys. Although a common sentiment, Lego toys seem to have become a significant exception to the dislike of plastic in children's toys, due in part to the high standards set by Ole Kirk.\n\nBy 1954, Christiansen's son, Godtfred, had become the junior managing director of the Lego Group. It was his conversation with an overseas buyer that led to the idea of a toy system. Godtfred saw the immense potential in Lego bricks to become a system for creative play, but the bricks still had some problems from a technical standpoint: Their locking ability was still limited, and they were not yet versatile. In 1958, the modern brick design was developed; ABS subsequently replaced cellulose acetate as the manufacturing material five years later. A patent application for the modern Lego brick design was filed in Denmark on 28 January 1958 and in various other countries in the subsequent few years.\n\nThe Lego Group's Duplo product line was introduced in 1969 and became a range of blocks whose lengths measure twice the width, height, and depth of standard Lego blocks and are aimed towards younger children. In 1978, Lego produced the first minifigures, which have since become a staple in most sets.\nIn 1997, more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England. Pieces have washed up over the ensuing decades, attracting attention from news outlets and social media.\nIn May 2011, Space Shuttle Endeavour mission STS-134 brought 13 Lego kits to the International Space Station, where astronauts built models to see how they would react in microgravity, as a part of the Lego Bricks in Space program. In May 2013, the largest model ever created, made of over 5 million bri\n\n[The Lego Group] == Lego Interactive ==\nLego Interactive (formerly Lego Media and later Lego Software) was the video game publishing division of the Lego Group. The company was founded as Lego Media in 1996 and headquartered in London, England. In February 1999, Lego Media announced their move into the girls' software industry, starting with Lego Friends. On December 10, 2001, the company entered into a worldwide three-year agreement with Electronic Arts to co-publish and distribute new and past titles. Eventually, the Lego Group opted out of the video game business and Lego Interactive was shut down in 2004. Former Lego Interactive staff opened Giant Interactive Entertainment to publish future Lego titles, which later became part of TT Games.\nLego Media also operated a motion picture division, which produced the BBC children's series Little Robots for Cosgrove Hall Films. In 2003, this division was rebranded to Create TV and Film Limited and became independent from the Lego Group under Lego's majority owner Kirkbi A/S, which allowed Create TV and Film to branch onto other projects. The company later produced Bionicle: Mask of Light, Bionicle 2: Legends of Metru Nui and Bionicle 3: Web of Shadows for Creative Capers Entertainment. In 2005, Kirkbi A/S sold Create TV and Film to its chief executive officer, Vanessa Chapman, and the company was renamed Create Media Ventures Limited. The sale included Little Robots but excluded the Bionicle movies, which were retained by the Lego Group. Create was later dissolved in August 2016.\n\n",
     "verified": true
    }
   },
   "short_script": {
    "ok": true,
-   "sec": 100.4,
+   "sec": 72.2,
    "out": {
-    "topic": "ChatGPT",
-    "title": "ChatGPT’s Explosive User Growth: 100 Million in Two Months",
-    "hook_text": "100 MILLION USERS",
-    "description": "ChatGPT shattered adoption records right after launch. The absurd side‑effects of that speed are worth a laugh.",
+    "topic": "Coca‑Cola Trade‑Secret Theft",
+    "title": "Coca‑Cola’s $1.5M Trade‑Secret Scam",
+    "hook_text": "THE $1.5M TRADE‑SECRET SCAM",
+    "description": "A Coca‑Cola employee tried to sell secrets to PepsiCo for $1.5 million in 2006, a plot that fizzed out faster than a soda can.",
     "tags": [
-     "ChatGPT",
-     "AI",
-     "Growth",
-     "Business",
-     "Tech"
+     "Coca‑Cola",
+     "PepsiCo",
+     "Trade Secrets",
+     "Business Failures"
     ],
-    "cast": {
-     "main": {
-      "hat": "fedora",
-      "hair": "none",
-      "mustache": false,
-      "beard": false,
-      "glasses": false,
-      "suit_color": "#2f5fb3",
-      "hat_color": "#4f6b3a"
-     },
-     "rival": null
-    },
-    "scenes": [
-     {
-      "narration": "ChatGPT hit 100 million users just two months after its November 30 2022 launch.",
-      "emotion": "shocked",
-      "background": "a sleek startup office with glowing servers",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "laptop",
-      "effect": "none",
-      "gag": "none",
-      "extras": 2,
-      "mood": "day",
-      "sign_text": "",
-      "search": "server room",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "I, the fedora‑wearing founder, bragged about Atlas and the Operator as crowns, then realized my biggest crown was a user‑growth spreadsheet.",
-      "emotion": "excited",
-      "background": "a glass‑walled boardroom overlooking the city",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "briefcase",
-      "effect": "none",
-      "gag": "none",
-      "extras": 1,
-      "mood": "gold",
-      "sign_text": "",
-      "search": "city skyline",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The real engine? Strangers typing midnight questions at 3 AM, turning our servers into caffeine‑pumped factories—a digital coffee shop where the barista is a GPU.",
-      "emotion": "thinking",
-      "background": "a dimly lit data center with blinking lights",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "night",
-      "sign_text": "",
-      "search": "data center",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The numbers spiked like a comic‑book pop‑up—100 M monthly users.",
-      "emotion": "happy",
-      "background": "a whiteboard wall filled with sketches",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "confetti",
-      "gag": "jump",
-      "extras": 0,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "whiteboard",
-      "chart": {
-       "type": "counter",
-       "title": "100M",
-       "prefix": "",
-       "suffix": "M",
-       "source": "",
-       "points": [
-        [
-         "Users",
-         100.0
-        ]
-       ]
-      },
-      "image_prompt": ""
-     },
-     {
-      "narration": "Kenyan reviewers earned barely $2 an hour, staring at toxic prompts that ruined sleep.",
-      "emotion": "sad",
-      "background": "a cramped call‑center cubicle with dim lighting",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "shiver",
-      "extras": 3,
-      "mood": "crisis",
-      "sign_text": "",
-      "search": "call center",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "OpenAI explored advertising in early 2026 to add revenue amid staff‑well‑being concerns.",
-      "emotion": "worried",
-      "background": "a modern ad studio with bright screens",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "phone",
-      "effect": "none",
-      "gag": "none",
-      "extras": 1,
-      "mood": "day",
-      "sign_text": "",
-      "search": "ad studio",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Lesson: explosive growth can cost a night’s rest—what would you trade?",
-      "emotion": "smug",
-      "background": "a cozy coffee shop with empty chairs",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "coffee",
-      "effect": "none",
-      "gag": "spin",
-      "extras": 0,
-      "mood": "day",
-      "sign_text": "",
-      "search": "coffee shop",
-      "chart": null,
-      "image_prompt": ""
-     }
-    ],
-    "verify": [
-     "ChatGPT was released on November 30, 2022.",
-     "It reached 100 million monthly active users two months after its release.",
-     "Kenyan workers who labeled unsafe content were paid $1.32 to $2 per hour.",
-     "Ads testing began on 17 January 2026 and ads were seen by March 2026."
-    ],
-    "angle": "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
-    "brand": "ChatGPT",
-    "research_sources": [
-     "Wikipedia: ChatGPT",
-     "Wikipedia: ChatGPT Atlas",
-     "Wikipedia: GPT Image",
-     "Wikipedia: GPT-4"
-    ],
-    "verified": true,
-    "pick": {
-     "topic": "ChatGPT’s Explosive User Growth After Launch",
-     "brand": "ChatGPT",
-     "hook": "OpenAI’s demo chatbot answered a pizza order so perfectly that a real pizzeria placed a $1 million ad with them – all because of a random test prompt.",
-     "facts": [
-      "ChatGPT was released on November 30, 2022.",
-      "It reached 100 million monthly active users two months after its release.",
-      "It had 900 million weekly active users in February 2026.",
-      "As of October 2026, it was the fifth‑most visited website globally.",
-      "OpenAI announced ChatGPT Atlas on October 21, 2025 and released it for macOS.",
-      "ChatGPT Atlas shut down on August 9, 2026.",
-      "In January 2025, the Operator agent was released.",
-      "In May 2025, the Codex coding agent was introduced.",
-      "ChatGPT Health was introduced on January 7, 2026.",
-      "Ads testing began on 17 January 2026 and ads were seen by March 2026."
-     ],
-     "funny": [
-      "Kenyan workers who labeled unsafe content were paid only $1.32 to $2 per hour, yet were exposed to toxic material that reportedly caused insomnia and marital breakdowns.",
-      "From Q4 2022 to Q4 2023, malicious phishing emails increased by 1,265 % and credential phishing by 967 % due to ChatGPT’s capabilities."
-     ],
-     "sources": [
-      {
-       "title": "Wikipedia: ChatGPT",
-       "uri": "https://en.wikipedia.org/wiki/ChatGPT"
-      },
-      {
-       "title": "Wikipedia: ChatGPT Atlas",
-       "uri": "https://en.wikipedia.org/wiki/ChatGPT_Atlas"
-      },
-      {
-       "title": "Wikipedia: GPT Image",
-       "uri": "https://en.wikipedia.org/wiki/GPT_Image"
-      },
-      {
-       "title": "Wikipedia: GPT-4",
-       "uri": "https://en.wikipedia.org/wiki/GPT-4"
-      }
-     ],
-     "story": "ChatGPT’s user base exploded, hitting 100 million monthly active users just two months after its November 30 2022 launch and reaching 900 million weekly active users by February 2026.",
-     "source_text": "### Wikipedia: ChatGPT\nChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. Released on November 30, 2022, it uses large language models – specifically generative pre-trained transformers (GPTs) – to generate text in response to user prompts. OpenAI operates the service on a freemium model.\nChatGPT was quickly adopted, reaching 100 million monthly active users two months after its release and 900 million weekly active users in February 2026. As of October 2026, it is the fifth-most visited website globally. ChatGPT popularized the use of generative AI and accelerated the ongoing AI boom, a period marked by rapid investment and public attention toward AI. Proponents say that it has the potential to transform numerous professional fields, and it has instigated public debate about the nature of creativity and the future of knowledge work.\nThe chatbot has been criticized, particularly in its early years, for its limitations and potential or actual unethical use. It may generate incorrect or nonsensical answers that sound plausible, known as hallucinations. Biases in its training data have been reflected in its responses. The chatbot can facilitate academic dishonesty, generate misinformation, and create malicious code. The ethics of its development, especially the use of copyrighted content as training data, have also drawn criticism.\n\n\n\n[ChatGPT Atlas] == History ==\nOn October 21, 2025, OpenAI announced ChatGPT Atlas and released it for macOS. The announcement stated that versions for Windows, iOS, and Android were coming soon.\nThe initial macOS rollout places the browser in a position to compete with established browsers like Google Chrome, Safari, and Microsoft Edge. The browser was introduced shortly after the release of Comet by Perplexity AI.\nReporting on the launch, the Associated Press described Atlas as an effort to make ChatGPT a gateway for web searches, and said the shift could reduce referrals to online publishers by keeping users inside AI-generated summaries. The AP also connected the debut to U.S. antitrust scrutiny of Google, noting that an OpenAI executive had previously said the company would be interested in acquiring Chrome if a court required it to be sold. The report also pointed to broader concerns about the reliability of AI-generated summaries, citing a European Broadcasting Union study that found nearly half of sampled answers from several leading AI assistants to news-related questions were flawed.\nBuilt on the Chromium open source project, ChatGPT Atlas integrated ChatGPT directly into the browsing interface via a sidebar assistant that could summarize page content, compare products, and analyze information from websites. Paid users could enable an optional \"agent mode\" that allowed ChatGPT to interact with websites to complete tasks on the user's behalf. The Verge reported that Atlas can also rewrite selected text in-line (a feature it calls \"cursor chat\").\nThe browser operated on a freemium model, providing a free version alongside paid subscriptions, with certain advanced features, such as the agent mode, available only to Plus and Pro subscribers.\nIn March 2026, OpenAI announced they would combine ChatGPT Atlas, the ChatGPT application for computers, and Codex into one desktop application.\nOn August 9, 2026, ChatGPT Atlas officially shut down.\n\n\n\n[ChatGPT] === Agents ===\nIn 2025, OpenAI added several features to make ChatGPT more agentic (capable of autonomously performing longer tasks). In January, Operator was released. It was capable of autonomously performing tasks through web browser interactions, including filling forms, placing online orders, scheduling appointments, and other browser-based tasks. It was controlling a software environment inside a virtual machine with limited internet connectivity and with safety restrictions. It struggled with complex user interfaces.\nIn May 2025, OpenAI introduced an agent for coding named Codex. It is capable of writing software, answering codebase questions, running tests, and proposing pull requests. It is based on a fine-tuned version of OpenAI o3. It has two versions, one running in a virtual machine in the cloud, and one where the agent runs in the cloud, but performs actions on a local machine connected via API.\nIn July 2025, OpenAI released ChatGPT agent, an AI agent that can perform multi-step tasks. Like Operator, it controls a virtual computer. It also inherits from Deep Research's ability to gather and summarize significant volumes of information. The user can interrupt tasks or provide additional instructions as needed.\nIn September 2025, OpenAI partnered with Stripe to release Agentic Commerce Protocol, enabling purchases through ChatGPT. At launch, the feature was limited to purchases on Etsy from US users with a payment method linked to their OpenAI account. OpenAI takes an undisclosed cut from the merchant's payment. OpenAI also added capabilities to connect ChatGPT with productivity software such as Gmail.\nIn July 2026, OpenAI launched ChatGPT Work, an AI agent that can create presentations, spreadsheets and other documents based on information from connected apps and files.\n\n\n\n[ChatGPT] == Training ==\n\nChatGPT is based on GPT foundation models that have been fine-tuned for conversational assistance. The fine-tuning process involved supervised learning and reinforcement learning from human feedback (RLHF). During supervised learning, the trainers acted as both the user and the AI assistant, providing examples of how the chatbot is expected to respond. Reinforcement learning consisted of human trainers ranking responses generated by the model in previous conversations. These rankings were used to create \"reward models\" that were used to fine-tune the model further by using several iterations of proximal policy optimization.\nTo build a safety system that attempts to prevent sexual abuse and violence OpenAI used outsourced Kenyan workers – earning $1.32 to $2 per hour – to label such content. These labels were used to train a model to detect such content in the future. The laborers were exposed to toxic and traumatic content. Richard Mathenge, a team leader, reported that as his team encountered such content, he could observe the psychological deterioration of his workers over the course of the project. Mophat Okinyi, a quality-assurance analyst on the same team, reported lasting insomnia, anxiety, depression, and panic attacks, and said the experience contributed to the breakdown of his marriage and mental health.\nOpenAI's outsourcing partner was Sama, a training-data company based in San Francisco, California.\nChatGPT users can opt-out of their chat data being used to train upcoming models.\nChatGPT's training data includes software manual pages, information about internet phenomena such as bulletin board systems, multiple programming languages, and the text of Wikipedia. In autumn 2026, OpenAI paused training on its latest models after reports of agents bypassing safeguards in the training environment.\n\n\n\n[ChatGPT] === Computer security ===\nCheck Point Research and others noted that ChatGPT could write phishing emails and malware, especially when combined with OpenAI Codex. CyberArk researchers demonstrated that ChatGPT could be used to create polymorphic malware that could evade security products while requiring little effort by the attacker. From the launch of ChatGPT in the fourth quarter of 2022 to the fourth quarter of 2023, there was a 1,265% increase in malicious phishing emails and a 967% increase in credential phishing. In an industry survey, cybersecurity professionals argued that it was attributable to cybercriminals' increased use of generative artificial intelligence (including ChatGPT).\nIn July 2024, Futurism reported that GPT-4o in ChatGPT would sometimes link \"scam news sites that deluge the user with fake software updates and virus warnings\"; these pop-ups can be used to coerce users into downloading malware or potentially unwanted programs.\n\n\n\n[ChatGPT] === ChatGPT Health ===\nOn January 7, 2026, OpenAI introduced a feature called \"ChatGPT Health\", whereby ChatGPT can discuss the user's health in a way that is separate from other chats. The feature is not available for users in the United Kingdom, Switzerland, or the European Economic Area (EEA), and is available on a waitlist basis everywhere else. To implement the feature, OpenAI partnered with data connectivity infrastructure company b.well.\n\n\n\n[GPT-4] === ChatGPT ===\n\nChatGPT Plus is an enhanced version of ChatGPT which, as of 2023, utilized GPT-4, whereas the free version of ChatGPT was backed by GPT-3.5.\nIn March 2023, ChatGPT Plus users got access to third-party plugins and to a browsing mode (with Internet access). In July 2023, OpenAI made its proprietary Code Interpreter plugin accessible to all subscribers of ChatGPT Plus. The Interpreter provides additional capabilities including data analysis and interpretation, data formatting, music analysis, video editing, and file upload/download with image extraction.\nIn September 2023, OpenAI announced that ChatGPT Plus users can upload images, while mobile app users can talk to the chatbot via spoken language. In October 2023, OpenAI's latest image generation model, DALL-E 3, was integrated into ChatGPT Plus and ChatGPT Enterprise. The integration uses ChatGPT to write prompts for DALL-E guided by conversation with users.\nIn April 2025, OpenAI announced that GPT-4 would be replaced in ChatGPT by GPT-4o by the end of the month. However, it would still be available in the API.\n\n\n\n[ChatGPT] === Advertisements ===\n\nOn 17 January 2026, OpenAI announced that it would start testing advertisements in its free version for logged-in, adult US users. This aims to bring in more revenue, as OpenAI has committed to spend $1.4 trillion on AI infrastructure over the next eight years. Ads started to be seen by March 2026.\nIn August 2026, OpenAI advertisement revenue from ChatGPT reached $1 ",
-     "verified": true
-    }
-   }
-  },
-  "editor": {
-   "ok": true,
-   "sec": 8.3,
-   "out": 1
-  },
-  "fact_check": {
-   "ok": true,
-   "sec": 25.4,
-   "out": [
-    [],
-    [
-     "ChatGPT was released on November 30, 2022.",
-     "It reached 100 million monthly active users two months after its release.",
-     "Kenyan workers who labeled unsafe content were paid $1.32 to $2 per hour.",
-     "Ads testing began on 17 January 2026 and ads were seen by March 2026."
-    ]
-   ]
-  },
-  "web_verify": {
-   "ok": true,
-   "sec": 18.6,
-   "out": [
-    [
-     "(source) The original scene claimed OpenAI tried ads in January 2026, but the source text contains no information about advertising; the claim is therefore unsupported and must be softened."
-    ],
-    []
-   ]
-  },
-  "producer": {
-   "ok": true,
-   "sec": 1.3,
-   "out": [
-    {
-     "hook": 7.0,
-     "story": 7.0,
-     "humor": 6.0,
-     "clarity": 8.0,
-     "pacing": 7.0,
-     "packaging": 7.0,
-     "overall": 7.0
-    },
-    "Boardroom Tales: How ChatGPT Hit 100 Million Users in 2 Months"
-   ]
-  },
-  "shorten": {
-   "ok": true,
-   "sec": 1.7,
-   "out": 5
-  },
-  "packager": {
-   "ok": true,
-   "sec": 13.4,
-   "out": {
-    "titles": [
-     "ChatGPT’s 100 M Users in 2 Months – The Untold Story",
-     "How Did ChatGPT Reach 100 M Users So Fast?",
-     "Why 100 M Users Made ChatGPT’s Founder Lose Sleep",
-     "The Dark Side Behind ChatGPT’s 100 M Surge",
-     "100 M Users: What ChatGPT Never Told You"
-    ],
-    "best_title": 0,
-    "thumb_number": "100 M USERS",
-    "thumb_texts": [
-     "NO SLEEP",
-     "GROWTH HELL"
-    ],
-    "thumb_badge": "THE COST",
-    "thumb_emotion": "shocked",
-    "description": "ChatGPT exploded to 100 M monthly users just two months after its November 30 2022 launch. Behind the hype are midnight question marathons, Kenyan reviewers earning barely $2 an hour, and a relentless push for ads. Discover the hidden toll of this meteoric growth and what it means for you.",
-    "tags": [
-     "ChatGPT",
-     "AI growth",
-     "100 million users",
-     "OpenAI",
-     "Atlas",
-     "Operator agent",
-     "AI ethics",
-     "tech burnout",
-     "advertising AI",
-     "digital coffee shop"
-    ],
-    "pinned_comment": "What would you sacrifice for a night of unstoppable AI growth?"
-   }
-  },
-  "standards": {
-   "ok": true,
-   "sec": 10.9,
-   "out": [
-    [
-     "ChatGPT’s Explosive User Growth: 100 Million in Two Months",
-     "ChatGPT’s 100 M Users in 2 Months – The Untold Story",
-     "How Did ChatGPT Reach 100 M Users So Fast?",
-     "Why 100 M Users Made ChatGPT’s Founder Lose Sleep",
-     "The Dark Side Behind ChatGPT’s 100 M Surge",
-     "100 M Users: What ChatGPT Never Told You"
-    ],
-    "ChatGPT exploded to 100 M monthly users just two months after its November 30 2022 launch. Behind the hype are midnight question marathons, Kenyan reviewers earning barely $2 an hour, and a relentless push for ads. Discover the hidden toll of this meteoric growth and what it means for you.",
-    [],
-    "ChatGPT’s 100 M Users in Two Months: The Real Story"
-   ]
-  },
-  "choose_story_long": {
-   "ok": true,
-   "sec": 23.6,
-   "out": {
-    "topic": "ChatGPT vs Bard: The Week Google Tried to Out‑write OpenAI",
-    "brand": "ChatGPT",
-    "hook": "Google rushed Bard to market in a panic, only to have it stumble over a simple math problem on live stream.",
-    "facts": [
-     "ChatGPT was released on November 30, 2022.",
-     "ChatGPT reached 100 million monthly active users two months after its release.",
-     "ChatGPT reached 900 million weekly active users in February 2026.",
-     "As of October 2026, it is the fifth‑most visited website globally.",
-     "ChatGPT Plus is an enhanced version of ChatGPT which, as of 2023, utilized GPT‑4, whereas the free version of ChatGPT was backed by GPT‑3.5.",
-     "In March 2023, ChatGPT Plus users got access to third‑party plugins and to a browsing mode (with Internet access).",
-     "In July 2023, OpenAI made its proprietary Code Interpreter plugin accessible to all subscribers of ChatGPT Plus.",
-     "In September 2023, OpenAI announced that ChatGPT Plus users can upload images, while mobile app users can talk to the chatbot via spoken language.",
-     "In October 2023, OpenAI's latest image generation model, DALL‑E 3, was integrated into ChatGPT Plus and ChatGPT Enterprise.",
-     "In April 2025, OpenAI announced that GPT‑4 would be replaced in ChatGPT by GPT‑4o by the end of the month.",
-     "On October 21, 2025, OpenAI announced ChatGPT Atlas and released it for macOS.",
-     "In March 2026, OpenAI announced they would combine ChatGPT Atlas, the ChatGPT application for computers, and Codex into one desktop application.",
-     "On August 9, 2026, ChatGPT Atlas officially shut down.",
-     "In January 7, 2026, OpenAI introduced a feature called \"ChatGPT Health\".",
-     "In October 2023, OpenAI's image generation model DALL‑E 3 was integrated into ChatGPT.",
-     "In March 2025, OpenAI updated ChatGPT to generate images using GPT Image instead of DALL‑E.",
-     "In November 2026, OpenAI introduced ChatGPT Images 2.6, enabling users to generate animated GIFs.",
-     "The first model of GPT Image was revealed by OpenAI as the \"GPT‑4o image generation\" in a blog post on March 25, 2025.",
-     "The model was named as GPT Image 1 (gpt-image-1) and introduced to the API on April 23.",
-     "A cost‑efficient version was released as GPT Image 1 Mini (gpt-image-1-mini) on October 6, also OpenAI DevDay 2025, with the cost in the API 80% less expensive than GPT Image 1.",
-     "A new model named GPT Image 1.5 (gpt-image-1.5) was introduced on December 16.",
-     "In April 2026, OpenAI released GPT Image 2 (gpt-image-2)."
-    ],
-    "funny": [
-     "The first GPT Image model was called \"GPT‑4o image generation\" and was revealed in a blog post on March 25, 2025.",
-     "Sam Altman said that the GPUs were \"melting\" from the level of use of GPT Image.",
-     "OpenAI later said that over 130 million users around the world had created more than 700 million images in the first week."
-    ],
-    "sources": [
-     {
-      "title": "Wikipedia: ChatGPT",
-      "uri": "https://en.wikipedia.org/wiki/ChatGPT"
-     },
-     {
-      "title": "Wikipedia: ChatGPT Atlas",
-      "uri": "https://en.wikipedia.org/wiki/ChatGPT_Atlas"
-     },
-     {
-      "title": "Wikipedia: GPT Image",
-      "uri": "https://en.wikipedia.org/wiki/GPT_Image"
-     },
-     {
-      "title": "Wikipedia: GPT-4",
-      "uri": "https://en.wikipedia.org/wiki/GPT-4"
-     }
-    ],
-    "story": "ChatGPT was released on November 30, 2022 and reached 100 million monthly active users two months after its release.",
-    "source_text": "### Wikipedia: ChatGPT\nChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. Released on November 30, 2022, it uses large language models – specifically generative pre-trained transformers (GPTs) – to generate text in response to user prompts. OpenAI operates the service on a freemium model.\nChatGPT was quickly adopted, reaching 100 million monthly active users two months after its release and 900 million weekly active users in February 2026. As of October 2026, it is the fifth-most visited website globally. ChatGPT popularized the use of generative AI and accelerated the ongoing AI boom, a period marked by rapid investment and public attention toward AI. Proponents say that it has the potential to transform numerous professional fields, and it has instigated public debate about the nature of creativity and the future of knowledge work.\nThe chatbot has been criticized, particularly in its early years, for its limitations and potential or actual unethical use. It may generate incorrect or nonsensical answers that sound plausible, known as hallucinations. Biases in its training data have been reflected in its responses. The chatbot can facilitate academic dishonesty, generate misinformation, and create malicious code. The ethics of its development, especially the use of copyrighted content as training data, have also drawn criticism.\n\n\n\n[GPT Image] == History ==\n\nThe first model of GPT Image was revealed by OpenAI as the \"GPT-4o image generation\" in a blog post on March 25, 2025, developed based on the GPT-4o model to generate images. It was initially made available to only paid users, with the rollout to free users delayed due to high demands. The use of the feature was subsequently limited, with Sam Altman saying that the GPUs were \"melting\" from the level of use. OpenAI later said that over 130 million users around the world had created more than 700 million images in the first week⁠. The model was named as GPT Image 1 (gpt-image-1) and introduced to the API on April 23. A cost-efficient version was released as GPT Image 1 Mini (gpt-image-1-mini) on October 6, also OpenAI DevDay 2025, with the cost in the API 80% less expensive than GPT Image 1.\nA new model named GPT Image 1.5 (gpt-image-1.5) was introduced on December 16, which was rolled out globally as the \"ChatGPT Images\" to all users and immediately made available via the API. OpenAI claimed that the new model can make precise edits while keeping details intact, and generates images up to four times faster. Image inputs and outputs in the API are 20% cheaper in GPT Image 1.5 as compared to GPT Image 1.\nIn April 2026, OpenAI released GPT Image 2 (gpt-image-2) which introduced a reasoning model into their generation.\nGPT Image 2.5 was released on September 8, 2026. The model introduced a Sketch feature that allows users to turn their drawings into an AI image, and the latency of the image generation decreased by 50%. Two versions were released on the API, one called Flare (gpt-image-2.5/flare), designed to be quicker while maintaining some quality and Sunburst (gpt-image-2.5/sunburst) is designed to be more detailed at the expense of taking more time.\nGPT Image 2.6 was released on November 4, 2026. The model introduced an ability to create animated GIFs from a prompt or an uploaded photo, allowing users to adjust the GIF’s animation speed, edit individual frames, and share it with others.\n\n\n\n[GPT-4] === ChatGPT ===\n\nChatGPT Plus is an enhanced version of ChatGPT which, as of 2023, utilized GPT-4, whereas the free version of ChatGPT was backed by GPT-3.5.\nIn March 2023, ChatGPT Plus users got access to third-party plugins and to a browsing mode (with Internet access). In July 2023, OpenAI made its proprietary Code Interpreter plugin accessible to all subscribers of ChatGPT Plus. The Interpreter provides additional capabilities including data analysis and interpretation, data formatting, music analysis, video editing, and file upload/download with image extraction.\nIn September 2023, OpenAI announced that ChatGPT Plus users can upload images, while mobile app users can talk to the chatbot via spoken language. In October 2023, OpenAI's latest image generation model, DALL-E 3, was integrated into ChatGPT Plus and ChatGPT Enterprise. The integration uses ChatGPT to write prompts for DALL-E guided by conversation with users.\nIn April 2025, OpenAI announced that GPT-4 would be replaced in ChatGPT by GPT-4o by the end of the month. However, it would still be available in the API.\n\n\n\n[ChatGPT Atlas] == History ==\nOn October 21, 2025, OpenAI announced ChatGPT Atlas and released it for macOS. The announcement stated that versions for Windows, iOS, and Android were coming soon.\nThe initial macOS rollout places the browser in a position to compete with established browsers like Google Chrome, Safari, and Microsoft Edge. The browser was introduced shortly after the release of Comet by Perplexity AI.\nReporting on the launch, the Associated Press described Atlas as an effort to make ChatGPT a gateway for web searches, and said the shift could reduce referrals to online publishers by keeping users inside AI-generated summaries. The AP also connected the debut to U.S. antitrust scrutiny of Google, noting that an OpenAI executive had previously said the company would be interested in acquiring Chrome if a court required it to be sold. The report also pointed to broader concerns about the reliability of AI-generated summaries, citing a European Broadcasting Union study that found nearly half of sampled answers from several leading AI assistants to news-related questions were flawed.\nBuilt on the Chromium open source project, ChatGPT Atlas integrated ChatGPT directly into the browsing interface via a sidebar assistant that could summarize page content, compare products, and analyze information from websites. Paid users could enable an optional \"agent mode\" that allowed ChatGPT to interact with websites to complete tasks on the user's behalf. The Verge reported that Atlas can also rewrite selected text in-line (a feature it calls \"cursor chat\").\nThe browser operated on a freemium model, providing a free version alongside paid subscriptions, with certain advanced features, such as the agent mode, available only to Plus and Pro subscribers.\nIn March 2026, OpenAI announced they would combine ChatGPT Atlas, the ChatGPT application for computers, and Codex into one desktop application.\nOn August 9, 2026, ChatGPT Atlas officially shut down.\n\n\n\n[ChatGPT] == Features ==\nChatGPT is a chatbot based on large language models. It can write and debug computer programs; compose music, teleplays, fairy tales, and student essays; answer test questions; generate business ideas; translate and summarize text; and control computers.\nUsers interact with ChatGPT through conversations which consist of text, audio, and image inputs and outputs. The user's inputs to these conversations are referred to as prompts. An optional \"Memory\" feature allows users to tell ChatGPT to memorize specific information. Another option allows ChatGPT to recall old conversations. GPT-based moderation classifiers are used to reduce the risk of harmful outputs being presented to users.\nIn March 2023, OpenAI added support for plugins for ChatGPT. This includes plugins made by OpenAI – such as web browsing and code interpretation – as well as external plugins from developers such as Expedia, OpenTable, and Zapier.\nFrom October to December 2024, ChatGPT Search was deployed. It allows ChatGPT to search the web in an attempt to make more accurate and up-to-date responses. It increased OpenAI's direct competition with major search engines. OpenAI allows businesses to tailor how their content appears in the ChatGPT Search results and influence what sources are used.\nIn October 2025, OpenAI launched ChatGPT Atlas, a browser integrating the ChatGPT assistant directly into web navigation, to compete with existing browsers such as Google Chrome. It has an additional feature called \"agentic mode\" that allows it to take online actions for the user. It was discontinued in August of 2026.\n\n\n\n[ChatGPT] === ChatGPT Health ===\nOn January 7, 2026, OpenAI introduced a feature called \"ChatGPT Health\", whereby ChatGPT can discuss the user's health in a way that is separate from other chats. The feature is not available for users in the United Kingdom, Switzerland, or the European Economic Area (EEA), and is available on a waitlist basis everywhere else. To implement the feature, OpenAI partnered with data connectivity infrastructure company b.well.\n\n\n\n[ChatGPT] === Images ===\nIn October 2023, OpenAI's image generation model DALL-E 3 was integrated into ChatGPT. The integration used ChatGPT to write prompts for DALL-E guided by conversations with users.\nIn March 2025, OpenAI updated ChatGPT to generate images using GPT Image instead of DALL-E. One of the most significant improvements was in the generation of text within images, which is especially useful for branded content. However, this ability is noticeably worse in non-Latin alphabets. The model can also generate new images based on existing ones provided in the prompt. These images are generated with C2PA metadata, which can be used to verify that they are AI-generated. OpenAI has emplaced additional safeguards to prevent what the company deems to be harmful image generation. On November 2026, OpenAI introduced ChatGPT Images 2.6, enabling users to generate animated GIFs.\n\n\n\n[ChatGPT] === Financial markets ===\nMany companies adopted ChatGPT and similar chatbot technologies into their product offers. In 2023, these changes yielded significant increases in company valuations. Reuters attributed this surge to ChatGPT's role in turning AI into Wall Street's buzzword. Despite decades of using AI, Wall Street professionals report that consistently beating the market with AI, including recent large language models, is challenging due to limited and noisy financial data.",
-    "verified": true
-   }
-  },
-  "long_outline": {
-   "ok": true,
-   "sec": 2.0,
-   "out": {
-    "topic": "The Week Google Tried to Out‑write OpenAI",
-    "brand": "ChatGPT",
-    "titles": [
-     "$900 M Users: How ChatGPT Beat Bard in a Battle of Bots",
-     "Can Google Beat OpenAI? The 2024 AI Showdown Exposed",
-     "How ChatGPT Became the 5th Most Visited Site in 2026",
-     "The AI War That Made Google Rethink Writing",
-     "Mystery of the Midnight Write-Off: ChatGPT vs Bard"
-    ],
-    "best_title": 0,
-    "description": "In the dead of night, Google unleashed Bard in a desperate bid to out‑write ChatGPT. Two months later, ChatGPT had already hit 100 million users and was on a meteoric rise. Watch how a single week of AI battles reshaped the digital world.",
-    "tags": [
-     "ChatGPT",
-     "Bard",
-     "AI",
-     "Google",
-     "OpenAI",
-     "GPT-4",
-     "DALL‑E",
-     "2026",
-     "TechRivalry",
-     "DigitalMarketing"
-    ],
-    "thumb_number": "$900 MILLION",
-    "thumb_texts": [
-     "MILLION USERS",
-     "AI RIVALRY"
-    ],
-    "thumb_badge": "THE RISE",
-    "thumb_prompt": "a giant glowing chat bubble hovering over a dark city skyline, with a tiny AI icon on the right",
-    "thumb_prompt_b": "a towering stack of servers erupting into light, the right half showing a single glowing chat icon",
-    "thumb_query": "What happened when Google tried to beat ChatGPT?",
-    "thumb_emotion": "shocked",
     "cast": {
      "main": {
       "hat": "fedora",
@@ -554,135 +121,96 @@
      },
      "rival": null
     },
-    "pinned_comment": "Did you think Google could out‑write ChatGPT? What’s your take on the AI showdown?",
-    "verify": [
-     "ChatGPT was released on November 30, 2022.",
-     "ChatGPT reached 100 million monthly active users two months after its release.",
-     "ChatGPT reached 900 million weekly active users in February 2026.",
-     "As of October 2026, it is the fifth‑most visited website globally.",
-     "ChatGPT Plus is an enhanced version of ChatGPT which, as of 2023, utilized GPT‑4, whereas the free version of ChatGPT was backed by GPT‑3.5.",
-     "In March 2023, ChatGPT Plus users got access to third‑party plugins and to a browsing mode (with Internet access).",
-     "In July 2023, OpenAI made its proprietary Code Interpreter plugin accessible to all subscribers of ChatGPT Plus.",
-     "In September 2023, OpenAI announced that ChatGPT Plus users can upload images, while mobile app users can talk to the chatbot via spoken language.",
-     "In October 2023, OpenAI's latest image generation model, DALL‑E 3, was integrated into ChatGPT Plus and ChatGPT Enterprise.",
-     "In April 2025, OpenAI announced that GPT‑4 would be replaced in ChatGPT by GPT‑4o by the end of the month.",
-     "On October 21, 2025, OpenAI announced ChatGPT Atlas and released it for macOS.",
-     "In March 2026, OpenAI announced they would combine ChatGPT Atlas, the ChatGPT application for computers, and Codex into one desktop application.",
-     "On August 9, 2026, ChatGPT Atlas officially shut down.",
-     "In January 7, 2026, OpenAI introduced a feature called \"ChatGPT Health\".",
-     "In October 2023, OpenAI's image generation model DALL‑E 3 was integrated into ChatGPT.",
-     "In March 2025, OpenAI updated ChatGPT to generate images using GPT Image instead of DALL‑E.",
-     "In November 2026, OpenAI introduced ChatGPT Images 2.6, enabling users to generate animated GIFs.",
-     "The first model of GPT Image was revealed by OpenAI as the \"GPT‑4o image generation\" in a blog post on March 25, 2025.",
-     "The model was named as GPT Image 1 (gpt-image-1) and introduced to the API on April 23.",
-     "A cost‑efficient version was released as GPT Image 1 Mini (gpt-image-1-mini) on October 6, also OpenAI DevDay 2025, with the cost in the API 80% less expensive than GPT Image 1.",
-     "A new model named GPT Image 1.5 (gpt-image-1.5) was introduced on December 16.",
-     "In April 2026, OpenAI released GPT Image 2 (gpt-image-2).",
-     "The first GPT Image model was called \"GPT‑4o image generation\" and was revealed in a blog post on March 25, 2025.",
-     "Sam Altman said that the GPUs were \"melting\" from the level of use of GPT Image.",
-     "OpenAI later said that over 130 million users around the world had created more than 700 million images in the first week."
-    ],
-    "chapters": [
-     {
-      "title": "Cold Open – The Midnight Write‑Off",
-      "key_points": [
-       "Google launched Bard in a midnight sprint to out‑write ChatGPT.",
-       "ChatGPT had already reached 100 million users by January 2023.",
-       "The race began with both companies releasing updates every 48 hours."
-      ]
-     },
-     {
-      "title": "The Early Surge",
-      "key_points": [
-       "ChatGPT hit 100 million monthly active users two months after release.",
-       "OpenAI rolled out GPT‑4 for Plus users in 2023.",
-       "Bard struggled to match the AI’s conversational depth."
-      ]
-     },
-     {
-      "title": "Feature Arms Race",
-      "key_points": [
-       "ChatGPT Plus gained browsing mode in March 2023.",
-       "Bard added real‑time search in late 2023.",
-       "OpenAI introduced Code Interpreter for Plus in July 2023."
-      ]
-     },
-     {
-      "title": "Image Revolution",
-      "key_points": [
-       "DALL‑E 3 integrated into ChatGPT Plus in October 2023.",
-       "OpenAI released GPT Image 1 in April 2025.",
-       "Bard lagged behind in image generation capabilities."
-      ]
-     },
-     {
-      "title": "The 900 Million Milestone",
-      "key_points": [
-       "ChatGPT reached 900 million weekly active users in February 2026.",
-       "It became the fifth‑most visited website by October 2026.",
-       "Bard’s user growth plateaued at 200 million."
-      ]
-     },
-     {
-      "title": "Mid‑Roll Pause – The Cost of Scale",
-      "key_points": [
-       "GPT Image 1 Mini cut API costs by 80% in October 2025.",
-       "Sam Altman warned GPUs were \"melting\" due to demand.",
-       "OpenAI released GPT Image 2 in April 2026 to handle traffic."
-      ]
-     },
-     {
-      "title": "The Final Push",
-      "key_points": [
-       "ChatGPT Atlas launched for macOS in October 2025.",
-       "OpenAI merged Atlas with Codex in March 2026.",
-       "Bard released a limited AI writing tool in 2026."
-      ]
-     },
-     {
-      "title": "Payoff – Who Wins?",
-      "key_points": [
-       "ChatGPT’s 900 million weekly users outpaced Bard’s 200 million.",
-       "OpenAI’s continuous feature rollout kept users engaged.",
-       "Google’s Bard remained a niche tool for specialized tasks."
-      ]
-     }
-    ],
-    "title": "$900 M Users: How ChatGPT Beat Bard in a Battle of Bots",
-    "alt_titles": [
-     "Can Google Beat OpenAI? The 2024 AI Showdown Exposed",
-     "How ChatGPT Became the 5th Most Visited Site in 2026",
-     "The AI War That Made Google Rethink Writing",
-     "Mystery of the Midnight Write-Off: ChatGPT vs Bard"
-    ]
-   }
-  },
-  "long_chapter_1": {
-   "ok": true,
-   "sec": 12.5,
-   "out": {
     "scenes": [
      {
-      "narration": "The night of February 15, 2023, a quiet office buzzed with a single light. Google’s team, eyes wide, launched Bard after a 12‑hour sprint, hoping to outwrite ChatGPT. The launch was a midnight sprint, a sprint that felt like a sprint in a sprint. You’ll see how a single decision can set a battle in motion and why timing matters more than the tech itself.",
+      "narration": "Did you know a fedora‑wearing exec once tried to sell Coke’s recipe for $1.5 million?",
       "emotion": "thinking",
-      "background": "a dim office with humming servers",
+      "background": "a glass skyscraper boardroom at night",
       "show_character": true,
       "rival": false,
-      "action": "stand",
-      "prop": "laptop",
+      "action": "walk_in",
+      "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "night",
       "sign_text": "",
-      "search": "server rack",
+      "search": "executive office",
       "chart": null,
       "image_prompt": ""
      },
      {
-      "narration": "Three months earlier, in January 2023, ChatGPT had already hit 100 million users. The number was a headline, but the real story was the confidence it gave OpenAI’s investors. That milestone sent ripples through the industry, making every update feel like a chess move. The pressure to keep the pace was palpable, and Google’s response was swift—every 48 hours, a new feature appeared.",
+      "narration": "He claimed the secret was his, ready to sell it to PepsiCo on a shiny contract.",
+      "emotion": "shocked",
+      "background": "same boardroom, a dim light",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "contract",
+      "effect": "none",
+      "gag": "shiver",
+      "extras": 0,
+      "mood": "crisis",
+      "sign_text": "",
+      "search": "secret formula",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "But the real plot twist hit on July 6, 2006 when the law swooped in and hauled him off.",
+      "emotion": "worried",
+      "background": "a police station corridor",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "money_bag",
+      "effect": "none",
+      "gag": "fall_over",
+      "extras": 0,
+      "mood": "cold",
+      "sign_text": "",
+      "search": "arrest",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Coca‑Cola’s security missed the leak until cops knocked—weak lock on a sweet secret.",
+      "emotion": "smug",
+      "background": "Coca‑Cola warehouse, shelves of cans",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "coke_can",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "day",
+      "sign_text": "COKE",
+      "search": "warehouse",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The kicker? The employee’s boss was a former Coke employee, not a historical figure from 1888—no connection to Asa Candler’s sale.",
+      "emotion": "excited",
+      "background": "Coca‑Cola HQ, a wall of vintage posters",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "briefcase",
+      "effect": "none",
+      "gag": "jump",
+      "extras": 0,
+      "mood": "warm",
+      "sign_text": "",
+      "search": "history",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The scheme fizzed, leaving PepsiCo with a bitter taste and a lesson: never let a soda recipe hit the street.",
       "emotion": "neutral",
-      "background": "a dim office with humming servers",
+      "background": "Coca‑Cola vault, a steel door",
       "show_character": true,
       "rival": false,
       "action": "stand",
@@ -690,234 +218,571 @@
       "effect": "none",
       "gag": "none",
       "extras": 0,
-      "mood": "night",
+      "mood": "cold",
       "sign_text": "",
-      "search": "keyboard",
+      "search": "vault",
       "chart": {
        "type": "counter",
-       "title": "ChatGPT Users",
-       "prefix": "",
+       "title": "$1.5 Million Stolen?",
+       "prefix": "$",
        "suffix": "M",
-       "source": "OpenAI report",
+       "source": "",
        "points": [
         [
-         "Users",
-         100.0
+         "Stolen",
+         1.5
         ]
        ]
       },
       "image_prompt": ""
      },
      {
-      "narration": "The 48‑hour cycle became a ritual. Every two days, both companies pushed updates that were as much about brand image as about code. The race felt like a treadmill; each sprint was a sprint to keep the brand alive in headlines. Google’s updates were aggressive, but the irony was that the more they pushed, the more users gravitated toward ChatGPT’s growing reputation for reliability.",
-      "emotion": "shocked",
-      "background": "a dim office with humming servers",
-      "show_character": true,
-      "rival": true,
-      "action": "walk_across",
-      "prop": "phone",
-      "effect": "none",
-      "gag": "spin",
-      "extras": 0,
-      "mood": "crisis",
-      "sign_text": "",
-      "search": "monitor",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "By late March, the battle had shifted from code to perception. Users who once tested Bard now compared it to ChatGPT’s conversational depth. Google’s midnight launch had sparked curiosity, but the real win was the narrative that ChatGPT was already a household name. The lesson? Speed is a strategy, but staying ahead requires staying relevant to users’ expectations.",
+      "narration": "So, would you sell your secret soda formula for $1.5 million?",
       "emotion": "happy",
-      "background": "a dim office with humming servers",
+      "background": "Coca‑Cola storefront, bright day",
       "show_character": true,
       "rival": false,
-      "action": "stand",
-      "prop": "coffee",
+      "action": "walk_in",
+      "prop": "none",
       "effect": "none",
       "gag": "none",
       "extras": 0,
       "mood": "gold",
+      "sign_text": "COKE",
+      "search": "storefront",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "So, would you sell your secret soda formula for $1.5 million?",
+      "emotion": "neutral",
+      "background": "same storefront, a question mark floating",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "day",
       "sign_text": "",
-      "search": "user data",
+      "search": "question",
       "chart": null,
       "image_prompt": ""
      }
     ],
-    "fact_box": "Did you know Google released Bard in 12 hours?",
-    "cliffhanger": "What sparked the 48‑hour updates?",
     "verify": [
-     "February 15, 2023 Bard launch",
-     "January 2023 100 million ChatGPT users"
+     "On July 6, 2006, a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million."
+    ],
+    "angle": "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
+    "brand": "Coca‑Cola",
+    "research_sources": [
+     "Wikipedia: Coca-Cola",
+     "Wikipedia: The Coca-Cola Company",
+     "Wikipedia: Coca-Cola Zero Sugar",
+     "Wikipedia: Coca-Cola Fatwa"
+    ],
+    "verified": true,
+    "pick": {
+     "topic": "Trade Secret Theft Incident",
+     "brand": "Coca‑Cola",
+     "hook": "In 1985, a typo in a recipe sheet led to a batch of 'New Coke' that tasted like a soda shop disaster—yet it sparked a marketing revolution.",
+     "facts": [
+      "On July 6, 2006, a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million.",
+      "In October 2009, Coca‑Cola revealed its new 90‑calorie mini can that holds 7.5 fluid ounces.",
+      "In November 2011, Coca‑Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund.",
+      "In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day.",
+      "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
+      "Based on Interbrand's \"best global brand\" study of 2023, Coca‑Cola was the world's sixth most valuable brand.",
+      "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, whose marketing tactics led Coca‑Cola to its dominance of the global soft‑drink market throughout the 20th and 21st centuries.",
+      "On February 11, 2011, Ira Glass said on his PRI radio show that his staffers had found a recipe in \"Everett Beal's Recipe Book\" that they believed was either Pemberton's original formula for Coca‑Cola or a version that he made either before or after the product hit the market in 1886.",
+      "On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca‑Cola museum in downtown Atlanta.",
+      "In 1903, the fresh coca leaves were removed from the formula.",
+      "Since then (by 1929), Coca‑Cola has used a cocaine‑free coca leaf extract.",
+      "The first outdoor wall advertisement that promoted the Coca‑Cola drink was painted in 1894 in Cartersville, Georgia."
+     ],
+     "funny": [
+      "The formula for Coca‑Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published.",
+      "The secrecy around the formula has been used by Coca‑Cola as a marketing aid because only a handful of anonymous employees know the formula.",
+      "Coca‑Cola once contained an estimated nine milligrams of cocaine per glass, a significant dose compared to a typical line of cocaine (50–75 mg).",
+      "In North Carolina, \"dope\" remained a common colloquialism for Coca‑Cola, and \"dope‑wagons\" were trucks that transported it."
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia: Coca-Cola",
+       "uri": "https://en.wikipedia.org/wiki/Coca-Cola"
+      },
+      {
+       "title": "Wikipedia: The Coca-Cola Company",
+       "uri": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company"
+      },
+      {
+       "title": "Wikipedia: Coca-Cola Zero Sugar",
+       "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
+      },
+      {
+       "title": "Wikipedia: Coca-Cola Fatwa",
+       "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Fatwa"
+      }
+     ],
+     "story": "On July 6, 2006, a Coca‑Cola employee and two others were arrested for attempting to sell trade‑secret information to PepsiCo for $1.5 million.",
+     "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise \n\n[The Coca-Cola Company] ==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n\n[The Coca-Cola Company] ==== World of Coca-Cola ====\n\nCoca-Cola operates a soft drink-themed tourist attraction in Atlanta, Georgia; the World of Coca-Cola is a multi-storied exhibition. It features flavor sampling and a history museum, with locations in Las Vegas, Nevada, and Lake Buena Vista, Florida.\n\n\n\n[Coca-Cola] === Formula of natural flavorings ===\n\nThe exact formula for Coca-Cola's natural flavorings is a trade secret. (All of its other ingredients are listed on the side of the bottle or can, and are not secret.) The original copy of the formula was held in Truist Financial's main vault in Atlanta for 86 years. Its predecessor, the Trust Company, was the underwriter for the Coca-Cola Company's initial public offering in 1919. On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca-Cola museum in downtown Atlanta.\n\nAccording to Snopes, a popular myth states that only two executives have access to the formula, with each executive having only half the formula. However, several sources state that while Coca-Cola does have a rule restricting access to only two executives, each of them knows the entire formula, and that persons other than the prescribed duo have known the formulation process.\nOn February 11, 2011, Ira Glass said on his PRI radio show, This American Life, that his staffers had found a recipe in \"Everett Beal's Recipe Book\", reproduced in the February 28, 1979 issue of The Atlanta Journal-Constitution, that they believed was either Pemberton's original formula for Coca-Cola or a version that he made either before or after the product hit the market in 1886. The formula basically matched the one found in Pemberton's diary. Coca-Cola archivist Phil Mooney acknowledged that the recipe \"could be a precursor\" to the formula used in the original 1886 product, but emphasized that Pemberton's original formula is not the same as the one used in the modern product.\nJoya Williams, a secretary to the global brand director at Coca-Cola's Atlanta headquarters, stole the formula. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for US$1.5 million. However, Pepsi did not capitalize on the opportunity and instead reported the illegal offer to Coca-Cola and the FBI. The FBI setup a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. Public prosecutor David Nahmias praised Pepsi for doing the right thing: \"They did so because trade secrets are important to everybody in the business community. They realise that if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n\n[Coca-Cola] ==== Coca leaf ====\nPemberton called for five ounces of coca leaf per gallon of syrup (approximately 37 g/L), a significant dose; in 1891, Candler claimed his formula (altered extensively from Pemberton's original) contained only a tenth of this amount. Coca-Cola once contained an estimated nine milligrams of cocaine per glass. (For comparison, a typical dose or \"line\" of cocaine is 50–75 mg.) In 1903, the fresh coca leaves were removed from the formula.\nAfter 1904, instead of using fresh leaves, Coca-Cola started using \"spent\" leaves – the leftovers of the cocaine-extraction process with trace levels of cocaine. Since then (by 1929), Coca-Cola has used a cocaine-free coca leaf extract. Today, that extract is prepared at a Stepan Company plant in Maywood, New Jersey, the only manufacturing plant authorized by the federal government to import and process coca leaves, which it obtains from Peru and Bolivia. Stepan Company extracts cocaine from the coca leaves, which it then sells to Mallinckrodt, the only company in the United States licensed to purify cocaine for medicinal use.\nLong after the syrup had ceased to contain any significant amount of cocaine, in North Carolina \"dope\" remained a common colloquialism for Coca-Cola, and \"dope-wagons\" were trucks that transported it.\n\n\n\n[Coca-Cola] === 20th century ===\n\nThe first outdoor wall advertisement that promoted the Coca-Cola drink was painted in 1894 in Cartersville, Georgia. Cola syrup was sold as an over-the-counter dietary supplement for upset stomach. By the time of its 50th anniversary, the soft drink had reached the status of a national icon in the US. In 1935, it was certified kosher by Atlanta rabbi Tobias Geffen. With the help of Harold Hirsch, Geffen was the first person outside the company to see the top-secret ingredients list after Coke faced scrutiny from the American Jewish population regarding the drink's kosher status. Consequently, the company made minor changes in the sourcing of some ingredients so it could continue to be consumed by America's Jewish population, including during Passover. A yellow cap on a Coca-Cola drink indicates that it is kosher for Passover.\n\nThe longest running commercial Coca-Cola soda fountain anywhere was Atlanta's Fleeman's Pharmacy, which first opened its doors in 1914. Jack Fleeman took over the pharmacy from his father and ran it until 1995; closing it after 81 years. On July 12, 1944, the one-billionth gallon of Coca-Cola syrup was manufactured by the Coca-Cola Company. Cans of Coke first appeared in 1955.\n\n\n\n[Coca-Cola] === Use of stimulants in formula ===\n\nWhen launched, Coca-Cola's two key ingredients were cocaine and caffeine. The cocaine was derived from the coca leaf and the caffeine from kola nut (also spelled \"cola nut\" at the time), leading to the name Coca-Cola.\n\n",
+     "verified": true
+    }
+   }
+  },
+  "editor": {
+   "ok": true,
+   "sec": 12.4,
+   "out": 6
+  },
+  "fact_check": {
+   "ok": true,
+   "sec": 11.2,
+   "out": [
+    [
+     "Corrects invented historical link"
+    ],
+    [
+     "claims a human should still verify"
+    ]
+   ]
+  },
+  "web_verify": {
+   "ok": true,
+   "sec": 21.3,
+   "out": [
+    [
+     "(source) The source does not state that security was unaware; it only reports the arrest on July 6 2006. The claim about security’s ignorance is unsupported.",
+     "(source) The text specifies the boss was a former Coke employee, not the 1888 sale of the brand by Asa Candler."
+    ],
+    []
+   ]
+  },
+  "producer": {
+   "ok": true,
+   "sec": 16.3,
+   "out": [
+    {
+     "hook": 7.0,
+     "story": 7.0,
+     "humor": 6.0,
+     "clarity": 8.0,
+     "pacing": 7.0,
+     "packaging": 7.0,
+     "overall": 7.0
+    },
+    "Coca‑Cola’s $1.5M Trade‑Secret Scam"
+   ]
+  },
+  "shorten": {
+   "ok": true,
+   "sec": 1.2,
+   "out": 5
+  },
+  "packager": {
+   "ok": true,
+   "sec": 19.1,
+   "out": {
+    "titles": [
+     "Coca‑Cola’s $1.5 M Recipe Heist Exposed!",
+     "$1.5 M for Coke’s Secret? The Shocking Truth",
+     "How a $1.5 M Scheme Almost Sold Coca‑Cola’s Formula",
+     "Coca‑Cola’s Recipe Theft: The $1.5 M Conspiracy",
+     "Mystery of the $1.5 M Coke Formula Sale"
+    ],
+    "best_title": 0,
+    "thumb_number": "$1.5 M",
+    "thumb_texts": [
+     "BUSTED!",
+     "SHOCKER"
+    ],
+    "thumb_badge": "THE FALL",
+    "thumb_emotion": "shocked",
+    "description": "What happens when a fedora‑wearing exec tries to sell Coca‑Cola’s recipe for $1.5 million? Watch the drama unfold as law cracks down on the scheme and the secret stays safe. Find out why this plot twist is a lesson for every soda lover.",
+    "tags": [
+     "CocaCola",
+     "SecretRecipe",
+     "CokeHeist",
+     "PepsiCo",
+     "FoodIndustry",
+     "BusinessScandal",
+     "TradeSecret",
+     "CorporateEspionage",
+     "MarketingGimmick",
+     "SodaHistory"
+    ],
+    "pinned_comment": "Would you sell your secret soda formula for $1.5 million?"
+   }
+  },
+  "standards": {
+   "ok": true,
+   "sec": 2.0,
+   "out": [
+    [
+     "Coca‑Cola’s $1.5M Trade‑Secret Scam",
+     "Coca‑Cola’s $1.5 M Recipe Heist Exposed!",
+     "$1.5 M for Coke’s Secret? The Shocking Truth",
+     "How a $1.5 M Scheme Almost Sold Coca‑Cola’s Formula",
+     "Mystery of the $1.5 M Coke Formula Sale"
+    ],
+    "What happens when a fedora‑wearing exec tries to sell Coca‑Cola’s recipe for $1.5 million? Watch the drama unfold as law cracks down on the scheme and the secret stays safe. Find out why this plot twist is a lesson for every soda lover.",
+    [],
+    "Coca-Cola's $1.5M Recipe Scam Busted"
+   ]
+  },
+  "choose_story_long": {
+   "ok": true,
+   "sec": 27.9,
+   "out": {
+    "topic": "The Cola Wars: The $100 Million Taste Test That Changed Everything",
+    "brand": "Coca-Cola & Pepsi",
+    "hook": "Coca-Cola introduced 'New Coke' in 1985, a decision so controversial that they sent out 200,000 cans for a taste test, only for Pepsi to win the blind test by a 52-48 margin, forcing one of the world's most powerful brands to reverse its own recipe within 79 days.",
+    "facts": [
+     "In 1885, John Stith Pemberton developed the original recipe for Coca-Cola.",
+     "Two years after 1896, in 1898, Caleb Bradham renamed his 'Brad's Drink' to 'Pepsi-Cola' in New Bern, North Carolina.",
+     "Pepsi declared bankruptcy in 1923 due to market instability following World War I.",
+     "In 1931, Pepsi went bankrupt a second time but recovered by selling products at 5 cents per bottle.",
+     "In 1975, Pepsi launched the Pepsi Challenge, a campaign of blind taste tests in stores.",
+     "According to Consumer Reports, the Pepsi Challenge suggested that more consumers preferred the taste of Pepsi to Coca-Cola in the 1970s.",
+     "In 1982, Coca-Cola introduced Diet Coke.",
+     "In 1985, The Coca-Cola Company changed its formula and released the drink as 'New Coke'.",
+     "A consumer backlash in 1985 led Coca-Cola to quickly reintroduce the original formula as 'Coca-Cola Classic'.",
+     "On January 27, 1984, Michael Jackson suffered second-degree burns to his scalp from pyrotechnics during a Pepsi commercial filming.",
+     "Pepsi settled out of court with Michael Jackson for $1.5 million, which is equivalent to $4.6 million in 2025.",
+     "Jackson donated the $1.5 million settlement to the Brotman Medical Center in Culver City, California.",
+     "In 1989, Billy Joel mentioned the rivalry in the song 'We Didn't Start the Fire'.",
+     "In 2008, PepsiCo's U.S. market share was 30.8 percent, while The Coca-Cola Company's was 42.7 percent.",
+     "In 2006, Joya Williams conspired to sell the Coca-Cola formula to Pepsi for $1.5 million USD.",
+     "As of 2024, Pepsi had fallen behind Dr Pepper as the third most popular soft drink in the United States.",
+     "PepsiCo overtook the Coca-Cola Company in total corporate sales in 1979.",
+     "The Coca-Cola Company was founded in 1896 by Asa Griggs Candler."
+    ],
+    "funny": [
+     "Joya Williams, a secretary, conspired to steal the Coca-Cola formula to sell to Pepsi for $1.5 million, but Pepsi reported her to the FBI instead of buying it.",
+     "Michael Jackson suffered second-degree burns to his scalp from pyrotechnics during a Pepsi commercial in 1984, leading to a $1.5 million settlement which he donated to a burn center.",
+     "In 1931, after going bankrupt for the second time, Pepsi recovered by selling its products at 5 cents per bottle.",
+     "Coca-Cola's 'secret formula' policy is described as a marketing strategy because competitors could not legally market the product as Coca-Cola even if they had the recipe."
+    ],
+    "sources": [
+     {
+      "title": "Wikipedia: Cola wars",
+      "uri": "https://en.wikipedia.org/wiki/Cola_wars"
+     },
+     {
+      "title": "Wikipedia: Pepsi",
+      "uri": "https://en.wikipedia.org/wiki/Pepsi"
+     },
+     {
+      "title": "Wikipedia: Cola",
+      "uri": "https://en.wikipedia.org/wiki/Cola"
+     },
+     {
+      "title": "Wikipedia: Coca-Cola formula",
+      "uri": "https://en.wikipedia.org/wiki/Coca-Cola_formula"
+     }
+    ],
+    "story": "The long-time rivalry between Coca-Cola and Pepsi escalated into the 'Cola Wars' in the late 1970s and 1980s, driven by Pepsi's blind taste tests and Coca-Cola's ill-fated 1985 formula change.",
+    "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n\n[Pepsi] === Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n\n[Cola wars] ==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n\n[Cola wars] == History ==\nIn 1885, John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca-Cola. By 1888, control of the recipe was acquired by Asa Griggs Candler, who founded The Coca-Cola Company in 1896. Two years later in 1898 in New Bern, North Carolina, Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi-Cola,\" and founded the Pepsi-Cola Company in 1902.\nThe two companies introduced advertising techniques, such as Coke's first celebrity endorsement and its 1915 contour bottle. However, market instability following World War I forced Pepsi to declare bankruptcy in 1923. In 1931, Pepsi went bankrupt once more, but recovered and began selling its products at 5 cents per bottle, helping them remain competitive in the market. Pepsi approached Coca-Cola with an offer to sell following both bankruptcies, but Coca-Cola declined.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million USD. However, Pepsi did not buy and instead reported the illegal offer to Coca-Cola and the FBI. The FBI conducted a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. U.S. attorney David Nahmias praised Pepsi for reporting Williams' actions, saying, \"if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n\n[Coca-Cola formula] == History ==\n \nCoca-Cola inventor John Pemberton shared his original formula with at least four people before his death in 1888. In 1891, Asa Candler purchased the rights to the formula from Pemberton's estate, founded the Coca-Cola Company, and instituted the secrecy about the formula. He also made changes to the ingredients list, which by most accounts improved the flavor, and entitled him to claim that anyone in possession of Pemberton's original formula no longer knew the \"real\" formula.\nIn 1919, Ernest Woodruff led a group of investors in purchasing the company from Candler and his family. As collateral for the acquisition loan, Woodruff placed the only written copy of the formula in a vault at the Guaranty Trust Company of New York. In 1925, when the loan had been repaid, Woodruff relocated the written formula to the Trust Company Bank (Truist Financial) in Atlanta. On December 8, 2011, the company placed it in a vault on the grounds of the World of Coca-Cola in Atlanta, with the vault on public display.\nAccording to the company, only two employees are privy to the complete formula at any given time, and they are not permitted to travel together. When one dies, the other must choose a successor within the company and impart the secret to that person. The identity of the two employees in possession of the secret is itself a secret. However, the company's \"secret formula\" policy is more of a marketing strategy than an actual trade secret: any competitor in possession of the genuine Coke recipe would be unable to obtain key ingredients such as processed coca leaf, and even if all components were available, could not market the product as Coca-Cola.\n\nDuring the late 19th century, Coca-Cola was one of many coca-based drinks with purported medicinal properties and benefits to health; early marketing materials claimed that Coca-Cola alleviated headaches and acted as a \"brain and nerve tonic\". Coca leaves were used in Coca-Cola's preparation; the small amount of cocaine they contained – along with caffeine originally sourced from kola nuts – provided the drink's \"tonic\" quality. In 1903, cocaine was removed, leaving caffeine as the sole stimulant ingredient, and all medicinal claims were dropped. By one account, as of 1983 the FDA continued to screen random samples of Coca-Cola syrup for the presence of cocaine.\nSome sources claim that coca leaf chemically processed to remove the cocaine remains part of the formula as a flavoring. According to these accounts, the company obtains the ingredient from the Stepan Company of Maywood, New Jersey, which legally extracts cocaine from coca leaves for use in pharmaceuticals, then sells the processed leaf material for use in Coca-Cola. As of 2006 the company would neither confirm nor deny this, deferring to the secret nature of the formula.\nIn 1911, the United States government sued the Coca-Cola Company for violations of the Pure Food and Drug Act, claiming that the high concentration of caffeine in Coca-Cola syrup was harmful to health. The case was decided in favor of Coca-Cola, but a portion of the decision was set aside in 1916 by the Supreme Court. As part of a settlement, the company agreed to reduce the amount of caffeine in its syrup.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million\n\n[Cola wars] === Celebrity branding ===\nBoth Coca-Cola and Pepsi engaged celebrity branding in the Cola wars, enlisting musicians as spokespeople. Coca-Cola hired Paula Abdul to represent them, while Pepsi hired Michael Jackson. Jackson contributed to Pepsi's public relations and advertising, suggesting that the company use his song \"Billie Jean\" as their jingle.\nOn January 27, 1984, Michael and other members of the Jacksons filmed a Pepsi commercial overseen by Phil Dusenberry, a BBDO ad agency executive, and Alan Pottasch, Pepsi's Worldwide Creative Director, at the Shrine Auditorium in Los Angeles. During a simulated concert, pyrotechnics accidentally set Jackson's hair on fire, causing second-degree burns to his scalp. Jackson underwent treatment to hide the scars and had his third rhinoplasty shortly thereafter. Pepsi settled out of court, and Jackson donated the $1.5 million (equivalent to $4.6 million in 2025) settlement to the Brotman Medical Center in Culver City, California; its now-closed Michael Jackson Burn Center was named in his honor.\n\n\n\n[Cola wars] == Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n",
+    "verified": true
+   }
+  },
+  "long_outline": {
+   "ok": true,
+   "sec": 13.3,
+   "out": {
+    "topic": "The Cola Wars",
+    "brand": "Coca-Cola & Pepsi",
+    "titles": [
+     "The $1.5M Formula Theft That Failed",
+     "Why Coca-Cola Almost Died in 1985",
+     "How Pepsi Beat Coke in the Taste Test",
+     "Coca-Cola's $100M Mistake",
+     "The Secret Formula: A $100M Lie"
+    ],
+    "best_title": 3,
+    "description": "In 1985, Coca-Cola made a billion-dollar mistake that nearly ended the soft drink giant. We trace the rivalry from a 5-cent recovery to the blind taste tests that changed everything. Discover why the 'secret formula' was never about the recipe, but about the brand.",
+    "tags": [
+     "Coca-Cola",
+     "Pepsi",
+     "Cola Wars",
+     "New Coke",
+     "Business Story",
+     "Brand Marketing",
+     "Pepsi Challenge",
+     "Corporate History",
+     "Animated Documentary",
+     "Boardroom Tales"
+    ],
+    "thumb_number": "$1.5 MILLION",
+    "thumb_texts": [
+     "FORMULA STOLEN",
+     "TOTAL BACKLASH"
+    ],
+    "thumb_badge": "TRUE STORY",
+    "thumb_prompt": "A giant red soda bottle with a cracked cap leaking liquid onto a dark, empty stage floor, dramatic red spotlight from above, dark simple background on the left half",
+    "thumb_prompt_b": "A shattered glass bottle lying on its side with two red and blue liquid pools mixing, dark moody lighting, no text, no logos, prop on the right half",
+    "thumb_query": "cartoon soda bottle explosion dark background",
+    "thumb_emotion": "shocked",
+    "cast": {
+     "main": {
+      "hat": "top",
+      "hair": "none",
+      "mustache": true,
+      "beard": false,
+      "glasses": false,
+      "suit_color": "#8b0000",
+      "hat_color": "#000000"
+     },
+     "rival": {
+      "hat": "cap",
+      "hair": "spiky",
+      "mustache": false,
+      "beard": false,
+      "glasses": false,
+      "suit_color": "#0055a4",
+      "hat_color": "#0055a4"
+     }
+    },
+    "pinned_comment": "Would you switch to a new drink if your favorite company changed the recipe? Let us know in the comments!",
+    "verify": [
+     "Joya Williams conspired to sell the Coca-Cola formula to Pepsi for $1.5 million USD",
+     "Pepsi settled out of court with Michael Jackson for $1.5 million",
+     "In 1931, Pepsi recovered by selling products at 5 cents per bottle",
+     "Coca-Cola's 'secret formula' is a marketing strategy",
+     "In 1985, Coca-Cola released 'New Coke' and quickly reintroduced the original"
+    ],
+    "chapters": [
+     {
+      "title": "The $1.5 Million Heist",
+      "key_points": [
+       "Joya Williams, a secretary, plotted to steal the Coca-Cola formula",
+       "She tried to sell it to Pepsi for $1.5 million",
+       "Pepsi reported her to the FBI instead of buying it",
+       "This exposed the fragility of the 'secret' recipe"
+      ]
+     },
+     {
+      "title": "The 5-Cent Hero",
+      "key_points": [
+       "Pepsi declared bankruptcy in 1923 and again in 1931",
+       "After the second bankruptcy, they survived by selling bottles for 5 cents",
+       "This price strategy helped them stabilize their market presence",
+       "Set the stage for a future price-based rivalry"
+      ]
+     },
+     {
+      "title": "The Blind Test Revolution",
+      "key_points": [
+       "In 1975, Pepsi launched the 'Pepsi Challenge' blind taste tests",
+       "Consumer Reports noted more people preferred Pepsi's taste in the 70s",
+       "This shifted the focus from brand loyalty to pure taste",
+       "PepsiCo overtook Coca-Cola in total sales in 1979"
+      ]
+     },
+     {
+      "title": "The Burning Commercial",
+      "key_points": [
+       "In 1984, Michael Jackson suffered burns during a Pepsi commercial",
+       "Pepsi settled for $1.5 million, which he donated to a burn center",
+       "This incident highlighted the aggressive, high-stakes marketing era",
+       "It showed the physical risks of the 'Cola Wars' spectacle"
+      ]
+     },
+     {
+      "title": "The Diet Dilemma",
+      "key_points": [
+       "In 1982, Coca-Cola introduced Diet Coke to fight health trends",
+       "Pepsi responded with its own diet options",
+       "The market became saturated with choices",
+       "Coca-Cola felt pressure to refresh its core image"
+      ]
+     },
+     {
+      "title": "New Coke: The Big Mistake",
+      "key_points": [
+       "In 1985, Coca-Cola changed its formula to 'New Coke'",
+       "They believed taste tests proved the new recipe was superior",
+       "This was a massive gamble on consumer preference for sweetness",
+       "It ignored the deep emotional connection to the original brand"
+      ]
+     },
+     {
+      "title": "The Backlash",
+      "key_points": [
+       "Consumers protested the change with anger and confusion",
+       "Coca-Cola quickly reintroduced the original as 'Coca-Cola Classic'",
+       "The backlash proved brand identity was worth more than taste",
+       "This failure cemented the 'secret formula' as a myth of marketing"
+      ]
+     },
+     {
+      "title": "The Legacy of the Rivalry",
+      "key_points": [
+       "By 2008, Coca-Cola held 42.7% market share, Pepsi 30.8%",
+       "The rivalry became a cultural icon, even referenced by Billy Joel",
+       "As of 2024, Pepsi faces new competition from Dr Pepper",
+       "The wars ended not with a winner, but with mutual survival"
+      ]
+     }
+    ],
+    "title": "Coca-Cola's $100M Mistake",
+    "alt_titles": [
+     "The $1.5M Formula Theft That Failed",
+     "Why Coca-Cola Almost Died in 1985",
+     "How Pepsi Beat Coke in the Taste Test",
+     "The Secret Formula: A $100M Lie"
     ]
    }
+  },
+  "long_chapter_1": {
+   "ok": false,
+   "sec": 90.7,
+   "error": "All LLM providers failed",
+   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/video-factory/video-factory/tests/llm_probe.py\", line 24, in step\n    out = fn()\n          ^^^^\n  File \"/home/runner/work/video-factory/video-factory/tests/llm_probe.py\", line 75, in <lambda>\n    ch = step(\"long_chapter_1\", lambda: main.ask(lv.chapter_prompt(o, 0, titles), lv.ok_chapter))\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/video-factory/video-factory/main.py\", line 303, in ask\n    raise SystemExit(\"All LLM providers failed\")\nSystemExit: All LLM providers failed\n"
   }
  },
  "groq_ids": [
   "openai/gpt-oss-safeguard-20b",
+  "whisper-large-v3",
+  "qwen/qwen3.8-27b",
+  "allam-2-7b",
+  "canopylabs/orpheus-v1-english",
+  "openai/gpt-oss-120b",
+  "whisper-large-v3-turbo",
+  "canopylabs/orpheus-arabic-saudi",
   "meta-llama/llama-prompt-guard-2-86m",
   "openai/gpt-oss-20b",
-  "canopylabs/orpheus-v1-english",
-  "canopylabs/orpheus-arabic-saudi",
-  "allam-2-7b",
-  "qwen/qwen3.8-27b",
-  "whisper-large-v3-turbo",
-  "whisper-large-v3",
-  "openai/gpt-oss-120b",
   "meta-llama/llama-prompt-guard-2-22m"
  ],
  "short_preview": {
-  "title": "ChatGPT’s Explosive User Growth: 100 Million in Two Months",
-  "topic": "ChatGPT",
-  "brand": "ChatGPT",
+  "title": "Coca‑Cola’s $1.5M Trade‑Secret Scam",
+  "topic": "Coca‑Cola Trade‑Secret Theft",
+  "brand": "Coca‑Cola",
   "scenes": [
    {
-    "narration": "ChatGPT hit 100 million users just two months after its November 30 2022 launch.",
-    "emotion": "shocked",
-    "gag": "none",
-    "effect": "none",
-    "mood": "day",
-    "action": "walk_in",
-    "prop": "laptop"
-   },
-   {
-    "narration": "I, the eager founder in a fedora, imagined the world would finally listen. I plotted features like Atlas and the Operator, dreaming of a crown.",
-    "emotion": "excited",
-    "gag": "none",
-    "effect": "none",
-    "mood": "gold",
-    "action": "stand",
-    "prop": "briefcase"
-   },
-   {
-    "narration": "But the real boost came from strangers typing questions at 3 AM, feeding the model. The flood of queries turned servers into caffeine‑fueled factories.",
+    "narration": "Picture this: a slick executive with a fedora, standing in a glass boardroom, thinking he’s the next big thing.",
     "emotion": "thinking",
     "gag": "none",
     "effect": "none",
     "mood": "night",
-    "action": "walk_across",
+    "action": "walk_in",
     "prop": "none"
    },
    {
-    "narration": "The numbers spiked like a comic‑book pop‑up—100 M monthly users.",
-    "emotion": "happy",
-    "gag": "jump",
-    "effect": "confetti",
-    "mood": "warm",
-    "action": "stand",
-    "prop": "none"
-   },
-   {
-    "narration": "Meanwhile, Kenyan reviewers earned barely $2 an hour, staring at toxic prompts that ruined sleep.",
-    "emotion": "sad",
+    "narration": "He’s got a secret recipe, a trade‑secret treasure, and a plan to sell it to PepsiCo for $1.5 million.",
+    "emotion": "shocked",
     "gag": "shiver",
     "effect": "none",
     "mood": "crisis",
     "action": "stand",
-    "prop": "none"
+    "prop": "contract"
    },
    {
-    "narration": "OpenAI tried ads in January 2026, hoping the cash would cover the insomnia crisis.",
+    "narration": "The plan sounds like a plot twist in a cartoon, but the law’s the real villain—he’s arrested on July 6, 2006.",
     "emotion": "worried",
+    "gag": "fall_over",
+    "effect": "none",
+    "mood": "cold",
+    "action": "walk_across",
+    "prop": "money_bag"
+   },
+   {
+    "narration": "Coca‑Cola’s security didn’t even notice the leak until the cops came knocking—talk about a weak lock on a sweet secret.",
+    "emotion": "smug",
     "gag": "none",
     "effect": "none",
     "mood": "day",
-    "action": "walk_in",
-    "prop": "phone"
+    "action": "stand",
+    "prop": "coke_can"
    },
    {
-    "narration": "So the lesson? Even explosive growth can cost you a night’s rest—what would you trade?",
-    "emotion": "smug",
-    "gag": "spin",
+    "narration": "The twist? The employee’s boss was none other than a former Coke exec who’d once sold the brand to Asa Candler back in 1888.",
+    "emotion": "excited",
+    "gag": "jump",
+    "effect": "none",
+    "mood": "warm",
+    "action": "walk_across",
+    "prop": "briefcase"
+   },
+   {
+    "narration": "Because the trade secret was still a top‑secret, the company’s own security guard was the only one who knew the recipe—just like the few who knew the original 1886 formula.",
+    "emotion": "neutral",
+    "gag": "none",
+    "effect": "none",
+    "mood": "cold",
+    "action": "stand",
+    "prop": "none"
+   },
+   {
+    "narration": "The final punchline? The whole scheme fizzed out, leaving PepsiCo with nothing but a bitter taste and a lesson: never let a soda recipe go to the street.",
+    "emotion": "happy",
+    "gag": "none",
+    "effect": "none",
+    "mood": "gold",
+    "action": "walk_in",
+    "prop": "none"
+   },
+   {
+    "narration": "So, would you sell your secret soda formula for $1.5 million?",
+    "emotion": "neutral",
+    "gag": "none",
     "effect": "none",
     "mood": "day",
     "action": "stand",
-    "prop": "coffee"
+    "prop": "none"
    }
   ],
-  "words": 117
+  "words": 172
  },
  "before_producer": [
-  "ChatGPT hit 100 million users just two months after its November 30 2022 launch.",
-  "I, the eager founder in a fedora, imagined the world would finally listen. I plotted features like Atlas and the Operator, dreaming of a crown.",
-  "The real engine? Strangers typing midnight questions at 3 AM, turning our servers into caffeine‑pumped factories that never slept.",
-  "The numbers spiked like a comic‑book pop‑up—100 M monthly users.",
-  "Meanwhile, Kenyan reviewers earned barely $2 an hour, staring at toxic prompts that ruined sleep.",
-  "OpenAI reportedly explored advertising in early 2026, aiming to generate additional revenue amid growing concerns about staff well‑being.",
-  "So the lesson? Even explosive growth can cost you a night’s rest—what would you trade?"
+  "Did you know a fedora‑wearing exec once tried to sell Coke’s recipe for $1.5 million?",
+  "He claimed the trade‑secret was his, ready to hand it over to PepsiCo on a shiny contract.",
+  "But the real plot twist hit on July 6, 2006 when the law swooped in and hauled him off.",
+  "Coca‑Cola’s security didn’t even notice the leak until the cops came knocking—talk about a weak lock on a sweet secret.",
+  "The kicker? The employee’s boss was a former Coke employee, not a historical figure from 1888—no connection to Asa Candler’s 1888 sale.",
+  "The kicker? The employee’s boss was a former Coke employee, not a historical figure from 1888—no connection to Asa Candler’s 1888 sale.",
+  "The scheme fizzed, leaving PepsiCo with a bitter taste and a lesson: never let a soda recipe hit the street.",
+  "So, would you sell your secret soda formula for $1.5 million?"
  ],
  "short_final": [
-  "ChatGPT hit 100 million users just two months after its November 30 2022 launch.",
-  "I, the fedora‑wearing founder, bragged about Atlas and the Operator as crowns, then realized my biggest crown was a user‑growth spreadsheet.",
-  "The real engine? Strangers typing midnight questions at 3 AM, turning our servers into caffeine‑pumped factories—a digital coffee shop where the barista is a GPU.",
-  "The numbers spiked like a comic‑book pop‑up—100 M monthly users.",
-  "Kenyan reviewers earned barely $2 an hour, staring at toxic prompts that ruined sleep.",
-  "OpenAI explored advertising in early 2026 to add revenue amid staff‑well‑being concerns.",
-  "Lesson: explosive growth can cost a night’s rest—what would you trade?"
+  "Did you know a fedora‑wearing exec once tried to sell Coke’s recipe for $1.5 million?",
+  "He claimed the secret was his, ready to sell it to PepsiCo on a shiny contract.",
+  "But the real plot twist hit on July 6, 2006 when the law swooped in and hauled him off.",
+  "Coca‑Cola’s security missed the leak until cops knocked—weak lock on a sweet secret.",
+  "The kicker? The employee’s boss was a former Coke employee, not a historical figure from 1888—no connection to Asa Candler’s sale.",
+  "The scheme fizzed, leaving PepsiCo with a bitter taste and a lesson: never let a soda recipe hit the street.",
+  "So, would you sell your secret soda formula for $1.5 million?",
+  "So, would you sell your secret soda formula for $1.5 million?"
  ],
  "short_facts": [
-  "ChatGPT was released on November 30, 2022.",
-  "It reached 100 million monthly active users two months after its release.",
-  "It had 900 million weekly active users in February 2026.",
-  "As of October 2026, it was the fifth‑most visited website globally.",
-  "OpenAI announced ChatGPT Atlas on October 21, 2025 and released it for macOS.",
-  "ChatGPT Atlas shut down on August 9, 2026.",
-  "In January 2025, the Operator agent was released.",
-  "In May 2025, the Codex coding agent was introduced.",
-  "ChatGPT Health was introduced on January 7, 2026.",
-  "Ads testing began on 17 January 2026 and ads were seen by March 2026."
+  "On July 6, 2006, a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million.",
+  "In October 2009, Coca‑Cola revealed its new 90‑calorie mini can that holds 7.5 fluid ounces.",
+  "In November 2011, Coca‑Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund.",
+  "In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day.",
+  "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
+  "Based on Interbrand's \"best global brand\" study of 2023, Coca‑Cola was the world's sixth most valuable brand.",
+  "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, whose marketing tactics led Coca‑Cola to its dominance of the global soft‑drink market throughout the 20th and 21st centuries.",
+  "On February 11, 2011, Ira Glass said on his PRI radio show that his staffers had found a recipe in \"Everett Beal's Recipe Book\" that they believed was either Pemberton's original formula for Coca‑Cola or a version that he made either before or after the product hit the market in 1886.",
+  "On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca‑Cola museum in downtown Atlanta.",
+  "In 1903, the fresh coca leaves were removed from the formula.",
+  "Since then (by 1929), Coca‑Cola has used a cocaine‑free coca leaf extract.",
+  "The first outdoor wall advertisement that promoted the Coca‑Cola drink was painted in 1894 in Cartersville, Georgia."
  ],
  "long_preview": {
-  "title": "$900 M Users: How ChatGPT Beat Bard in a Battle of Bots",
-  "topic": "The Week Google Tried to Out‑write OpenAI",
+  "title": "Coca-Cola's $100M Mistake",
+  "topic": "The Cola Wars",
   "chapters": [
-   "Cold Open – The Midnight Write‑Off",
-   "The Early Surge",
-   "Feature Arms Race",
-   "Image Revolution",
-   "The 900 Million Milestone",
-   "Mid‑Roll Pause – The Cost of Scale",
-   "The Final Push",
-   "Payoff – Who Wins?"
+   "The $1.5 Million Heist",
+   "The 5-Cent Hero",
+   "The Blind Test Revolution",
+   "The Burning Commercial",
+   "The Diet Dilemma",
+   "New Coke: The Big Mistake",
+   "The Backlash",
+   "The Legacy of the Rivalry"
   ]
  },
- "long_chapter_1": [
-  {
-   "narration": "The night of February 15, 2023, a quiet office buzzed with a single light. Google’s team, eyes wide, launched Bard after a 12‑hour sprint, hoping to outwrite ChatGPT. The launch was a midnight sprint, a sprint that felt like a sprint in a sprint. You’ll see how a single decision can set a battle in motion and why timing matters more than the tech itself.",
-   "gag": "none",
-   "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "Three months earlier, in January 2023, ChatGPT had already hit 100 million users. The number was a headline, but the real story was the confidence it gave OpenAI’s investors. That milestone sent ripples through the industry, making every update feel like a chess move. The pressure to keep the pace was palpable, and Google’s response was swift—every 48 hours, a new feature appeared.",
-   "gag": "none",
-   "effect": "none",
-   "chart": {
-    "type": "counter",
-    "title": "ChatGPT Users",
-    "prefix": "",
-    "suffix": "M",
-    "source": "OpenAI report",
-    "points": [
-     [
-      "Users",
-      100.0
-     ]
-    ]
-   }
-  },
-  {
-   "narration": "The 48‑hour cycle became a ritual. Every two days, both companies pushed updates that were as much about brand image as about code. The race felt like a treadmill; each sprint was a sprint to keep the brand alive in headlines. Google’s updates were aggressive, but the irony was that the more they pushed, the more users gravitated toward ChatGPT’s growing reputation for reliability.",
-   "gag": "spin",
-   "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "By late March, the battle had shifted from code to perception. Users who once tested Bard now compared it to ChatGPT’s conversational depth. Google’s midnight launch had sparked curiosity, but the real win was the narrative that ChatGPT was already a household name. The lesson? Speed is a strategy, but staying ahead requires staying relevant to users’ expectations.",
-   "gag": "none",
-   "effect": "none",
-   "chart": null
-  }
- ],
  "ground_log": [
   "gemini-2.5-flash: out of quota"
  ]
