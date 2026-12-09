@@ -10,7 +10,14 @@ on:
       - "tests/**"
       - "requirements.txt"
       - ".github/workflows/*.yml"
+  schedule:
+    - cron: "41 19 * * 6"   # Saturday: the full test with a long video render too
   workflow_dispatch:
+
+# a newer push makes an older, still running test pointless: cancel it (saves Actions minutes)
+concurrency:
+  group: selftest
+  cancel-in-progress: true
 
 jobs:
   smoke:
@@ -57,5 +64,11 @@ jobs:
         run: python tests/studio_test.py
       - name: Script bank test
         run: python tests/bank_test.py
-      - name: Smoke test (Short + long video, faked network)
-        run: python tests/smoke_test.py all
+      - name: Smoke test (faked network)
+        # every push: Short + script-bank fallback (~2 min). Saturday / by hand: the long video too (~7 min)
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python tests/smoke_test.py short && python tests/smoke_test.py bank
+          else
+            python tests/smoke_test.py all
+          fi
