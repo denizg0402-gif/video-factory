@@ -1,145 +1,27 @@
-Story angle: THE NUMBERS: one shocking number and the true story behind it
-Agent 'story scout': Coca‑Cola - The 1‑In‑10‑Million Odds That Saved Coca‑Cola’s Secret Formula (38); LEGO - The 1‑In‑100‑000 Chance That Saved LEGO’s ‘Star Wars’ License (37); Disney - The $1.5 Billion Mistake That Almost Sank Disney’s ‘The Lion King’ Musical (36); Uber - The $5 Million Bet That Made Uber’s Surge Pricing Legal in One City (36)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 1‑In‑10‑Million Odds That Saved Coca‑Cola’s Secret Formula (0 facts from Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Coca-Cola Vanilla)
-Agent 'researcher' (Wikipedia): SUPPORTED - The 2011 Coca‑Cola Formula Heist and FBI Sting (15 facts from Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola)
-Topic: The 2011 Coca‑Cola Formula Heist and FBI Sting | Coca‑Cola’s $1.5 Million Formula Heist: How the FBI Crushed It | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
-call_groq failed: Expecting value: line 1 column 1 (char 0)
+Story angle: THE RIVALRY: two companies fighting for the same customers
+Agent 'story scout': Coca‑Cola - Coca‑Cola’s ‘New Coke’ Disaster vs Pepsi’s Counter‑move (37); Warner Bros. - Warner Bros. vs Disney: The 2019 ‘Streaming Duel’ Over ‘Friends’ vs ‘The Mandalorian’ (36); Pepsi - The 1990s Cola Wars: Pepsi’s ‘Crystal Pepsi’ vs Coke’s ‘Coke Zero’ Launch (35); Uber - Uber’s Surge Pricing vs Lyft’s ‘No Surge’ Promise in the 2015 US Market (35)
+Agent 'researcher' (Wikipedia): SUPPORTED - Coca‑Cola’s ‘New Coke’ Disaster vs Pepsi’s Counter‑move (15 facts from Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Coca-Cola Fatwa)
+Topic: The New Coke Disaster and Pepsi’s Counter‑move | Coca‑Cola’s $0.75 BILLION BLUNDER? The New Coke Fallout | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+call_groq failed: all Groq models hit their daily limit
 call_gemini failed: Gemini key is out of quota today
   openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
   openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
 call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
-Agent 'comedy writer': added jokes to 6 scenes
-Agent 'retention editor': improved 1 of 15 scenes
-Agent 'retention editor': improved 9 of 16 scenes
-Agent 'fact checker': corrected 0 scenes
-Agent 'source checker': corrected 1 scenes against the research text
-Agent 'source checker': corrected 1 scenes against the research text
-Agent 'source checker': corrected 0 scenes against the research text
-Agent 'source checker': corrected 0 scenes against the research text
-Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
-Agent 'producer': 3 rewrites ignored (too long/short or unchanged)
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: humor
-Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': titles and description are truthful
-Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-Agent 'translator': titles in 7 languages (es, pt, fr, de, hi, id, tr)
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (09:36)
-SECONDS: 2201
-QUALITY CHECK PASSED
-QC_RC: 0
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+All LLM providers failed
+RUN FAILED
+SECONDS: 124
+QUALITY CHECK FAILED: long.mp4 missing or too small
+QC_RC: 1
 -----
-TITLE:
-Coca‑Cola’s 86‑Year Vault: The Secret Inside
-
-OTHER TITLE OPTIONS (pick one if you like it more):
-- How $1.5 Million Tempted Coca‑Cola’s Formula?
-- Coca‑Cola 200‑Country Empire—What’s the Real Secret?
-- Coca‑Cola 94 on Fortune 500: The Untold Heist
-- Coca‑Cola’s 2011 Museum Move—Why It Shocked the World
-
-DESCRIPTION:
-Coca‑Cola’s 86‑year‑old vault was the world’s most guarded secret—until a $1.5 million plot almost broke it. Watch how the FBI sting caught the thieves and kept the formula safe. Discover why this moment reshaped the Cola Wars forever.
-
-CHAPTERS:
-00:00 Cold Open – The FBI Sting in Action
-01:13 The Legend of the Secret Formula
-02:45 The Inside Job – Meet the Thieves
-04:07 Pepsi’s Unexpected Role
-05:18 The Arrest and Aftermath
-06:41 Why It Almost Changed the Cola Wars
-07:51 Legacy of the Heist
-08:42 Takeaway – The Power of a Secret Recipe
-
-#business #brandstory #businesshistory
-
-TAGS:
-CocaCola, SecretFormula, FBIsting, 86Years, 2011Museum, Fortune500, 200Countries, Pepsi, Interbrand2023, ColaWars
-
-PINNED COMMENT (post it right after upload):
-What would have happened if Pepsi had actually bought the formula?
-
-THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
-
-STORY ANGLE: THE NUMBERS: one shocking number and the true story behind it
-SCENE VISUALS: {'drawn background': 22, 'chart': 9}
-
-PRODUCER SCORES (opening): {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
-
-FACT CHECKER AGENT CORRECTED:
-- (source) The arrest actually occurred on July 6 2006, not an unspecified time; the scene now reflects the correct date while keeping the tone and length.
-- (source) The source states the conspirators were trying to sell a new beverage, not the Coca‑Cola formula. The scene has been softened to reflect that the seized item was a new drink sample, not the original formula.
-
-CHECK BEFORE UPLOAD (verify these facts online):
-- claims a human should still verify
-- $1.5 million price tag
-- 86 years vault storage
-- December 8 2011 move to museum
-- Joya Williams stole the formula
-- FBI sting led to arrests
-- Pepsi reported the offer
-- FBI agents posed as Pepsi execs on a secret call
-- Joya Williams stole the formula and conspired with Ibrahim Dimson and Edmund Duhaney
-- The deal was $1.5 million
-- The FBI sting led to the arrest of Williams and her accomplices
-- John Stith Pemberton invented Coca‑Cola in the late 19th century
-- Original formula kept in Truist Financial's main vault for 86 years
-- Moved on December 8 2011 to World of Coca‑Cola museum
-- She conspired with Ibrahim Dimson and Edmund Duhaney
-- $1.5 million offer to Pepsi
-- Pepsi reported the offer to Coca‑Cola and the FBI
-- FBI sting led to the arrest of Williams and accomplices
 -----
-{
- "kind": "long",
- "title": "Coca‑Cola’s 86‑Year Vault: The Secret Inside",
- "description": "Coca‑Cola’s 86‑year‑old vault was the world’s most guarded secret—until a $1.5 million plot almost broke it. Watch how the FBI sting caught the thieves and kept the formula safe. Discover why this moment reshaped the Cola Wars forever.\n\n00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory",
- "tags": [
-  "CocaCola",
-  "SecretFormula",
-  "FBIsting",
-  "86Years",
-  "2011Museum",
-  "Fortune500",
-  "200Countries",
-  "Pepsi",
-  "Interbrand2023",
-  "ColaWars"
- ],
- "thumbnail": "thumbnail_a.jpg",
- "localizations": {
-  "es": {
-   "title": "El Secreto de 86 años de la Bóveda de Coca‑Cola",
-   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
-  },
-  "pt": {
-   "title": "O Cofre de 86 Anos da Coca‑Cola: O Segredo Revelado",
-   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
-  },
-  "fr": {
-   "title": "Le Coffre de 86 Ans de Coca‑Cola : Le Secret Dévoilé",
-   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
-  },
-  "de": {
-   "title": "Der 86‑jährige Tresor von Coca‑Cola: Das Geheimnis enthüllt",
-   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
-  },
-  "hi": {
-   "title": "कोका‑कोला का 86‑वर्षीय तिजोरी: अंदर का रहस्य",
-   "description": "कोका‑कोला की 86‑वर्षीय तिजोरी दुनिया का सबसे सुरक्षित रहस्य था—जब तक कि 1.5 मिलियन डॉलर की योजना ने इसे लगभग तोड़ नहीं दिया। देखें कैसे एफबीआई की जासूसी ने चोरों को पकड़ा और सूत्र को सुरक्षित रखा। जानें कि यह क्षण कैसे कोला युद्ध को हमेशा के लिए बदल गया।\n\n00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
-  },
-  "id": {
-   "title": "Gudang 86 Tahun Coca‑Cola: Rahasia Tersembunyi",
-   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
-  },
-  "tr": {
-   "title": "Coca‑Cola’nın 86 Yıllık Kiler: Gizli İçeriği",
-   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
-  }
- },
- "video": "long.mp4"
-}
+-----
