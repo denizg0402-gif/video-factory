@@ -917,7 +917,11 @@ def punch_up(ask, scenes, sheet="", jokes=2, max_ratio=1.3, chunk=16):
             return total
         fixes = [f for f in data["fixes"][:jokes] if isinstance(f, dict)
                  and _nums_ok(str(f.get("narration", "")), known)]
+        before = [s["narration"] for s in part]
         total += _apply(part, fixes, 0.8, max_ratio, add_words=14)
+        for s, old in zip(part, before):
+            if s["narration"] != old:
+                s["joke"] = True  # the renderer gives a punchline a deadpan beat
     print(f"Agent 'comedy writer': added jokes to {total} scenes")
     return total
 

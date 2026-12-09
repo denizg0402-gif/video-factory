@@ -540,6 +540,19 @@ def voice_scene(text, voice, base, tail=0.25):
     return words, length, padded
 
 
+BEAT_SEC = 0.5  # silence after a punchline (with a deadpan close-up): the viewer gets time to laugh
+
+
+def add_beat(voiced, beat=BEAT_SEC):
+    """(words, length, wav) -> the same with `beat` seconds of silence added at the end."""
+    words, length, wav = voiced
+    longer = math.ceil((length + beat) * 30) / 30
+    out = wav.with_name(wav.stem + "_beat.wav")
+    run(["ffmpeg", "-y", "-i", str(wav), "-af", "apad", "-t", f"{longer:.3f}", "-ar", "44100", "-ac", "1",
+         "-c:a", "pcm_s16le", str(out)])
+    return words, longer, out
+
+
 def voice_all(texts, voice, prefix="voice_", tail=0.25):
     """Voices every scene BEFORE the picture is made. If the main voice dies half way, the scenes already done
     are voiced again with the backup voice: one video never switches voices in the middle."""
@@ -809,6 +822,10 @@ def main():
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
     offset = 0.0
     voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06)
+    for i, s in enumerate(data["scenes"]):
+        if s.get("joke") and i < len(data["scenes"]) - 1:  # (the last scene loops back to the start)
+            voiced[i] = add_beat(voiced[i], 0.4)
+            s["_beat"] = 0.4
     for i, scene in enumerate(data["scenes"]):
         words, length, wav = voiced[i]
         audio_parts.append(wav)

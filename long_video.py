@@ -23,9 +23,9 @@ import scene as scene_mod
 import agents
 import learn
 from studio import Studio
-from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, NARRATOR, WORK, ask, ask_light, ass_time,
-                  clean_scene, make_cast, norm_text, pick_background, run, voice_all, write_meta, VOICE_RATE,
-                  sources_line)
+from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
+                  add_beat, ask, ask_light, ass_time, clean_scene, make_cast, norm_text, pick_background, run,
+                  sources_line, voice_all, write_meta)
 
 W, H = 1280, 720
 N_CHAPTERS = 8
@@ -678,6 +678,10 @@ def main():
     pool, chart_times, kinds, places, chart_sfx = [], [], {}, {}, []
     shown_facts = []
     voiced = voice_all([sc["narration"] for scenes in chapters for sc in scenes], voice, "voice_", tail=0.12)
+    for k, sc in enumerate(sc for scenes in chapters for sc in scenes):
+        if sc.get("joke"):
+            voiced[k] = add_beat(voiced[k])
+            sc["_beat"] = BEAT_SEC
     offset, n_scene = 0.0, 0
     extras, fx_events = [], []   # on-screen boxes/cards and their sound effects
     for ci, scenes in enumerate(chapters):

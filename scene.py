@@ -211,6 +211,8 @@ def _camera(framing, w, h, char_box, p):
         return 1.35 * drift, cx0, cy_body
     if framing == "close" and cx0 is not None:
         return 1.85 * drift, cx0, cy_head + h * 0.02
+    if framing == "deadpan" and cx0 is not None:  # dead still, a little tighter than a close-up
+        return 2.0, cx0, cy_head + h * 0.03
     if framing == "left":
         return 1.25 * drift, w * (0.42 - 0.04 * p), h * 0.5
     if framing == "right":
@@ -222,7 +224,7 @@ def _camera(framing, w, h, char_box, p):
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
                  punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None, whip=False,
                  prop=None, effect=None, extras=(), first_framing=None, gag=None, gag_at=None,
-                 foreground=None):
+                 foreground=None, beat=0.0):
     """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
     walk=(x_from, x_to, t_from, t_to) optional}. voice: mono samples of the narration (drives the mouth).
     prop: name from props.PROPS shown next to the main character; effect: money_rain/confetti/sparkles;
@@ -236,8 +238,11 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
     light = scene_light(world)
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
     walking_start = any(c.get("walk") for c in cast)
-    shots = plan_shots(sec, shot_len, bool(cast), rnd, first_wide=flash_at_start or walking_start,
+    beat = beat if (cast and 0 < beat < sec * 0.5) else 0.0
+    shots = plan_shots(sec - beat, shot_len, bool(cast), rnd, first_wide=flash_at_start or walking_start,
                        first=None if walking_start else first_framing)
+    if beat:  # comedy timing: after the punchline, a hard cut to a deadpan close-up and a moment of silence
+        shots.append((sec - beat, sec, "deadpan"))
     vertical = h > w
     # character placement in world pixels
     placed = []
@@ -268,8 +273,11 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                       rnd.choice(["neutral", "happy", "worried", "thinking"])))
     # each shot gets its own pose, so the character keeps 'acting' through the scene
     shot_poses = []
-    for k, _ in enumerate(shots):
-        shot_poses.append([c["pose"] if k == 0 else rig.pick_pose(c["emotion"], rnd) for c in cast])
+    for k, shot in enumerate(shots):
+        if shot[2] == "deadpan":
+            shot_poses.append(["down" for _ in cast])  # arms down, staring at the viewer
+        else:
+            shot_poses.append([c["pose"] if k == 0 else rig.pick_pose(c["emotion"], rnd) for c in cast])
     char_box = ((main[1], main[2] - main[3] * 0.667, main[2] - main[3] * 0.45) if main else (None, None, None))
     char_box_live = {}
     gag_t = gag_at if gag_at is not None else sec * 0.45
@@ -286,7 +294,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             s0, s1, framing = shots[s_idx]
             p = (t - s0) / max(0.01, s1 - s0)
             z, cx, cy = _camera(framing, w, h, char_box, p)
-            if s_idx > 0 and t - s0 < MOVE_SEC:
+            if s_idx > 0 and t - s0 < MOVE_SEC and framing != "deadpan":
                 # instead of a hard cut, the camera glides to the new framing in a quick ease-out burst
                 pz, pcx, pcy = _camera(shots[s_idx - 1][2], w, h, char_box, 1.0)
                 q = 1 - (1 - (t - s0) / MOVE_SEC) ** 3
@@ -633,7 +641,7 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
                  punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
                  prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
-                 foreground=foreground)
+                 foreground=foreground, beat=float(scene.get("_beat") or 0))
     scene["_sfx"] = scene_sounds(members, length, gag, gag_at, effect, len(extras))
     return punches, shakes
 
