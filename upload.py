@@ -1,5 +1,5 @@
 """Automatic YouTube upload: title, description, tags, thumbnail, AI-content label, playlist and a scheduled
-publish time (18:00 Turkey).
+publish time (17:00 UTC = 20:00 Turkey, noon in New York).
 
 It runs by itself as soon as the channel is connected (workflow "YouTube connect"). Nothing to switch on.
 Set the secret YT_AUTO_UPLOAD to 'off' only if you want to stop it.
@@ -7,7 +7,7 @@ Set the secret YT_AUTO_UPLOAD to 'off' only if you want to stop it.
 YouTube's rule: videos uploaded by an API project that has NOT passed YouTube's API audit are locked as
 private (no appeal). So every upload is checked:
   * the video is first uploaded as UNLISTED and we wait until YouTube has processed it;
-  * still unlisted  -> the project is approved: the video is scheduled to go public at 18:00 Turkey time;
+  * still unlisted  -> the project is approved: the video is scheduled to go public at 20:00 Turkey time (noon in New York);
   * forced private  -> still locked: the locked copy is deleted, the zip is delivered as usual for a manual
                        upload, and the next try is in 7 days (yt_state.json). When the audit is approved the
                        uploads simply start working, with no change needed.
@@ -397,7 +397,7 @@ def finish(tok, vid, meta, body, st):
     st[f"last_{meta.get('kind', 'long')}"] = vid
     save_state(st)
     out("youtube", f"https://youtu.be/{vid}")
-    out("ytmsg", f"uploaded, goes public {when[11:16]} UTC (18:00 Turkey)")
+    out("ytmsg", f"uploaded, goes public {when[11:16]} UTC (20:00 Turkey)")
 
 
 if __name__ == "__main__":
