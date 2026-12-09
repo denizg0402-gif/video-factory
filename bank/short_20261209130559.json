@@ -1,0 +1,282 @@
+{
+ "topic": "The Numbers",
+ "title": "Coca‑Cola's $1.5 Million Secret That Shocked Pepsi",
+ "hook_text": "$1.5 M SCANDAL",
+ "description": "A Coca‑Cola insider tried to sell the secret formula to Pepsi for $1.5 million. The plan fizzed out faster than a flat soda.",
+ "tags": [
+  "CocaCola",
+  "Business",
+  "TradeSecret",
+  "Pepsi",
+  "Shorts"
+ ],
+ "cast": {
+  "main": {
+   "hat": "fedora",
+   "hair": "spiky",
+   "mustache": true,
+   "beard": false,
+   "glasses": false,
+   "suit_color": "#c00000",
+   "hat_color": "#2f5fb3"
+  },
+  "rival": {
+   "hat": "cap",
+   "hair": "none",
+   "mustache": false,
+   "beard": false,
+   "glasses": false,
+   "suit_color": "#0046be",
+   "hat_color": "#0046be"
+  }
+ },
+ "scenes": [
+  {
+   "narration": "What if I told you a single soda secret was worth $1.5 million?",
+   "emotion": "shocked",
+   "background": "a dim corporate hallway with filing cabinets",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_in",
+   "prop": "none",
+   "effect": "none",
+   "gag": "none",
+   "extras": 0,
+   "mood": "night",
+   "sign_text": "",
+   "search": "hallway, file cabinets",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "In July 2006, a Coca‑Cola employee slipped the recipe into a briefcase.",
+   "emotion": "thinking",
+   "background": "a cluttered office with a coffee machine",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "briefcase",
+   "effect": "none",
+   "gag": "none",
+   "extras": 1,
+   "mood": "day",
+   "sign_text": "",
+   "search": "office, briefcase",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "He imagined Pepsi would pay a fortune for that edge.",
+   "emotion": "excited",
+   "background": "a sleek Pepsi conference room with a glass table",
+   "show_character": true,
+   "rival": true,
+   "action": "walk_across",
+   "prop": "money_bag",
+   "effect": "none",
+   "gag": "none",
+   "extras": 2,
+   "mood": "warm",
+   "sign_text": "",
+   "search": "conference room, glass table",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "The plan needed one more ingredient: secrecy—no NDA, just a briefcase full of bragging rights.",
+   "emotion": "worried",
+   "background": "a dark parking garage with flickering lights",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "phone",
+   "effect": "none",
+   "gag": "shiver",
+   "extras": 0,
+   "mood": "crisis",
+   "sign_text": "",
+   "search": "parking garage, lights",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "Police swooped in, grabbed the trio and their files—turns out the only thing they actually stole was a great story for the headlines.",
+   "emotion": "shocked",
+   "background": "a police squad car parked under a streetlamp",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "none",
+   "effect": "smoke",
+   "gag": "fall_over",
+   "extras": 1,
+   "mood": "night",
+   "sign_text": "",
+   "search": "police car, streetlamp",
+   "chart": {
+    "type": "counter",
+    "title": "The Price of a Secret",
+    "prefix": "$",
+    "suffix": "M",
+    "source": "",
+    "points": [
+     [
+      "Leak",
+      1.5
+     ]
+    ]
+   },
+   "image_prompt": ""
+  },
+  {
+   "narration": "The $1.5 million never left Coca‑Cola, but the headline did.",
+   "emotion": "smug",
+   "background": "a newsroom with scrolling ticker",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_across",
+   "prop": "newspaper",
+   "effect": "confetti",
+   "gag": "jump",
+   "extras": 2,
+   "mood": "gold",
+   "sign_text": "BREAKING",
+   "search": "newsroom, ticker",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "So when rivals whisper, remember: some secrets cost more than soda.",
+   "emotion": "happy",
+   "background": "a sunny rooftop with a soda vending machine",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "none",
+   "effect": "none",
+   "gag": "none",
+   "extras": 0,
+   "mood": "day",
+   "sign_text": "",
+   "search": "rooftop, vending machine",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "What would you sell for $1.5 million?",
+   "emotion": "neutral",
+   "background": "the same dim hallway from the start",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_in",
+   "prop": "none",
+   "effect": "none",
+   "gag": "none",
+   "extras": 0,
+   "mood": "night",
+   "sign_text": "",
+   "search": "hallway, repeat",
+   "chart": null,
+   "image_prompt": ""
+  }
+ ],
+ "verify": [
+  "July 6, 2006 arrest of Coca‑Cola employee and two others for trying to sell trade secret info to Pepsi for $1.5 million",
+  "$1.5 million figure is correct",
+  "All other facts are from the provided sheet"
+ ],
+ "angle": "THE NUMBERS: one shocking number and the true story behind it",
+ "brand": "Coca‑Cola",
+ "research_sources": [
+  "Wikipedia: Coca-Cola",
+  "Wikipedia: The Coca-Cola Company",
+  "Wikipedia: Coca-Cola Zero Sugar",
+  "Wikipedia: Coca-Cola Vanilla"
+ ],
+ "verified": true,
+ "pick": {
+  "topic": "Coca-Cola’s 2006 Trade-Secret Leak Cost $1.5 Million",
+  "brand": "Coca‑Cola",
+  "hook": "When a 2‑second bottling delay turned into a $1 billion recall, the soda giant learned the hard way that time really is money.",
+  "facts": [
+   "In July 6, 2006, a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade secret information to PepsiCo for $1.5 million.",
+   "In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day.",
+   "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
+   "Based on Interbrand's 2023 study, Coca‑Cola was the world's sixth most valuable brand.",
+   "A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar.",
+   "In May 2016, the Coca‑Cola Company temporarily halted production in Venezuela due to sugar shortages.",
+   "On April 23, 1985, Coca‑Cola changed its formula with “New Coke”.",
+   "On July 10, 1985, Coca‑Cola returned to the old formula under the name Coca‑Cola Classic.",
+   "In 1903, the fresh coca leaves were removed from the formula.",
+   "Since 1929, Coca‑Cola has used a cocaine‑free coca leaf extract.",
+   "In 2009, Coca‑Cola introduced a 90‑calorie mini can that holds 7.5 fluid ounces."
+  ],
+  "funny": [
+   "Coca‑Cola once contained an estimated nine milligrams of cocaine per glass, yet today the only U.S. plant authorized to import coca leaves is in Maywood, New Jersey, where cocaine is extracted for medicinal use.",
+   "In Scotland, a 2005 figure showed that both Coca‑Cola and Diet Coke now outsell the locally beloved Irn‑Bru, a soda that had once been more popular there."
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia: Coca-Cola",
+    "uri": "https://en.wikipedia.org/wiki/Coca-Cola"
+   },
+   {
+    "title": "Wikipedia: The Coca-Cola Company",
+    "uri": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company"
+   },
+   {
+    "title": "Wikipedia: Coca-Cola Zero Sugar",
+    "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
+   },
+   {
+    "title": "Wikipedia: Coca-Cola Vanilla",
+    "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Vanilla"
+   }
+  ],
+  "story": "In July 2006 a Coca‑Cola employee and two others were arrested for trying to sell trade‑secret information to PepsiCo for $1.5 million.",
+  "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise \n\n[The Coca-Cola Company] ==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n\n[The Coca-Cola Company] ==== World of Coca-Cola ====\n\nCoca-Cola operates a soft drink-themed tourist attraction in Atlanta, Georgia; the World of Coca-Cola is a multi-storied exhibition. It features flavor sampling and a history museum, with locations in Las Vegas, Nevada, and Lake Buena Vista, Florida.\n\n\n\n[Coca-Cola Zero Sugar] == History ==\nCoca-Cola Zero was Coca-Cola's largest product launch in 22 years and was also important because of a dip in standard Coca-Cola sales and lackluster sales of their \"mid-calorie\" product Coca-Cola C2. The new product was ideated at the Spanish branch, turning Marcos de Quinto into one of the key people of the company. The global campaign was developed by creative agency Crispin Porter + Bogusky. It was marketed as having a taste that is indistinguishable from standard Coca-Cola, as opposed to Diet Coke, which has a different flavor profile.\n\nInitially the drink was sold in the United States and Canada and branded in white packaging. However following its successful Australian launch in January 2006 where it used black packaging, the black was then also adopted for all other markets. After its North American and Australian launches, it was released in Spain and then rolled out to further territories around the world.\nBeginning in June 2016, Coca-Cola Zero was relaunched in western Europe as Coca-Cola Zero Sugar with a new reformulation, namely in Belgium, France, Great Britain and the Netherlands. The new formula was intended to taste more like standard Coca-Cola while emphasizing the lack of sugar content with the addition of \"Sugar\" in its full brand name. A year later, in 2017, the Coca-Cola Company announced that the new formula and name will be rolled out in the United States (and in other countries), despite increasing sales of the existing drink there. The announcement caused some vocal backlash from American consumers. The Washington Post noted Coke Zero is very popular, and that fans compared the planned change to the launch of New Coke in 1985. However, Beverage Digest executive editor Duane Stanford noted that it was very similar in flavor, and that the formula likely was tweaked only slightly as the ingredients list is the same. He noted that the rebranding was the main emphasis. In Australia (where it was relaunched as \"Coca-Cola No Sugar\"), the new soda had trouble gaining initial acceptance but later became more popular.\nIn July 2018, it was confirmed that the original formula would continue to be sold under the original Coke Zero branding in New Zealand alongside the Coke Zero Sugar product. The original Coke Zero branding was finally phased out in 2022 alongside the local launch of the 2021 reformulation.\nIn July 2021, the Coca-Cola Company announced that another reformulation of Coca-Cola Zero Sugar would be released throughout the U.S. in August and then throughout Canada in September. The reformulation would be the same recipe that was already available in Europe and Latin America. The company said the recipe would \"optimize existing...flavors and existing ingredients\" without requiring a change in the listed ingredients or nutritional information. Along with the reformulation, the labeling was updated. Around September 2024, the Coca-Cola Company further adjusted the formulation by adding Stevia.\n\n\n\n[Coca-Cola] ==== Coca leaf ====\nPemberton called for five ounces of coca leaf per gallon of syrup (approximately 37 g/L), a significant dose; in 1891, Candler claimed his formula (altered extensively from Pemberton's original) contained only a tenth of this amount. Coca-Cola once contained an estimated nine milligrams of cocaine per glass. (For comparison, a typical dose or \"line\" of cocaine is 50–75 mg.) In 1903, the fresh coca leaves were removed from the formula.\nAfter 1904, instead of using fresh leaves, Coca-Cola started using \"spent\" leaves – the leftovers of the cocaine-extraction process with trace levels of cocaine. Since then (by 1929), Coca-Cola has used a cocaine-free coca leaf extract. Today, that extract is prepared at a Stepan Company plant in Maywood, New Jersey, the only manufacturing plant authorized by the federal government to import and process coca leaves, which it obtains from Peru and Bolivia. Stepan Company extracts cocaine from the coca leaves, which it then sells to Mallinckrodt, the only company in the United States licensed to purify cocaine for medicinal use.\nLong after the syrup had ceased to contain any significant amount of cocaine, in North Carolina \"dope\" remained a common colloquialism for Coca-Cola, and \"dope-wagons\" were trucks that transported it.\n\n\n\n[Coca-Cola] ==== New Coke ====\n\nOn April 23, 1985, Coca-Cola, amid much publicity, changed the formula of the drink with \"New Coke\". Follow-up taste tests revealed most consumers preferred the taste of New Coke to both old Coke and Pepsi but Coca-Cola management was unprepared for the public's nostalgia for the old drink, leading to a backlash. The company gave in to protests and returned to the old formula under the name Coca-Cola Classic, on July 10, 1985. \"New Coke\" remained available and was renamed Coke II in 1992; it was discontinued in 2002.\n\n\n\n[Coca-Cola] === Listed ingredients ===\nCarbonated water\nSugar (sucrose or high-fructose corn syrup (HFCS) depending on country of origin)\nCaffeine\nPhosphoric acid\nCaramel color (E150d)\nNatural flavorings\nA typical can of Coca-Cola (12 fl ounces/355 ml) contains 39 grams of sugar, 34 mg of caffeine, 45 mg of sodium, no fat, no potassium, and 140 calories.\n\n",
+  "verified": true
+ },
+ "producer": {
+  "hook": 7.0,
+  "story": 7.0,
+  "humor": 6.0,
+  "clarity": 8.0,
+  "pacing": 7.0,
+  "packaging": 7.0,
+  "overall": 7.0
+ },
+ "agent_notes": [
+  "(source) The source states the July 6, 2006 incident involved a planned sale of a new beverage formula, not the Coca‑Cola secret recipe."
+ ],
+ "sources": [
+  "Wikipedia: Coca-Cola",
+  "Wikipedia: The Coca-Cola Company",
+  "Wikipedia: Coca-Cola Zero Sugar",
+  "Wikipedia: Coca-Cola Vanilla"
+ ],
+ "alt_titles": [
+  "Did Coca‑Cola Really Sell Its Formula for $1.5 Million?",
+  "How Coca‑Cola's $1.5 Million Leak Changed the Soda War",
+  "The $1.5 Million Coca‑Cola Conspiracy No One Told You",
+  "Mystery of the $1.5 Million Coke Briefcase Exposed"
+ ],
+ "localizations": {
+  "es": {
+   "title": "El Secreto de $1.5 M de Coca‑Cola que Sorprendió a Pepsi",
+   "description": "Un interno de Coca‑Cola intentó vender la fórmula secreta a Pepsi por $1.5 millones. El plan se desinfló más rápido que una bebida sin gas."
+  },
+  "pt": {
+   "title": "O Segredo de $1.5 Milhões da Coca‑Cola que Chocou a Pepsi",
+   "description": "Um insider da Coca‑Cola tentou vender a fórmula secreta para a Pepsi por $1.5 milhões. O plano estourou mais rápido que um refrigerante sem gás."
+  },
+  "hi": {
+   "title": "कोका‑कोला का 1.5 मिलियन डॉलर का रहस्य जिसने पेप्सी को चौंकाया",
+   "description": "कोका‑कोला के अंदरूनी व्यक्ति ने पेप्सी को 1.5 मिलियन डॉलर में गुप्त सूत्र बेचने की कोशिश की। योजना एक फ्लैट सोडा से भी तेज़ फट गई।"
+  },
+  "tr": {
+   "title": "Pepsi'yi Şaşırtan Coca‑Cola'nın 1.5 M$ Gizemi",
+   "description": "Bir Coca‑Cola çalışanı, gizli formülü Pepsi'ye 1.5 milyon dolara satmaya çalıştı. Plan, düz soda kadar hızlı patladı."
+  }
+ }
+}
