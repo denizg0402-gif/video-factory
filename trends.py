@@ -2,7 +2,8 @@
 
 Wikipedia publishes, for free, the 1,000 most-read English articles of every day. A brand in that list is in the
 news, so a story about it gets search and recommendation traffic. We match the last 3 days against a list of
-well-known brands (only famous brands, so a random trending article never becomes a video).
+well-known brands (only famous brands, so a random trending article never becomes a video), and keep only
+the ones whose views really jumped compared with the month before (Google is always popular, not news).
 """
 import datetime
 import requests
@@ -71,10 +72,24 @@ BRANDS = {
 }
 
 
-def trending_brands(days=3, today=None, get=requests.get):
-    """[(brand, views)] of famous brands among Wikipedia's most-read articles of the last `days` days."""
+PER = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"
+       "{title}/daily/{a}/{b}")
+SPIKE = 1.6  # recent daily views at least 1.6x the month before = really in the news, not just always popular
+
+
+def _daily(title, start, end, get):
+    r = get(PER.format(title=requests.utils.quote(title.replace(" ", "_"), safe=""), a=start.strftime("%Y%m%d"),
+                       b=end.strftime("%Y%m%d")), headers=UA, timeout=20)
+    if r.status_code != 200:
+        return []
+    return [int(i.get("views") or 0) for i in r.json().get("items", [])]
+
+
+def trending_brands(days=3, today=None, get=requests.get, max_check=10):
+    """[(brand, ratio)] famous brands among Wikipedia's most-read articles of the last `days` days whose views
+    jumped compared with the month before (always-popular pages like Google are left out)."""
     today = today or datetime.date.today()
-    views = {}
+    views, titles = {}, {}
     for k in range(1, days + 1):
         day = today - datetime.timedelta(days=k)
         try:
@@ -89,7 +104,22 @@ def trending_brands(days=3, today=None, get=requests.get):
             if title in BRANDS:
                 b = BRANDS[title]
                 views[b] = views.get(b, 0) + int(a.get("views") or 0)
-    return sorted(views.items(), key=lambda x: -x[1])[:8]
+                titles.setdefault(b, title)
+    out = []
+    for b, _ in sorted(views.items(), key=lambda x: -x[1])[:max_check]:
+        try:
+            month = _daily(titles[b], today - datetime.timedelta(days=days + 31), today - datetime.timedelta(
+                days=days + 1), get)
+            recent = _daily(titles[b], today - datetime.timedelta(days=days), today - datetime.timedelta(days=1), get)
+        except (requests.RequestException, ValueError, KeyError):
+            continue
+        if len(month) < 10 or not recent:
+            continue
+        base = sum(month) / len(month)
+        ratio = (sum(recent) / len(recent)) / max(1.0, base)
+        if ratio >= SPIKE:
+            out.append((b, round(ratio, 1)))
+    return sorted(out, key=lambda x: -x[1])[:3]
 
 
 def hint(used_brands=()):
@@ -101,7 +131,7 @@ def hint(used_brands=()):
         return ""
     if not tr:
         return ""
-    print("Trending brands on Wikipedia:", ", ".join(f"{b} ({v})" for b, v in tr))
-    return ("TRENDING NOW (people are reading about these brands this week, so a true story about one of them "
-            "gets extra views): " + ", ".join(b for b, _ in tr) + ". If one of them has a great, well-documented "
-            "story that fits the angle, prefer it; never force a weak story.\n")
+    print("Trending brands on Wikipedia:", ", ".join(f"{b} (x{v} views)" for b, v in tr))
+    return ("IN THE NEWS THIS WEEK: " + ", ".join(b for b, _ in tr) + ". At most ONE of your candidates may be "
+            "about one of these brands, and only with a famous, well-documented true story (people searching "
+            "for the brand will find it). Never invent or stretch a story to fit.\n")

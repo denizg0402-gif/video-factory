@@ -28,19 +28,24 @@ calls = []
 
 def fake_get(url, headers=None, timeout=None):
     calls.append(url)
+    if "/per-article/" in url:
+        name = url.split("/user/")[1].split("/")[0]
+        recent = "20261206" in url  # the last 3 days
+        if name == "Nvidia":           # in the news: 4x
+            return R(200, {"items": [{"views": 40000 if recent else 10000}] * (3 if recent else 30)})
+        return R(200, {"items": [{"views": 10000}] * (3 if recent else 30)})  # always popular, no jump
     if "/12/08" in url:
         return R(404, {})
     arts = [{"article": "Main_Page", "views": 9_000_000}, {"article": "Nvidia", "views": 400_000},
-            {"article": "Taylor_Swift", "views": 300_000}, {"article": "Boeing", "views": 120_000},
+            {"article": "Taylor_Swift", "views": 300_000}, {"article": "Google", "views": 900_000},
             {"article": "The_Coca-Cola_Company", "views": 50_000}]
     return R(200, {"items": [{"articles": arts}]})
 
 
 tr = trends.trending_brands(3, datetime.date(2026, 12, 9), get=fake_get)
-check("three days asked, with a User-Agent", len(calls) == 3 and "2026/12/08" in calls[0])
-check("only famous brands, summed over the days", tr[0] == ("Nvidia", 800_000) and ("Boeing", 240_000) in tr
-      and all(b != "Taylor Swift" for b, _ in tr))
-check("missing day skipped", dict(tr)["Coca-Cola"] == 100_000)
+tops = [c for c in calls if "/top/" in c]
+check("three days of most-read lists asked", len(tops) == 3 and "2026/12/08" in tops[0])
+check("only a real jump counts (Google always popular, Taylor Swift no brand)", tr == [("Nvidia", 4.0)])
 
 
 def broken(url, headers=None, timeout=None):
