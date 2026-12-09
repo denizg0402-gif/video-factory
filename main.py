@@ -821,6 +821,7 @@ def main():
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
     offset = 0.0
+    first_bg = None
     voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06)
     for i, s in enumerate(data["scenes"]):
         if s.get("joke") and i < len(data["scenes"]) - 1:  # (the last scene loops back to the start)
@@ -837,14 +838,25 @@ def main():
             chart_times.append((offset, offset + length))
             kind = "chart"
         else:
-            bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=i)
+            last = i == len(data["scenes"]) - 1
+            if last and first_bg is not None:
+                # seamless loop: the last scene ends where the first begins (same place, same framing),
+                # so when the Short replays, the cut back to the start is invisible
+                bg, kind = first_bg, "loop"
+                scene["action"], scene["sign_text"] = "stand", ""
+                for key in ("mood", "prop", "effect"):  # same light and props as the first frame
+                    scene[key] = data["scenes"][0].get(key)
+            else:
+                bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=i)
             if i == 0:
+                first_bg = bg
                 scene["action"] = "stand"  # the very first frame must already show the character big
                 if data.get("hook_text"):
                     scene["sign_text"] = ""  # the hook text sits at the top: no wall sign behind it
             punches, shakes = scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
-                                                    shot_len=2.6, seed=i, flash=(i == 0), whip=(i > 0),
-                                                    first_framing="medium" if i == 0 else None)
+                                                    shot_len=length + 1 if last else 2.6, seed=i, flash=False,
+                                                    whip=(0 < i and not last),
+                                                    first_framing="medium" if i == 0 or last else None)
             if i > 0:
                 chart_sfx.append((offset, "whoosh"))
             chart_sfx.extend((offset + st, "boom") for st in shakes)
@@ -863,12 +875,12 @@ def main():
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
     stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""), chart_times)
-    events = ([(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times] + chart_sfx
+    events = ([(a, "whoosh") for a, _ in chart_times] + chart_sfx  # (no whoosh at 0: it would mark the loop)
               + [(t, "pop") for t, _ in stats])
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(data.get("angle")))
     final = OUT / "short.mp4"
-    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset, voice_lufs=-14)
+    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset, voice_lufs=-14, loop=True)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{offset:.2f}",

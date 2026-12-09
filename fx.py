@@ -393,16 +393,18 @@ def music_input(work, seconds, mood="neutral"):
     return bed
 
 
-def final_audio_filter(total, sfx=True, voice_lufs=-16):
+def final_audio_filter(total, sfx=True, voice_lufs=-16, loop=False):
     """Inputs: 1=voice, 2=music, 3=sfx. Music dips gently under the voice (no pumping).
-    Shorts use -14 LUFS like top story channels; music sits well under the voice."""
+    Shorts use -14 LUFS like top story channels; music sits well under the voice.
+    loop=True (Shorts): no fade in or out, so the replay runs on without a seam."""
+    fade_in, fade_out = (0.03, 0.06) if loop else (2.0, 2.5)
     fc = (f"[1:a]loudnorm=I={voice_lufs}:TP=-1.5:LRA=11,asplit=2[vo][sc];"
-          f"[2:a]loudnorm=I={voice_lufs - 12}:TP=-3:LRA=7,afade=t=in:d=2[bed];"
+          f"[2:a]loudnorm=I={voice_lufs - 12}:TP=-3:LRA=7,afade=t=in:d={fade_in}[bed];"
           "[bed][sc]sidechaincompress=threshold=0.05:ratio=3:attack=40:release=1500[duck];")
     if sfx:
         fc += ("[3:a]volume=0.5[fx];"
                "[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,")
     else:
         fc += "[vo][duck]amix=inputs=2:duration=first:normalize=0,"
-    fc += f"alimiter=limit=0.95,afade=t=out:st={max(0.0, total - 2.5):.2f}:d=2.5[a]"
+    fc += f"alimiter=limit=0.95,afade=t=out:st={max(0.0, total - fade_out):.2f}:d={fade_out}[a]"
     return fc
