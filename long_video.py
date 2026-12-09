@@ -22,7 +22,7 @@ import rig
 import scene as scene_mod
 import agents
 import learn
-from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, NARRATOR, WORK, ask, ass_time,
+from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, NARRATOR, WORK, ask, ask_light, ass_time,
                   clean_scene, make_cast, norm_text, pick_background, run, voice_scene, write_meta, VOICE_RATE,
                   sources_line)
 
@@ -613,7 +613,7 @@ def main():
     # standards editor: no title / thumbnail text / description may promise something untrue
     now = [o["title"]] + list(o.get("alt_titles") or [])
     good, o["description"], bad_screen, safe = agents.claim_check(
-        ask, now, o.get("description", ""), [o.get("thumb_number", "")] + list(o["thumb_texts"]),
+        ask_light, now, o.get("description", ""), [o.get("thumb_number", "")] + list(o["thumb_texts"]),
         agents.fact_sheet(o.get("_pick")), script_text)
     if not good and safe:
         good = [safe]
@@ -754,7 +754,7 @@ def main():
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
     rest = f"{chapter_lines}\n\n" + sources_line(o.get("sources")) + "#business #brandstory #businesshistory"
     write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg",
-               agents.translate_meta(ask, o["title"], o.get("description", "")), rest)
+               agents.translate_meta(ask_light, o["title"], o.get("description", "")), rest)
 
     used.append(" - ".join(x for x in (o.get("brand"), o["topic"]) if x))
     HIST.write_text(json.dumps(used, indent=1))

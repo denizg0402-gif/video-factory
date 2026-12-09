@@ -5,6 +5,7 @@ Pipeline: LLM script (rotating story angles) -> edge-tts voice (checked for cut-
 -> captions, hook text, stat pop-ups, music bed, sound effects -> output/short.mp4 + upload_info.txt
 """
 import asyncio
+import atexit
 import json
 import math
 import os
@@ -132,6 +133,18 @@ _MODELS = {}
 
 GROQ_PREF = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "moonshotai/kimi-k2-instruct", "openai/gpt-oss-20b",
              "llama-3.1-8b-instant"]
+# simple jobs (translations, title checks) go to a smaller model first: every Groq model has its OWN daily
+# token limit, so spreading the work keeps the big model free for writing
+GROQ_LIGHT = ["openai/gpt-oss-20b", "qwen/qwen3-32b", "qwen/qwen3.8-27b"]
+
+
+def _usage_report():
+    use = _MODELS.get("usage")
+    if use:
+        print("LLM tokens this run:", ", ".join(f"{k.split('/')[-1]} {v}" for k, v in sorted(use.items())))
+
+
+atexit.register(_usage_report)
 
 
 def _model_size(model_id):
@@ -152,13 +165,14 @@ def groq_model(key):
     ids = _MODELS["groq_ids"]
     skip = ("whisper", "tts", "guard", "playai", "orpheus", "distil", "safeguard", "compound", "allam", "embed",
             "prompt", "vision", "audio")
-    chosen = next((p for p in GROQ_PREF if p in ids and p not in dead), None)
+    pref = (GROQ_LIGHT + GROQ_PREF) if _MODELS.get("tier") == "light" else GROQ_PREF
+    chosen = next((p for p in pref if p in ids and p not in dead), None)
     if not chosen:  # Groq changes its models often: take the biggest general model that is left
         left = [i for i in ids if not any(x in i.lower() for x in skip) and i not in dead]
         chosen = max(left, key=_model_size, default=None)
     if not chosen:
         raise RuntimeError("all Groq models hit their daily limit")
-    if _MODELS.get("groq") != chosen:
+    if _MODELS.get("groq") != chosen and _MODELS.get("tier") != "light":
         print("Groq model:", chosen)
         _MODELS["groq"] = chosen
     return chosen
@@ -202,7 +216,10 @@ def call_groq(prompt):
                 r = requests.post(url, headers=headers, json=body, timeout=120)
             if r.status_code == 413:  # prompt too big for this model's per-minute budget
                 raise RateLimited(9999.0, r.text[:200])
-            return check(r).json()["choices"][0]["message"]["content"]
+            j = check(r).json()
+            use = _MODELS.setdefault("usage", {})
+            use[model] = use.get(model, 0) + int((j.get("usage") or {}).get("total_tokens") or 0)
+            return j["choices"][0]["message"]["content"]
         try:
             return with_retry(go)
         except RuntimeError as e:
@@ -282,6 +299,15 @@ def ask(prompt, check):
                 print(fn.__name__, "failed:", e)
         time.sleep(15)
     raise SystemExit("All LLM providers failed")
+
+
+def ask_light(prompt, check):
+    """ask() for simple jobs: a smaller model first (see GROQ_LIGHT), the big ones as backup."""
+    _MODELS["tier"] = "light"
+    try:
+        return ask(prompt, check)
+    finally:
+        _MODELS["tier"] = ""
 
 
 def build_prompt(used, angle, pick=None):
@@ -701,7 +727,7 @@ def main():
     # standards editor: no title / on-screen text / description may promise something untrue
     cand = list(dict.fromkeys([data["title"]] + [str(t) for t in (pk.get("titles") or [])]))
     good, data["description"], bad_screen, safe = agents.claim_check(
-        ask, cand, data.get("description", ""), [data.get("hook_text", "")], agents.fact_sheet(data.get("pick")),
+        ask_light, cand, data.get("description", ""), [data.get("hook_text", "")], agents.fact_sheet(data.get("pick")),
         " ".join(s["narration"] for s in data["scenes"]))
     if pk.get("titles"):
         try:
@@ -791,7 +817,7 @@ def main():
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
     rest = sources_line(data.get("sources")) + "#Shorts #business #brandstory"
     write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None,
-               agents.translate_meta(ask, data["title"][:95], data.get("description", "")), rest)
+               agents.translate_meta(ask_light, data["title"][:95], data.get("description", "")), rest)
 
     used.append(" - ".join(x for x in (data.get("brand"), data.get("topic") or data["title"]) if x))
     HIST.write_text(json.dumps(used, indent=1))
