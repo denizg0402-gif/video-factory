@@ -13,6 +13,7 @@ os.chdir(ROOT)
 
 import agents  # noqa: E402
 import long_video as lv  # noqa: E402
+import llm  # noqa: E402
 import main  # noqa: E402
 
 res = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "steps": {}}
@@ -31,9 +32,9 @@ def step(name, fn):
 
 
 used = json.load(open("topics.json")) if os.path.exists("topics.json") else []
-step("gemini_models", lambda: agents.gemini_models(os.environ.get("GEMINI_API_KEY", ""), main.GEMINI_MODELS))
-step("groq_model", lambda: main.groq_model(os.environ.get("GROQ_API_KEY", "")))
-res["groq_ids"] = main._MODELS.get("groq_ids")
+step("gemini_models", lambda: agents.gemini_models(os.environ.get("GEMINI_API_KEY", ""), llm.GEMINI_MODELS))
+step("groq_model", lambda: llm.groq_model(os.environ.get("GROQ_API_KEY", "")))
+res["groq_ids"] = llm._MODELS.get("groq_ids")
 import trends  # noqa: E402
 step("trends", lambda: trends.trending_brands())
 step("wiki_text", lambda: (lambda t: (len(t[0]), t[1]))(agents.wiki_text("How LEGO came back from near bankruptcy",

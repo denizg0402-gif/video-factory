@@ -17,16 +17,23 @@ Before uploading, check the facts listed under **CHECK BEFORE UPLOAD** in `uploa
 Script: writer -> **agent team** (retention editor, fact checker, packager for titles/thumbnail text)
 -> voice -> animated scenes -> captions, sound, music -> one zip.
 
-- `main.py` – Shorts, plus shared helpers (script writing, voice, backgrounds)
+- `main.py` – Shorts, plus shared helpers (voice, backgrounds, captions)
 - `long_video.py` – long videos and thumbnails
-- `rig.py` – code-drawn puppet characters (looks, emotions, poses, walking, blinking, talking mouth)
+- `llm.py` – the AI writers: Groq (rotating models) -> Gemini -> OpenRouter, every answer checked
+- `agents.py` – the agent team: story scout, researcher, editors, comedy writer, hook doctor, fact checkers,
+  producer, standards editor, packager, translator
+- `studio.py` – the company: departments log their work, inspectors check the result, the CEO publishes or holds
+- `trends.py` – famous brands that are in the news this week (Wikipedia's most-read list)
+- `learn.py` / `stats.py` – which story angles get views; daily channel numbers and the Monday report
+- `bank.py` – finished scripts kept for days when every AI writer is down
+- `rig.py` – code-drawn puppet characters (looks, brand colours, emotions, poses, walking, blinking, talking)
 - `props.py` – code-drawn props (money bag, phone, coffee...) and effects (money rain, confetti, sparkles)
-- `scene.py` – animated scenes: backgrounds, camera framings every few seconds, zoom punches, shakes
-- `visuals.py` – AI backgrounds (with a daily budget) and animated charts
-- `fx.py` – caption effects, music bed, sound effects (whoosh, pop, ding, boom, riser), audio mix
+- `scene.py` – animated scenes: camera framings, zoom punches, shakes, gags, deadpan beats after punchlines
+- `visuals.py` – AI backgrounds (with a daily budget)
+- `fx.py` – caption effects, the pizzicato score made in code, sound effects, audio mix
 - `charts.py` – animated charts: line, bar, versus, donut, counter, with callouts and the character
-- `agents.py` – the agent team that reviews every script
-- `tests/smoke_test.py` – offline test of both pipelines (runs automatically when code changes)
+- `qc.py` – technical quality control of the finished video; `health.py` – daily health check
+- `tests/` – offline tests of everything (they run automatically when code changes)
 - `package.py` – packs each video into ONE zip; `upload.py` – optional YouTube upload
 
 Characters are drawn by code, so they look identical in every scene. The AI only paints empty

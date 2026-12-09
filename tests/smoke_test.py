@@ -17,6 +17,7 @@ sys.modules.setdefault("edge_tts", types.ModuleType("edge_tts"))
 os.environ.update(CLOUDFLARE_ACCOUNT_ID="test", CLOUDFLARE_API_TOKEN="test", AI_IMAGE_BUDGET="3")
 
 import learn  # noqa: E402
+import llm  # noqa: E402
 import trends  # noqa: E402
 trends.trending_brands = lambda *a, **k: [("Starbucks", 1000)]  # no network in the smoke test
 import long_video as lv  # noqa: E402
@@ -155,6 +156,7 @@ if __name__ == "__main__":
     main.synth = fake_synth
     main.ask = fake_ask
     lv.ask = fake_ask
+    llm.ask = fake_ask  # ask_light (translations, title checks) asks through llm.ask
     main.generate_script = fake_script
     random.seed(1)
     if what in ("short", "all"):
