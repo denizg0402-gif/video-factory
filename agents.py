@@ -177,7 +177,13 @@ SCOUT_RULES = (
     "below. Great picks: a brand almost everyone knows, a surprising true twist, a clear villain or mistake, a "
     "dramatic number, a funny real detail, and facts that are well documented. Avoid anything in the used list "
     "(same story) and avoid the same brands as the most recent entries.\n"
+    "Each topic must be ONE specific moment, decision, bet or mistake that a viewer can picture - not a whole "
+    "company history. Bad: 'The Rise of LEGO: From Carpentry to Empire', 'The History of Zoom'. Good: 'The Toy "
+    "Company That Almost Died From Too Many Ideas', 'Why Blockbuster Laughed Netflix Out of the Room', 'The Typo "
+    "That Named Google'.\n"
 )
+_GENERIC = re.compile(r"\b(rise of|history of|story of|evolution of|journey|from .{3,40} to |the numbers|"
+                      r"meteoric|explained|overview)\b", re.I)
 
 
 def scout_topic(ask, used, angle, kind="Short"):
@@ -212,6 +218,8 @@ def scout_candidates(ask, used, angle, kind="Short"):
             continue
         if facts < 6:
             continue  # shaky facts = risk of mistakes on screen
+        if _GENERIC.search(str(c["topic"])):
+            sc -= 6  # a whole-history topic makes a list, not a story
         ranked.append((sc, {"topic": str(c["topic"]), "brand": str(c.get("brand", "")),
                             "hook": str(c.get("hook", ""))}))
     ranked.sort(key=lambda x: -x[0])
@@ -816,12 +824,16 @@ def is_timeline(scenes):
     """True when the script reads like a dated list ('1923: ... 1928: ...') instead of a story."""
     if len(scenes) < 4:
         return False
-    dated = 0
+    starts = with_year = 0
     for s in scenes:
         t = str(s.get("narration", ""))
-        if _DATED.match(t) or len(re.findall(r"\b(?:1[89]\d\d|20\d\d)\b", t)) >= 3:
-            dated += 1
-    return dated / len(scenes) >= 0.4
+        years = re.findall(r"\b(?:1[89]\d\d|20\d\d)\b", t)
+        if _DATED.match(t) or len(years) >= 3:
+            starts += 1
+        if years:
+            with_year += 1
+    # a list either opens most lines with a date, or nearly every line carries one
+    return starts / len(scenes) >= 0.4 or with_year / len(scenes) >= 0.6
 
 
 def story_shape(ask, scenes, sheet="", kind="Short", max_ratio=1.3):
@@ -851,6 +863,41 @@ def story_shape(ask, scenes, sheet="", kind="Short", max_ratio=1.3):
     print(f"Agent 'story editor': the script read like a timeline - rewrote {n} scenes as a story"
           + ("" if not is_timeline(scenes) else " (still list-like)"))
     return n
+
+
+LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German", "hi": "Hindi",
+         "id": "Indonesian", "tr": "Turkish"}
+
+
+def translate_meta(ask, title, description):
+    """Title + description in other languages: YouTube shows them to viewers who use those languages
+    (the video stays English). Returns {lang: {"title", "description"}} or {} - never blocks a video."""
+    title, description = str(title).strip(), str(description).strip()
+    if not title:
+        return {}
+    prompt = ("Translate this YouTube title and description of an English animated business-story video into: "
+              + ", ".join(f"{k} = {v}" for k, v in LANGS.items()) + ". Keep brand names, numbers and the curiosity "
+              "of the title; natural, catchy wording as a native YouTuber would write it, not word for word. "
+              "Titles at most 90 characters.\nTITLE: " + title + "\nDESCRIPTION: " + description[:900] +
+              "\nReturn ONLY JSON: {\"es\": {\"title\": \"...\", \"description\": \"...\"}, ...}")
+    try:
+        data = ask(prompt, lambda d: sum(1 for k in LANGS if isinstance(d.get(k), dict)) >= 4)
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'translator' skipped:", str(e)[:100])
+        return {}
+    known = _numbers(title + " " + description)
+    out = {}
+    for k in LANGS:
+        v = data.get(k)
+        if not isinstance(v, dict):
+            continue
+        t = " ".join(str(v.get("title", "")).replace("<", "").replace(">", "").split())
+        d = str(v.get("description", "")).replace("<", "").replace(">", "").strip()
+        if not (5 <= len(t) <= 100) or not _nums_ok(t, known) or t.lower() == title.lower():
+            continue
+        out[k] = {"title": t, "description": d[:3000] if _nums_ok(d, known) else ""}
+    print(f"Agent 'translator': titles in {len(out)} languages ({', '.join(out)})")
+    return out
 
 
 def fact_sheet(pick):

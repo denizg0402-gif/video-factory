@@ -734,10 +734,9 @@ def main():
             "FACT CHECKER AGENT CORRECTED:\n" + ("\n".join(f"- {n}" for n in o.get("agent_notes", [])) or "- nothing")
             + "\n\nCHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
-    write_meta("long", o["title"],
-               f"{o.get('description', '')}\n\n{chapter_lines}\n\n" + sources_line(o.get("sources"))
-               + "#business #brandstory #businesshistory",
-               tags, "thumbnail_a.jpg")
+    rest = f"{chapter_lines}\n\n" + sources_line(o.get("sources")) + "#business #brandstory #businesshistory"
+    write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg",
+               agents.translate_meta(ask, o["title"], o.get("description", "")), rest)
 
     used.append(" - ".join(x for x in (o.get("brand"), o["topic"]) if x))
     HIST.write_text(json.dumps(used, indent=1))

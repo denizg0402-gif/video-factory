@@ -614,11 +614,16 @@ def sources_line(sources):
             "fact-checked.\n\n") if s else "Animated with AI-assisted tools; story researched and fact-checked.\n\n"
 
 
-def write_meta(kind, title, description, tags, thumbnail):
-    """Machine-readable upload data (used by upload.py and handy for any assistant)."""
+def write_meta(kind, title, description, tags, thumbnail, localizations=None, rest=""):
+    """Machine-readable upload data (used by upload.py and handy for any assistant).
+    localizations: {lang: {title, description}}; `rest` (chapters, sources) is added under each translation."""
+    loc = {}
+    for k, v in (localizations or {}).items():
+        d = (v.get("description") or "").strip()
+        loc[k] = {"title": v["title"][:100], "description": ((d + "\n\n" if d else "") + rest).strip()[:4900]}
     (OUT / "meta.json").write_text(json.dumps({
         "kind": kind, "title": title[:100], "description": description[:4900],
-        "tags": [t for t in tags if t][:15], "thumbnail": thumbnail,
+        "tags": [t for t in tags if t][:15], "thumbnail": thumbnail, "localizations": loc,
         "video": "short.mp4" if kind == "short" else "long.mp4"}, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
@@ -783,9 +788,9 @@ def main():
             "CHECK BEFORE UPLOAD (verify these facts online):\n"
             + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
-    write_meta("short", data["title"][:95],
-               f"{data.get('description', '')}\n\n" + sources_line(data.get("sources")) + "#Shorts #business #brandstory",
-               tags, None)
+    rest = sources_line(data.get("sources")) + "#Shorts #business #brandstory"
+    write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None,
+               agents.translate_meta(ask, data["title"][:95], data.get("description", "")), rest)
 
     used.append(" - ".join(x for x in (data.get("brand"), data.get("topic") or data["title"]) if x))
     HIST.write_text(json.dumps(used, indent=1))

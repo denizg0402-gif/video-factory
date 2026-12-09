@@ -12,14 +12,14 @@ import re
 PRODUCED = "produced.json"
 
 ANGLES = [
-    "THE RISE: how a small start became a giant",
+    "THE RISE: the one move that turned a small start into a giant",
     "THE COLLAPSE: how a giant fell",
     "THE COMEBACK: a company that almost died and came back",
     "THE RIVALRY: two companies fighting for the same customers",
     "THE GAMBLE: one risky decision that changed everything",
     "THE BIG MISTAKE: a famous business blunder and what it cost",
     "THE HIDDEN MACHINE: how a company really makes its money",
-    "THE NUMBERS: how fast a company grew or shrank, year by year",
+    "THE NUMBERS: one shocking number and the true story behind it",
     "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
     "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
 ]

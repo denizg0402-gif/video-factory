@@ -208,6 +208,17 @@ def schedule_public(tok, vid, body, when):
     r.raise_for_status()
 
 
+def set_localizations(tok, vid, loc):
+    """Translated title/description for viewers in other languages (the video itself stays English)."""
+    loc = {k: v for k, v in (loc or {}).items() if isinstance(v, dict) and v.get("title")}
+    if not loc:
+        return 0
+    r = requests.put(f"{API}/videos", params={"part": "localizations"}, headers={"Authorization": f"Bearer {tok}"},
+                     json={"id": vid, "localizations": loc}, timeout=30)
+    r.raise_for_status()
+    return len(loc)
+
+
 def add_to_playlist(tok, vid, kind):
     """Adds the video to the channel's playlist for its kind (made once). Returns the playlist id."""
     name = PLAYLISTS.get(kind)
@@ -303,6 +314,12 @@ def finish(tok, vid, meta, body, st):
                 raise
             print("scheduling failed, retrying:", str(e)[:100])
             time.sleep(10)
+    try:  # nice to have: never risks the upload
+        n = set_localizations(tok, vid, meta.get("localizations"))
+        if n:
+            print(f"titles in {n} more languages")
+    except Exception as e:  # noqa: BLE001
+        print("translations skipped:", str(e)[:100])
     st.update(locked_until="", last_result="uploaded", last_video=vid, approved=True)
     st[f"last_{meta.get('kind', 'long')}"] = vid
     save_state(st)

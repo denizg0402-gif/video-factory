@@ -63,6 +63,9 @@ def fake_ask(prompt, check):
                  "still_check": ["opening year"]}
         else:
             d = {"scenes": [{"i": s["i"], "narration": s["narration"].replace("tiny", "small")} for s in scenes]}
+    elif "Translate this YouTube title" in prompt:
+        d = {k: {"title": f"[{k}] Starbucks: la tienda", "description": f"[{k}] historia"}
+             for k in ("es", "pt", "fr", "de", "hi", "id", "tr")}
     elif "STANDARDS EDITOR" in prompt:
         d = {"false_titles": [1], "false_screen_texts": ["ALMOST DIED"], "description_ok": True,
              "fixed_description": "", "safe_title": "Starbucks: The Shop That Shrank To Grow", "why": "test"}

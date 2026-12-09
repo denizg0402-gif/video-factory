@@ -33,7 +33,7 @@ class FakeYouTube:
 
     def __init__(self, mode="ok"):
         self.mode, self.calls, self.deleted, self.put_fails, self.sched_fails = mode, [], [], 0, 0
-        self.privacy = "unlisted"
+        self.privacy, self.loc = "unlisted", None
 
     def post(self, url, **kw):
         self.calls.append(("POST", url))
@@ -61,6 +61,9 @@ class FakeYouTube:
                 self.put_fails += 1
                 raise upload.requests.ConnectionError("connection reset")
             return Resp(200, {"id": "VID123"})
+        if url.endswith("/videos") and "localizations" in kw.get("json", {}):
+            self.loc = kw["json"]["localizations"]
+            return Resp(500 if self.mode == "locfail" else 200, {})
         if url.endswith("/videos"):  # schedule publish
             if self.mode == "schedfail_once" and self.sched_fails < 2:
                 self.sched_fails += 1
@@ -89,13 +92,13 @@ class FakeYouTube:
         return Resp(204, {})
 
 
-def run(mode, state=None, kind="short"):
+def run(mode, state=None, kind="short", loc=None):
     tmp = tempfile.mkdtemp()
     os.chdir(tmp)
     os.makedirs("output")
     with open("output/meta.json", "w") as fh:
         json.dump({"kind": kind, "title": "Test Title For Upload", "description": "Desc.", "tags": ["a"],
-                   "thumbnail": "thumbnail_a.jpg" if kind == "long" else None,
+                   "thumbnail": "thumbnail_a.jpg" if kind == "long" else None, "localizations": loc or {},
                    "video": "short.mp4" if kind == "short" else "long.mp4"}, fh)
     with open(f"output/{'short' if kind == 'short' else 'long'}.mp4", "wb") as fh:
         fh.write(b"0" * 2048)
@@ -163,6 +166,12 @@ if __name__ == "__main__":
 
     f, st, msg, out = run("schedfail")
     check("do NOT upload it again" in msg and st.get("last_upload_date") == today, "late failure: no duplicate")
+
+    LOC = {"es": {"title": "El titulo", "description": "Desc es"}, "tr": {"title": "Başlık", "description": ""}}
+    f, st, msg, out = run("ok", loc=LOC)
+    check(f.loc == LOC and "youtube=" in out, "translated titles sent after scheduling")
+    f, st, msg, out = run("locfail", loc=LOC)
+    check("youtube=https://youtu.be/VID123" in out and not msg, "failed translations never break the upload")
 
     os.environ["YT_AUTO_UPLOAD"] = "off"
     f, st, msg, out = run("ok")

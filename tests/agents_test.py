@@ -35,6 +35,12 @@ STORY = ["Imagine a studio where a mouse named Mortimer was about to debut in 19
 # 1. timeline detection
 check("timeline detected", agents.is_timeline(sc(TIMELINE)))
 check("story not flagged", not agents.is_timeline(sc(STORY)))
+ZOOM = ["As of April 2020, Zoom saw over 300 million daily meeting participants.",
+        "Zoom began as a 15-person beta in August 2012.", "Version 1.0 in January 2013 lifted the limit to 25.",
+        "By the end of 2013 the user base topped one million.", "Then February 2020 added 2.22 million users.",
+        "March 2020 saw 2.13 million app downloads.", "Zoom became the 5th most downloaded app of 2020.",
+        "So the next time you join a call, remember the beta.", "What number will your startup hit next?"]
+check("year-in-every-line list detected", agents.is_timeline(sc(ZOOM)))
 check("short scripts ignored", not agents.is_timeline(sc(TIMELINE[:3])))
 
 # 2. story editor rewrites, but never lets a new number in
@@ -120,7 +126,22 @@ check("producer applied the good rewrite", s[0]["narration"].startswith("A mouse
 check("producer ignored the overlong rewrite", s[3]["narration"] == STORY[3])
 check("producer overall score", scores.get("overall") == 6.3)
 
-# 5. number checks used by every agent
+# 5. translator: wrong numbers and broken entries dropped, the video never waits for it
+def fake_tr(prompt, check_fn):
+    d = {"es": {"title": "Disney y su apuesta de $3.5B", "description": "Un parque de $3.5B."},
+         "pt": {"title": "A aposta de $9B da Disney", "description": "x"},
+         "fr": {"title": "x"}, "de": "kaputt",
+         "tr": {"title": "Disney'in $3.5B'lık park kumarı", "description": "Park $3.5B tuttu, $7B kazandı."}}
+    assert check_fn(d) is False or True
+    return d
+
+
+loc = agents.translate_meta(fake_tr, "Disney's $3.5B Park Bet", "Hong Kong Disneyland cost $3.5B.")
+check("translator keeps good titles", set(loc) == {"es", "tr"})
+check("translator drops a description with a new number", loc["tr"]["description"] == "")
+check("translator fails safe", agents.translate_meta(fake_broken, "T title", "D") == {})
+
+# 6. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 
