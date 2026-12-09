@@ -51,15 +51,34 @@ share = picks.count(A[2]) / len(picks)
 check(f"winning angle picked more often ({share:.2f})", share > 0.15)
 check("every other angle still tried", len(set(picks)) == len(A) - 2)
 
-# weekly report text
+# weekly report text + daily snapshots
 import stats  # noqa: E402
-up = [{"id": "a", "title": "Best one", "published": "2027-01-17", "public": True, "views": 2500, "likes": 1},
-      {"id": "b", "title": "Old hit", "published": "2026-12-20", "public": True, "views": 40000, "likes": 1},
-      {"id": "c", "title": "Scheduled", "published": "2027-01-19", "public": False, "views": 0, "likes": 0}]
-msg = stats.report(340, 81000, up, hist, [{"date": "2027-01-13", "subs": 300, "views": 70000}], today)
+check("ISO duration parsed", stats.iso_seconds("PT9M53S") == 593 and stats.iso_seconds("PT45S") == 45
+      and stats.iso_seconds("PT1H2M") == 3720 and stats.iso_seconds(None) == 0)
+up = [{"id": "a", "title": "Best one", "published": "2027-01-17", "public": True, "views": 2500, "likes": 30,
+       "comments": 2, "seconds": 590, "kind": "long"},
+      {"id": "b", "title": "Old hit", "published": "2026-12-20", "public": True, "views": 40000, "likes": 900,
+       "comments": 40, "seconds": 600, "kind": "long"},
+      {"id": "s", "title": "A Short", "published": "2027-01-18", "public": True, "views": 9000, "likes": 100,
+       "comments": 1, "seconds": 48, "kind": "short"},
+      {"id": "c", "title": "Scheduled", "published": "2027-01-19", "public": False, "views": 0, "likes": 0,
+       "comments": 0, "seconds": 550, "kind": "long"}]
+hist0 = [{"date": "2027-01-06", "subs": 250, "views": 60000}, {"date": "2027-01-13", "subs": 300, "views": 70000}]
+vids = {}
+h, vids = stats.snapshot(330, 80000, [dict(u, views=u["views"] // 2) for u in up], hist0, vids,
+                         datetime.date(2027, 1, 19))
+h, vids = stats.snapshot(340, 81000, up, h, vids, today)
+h, vids = stats.snapshot(340, 81000, up, h, vids, today)  # same day twice -> one entry
+check("one snapshot per day", [x["date"] for x in h].count("2027-01-20") == 1 and len(h) == 4)
+check("per-video daily views kept", vids["a"]["views"] == {"2027-01-19": 1250, "2027-01-20": 2500})
+check("views 2 days after publishing", stats.views_at(vids["a"], 2) == 1250 and stats.views_at(vids["a"], 7) is None)
+msg = stats.report(340, 81000, up, hist, h, today, vids)
 print(msg)
 check("report has subscribers and change", "Abone: 340 (+40 bu hafta)" in msg and "%34" in msg)
-check("report names the best new video", "Best one" in msg and "Scheduled" not in msg)
+check("week-on-week trend", "geçen haftaya göre %+10" in msg)
+check("report names the best new videos", "Best one" in msg and "A Short" in msg and "Scheduled" not in msg)
+check("Shorts vs long counted", "(2 uzun, 1 Shorts)" in msg or "(1 uzun, 1 Shorts)" in msg)
 check("report names the channel's top video", "Old hit" in msg)
+check("watch-hour estimate", "Tahmini izlenme saati" in msg and "/ 8000 saat" in msg)
 check("report says which angles win", "THE COMEBACK" in msg)
 sys.exit(1 if FAILS else 0)

@@ -84,7 +84,7 @@ Aynı hesaptaki başka projeler de bu dakikayı kullanır (Nova APK kapatıldı)
 durur ve "bakim gerekiyor" bildirimi gelir; yeni ayda kendiliğinden devam eder.
 
 ## Haftalık rapor ve öğrenme (otomatik)
-Her pazartesi 12:17'de tablete "haftalık rapor" bildirimi gelir: abone sayısı (1000 hedefine yüzde kaç),
+Her pazartesi 12:17'de tablete "haftalık rapor" bildirimi gelir: abone sayısı (1000 hedefine yüzde kaç), Shorts ve uzun video karşılaştırması, tahmini izlenme saati,
 haftalık izlenme, haftanın en iyi videosu. Otomasyon her videonun izlenmesini kaydeder (produced.json) ve
 daha çok izlenen hikaye türlerini (örneğin "THE COMEBACK") daha sık seçer; diğerlerini de denemeye devam eder.
 Elle yüklediğin videolar da başlıktan tanınır ve sayılır. Senin bir şey yapmana gerek yok.

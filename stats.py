@@ -1,8 +1,17 @@
-"""Weekly channel report (Turkish, to the tablet) + feeds the views back into produced.json so the channel
-learns which story angles work. Read-only on YouTube: it never changes a video. Run: python stats.py"""
+"""Analiz Müdürü: channel numbers every day, a Turkish report every Monday.
+
+Every day (quietly) it saves the channel's subscribers and views, and every video's views per day
+(video_stats.json). That gives how fast each video starts, how Shorts compare with long videos, and an
+estimate of the watch hours that YouTube's Partner Program needs. The views also go into produced.json, so the
+automation learns which story angles work (learn.py). Read-only on YouTube: it never changes a video.
+
+    python stats.py           daily snapshot (no notification)
+    python stats.py report    snapshot + the weekly report to the tablet
+"""
 import datetime
 import json
 import os
+import re
 import sys
 
 import requests
@@ -11,13 +20,25 @@ import learn
 from upload import API, access_token, load_token
 
 T = 30
-HISTORY = "stats.json"
+HISTORY = "stats.json"          # channel totals per day
+VIDEOS = "video_stats.json"     # views per video per day
+WATCH_SHARE = 0.35              # assumed share of a long video that viewers watch (for the estimate only)
+YPP_HOURS, YPP_SUBS, YPP_SHORTS = 8000, 1000, 20_000_000   # Partner Program needs from Feb 2027
 
 
 def get(tok, path, **params):
     r = requests.get(f"{API}/{path}", params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=T)
     r.raise_for_status()
     return r.json()
+
+
+def iso_seconds(d):
+    """'PT9M53S' -> 593"""
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", str(d or ""))
+    if not m:
+        return 0
+    dd, h, mi, s = (int(x or 0) for x in m.groups())
+    return dd * 86400 + h * 3600 + mi * 60 + s
 
 
 def channel_numbers(tok):
@@ -27,7 +48,7 @@ def channel_numbers(tok):
             ch["contentDetails"]["relatedPlaylists"]["uploads"])
 
 
-def recent_uploads(tok, playlist, pages=2):
+def recent_uploads(tok, playlist, pages=4):
     ids, token = [], None
     for _ in range(pages):
         params = {"part": "contentDetails", "playlistId": playlist, "maxResults": 50}
@@ -40,75 +61,168 @@ def recent_uploads(tok, playlist, pages=2):
             break
     out = []
     for k in range(0, len(ids), 50):
-        d = get(tok, "videos", part="snippet,statistics,status", id=",".join(ids[k:k + 50]))
+        d = get(tok, "videos", part="snippet,statistics,status,contentDetails", id=",".join(ids[k:k + 50]))
         for v in d.get("items", []):
             st = v.get("statistics", {})
+            sec = iso_seconds(v.get("contentDetails", {}).get("duration"))
             out.append({"id": v["id"], "title": v["snippet"]["title"],
                         "published": v["snippet"].get("publishedAt", "")[:10],
                         "public": v.get("status", {}).get("privacyStatus") == "public",
-                        "views": int(st.get("viewCount") or 0), "likes": int(st.get("likeCount") or 0)})
+                        "seconds": sec, "kind": "short" if 0 < sec <= 180 else "long",
+                        "views": int(st.get("viewCount") or 0), "likes": int(st.get("likeCount") or 0),
+                        "comments": int(st.get("commentCount") or 0)})
     return out
 
 
-def load_history():
+def _load(path, empty):
     try:
-        with open(HISTORY, encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             d = json.load(f)
-        return d if isinstance(d, list) else []
+        return d if isinstance(d, type(empty)) else empty
     except (OSError, ValueError):
-        return []
+        return empty
 
 
-def report(subs, total_views, uploads, items, history, today):
+def _save(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+
+
+def snapshot(subs, total_views, uploads, history, vids, today):
+    """Adds today's numbers (one entry per day)."""
+    day = str(today)
+    history = [h for h in history if h.get("date") != day] + [{"date": day, "subs": subs, "views": total_views}]
+    for u in uploads:
+        v = vids.setdefault(u["id"], {})
+        v.update(title=u["title"], published=u["published"], kind=u["kind"], seconds=u["seconds"],
+                 public=u["public"], likes=u["likes"], comments=u["comments"])
+        v.setdefault("views", {})[day] = u["views"]
+    return history[-400:], vids
+
+
+def views_at(v, days):
+    """Views a video had `days` after it was published (closest snapshot on or after that day)."""
+    try:
+        pub = datetime.date.fromisoformat(v["published"])
+    except (KeyError, ValueError):
+        return None
+    target, latest = str(pub + datetime.timedelta(days=days)), str(pub + datetime.timedelta(days=days + 1))
+    near = sorted(d for d in v.get("views", {}) if target <= d <= latest)  # a later snapshot would overstate it
+    return v["views"][near[0]] if near else None
+
+
+def _entry_before(history, today, days):
+    target = str(today - datetime.timedelta(days=days))
+    old = [h for h in history if h["date"] <= target]
+    return old[-1] if old else None
+
+
+def _avg(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def report(subs, total_views, uploads, items, history, today, vids=None):
+    vids = vids or {}
     week_ago = str(today - datetime.timedelta(days=7))
-    new = [u for u in uploads if u["published"] >= week_ago and u["public"]]
-    prev = history[-1] if history else None
+    prev = _entry_before(history, today, 7)
+    prev2 = _entry_before(history, today, 14)
     lines = [f"Abone: {subs}" + (f" ({subs - prev['subs']:+d} bu hafta)" if prev else "")
-             + f" | para kazanma için 1000 gerekiyor (%{min(100, subs / 10):.0f})",
-             f"Toplam izlenme: {total_views}" + (f" ({total_views - prev['views']:+d} bu hafta)" if prev else "")]
+             + f" | para kazanma için {YPP_SUBS} gerekiyor (%{min(100, subs * 100 / YPP_SUBS):.0f})"]
+    line = f"Toplam izlenme: {total_views}"
+    if prev:
+        wk = total_views - prev["views"]
+        line += f" ({wk:+d} bu hafta"
+        if prev2 and prev["views"] - prev2["views"] > 0:
+            line += f", geçen haftaya göre %{(wk / (prev['views'] - prev2['views']) - 1) * 100:+.0f}"
+        line += ")"
+    lines.append(line)
+    new = [u for u in uploads if u["published"] >= week_ago and u["public"]]
     if new:
-        best = max(new, key=lambda u: u["views"])
-        lines.append(f"Bu hafta {len(new)} video yayınlandı. En iyisi: \"{best['title'][:60]}\" - {best['views']} izlenme")
+        ns = sum(1 for u in new if u["kind"] == "short")
+        lines.append(f"Bu hafta {len(new)} video yayınlandı ({len(new) - ns} uzun, {ns} Shorts). En iyileri:")
+        for u in sorted(new, key=lambda u: -u["views"])[:3]:
+            lines.append(f"  - \"{u['title'][:55]}\" {u['views']} izlenme, {u['likes']} beğeni")
+    # how videos start: views after 2 and 7 days, Shorts vs long
+    for kind, name in (("long", "Uzun videolar"), ("short", "Shorts")):
+        d2 = _avg(views_at(v, 2) for v in vids.values() if v.get("kind") == kind and v.get("public"))
+        d7 = _avg(views_at(v, 7) for v in vids.values() if v.get("kind") == kind and v.get("public"))
+        if d2 is not None or d7 is not None:
+            lines.append(f"{name}: ortalama {d2 or 0:.0f} izlenme ilk 2 günde"
+                         + (f", {d7:.0f} ilk 7 günde" if d7 is not None else ""))
+    fast = [(views_at(v, 2), v) for v in vids.values() if v.get("public") and views_at(v, 2) is not None
+            and v.get("published", "") >= str(today - datetime.timedelta(days=30))]
+    if fast:
+        n, v = max(fast, key=lambda x: x[0])
+        lines.append(f"En hızlı başlayan (30 gün): \"{v['title'][:55]}\" ilk 2 günde {n}")
+    # Partner Program progress (estimate: views x length x assumed watch share)
+    year_ago = str(today - datetime.timedelta(days=365))
+    hours = sum(u["views"] * u["seconds"] * WATCH_SHARE / 3600 for u in uploads
+                if u["kind"] == "long" and u["public"] and u["published"] >= year_ago)
+    lines.append(f"Tahmini izlenme saati (365 gün, uzun videolar): ~{hours:.0f} / {YPP_HOURS} saat "
+                 f"(%{min(100, hours * 100 / YPP_HOURS):.0f}). Gerçek sayı: YouTube Studio > Para kazanma")
+    q = str(today - datetime.timedelta(days=90))
+    sv = sum(u["views"] for u in uploads if u["kind"] == "short" and u["published"] >= q)
+    if sv:
+        lines.append(f"Shorts izlenmesi (son 90 gün yüklenenler): {sv} / {YPP_SHORTS // 1_000_000} milyon")
     old = [u for u in uploads if u["public"] and u["published"] < week_ago]
     if old:
         top = max(old, key=lambda u: u["views"])
-        lines.append(f"Kanalın en çok izlenen videosu: \"{top['title'][:60]}\" - {top['views']} izlenme")
+        lines.append(f"Kanalın en çok izlenen videosu: \"{top['title'][:55]}\" - {top['views']} izlenme")
     w = learn.angle_weights(learn.ANGLES, "long", items)
     good = sorted((a for a in w if w[a] > 1.15), key=lambda a: -w[a])
     if good:
         lines.append("Otomasyon daha çok bu tür hikayeleri seçecek: " + ", ".join(a.split(":")[0] for a in good[:3]))
-    if prev and total_views - prev["views"] < 50 and len(history) >= 3:
-        lines.append("İzlenmeler çok düşük: YouTube Studio > Analytics'te 'izlenme oranı (CTR)' ve "
-                     "'ortalama izlenme süresi'ne bakıp bana ekran görüntüsü at.")
+    lines += advice(vids, history, today)
     return "\n".join(lines)
 
 
-def main():
+def advice(vids, history, today):
+    """One or two plain tips from the numbers."""
+    tips = []
+    longs = [views_at(v, 7) for v in vids.values() if v.get("kind") == "long" and v.get("public")]
+    shorts = [views_at(v, 7) for v in vids.values() if v.get("kind") == "short" and v.get("public")]
+    lv, sv = _avg(longs), _avg(shorts)
+    if lv is not None and len([x for x in longs if x is not None]) >= 3 and lv < 100:
+        tips.append("Öneri: uzun videolar ilk haftada 100 izlenmenin altında. Sorun büyük ihtimalle kapak/başlık: "
+                    "YouTube Studio > Analytics > 'Gösterimlerin tıklama oranı'na bak, %3'ün altındaysa bana yaz.")
+    if lv and sv and sv > 5 * lv:
+        tips.append("Öneri: Shorts uzun videolardan çok daha fazla izleniyor; Shorts'taki 'tam hikaye' bağlantısı "
+                    "uzun videolara izleyici taşıyor, abone sayısı arttıkça uzunlar da büyür.")
+    week = _entry_before(history, today, 7)
+    if week and history and history[-1]["views"] - week["views"] < 50 and len(history) >= 14:
+        tips.append("Öneri: bu hafta izlenme çok düşük. YouTube Studio > Analytics ekran görüntüsünü bana at.")
+    return tips[:2]
+
+
+def main(argv):
+    want_report = "report" in argv
     cid, secret = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET")
     if not (cid and secret):
-        print("not connected to YouTube - no report")
+        print("not connected to YouTube - no stats")
         return 0
     try:
         refresh = load_token(secret)
     except Exception:  # noqa: BLE001
         refresh = None
     if not refresh:
-        print("no YouTube token - no report")
+        print("no YouTube token - no stats")
         return 0
     tok = access_token(cid, secret, refresh)
     subs, total_views, playlist = channel_numbers(tok)
     uploads = recent_uploads(tok, playlist)
-    items = learn.load()
     today = datetime.date.today()
+    items = learn.load()
     n = learn.match_uploads(items, uploads, today)
     learn.save(items)
-    history = load_history()
-    msg = report(subs, total_views, uploads, items, history, today)
-    history.append({"date": str(today), "subs": subs, "views": total_views})
-    with open(HISTORY, "w", encoding="utf-8") as f:
-        json.dump(history[-104:], f, indent=1)
+    history, vids = snapshot(subs, total_views, uploads, _load(HISTORY, []), _load(VIDEOS, {}), today)
+    _save(HISTORY, history)
+    _save(VIDEOS, vids)
+    print(f"snapshot saved: {subs} subscribers, {total_views} views, {len(uploads)} videos, {n} matched")
+    if not want_report:
+        return 0
+    msg = report(subs, total_views, uploads, items, history, today, vids)
     print(msg)
-    print(f"matched {n} logged videos with YouTube numbers")
     topic = os.environ.get("NTFY_TOPIC")
     if topic and topic != "none":  # 'none' = quiet test run
         requests.post(f"https://ntfy.sh/{topic}", data=msg.encode("utf-8"), timeout=T,
@@ -118,7 +232,7 @@ def main():
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
-    except Exception as e:  # noqa: BLE001  (a report must never break anything)
-        print("weekly report skipped:", str(e)[:200])
+        sys.exit(main(sys.argv[1:]))
+    except Exception as e:  # noqa: BLE001  (stats must never break anything)
+        print("stats skipped:", str(e)[:200])
         sys.exit(0)

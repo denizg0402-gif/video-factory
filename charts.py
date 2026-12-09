@@ -351,7 +351,7 @@ def draw_donut(img, d, ch, area, t, dur, w, vertical, events):
     pts = sorted(ch["points"], key=lambda p: -p[1])
     tot = sum(v for _, v in pts)
     cx = (x0 + x1) / 2 if vertical else x0 + (x1 - x0) * 0.36
-    cy = (y0 + y1) / 2 - (h_off := (y1 - y0) * (0.12 if vertical else 0.0))
+    cy = (y0 + y1) / 2 - (y1 - y0) * (0.12 if vertical else 0.0)
     r = min((x1 - x0) * (0.42 if vertical else 0.3), (y1 - y0) * (0.36 if vertical else 0.48))
     sweep = ease_out(t / (0.55 * dur)) * 360
     a = -90.0

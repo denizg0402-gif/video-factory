@@ -672,10 +672,8 @@ def chapter_card(out, w, h, number, title, sec=1.7, seed=0):
     moment that resets the viewer's attention."""
     import fx
     from PIL import ImageFont
-    rnd = random.Random(seed)
     col = CARD_COLORS[number % len(CARD_COLORS)]
     frames = max(2, int(round(sec * FPS)))
-    big = ImageFont.truetype(fx.big_font_path(), int(h * 0.30))
     small = ImageFont.truetype(fx.big_font_path(), int(h * 0.055))
     words = title.upper().split()
     lines, cur = [], ""

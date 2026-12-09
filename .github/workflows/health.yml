@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests cryptography
-      - name: Weekly report + learning (Mondays)
+      - name: Channel stats (daily snapshot, report on Mondays) + learning
         continue-on-error: true
         timeout-minutes: 4
         env:
@@ -35,14 +35,16 @@ jobs:
           NTFY_TOPIC: ${{ inputs.quiet && 'none' || secrets.NTFY_TOPIC }}
         run: |
           if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python stats.py report
+          else
             python stats.py
-            git config user.name "video-factory"
-            git config user.email "bot@users.noreply.github.com"
-            for f in produced.json stats.json; do if [ -f "$f" ]; then git add "$f"; fi; done
-            if ! git diff --cached --quiet; then
-              git commit -m "weekly stats"
-              git pull --rebase -X theirs && git push
-            fi
+          fi
+          git config user.name "video-factory"
+          git config user.email "bot@users.noreply.github.com"
+          for f in produced.json stats.json video_stats.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if ! git diff --cached --quiet; then
+            git commit -m "channel stats"
+            git pull --rebase -X theirs && git push
           fi
       - run: python health.py
         env:
