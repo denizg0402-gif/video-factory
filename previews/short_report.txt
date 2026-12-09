@@ -1,69 +1,122 @@
-Story angle: THE FUTURE: a fast-growing company or industry and where it could go (clearly label predictions as opinions)
-Agent 'story scout': Zoom - Zoom's Pandemic Boom and the Post‑COVID Hangover (38); Uber - Uber's Surge Pricing: The Economics of Getting Stuck in a Rainstorm (38); TikTok - TikTok's Algorithmic Gold Rush and the Rise of the 15‑Second Empire (36); Roblox - Roblox's User‑Generated Economy: Kids Building Billion‑Dollar Worlds (36)
-Agent 'researcher' (Wikipedia): SUPPORTED - Zoom's Pandemic Boom and the Post‑COVID Hangover (15 facts from Wikipedia: Zoom, Wikipedia: Zoom Communications)
-Script by call_groq: Zoom: From 72% IPO Surge to 15% Workforce Cut
-Agent 'retention editor': improved 8 of 8 scenes
-Agent 'fact checker': corrected 0 scenes
-Agent 'source checker': corrected 0 scenes against the research text
-Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
-Agent 'packager': new titles and thumbnail text
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (60.1s)
-SECONDS: 551
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+Agent 'producer' skipped: All LLM providers failed
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+Shortening skipped: All LLM providers failed
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+Agent 'packager' skipped: All LLM providers failed
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+Agent 'standards editor' skipped: All LLM providers failed
+Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
+HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
+HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+call_groq failed: all Groq models hit their daily limit
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+Agent 'translator' skipped: All LLM providers failed
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (53.5s)
+SECONDS: 768
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-72% IPO Surge: Zoom’s Wild First Day
+Why Samsung Banned Its Own Phone From Airplanes
 
 DESCRIPTION:
-Zoom exploded during COVID, then trimmed 15% of staff in 2023. A cartoon narrator explains why the boom happened and why the cut was necessary.
+The Samsung Galaxy Note 7 caught fire so often that airlines had to ban it. Here is the story of the phone that exploded.
 
 #Shorts #business #brandstory
 
 TAGS:
-Zoom, Pandemic, Business, Animation
+Samsung, Note 7, Business Story, Brand Failure, Tech History
 
-OTHER TITLE OPTIONS:
-- Did Zoom’s $14.7 BILLION Bid Fail?
-- How Zoom Cut 15% Jobs to Stay Lean
-- Zoom’s Rise and Fall: From 72% Boom to Nasdaq Exit
-- Zoom’s Mysterious $14.7 BILLION Fiasco Revealed
-
-STORY ANGLE: THE FUTURE: a fast-growing company or industry and where it could go (clearly label predictions as opinions)
-FACT CHECKER AGENT CORRECTED: nothing
-AI IMAGES USED: 8 | SCENES: {'ai background': 8}
+STORY ANGLE: THE BIG MISTAKE: a famous business blunder and what it cost
+FACT CHECKER AGENT CORRECTED: The sheet states Samsung delayed shipments for additional tests; it does not state they 'ignored battery safety warnings.' This change aligns with the verified action taken on Aug 31.; The sheet specifies the 92 reports were from the CPSC notice (issued Sept 15), not just a general 'by September' claim which might imply earlier data. Also clarifies 'damaged properties' to 'property damage' to match the sheet's wording.; The sheet mentions a 'worldwide product exchange program' on Sept 2, but does NOT verify that 'replacements caught fire.' The claim about replacements catching fire is an invented detail not on the sheet. The 'official recall' language is also tricky as the sheet notes it was initially voluntary, though the CPSC later issued a notice. Safer to stick to the exchange program fact.; The original 'Airlines agreed' is vague. The sheet lists specific airlines (Qantas, Virgin, Singapore) banning it effective Oct 15. However, the FAA ban was Oct 14. The scene conflates them slightly. More importantly, 'killed' is a metaphor, but 'grounded' is accurate. The main issue is ensuring the FAA ban is clearly stated as the primary federal action. The previous edit in scene 3 removed the 'replacements' error. Scene 4 is mostly okay but 'Airlines agreed' is not a verified fact (specific airlines did, but not 'agreed' as a general statement). I will refine to be precise.; Replaces vague 'Airlines agreed' with 'Specific airlines followed suit' to align with the sheet listing Qantas, Virgin, and Singapore Airlines without inventing a general consensus.; The claim 'It cost billions' is not on the sheet. The sheet mentions 'lost sales' and 'new colors' but does not quantify the cost in billions. Removing the unverified financial figure.
+PRODUCER SCORES: -
+AI IMAGES USED: 0 | SCENES: {'drawn background': 6, 'chart': 1}
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- claims a human should still verify
-- April 18, 2019
-- 72%
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
-- April 18, 2019
+- Whether 'own the premium market' is an accurate characterization of Samsung's stated goal, though likely implied, it is not explicitly on the sheet.
+- The exact phrasing of 'cautionary tale' is subjective/judgmental, but acceptable as tone if not stated as a factual event.
+- 92 reports of batteries overheating in the U.S.
+- 26 reports of burns
+- 55 reports of property damage
+- Samsung announced on 11 October 2016 that it would permanently end production of the Note 7
+- U.S. Federal Aviation Administration banned the Note 7 from being taken aboard any airline flight
+- Samsung was hoping to recover from lost sales with new colors for the Galaxy S7 edge
+-----
+{
+ "kind": "short",
+ "title": "Why Samsung Banned Its Own Phone From Airplanes",
+ "description": "The Samsung Galaxy Note 7 caught fire so often that airlines had to ban it. Here is the story of the phone that exploded.\n\nSources checked: Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#Shorts #business #brandstory",
+ "tags": [
+  "Samsung",
+  "Note 7",
+  "Business Story",
+  "Brand Failure",
+  "Tech History"
+ ],
+ "thumbnail": null,
+ "localizations": {},
+ "video": "short.mp4"
+}
