@@ -62,6 +62,7 @@ def take(kind, used):
         if agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0):
             print("banked script skipped (story used meanwhile):", d.get("title"))
             continue
+        d["title"] = agents._dehype(d["title"])  # rules may have improved since it was banked
         print("Using a banked script:", d["title"])
         return d
     return None

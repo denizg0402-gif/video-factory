@@ -168,7 +168,15 @@ check("length editor lengthens a short chapter", agents.expand(fake_len, s, 200)
 check("length editor cannot add numbers", "$70" not in s[0]["narration"])
 check("length editor leaves long chapters alone", agents.expand(fake_len, sc(STORY), 40) == 0)
 
-# 8. number checks used by every agent
+# 8. hype phrases removed from titles, real claims kept
+check("hype tail removed after '?'", agents._dehype("Why Did Samsung Let 35 Phones Fail? The Shocking Truth")
+      == "Why Did Samsung Let 35 Phones Fail?")
+check("hype word removed", agents._dehype("The Shocking Mistake That Sank Nokia") == "The Mistake That Sank Nokia")
+check("real verbs kept", agents._dehype("Coca-Cola's $1.5 Million Secret That Shocked Pepsi")
+      == "Coca-Cola's $1.5 Million Secret That Shocked Pepsi")
+check("too short after cleaning -> unchanged", agents._dehype("Note 7: The Untold Story") == "Note 7: The Untold Story")
+
+# 9. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 

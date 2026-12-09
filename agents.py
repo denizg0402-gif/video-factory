@@ -635,6 +635,20 @@ def _calm_caps(t):
     return re.sub(r"[A-Za-z]+", fix, t)
 
 
+_HYPE_TAIL = re.compile(r"(?:\s*[:\-\u2013\u2014|,]|(?<=[?!]))\s*(?:the\s+)?(?:shocking|unbelievable|insane|crazy|untold|real|hidden|"
+                        r"surprising|incredible|wild)\s+(?:truth|story|reason|secret|twist)s?\s*[!?.]*$", re.I)
+_HYPE_WORD = re.compile(r"\b(?:shocking|unbelievable|insane|mind[- ]blowing|jaw[- ]dropping)\s+", re.I)
+
+
+def _dehype(title):
+    """'Why Samsung Recalled the Note 7: The Shocking Truth' -> 'Why Samsung Recalled the Note 7'.
+    Empty hype makes a title look like clickbait; the specific claim is what earns the click."""
+    t = _HYPE_TAIL.sub("", str(title)).strip()
+    t2 = _HYPE_WORD.sub("", t).strip()
+    t = t2[0].upper() + t2[1:] if len(t2) >= 15 else t
+    return t if len(t) >= 15 else str(title)
+
+
 def clean_package(pk, known_text):
     """Titles, description and thumbnail text may only contain numbers that are in the script or the research;
     shouting all-caps titles are calmed down. Works on a packager or outline dict in place."""
@@ -649,9 +663,10 @@ def clean_package(pk, known_text):
     if pk.get("titles") and not titles:
         pk["titles"] = []  # nothing usable: the writer's own title is kept
     if titles:
-        good = [_calm_caps(t) for t in titles if _nums_ok(t, known)]
+        good = [_dehype(_calm_caps(t)) for t in titles if _nums_ok(t, known)]
         if not good:
-            good = [_calm_caps(t) for t in titles if not re.search(r"\d", t)] or [_calm_caps(titles[0])]
+            good = ([_dehype(_calm_caps(t)) for t in titles if not re.search(r"\d", t)]
+                    or [_dehype(_calm_caps(titles[0]))])
             print("Packaging: titles with unverified numbers removed")
         # phones cut titles after ~60 characters: titles that fit come first (keeping the packager's order)
         try:
