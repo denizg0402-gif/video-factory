@@ -54,6 +54,7 @@ jobs:
           else python main.py > run.log 2>&1 || echo "RUN FAILED" >> run.log; fi
           echo "SECONDS: $(( $(date +%s) - START ))" >> run.log
           rc=0; python qc.py $KIND >> run.log 2>&1 || rc=$?; echo "QC_RC: $rc" >> run.log
+          python studio.py decide $KIND >> run.log 2>&1 || true
           tail -60 run.log
       - name: Save previews
         if: always()
@@ -70,6 +71,7 @@ jobs:
           [ -f output/thumbnail_a.jpg ] && [ "$KIND" = "long" ] && cp output/thumbnail_a.jpg previews/long_thumb.jpg || true
           { grep -E "Agent|Topic|Script by|Story angle|DONE|QUALITY|SECONDS|QC_RC|RUN FAILED|Error|error|Traceback|failed" run.log | tail -80
             echo "-----"; [ -f output/upload_info.txt ] && head -60 output/upload_info.txt
+            echo "-----"; [ -f output/studio_summary.txt ] && cat output/studio_summary.txt
             echo "-----"; [ -f output/meta.json ] && cat output/meta.json; } > previews/${KIND}_report.txt
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"

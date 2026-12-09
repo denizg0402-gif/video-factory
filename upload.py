@@ -69,7 +69,7 @@ def load_token(secret, path=TOKEN_FILE):
 
 
 def access_token(cid, secret, refresh):
-    r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
+    r = _call("POST", "https://oauth2.googleapis.com/token", timeout=30, data={
         "client_id": cid, "client_secret": secret, "refresh_token": refresh, "grant_type": "refresh_token"})
     if r.status_code == 400 and "invalid_grant" in r.text:
         raise Stop("YouTube connection expired - run the 'YouTube connect' workflow once again")
@@ -142,9 +142,25 @@ def build_body(meta, privacy, st=None):
 
 
 # ---------------------------------------------------------------- YouTube calls
+def _call(method, url, tries=4, **kw):
+    """requests call that rides out short network / server hiccups (5xx, timeouts) - not client errors."""
+    for k in range(tries):
+        try:
+            r = requests.request(method, url, **kw)
+            if r.status_code < 500 or k == tries - 1:
+                return r
+            print(f"YouTube {r.status_code}, retrying")
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if k == tries - 1:
+                raise
+            print("network hiccup, retrying:", str(e)[:80])
+        time.sleep(5 * (k + 1))
+    return r
+
+
 def upload_video(tok, path, body):
     size = os.path.getsize(path)
-    r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos",
+    r = _call("POST", "https://www.googleapis.com/upload/youtube/v3/videos",
                       params={"uploadType": "resumable", "part": "snippet,status", "notifySubscribers": "true"},
                       headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                                "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
@@ -193,8 +209,8 @@ def _upload_progress(url, size):
 
 
 def video_status(tok, vid):
-    r = requests.get(f"{API}/videos", params={"part": "status,processingDetails", "id": vid},
-                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    r = _call("GET", f"{API}/videos", params={"part": "status,processingDetails", "id": vid},
+              headers={"Authorization": f"Bearer {tok}"}, timeout=30)
     r.raise_for_status()
     items = r.json().get("items") or []
     return items[0] if items else None
@@ -248,8 +264,8 @@ def set_thumbnail(tok, vid, path):
 
 def schedule_public(tok, vid, body, when):
     st = dict(body["status"], privacyStatus="private", publishAt=when)
-    r = requests.put(f"{API}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"},
-                     json={"id": vid, "status": st}, timeout=30)
+    r = _call("PUT", f"{API}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"},
+              json={"id": vid, "status": st}, timeout=30)
     r.raise_for_status()
 
 
@@ -258,7 +274,7 @@ def set_localizations(tok, vid, loc):
     loc = {k: v for k, v in (loc or {}).items() if isinstance(v, dict) and v.get("title")}
     if not loc:
         return 0
-    r = requests.put(f"{API}/videos", params={"part": "localizations"}, headers={"Authorization": f"Bearer {tok}"},
+    r = _call("PUT", f"{API}/videos", params={"part": "localizations"}, headers={"Authorization": f"Bearer {tok}"},
                      json={"id": vid, "localizations": loc}, timeout=30)
     r.raise_for_status()
     return len(loc)
@@ -270,7 +286,7 @@ def add_to_playlist(tok, vid, kind):
     if not name:
         return None
     h = {"Authorization": f"Bearer {tok}"}
-    r = requests.get(f"{API}/playlists", params={"part": "snippet", "mine": "true", "maxResults": 50}, headers=h,
+    r = _call("GET", f"{API}/playlists", params={"part": "snippet", "mine": "true", "maxResults": 50}, headers=h,
                      timeout=30)
     r.raise_for_status()
     pid = next((p["id"] for p in r.json().get("items", []) if p["snippet"]["title"] == name), None)
@@ -280,13 +296,13 @@ def add_to_playlist(tok, vid, kind):
             "status": {"privacyStatus": "public"}})
         r.raise_for_status()
         pid = r.json()["id"]
-    requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=h, timeout=30, json={
+    _call("POST", f"{API}/playlistItems", params={"part": "snippet"}, headers=h, timeout=30, json={
         "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).raise_for_status()
     return pid
 
 
 def delete_video(tok, vid):
-    requests.delete(f"{API}/videos", params={"id": vid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    _call("DELETE", f"{API}/videos", params={"id": vid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
 
 
 # ---------------------------------------------------------------- main

@@ -35,6 +35,12 @@ class FakeYouTube:
         self.mode, self.calls, self.deleted, self.put_fails, self.sched_fails = mode, [], [], 0, 0
         self.privacy, self.loc = "unlisted", None
 
+    def request(self, method, url, **kw):
+        if self.mode == "flaky" and method == "GET" and not getattr(self, "flaked", False):
+            self.flaked = True
+            raise upload.requests.ConnectionError("network hiccup")
+        return getattr(self, method.lower())(url, **kw)
+
     def post(self, url, **kw):
         self.calls.append(("POST", url))
         if "oauth2.googleapis.com/token" in url:
@@ -119,7 +125,7 @@ def run(mode, state=None, kind="short", loc=None, hold=None):
     upload.save_token("1//refresh", "SECRET")
     upload.save_state(state or {})
     fake = FakeYouTube(mode)
-    for name in ("post", "put", "get", "delete"):
+    for name in ("post", "put", "get", "delete", "request"):
         setattr(upload.requests, name, getattr(fake, name))
     upload.time.sleep = lambda s: None
     os.environ.update(YT_CLIENT_ID="CID", YT_CLIENT_SECRET="SECRET", GITHUB_OUTPUT=os.path.join(tmp, "gh_out"))
@@ -178,6 +184,8 @@ if __name__ == "__main__":
     f, st, msg, out = run("schedfail")
     check("do NOT upload it again" in msg and st.get("last_upload_date") == today, "late failure: no duplicate")
 
+    f, st, msg, out = run("flaky")
+    check("youtube=https://youtu.be/VID123" in out and "goes public" in out, "network hiccup while checking: retried")
     f, st, msg, out = run("netdrop")
     check(getattr(f, "resumed_from", "") .startswith("bytes 5-"), "after a drop the upload continues from byte 5")
     f, st, msg, out = run("lostanswer")
