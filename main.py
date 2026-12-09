@@ -764,7 +764,8 @@ def write_short(used, S):
             best = 0
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
-    data["tags"] = [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])][:12]
+    data["tags"] = agents.smart_tags(data.get("brand"), data.get("topic"), data.get("angle"),
+                                     [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])])
     data["localizations"] = agents.translate_meta(ask_light, data["title"][:95], data.get("description", ""))
     S.log("publishing", "Çevirmen", "ok" if data["localizations"] else "warn",
           f"{len(data['localizations'])} languages")

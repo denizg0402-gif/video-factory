@@ -947,6 +947,46 @@ def expand(ask, scenes, target_words, sheet=""):
     return n
 
 
+ANGLE_TAGS = {"THE COLLAPSE": ["business failure", "how a company failed"], "THE COMEBACK": ["comeback story",
+                                                                                         "business turnaround"],
+              "THE RIVALRY": ["business rivalry", "brand war"], "THE BIG MISTAKE": ["business mistakes",
+                                                                                   "worst business decisions"],
+              "THE GAMBLE": ["risky business decisions", "big bet"], "THE RISE": ["success story", "startup story"],
+              "THE NUMBERS": ["business facts", "surprising numbers"],
+              "THE HIDDEN MACHINE": ["how it works", "business model explained"],
+              "WENT HILARIOUSLY WRONG": ["marketing fails", "business fails"],
+              "THE ABSURD DETAIL": ["weird business facts", "business trivia"]}
+_STOP = {"the", "a", "an", "of", "and", "how", "why", "what", "that", "this", "to", "in", "on", "for", "with", "its",
+         "was", "is", "it", "from", "by", "at", "who", "when", "into", "almost", "nearly"}
+
+
+def smart_tags(brand, topic, angle, given=(), limit=15):
+    """Tags people really search for: the brand, brand + history/story, the story's key words, the angle's
+    search phrases and the writer's own tags, without duplicates (YouTube uses tags mostly for misspellings
+    and context, so precise beats many)."""
+    brand = " ".join(str(brand or "").split())
+    out = []
+
+    def add(t):
+        t = " ".join(str(t).replace("#", "").replace(",", " ").split()).strip(" .-")
+        if 2 <= len(t) <= 40 and t.lower() not in (x.lower() for x in out):
+            out.append(t)
+    if brand:
+        for t in (brand, f"{brand} history", f"{brand} story", f"{brand} documentary"):
+            add(t)
+    words = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9'&.-]+", str(topic or "")) if w.lower() not in _STOP]
+    if len(words) >= 2:
+        add(" ".join(words[:4]))
+    for t in list(given or [])[:8]:
+        add(t)
+    key = str(angle or "").split(":")[0].strip().upper()
+    for t in ANGLE_TAGS.get(key, []):
+        add(t)
+    for t in ("business stories", "animated business story", "Boardroom Tales"):
+        add(t)
+    return out[:limit]
+
+
 LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German", "hi": "Hindi",
          "id": "Indonesian", "tr": "Turkish"}
 

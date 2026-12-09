@@ -176,7 +176,16 @@ check("real verbs kept", agents._dehype("Coca-Cola's $1.5 Million Secret That Sh
       == "Coca-Cola's $1.5 Million Secret That Shocked Pepsi")
 check("too short after cleaning -> unchanged", agents._dehype("Note 7: The Untold Story") == "Note 7: The Untold Story")
 
-# 9. number checks used by every agent
+# 9. tags people search for
+tg = agents.smart_tags("Nokia", "How Nokia Lost the Smartphone War", "THE COLLAPSE: how a giant fell",
+                       ["nokia", "phones", "#smartphones", "a" * 60])
+check("brand tags first", tg[:3] == ["Nokia", "Nokia history", "Nokia story"])
+check("no duplicates / junk", "nokia" not in tg and not any(len(x) > 40 for x in tg) and "smartphones" in tg)
+import learn  # noqa: E402
+check("every story angle has search tags", all(a.split(":")[0] in agents.ANGLE_TAGS for a in learn.ANGLES))
+check("angle + channel tags", "business failure" in tg and "Boardroom Tales" in tg and len(tg) <= 15)
+
+# 10. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 

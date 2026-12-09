@@ -753,7 +753,8 @@ def main():
 
     thumbnails(o, WORK / "video.mp4", thumb_imgs)
 
-    tags = [t.strip().lstrip("#") for t in o.get("tags", [])][:15]
+    tags = agents.smart_tags(o.get("brand"), o.get("topic"), o.get("angle"),
+                             [t.strip().lstrip("#") for t in o.get("tags", [])])
     chapter_lines = "\n".join(f"{mmss(t)} {title}" for t, title in ch_marks)
     seen, checks = set(), []
     for v in verify:
