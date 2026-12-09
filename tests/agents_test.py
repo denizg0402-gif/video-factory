@@ -130,15 +130,16 @@ check("producer overall score", scores.get("overall") == 6.3)
 def fake_tr(prompt, check_fn):
     d = {"es": {"title": "Disney y su apuesta de $3.5B", "description": "Un parque de $3.5B."},
          "pt": {"title": "A aposta de $9B da Disney", "description": "x"},
-         "fr": {"title": "x"}, "de": "kaputt",
-         "tr": {"title": "Disney'in $3.5B'lık park kumarı", "description": "Park $3.5B tuttu, $7B kazandı."}}
+         "fr": {"title": "x"},
+         "de": {"title": "Disneys $3.5B Park-Wette", "description": "Der Park kostete $3.5B und brachte $7B."}}
     assert check_fn(d) is False or True
     return d
 
 
 loc = agents.translate_meta(fake_tr, "Disney's $3.5B Park Bet", "Hong Kong Disneyland cost $3.5B.")
-check("translator keeps good titles", set(loc) == {"es", "tr"})
-check("translator drops a description with a new number", loc["tr"]["description"] == "")
+check("translator keeps good titles", set(loc) == {"es", "de"})
+check("translator drops a description with a new number", loc["de"]["description"] == "")
+check("no low-paying audience languages", not {"hi", "tr", "id"} & set(agents.LANGS))
 check("translator fails safe", agents.translate_meta(fake_broken, "T title", "D") == {})
 
 # 6. comedy writer: jokes in, new numbers out, chunks, fails safe

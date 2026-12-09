@@ -7,14 +7,14 @@ Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
 
 - 07:43'te video üretilir (bir gün uzun video, ertesi gün Shorts). Olmazsa 10:37 ve 13:07'de tekrar denenir.
 - Video kalite kontrolünden geçer, sorun varsa baştan üretilir.
-- YouTube denetimi onaylandıysa video kendiliğinden yüklenir ve 18:00'de yayına girer.
+- YouTube denetimi onaylandıysa video kendiliğinden yüklenir ve 20:00'de yayına girer (Amerika'da öğle saati).
 - Onaylanmadıysa zip dosyası gelir, videoyu elle yüklersin.
 
 ## Bildirimler ne demek
 
 | Bildirim | Anlamı | Ne yapmalısın |
 | --- | --- | --- |
-| "... uploaded to YouTube - goes public 18:00" | Video yüklendi | Hiçbir şey |
+| "... uploaded to YouTube - goes public 20:00" | Video yüklendi | Hiçbir şey |
 | "... is ready - upload it by hand" | YouTube henüz otomatik yüklemeye izin vermiyor | Bildirime dokun, zip'i indir, videoyu YouTube'a yükle |
 | "... FAILED" | O deneme başarısız oldu | Bekle, günün ilerleyen saatlerinde otomatik tekrar denenir |
 | "Boardroom Tales: bakim gerekiyor" | Bir anahtar bozuldu ya da video çıkmadı | Bildirimdeki Türkçe talimatı uygula |

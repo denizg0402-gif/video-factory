@@ -36,7 +36,7 @@ earlier backgrounds are reused, then backgrounds drawn in code.
 Optional: put royalty-free `.mp3` files in a `music/` folder to replace the generated music.
 
 ## Automatic YouTube upload (off)
-`upload.py` uploads the video with title, description, tags, thumbnail and a scheduled time (18:00 Turkey).
+`upload.py` uploads the video with title, description, tags, thumbnail and a scheduled time (17:00 UTC = noon in New York).
 It only runs when the secrets `YT_AUTO_UPLOAD=on`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`
 exist. YouTube locks API uploads as private unless the Google Cloud project passed the YouTube API audit,
 so turn it on only after the audit is approved.

@@ -179,6 +179,8 @@ SCOUT_RULES = (
     "below. Great picks: a brand almost everyone knows, a surprising true twist, a clear villain or mistake, a "
     "dramatic number, a funny real detail, and facts that are well documented. Avoid anything in the used list "
     "(same story) and avoid the same brands as the most recent entries.\n"
+    "The audience is in the US, UK, Canada and Australia: prefer brands and stories they know and care about "
+    "(American and European companies, global brands).\n"
     "Each topic must be ONE specific moment, decision, bet or mistake that a viewer can picture - not a whole "
     "company history. Bad: 'The Rise of LEGO: From Carpentry to Empire', 'The History of Zoom'. Good: 'The Toy "
     "Company That Almost Died From Too Many Ideas', 'Why Blockbuster Laughed Netflix Out of the Room', 'The Typo "
@@ -991,8 +993,9 @@ def smart_tags(brand, topic, angle, given=(), limit=15):
     return out[:limit]
 
 
-LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German", "hi": "Hindi",
-         "id": "Indonesian", "tr": "Turkish"}
+# languages whose viewers also watch English videos and are worth more to advertisers. No Hindi, Indonesian or
+# Turkish titles on purpose: they would pull the channel towards low-paying audiences.
+LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German"}
 
 
 def translate_meta(ask, title, description):
@@ -1007,7 +1010,7 @@ def translate_meta(ask, title, description):
               "Titles at most 90 characters.\nTITLE: " + title + "\nDESCRIPTION: " + description[:900] +
               "\nReturn ONLY JSON: {\"es\": {\"title\": \"...\", \"description\": \"...\"}, ...}")
     try:
-        data = ask(prompt, lambda d: sum(1 for k in LANGS if isinstance(d.get(k), dict)) >= 4)
+        data = ask(prompt, lambda d: sum(1 for k in LANGS if isinstance(d.get(k), dict)) >= 3)
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Agent 'translator' skipped:", str(e)[:100])
         return {}

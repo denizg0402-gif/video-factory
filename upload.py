@@ -25,7 +25,8 @@ import time
 import requests
 
 API = "https://www.googleapis.com/youtube/v3"
-PUBLISH_HOUR_UTC = int(os.environ.get("YT_PUBLISH_HOUR_UTC", "15"))  # 15:00 UTC = 18:00 Turkey time
+# 17:00 UTC = noon in New York, 9:00 in California (20:00 Turkey): the English-speaking audience is awake
+PUBLISH_HOUR_UTC = int(os.environ.get("YT_PUBLISH_HOUR_UTC", "17"))
 STATE = "yt_state.json"
 TOKEN_FILE = "yt_token.enc"
 RETRY_LOCKED_DAYS = 7

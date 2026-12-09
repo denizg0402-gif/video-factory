@@ -165,7 +165,7 @@ jobs:
           MSG="$TITLE"
           if [ -n "$YT" ]; then MSG="$MSG | YouTube: $YT ($YTMSG)"; elif [ -n "$YTMSG" ]; then MSG="$MSG | YouTube: $YTMSG"; fi
           HEAD="Long video is ready - upload it by hand (tap to download)"; CLICK="$ZIP"
-          if [ -n "$YT" ]; then HEAD="Long video uploaded to YouTube - goes public 18:00"; CLICK="$YT"; fi
+          if [ -n "$YT" ]; then HEAD="Long video uploaded to YouTube - goes public 20:00"; CLICK="$YT"; fi
           case "$YTMSG" in "ON HOLD"*) HEAD="Video ON HOLD - unlisted on YouTube, watch it and set Public";; esac
           if [ -f output/studio_summary.txt ]; then MSG="$MSG
           $(head -c 1200 output/studio_summary.txt)"; fi
