@@ -13,6 +13,10 @@
   günlük sağlık kontrolü, 100'den fazla otomatik test.
 - **Analiz**: günlük istatistik, pazartesi raporu, hangi hikaye türünün izlendiğini öğrenme.
 
+- **9 Aralık akşamı eklenenler**: kanca doktoru (ilk cümle), gündem takibi (Wikipedia), koddan üretilen
+  pizzicato müzik + büyük sayılarda vurgu sesi, espri sonrası duraksama (deadpan), Shorts'ta kusursuz döngü,
+  marka renklerinde karakterler, ses servisi çökse bile tek sesli video, yükleme sırasında kopmalara dayanıklılık.
+
 ## Aşama A — yayından önce (10-16 Aralık)
 - [ ] Uzun video + Short gerçek deneme üretimi, tüm yeni ajanlarla (kota yenilenince)
 - [ ] Bir uzun videonun harcadığı yapay zeka kotasını ölç, gerekirse işleri modellere yay
