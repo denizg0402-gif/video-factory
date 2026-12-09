@@ -141,7 +141,20 @@ check("translator keeps good titles", set(loc) == {"es", "tr"})
 check("translator drops a description with a new number", loc["tr"]["description"] == "")
 check("translator fails safe", agents.translate_meta(fake_broken, "T title", "D") == {})
 
-# 6. number checks used by every agent
+# 6. comedy writer: jokes in, new numbers out, chunks, fails safe
+def fake_comedy(prompt, check_fn):
+    d = {"fixes": [{"i": 1, "narration": "Walt's wife thought Mortimer sounded pompous. Walt, for once, listened."},
+                   {"i": 2, "narration": "She was right: Steamboat Willie made $50 million by Tuesday."}]}
+    assert check_fn(d)
+    return d
+
+
+s = sc(STORY)
+check("comedy writer adds a joke", agents.punch_up(fake_comedy, s) == 1 and "for once" in s[1]["narration"])
+check("comedy writer cannot add numbers", "$50" not in s[2]["narration"])
+check("comedy writer fails safe", agents.punch_up(fake_broken, sc(STORY)) == 0)
+
+# 7. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 

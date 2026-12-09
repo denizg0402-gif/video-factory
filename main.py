@@ -680,6 +680,7 @@ def main():
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
     agents.validate_charts(data["scenes"], data.get("pick"))
     agents.story_shape(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short", max_ratio=1.3)
+    agents.punch_up(ask, data["scenes"], agents.fact_sheet(data.get("pick")), jokes=2, max_ratio=1.3)
     scores, better_title = agents.producer_review(ask, data["scenes"], data["title"], data.get("hook_text", ""),
                                                   "YouTube Short (45 seconds)", agents.fact_sheet(data.get("pick")),
                                                   max_fix=3, max_ratio=1.4)

@@ -865,6 +865,46 @@ def story_shape(ask, scenes, sheet="", kind="Short", max_ratio=1.3):
     return n
 
 
+COMEDY_RULES = (
+    "You are the COMEDY WRITER of 'Boardroom Tales' - true business stories as cartoons, narrated deadpan, in "
+    "the style of the top animated story channels. The humor is DRY and OBSERVATIONAL, built on the real facts: "
+    "understatement, irony, a deadpan aside after a big moment, a callback to an earlier detail, the gap between "
+    "what people said and what happened. Examples of the style (do not reuse them):\n"
+    "- 'The board loved the plan. Mostly because nobody had read it.'\n"
+    "- 'Sales grew 400 percent. From one customer to five.'\n"
+    "- 'It was a bold strategy. It was also, technically, illegal.'\n"
+    "- 'He called it a minor setback. The company did not survive the minor setback.'\n"
+    "No puns, no slapstick, no 'imagine if', no jokes about real people's looks, no mean jokes about victims. "
+    "A joke must never change or add a fact or a number.\n"
+)
+
+
+def punch_up(ask, scenes, sheet="", jokes=2, max_ratio=1.3, chunk=16):
+    """Comedy writer: adds a deadpan, fact-based joke to the flattest scenes (few per chunk of scenes).
+    Returns the number of scenes changed."""
+    total = 0
+    for start in range(0, len(scenes), chunk):
+        part = scenes[start:start + chunk]
+        if len(part) < 3:
+            continue
+        known = _numbers(" ".join(s["narration"] for s in part) + " " + sheet)
+        prompt = (COMEDY_RULES + f"Pick the {jokes} flattest scenes below (never the first scene of a Short's hook "
+                  "if it already works) and rewrite each so it ends with or contains ONE such joke, about the same "
+                  "length (a few words longer at most). Leave every other scene alone.\n" + sheet[:3000] +
+                  "\nScenes (JSON):\n" + json.dumps(_scenes_payload(part), ensure_ascii=False) +
+                  "\nReturn ONLY JSON: {\"fixes\": [{\"i\": 3, \"narration\": \"...\"}]}")
+        try:
+            data = ask(prompt, lambda d: isinstance(d.get("fixes"), list))
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            print("Agent 'comedy writer' skipped:", str(e)[:100])
+            return total
+        fixes = [f for f in data["fixes"][:jokes] if isinstance(f, dict)
+                 and _nums_ok(str(f.get("narration", "")), known)]
+        total += _apply(part, fixes, 0.8, max_ratio)
+    print(f"Agent 'comedy writer': added jokes to {total} scenes")
+    return total
+
+
 LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German", "hi": "Hindi",
          "id": "Indonesian", "tr": "Turkish"}
 

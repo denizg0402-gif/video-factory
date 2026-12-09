@@ -576,6 +576,7 @@ def main():
     for scenes in chapters:  # the story editor only steps in when a chapter reads like a dated list
         agents.story_shape(ask, scenes, agents.fact_sheet(o.get("_pick")), "documentary chapter", max_ratio=1.3)
     flat = [sc for scenes in chapters for sc in scenes]
+    agents.punch_up(ask, flat, agents.fact_sheet(o.get("_pick")), jokes=3, max_ratio=1.3, chunk=16)
     half = len(flat) // 2
     for part_scenes in (flat[:half], flat[half:]):  # two halves keep each request small
         agents.edit_for_retention(ask, part_scenes, context)

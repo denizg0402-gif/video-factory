@@ -56,6 +56,14 @@ async def fake_synth(text, voice, path):
 
 
 def fake_ask(prompt, check):
+    if "COMEDY WRITER" in prompt or "STORY EDITOR" in prompt:
+        scenes = json.loads(prompt[prompt.index("Scenes (JSON):") + 14:].split("\nReturn ONLY JSON")[0])
+        if "COMEDY WRITER" in prompt:
+            d = {"fixes": [{"i": 1, "narration": scenes[1]["narration"] + " Nobody had read the plan."}]}
+        else:
+            d = {"scenes": scenes}
+        assert check(d), "fake data rejected"
+        return d
     if "RETENTION EDITOR" in prompt or "FACT CHECKER" in prompt:
         scenes = json.loads(prompt[prompt.index("Scenes (JSON):") + 14:].split("\nReturn ONLY JSON")[0])
         if "FACT CHECKER" in prompt:
