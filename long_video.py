@@ -24,7 +24,7 @@ import agents
 import learn
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
-                  add_beat, ask, ask_light, ass_time, clean_scene, make_cast, norm_text, pick_background, run,
+                  add_beat, ask, ask_light, ass_time, clean_scene, make_cast, norm_text, pick_background, real_claim, run,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720
@@ -588,7 +588,7 @@ def main():
     S.log("content", "Hikaye avcısı + araştırmacı", "ok" if pick else "warn",
           (pick or {}).get("topic", "no verified story, free writing"), topic=o["topic"], angle=angle)
 
-    chapters, verify = [], list(o.get("verify", []))
+    chapters, verify = [], [v for v in o.get("verify", []) if real_claim(v)]
     for i in range(len(o["chapters"])):
         cd = ask(chapter_prompt(o, i, titles), ok_chapter)
         chapters.append(cd["scenes"])
@@ -636,6 +636,8 @@ def main():
     o["producer"] = scores
     S.log("quality", "Yapımcı", "ok" if scores else "skip", str(scores or "no score"),
           producer_overall=(scores or {}).get("overall"))
+    hook = agents.hook_doctor(ask, flat, agents.fact_sheet(o.get("_pick")), "documentary (the cold open)")
+    S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))

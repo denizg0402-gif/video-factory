@@ -186,7 +186,30 @@ import learn  # noqa: E402
 check("every story angle has search tags", all(a.split(":")[0] in agents.ANGLE_TAGS for a in learn.ANGLES))
 check("angle + channel tags", "business failure" in tg and "Boardroom Tales" in tg and len(tg) <= 15)
 
-# 10. number checks used by every agent
+# 10. hook doctor: replaces a slow opening, keeps a good one, never adds numbers
+def fake_hook(prompt, check_fn):
+    d = {"current_score": 4, "options": [{"text": "In 1928 a mouse was born.", "score": 9},
+                                         {"text": "Mickey almost earned $9 million in a week.", "score": 9.5},
+                                         {"text": "Walt's wife saved Mickey Mouse from a terrible name.", "score": 8}]}
+    assert check_fn(d)
+    return d
+
+
+s = sc(["In 1928, Walt Disney sat down with a new character idea and a pen."] + STORY[1:])
+new = agents.hook_doctor(fake_hook, s)
+check("hook doctor replaces a slow opening", new.startswith("Walt's wife saved") and s[0]["narration"].startswith(new))
+check("hook doctor refuses date openings and new numbers", "$9" not in s[0]["narration"] and "In 1928 a mouse" not in s[0]["narration"])
+
+
+def fake_hook_meh(prompt, check_fn):
+    return {"current_score": 8, "options": [{"text": "A secret name nearly ruined Mickey.", "score": 8.5}]}
+
+
+s = sc(STORY)
+check("hook doctor keeps a good opening", agents.hook_doctor(fake_hook_meh, s) == "" and s[0]["narration"] == STORY[0])
+check("hook doctor fails safe", agents.hook_doctor(fake_broken, sc(STORY)) == "")
+
+# 11. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 

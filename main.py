@@ -303,6 +303,12 @@ def ask(prompt, check):
     raise SystemExit("All LLM providers failed")
 
 
+def real_claim(x):
+    """Drops template echoes like '...' or 'claims a human should still verify' from the writer's lists."""
+    x = str(x or "").strip()
+    return len(x) >= 6 and "..." not in x and "should still verify" not in x.lower()
+
+
 def ask_light(prompt, check):
     """ask() for simple jobs: a smaller model first (see GROQ_LIGHT), the big ones as backup."""
     _MODELS["tier"] = "light"
@@ -401,7 +407,7 @@ def generate_script(used):
                 scenes = [x for x in data.get("scenes", []) if clean_scene(x)]
                 data["scenes"] = scenes
                 v = data.get("verify", [])
-                data["verify"] = [norm_text(x) for x in v if x] if isinstance(v, list) else []
+                data["verify"] = [norm_text(x) for x in v if real_claim(x)] if isinstance(v, list) else []
                 if len(scenes) >= 5 and data["title"]:
                     if attempt < 2 and not pick and agents.is_repeat(data.get("topic"), "", used, brand_window=0):
                         print("Script repeats an earlier story, writing another one")
@@ -753,6 +759,8 @@ def write_short(used, S):
     if better_title:
         data["title"] = better_title
     agents.shorten(ask, data["scenes"], 125)  # ~45-50 seconds at Shorts speed
+    hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short")
+    S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),

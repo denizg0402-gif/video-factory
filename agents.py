@@ -974,7 +974,9 @@ def smart_tags(brand, topic, angle, given=(), limit=15):
     out = []
 
     def add(t):
-        t = " ".join(str(t).replace("#", "").replace(",", " ").split()).strip(" .-")
+        t = str(t).replace("#", "").replace(",", " ")
+        t = re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=\d)(?=[A-Za-z])", " ", t)  # 'SecretFormula' -> 'Secret Formula'
+        t = " ".join(t.split()).strip(" .-")
         if 2 <= len(t) <= 40 and t.lower() not in (x.lower() for x in out):
             out.append(t)
     if brand:
@@ -995,6 +997,81 @@ def smart_tags(brand, topic, angle, given=(), limit=15):
 
 # languages whose viewers also watch English videos and are worth more to advertisers. No Hindi, Indonesian or
 # Turkish titles on purpose: they would pull the channel towards low-paying audiences.
+_BAD_OPENING = re.compile(r"^\W*(?:in (?:the (?:early |late |mid-)?)?\d{4}s?\b|back in \d{4}|welcome|today\b|"
+                          r"have you ever|ever wondered|let'?s\b|in this video|once upon|hey\b|hi\b|so,|"
+                          r"imagine a world|picture this|did you know)", re.I)
+
+
+def _first_sentence(text):
+    m = re.match(r"(.+?[.!?])(\s|$)", str(text).strip())
+    return m.group(1) if m else str(text).strip()
+
+
+def weak_opening(text):
+    """Reasons why a first sentence loses viewers in the first seconds (empty list = fine)."""
+    s = _first_sentence(text)
+    reasons = []
+    if _BAD_OPENING.match(s):
+        reasons.append("slow start (a date, a greeting or 'did you know')")
+    if len(s.split()) > 24:
+        reasons.append(f"first sentence too long ({len(s.split())} words)")
+    if not re.search(r"\d|\$|never|only|almost|nearly|biggest|worst|first|lost|banned|secret|billion|million", s,
+                     re.I):
+        reasons.append("no concrete stakes (a number, a loss, a secret, a 'never')")
+    return reasons
+
+
+def hook_doctor(ask, scenes, sheet="", kind="video"):
+    """Hook doctor: the first sentence decides if people stay. Writes several openings, keeps the best one
+    if it is clearly better than the current one. Returns the new first sentence or ''."""
+    if not scenes:
+        return ""
+    first = scenes[0]["narration"]
+    s0 = _first_sentence(first)
+    reasons = weak_opening(first)
+    known = _numbers(" ".join(s["narration"] for s in scenes) + " " + sheet)
+    prompt = ("You are the HOOK DOCTOR of 'Boardroom Tales' (true business stories as cartoons, dry humor). The "
+              f"first sentence of this {kind} decides whether viewers stay. Current first sentence: \"{s0}\"\n"
+              + (f"Problems: {'; '.join(reasons)}.\n" if reasons else "") +
+              "Write 4 alternative first sentences, each max 18 words, each using a different formula: (1) the "
+              "most dramatic moment, dropped in the middle of the action; (2) a contradiction or irony; (3) the "
+              "stakes as a hard number; (4) a question the video answers. Only facts from the script or the fact "
+              "sheet; no greetings, no 'did you know', never open with a date. Then score the current sentence and "
+              "each alternative 1-10 for 'would a scrolling viewer stop?'.\n" + sheet[:3000] +
+              "\nScript start: " + " ".join(s["narration"] for s in scenes[:3])[:1200] +
+              "\nReturn ONLY JSON: {\"current_score\": 6, \"options\": [{\"text\": \"...\", \"score\": 8}]}")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("options"), list) and len(d["options"]) > 0)
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'hook doctor' skipped:", str(e)[:100])
+        return ""
+    try:
+        cur = float(data.get("current_score") or 0)
+    except (TypeError, ValueError):
+        cur = 0.0
+    best, best_score = "", -1.0
+    for o in data["options"]:
+        if not isinstance(o, dict):
+            continue
+        t = " ".join(str(o.get("text", "")).split()).strip('"')
+        try:
+            sc = float(o.get("score") or 0)
+        except (TypeError, ValueError):
+            continue
+        if not t or len(t.split()) > 22 or _BAD_OPENING.match(t) or not _nums_ok(t, known):
+            continue
+        if t[-1] not in ".!?":
+            t += "."
+        if sc > best_score:
+            best, best_score = t, sc
+    if best and (reasons or best_score >= cur + 1.5):
+        scenes[0]["narration"] = (best + " " + first[len(s0):].strip()).strip()
+        print(f"Agent 'hook doctor': new opening ({cur:.0f} -> {best_score:.0f}): {best}")
+        return best
+    print(f"Agent 'hook doctor': kept the opening ({cur:.0f}/10)")
+    return ""
+
+
 LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German"}
 
 
