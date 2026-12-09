@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 22:47:54",
+ "time": "2026-12-09 05:18:28",
  "steps": {
   "gemini_models": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "wiki_text": {
    "ok": true,
-   "sec": 0.7,
+   "sec": 0.9,
    "out": [
     9792,
     [
@@ -32,295 +32,647 @@
       "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
      },
      {
-      "title": "Wikipedia: Bionicle",
-      "uri": "https://en.wikipedia.org/wiki/Bionicle"
-     },
-     {
-      "title": "Wikipedia: The Toys That Made Us",
-      "uri": "https://en.wikipedia.org/wiki/The_Toys_That_Made_Us"
+      "title": "Wikipedia: Lego Universe",
+      "uri": "https://en.wikipedia.org/wiki/Lego_Universe"
      }
     ]
    ]
   },
   "choose_story_short": {
    "ok": true,
-   "sec": 4.9,
+   "sec": 4.3,
    "out": {
-    "topic": "The Rise of Crocs: From Boat Shoes to Billion-Dollar Footwear",
-    "brand": "Crocs",
-    "hook": "What started as a quirky foam clog for boaters turned into a global fashion phenomenon worth $2 billion.",
+    "topic": "The Rise of LEGO: From Danish Carpentry to Global Toy Empire",
+    "brand": "LEGO",
+    "hook": "A bankrupt Danish wood‑shop in 1932 reinvented itself with plastic bricks and now hides $2 billion in gold reserves!",
     "facts": [
-     "In 2021, Crocs, Inc. acquired the Italian footwear brand HEYDUDE for $2.5 billion.",
-     "In 2025, Crocs revenue stood at $3.3 billion, an increase of 1.5% from the previous year.",
-     "Crocs had sold 300 million pairs of shoes by year 2017.",
-     "In August 2018, Crocs announced it was closing its last company‑operated manufacturing plants in Mexico and Italy.",
-     "In June 2020, Crocs moved the headquarters from Niwot, Colorado, to Broomfield.",
-     "In 2020, the company launched \"A Free Pair for Healthcare\" offering healthcare workers a free pair of their shoes and sent 100,000 pairs of shoes to hospitals.",
-     "Between 2020 and 2022, Crocs experienced a surge in sales, with sales having a two‑digit rise annually during this period.",
-     "In December 2025, Crocs filed a lawsuit against US Customs and Border Protection, the Department of the Treasury, the Department of Homeland Security, and the Office of the US Trade Representative, seeking $54 million in refunds for tariffs imposed by the second Trump administration.",
-     "In October 2006, Crocs, Inc. purchased Jibbitz for $10 million, or $20 million if Jibbitz met earnings goals.",
-     "In January 2007, Crocs acquired assets of Ocean Minded for $1.75 million in cash, plus potentially $3.75 million based on performance.",
-     "In July 2007 Crocs agreed to buy Bite Footwear for $1.75 million, or up to double that based on earnings results.",
-     "In April 2008, Crocs acquired Tidal Trade, Inc. for $4.6 million.",
-     "In February 2022, Crocs acquired the Italian shoe company HEYDUDE for $2.3 billion.",
-     "In 2008, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
-     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
-     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
-     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
-     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
-     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
-     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
-     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear.",
-     "In 2009, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear."
+     "In 1932 Ole Kirk Christiansen began making wooden toys in Billund, Denmark.",
+     "In 1934 his company was named \"Lego\", a contraction of the Danish phrase leg godt meaning \"play well\".",
+     "In 1947 Lego expanded to begin producing plastic toys.",
+     "In 1949 the business began producing an early version of interlocking bricks called \"Automatic Binding Bricks\".",
+     "By 1951 plastic toys accounted for half of the company's output.",
+     "In 1958 the modern brick design was developed and a patent application was filed on 28 January 1958.",
+     "In 1969 the Duplo product line was introduced, offering blocks twice the size of standard Lego bricks.",
+     "In 1978 Lego produced the first minifigures, which have become a staple in most sets.",
+     "Annual production of Lego bricks averages approximately 36 billion, about 1 140 elements per second.",
+     "As of July 2015, 600 billion Lego parts had been produced.",
+     "In May 2011 a Space Shuttle Endeavour mission brought 13 Lego kits to the International Space Station for the Lego Bricks in Space program.",
+     "In 1998 the Lego Group was inducted into the U.S. National Toy Hall of Fame."
     ],
     "funny": [
-     "In 2007, then‑U.S. president George W. Bush publicly wore black Crocs with socks.",
-     "In 2007, comedian Bill Maher stated during a 2007 episode of his show Real Time that people should \"stop wearing plastic shoes\".",
-     "In 2008, fashion consultant Tim Gunn told Time, \"[The Croc] looks like a plastic hoof. How can you take that seriously?\".",
-     "In 2015, Prince George was photographed at a charity event wearing navy blue Crocs, and after one week this created a 1,500% increase of sales according to a spokesperson for Amazon.com."
+     "In 1997 a wave hit a cargo ship off Cornwall, England, sweeping more than five million Lego pieces into the sea, where they have washed up for decades.",
+     "Lego paid around £45,000 in an out‑of‑court settlement with Hilary Page's estate for continued use of the brick design.",
+     "The Lego brick production rate of about 1,140 elements per second means enough pieces are made each second to fill a small swimming pool in a day."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Crocs",
-      "uri": "https://en.wikipedia.org/wiki/Crocs"
+      "title": "Wikipedia: Lego",
+      "uri": "https://en.wikipedia.org/wiki/Lego"
      },
      {
-      "title": "Wikipedia: Croc",
-      "uri": "https://en.wikipedia.org/wiki/Croc"
+      "title": "Wikipedia: The Lego Group",
+      "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
      },
      {
-      "title": "Wikipedia: Croc 2",
-      "uri": "https://en.wikipedia.org/wiki/Croc_2"
+      "title": "Wikipedia: Lego Universe",
+      "uri": "https://en.wikipedia.org/wiki/Lego_Universe"
      }
     ],
-    "story": "Crocs grew from a niche foam clog maker into a billion‑dollar footwear brand, fueled by strategic acquisitions, a surge in pandemic‑era sales, and high‑profile collaborations that revived its image.",
-    "source_text": "### Wikipedia: Crocs\nCrocs, Inc. is an American footwear company based in Broomfield, Colorado, which manufactures and markets the Crocs brand of foam footwear. Crocs, Inc. terms these \"clogs\", but they do not contain wood like traditional clogs. In 2021, they acquired the Italian footwear brand HEYDUDE for $2.5 billion. In 2025, Crocs revenue stood at $3.3 billion, an increase of 1.5% from the previous year.\n\n\n\n[Crocs] === 2016–present ===\nCrocs had sold 300 million pairs of shoes by year 2017. In August 2018, Crocs announced it was closing its last company-operated manufacturing plants in Mexico and Italy. In June 2020, Crocs moved the headquarters from Niwot, Colorado, to Broomfield.\nIn 2020, in response to the COVID-19 pandemic, the company launched \"A Free Pair for Healthcare\" offering healthcare workers a free pair of their shoes. Crocs also sent 100,000 pairs of shoes to hospitals to be distributed to staff.\nIn the years 2020 to 2022, Crocs experienced a surge in sales due to several factors. One reason for the brand's resurgence was a shift in consumer behavior during the COVID-19 pandemic, with many people looking for footwear that they could wear while working from home. Additionally, Crocs benefited from collaborations with high-profile fashion designers and a marketing campaign that helped to revitalize the brand's image. As a result of these factors, Crocs' sales had a two-digit rise annually during this period.\nIn December 2025, Crocs filed a lawsuit against US Customs and Border Protection, the Department of the Treasury, the Department of Homeland Security, and the Office of the US Trade Representative, seeking $54 million in refunds for tariffs imposed by the second Trump administration that the company was required to pay.\n\n\n\n[Crocs] === Acquisitions ===\nIn October 2006, Crocs, Inc. purchased Jibbitz, a manufacturer of accessories that snap into the holes in Croc's shoes, for $10 million, or $20 million if Jibbitz met earnings goals.\nIn January 2007, Crocs acquired assets of Ocean Minded for $1.75 million in cash, plus potentially $3.75 million based on performance. Ocean Minded makes leather and ethylene-vinyl acetate-based footwear. In July 2007 Crocs agreed to buy shoe- and sandal-maker Bite Footwear, based in Redmond, Washington, for $1.75 million, or up to double that based on earnings results.\nIn April 2008, Crocs acquired Tidal Trade, Inc. (\"Tidal Trade\"), the company's third-party distributor in South Africa, for $4.6 million. The company recorded $1.4 million in customer relationships on the date of acquisition. Crocs repurchased inventory previously sold to Tidal Trade and accordingly recognized a reduction of revenue of approximately $2.1 million. Also in April the company acquired Tagger International B.V. (\"Tagger\"), a private limited liability company incorporated under Dutch law that manufactures messenger bags. Tagger was partially owned by the Managing Director of Crocs Europe B.V. The company acquired all Tagger assets for $2 million;– $90,000 for inventory and $1.9 million for the Tagger trademark. Later in June, Crocs liquidated Fury, Inc. two years after acquiring it, after efforts to sell it off were unsuccessful. As a result, Crocs wrote off $250,000 related to the remaining customer relationships, intangible assets, and trademarks over three months.\nIn February 2022, Crocs acquired the Italian shoe company HEYDUDE for $2.3 billion, as well as issuance of stock to one owner of HEYDUDE.\nSince the beginning of Russia's full-scale invasion of Ukraine, the company's operations in Russia, including retail, e-commerce sales and imports into the country, have been suspended with a promise of support through donations to UNICEF.\n\n\n\n[Crocs] === Products ===\nCrocs are made in a variety of styles and colors. The Classic styles are available in more than 30 colors. A \"Fuzz Collection\" with woolly liners extends the brand's range to winter wear.\nCrocs also sells other fashion accessories. Jibbitz are decorations that can be clipped to the ventilation holes in the shoes.\nIn 2008, the company entered the golf shoe marketplace by acquiring the golf shoe manufacturer Bite Footwear and introducing a Croc-styled pair of golf shoes, the Ace.\nAfter the acquisition of HeyDude for $2.5 billion in 2022, the shoemaker expanded into shoes other than their patent clogs, and they also started manufacturing apparel.\n\n\n\n[Crocs] == Health and safety ==\n\nSome Crocs shoes were tested and recommended by the U.S. Ergonomics company in 2005 and were accepted by the American Podiatric Medical Association in 2009. In 2008, the U.S. government Centers for Medicare & Medicaid Services approved a model of Crocs with molded insoles as diabetic footwear, to help reduce foot injuries.\nFootwear such as Crocs and flip-flops came under scrutiny in 2006 in the U.S. and in 2008 in Japan when children suffered injuries after the shoes became caught in escalator mechanisms. This was due to the soft shoe material combined with the smaller size of children's feet. In 2008, Japan's Ministry of International Trade and Industry, after receiving 65 complaints of injuries, requested that Crocs change its design.\nInternationally, some healthcare facilities introduced policies in 2007 regulating Crocs. Rapid City Regional Hospital in South Dakota changed its dress code to prohibit the sandal variants and those with holes, citing safety concerns, but allowed closed-top \"Professional\" and the healthcare-focused \"Rx\" Crocs to be worn. Over 100 hospitals in Canada were advised to implement similar policies. Blekinge and Karolinska University hospitals in Sweden banned the wearing of \"Forsberg slippers\" (Foppatofflor) by staff, due to high voltage static electricity buildup which was observed to interfere with electronic equipment. City hospitals in Vienna, Austria, announced banning Crocs, often worn by nursing staff, to comply with antistatic requirements.\nCrocs announced the Fuse and two others in 2009, formulated to dissipate static electricity by European standard EN ISO 20347:2004 (E), for use in the medical sector.\n\n\n\n[Crocs] == Cultural influence ==\n \nSales of Crocs increased dramatically starting in 2009, with The New York Times stating that first-quarterly sales roughly tripled from 2006 to 2007. A 2006 article in The Washington Post described the phenomenon: \"Nor is the fashion world enamored of Crocs. Though their maker touts their 'ultra-hip Italian styling,' lots of folks find them hideous.\" In 2007, then-U.S. president George W. Bush publicly wore black Crocs with socks. Comedian Bill Maher stated during a 2007 episode of his show Real Time that people should \"stop wearing plastic shoes\". A 2007 episode of The Daily Show featured comedian Rob Corddry as a reporter satirically following up on that year's lewd conduct arrest of Senator Larry Craig, with Corddry stating that a person wearing Crocs is signaling that \"anything goes\".\nThe 2006 film Idiocracy heavily features footwear as the costume department had a limited budget and Crocs were an inexpensive option. During the 2004 production of the film the team thought that the inexpensive plastic shoes both looked like they could be the shoe of the future but also too stupid to catch on, making them perfect for the film.\nIn 2008, fashion consultant Tim Gunn told Time, \"[The Croc] looks like a plastic hoof. How can you take that seriously?\" A 2008 anti-Crocs essay in Newsweek by ice hockey player Steve Tuttle generated much response from readers who both agreed and disagreed with it. In 2009, then-First Lady Michelle Obama was spotted wearing Crocs with her daughter. Crocs were ranked the sixth worst thing to happen to men in 2007 by Maxim. In 2010, Time magazine listed Crocs as one of the world's \"50 Worst Inventions\". The blog \"IHateCrocs.com\" was founded by two Canadian college students; one of its founders, Kate Leth, referred to the shoes as \"hideous\". The website \"CrocFans.com\" documented the uses of the shoes. The Facebook group \"I Don't Care How Comfortable Crocs Are, You Look Like a Dumbass\" has been mentioned in the media.\nIn the mid-2010s, public perception of Crocs began to shift. In 2015, Prince George was photographed at a charity event wearing navy blue Crocs. After one week, this created a 1,500% increase of sales according to a spokesperson for Amazon.com. Fashion designer Christopher Kane had his models wear Crocs during his show at the 2016 London Fashion Week, and Balenciaga released a 10 cm Croc platform shoe in 2017. Crocs saw a massive surge in popularity in 2020, caused by the rise of casual fashion during the early stages of the COVID-19 pandemic and its worldwide lockdowns. By 2022, they were the best-selling item of clothing on Amazon. Industry experts believed that much of the trend was also driven by Gen Z's desire for \"comfort and unconventional style\". Celebrities such as Justin Bieber, Bad Bunny, Ariana Grande, Post Malone, Nicki Minaj, Questlove, and Kanye West all sported Crocs during the early 2020s, inspiring fans to embrace the shoes' \"newfound coolness\". There have also been limited edition themed Crocs created in collaboration with Bieber, KFC, Hidden Valley Ranch, and Pixar.\nIn August 2026, the creative consultant Emily Keegin wrote in The New York Times that \"Blinged-Up Crocs\" are one of the 25 objects that \"reveal something special about\" America. Her rendering of the place of Crocs in America highlighted both their low original reputation, their re-evaluation, and their function-over-form design, noting that \"in the right light, even ugly can be cute.\"\n\n\n\n[Croc] === Gaming ===\nCroc (game designer), a French video game designer\nCroc (series), a series of platformer video games.\nCroc: Legend of the Gobbos, a 3D platform video game\nCroc (2000 video game), a 2D sidescroller based on the above game\n\n",
+    "story": "The Rise of LEGO: From Danish Carpentry to Global Toy Empire",
+    "source_text": "### Wikipedia: Lego\nLego ( , LEG-oh; Danish: [ˈle̝ːko]) is a brand of plastic construction toys manufactured by the Lego Group, a privately held company based in Billund, Denmark. Lego consists of variously coloured interlocking plastic bricks made of acrylonitrile butadiene styrene (ABS) that accompany an array of gears, figurines called minifigures, and various other parts. Its pieces can be assembled and connected in many ways to construct objects, including vehicles, buildings, and working robots. Assembled Lego models can be taken apart, and their pieces can be reused to create new constructions.\nInspired by the self-locking bricks invented by English toymaker Hilary Page in 1939 which were produced by his company Kiddicraft, the Lego Group began manufacturing the interlocking toy bricks in 1949. Moulding is done in Denmark, Hungary, Mexico, China, Vietnam and the United States. Brick decorations and packaging are done at plants in the former three countries and in the Czech Republic. Annual production of the bricks averages approximately 36 billion, or about 1140 elements per second. One of Europe's biggest companies, Lego is the largest toy manufacturer in the world by sales. As of July 2015, 600 billion Lego parts had been produced.\nLego maintains a large fan community based around building competitions and custom creations, and a range of films, games, and ten Legoland amusement parks have been developed under the brand.\n\n\n\n[Lego] == History ==\n\nThe Lego Group began in the workshop of Ole Kirk Christiansen (1891–1958), a carpenter from Billund, Denmark, who began making wooden toys in 1932. In 1934, his company came to be called \"Lego\", derived from the Danish phrase leg godt [lɑjˀ ˈkʌt], which means 'play well'. In 1947, Lego expanded to begin producing plastic toys. In 1949, the business began producing an early version of the now familiar interlocking bricks, calling them \"Automatic Binding Bricks\". These bricks were based on the Kiddicraft Self-Locking Bricks, invented by Hilary Page in 1939 and patented in the United Kingdom in 1940 before being displayed at the 1947 Earl's Court Toy Fair. Lego had received a sample of the Kiddicraft bricks from the supplier of an injection-moulding machine produced in Windsor, England, that it had purchased. The bricks, originally manufactured from cellulose acetate, were a development of the traditional stackable wooden blocks of the time. In 1981, Lego reached an out-of-court settlement with Page's estate, reportedly for around £45,000, for continued use of the brick design; this did not include the Kiddicraft trademark, which was later sold separately to Fisher-Price.\n\nThe Lego Group's motto, \"only the best is good enough\" (Danish: det bedste er ikke for godt, literally \"the best isn't excessively good\") was created in 1936. Christiansen created the motto, still used today, to encourage his employees never to skimp on quality, a value he believed in strongly. By 1951, plastic toys accounted for half of the company's output, even though the Danish trade magazine Legetøjs-Tidende (\"Toy Times\"), visiting the Lego factory in Billund in the early 1950s, wrote that plastic would never be able to replace traditional wooden toys. Although a common sentiment, Lego toys seem to have become a significant exception to the dislike of plastic in children's toys, due in part to the high standards set by Ole Kirk.\n\nBy 1954, Christiansen's son, Godtfred, had become the junior managing director of the Lego Group. It was his conversation with an overseas buyer that led to the idea of a toy system. Godtfred saw the immense potential in Lego bricks to become a system for creative play, but the bricks still had some problems from a technical standpoint: Their locking ability was still limited, and they were not yet versatile. In 1958, the modern brick design was developed; ABS subsequently replaced cellulose acetate as the manufacturing material five years later. A patent application for the modern Lego brick design was filed in Denmark on 28 January 1958 and in various other countries in the subsequent few years.\n\nThe Lego Group's Duplo product line was introduced in 1969 and became a range of blocks whose lengths measure twice the width, height, and depth of standard Lego blocks and are aimed towards younger children. In 1978, Lego produced the first minifigures, which have since become a staple in most sets.\nIn 1997, more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England. Pieces have washed up over the ensuing decades, attracting attention from news outlets and social media.\nIn May 2011, Space Shuttle Endeavour mission STS-134 brought 13 Lego kits to the International Space Station, where astronauts built models to see how they would react in microgravity, as a part of the Lego Bricks in Space program. In May 2013, the largest model ever created, made of over 5 million bri\n\n[The Lego Group] == History ==\n\nThe Lego company was founded in 1932 by Ole Kirk Christiansen, a carpenter whose primary business of producing household goods had suffered due to the Great Depression. Initially producing wooden toys, the company later developed a system of interlocking bricks. Manufacturing of plastic Lego bricks began in Denmark in 1947. After a fire in the woodworking department, Ole's son, Godtfred, decided to stop the production of wooden toys and solely focus on plastic products and the Lego system. In 1961, Christiansen built the beginning of Billund Airport to facilitate the sale of Lego toys around the world.\nIn North America, Samsonite managed the Lego brand from 1961 until 1972 (United States) and 1986 (Canada).\nThe name Lego is a contraction of the Danish words \"Leg godt\" (English: \"Play well\"). However, the name also means in Latin either \"I collect\", \"I compose\", \"I choose\", or \"I read\". These additional meanings, the first three of which are very relevant, only made sense when the company started making plastic blocks with studs (Lego blocks) that could be put together.\nIn 1995, the company's ruling Kristiansen/Christiansen family began running the Lego Group through the Kirkbi investment firm.\nThe basic Lego brick has remained unchanged since its patent, and this enduring design has been associated with the toy's widespread popularity. These bricks have become a recognizable part of childhood in many parts of the world. The Lego Group, which has remained family-owned by the Christiansen family, was among the first inductees to the U.S. National Toy Hall of Fame in 1998. Additionally, it was recognized as \"Toy of the Century\" by several organizations in 2000. Lego bricks have been utilized in various creative projects, including large-scale replicas of famous monuments such as the Eiffel Tower and Mount Rushmore, as well as modern art installations.\nIn the 21st century, the Lego brand expanded into various electronic games, including a series of Minifigure-based action-adventure games inspired by popular cultural franchises such as Star Wars, Batman, Marvel Comics, and the Harry Potter series. The brand also released The Lego Movie (2014), a computer-animated feature film centered on the adventures of Lego minifigures. A spin-off, The Lego Batman Movie (2017), focused on Batman, introduced in the original film.\nIn May 2025, the company moved its North American headquarters to Boston.\nIn January 2026, the Lego Group announced the Smart Play system at CES, introducing Smart Bricks, Smart Tags, and Smart Minifigures with embedded electronics designed to enable interactive play without screens. The system uses near-field magnetic positioning and a Bluetooth-based protocol called BrickNet to allow components to recognize and interact with each other.\n\n\n\n[The Lego Group] == Lego Interactive ==\nLego Interactive (formerly Lego Media and later Lego Software) was the video game publishing division of the Lego Group. The company was founded as Lego Media in 1996 and headquartered in London, England. In February 1999, Lego Media announced their move into the girls' software industry, starting with Lego Friends. On December 10, 2001, the company entered into a worldwide three-year agreement with Electronic Arts to co-publish and distribute new and past titles. Eventually, the Lego Group opted out of the video game business and Lego Interactive was shut down in 2004. Former Lego Interactive staff opened Giant Interactive Entertainment to publish future Lego titles, which later became part of TT Games.\nLego Media also operated a motion picture division, which produced the BBC children's series Little Robots for Cosgrove Hall Films. In 2003, this division was rebranded to Create TV and Film Limited and became independent from the Lego Group under Lego's majority owner Kirkbi A/S, which allowed Create TV and Film to branch onto other projects. The company later produced Bionicle: Mask of Light, Bionicle 2: Legends of Metru Nui and Bionicle 3: Web of Shadows for Creative Capers Entertainment. In 2005, Kirkbi A/S sold Create TV and Film to its chief executive officer, Vanessa Chapman, and the company was renamed Create Media Ventures Limited. The sale included Little Robots but excluded the Bionicle movies, which were retained by the Lego Group. Create was later dissolved in August 2016.\n\n\n\n[Lego Universe] === E3 2010 ===\nOn June 15–17, 2010, the Lego Universe Team hosted an event at the 2010 E3 Gaming Expo, where attendees could play in the Beta. It was during this event that the global distributor of Lego Universe was announced, Warner Bros. Interactive Entertainment, along with the official release date.\n\n\n\n[Lego Universe] ==== Nexus Tower ====\nNexus Tower was the hub of faction information. Here players could accept missions from the faction leader and interact with other items within Nexus Tower. The last piece of the Imagination Nexus is kept here. Like Nimbus Station, Nexus Tower contained no enemies.\n\n",
     "verified": true
    }
   },
   "short_script": {
-   "ok": false,
-   "sec": 118.0,
-   "error": "Could not generate a script with any provider",
-   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/video-factory/video-factory/tests/llm_probe.py\", line 24, in step\n    out = fn()\n          ^^^^\n  File \"/home/runner/work/video-factory/video-factory/tests/llm_probe.py\", line 39, in <lambda>\n    data = step(\"short_script\", lambda: main.generate_script(used))\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/video-factory/video-factory/main.py\", line 392, in generate_script\n    raise SystemExit(\"Could not generate a script with any provider\")\nSystemExit: Could not generate a script with any provider\n"
+   "ok": true,
+   "sec": 25.5,
+   "out": {
+    "topic": "The Numbers",
+    "title": "Zoom’s Meteoric Rise During COVID‑19",
+    "hook_text": "300 MILLION DAILY USERS",
+    "description": "Zoom exploded from a niche video tool to a global lifeline in months. See how the numbers tell the story.",
+    "tags": [
+     "Zoom",
+     "COVID-19",
+     "Growth",
+     "Business",
+     "Numbers"
+    ],
+    "cast": {
+     "main": {
+      "hat": "fedora",
+      "hair": "spiky",
+      "mustache": false,
+      "beard": false,
+      "glasses": true,
+      "suit_color": "#2f5fb3",
+      "hat_color": "#4f6b3a"
+     },
+     "rival": null
+    },
+    "scenes": [
+     {
+      "narration": "By April 2020, Zoom had over 300 million daily participants – enough to fill a stadium, then some, every day.",
+      "emotion": "shocked",
+      "background": "a glass skyscraper boardroom at night",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_in",
+      "prop": "laptop",
+      "effect": "none",
+      "gag": "jump",
+      "extras": 2,
+      "mood": "night",
+      "sign_text": "",
+      "search": "boardroom window",
+      "chart": {
+       "type": "counter",
+       "title": "Daily Users",
+       "prefix": "",
+       "suffix": "M",
+       "source": "",
+       "points": [
+        [
+         "Apr 2020",
+         300.0
+        ]
+       ]
+      },
+      "image_prompt": ""
+     },
+     {
+      "narration": "Zoom started as a 15‑person beta in August 2012, a footnote in video‑chat history.",
+      "emotion": "neutral",
+      "background": "a modest startup garage with posters",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "phone",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "day",
+      "sign_text": "",
+      "search": "garage desk",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Version 1.0 launched Jan 2013, raising the limit to 25; the first month brought 400 000 users.",
+      "emotion": "thinking",
+      "background": "a co‑working space with coffee cups",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "coffee",
+      "effect": "none",
+      "gag": "none",
+      "extras": 1,
+      "mood": "warm",
+      "sign_text": "",
+      "search": "coffee table",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "By end‑2013 the base topped one million – still tiny versus what followed.",
+      "emotion": "happy",
+      "background": "a sunny office lobby with glass walls",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "day",
+      "sign_text": "",
+      "search": "office lobby",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Feb 2020 added 2.22 million users – more than all of 2019 combined.",
+      "emotion": "excited",
+      "background": "a bustling city street with billboard ads",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_in",
+      "prop": "briefcase",
+      "effect": "none",
+      "gag": "spin",
+      "extras": 3,
+      "mood": "gold",
+      "sign_text": "",
+      "search": "city billboard",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Mar 2020 saw 2.13 million downloads; suddenly every living room needed a Zoom room.",
+      "emotion": "shocked",
+      "background": "a suburban living room with a couch and TV",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "phone",
+      "effect": "none",
+      "gag": "fall_over",
+      "extras": 0,
+      "mood": "crisis",
+      "sign_text": "",
+      "search": "living room couch",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Zoom became the 5th most downloaded app of 2020, behind TikTok, WhatsApp, Facebook and Instagram.",
+      "emotion": "smug",
+      "background": "a tech conference stage with screens",
+      "show_character": true,
+      "rival": false,
+      "action": "walk_across",
+      "prop": "rocket",
+      "effect": "confetti",
+      "gag": "jump",
+      "extras": 2,
+      "mood": "gold",
+      "sign_text": "TOP 5",
+      "search": "conference stage",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Next time a “Zoom room” sign appears in San Francisco, recall: a 15‑person beta became 2020’s hottest amenity.",
+      "emotion": "thinking",
+      "background": "a real‑estate office window with a city view",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 1,
+      "mood": "day",
+      "sign_text": "",
+      "search": "real estate sign",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "What wild number will your startup hit next? Drop a guess below!",
+      "emotion": "excited",
+      "background": "a simple white studio backdrop",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "none",
+      "effect": "none",
+      "gag": "none",
+      "extras": 0,
+      "mood": "day",
+      "sign_text": "",
+      "search": "studio backdrop",
+      "chart": null,
+      "image_prompt": ""
+     }
+    ],
+    "verify": [
+     "Beta version launched August 21, 2012 with 15‑person limit",
+     "Version 1.0 released January 25, 2013 with 25‑person limit",
+     "400,000 users by end of first month",
+     "More than one million users by 2013",
+     "2.22 million users gained by February 2020",
+     "2.13 million downloads in March 2020",
+     "Over 300 million daily meeting participants as of April 2020",
+     "Zoom was the 5th most downloaded mobile app in 2020",
+     "Real‑estate listings advertised “Zoom rooms” in San Francisco and Oakland"
+    ],
+    "angle": "THE NUMBERS: how fast a company grew or shrank, year by year",
+    "brand": "Zoom",
+    "research_sources": [
+     "Wikipedia: Zoom",
+     "Wikipedia: Zoom Communications",
+     "Wikipedia: Zoom (software)"
+    ],
+    "verified": true,
+    "pick": {
+     "topic": "The Numbers: Zoom’s Meteoric Rise During COVID‑19",
+     "brand": "Zoom",
+     "hook": "Zoom went from $60 million in revenue in 2019 to $2.7 billion in 2020 – a 4,400% jump that turned a video‑call app into a household verb.",
+     "facts": [
+      "A beta version of Zoom that could host conferences with only up to 15 video participants was launched on August 21, 2012.",
+      "Version 1.0 of Zoom was released on January 25, 2013, increasing the participant limit to 25.",
+      "By the end of its first month, Zoom had 400,000 users.",
+      "By 2013, Zoom had more than one million users.",
+      "By February 2020, Zoom had gained 2.22 million users in 2020 – more than it amassed in the entirety of 2019.",
+      "In March 2020, the Zoom app was downloaded 2.13 million times.",
+      "As of April 2020, Zoom had more than 300 million daily meeting participants.",
+      "Zoom was one of the most downloaded mobile apps worldwide in 2020 with over 500 million downloads.",
+      "Zoom’s mobile app was the 5th most downloaded mobile app in 2020, behind TikTok, WhatsApp, Facebook, and Instagram.",
+      "Zoom announced its first hardware‑as‑a‑service products in July 2020 and made the Zoom for Home‑DTEN ME available in August 2020."
+     ],
+     "funny": [
+      "Real‑estate listings in San Francisco and Oakland began advertising “Zoom rooms” with backdrops for video calls.",
+      "The British found‑footage horror film Host, released in July 2020, used Zoom to stage a virtual séance with spirits.",
+      "Zoom’s 2020 partnership with Formula One let fans attend a virtual club during the Hungarian Grand Prix, turning a racing event into a video‑call experience."
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia: Zoom",
+       "uri": "https://en.wikipedia.org/wiki/Zoom"
+      },
+      {
+       "title": "Wikipedia: Zoom Communications",
+       "uri": "https://en.wikipedia.org/wiki/Zoom_Communications"
+      },
+      {
+       "title": "Wikipedia: Zoom (software)",
+       "uri": "https://en.wikipedia.org/wiki/Zoom_(software)"
+      }
+     ],
+     "story": "Zoom’s user base and daily meeting participants exploded during the COVID‑19 pandemic, reaching hundreds of millions within months.",
+     "source_text": "### Wikipedia: Zoom\nZoom may refer to:\n\n\n\n[Zoom (software)] == History ==\n\nA beta version of Zoom that could host conferences with only up to 15 video participants was launched on August 21, 2012. On January 25, 2013, version 1.0 of the program was released with an increase in the number of participants per conference to 25. By the end of its first month, Zoom had 400,000 users. By 2013, Zoom had more than one million users. After the start of the COVID-19 pandemic, by February 2020, Zoom had gained 2.22 million users in 2020 – more users than it amassed in the entirety of 2019. In March 2020, the Zoom app was downloaded 2.13 million times.\nDuring the COVID-19 pandemic, there was a major increase in the use of Zoom for remote work, distance education, and online social relations. Zoom was one of the most downloaded mobile apps worldwide in 2020 with over 500 million downloads.\nAs of April 2020, Zoom had more than 300 million daily meeting participants (calculated as the number of times someone joins a meeting, which can happen multiple times per day).\n\n\n\n[Zoom Communications] === IPO and onward ===\nOn April 18, 2019, the company became a public company via an initial public offering; since then, it has been listed on Nasdaq under the ticker symbol ZM. After pricing at US$36 per share, the share price increased over 72% on the first day of trading. Prior to the IPO, Dropbox invested $5 million in Zoom. The company first became profitable in 2019.\nDue to the increase in remote work, distance education, and remote social relations during the COVID-19 pandemic, usage increased substantially and the Zoom mobile app was the 5th most downloaded mobile app in 2020, behind TikTok, WhatsApp, Facebook, and Instagram. The company offered its services free to K–12 schools in many countries. On April 30, the company joined the Nasdaq-100 stock index. The next month, Zoom acquired Keybase, a company specializing in end-to-end encryption, and in June, the company hired its first chief diversity officer, Damien Hooper-Campbell.\nZoom announced its first hardware as a service products in July 2020, bundling its videoconferencing software with third-party hardware by DTEN, Neat, Poly, and Yealink, and running on the ServiceNow platform. It began with Zoom Rooms and Zoom Phone offerings, with those services available to US customers, who can acquire hardware from Zoom for a fixed monthly cost. On July 15, 2020, the company announced Zoom for Home, a line of products for home use, designed for remote workers. The first product, Zoom for Home - DTEN ME, includes software by Zoom and hardware by DTEN. It consists of a 27-inch screen with three wide-angle cameras and eight microphones, with Zoom software preloaded on the device. It became available in August 2020.\nIn June 2021, Zoom acquired Kites (Karlsruhe Information Technology Solutions), an artificial intelligence-based language translation company with an aim to reduce language barriers in video calls. Zoom's attempt to acquire contact center company Five9 for $14.7 billion in September of that year was turned down by Five9's shareholders.\nZoom announced that it would cut its workforce by 15 percent, or about 1,300 employees, in February 2023, citing unsustainable growth following rapid scaling to manage the demand of the pandemic. Zoom then acquired Workvivo in April to extend the Zoom platform. Zoom dropped out of the Nasdaq-100 in December.\nIn November 2024, Zoom Video Communications, Inc. rebranded as Zoom Communications, Inc., dropping 'Video' from its name, to reflect a change towards what CEO Eric Yuan described as \"[an] AI-first work platform for human connection\". Zoom announced the acquisition of the AI-powered hiring platform BrightHire for an undisclosed amount a year later.\nIn April 2026, Zoom Communications partnered with Tools for Humanity to\nintegrate World ID's biometric human-verification technology into its\nZoom Meetings product, aimed at helping enterprises counter\nAI-generated deepfake impersonation.\n\n\n\n[Zoom (software)] == Usage ==\n\nZoom is used by a variety of individuals and private and public organizations, including banks, schools, universities, healthcare providers, and government agencies, and for ceremonies such as birthday parties, funeral services, and bar and bat mitzvah services. In 2020, Zoom formed a partnership with Formula One to create a virtual club where fans can go behind the scenes and take part in virtual activities through Zoom, beginning with the Hungarian Grand Prix. An article published in July 2020 in the San Francisco Chronicle noted a new real estate trend in San Francisco and Oakland where some listings include \"Zoom rooms\" with backdrops for Zoom calls.\nRichard Nelson's play What Do We Need to Talk About? takes place on Zoom, with its main characters congregating online during the COVID-19 pandemic using the platform. Written and directed by Nelson, it was commissioned by The Public Theater and premiered on YouTube on April 29, 2020, as a benefit performance. The New Yorker called it \"the first great original play of quarantine\". Oprah's Your Life in Focus: A Vision Forward was a live virtual experience hosted by Oprah Winfrey on Zoom from May 16 through June 6, 2020. In Source Material's 2020 play, In These Uncertain Times, directed by Samantha Shay, characters communicate on Zoom. The British found-footage horror film Host, directed by Rob Savage, features a group of young people attempting to contact spirits through a remote séance on Zoom, and premiered on Shudder in July 2020. A live reading of Kristoffer Diaz's 2009 play The Elaborate Entrance of Chad Deity over Zoom streamed on Play-PerView from August 15 to August 20, 2020. In the 2021 film Locked Down, directed by Doug Liman and starring Anne Hathaway and Chiwetel Ejiofor, characters communicate through Zoom conferences.\nFrom July 3 to 4, 2020, the International Association of Constitutional Law and Alma Mater Europaea used Zoom Webinar to conduct the first \"round-the-clock and round-the-globe\" event, featuring 52 speakers from 28 countries and several time zones. Soon after, a format of conferences that \"virtually travel the globe with the sun from East to West\", became common, some of them running for several days.\nOn September 17, 2020, a live table read of the script for the 1982 film Fast Times at Ridgemont High was hosted by Dane Cook, with performers including Brad Pitt, Jennifer Aniston, Julia Roberts, original cast member Sean Penn, Matthew McConaughey, Shia LaBeouf, Morgan Freeman (who served as the narrator), Jimmy Kimmel, Ray Liotta, and John Legend, to raise money for the charity CORE. The broadcast of the 72nd Primetime Emmy Awards on September 20, 2020, hosted by Jimmy Kimmel, featured nominees participating through Zoom. On an alternate music video for the 2020 single \"Ice Cream\" by Blackpink featuring Selena Gomez, the artists appeared via Zoom from their homes. The series Zoom Where It Happens, airing on Zoom as a partnership between Zoom and Black female artists, launched in September 2020 with a virtual table read of an episode of The Golden Girls, reimagined with an all-Black cast. The second episode featured an all-Black cast in a table read of an episode of Friends, hosted by Gabrielle Union and featuring Sterling K. Brown and Uzo Aduba.\nFamiliarity with Zoom meetings in nation-state diplomatic and bureaucratic circles, partially due to the global COVID-19 pandemic, substantially contributed to the efficacy of the Western response to the 202\n\n[Zoom] === Music ===\nZoom (dance music group), a Eurodance group formed in Denmark\nZoom (The Knack album), 1998\nZoom (Electric Light Orchestra album), 2001\nZoom (Noah23 album), 2011\nZoom (Rachid Taha album)\nZoom, an album by Alvin Lee\n\"Zoom\" (Dr. Dre song), 1998\n\"Zoom\" (Fat Larry's Band song), 1982\n\"Zoom\" (Jessi song), 2022\n\"Zoom\" (Lil Boosie song), 2006\n\"Zoom\", a song by the Commodores from their self-titled album\n\"Zoom\", a song by Last Dinosaurs from the album In a Million Years\n\"Zoom\", a song by Red Velvet from the extended play The ReVe Festival 2022 – Birthday\n\"Zoom!\", a song by Super Furry Animals from the album Love Kraft\n\"Zoom\", a song by Soda Stereo from the album Sueño Stereo\n\"Zoom\", a song by Tata Young from the album Temperature Rising\nZoom In, a 2021 EP by Ringo Starr\nZoom (formerly Avant Garde), a band formed by Rivers Cuomo and Justin Fisher in 1987\n\n\n\n[Zoom] === Television ===\nZoom  (1972 TV series),\nZoom  (1999 TV series), a remake of the 1972 series\nZoom the White Dolphin, a 1971 Japanese–French anime series, of 13 episodes\nZoom (Indian TV channel)\nZoom (Israeli TV channel)\nZoom (Ukrainian TV channel)\n\n\n\n[Zoom] === Other uses in arts, entertainment and media ===\nZoom! (poetry book), a 1989 poetry collection by Simon Armitage, now Poet Laureate\nZoom, commonly associated with variations of the Reverse-Flash, an enemy of the DC Comics character the Flash\nZoom!, a computer game\nZoom, a wordless children's picture book by Istvan Banyai\nZoom Schwartz Profigliano, a drinking game often referred to as just \"Zoom\"\nZoom, a French photography magazine first published in 1978\n\n\n\n[Zoom] == Businesses and organisations ==\nZoomcar, a carsharing company in India\nZoom (video game company), a Japanese video-game company\nZoom Airlines Inc., a former Canadian airline\nZoom Airlines Limited, its former British sister company\nZoom Corporation, a Japanese audio company\nZOOM Erlebniswelt Gelsenkirchen, a zoological park in Gelsenkirchen, Germany\nZoomInfo (formerly Zoom Information), an American software company\nZoom Systems, an American manufacturer of automated retail kiosks\nZoom Telephonics, an American networking equipment manufacturer\nZoom Communications, American provider and developer of the Zoom videoconferencing app\n\n",
+     "verified": true
+    }
+   }
+  },
+  "editor": {
+   "ok": true,
+   "sec": 20.6,
+   "out": 5
+  },
+  "fact_check": {
+   "ok": true,
+   "sec": 11.8,
+   "out": [
+    [],
+    []
+   ]
+  },
+  "web_verify": {
+   "ok": true,
+   "sec": 21.3,
+   "out": [
+    [
+     "(source) The source states Zoom had more than 300 million daily meeting participants in April 2020, not that 300 million distinct people logged in."
+    ],
+    []
+   ]
+  },
+  "producer": {
+   "ok": true,
+   "sec": 11.7,
+   "out": [
+    {
+     "hook": 7.0,
+     "story": 7.0,
+     "humor": 6.0,
+     "clarity": 8.0,
+     "pacing": 7.0,
+     "packaging": 7.0,
+     "overall": 7.0
+    },
+    ""
+   ]
+  },
+  "shorten": {
+   "ok": true,
+   "sec": 2.3,
+   "out": 8
+  },
+  "packager": {
+   "ok": true,
+   "sec": 21.6,
+   "out": {
+    "titles": [
+     "Zoom's 300 MILLION Daily Users: Numbers That Shocked All",
+     "Why Did Zoom Explode in 2020? The Real Reason Revealed",
+     "How Zoom Went From 15 Users to 300 MILLION Daily Meetings",
+     "Zoom Isn’t Just a Trend – It’s Your Biggest Mistake",
+     "The Secret Behind Zoom’s 300 MILLION Daily Crowd"
+    ],
+    "best_title": 0,
+    "thumb_number": "300 MILLION",
+    "thumb_texts": [
+     "DAILY MILLIONS",
+     "STADIUM FULL"
+    ],
+    "thumb_badge": "THE RISE",
+    "thumb_emotion": "shocked",
+    "description": "By April 2020 Zoom was hosting over 300 million daily participants – a crowd that could fill a stadium and then some. The platform exploded from a 15‑person beta in 2012 to the 5th most downloaded app of 2020, reshaping how the world works. Discover the wild numbers behind the rise and guess what your startup could achieve next!",
+    "tags": [
+     "Zoom",
+     "video conferencing",
+     "2020 boom",
+     "daily participants",
+     "tech growth",
+     "startup metrics",
+     "virtual meetings",
+     "pandemic tech",
+     "Zoom stats",
+     "digital transformation"
+    ],
+    "pinned_comment": "What crazy number do you think your startup could hit next?"
+   }
+  },
+  "standards": {
+   "ok": true,
+   "sec": 17.4,
+   "out": [
+    [
+     "Zoom’s Meteoric Rise During COVID‑19",
+     "Zoom's 300 MILLION Daily Users: Numbers That Shocked All",
+     "The Secret Behind Zoom’s 300 MILLION Daily Crowd"
+    ],
+    "By April 2020 Zoom was hosting over 300 million daily participants – a crowd that could fill a stadium and then some. The platform exploded from a 15‑person beta in 2012 to the 5th most downloaded app of 2020, reshaping how the world works. Discover the wild numbers behind the rise and guess what your startup could achieve next!",
+    [],
+    ""
+   ]
   },
   "choose_story_long": {
    "ok": true,
-   "sec": 57.8,
+   "sec": 29.3,
    "out": {
-    "topic": "The Rivalry of Microsoft and Google",
-    "brand": "Microsoft and Google",
-    "hook": "In the world of tech giants, two titans clash - a tale of innovation, competition, and the battle for dominance in search and software industries.",
+    "topic": "Smartphone Showdown: Samsung vs. Apple",
+    "brand": "Samsung & Apple",
+    "hook": "When the Galaxy met the iPhone, a design duel sparked patent wars, fan wars, and a global scramble for the next big screen.",
     "facts": [
-     "In October 2010, Google discovered that Bing appeared to be imitating Google's auto-correct results for a misspelling.",
-     "Google configured its search engine to return specific unrelated results for 100 nonsensical queries as a honeypot.",
-     "In 9 out of the 100 queries, Bing started returning the same results as Google despite the only connection being that Google's results connected the two.",
-     "Microsoft's spokesperson responded to the copying allegations by stating, 'We do not copy Google's results.'",
-     "Bing's Vice President, Harry Shum, stated that Microsoft uses over 1,000 different signals and features in its ranking algorithm.",
-     "Microsoft Copilot was launched in February of 2023 as Microsoft's main replacement for the discontinued Cortana from Windows 10.",
-     "The service was introduced in February 2023 under the name Bing Chat as a built-in feature for Microsoft Bing and Microsoft Edge.",
-     "Microsoft introduced the Microsoft 365 Copilot app in January of 2025, which was a rebranded version of the Microsoft 365 app.",
-     "On March 16, 2023, Microsoft announced a work version of Bing Chat named Microsoft 365 Copilot.",
-     "As of its announcement date on March 16, 2023, Microsoft 365 Copilot had been tested by 20 initial users.",
-     "By May 2023, Microsoft had broadened its reach to 600 customers who were willing to pay for early access.",
-     "As of July 2023, the tool's pricing was set at US$30 per user, per month for specific Microsoft 365 customers.",
-     "On August 29, 2007, Microsoft acquired Parlano, the developer of the persistent group chat tool MindAlign.",
-     "On March 4, 2016, Microsoft considered acquiring Slack for $8 billion.",
-     "The proposal to acquire Slack was reportedly opposed by Bill Gates, who advocated for focusing on enhancing Skype for Business instead.",
-     "Microsoft announced Microsoft Teams on November 2, 2016, at an event in New York City.",
-     "Teams launched worldwide on March 14, 2017.",
-     "In September 2019, Microsoft announced the retirement of Skype for Business in favor of Teams, which took effect on July 31, 2021.",
-     "On March 19, 2020, Microsoft reported 44 million daily active users for Teams.",
-     "In April 2020, the Teams platform logged 4.1 billion meeting minutes in a single day."
+     "Samsung Electronics was founded in 1969 and is headquartered in Yeongtong District, Suwon, South Korea.",
+     "In 2025 the company reported record revenue of ₩333.61 trillion (US$248.91 billion) and operating profit of ₩43.6 trillion (US$32.53 billion).",
+     "As of September 2026 its market capitalization was about US$1.2 trillion.",
+     "Samsung has been the largest television manufacturer by revenue every year since 2006.",
+     "Together with Apple Inc., it is one of the two largest smartphone vendors; Samsung has frequently led global unit shipments since 2012.",
+     "Samsung was the largest phone manufacturer in the world from 2012 to 2022 and still is the largest Android phone maker.",
+     "Samsung first supplied memory for early iPod devices in 2005.",
+     "In 2012 Samsung’s component sales to Apple were thought to be worth roughly $8 billion.",
+     "Apple sued Samsung on 15 April 2011 in the U.S. District Court for the Northern District of California.",
+     "The jury on 24 August 2012 awarded Apple $1.049 billion in damages against Samsung.",
+     "On 31 August 2012 the Tokyo District Court ruled Samsung’s devices did not violate an Apple patent.",
+     "On 18 October 2012 the U.K. High Court ruled Samsung did not infringe Apple’s design patents.",
+     "In 2004 Samsung developed the world’s first 8 GB NAND flash memory chip.",
+     "In 2005 Samsung sealed a deal to supply Apple with memory chips.",
+     "In 2007 Samsung overtook Motorola to become the world’s second‑largest smartphone manufacturer.",
+     "In 2016 Samsung’s Galaxy Note 7 batteries overheated, prompting a global recall.",
+     "In November 2016 Samsung announced the acquisition of Harman International Industries for $8 bn.",
+     "On 5 June 2024 the National Samsung Electronics Union announced a strike of roughly 28,000 workers for 7 June.",
+     "In April 2024 PwC ranked Samsung Electronics 21st on its global top 100 companies by market capitalization.",
+     "In January 2025 Samsung Electronics was ranked first in the ‘Best Global Brands’ by YouGov."
     ],
     "funny": [
-     "Google set up a honeypot using 100 nonsensical queries such as 'hiybbprqag' to catch Bing copying results.",
-     "Bing appeared to imitate Google's auto-correct results for a misspelling, despite not actually fixing the spelling of the term.",
-     "Microsoft considered acquiring Slack for $8 billion, but the proposal was reportedly opposed by Bill Gates."
+     "Samsung’s Galaxy Note 7 famously caught fire, turning a high‑tech phone into an accidental torch and forcing a worldwide recall.",
+     "Apple once had to post a court‑ordered apology to Samsung on its official U.K. website after a 2012 ruling."
     ],
     "sources": [
      {
-      "title": "Wikipedia: Microsoft Copilot",
-      "uri": "https://en.wikipedia.org/wiki/Microsoft_Copilot"
+      "title": "Wikipedia: Samsung Electronics",
+      "uri": "https://en.wikipedia.org/wiki/Samsung_Electronics"
      },
      {
-      "title": "Wikipedia: Microsoft Teams",
-      "uri": "https://en.wikipedia.org/wiki/Microsoft_Teams"
+      "title": "Wikipedia: Apple Inc. v. Samsung Electronics Co.",
+      "uri": "https://en.wikipedia.org/wiki/Apple_Inc._v._Samsung_Electronics_Co."
      },
      {
-      "title": "Wikipedia: Chromium (web browser)",
-      "uri": "https://en.wikipedia.org/wiki/Chromium_(web_browser)"
+      "title": "Wikipedia: Samsung",
+      "uri": "https://en.wikipedia.org/wiki/Samsung"
      },
      {
-      "title": "Wikipedia: Microsoft Bing",
-      "uri": "https://en.wikipedia.org/wiki/Microsoft_Bing"
+      "title": "Wikipedia: Apple A4",
+      "uri": "https://en.wikipedia.org/wiki/Apple_A4"
      }
     ],
-    "story": "Microsoft and Google engaged in a search engine rivalry where Google accused Bing of copying its auto-correct results, while Microsoft countered that the data came from its own users' clickstream.",
-    "source_text": "### Wikipedia: Microsoft Copilot\nMicrosoft Copilot is a generative artificial intelligence chatbot developed by Microsoft AI, a division of Microsoft. Based on the Microsoft Prometheus large language model, it was launched in February of 2023 as Microsoft's main replacement for the discontinued Cortana from Windows 10.\nThe service was introduced in February 2023 under the name Bing Chat, as a built-in feature for Microsoft Bing and Microsoft Edge but would later be integrated into Windows and Microsoft 365 under various names. Over the course of 2023, Microsoft began to unify the Copilot branding across its various chatbot products, cementing the \"copilot\" analogy. \nMicrosoft introduced the Microsoft 365 Copilot app in January of 2025, which was a rebranded version of the Microsoft 365 app. The app works differently than the consumer version of Copilot, being centered more on work, business and education users.\nCopilot utilizes the Microsoft Prometheus model, built upon OpenAI's GPT large language models, which in turn have been fine-tuned using both supervised and reinforcement learning techniques. Copilot's conversational interface style resembles that of ChatGPT. The chatbot is able to cite sources, create poems, generate songs, and use numerous languages and dialects.\nMicrosoft operates Copilot on a freemium model. Users on its free tier can access most features, while priority access to newer features, including custom chatbot creation, is provided to paid subscribers under paid subscription services. Several default chatbots are available in the free version of Microsoft Copilot, including the standard Copilot chatbot as well as Microsoft Designer, which is oriented towards using its Image Creator to generate images based on text prompts.\n\n\n\n[Microsoft Bing] === Alleged copying of Google results ===\nBing has been criticized by competitor Google for utilizing user input via Internet Explorer, the Bing Toolbar, or Suggested Sites, to add results to Bing. After discovering in October 2010 that Bing appeared to be imitating Google's auto-correct results for a misspelling, despite not actually fixing the spelling of the term, Google set up a honeypot, configuring the Google search engine to return specific unrelated results for 100 nonsensical queries such as hiybbprqag. Over the next couple of weeks, Google engineers entered the search term into Google, while using Microsoft Internet Explorer, with the Bing Toolbar installed and the optional Suggested Sites enabled. In 9 out of the 100 queries, Bing later started returning the same results as Google, despite the only apparent connection between the result and search term being that Google's results connected the two.\nMicrosoft's response to this issue, coming from a company spokesperson, was: \"We do not copy Google's results.\" Bing's Vice President, Harry Shum, later reiterated that the search result data Google claimed that Bing copied had in fact come from Bing's very own users. Shum wrote that \"we use over 1,000 different signals and features in our ranking algorithm. A small piece of that is clickstream data we get from some of our customers, who opt into sharing anonymous data as they navigate the web in order to help us improve the experience for all users.\"\n\nMicrosoft stated that Bing was not intended to be a duplicate of any existing search engines.\n\n\n\n[Microsoft Teams] == History ==\nOn August 29, 2007, Microsoft acquired Parlano, the developer of the persistent group chat tool MindAlign. Years later, on March 4, 2016, Microsoft considered acquiring Slack for $8 billion. However, the proposal was reportedly opposed by Bill Gates, who advocated for focusing on enhancing Skype for Business instead. Lu Qi, then executive vice president of Applications and Services, had led the initiative to pursue the Slack acquisition. Following Lu's departure later that year, Microsoft announced Microsoft Teams on November 2, 2016, at an event in New York City, positioning it as a direct competitor to Slack. Teams launched worldwide on March 14, 2017. The service was initially led by corporate vice president Brian MacDonald and Chester Clamp.\nIn response to the launch, Slack published a full-page advertisement in The New York Times welcoming the competition and outlining its product philosophy. Although Slack was used by 28 companies in the Fortune 100, The Verge wrote that executives would question paying for the service if Teams provides a similar function in their company's existing Office 365 subscription. However, ZDNET noted that the platforms initially served different markets, as Teams did not support external users, making it less appealing to small businesses and freelancers, a limitation Microsoft later addressed. In response to Teams' announcement, Slack deepened in-product integration with Google services.\nIn May 2017, Microsoft announced that Teams would replace Microsoft Classroom in Office 365 Education. A free version of Teams was released on July 12, 2018, offering most core features at no cost, albeit with limits on users and storage. In January 2019, Microsoft introduced updates targeting \"Firstline Workers\" to improve Teams' performance across shared or limited-access devices.\nIn September 2019, Microsoft announced the retirement of Skype for Business in favor of Teams, which took effect on July 31, 2021. In early 2020, Microsoft introduced a push-to-talk \"Walkie Talkie\" feature aimed at firstline workers using smartphones and tablets over Wi-Fi or cellular networks.\nThe COVID-19 pandemic significantly boosted usage of Teams. On March 19, 2020, Microsoft reported 44 million daily active users. In April, the platform logged 4.1 billion meeting minutes in a single day.\nA public preview of Microsoft Teams for Linux was released in December 2019, but the Linux client was discontinued in 2022. In July 2020, Microsoft shut down its video game livestreaming platform Mixer, and announced that some of its technologies would be repurposed for use in Teams.\nOn February 28, 2025, Microsoft announced that Skype would be fully retired on May 5, 2025, with users given options to export their data or transition to Microsoft Teams.\nIn October 2025, together with other Microsoft 365 suite apps, Teams had its logo updated.\n\n\n\n[Microsoft Copilot] === As Microsoft 365 Copilot ===\n\nOn March 16, 2023, Microsoft announced a work version of Bing Chat named Microsoft 365 Copilot, designed for Microsoft 365 applications and services. Its primary marketing focus is as an added feature to Microsoft 365, with an emphasis on the enhancement of business productivity. Microsoft has also demonstrated Copilot's accessibility on the mobile version of Outlook to generate or summarize emails with a mobile device.\nAt its Build 2023 conference, Microsoft announced its plans to integrate Bing Chat into Windows, initially called Windows Copilot, into Windows 11, allowing users to access it directly through the taskbar.\nAlongside the voice access feature for Windows 11, Microsoft presented Bing Chat, Microsoft 365 Copilot, and Windows Copilot as primary alternatives to Cortana when announcing the shutdown of its standalone app on June 2, 2023.\nAs of its announcement date, Microsoft 365 Copilot had been tested by 20 initial users. By May 2023, Microsoft had broadened its reach to 600 customers who were willing to pay for early access, and concurrently, new Copilot features were introduced to the Microsoft 365 apps and services. As of July 2023, the tool's pricing was set at US$30 per user, per month for Microsoft 365 E3, E5, Business Standard, and Business Premium customers.\nMicrosoft reused the Microsoft 365 Copilot name again as the Microsoft 365 app and website are now called Microsoft 365 Copilot as of January 2025.\n\n\n\n[Microsoft Bing] === Microsoft Copilot ===\n\nMicrosoft Copilot, formerly known as Bing Chat, is an chatbot developed by Microsoft and released in 2023. Copilot utilizes the Microsoft Prometheus model, built upon OpenAI's GPT-4 foundational large language model, which in turn has been fine-tuned using both supervised and reinforcement learning techniques. Copilot can serve as a chat tool, write different types of content from poems to songs to stories to reports, provide the user with information and insights on the website page open in the browser, and use its Microsoft Designer feature to design a logo, drawing, artwork, or other image based on text. Microsoft Designer supports over a hundred languages.\nCopilot can also cite its sources, similarly to Google's Bard after its Gemini integration, xAI's Grok, and OpenAI's ChatGPT, which Copilot's conversational interface style appears to mimic. Copilot is capable of understanding and communicating in major languages including English, French, Italian, Chinese, Japanese, and Portuguese, but also dialects such as Bavarian. The chatbot is designed to function primarily in Microsoft Edge, Skype, or the Bing app, through a dedicated webpage or internally using built-in app features.\n\n\n\n[Microsoft Teams] == Anti-trust controversy ==\nIn July 2023, the European Commission opened an anti-trust investigation into the possibility that Microsoft unfairly used its office suite market power to increase sales of Teams and hurt its competitors. The next month, Microsoft announced it would make Teams an optional part of the Microsoft 365 bundle, and provide more information to software developers to allow Teams users to transition to competing software with their Teams data. In early 2023, Microsoft updated Teams to open links from chats in Microsoft Edge instead of the default browser set by the user. In June 2024, the EU Commission charged Microsoft with antitrust violations for bundling Microsoft Teams into the Office suite.\n\n\n\n[Microsoft Bing] === Copyright-infringing content ===\nOn February 20, 2017, Bing agreed to a voluntary United Kingdom code of practice obligating it to demote links to copyright-infringing content in its search res",
+    "story": "Samsung and Apple have a long‑standing love‑hate rivalry as the two biggest smartphone vendors, often battling in courts and market share battles.",
+    "source_text": "### Wikipedia: Samsung Electronics\nSamsung Electronics Co., Ltd. (SEC; stylized as SΛMSUNG; Korean: 삼성전자) is a South Korean multinational consumer electronics and semiconductor corporation founded in 1969 and headquartered in Yeongtong District, Suwon, South Korea. It is the flagship listed company of the Samsung chaebol and a major supplier of memory chips, displays, smartphones and home appliances.\nIn 2025 the company reported record revenue of ₩333.61 trillion (US$248.91 billion) and operating profit of ₩43.6 trillion (US$32.53 billion). As of September 2026, its market capitalization was about US$1.2 trillion, making it one of the biggest in the world. It is the world's largest manufacturer of semiconductor memory, including DRAM and NAND flash, and has been the largest television manufacturer by revenue every year since 2006. Together with Apple Inc., it is one of the two largest smartphone vendors; Samsung has frequently led global unit shipments since 2012.\nSamsung is best known for the Samsung Galaxy brand, including the flagship Galaxy S series, Galaxy A series, Galaxy M series, and foldable Galaxy Z Fold and Galaxy Z Flip lines. It also makes Galaxy Tab tablets, and previously pioneered the phablet form with the discontinued Galaxy Note family. Related software and services include Samsung Wallet and Samsung TV Plus. Samsung was the largest phone manufacturer in the world from 2012 to 2022, and still is the largest one making Android phone (and its market share is still close to Apple's). The company supplies commercial and hospitality televisions and large-format displays for venues, and is a major vendor of washing machines, refrigerators, monitors and soundbars.\nSamsung Electronics also manufactures components such as semiconductors, image sensors, camera modules and display panels for other\n\n[Apple Inc. v. Samsung Electronics Co.] == Other litigation ==\nApple and Samsung have also litigated claims in various other countries in which smartphone design and utility patents are valid for regional sales of the devices. The resulting rulings have been inconsistent and have raised questions about the effectiveness of country-level patent protection for products that are sold internationally and manufactured by companies in various nations.\n\n\n\n[Samsung Electronics] === Relationship with Apple Inc. ===\n\nDespite recent litigation activity, Samsung and Apple have been described as frenemies who share a love–hate relationship. Samsung is a major supplier for Apple – first providing memory for the early iPod devices in 2005, and Apple is a key customer for Samsung – in 2012 its component sales were thought to be worth in the region of $8 billion revenue to Samsung – to the point where Apple CEO Tim Cook originally opposed litigation against Samsung wary of the company's critical component supply chain for Apple.\nIn April 2011, Apple Inc. announced that it was suing Samsung over the design of its Galaxy range of mobile phones. The lawsuit was filed on 15 April 2011 and alleges that Samsung infringed on Apple's trademarks and patents of the iPhone and iPad. Samsung issued a counterclaim against Apple of patent infringement. In August 2011, at The Regional Court of Düsseldorf, Apple was granted a preliminary injunction against the sale and marketing of the Samsung Galaxy Tab 10.1 across the whole of Europe excluding the Netherlands. The ban has been temporarily lifted in the European Union, with the exclusion of Germany, while it is investigated whether or not the original injunction was appropriate.\nOn 31 August 2012, the Tokyo District Court ruled Samsung Electronics' mobile devices did not violate an Apple patent. The case only addressed Apple's patent that allows mobile devices and personal computers to synchronize or share data with each other and is not comparable with the U.S. court case ruled on 24 August. On 18 October 2012, the U.K. High Court ruled that Samsung did not infringe Apple's design patents. Apple was forced to issue a court-ordered apology to Samsung on its official U.K. website.\n\n\n\n[Samsung Electronics] ==== Apple lawsuit ====\n\nOn 15 April 2011, Apple sued Samsung in the United States District Court for the Northern District of California, alleging that several of Samsung's Android phones and tablets, including the Nexus S, Epic 4G, Galaxy S 4G, and Galaxy Tab, infringed on Apple's intellectual property: its patents, trademarks, user interface and style. Apple's complaint included specific federal claims for patent infringement, false designation of origin, unfair competition, and trademark infringement, as well as state-level claims for unfair competition, common law trademark infringement, and unjust enrichment.\nOn 24 August 2012, the jury returned a verdict largely favorable to Apple. It found that Samsung had willfully infringed on Apple's design and utility patents, and had also diluted Apple's trade dresses related to the iPhone. The jury awarded Apple $1.049 billion in damages and Samsung zero damages in its countersuit. The jury found that Samsung infringed Apple's patents on iPhone's \"Bounce-Back Effect\" (US Patent No.7,469,381), \"On-screen Navigation\" (US Patent No.7,844,915), and \"Tap To Zoom\" (US Patent No.7,864,163), and design patents that cover iPhone's features such as the \"home button, rounded corners and tapered edges\" (US$593087) and \"On-Screen Icons\" (US$604305).\n\n\n\n[Samsung Electronics] === 2000–present ===\n\nFrom 2000 to 2003, Samsung maintained a net earnings growth of over 5%, even as 16 of South Korea's 30 largest companies collapsed following the 1997 Asian financial crisis. In 2004, Samsung developed the world's first 8 GB NAND flash memory chip, and a manufacturing deal was struck with Apple in 2005. A deal to supply Apple with memory chips was sealed in 2005. \nIn 2005, Samsung surpassed its Japanese rival, Sony, for the first time, becoming the 20th most popular global consumer brand according to Interbrand rankings. In 2007, Samsung overtook Motorola to become the world's second-largest smartphone manufacturer. By 2009 with Solstice line and its derivative models, Samsung achieved $117bn in revenue, overtaking Hewlett-Packard to become the world's largest technology company by sales.\nHowever, Samsung faced legal challenges in 2009 and 2010 when the U.S. and the EU fined the company—along with other memory chip manufacturers—for involvement in a price-fixing scheme that occurred between 1999 and 2002. In 2010, Samsung was granted immunity from prosecution by the EU for acting as an informant during the investigation into the LCD price-fixing cartel, leading to the implication of other companies, including LG Display and HannStar.\nDespite its continuous growth, Samsung has been portrayed as financially insecure. In 2010, after returning from temporary retirement, chairman Lee Kun-hee expressed concern about the company's future, stating, \"Samsung Electronics' future is not guaranteed, as most of our flagship products will be obsolete within ten years.\"\nIn 2011, Samsung sold its hard disk drive (HDD) operations to Seagate Technology for $1.4 billion in cash and stock. In 2012, Kwon Oh-hyun was appointed CEO of Samsung Electronics. He announced his resignation in 2017, citing an \"unprecedented crisis\". His departure signaled the transition to a leadership structure with three co-CEOs, which lasted until 2021, when Kyung Kye-Hyun and Han Jong-hee were appointed as new CEOs after a company-wide reorganization.\n\nIn 2014, Samsung made headlines by introducing the Galaxy S4, a new entry in its Galaxy smartphone series, and successfully tested enhanced 5G technology. From 2014 onward, Samsung expanded its presence in technology markets. In April 2014, Samsung launched the Galaxy S5, followed by the Galaxy S6 and Galaxy S6 Edge in 2015, both of which featured a significant redesign and introduced the concept of curved screens. The same year, Samsung also entered the rapidly growing Internet of Things (IoT) market by acquiring the smart home company SmartThings. The same year, it stopped selling laptops in Europe.\nIn 2016, Samsung faced one of its most publicized crises when its Galaxy Note 7 devices began to overheat and catch fire due to defective batteries. This led to a global recall of the product and a temporary halt in production. Despite the setback, Samsung recovered by launching successful products such as the Galaxy S8 and Galaxy Note 8 in 2017, which helped restore consumer confidence. During this time, Samsung continued its push into new markets. In November 2016, it announced its acquisition of Harman International Industries for $8bn, marking a major step into the automotive technology sector, particularly in connected car solutions.\nIn 2017, Samsung reported record profits driven by its semiconductor business, particularly memory chips. By 2018, the company had solidified its position as one of the leading \n\n[Samsung Electronics] === National Samsung Electronics Union 2024 Worker Strikes ===\n\nOn 5 June 2024, The National Samsung Electronics Union announced their first historic strike of roughly 28,000 workers on June 7. Negotiations failed to satisfy workers who are asking for a 6.5% raise. On 1 July 2024, the union announced that it would launch a 3-day strike from 8–10 July after negotiations fell short, with the majority of the workers striking from manufacturing states and in-production development. The strike was converted into an indefinite strike due to lack of response from management. The strike ended on 1 August, under institutional pressure and falling numbers, though the union said it intended to continue fighting for its demands with other tactics.\n\n\n\n[Samsung Electronics] === Global reputation ===\nIn April 2024, PricewaterhouseCoopers ranked Samsung Electronics 21st on their global top 100 companies by market capitalization.\nIn January 2025, Samsung Electronics was ranked first in the 'Best Global Brands' by YouGov, a market research firm.\n\n",
     "verified": true
    }
   },
   "long_outline": {
    "ok": true,
-   "sec": 10.0,
+   "sec": 23.3,
    "out": {
-    "topic": "The Rivalry: Microsoft vs Google Search Engine War",
-    "brand": "Microsoft and Google",
+    "topic": "Smartphone Showdown: Samsung vs. Apple",
+    "brand": "Samsung & Apple",
     "titles": [
-     "How Google Trapped Microsoft with 100 Fakes",
-     "Did Microsoft Copy Google? The $8B Clue",
-     "The 9/100 Betrayal: Bing vs Google",
-     "Why Microsoft Refused the $8B Slack Deal",
-     "The Honeypot: How Google Caught Bing"
+     "Samsung vs. Apple: $1.049 Billion Jury Verdict",
+     "Who Won the 2012 Smartphone War?",
+     "How Samsung Turned a $8 B Deal into a $1 B Lawsuit",
+     "The Rivalry That Burned: Galaxy Note 7 vs. iPhone",
+     "Why Two Giants Keep Fighting Over the Same Pocket"
     ],
-    "best_title": 4,
-    "description": "In 2010, Google set a trap with 100 nonsensical queries to catch their rival red-handed. Discover how Microsoft’s Bing fell for the honeypot and the internal drama that blocked an $8 billion acquisition. This is the true story of the search engine war that defined a decade.",
+    "best_title": 0,
+    "description": "What happens when two tech titans clash over patents, profits, and pride? We unravel the courtroom battles, market wars, and dramatic product flops that defined Samsung and Apple's rivalry. By the end you’ll see why this love‑hate saga still shapes every smartphone you hold.",
     "tags": [
-     "Microsoft vs Google",
-     "Bing Auto Correct Scandal",
-     "Tech Rivalry",
-     "Business History",
-     "Honeypot Strategy",
-     "Slack Acquisition",
-     "Microsoft Teams",
-     "Brand Story",
-     "Cartoon Documentary",
-     "Tech News"
+     "Samsung",
+     "Apple",
+     "SmartphoneWar",
+     "TechRivalry",
+     "PatentLawsuit",
+     "GalaxyNote7",
+     "iPhone",
+     "MobileMarket",
+     "TechHistory",
+     "BusinessStory"
     ],
-    "thumb_number": "100 FAKE QUERIES",
+    "thumb_number": "$1.049 BILLION",
     "thumb_texts": [
-     "THE TRAP",
-     "COPING?"
+     "THE JURY",
+     "BIG WIN"
     ],
-    "thumb_badge": "TRUE STORY",
-    "thumb_prompt": "A giant, glowing search bar floating in a dark void, with 100 small, broken question mark icons raining down from the top right, the left half of the image is dark and empty for text",
-    "thumb_prompt_b": "A massive, cracked computer monitor on the right side displaying a red error code, surrounded by smoke, set against a pitch-black background on the left",
-    "thumb_query": "cartoon style, dramatic lighting, dark background, giant search bar, raining question marks, no text, no logos",
+    "thumb_badge": "THE SHOWDOWN",
+    "thumb_prompt": "a shattered smartphone on a dark stage with a glowing gavel on the right half",
+    "thumb_prompt_b": "a burning galaxy note 7 on a black background with an iPhone silhouette on the right",
+    "thumb_query": "Samsung vs Apple courtroom drama thumbnail",
     "thumb_emotion": "shocked",
     "cast": {
      "main": {
-      "hat": "none",
-      "hair": "side",
-      "mustache": false,
+      "hat": "fedora",
+      "hair": "none",
+      "mustache": true,
       "beard": false,
       "glasses": false,
-      "suit_color": "#0078d4",
-      "hat_color": "#000000"
+      "suit_color": "#2f5fb3",
+      "hat_color": "#4f6b3a"
      },
-     "rival": {
-      "hat": "beanie",
-      "hair": "spiky",
-      "mustache": false,
-      "beard": false,
-      "glasses": true,
-      "suit_color": "#4285f4",
-      "hat_color": "#ffffff"
-     }
+     "rival": null
     },
-    "pinned_comment": "Do you think one company copying another's features is unethical, or just smart business? Let us know in the comments!",
+    "pinned_comment": "Which moment do you think defined the Samsung‑Apple rivalry the most – the $1.049 B jury award or the Galaxy Note 7 recall?",
     "verify": [
-     "Google configured 100 nonsensical queries as a honeypot in October 2010.",
-     "Bing returned the same results as Google for 9 out of the 100 queries.",
-     "Microsoft considered acquiring Slack for $8 billion on March 4, 2016.",
-     "Bill Gates reportedly opposed the Slack acquisition.",
-     "Microsoft announced Teams on November 2, 2016.",
-     "Teams had 44 million daily active users by March 19, 2020.",
-     "Microsoft 365 Copilot was announced on March 16, 2023.",
-     "Copilot pricing was $30 per user per month as of July 2023."
+     "Samsung Electronics was founded in 1969 and is headquartered in Yeongtong District, Suwon, South Korea.",
+     "In 2025 the company reported record revenue of ₩333.61 trillion (US$248.91 billion) and operating profit of ₩43.6 trillion (US$32.53 billion).",
+     "As of September 2026 its market capitalization was about US$1.2 trillion.",
+     "Samsung has been the largest television manufacturer by revenue every year since 2006.",
+     "Together with Apple Inc., it is one of the two largest smartphone vendors; Samsung has frequently led global unit shipments since 2012.",
+     "Samsung was the largest phone manufacturer in the world from 2012 to 2022 and still is the largest Android phone maker.",
+     "Samsung first supplied memory for early iPod devices in 2005.",
+     "In 2012 Samsung’s component sales to Apple were thought to be worth roughly $8 billion.",
+     "Apple sued Samsung on 15 April 2011 in the U.S. District Court for the Northern District of California.",
+     "The jury on 24 August 2012 awarded Apple $1.049 billion in damages against Samsung.",
+     "On 31 August 2012 the Tokyo District Court ruled Samsung’s devices did not violate an Apple patent.",
+     "On 18 October 2012 the U.K. High Court ruled Samsung did not infringe Apple’s design patents.",
+     "In 2004 Samsung developed the world’s first 8 GB NAND flash memory chip.",
+     "In 2005 Samsung sealed a deal to supply Apple with memory chips.",
+     "In 2007 Samsung overtook Motorola to become the world’s second‑largest smartphone manufacturer.",
+     "In 2016 Samsung’s Galaxy Note 7 batteries overheated, prompting a global recall.",
+     "In November 2016 Samsung announced the acquisition of Harman International Industries for $8 bn."
     ],
     "chapters": [
      {
-      "title": "The Honeypot Trap",
+      "title": "Cold Open: The $1.049 B Verdict",
       "key_points": [
-       "In October 2010, Google suspected Bing of copying its auto-correct results.",
-       "Google set a trap by configuring 100 nonsensical queries like 'hiybbprqag'.",
-       "The goal was to see if Bing would return the same irrelevant results as Google.",
-       "This was a covert operation to prove plagiarism in real-time."
+       "August 24 2012: Jury awards Apple $1.049 billion against Samsung.",
+       "The decision shocked both companies and set the tone for years of litigation.",
+       "We’ll trace how this courtroom drama began and why it matters today."
       ]
      },
      {
-      "title": "The 9/100 Betrayal",
+      "title": "Origins of a Rivalry",
       "key_points": [
-       "Bing started returning the same results as Google for 9 of the 100 queries.",
-       "The only connection was that Google's results connected the two.",
-       "Microsoft's spokesperson denied it: 'We do not copy Google's results.'",
-       "Bing VP Harry Shum claimed they used 1,000 different signals."
+       "Samsung founded in 1969, Apple in 1976, both now tech giants.",
+       "2004: Samsung creates first 8 GB NAND flash chip.",
+       "2005: Samsung supplies memory chips to Apple’s early iPods."
       ]
      },
      {
-      "title": "The Search War: Algorithms vs. Ego",
+      "title": "First Sparks: Patents and Partnerships",
       "key_points": [
-       "The rivalry went beyond code to brand reputation.",
-       "Google accused Bing of imitating auto-correct for misspellings.",
-       "Microsoft argued the data came from its own users' clickstream.",
-       "The public debate intensified the rivalry between the tech giants."
+       "2011: Apple sues Samsung in California, alleging design theft.",
+       "2012: Tokyo and U.K. courts rule Samsung does not infringe Apple patents.",
+       "Mid‑2024: The lawsuits become a global media circus."
       ]
      },
      {
-      "title": "The $8 Billion Missed Opportunity",
+      "title": "The Market Battle Ramps Up",
       "key_points": [
-       "On March 4, 2016, Microsoft considered buying Slack for $8 billion.",
-       "Bill Gates reportedly opposed the deal, favoring Skype for Business.",
-       "This internal conflict shaped Microsoft's future strategy.",
-       "The decision to reject Slack became a major talking point later."
+       "Since 2012 Samsung frequently leads global smartphone shipments.",
+       "2012: Samsung’s component sales to Apple worth roughly $8 billion.",
+       "2017‑2022: Samsung remains the largest Android phone maker."
       ]
      },
      {
-      "title": "Rise of Teams: The Comeback",
+      "title": "The Note 7 Disaster",
       "key_points": [
-       "Microsoft announced Teams on November 2, 2016, in New York.",
-       "Teams launched worldwide on March 14, 2017.",
-       "By March 2020, Teams had 44 million daily active users.",
-       "In April 2020, Teams logged 4.1 billion meeting minutes in one day."
+       "2016: Galaxy Note 7 batteries overheat, triggering a worldwide recall.",
+       "The recall costs Samsung billions and gives Apple a market opening.",
+       "How a single product failure reshaped consumer trust."
       ]
      },
      {
-      "title": "Retiring the Old Guard",
+      "title": "Turning Point: The $8 B Harman Deal",
       "key_points": [
-       "In September 2019, Microsoft announced the retirement of Skype for Business.",
-       "The retirement took effect on July 31, 2021.",
-       "This marked the end of an era for Microsoft's communication tools.",
-       "Teams became the central hub for collaboration."
+       "November 2016: Samsung buys Harman International for $8 billion.",
+       "Diversifies revenue beyond smartphones, cushioning future losses.",
+       "Apple responds by expanding services, shifting focus from hardware alone."
       ]
      },
      {
-      "title": "The AI Pivot: Copilot Launch",
+      "title": "Recent Turbulence and Triumphs",
       "key_points": [
-       "Microsoft launched Copilot in February 2023 to replace Cortana.",
-       "On March 16, 2023, Microsoft 365 Copilot was announced.",
-       "It was tested by 20 initial users at the time of announcement.",
-       "By May 2023, 600 customers had early access."
+       "2024: 28,000 Samsung workers strike, highlighting internal pressures.",
+       "2025: Samsung reports record ₩333.61 trillion revenue and ₩43.6 trillion profit.",
+       "2025: Samsung tops YouGov’s ‘Best Global Brands’ list."
       ]
      },
      {
-      "title": "The New Battleground: $30 a Month",
+      "title": "Future Outlook: Will One Win?",
       "key_points": [
-       "As of July 2023, Copilot cost $30 per user, per month.",
-       "This pricing targeted specific Microsoft 365 customers.",
-       "Microsoft introduced a rebranded 365 app in January 2025.",
-       "The rivalry now extends into the AI assistant market."
+       "Both brands now dominate 5G, foldable, and services markets.",
+       "Legal battles have settled, but competition remains fierce.",
+       "What the next decade holds for the Samsung‑Apple smartphone showdown."
       ]
      }
     ],
-    "title": "The Honeypot: How Google Caught Bing",
+    "title": "Samsung vs. Apple: $1.049 Billion Jury Verdict",
     "alt_titles": [
-     "How Google Trapped Microsoft with 100 Fakes",
-     "Did Microsoft Copy Google? The $8B Clue",
-     "The 9/100 Betrayal: Bing vs Google",
-     "Why Microsoft Refused the $8B Slack Deal"
+     "Who Won the 2012 Smartphone War?",
+     "How Samsung Turned a $8 B Deal into a $1 B Lawsuit",
+     "The Rivalry That Burned: Galaxy Note 7 vs. iPhone",
+     "Why Two Giants Keep Fighting Over the Same Pocket"
     ]
    }
   },
   "long_chapter_1": {
    "ok": true,
-   "sec": 49.8,
+   "sec": 22.0,
    "out": {
     "scenes": [
      {
-      "narration": "October 2010. Google’s engineers noticed something weird. Bing’s auto-correct was suspiciously similar to theirs. Too similar. It wasn’t a coincidence; it was a pattern. They suspected Bing was scraping their data in real-time. This was less about search results and more about intellectual property theft. The suspicion grew into a plan.",
-      "emotion": "worried",
-      "background": "A sterile, dimly lit server room with blinking blue lights",
+      "narration": "On August 24, 2012 a jury in San Jose handed Apple a $1.049 billion verdict against Samsung. The courtroom was silent, the numbers on the screen glaring like a neon sign. You’ll see why that single judgment felt like a financial earthquake. It wasn’t just about patents; it was about market dominance and a battle for the next big screen. By the end you’ll know how a courtroom can reshape an industry.",
+      "emotion": "shocked",
+      "background": "a federal courtroom filled with wooden benches and a high ceiling",
+      "show_character": true,
+      "rival": false,
+      "action": "stand",
+      "prop": "briefcase",
+      "effect": "none",
+      "gag": "none",
+      "extras": 2,
+      "mood": "day",
+      "sign_text": "",
+      "search": "jury verdict",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "The decision sent ripples through both giants. Apple’s legal team lifted a contract, Samsung’s side lowered their heads. The shock was palpable, like a phone dropping on a marble floor. It set the tone for years of lawsuits, each one trying to out‑maneuver the other. You’ll see how that one number became a benchmark for every future clash in the smartphone arena.",
+      "emotion": "neutral",
+      "background": "the same federal courtroom, now echoing with murmurs",
+      "show_character": true,
+      "rival": true,
+      "action": "walk_across",
+      "prop": "contract",
+      "effect": "none",
+      "gag": "fall_over",
+      "extras": 3,
+      "mood": "crisis",
+      "sign_text": "VERDICT",
+      "search": "legal documents",
+      "chart": null,
+      "image_prompt": ""
+     },
+     {
+      "narration": "Let’s put the figure into perspective. A single counter shows $1.049 billion – the exact amount the jury awarded Apple. That sum dwarfs the average annual profit of many tech firms at the time. It’s a number that turned boardrooms into war rooms, because every dollar represented market share, R&D budgets, and the next flagship phone. By the end you’ll grasp why that counter mattered more than any press release.",
+      "emotion": "thinking",
+      "background": "a modern office conference room with a large screen",
       "show_character": true,
       "rival": false,
       "action": "stand",
@@ -328,136 +680,237 @@
       "effect": "none",
       "gag": "none",
       "extras": 1,
-      "mood": "night",
+      "mood": "gold",
       "sign_text": "",
-      "search": "server rack",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Google decided to test the theory. They didn’t just watch; they set a trap. They created one hundred nonsensical queries. Strings like 'hiybbprqag'. These were gibberish, errors no human would make intentionally. The goal was simple: see if Bing would return the same irrelevant results. If it did, the plagiarism was proven.",
-      "emotion": "smug",
-      "background": "A sterile, dimly lit server room with blinking blue lights",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "cold",
-      "sign_text": "",
-      "search": "keyboard",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "This was a covert operation. No press releases, no public accusations. Just data flowing through invisible pipes. The trap was elegant in its simplicity. If Bing copied Google’s errors, it proved they were mirroring the backend. It was a digital honeypot. The bait wasn’t money; it was misleading information. And the hunter was waiting patiently.",
-      "emotion": "thinking",
-      "background": "A sterile, dimly lit server room with blinking blue lights",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "coffee",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "crisis",
-      "sign_text": "",
-      "search": "monitor",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The results came back. And they were damning. Bing returned the exact same nonsensical suggestions for the gibberish queries. It wasn’t just similar; it was identical. This proved Bing was scraping Google’s auto-correct results directly. The trap had snapped shut. It was a rare moment where a tech giant caught another red-handed. The evidence was irrefutable.",
-      "emotion": "shocked",
-      "background": "A sterile, dimly lit server room with blinking blue lights",
-      "show_character": true,
-      "rival": true,
-      "action": "stand",
-      "prop": "none",
-      "effect": "smoke",
-      "gag": "fall_over",
-      "extras": 0,
-      "mood": "crisis",
-      "sign_text": "",
-      "search": "screen",
+      "search": "chart screen",
       "chart": {
        "type": "counter",
-       "title": "Trap Queries",
-       "prefix": "",
-       "suffix": "",
-       "source": "Google Internal Report",
+       "title": "Verdict Amount",
+       "prefix": "$",
+       "suffix": "B",
+       "source": "court records",
        "points": [
         [
-         "Nonsensical Qu",
-         100.0
+         "Apple vs Samsu",
+         1.049
         ]
        ]
       },
       "image_prompt": ""
+     },
+     {
+      "narration": "Now the courtroom drama has become a case study in corporate strategy. In a sleek showroom you’ll spot the latest phones, each a reminder of that $1.049 billion echo. Samsung’s new flagship slides in, Apple’s latest iPhone glints beside it. The rivalry isn’t over; it’s just changed shape. By the end of this chapter you’ll understand why the verdict still fuels every product launch you see today.",
+      "emotion": "smug",
+      "background": "a high‑tech showroom with glass displays and polished floors",
+      "show_character": true,
+      "rival": true,
+      "action": "walk_in",
+      "prop": "phone",
+      "effect": "none",
+      "gag": "spin",
+      "extras": 2,
+      "mood": "night",
+      "sign_text": "NEXT",
+      "search": "smartphone display",
+      "chart": null,
+      "image_prompt": ""
      }
     ],
-    "fact_box": "Google used 100 fake typos to catch Bing.",
-    "cliffhanger": "What did Google do next?",
+    "fact_box": "The verdict was the largest tech patent award ever.",
+    "cliffhanger": "What sparked the next lawsuit?",
     "verify": [
-     "October 2010",
-     "100 nonsensical queries",
-     "Bing returned identical results"
+     "August 24 2012 jury awarded Apple $1.049 billion",
+     "Verdict amount $1.049 billion"
     ]
    }
   }
  },
+ "groq_ids": [
+  "canopylabs/orpheus-arabic-saudi",
+  "whisper-large-v3",
+  "whisper-large-v3-turbo",
+  "openai/gpt-oss-20b",
+  "allam-2-7b",
+  "openai/gpt-oss-safeguard-20b",
+  "openai/gpt-oss-120b",
+  "meta-llama/llama-prompt-guard-2-22m",
+  "meta-llama/llama-prompt-guard-2-86m",
+  "canopylabs/orpheus-v1-english",
+  "qwen/qwen3.8-27b"
+ ],
+ "short_preview": {
+  "title": "Zoom’s Meteoric Rise During COVID‑19",
+  "topic": "The Numbers",
+  "brand": "Zoom",
+  "scenes": [
+   {
+    "narration": "By April 2020 Zoom hosted over 300 million daily meeting participants – a number no one expected.",
+    "emotion": "shocked",
+    "gag": "jump",
+    "effect": "none",
+    "mood": "night",
+    "action": "walk_in",
+    "prop": "laptop"
+   },
+   {
+    "narration": "Zoom started as a 15‑person beta in August 2012, barely a footnote in video chat history.",
+    "emotion": "neutral",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
+    "action": "stand",
+    "prop": "phone"
+   },
+   {
+    "narration": "Version 1.0 in January 2013 lifted the limit to 25, and the first month delivered 400 000 users.",
+    "emotion": "thinking",
+    "gag": "none",
+    "effect": "none",
+    "mood": "warm",
+    "action": "walk_across",
+    "prop": "coffee"
+   },
+   {
+    "narration": "By the end of 2013 the user base topped one million – still tiny compared to what came next.",
+    "emotion": "happy",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
+    "action": "stand",
+    "prop": "none"
+   },
+   {
+    "narration": "Then February 2020 added 2.22 million users – more than the whole of 2019 combined.",
+    "emotion": "excited",
+    "gag": "spin",
+    "effect": "none",
+    "mood": "gold",
+    "action": "walk_in",
+    "prop": "briefcase"
+   },
+   {
+    "narration": "March 2020 saw 2.13 million app downloads, and the world suddenly needed a Zoom room in every living room.",
+    "emotion": "shocked",
+    "gag": "fall_over",
+    "effect": "none",
+    "mood": "crisis",
+    "action": "stand",
+    "prop": "phone"
+   },
+   {
+    "narration": "Zoom even became the 5th most downloaded app of 2020, behind TikTok, WhatsApp, Facebook and Instagram.",
+    "emotion": "smug",
+    "gag": "jump",
+    "effect": "confetti",
+    "mood": "gold",
+    "action": "walk_across",
+    "prop": "rocket"
+   },
+   {
+    "narration": "So next time you see a “Zoom room” sign in a San Francisco listing, remember: a 15‑person beta became a pandemic staple.",
+    "emotion": "thinking",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
+    "action": "stand",
+    "prop": "none"
+   },
+   {
+    "narration": "What crazy number will your startup hit next? Drop a guess below!",
+    "emotion": "excited",
+    "gag": "none",
+    "effect": "none",
+    "mood": "day",
+    "action": "stand",
+    "prop": "none"
+   }
+  ],
+  "words": 154
+ },
+ "before_producer": [
+  "As of April 2020, Zoom saw over 300 million daily meeting participants – a staggering amount of join‑ins.",
+  "Zoom began as a 15‑person beta in August 2012, essentially a footnote in video‑chat history.",
+  "Version 1.0 in January 2013 lifted the limit to 25, and the first month delivered 400 000 users.",
+  "By the end of 2013 the user base topped one million – still tiny compared to what came next.",
+  "Then February 2020 added 2.22 million users – more than the whole of 2019 combined.",
+  "March 2020 saw 2.13 million app downloads, and suddenly every living room needed its own Zoom room.",
+  "Zoom even became the 5th most downloaded app of 2020, behind TikTok, WhatsApp, Facebook and Instagram.",
+  "So the next time a “Zoom room” sign pops up in a San Francisco listing, remember: a 15‑person beta became a pandemic staple.",
+  "What wild number will your startup hit next? Drop a guess below!"
+ ],
+ "short_final": [
+  "By April 2020, Zoom had over 300 million daily participants – enough to fill a stadium, then some, every day.",
+  "Zoom started as a 15‑person beta in August 2012, a footnote in video‑chat history.",
+  "Version 1.0 launched Jan 2013, raising the limit to 25; the first month brought 400 000 users.",
+  "By end‑2013 the base topped one million – still tiny versus what followed.",
+  "Feb 2020 added 2.22 million users – more than all of 2019 combined.",
+  "Mar 2020 saw 2.13 million downloads; suddenly every living room needed a Zoom room.",
+  "Zoom became the 5th most downloaded app of 2020, behind TikTok, WhatsApp, Facebook and Instagram.",
+  "Next time a “Zoom room” sign appears in San Francisco, recall: a 15‑person beta became 2020’s hottest amenity.",
+  "What wild number will your startup hit next? Drop a guess below!"
+ ],
+ "short_facts": [
+  "A beta version of Zoom that could host conferences with only up to 15 video participants was launched on August 21, 2012.",
+  "Version 1.0 of Zoom was released on January 25, 2013, increasing the participant limit to 25.",
+  "By the end of its first month, Zoom had 400,000 users.",
+  "By 2013, Zoom had more than one million users.",
+  "By February 2020, Zoom had gained 2.22 million users in 2020 – more than it amassed in the entirety of 2019.",
+  "In March 2020, the Zoom app was downloaded 2.13 million times.",
+  "As of April 2020, Zoom had more than 300 million daily meeting participants.",
+  "Zoom was one of the most downloaded mobile apps worldwide in 2020 with over 500 million downloads.",
+  "Zoom’s mobile app was the 5th most downloaded mobile app in 2020, behind TikTok, WhatsApp, Facebook, and Instagram.",
+  "Zoom announced its first hardware‑as‑a‑service products in July 2020 and made the Zoom for Home‑DTEN ME available in August 2020."
+ ],
  "long_preview": {
-  "title": "The Honeypot: How Google Caught Bing",
-  "topic": "The Rivalry: Microsoft vs Google Search Engine War",
+  "title": "Samsung vs. Apple: $1.049 Billion Jury Verdict",
+  "topic": "Smartphone Showdown: Samsung vs. Apple",
   "chapters": [
-   "The Honeypot Trap",
-   "The 9/100 Betrayal",
-   "The Search War: Algorithms vs. Ego",
-   "The $8 Billion Missed Opportunity",
-   "Rise of Teams: The Comeback",
-   "Retiring the Old Guard",
-   "The AI Pivot: Copilot Launch",
-   "The New Battleground: $30 a Month"
+   "Cold Open: The $1.049 B Verdict",
+   "Origins of a Rivalry",
+   "First Sparks: Patents and Partnerships",
+   "The Market Battle Ramps Up",
+   "The Note 7 Disaster",
+   "Turning Point: The $8 B Harman Deal",
+   "Recent Turbulence and Triumphs",
+   "Future Outlook: Will One Win?"
   ]
  },
  "long_chapter_1": [
   {
-   "narration": "October 2010. Google’s engineers noticed something weird. Bing’s auto-correct was suspiciously similar to theirs. Too similar. It wasn’t a coincidence; it was a pattern. They suspected Bing was scraping their data in real-time. This was less about search results and more about intellectual property theft. The suspicion grew into a plan.",
+   "narration": "On August 24, 2012 a jury in San Jose handed Apple a $1.049 billion verdict against Samsung. The courtroom was silent, the numbers on the screen glaring like a neon sign. You’ll see why that single judgment felt like a financial earthquake. It wasn’t just about patents; it was about market dominance and a battle for the next big screen. By the end you’ll know how a courtroom can reshape an industry.",
    "gag": "none",
    "effect": "none",
    "chart": null
   },
   {
-   "narration": "Google decided to test the theory. They didn’t just watch; they set a trap. They created one hundred nonsensical queries. Strings like 'hiybbprqag'. These were gibberish, errors no human would make intentionally. The goal was simple: see if Bing would return the same irrelevant results. If it did, the plagiarism was proven.",
-   "gag": "none",
-   "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "This was a covert operation. No press releases, no public accusations. Just data flowing through invisible pipes. The trap was elegant in its simplicity. If Bing copied Google’s errors, it proved they were mirroring the backend. It was a digital honeypot. The bait wasn’t money; it was misleading information. And the hunter was waiting patiently.",
-   "gag": "none",
-   "effect": "none",
-   "chart": null
-  },
-  {
-   "narration": "The results came back. And they were damning. Bing returned the exact same nonsensical suggestions for the gibberish queries. It wasn’t just similar; it was identical. This proved Bing was scraping Google’s auto-correct results directly. The trap had snapped shut. It was a rare moment where a tech giant caught another red-handed. The evidence was irrefutable.",
+   "narration": "The decision sent ripples through both giants. Apple’s legal team lifted a contract, Samsung’s side lowered their heads. The shock was palpable, like a phone dropping on a marble floor. It set the tone for years of lawsuits, each one trying to out‑maneuver the other. You’ll see how that one number became a benchmark for every future clash in the smartphone arena.",
    "gag": "fall_over",
-   "effect": "smoke",
+   "effect": "none",
+   "chart": null
+  },
+  {
+   "narration": "Let’s put the figure into perspective. A single counter shows $1.049 billion – the exact amount the jury awarded Apple. That sum dwarfs the average annual profit of many tech firms at the time. It’s a number that turned boardrooms into war rooms, because every dollar represented market share, R&D budgets, and the next flagship phone. By the end you’ll grasp why that counter mattered more than any press release.",
+   "gag": "none",
+   "effect": "none",
    "chart": {
     "type": "counter",
-    "title": "Trap Queries",
-    "prefix": "",
-    "suffix": "",
-    "source": "Google Internal Report",
+    "title": "Verdict Amount",
+    "prefix": "$",
+    "suffix": "B",
+    "source": "court records",
     "points": [
      [
-      "Nonsensical Qu",
-      100.0
+      "Apple vs Samsu",
+      1.049
      ]
     ]
    }
+  },
+  {
+   "narration": "Now the courtroom drama has become a case study in corporate strategy. In a sleek showroom you’ll spot the latest phones, each a reminder of that $1.049 billion echo. Samsung’s new flagship slides in, Apple’s latest iPhone glints beside it. The rivalry isn’t over; it’s just changed shape. By the end of this chapter you’ll understand why the verdict still fuels every product launch you see today.",
+   "gag": "spin",
+   "effect": "none",
+   "chart": null
   }
  ],
  "ground_log": [
