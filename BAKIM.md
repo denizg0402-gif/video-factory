@@ -101,3 +101,8 @@ Otomasyon bir şirket gibi çalışır:
 Bildirimde kısa bir "yönetim raporu" gelir. "Video ON HOLD" bildirimi gelirse video YouTube'da
 liste dışı (unlisted) durur: izle, sorun yoksa YouTube Studio'da "Herkese açık" yap. Bekletme nadirdir:
 sadece başlık yoksa, video çok kısa/uzunsa, yapımcı puanı 5'in altındaysa ya da çok bilgi doğrulanamadıysa.
+
+## Yedek senaryo deposu ve "videosuz gün olmasın" kuralı
+- Her pazar akşamı (21:17) otomasyon 2 hazır, doğruluğu kontrol edilmiş Short senaryosu yazıp bank/
+  klasörüne koyar (en fazla 3). Bir sabah bütün yapay zekalar çalışmazsa video bunlardan biriyle yapılır.
+- Uzun video iki denemede de yapılamazsa, o gün yerine bir Short yapılır. Kanal hiçbir gün boş kalmaz.

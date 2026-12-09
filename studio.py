@@ -192,6 +192,8 @@ def decide(kind, out=None):
     meta_path = os.path.join(out, "meta.json")
     with open(meta_path, encoding="utf-8") as fh:
         meta = json.load(fh)
+    if kind == "auto":  # e.g. the long-video day fell back to a Short
+        kind = meta.get("kind", "long")
     try:
         with open(os.path.join(out, "qc_report.json"), encoding="utf-8") as fh:
             qc = json.load(fh)

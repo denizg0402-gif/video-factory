@@ -22,6 +22,7 @@ import requests
 from PIL import Image
 
 import agents
+import bank
 import learn
 from studio import Studio
 import fx
@@ -690,13 +691,9 @@ def make_cast(data, h, w=None):
     return cast
 
 
-def main():
-    shutil.rmtree(WORK, ignore_errors=True)
-    WORK.mkdir()
-    OUT.mkdir(exist_ok=True)
-
-    used = json.loads(HIST.read_text()) if HIST.exists() else []
-    S = Studio("short")
+def write_short(used, S):
+    """Everything with words: story, script, the agent team, titles, description, translations.
+    Returns the finished script (render-ready). Raises SystemExit when no AI writer works."""
     data = generate_script(used)
     words0 = sum(len(s["narration"].split()) for s in data["scenes"])
     S.log("content", "Hikaye avcısı + araştırmacı", "ok" if data.get("pick") else "warn",
@@ -767,6 +764,28 @@ def main():
             best = 0
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
+    data["tags"] = [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])][:12]
+    data["localizations"] = agents.translate_meta(ask_light, data["title"][:95], data.get("description", ""))
+    S.log("publishing", "Çevirmen", "ok" if data["localizations"] else "warn",
+          f"{len(data['localizations'])} languages")
+    return data
+
+
+def main():
+    shutil.rmtree(WORK, ignore_errors=True)
+    WORK.mkdir()
+    OUT.mkdir(exist_ok=True)
+
+    used = json.loads(HIST.read_text()) if HIST.exists() else []
+    S = Studio("short")
+    try:
+        data = write_short(used, S)
+    except SystemExit as e:  # every AI writer is down (daily limits): use a ready script from the bank
+        data = bank.take("short", used)
+        if not data:
+            raise
+        S.log("content", "Yedek senaryo deposu", "warn", f"{e} - used a banked script: {data['title'][:60]}",
+              topic=data.get("topic") or data["title"], producer_overall=(data.get("producer") or {}).get("overall"))
     voice = NARRATOR
     print("Voice:", voice, "| Cast:", data.get("cast"))
 
@@ -822,7 +841,7 @@ def main():
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)], cwd=WORK)
 
-    tags = [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])][:12]
+    tags = data.get("tags", [])
     info = (f"TITLE:\n{data['title'][:95]}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"
             f"#Shorts #business #brandstory\n\nTAGS:\n{', '.join(tags)}\n\n"
             + ("OTHER TITLE OPTIONS:\n" + "\n".join(f"- {t}" for t in data.get("alt_titles", [])) + "\n\n"
@@ -837,9 +856,8 @@ def main():
     S.log("production", "Ses + görüntü + montaj", "ok" if visuals._state["used"] else "warn",
           f"{offset:.0f}s, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1))
     rest = sources_line(data.get("sources")) + "#Shorts #business #brandstory"
-    loc = agents.translate_meta(ask_light, data["title"][:95], data.get("description", ""))
-    S.log("publishing", "Çevirmen", "ok" if loc else "warn", f"{len(loc)} languages")
-    write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None, loc, rest)
+    write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None,
+               data.get("localizations"), rest)
 
     used.append(" - ".join(x for x in (data.get("brand"), data.get("topic") or data["title"]) if x))
     HIST.write_text(json.dumps(used, indent=1))

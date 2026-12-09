@@ -1,0 +1,42 @@
+name: Script bank
+
+# Sunday evening (when the day's AI limits are unused) it writes up to 2 finished, fact-checked Short
+# scripts into bank/. If every AI writer is down on a production morning, the video is made from one of them.
+on:
+  schedule:
+    - cron: "17 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: script-bank
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Write scripts
+        continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python bank.py fill 2
+      - name: Save the bank
+        run: |
+          git config user.name "video-factory"
+          git config user.email "bot@users.noreply.github.com"
+          git add bank/short_*.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "script bank"
+          git pull --rebase -X theirs && git push

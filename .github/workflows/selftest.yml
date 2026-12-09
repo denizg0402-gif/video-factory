@@ -55,5 +55,7 @@ jobs:
         run: python tests/learn_test.py
       - name: Studio inspectors + CEO decision test
         run: python tests/studio_test.py
+      - name: Script bank test
+        run: python tests/bank_test.py
       - name: Smoke test (Short + long video, faked network)
         run: python tests/smoke_test.py all

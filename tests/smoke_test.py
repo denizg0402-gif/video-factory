@@ -155,6 +155,25 @@ if __name__ == "__main__":
     if what in ("short", "all"):
         main.main()
         check_outputs(["short.mp4", "upload_info.txt", "meta.json"])
+    if what in ("bank", "all"):  # every AI writer down: the Short must come from the script bank
+        import bank
+        import studio
+        bank.BANK = tempfile.mkdtemp()
+        hist = main.HIST
+        main.HIST = main.pathlib.Path(tempfile.mkdtemp()) / "topics.json"  # a fresh channel: no story used yet
+        bank.save("short", main.write_short([], studio.Studio("short", out=tempfile.mkdtemp())))
+
+        def down(used):
+            raise SystemExit("All LLM providers failed")
+        main.generate_script = down
+        main.main()
+        check_outputs(["short.mp4", "upload_info.txt", "meta.json"])
+        log = json.load(open(os.path.join(str(main.OUT), "studio_log.json"), encoding="utf-8"))
+        assert any(i["role"] == "Yedek senaryo deposu" for i in log["items"]), "bank not used"
+        assert bank.files("short") == [], "banked script not removed"
+        main.generate_script = fake_script
+        main.HIST = hist
+        print("BANK FALLBACK OK")
     if what in ("long", "all"):
         visuals._state.update(used=0, fails=0)
         lv.main()

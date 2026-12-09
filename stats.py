@@ -44,6 +44,8 @@ def iso_seconds(d):
 def channel_numbers(tok):
     ch = get(tok, "channels", part="statistics,contentDetails", mine="true")["items"][0]
     s = ch.get("statistics", {})
+    if s.get("hiddenSubscriberCount"):
+        print("subscriber count is hidden on the channel (YouTube Studio > Settings > Channel > Advanced)")
     return (int(s.get("subscriberCount") or 0), int(s.get("viewCount") or 0),
             ch["contentDetails"]["relatedPlaylists"]["uploads"])
 
