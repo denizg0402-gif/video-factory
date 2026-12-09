@@ -68,7 +68,7 @@ jobs:
         # every push: Short + script-bank fallback (~2 min). Saturday / by hand: the long video too (~7 min)
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            python tests/smoke_test.py short && python tests/smoke_test.py bank
+            python tests/smoke_test.py short && python tests/smoke_test.py bank && python tests/smoke_test.py voice
           else
             python tests/smoke_test.py all
           fi

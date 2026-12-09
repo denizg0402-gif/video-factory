@@ -24,7 +24,7 @@ import agents
 import learn
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, NARRATOR, WORK, ask, ask_light, ass_time,
-                  clean_scene, make_cast, norm_text, pick_background, run, voice_scene, write_meta, VOICE_RATE,
+                  clean_scene, make_cast, norm_text, pick_background, run, voice_all, write_meta, VOICE_RATE,
                   sources_line)
 
 W, H = 1280, 720
@@ -654,6 +654,7 @@ def main():
     VOICE_RATE["value"] = "+10%"
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
     pool, chart_times, kinds, places, chart_sfx = [], [], {}, {}, []
+    voiced = voice_all([sc["narration"] for scenes in chapters for sc in scenes], voice, "voice_", tail=0.12)
     offset, n_scene = 0.0, 0
     extras, fx_events = [], []   # on-screen boxes/cards and their sound effects
     for ci, scenes in enumerate(chapters):
@@ -672,7 +673,7 @@ def main():
         ch_start = offset
         last_bg = None
         for si, scene in enumerate(scenes):
-            words, length, wav = voice_scene(scene["narration"], voice, f"voice_{n_scene}", tail=0.12)
+            words, length, wav = voiced[n_scene]
             words = align_tokens(words, scene["narration"])
             audio_parts.append(wav)
             part = WORK / f"part_{n_scene}.mp4"

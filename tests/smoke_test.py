@@ -155,6 +155,27 @@ if __name__ == "__main__":
     if what in ("short", "all"):
         main.main()
         check_outputs(["short.mp4", "upload_info.txt", "meta.json"])
+    if what in ("voice", "all"):  # main voice dies half way: every scene must end up in the backup voice
+        main.WORK.mkdir(exist_ok=True)
+        calls = {"n": 0}
+
+        async def dying_synth(text, voice, path):
+            calls["n"] += 1
+            if calls["n"] > 2:
+                raise RuntimeError("close code 1006")
+            return await fake_synth(text, voice, path)
+        used_piper = []
+
+        def fake_piper(text, path):
+            used_piper.append(text)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=300:duration=1.5",
+                            "-ar", "22050", str(path)], check=True)
+        main.synth, main.piper_synth = dying_synth, fake_piper
+        main.time.sleep = lambda s: None
+        out = main.voice_all(["one two three", "four five six", "seven eight", "nine ten"], "v", "vt_")
+        assert len(out) == 4 and len(used_piper) == 4, f"mixed voices: piper used for {len(used_piper)} of 4"
+        main.synth, main.PIPER["dead_edge"] = fake_synth, False
+        print("VOICE FALLBACK OK (no mixed voices)")
     if what in ("bank", "all"):  # every AI writer down: the Short must come from the script bank
         import bank
         import studio

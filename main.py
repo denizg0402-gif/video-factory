@@ -503,14 +503,14 @@ def voice_scene(text, voice, base, tail=0.25):
     mp3, wav = WORK / f"{base}.mp3", WORK / f"{base}.wav"
     expected = max(1, len(text.split()))
     words, dur = [], 0.0
-    for attempt in range(0 if PIPER["dead_edge"] else 4):
+    for attempt in range(0 if PIPER["dead_edge"] else 6):  # the voice service often recovers within a minute
         try:
             words = asyncio.run(synth(text, voice, mp3))
             run(["ffmpeg", "-y", "-i", str(mp3), "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(wav)])
             dur = fx.wav_duration(wav)
         except (Exception, SystemExit) as e:  # noqa: BLE001
             print(f"  voice attempt {attempt + 1} failed: {str(e)[:120]}")
-            time.sleep(3 + attempt * 3)
+            time.sleep((3, 6, 12, 20, 30, 0)[attempt])
             continue
         too_short = dur < expected * 0.2          # nobody speaks 5 words per second
         cut = bool(words) and (len(words) < expected * 0.6 or words[-1][2] > dur + 0.3)
@@ -538,6 +538,19 @@ def voice_scene(text, voice, base, tail=0.25):
     run(["ffmpeg", "-y", "-i", str(wav), "-af", "apad", "-t", f"{length:.3f}", "-ar", "44100", "-ac", "1",
          "-c:a", "pcm_s16le", str(padded)])
     return words, length, padded
+
+
+def voice_all(texts, voice, prefix="voice_", tail=0.25):
+    """Voices every scene BEFORE the picture is made. If the main voice dies half way, the scenes already done
+    are voiced again with the backup voice: one video never switches voices in the middle."""
+    out = []
+    for i, text in enumerate(texts):
+        main_voice_alive = not PIPER["dead_edge"]
+        out.append(voice_scene(text, voice, f"{prefix}{i}", tail))
+        if main_voice_alive and PIPER["dead_edge"] and i > 0:
+            print("main voice failed mid-video: re-voicing the earlier scenes with the backup voice")
+            out = [voice_scene(t, voice, f"{prefix}{k}", tail) for k, t in enumerate(texts[:i])] + out[-1:]
+    return out
 
 
 # ---------------------------------------------------------------- Footage
@@ -795,8 +808,9 @@ def main():
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
     offset = 0.0
+    voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06)
     for i, scene in enumerate(data["scenes"]):
-        words, length, wav = voice_scene(scene["narration"], voice, f"voice_{i}", tail=0.06)
+        words, length, wav = voiced[i]
         audio_parts.append(wav)
         out = WORK / f"scene_{i}.mp4"
         if scene.get("chart"):
