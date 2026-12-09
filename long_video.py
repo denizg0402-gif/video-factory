@@ -22,6 +22,7 @@ import rig
 import scene as scene_mod
 import agents
 import learn
+from studio import Studio
 from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, NARRATOR, WORK, ask, ask_light, ass_time,
                   clean_scene, make_cast, norm_text, pick_background, run, voice_scene, write_meta, VOICE_RATE,
                   sources_line)
@@ -552,6 +553,7 @@ def main():
     OUT.mkdir(exist_ok=True)
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
+    S = Studio("long")
     angle = learn.pick_angle(ANGLES, "long")
     print("Story angle:", angle)
     pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)")
@@ -561,6 +563,8 @@ def main():
     o["chapters"] = o["chapters"][:N_CHAPTERS]
     titles = [c["title"] for c in o["chapters"]]
     print("Topic:", o["topic"], "|", o["title"], "| Cast:", o.get("cast"))
+    S.log("content", "Hikaye avcısı + araştırmacı", "ok" if pick else "warn",
+          (pick or {}).get("topic", "no verified story, free writing"), topic=o["topic"], angle=angle)
 
     chapters, verify = [], list(o.get("verify", []))
     for i in range(len(o["chapters"])):
@@ -575,27 +579,41 @@ def main():
     # ---- agent team: length -> story -> comedy -> retention editor -> fact checkers -> producer -> packager
     total = sum(len(sc["narration"].split()) for scenes in chapters for sc in scenes)
     print(f"Script: {total} words (target {TARGET_WORDS})")
+    S.log("content", "Senarist", "ok", f"{len(chapters)} chapters, {total} words")
     if total < TARGET_WORDS * 0.9:  # too short for 9-10 minutes: lengthen the shortest chapters with true detail
         per = TARGET_WORDS // max(1, len(chapters))
         for scenes in sorted(chapters, key=lambda c: sum(len(s["narration"].split()) for s in c))[:4]:
             agents.expand(ask, scenes, per, agents.fact_sheet(o.get("_pick")))
+        total2 = sum(len(sc["narration"].split()) for scenes in chapters for sc in scenes)
+        S.log("content", "Uzunluk editörü", "fixed" if total2 > total else "warn", f"{total} -> {total2} words")
     context = f"{o['topic']} | {o['title']} | angle: {angle}"
+    n = 0
     for scenes in chapters:  # the story editor only steps in when a chapter reads like a dated list
-        agents.story_shape(ask, scenes, agents.fact_sheet(o.get("_pick")), "documentary chapter", max_ratio=1.3)
+        n += agents.story_shape(ask, scenes, agents.fact_sheet(o.get("_pick")), "documentary chapter", max_ratio=1.3)
+    S.log("content", "Hikaye editörü", "fixed" if n else "ok", f"{n} scenes rewritten as a story")
     flat = [sc for scenes in chapters for sc in scenes]
-    agents.punch_up(ask, flat, agents.fact_sheet(o.get("_pick")), jokes=3, max_ratio=1.3, chunk=16)
+    n = agents.punch_up(ask, flat, agents.fact_sheet(o.get("_pick")), jokes=3, max_ratio=1.3, chunk=16)
+    S.log("content", "Komedi yazarı", "fixed" if n else "ok", f"{n} jokes added")
     half = len(flat) // 2
     for part_scenes in (flat[:half], flat[half:]):  # two halves keep each request small
         agents.edit_for_retention(ask, part_scenes, context)
     notes, still = agents.fact_check(ask, flat, context, verify, agents.fact_sheet(o.get("_pick")))
     verify = still + verify
+    S.log("quality", "Doğruluk kontrolü", "fixed" if notes else "ok", f"{len(notes)} fixes, {len(still)} unconfirmed")
     web_notes, sources = agents.web_verify(flat, context, ask, o.get("_pick"))
+    S.log("quality", "Kaynak + web kontrolü", "fixed" if web_notes else "ok",
+          f"{len(web_notes)} fixes, {len(sources)} sources", unverified=len(still), sources=len(sources))
+    charts0 = sum(1 for s in flat if s.get("chart"))
     agents.validate_charts(flat, o.get("_pick"))
+    charts1 = sum(1 for s in flat if s.get("chart"))
+    S.log("quality", "Grafik denetçisi", "fixed" if charts1 < charts0 else "ok", f"{charts0 - charts1} charts removed")
     # the producer judges the opening (cold open + chapter 2): that is where most viewers decide to stay
     scores, better_title = agents.producer_review(ask, flat[:8], o.get("title", ""), o.get("thumb_number", ""),
                                                   "long YouTube video (opening chapters)",
                                                   agents.fact_sheet(o.get("_pick")), max_fix=3, max_ratio=1.25)
     o["producer"] = scores
+    S.log("quality", "Yapımcı", "ok" if scores else "skip", str(scores or "no score"),
+          producer_overall=(scores or {}).get("overall"))
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
@@ -623,6 +641,9 @@ def main():
         o["thumb_number"] = ""
     o["thumb_texts"] = [t for t in o["thumb_texts"] if t not in bad_screen]
     ok_outline(o)
+    S.log("quality", "Standartlar editörü", "fixed" if len(good) < len(now) or bad_screen else "ok",
+          f"{len(now) - len(good)} misleading titles removed")
+    S.log("publishing", "Paketleyici", "ok" if pk else "warn", o["title"][:80])
     o["agent_notes"] = notes
 
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
@@ -752,9 +773,12 @@ def main():
             "FACT CHECKER AGENT CORRECTED:\n" + ("\n".join(f"- {n}" for n in o.get("agent_notes", [])) or "- nothing")
             + "\n\nCHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
+    S.log("production", "Ses + görüntü + montaj", "ok" if visuals._state["used"] else "warn",
+          f"{mmss(offset)}, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1))
     rest = f"{chapter_lines}\n\n" + sources_line(o.get("sources")) + "#business #brandstory #businesshistory"
-    write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg",
-               agents.translate_meta(ask_light, o["title"], o.get("description", "")), rest)
+    loc = agents.translate_meta(ask_light, o["title"], o.get("description", ""))
+    S.log("publishing", "Çevirmen", "ok" if loc else "warn", f"{len(loc)} languages")
+    write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg", loc, rest)
 
     used.append(" - ".join(x for x in (o.get("brand"), o["topic"]) if x))
     HIST.write_text(json.dumps(used, indent=1))

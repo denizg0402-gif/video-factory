@@ -57,9 +57,20 @@ class FakeYouTube:
     def put(self, url, **kw):
         self.calls.append(("PUT", url))
         if "upload.example" in url:
+            hdr = kw.get("headers", {})
+            if hdr.get("Content-Range", "").startswith("bytes */"):  # progress question
+                self.calls.append(("ASK", hdr["Content-Range"]))
+                if self.mode == "lostanswer":
+                    return Resp(200, {"id": "VID123"})
+                return Resp(308, headers={"Range": "bytes=0-4"})
             if self.mode == "netdrop" and self.put_fails == 0:
                 self.put_fails += 1
                 raise upload.requests.ConnectionError("connection reset")
+            if self.mode == "lostanswer" and self.put_fails == 0:
+                self.put_fails += 1
+                raise upload.requests.ReadTimeout("answer lost")
+            if self.put_fails:
+                self.resumed_from = hdr.get("Content-Range")
             return Resp(200, {"id": "VID123"})
         if url.endswith("/videos") and "localizations" in kw.get("json", {}):
             self.loc = kw["json"]["localizations"]
@@ -92,13 +103,13 @@ class FakeYouTube:
         return Resp(204, {})
 
 
-def run(mode, state=None, kind="short", loc=None):
+def run(mode, state=None, kind="short", loc=None, hold=None):
     tmp = tempfile.mkdtemp()
     os.chdir(tmp)
     os.makedirs("output")
     with open("output/meta.json", "w") as fh:
         json.dump({"kind": kind, "title": "Test Title For Upload", "description": "Desc.", "tags": ["a"],
-                   "thumbnail": "thumbnail_a.jpg" if kind == "long" else None, "localizations": loc or {},
+                   "thumbnail": "thumbnail_a.jpg" if kind == "long" else None, "localizations": loc or {}, "hold": hold or [],
                    "video": "short.mp4" if kind == "short" else "long.mp4"}, fh)
     with open(f"output/{'short' if kind == 'short' else 'long'}.mp4", "wb") as fh:
         fh.write(b"0" * 2048)
@@ -167,6 +178,15 @@ if __name__ == "__main__":
     f, st, msg, out = run("schedfail")
     check("do NOT upload it again" in msg and st.get("last_upload_date") == today, "late failure: no duplicate")
 
+    f, st, msg, out = run("netdrop")
+    check(getattr(f, "resumed_from", "") .startswith("bytes 5-"), "after a drop the upload continues from byte 5")
+    f, st, msg, out = run("lostanswer")
+    ups = [c for c in f.calls if c[0] == "POST" and "upload/youtube/v3/videos" in c[1]]
+    check(len(ups) == 1 and "youtube=https://youtu.be/VID123" in out, "lost answer: no second copy uploaded")
+    f, st, msg, out = run("ok", hold=["fact check weak"])
+    sched = [c for c in f.calls if c[0] == "PUT" and c[1].endswith("/videos")]
+    check("ON HOLD" in msg and st.get("last_result") == "held" and not any(
+        "playlistItems" in c[1] for c in f.calls), "CEO hold: stays unlisted, no playlist, message explains")
     LOC = {"es": {"title": "El titulo", "description": "Desc es"}, "tr": {"title": "Başlık", "description": ""}}
     f, st, msg, out = run("ok", loc=LOC)
     check(f.loc == LOC and "youtube=" in out, "translated titles sent after scheduling")

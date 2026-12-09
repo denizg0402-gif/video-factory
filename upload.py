@@ -153,18 +153,43 @@ def upload_video(tok, path, body):
         raise Stop("YouTube daily upload quota reached - the zip is ready for a manual upload")
     r.raise_for_status()
     url = r.headers["Location"]
-    for attempt in range(4):  # network hiccups: resume where it stopped
+    sent = 0  # bytes YouTube has confirmed
+    for attempt in range(6):  # network hiccups: ask YouTube how far it got and continue from there
         try:
             with open(path, "rb") as fh:
-                up = requests.put(url, data=fh, headers={"Content-Type": "video/mp4"}, timeout=3600)
+                fh.seek(sent)
+                hdr = {"Content-Type": "video/mp4"}
+                if sent:
+                    hdr["Content-Range"] = f"bytes {sent}-{size - 1}/{size}"
+                up = requests.put(url, data=fh, headers=hdr, timeout=3600)
             if up.status_code in (200, 201):
                 return up.json()["id"]
-            if up.status_code not in (500, 502, 503, 504):
+            if up.status_code not in (308, 500, 502, 503, 504):
                 raise RuntimeError(f"upload failed {up.status_code} {up.text[:200]}")
         except requests.RequestException as e:
-            print("upload interrupted:", e)
-        time.sleep(10 * (attempt + 1))
-    raise RuntimeError("upload failed after 4 tries")
+            print("upload interrupted:", str(e)[:100])
+        time.sleep(min(60, 10 * (attempt + 1)))
+        sent, done = _upload_progress(url, size)
+        if done:  # it had arrived completely, only the answer was lost: no second copy
+            return done
+    raise RuntimeError("upload failed after 6 tries")
+
+
+def _upload_progress(url, size):
+    """Asks a resumable upload session how many bytes arrived. Returns (bytes, video id if complete)."""
+    try:
+        q = requests.put(url, headers={"Content-Range": f"bytes */{size}", "Content-Length": "0"}, timeout=60)
+    except requests.RequestException:
+        return 0, None
+    if q.status_code in (200, 201):
+        return size, q.json().get("id")
+    rng = q.headers.get("Range", "")  # e.g. "bytes=0-524287"
+    if q.status_code == 308 and rng.startswith("bytes=0-"):
+        try:
+            return int(rng.split("-")[1]) + 1, None
+        except ValueError:
+            pass
+    return 0, None
 
 
 def video_status(tok, vid):
@@ -189,7 +214,27 @@ def wait_processed(tok, vid, minutes=20):
     return item
 
 
+def _small_jpeg(path, limit=2_000_000):
+    """YouTube refuses thumbnails over 2 MB: re-save smaller if needed."""
+    if os.path.getsize(path) <= limit:
+        return path
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    if im.width > 1280:
+        im = im.resize((1280, round(im.height * 1280 / im.width)))
+    small = path.rsplit(".", 1)[0] + "_yt.jpg"
+    for q in (88, 80, 70, 60):
+        im.save(small, "JPEG", quality=q, optimize=True)
+        if os.path.getsize(small) <= limit:
+            break
+    return small
+
+
 def set_thumbnail(tok, vid, path):
+    try:
+        path = _small_jpeg(path)
+    except Exception as e:  # noqa: BLE001
+        print("thumbnail resize skipped:", e)
     with open(path, "rb") as fh:
         t = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": vid},
                           data=fh, headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"},
@@ -298,6 +343,17 @@ def finish(tok, vid, meta, body, st):
                    "upload the zip by hand")
     if meta.get("thumbnail") and os.path.exists(os.path.join("output", meta["thumbnail"])):
         print("thumbnail:", set_thumbnail(tok, vid, os.path.join("output", meta["thumbnail"])))
+    hold = [str(x) for x in meta.get("hold") or [] if x]
+    if hold:  # the studio's CEO did not approve it: stays unlisted until you look at it
+        try:
+            set_localizations(tok, vid, meta.get("localizations"))
+        except Exception:  # noqa: BLE001
+            pass
+        st.update(locked_until="", last_result="held", last_video=vid, approved=True)
+        save_state(st)
+        out("youtube", f"https://youtu.be/{vid}")
+        raise Stop("ON HOLD (not public): " + "; ".join(hold)[:200] + " - watch it; if it is fine, set it to "
+                   "Public in YouTube Studio")
     try:
         pid = add_to_playlist(tok, vid, meta.get("kind"))
         if pid:

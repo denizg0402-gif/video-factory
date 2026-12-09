@@ -104,6 +104,11 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
 
+      - name: Studio CEO decision (inspectors + publish or hold)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python studio.py decide short
+
       - name: Pack into one file
         id: pack
         run: python package.py short ${{ github.run_number }}
@@ -155,6 +160,9 @@ jobs:
           if [ -n "$YT" ]; then MSG="$MSG | YouTube: $YT ($YTMSG)"; elif [ -n "$YTMSG" ]; then MSG="$MSG | YouTube: $YTMSG"; fi
           HEAD="Short is ready - upload it by hand (tap to download)"; CLICK="$ZIP"
           if [ -n "$YT" ]; then HEAD="Short uploaded to YouTube - goes public 18:00"; CLICK="$YT"; fi
+          case "$YTMSG" in "ON HOLD"*) HEAD="Video ON HOLD - unlisted on YouTube, watch it and set Public";; esac
+          if [ -f output/studio_summary.txt ]; then MSG="$MSG
+          $(head -c 1200 output/studio_summary.txt)"; fi
           curl -s -H "Title: $HEAD" -H "Click: $CLICK" -H "Tags: movie_camera" \
             -H "Actions: view, Open page, $PAGE" --data-raw "$MSG" "https://ntfy.sh/$NTFY_TOPIC"
 

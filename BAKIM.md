@@ -88,3 +88,16 @@ Her pazartesi 12:17'de tablete "haftalık rapor" bildirimi gelir: abone sayısı
 haftalık izlenme, haftanın en iyi videosu. Otomasyon her videonun izlenmesini kaydeder (produced.json) ve
 daha çok izlenen hikaye türlerini (örneğin "THE COMEBACK") daha sık seçer; diğerlerini de denemeye devam eder.
 Elle yüklediğin videolar da başlıktan tanınır ve sayılır. Senin bir şey yapmana gerek yok.
+
+## Şirket yapısı (studio.py)
+Otomasyon bir şirket gibi çalışır:
+- **Genel Müdür**: her videodan sonra karar verir: YAYINLA ya da BEKLET.
+- **İçerik Müdürü**: hikaye avcısı, araştırmacı, senarist, hikaye editörü, komedi yazarı, uzunluk editörü.
+- **Kalite Müdürü**: doğruluk kontrolü, kaynak/web kontrolü, grafik denetçisi, yapımcı, standartlar editörü.
+- **Yapım Müdürü**: ses, görüntü, montaj, kalite kontrol.
+- **Yayın Müdürü**: paketleyici, çevirmen, kapak denetçisi, başlık/açıklama/etiket denetçisi, yükleyici.
+- **Analiz Müdürü**: haftalık rapor ve öğrenme.
+
+Bildirimde kısa bir "yönetim raporu" gelir. "Video ON HOLD" bildirimi gelirse video YouTube'da
+liste dışı (unlisted) durur: izle, sorun yoksa YouTube Studio'da "Herkese açık" yap. Bekletme nadirdir:
+sadece başlık yoksa, video çok kısa/uzunsa, yapımcı puanı 5'in altındaysa ya da çok bilgi doğrulanamadıysa.

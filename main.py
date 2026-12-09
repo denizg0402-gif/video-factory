@@ -23,6 +23,7 @@ from PIL import Image
 
 import agents
 import learn
+from studio import Studio
 import fx
 import rig
 import scene as scene_mod
@@ -695,7 +696,12 @@ def main():
     OUT.mkdir(exist_ok=True)
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
+    S = Studio("short")
     data = generate_script(used)
+    words0 = sum(len(s["narration"].split()) for s in data["scenes"])
+    S.log("content", "Hikaye avcısı + araştırmacı", "ok" if data.get("pick") else "warn",
+          (data.get("pick") or {}).get("topic", "no verified story, free writing"), topic=data.get("topic") or data["title"])
+    S.log("content", "Senarist", "ok", f"{len(data['scenes'])} scenes, {words0} words", angle=data.get("angle", ""))
     # ---- agent team: retention editor -> fact checker -> packager
     context = f"{data.get('topic')} | {data['title']} | YouTube Short, 40-55 seconds"
     agents.edit_for_retention(ask, data["scenes"], context, max_ratio=1.05,
@@ -703,14 +709,24 @@ def main():
     notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []),
                                      agents.fact_sheet(data.get("pick")))
     data["verify"] = still + data.get("verify", [])
+    S.log("quality", "Doğruluk kontrolü", "fixed" if notes else "ok", f"{len(notes)} fixes, {len(still)} unconfirmed")
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
+    S.log("quality", "Kaynak + web kontrolü", "fixed" if web_notes else "ok", f"{len(web_notes)} fixes, "
+          f"{len(sources)} sources", unverified=len(still), sources=len(sources))
+    charts0 = sum(1 for s in data["scenes"] if s.get("chart"))
     agents.validate_charts(data["scenes"], data.get("pick"))
-    agents.story_shape(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short", max_ratio=1.3)
-    agents.punch_up(ask, data["scenes"], agents.fact_sheet(data.get("pick")), jokes=2, max_ratio=1.3)
+    charts1 = sum(1 for s in data["scenes"] if s.get("chart"))
+    S.log("quality", "Grafik denetçisi", "fixed" if charts1 < charts0 else "ok", f"{charts0 - charts1} charts removed")
+    n = agents.story_shape(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short", max_ratio=1.3)
+    S.log("content", "Hikaye editörü", "fixed" if n else "ok", f"{n} scenes rewritten as a story")
+    n = agents.punch_up(ask, data["scenes"], agents.fact_sheet(data.get("pick")), jokes=2, max_ratio=1.3)
+    S.log("content", "Komedi yazarı", "fixed" if n else "ok", f"{n} jokes added")
     scores, better_title = agents.producer_review(ask, data["scenes"], data["title"], data.get("hook_text", ""),
                                                   "YouTube Short (45 seconds)", agents.fact_sheet(data.get("pick")),
                                                   max_fix=3, max_ratio=1.4)
     data["producer"] = scores
+    S.log("quality", "Yapımcı", "ok" if scores else "skip", str(scores or "no score"),
+          producer_overall=(scores or {}).get("overall"))
     if better_title:
         data["title"] = better_title
     agents.shorten(ask, data["scenes"], 125)  # ~45-50 seconds at Shorts speed
@@ -740,6 +756,9 @@ def main():
         data["title"] = good[0] if good else (safe or data["title"])
     if data.get("hook_text") and data["hook_text"] in bad_screen:
         data["hook_text"] = ""
+    S.log("quality", "Standartlar editörü", "fixed" if len(good) < len(cand) or bad_screen else "ok",
+          f"{len(cand) - len(good)} misleading titles removed")
+    S.log("publishing", "Paketleyici", "ok" if pk.get("titles") else "warn", f"{len(pk.get('titles') or [])} titles")
     titles = [norm_text(t).strip() for t in (pk.get("titles") or []) if norm_text(t).strip()]
     if titles:
         try:
@@ -815,9 +834,12 @@ def main():
             "CHECK BEFORE UPLOAD (verify these facts online):\n"
             + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
+    S.log("production", "Ses + görüntü + montaj", "ok" if visuals._state["used"] else "warn",
+          f"{offset:.0f}s, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1))
     rest = sources_line(data.get("sources")) + "#Shorts #business #brandstory"
-    write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None,
-               agents.translate_meta(ask_light, data["title"][:95], data.get("description", "")), rest)
+    loc = agents.translate_meta(ask_light, data["title"][:95], data.get("description", ""))
+    S.log("publishing", "Çevirmen", "ok" if loc else "warn", f"{len(loc)} languages")
+    write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None, loc, rest)
 
     used.append(" - ".join(x for x in (data.get("brand"), data.get("topic") or data["title"]) if x))
     HIST.write_text(json.dumps(used, indent=1))

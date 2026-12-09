@@ -88,6 +88,11 @@ def check(kind):
 if __name__ == "__main__":
     kind = sys.argv[1] if len(sys.argv) > 1 else "short"
     found = check(kind)
+    try:  # for the studio's CEO decision (studio.py)
+        with open(os.path.join(OUT, "qc_report.json"), "w", encoding="utf-8") as fh:
+            json.dump({"problems": found}, fh)
+    except OSError:
+        pass
     if found:
         soft_only = all(p.startswith(SOFT) for p in found)
         print("QUALITY CHECK " + ("FLAWS" if soft_only else "FAILED") + ":", "; ".join(found))
