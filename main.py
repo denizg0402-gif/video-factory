@@ -883,7 +883,8 @@ def main():
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
     stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""), chart_times)
-    events = ([(a, "whoosh") for a, _ in chart_times] + chart_sfx  # (no whoosh at 0: it would mark the loop)
+    events = ([(a, "whoosh") for a, _ in chart_times] + [(a + 0.35, "sting") for a, _ in chart_times]
+              + chart_sfx  # (no whoosh at 0: it would mark the loop)
               + [(t, "pop") for t, _ in stats])
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(data.get("angle")))

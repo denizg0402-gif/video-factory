@@ -773,6 +773,7 @@ def main():
     opener = o.get("thumb_number") or o["thumb_texts"][0]
     stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times, extras)
     events = ([(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times]
+              + [(a + 0.35, "sting") for a, _ in chart_times]  # a reveal sting for every big number
               + chart_sfx + fx_events + [(t, "pop") for t, _ in stats])
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(o.get("angle")))

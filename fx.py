@@ -297,6 +297,21 @@ def make_confetti(sec=0.6):
     return out
 
 
+def make_sting(sec=0.9):
+    """Reveal sting for a big number: a quick plucked chord rising to a bell."""
+    n = int(sec * SR)
+    out = np.zeros(n, dtype=np.float32)
+    for k, fr in enumerate((392.0, 493.88, 587.33, 783.99)):  # G major, plucked upwards
+        p = pluck(fr, sec=0.6, bright=0.6)
+        s = int(k * 0.045 * SR)
+        e = min(n, s + len(p))
+        out[s:e] += p[:e - s] * 0.3
+    t = np.arange(n, dtype=np.float32) / SR
+    bell = np.sin(2 * np.pi * 1567.98 * t) * np.exp(-t * 6) * (t > 0.18)
+    out += bell.astype(np.float32) * 0.18
+    return out / (np.abs(out).max() + 1e-9) * 0.5
+
+
 def sfx_track(events, duration, path, work=None):
     """events = [(time, kind)] with kind one of the clips below. Writes a mono wav for the whole video.
     A riser is placed so that it ENDS at the given time."""
@@ -304,7 +319,7 @@ def sfx_track(events, duration, path, work=None):
              "riser": make_riser(), "boing": make_boing(), "slide_down": make_slide_down(), "zip": make_zip(),
              "wobble": make_wobble(), "deflate": make_deflate(), "step": make_step(), "kaching": make_kaching(),
              "sparkle": make_sparkle(), "crackle": make_crackle(), "murmur": make_murmur(),
-             "confetti": make_confetti(), "puff": make_whoosh(1.0) * 0.5}
+             "confetti": make_confetti(), "puff": make_whoosh(1.0) * 0.5, "sting": make_sting()}
     buf = np.zeros(int((duration + 1) * SR), dtype=np.float32)
     for t, kind in events:
         clip = clips.get(kind)
@@ -372,6 +387,107 @@ def make_bed(path, seconds, mood="neutral"):
     write_wav(path, np.stack([out, np.roll(out, 300)], axis=1))
 
 
+# ---------------------------------------------------------------- quirky pizzicato score (made in code)
+# Plucked strings (Karplus-Strong), a walking bass and soft percussion: the playful 'documentary comedy' sound of
+# animated story channels. Made from scratch every time, so it can never get a copyright claim.
+_PLUCKS = {}
+
+
+def pluck(freq, sec=0.45, bright=0.5, decay=0.996):
+    """A plucked string: a noise burst in a delay line that averages itself (Karplus-Strong), period by period."""
+    key = (round(freq, 2), sec, bright, decay)
+    if key in _PLUCKS:
+        return _PLUCKS[key]
+    n_per = max(2, int(SR / freq))
+    periods = int(sec * SR / n_per) + 1
+    rng = np.random.default_rng(int(freq * 100))
+    buf = rng.uniform(-1, 1, n_per).astype(np.float32)
+    buf = buf * bright + np.convolve(buf, np.ones(3) / 3, mode="same") * (1 - bright)
+    out = np.empty(periods * n_per, dtype=np.float32)
+    for k in range(periods):
+        out[k * n_per:(k + 1) * n_per] = buf
+        buf = decay * 0.5 * (buf + np.roll(buf, 1))
+    out = out[:int(sec * SR)]
+    out *= np.minimum(1.0, np.linspace(1.6, 0.0, len(out)) ** 1.5)  # stop before it rings into the next note
+    out /= np.abs(out).max() + 1e-9
+    _PLUCKS[key] = out
+    return out
+
+
+def _tick(sec=0.05, f=5200.0):
+    n = int(sec * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    hiss = np.diff(np.random.randn(n + 1)).astype(np.float32)  # bright noise
+    return (hiss * np.exp(-t * 90) * 0.25 + np.sin(2 * np.pi * f * t) * np.exp(-t * 160) * 0.1).astype(np.float32)
+
+
+def _place(buf, clip, t, gain):
+    s = int(t * SR)
+    if s >= len(buf):
+        return
+    e = min(len(buf), s + len(clip))
+    buf[s:e] += clip[:e - s] * gain
+
+
+SCORES = {  # mood -> tempo, scale steps of the chord roots, chord shape, melody density
+    "neutral": {"bpm": (100, 112), "prog": [[0, 9, 5, 7], [0, 5, 9, 7], [0, 7, 9, 5]], "minor": False, "busy": 0.75},
+    "uplift": {"bpm": (108, 120), "prog": [[0, 5, 7, 5], [0, 7, 9, 5], [5, 7, 0, 0]], "minor": False, "busy": 0.85},
+    "dark": {"bpm": (88, 98), "prog": [[0, 8, 3, 10], [0, 5, 8, 7], [0, 10, 8, 7]], "minor": True, "busy": 0.55},
+}
+
+
+def make_score(path, seconds, mood="neutral", seed=None):
+    """Writes a stereo wav of `seconds` of playful pizzicato music in the mood of the story."""
+    rnd = random.Random(seed)
+    cfg = SCORES.get(mood, SCORES["neutral"])
+    bpm = rnd.uniform(*cfg["bpm"])
+    beat = 60.0 / bpm
+    root = rnd.choice([196.0, 220.0, 233.08, 246.94, 261.63])  # G3..C4
+    prog = rnd.choice(cfg["prog"])
+    third = 3 if cfg["minor"] else 4
+    total = int((seconds + 2) * SR)
+    left = np.zeros(total, dtype=np.float32)
+    right = np.zeros(total, dtype=np.float32)
+    patterns = [[0, 2, 1, 2, 0, 2, 1, 3], [0, 1, 2, 3, 2, 1, 0, 1], [0, 2, 3, 2, 1, 2, 0, None],
+                [0, None, 2, 1, None, 2, 3, 2]]
+    bar_len = 4 * beat
+    n_bars = int(seconds / bar_len) + 2
+    pat = rnd.choice(patterns)
+    for bar in range(n_bars):
+        t0 = bar * bar_len
+        step = prog[bar % len(prog)]
+        base = root * 2 ** (step / 12)
+        chord = [base, base * 2 ** (third / 12), base * 2 ** (7 / 12), base * 2]
+        if bar % 8 == 4:  # every 8 bars a new arpeggio keeps it from looping obviously
+            pat = rnd.choice(patterns)
+        rest_bar = bar % 16 == 15  # a breath now and then
+        for k, idx in enumerate(pat):  # eighth-note arpeggio, alternating left/right a little
+            if idx is None or rest_bar and k > 3 or rnd.random() > cfg["busy"] + 0.2:
+                continue
+            note = pluck(chord[idx], sec=min(0.5, beat * 0.9), bright=0.55)
+            g = 0.32 * (1.0 if k % 2 == 0 else 0.8)
+            pan = 0.6 if k % 2 == 0 else 0.4
+            _place(left, note, t0 + k * beat / 2, g * (1 - pan) * 2)
+            _place(right, note, t0 + k * beat / 2, g * pan * 2)
+        for k in (0, 2) if not rest_bar else (0,):  # walking bass on beats 1 and 3, a passing note on 4
+            b = pluck(base / 2 if k == 0 else base / 2 * 2 ** (7 / 12), sec=beat * 1.6, bright=0.2, decay=0.998)
+            _place(left, b, t0 + k * beat, 0.42)
+            _place(right, b, t0 + k * beat, 0.42)
+        if rnd.random() < 0.5 and not rest_bar:
+            b = pluck(base / 2 * 2 ** (10 / 12 if cfg["minor"] else 11 / 12), sec=beat * 0.8, bright=0.2)
+            _place(left, b, t0 + 3.5 * beat, 0.25)
+            _place(right, b, t0 + 3.5 * beat, 0.25)
+        if mood != "dark" or bar % 2:  # soft shaker on the off-beats
+            for k in range(4):
+                tk = _tick()
+                _place(right if k % 2 else left, tk, t0 + (k + 0.5) * beat, 0.5)
+    mix = np.stack([left, right], axis=1)[: int((seconds + 1) * SR)]
+    fade = int(1.0 * SR)
+    mix[:fade] *= np.linspace(0, 1, fade)[:, None]
+    mix /= np.abs(mix).max() + 1e-9
+    write_wav(path, mix * 0.6)
+
+
 def mood_for(angle):
     a = (angle or "").upper()
     if any(k in a for k in ("COLLAPSE", "MISTAKE", "RIVALRY")):
@@ -388,8 +504,12 @@ def music_input(work, seconds, mood="neutral"):
         print("Music: custom track", os.path.basename(t))
         return t
     bed = os.path.join(work, "bed.wav")
-    make_bed(bed, seconds, mood)
-    print("Music: generated ambient pad,", mood)
+    try:
+        make_score(bed, seconds, mood)
+        print("Music: pizzicato score,", mood)
+    except Exception as e:  # noqa: BLE001  (the old pad is the backup)
+        print("score failed, ambient pad instead:", e)
+        make_bed(bed, seconds, mood)
     return bed
 
 
