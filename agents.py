@@ -50,8 +50,9 @@ def _scenes_payload(scenes):
     return [{"i": k, "narration": s["narration"]} for k, s in enumerate(scenes)]
 
 
-def _apply(scenes, new, min_ratio=0.6, max_ratio=1.6):
-    """Copy improved narrations back, only when they look sane."""
+def _apply(scenes, new, min_ratio=0.6, max_ratio=1.6, add_words=0):
+    """Copy improved narrations back, only when they look sane. add_words: a short line may also grow by
+    this many words (a joke on a 12-word line doubles its length but is still fine)."""
     changed = 0
     for item in new if isinstance(new, list) else []:
         try:
@@ -65,7 +66,8 @@ def _apply(scenes, new, min_ratio=0.6, max_ratio=1.6):
         ratio = len(text) / max(1, len(old))
         # fact fixes on very short lines may need more words; the length-tight editor keeps its own limit
         hi = max_ratio if (len(old) >= 90 or max_ratio < 1.5) else max(max_ratio, 140 / max(1, len(old)))
-        if min_ratio <= ratio <= hi and len(text) < 600 and text != old:
+        grows_ok = ratio <= hi or (add_words and len(text.split()) <= len(old.split()) + add_words)
+        if min_ratio <= ratio and grows_ok and len(text) < 600 and text != old:
             scenes[k]["narration"] = text
             changed += 1
     return changed
@@ -724,7 +726,7 @@ def producer_review(ask, scenes, title, hook_text, kind, sheet="", max_fix=3, ma
                 fixes.append(f)
             else:
                 print("Agent 'producer': a rewrite added an unverified number, ignored")
-        n = _apply(scenes, fixes, 0.6, max_ratio)
+        n = _apply(scenes, fixes, 0.6, max_ratio, add_words=10)
         if fixes and n < len(fixes):
             print(f"Agent 'producer': {len(fixes) - n} rewrites ignored (too long/short or unchanged)")
     better = str(data.get("better_title") or "").strip()
@@ -900,7 +902,7 @@ def punch_up(ask, scenes, sheet="", jokes=2, max_ratio=1.3, chunk=16):
             return total
         fixes = [f for f in data["fixes"][:jokes] if isinstance(f, dict)
                  and _nums_ok(str(f.get("narration", "")), known)]
-        total += _apply(part, fixes, 0.8, max_ratio)
+        total += _apply(part, fixes, 0.8, max_ratio, add_words=14)
     print(f"Agent 'comedy writer': added jokes to {total} scenes")
     return total
 
