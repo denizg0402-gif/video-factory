@@ -72,12 +72,14 @@ jobs:
             # the narration of the first 30 seconds, with times, from the captions
             python3 - <<'PY' > previews/${KIND}_opening.txt || true
           import re
-          lines = open("work/captions.ass", encoding="utf-8").read().splitlines()
-          for ln in lines:
+          last = None
+          for ln in open("work/captions.ass", encoding="utf-8").read().splitlines():
               if ln.startswith("Dialogue:"):
                   p = ln.split(",", 9)
-                  if p[1] < "0:00:32":
-                      print(p[1], re.sub(r"\{[^}]*\}", "", p[9]))
+                  text = re.sub(r"\{[^}]*\}", "", p[9])
+                  if p[1] < "0:00:32" and text != last:  # (word highlighting repeats each caption)
+                      print(p[1], text)
+                      last = text
           PY
           fi
           [ -f output/thumbnail_a.jpg ] && [ "$KIND" = "long" ] && cp output/thumbnail_a.jpg previews/long_thumb.jpg || true
