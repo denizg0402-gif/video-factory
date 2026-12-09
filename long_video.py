@@ -517,6 +517,20 @@ def fetch_thumb_images(o):
     return a, b
 
 
+def same_fact(a, b):
+    """'The formula sat in a vault for 86 years' ~ 'The vault stayed locked for 86 years?' -> True"""
+    stop = {"the", "a", "an", "of", "in", "for", "and", "to", "was", "is", "its", "it", "that", "did", "you",
+            "know", "on", "by", "with", "at", "from", "as", "were", "has", "had", "than", "more"}
+
+    def parts(s):
+        ws = re.findall(r"[a-z0-9$.%]+", s.lower().replace("\u2019", "'"))
+        return {w for w in ws if w not in stop and not re.fullmatch(r"[\d.,$%]+", w)}, set(re.findall(r"\d[\d.,]*", s))
+    wa, na = parts(a)
+    wb, nb = parts(b)
+    shared = len(wa & wb)
+    return (bool(na & nb) and shared >= 1) or shared >= max(3, min(len(wa), len(wb)) * 0.6)
+
+
 HYPE = {"UNBELIEVABLE", "SHOCKING", "INSANE", "CRAZY", "WOW", "AMAZING", "INCREDIBLE", "MIND-BLOWING",
         "MIND BLOWING", "EPIC", "OMG", "WILD", "STUNNING", "JAW-DROPPING", "UNREAL", "MUST WATCH"}
 
@@ -654,6 +668,7 @@ def main():
     VOICE_RATE["value"] = "+10%"
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
     pool, chart_times, kinds, places, chart_sfx = [], [], {}, {}, []
+    shown_facts = []
     voiced = voice_all([sc["narration"] for scenes in chapters for sc in scenes], voice, "voice_", tail=0.12)
     offset, n_scene = 0.0, 0
     extras, fx_events = [], []   # on-screen boxes/cards and their sound effects
@@ -709,7 +724,10 @@ def main():
         fact = norm_text(o["chapters"][ci].get("fact_box")).strip()
         fact = re.sub(r"^\s*did you know[,:]?\s*(that\s+)?", "", fact, flags=re.I).strip()  # the box says it
         fact = fact[:1].upper() + fact[1:]
+        if fact and any(same_fact(fact, f) for f in shown_facts):
+            fact = ""  # the same fact twice looks lazy: show it once
         if fact:
+            shown_facts.append(fact)
             t0 = ch_start + min(12.0, (offset - ch_start) * 0.4)
             extras.append((t0, t0 + 5.0, "Fact", fact))
             fx_events.append((t0, "ding"))

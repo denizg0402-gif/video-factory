@@ -5,6 +5,7 @@ Every chart: title that pops in, numbers that count up, an automatic callout on 
 drop (+329% / -58% / CRASH), a highlighted winner, moving paper background, and optionally the
 channel's puppet standing next to the chart reacting to the numbers while it talks."""
 import math
+import re
 import subprocess
 
 from PIL import Image, ImageDraw, ImageFont
@@ -408,6 +409,25 @@ def short_label(label, n=18):
     return " ".join(words) or label[:n]
 
 
+def _norm_words(s):
+    syn = {"yrs": "years", "yr": "year", "mln": "million", "bn": "billion", "m": "million", "b": "billion"}
+    ws = re.findall(r"[a-z]+", str(s).lower())
+    return {syn.get(x, x).rstrip("s") for x in ws if len(x) > 1 or x in syn}
+
+
+def counter_title_repeats(ch):
+    """A counter shows '$1.5M' and 'OFFER': a title pill saying '$1.5M OFFER' only repeats it."""
+    if ch.get("type") != "counter" or not ch.get("points"):
+        return False
+    label, v = ch["points"][0]
+    title = str(ch.get("title", ""))
+    nums = re.findall(r"\d[\d.,]*", title)
+    shown = fmt(v, ch.get("prefix", ""), ch.get("suffix", ""))
+    same_num = any(n.rstrip(".,") in shown.replace(",", "") or n.replace(",", "") in shown.replace(",", "")
+                   for n in nums)
+    return bool(nums) and same_num and _norm_words(title) <= (_norm_words(label) | _norm_words(shown))
+
+
 def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
     x0, y0, x1, y1 = area
     label, v = ch["points"][0]
@@ -428,12 +448,13 @@ def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
     f = F(size * pop)
     text_c(d, (cx + 8, cy + 8), s, f, INK)
     text_c(d, (cx, cy), s, f, PALETTE[0] if trend(ch) == "down" else PALETTE[2], stroke=max(5, int(size / 14)))
-    ls = size * 0.32
-    lf = F(ls)
-    while d.textlength(label.upper(), font=lf) > (x1 - x0) * 0.92 and ls > 14:  # the label always fits
-        ls -= 2
+    if not (_norm_words(label) and _norm_words(label) <= _norm_words(fmt(v, ch["prefix"], ch["suffix"]))):
+        ls = size * 0.32  # (no label when the number already says it: '86 yrs' + 'YEARS')
         lf = F(ls)
-    text_c(d, (cx, cy + size * 0.85), label.upper(), lf, INK)
+        while d.textlength(label.upper(), font=lf) > (x1 - x0) * 0.92 and ls > 14:  # the label always fits
+            ls -= 2
+            lf = F(ls)
+        text_c(d, (cx, cy + size * 0.85), label.upper(), lf, INK)
     if t > 0.6 * dur:
         events.setdefault("winner", 0.6 * dur)
 
@@ -469,7 +490,8 @@ def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
             img = paper(w, h, t)
             d = ImageDraw.Draw(img)
             draw(img, d, chart, area, t, sec, w, vertical, events)
-            title_pill(d, w, h, chart["title"].upper(), t, vertical)
+            if not counter_title_repeats(chart):
+                title_pill(d, w, h, chart["title"].upper(), t, vertical)
             if chart["source"]:
                 sf = F(w * (0.022 if vertical else 0.014))
                 d.text((w * 0.04, h * 0.965), "Source: " + chart["source"], font=sf, fill=(130, 116, 100),
