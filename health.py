@@ -36,8 +36,16 @@ def groq():
 def gemini():
     if not env("GEMINI_API_KEY"):
         return "anahtar yok"
-    r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent",
-                      headers={"x-goog-api-key": env("GEMINI_API_KEY")}, timeout=T,
+    base, hdr = "https://generativelanguage.googleapis.com/v1beta", {"x-goog-api-key": env("GEMINI_API_KEY")}
+    lst = requests.get(f"{base}/models", headers=hdr, timeout=T, params={"pageSize": 200})
+    if lst.status_code in (400, 401, 403):
+        return f"anahtar geçersiz (hata {lst.status_code})"
+    names = [m["name"] for m in (lst.json().get("models") or [])
+             if "generateContent" in m.get("supportedGenerationMethods", [])] if lst.ok else []
+    # Google retires model names often: test a flash model that the key really has
+    flash = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "exp", "audio"))]
+    model = (flash or names or ["models/gemini-2.5-flash"])[0]
+    r = requests.post(f"{base}/{model}:generateContent", headers=hdr, timeout=T,
                       json={"contents": [{"parts": [{"text": "Reply with OK"}]}]})
     if r.ok:
         return True
