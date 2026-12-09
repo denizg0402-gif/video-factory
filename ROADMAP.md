@@ -23,6 +23,9 @@
 - [ ] Bekletme eşiklerini deneme sonuçlarına göre ayarla
 - [ ] Kapak ve ilk 5 saniyeyi deneme videolarından kare kare incele
 
+- [ ] ÖNEMLİ: 16 Aralık 07:43'ten (Türkiye) sonraki 24 saatte gerçek yapay zeka denemesi YAPMA: ücretsiz
+  Groq hakkı denemelerle bitiyor ve 17 Aralık sabahki ilk uzun video yazarsız kalabilir.
+
 ## Aşama B — ilk hafta (17-24 Aralık)
 - [ ] Her günün yönetim raporunu kontrol et, çıkan sorunları düzelt
 - [ ] 21 Aralık pazartesi: ilk haftalık rapor
