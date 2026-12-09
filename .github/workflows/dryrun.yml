@@ -67,6 +67,18 @@ jobs:
             STEP=$(python3 -c "print(max(1.0, $D/16))")
             if [ "$KIND" = "long" ]; then SC="scale=480:-1"; TILE=4x4; else SC="scale=216:-1"; TILE=8x2; fi
             ffmpeg -loglevel error -y -i "$V" -vf "fps=1/$STEP,$SC,tile=$TILE" -frames:v 1 previews/${KIND}_frames.jpg || true
+            # the opening decides who stays: one frame every 2 seconds of the first 32 seconds
+            ffmpeg -loglevel error -y -t 32 -i "$V" -vf "fps=1/2,$SC,tile=$TILE" -frames:v 1 previews/${KIND}_opening.jpg || true
+            # the narration of the first 30 seconds, with times, from the captions
+            python3 - <<'PY' > previews/${KIND}_opening.txt || true
+          import re
+          lines = open("work/captions.ass", encoding="utf-8").read().splitlines()
+          for ln in lines:
+              if ln.startswith("Dialogue:"):
+                  p = ln.split(",", 9)
+                  if p[1] < "0:00:32":
+                      print(p[1], re.sub(r"\{[^}]*\}", "", p[9]))
+          PY
           fi
           [ -f output/thumbnail_a.jpg ] && [ "$KIND" = "long" ] && cp output/thumbnail_a.jpg previews/long_thumb.jpg || true
           { grep -E "Agent|Topic|Script by|Story angle|DONE|QUALITY|SECONDS|QC_RC|RUN FAILED|Error|error|Traceback|failed" run.log | tail -80
