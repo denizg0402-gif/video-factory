@@ -80,7 +80,7 @@ Actions > Dry run > Artifacts altından indirilebilir.
 ## GitHub Actions dakikaları
 
 Gizli depolarda ayda 2000 dakika ücretsizdir. Bu otomasyon ayda yaklaşık 600-800 dakika kullanır.
-Aynı hesaptaki başka projeler (Nova APK gibi) de bu dakikayı kullanır. Dakika biterse videolar ay sonuna kadar
+Aynı hesaptaki başka projeler de bu dakikayı kullanır (Nova APK kapatıldı). Dakika biterse videolar ay sonuna kadar
 durur ve "bakim gerekiyor" bildirimi gelir; yeni ayda kendiliğinden devam eder.
 
 ## Haftalık rapor ve öğrenme (otomatik)
