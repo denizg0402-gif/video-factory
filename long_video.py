@@ -532,7 +532,13 @@ def same_fact(a, b):
 
 
 HYPE = {"UNBELIEVABLE", "SHOCKING", "INSANE", "CRAZY", "WOW", "AMAZING", "INCREDIBLE", "MIND-BLOWING",
-        "MIND BLOWING", "EPIC", "OMG", "WILD", "STUNNING", "JAW-DROPPING", "UNREAL", "MUST WATCH"}
+        "MIND BLOWING", "EPIC", "OMG", "WILD", "STUNNING", "JAW-DROPPING", "UNREAL", "MUST WATCH", "SHOCKED",
+        "STUNNED", "SHOCK", "WHOA"}
+# the corner badge follows the story angle (the writer's own badge was often a generic 'THE RISE')
+ANGLE_BADGE = {"THE RISE": "THE RISE", "THE COLLAPSE": "THE FALL", "THE COMEBACK": "COMEBACK",
+               "THE RIVALRY": "RIVALRY", "THE GAMBLE": "THE BET", "THE BIG MISTAKE": "BIG MISTAKE",
+               "THE HIDDEN MACHINE": "HOW IT WORKS", "THE NUMBERS": "TRUE STORY",
+               "WENT HILARIOUSLY WRONG": "EPIC FAIL", "THE ABSURD DETAIL": "TRUE STORY"}
 
 
 def thumbnails(o, plain_video, ai_bgs):
@@ -550,10 +556,12 @@ def thumbnails(o, plain_video, ai_bgs):
              "angry": "shocked", "happy": "shocked"}.get(emo_a, "excited")
     char_a = rig.draw_character(look, emo_a, rig.pick_pose(emo_a), mouth=2, size=900, facing=-1)
     char_b = rig.draw_character(look, emo_b, rig.pick_pose(emo_b), mouth=1, size=900, facing=-1)
-    # A: big number + emotional words, yellow;  B: brand name + second text, red arrow
-    make_thumb(bg_a, num or t1, t1 if num else brand, o["thumb_badge"], (255, 220, 0), False,
+    # A: big number + the story's words (or the brand), yellow;  B: brand name + second text, red arrow
+    badge = ANGLE_BADGE.get(str(o.get("angle", "")).split(":")[0].strip().upper()) or o["thumb_badge"]
+    weak = (t1 or "").upper().strip("!?. ") in HYPE
+    make_thumb(bg_a, num or t1, (brand if weak and brand else t1) if num else brand, badge, (255, 220, 0), False,
                OUT / "thumbnail_a.jpg", char_a)
-    make_thumb(bg_b, brand or t2, t2, o["thumb_badge"], (255, 70, 50), True, OUT / "thumbnail_b.jpg", char_b)
+    make_thumb(bg_b, brand or t2, t2, badge, (255, 70, 50), True, OUT / "thumbnail_b.jpg", char_b)
 
 
 # ---------------------------------------------------------------- Main
