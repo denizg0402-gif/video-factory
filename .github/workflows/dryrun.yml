@@ -67,7 +67,8 @@ jobs:
           fi
           [ -f output/thumbnail_a.jpg ] && [ "$KIND" = "long" ] && cp output/thumbnail_a.jpg previews/long_thumb.jpg || true
           { grep -E "Agent|Topic|Script by|Story angle|DONE|QUALITY|SECONDS|QC_RC|RUN FAILED|Error|error|Traceback|failed" run.log | tail -80
-            echo "-----"; [ -f output/upload_info.txt ] && head -60 output/upload_info.txt; } > previews/${KIND}_report.txt
+            echo "-----"; [ -f output/upload_info.txt ] && head -60 output/upload_info.txt
+            echo "-----"; [ -f output/meta.json ] && cat output/meta.json; } > previews/${KIND}_report.txt
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
           git checkout -- topics.json 2>/dev/null || true
