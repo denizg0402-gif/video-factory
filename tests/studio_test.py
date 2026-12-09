@@ -87,6 +87,16 @@ check("missing thumbnail scores 0", score == 0)
 d, holds, _ = studio.decide("long", setup("long", 200))
 check("3-minute long video held", d == "hold")
 
+still = os.path.join(tempfile.mkdtemp(), "still.mp4")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=320x240:d=20", "-c:v", "libx264",
+                "-preset", "ultrafast", still], check=True)
+w, sc = studio.inspect_frames(still, 20)
+check("black, frozen video found by the frame inspector", sc is not None and sc <= 2 and len(w) == 3)
+moving = os.path.join(tempfile.mkdtemp(), "moving.mp4")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=320x240:d=20:r=10", "-c:v", "libx264",
+                "-preset", "ultrafast", moving], check=True)
+w, sc = studio.inspect_frames(moving, 20)
+check("moving, bright video passes the frame inspector", sc == 10 and not w)
 f, w, sc = studio.inspect_metadata({"title": "YOU WON'T BELIEVE THIS INSANE CRAZY STORY " * 3, "description": "x",
                                     "tags": []}, "long")
 check("bad metadata found", "açıklama yok" in f and "başlık 100 karakterden uzun" in f and sc <= 2)

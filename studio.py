@@ -180,6 +180,44 @@ def inspect_video(kind, path):
     return fails, warns, sec
 
 
+def inspect_frames(path, seconds, samples=24):
+    """Yapım Müdürü's visual check: small frames across the video. Finds long dark stretches, a picture that
+    hardly changes (viewers leave when nothing moves) and a weak first frame. Returns (warns, score 0-10)."""
+    try:
+        from PIL import Image, ImageChops, ImageStat
+    except ImportError:
+        return [], None
+    if not seconds or not path or not os.path.exists(path):
+        return [], None
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    step = max(0.5, seconds / samples)
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps=1/{step:.2f},scale=160:-2",
+                        "-frames:v", str(samples + 1), os.path.join(tmp, "f%03d.png")],
+                       capture_output=True, timeout=240)
+    except (OSError, subprocess.SubprocessError):
+        return [], None
+    names = sorted(n for n in os.listdir(tmp) if n.endswith(".png"))
+    if len(names) < 4:
+        return [], None
+    frames = [Image.open(os.path.join(tmp, n)).convert("L") for n in names]
+    bright = [ImageStat.Stat(f).mean[0] for f in frames]
+    same = sum(1 for a, b in zip(frames, frames[1:]) if ImageStat.Stat(ImageChops.difference(a, b)).mean[0] < 2.0)
+    warns, score = [], 10
+    dark = sum(1 for b in bright if b < 35) / len(bright)
+    if dark > 0.2:
+        warns.append(f"görüntünün %{dark * 100:.0f}'i çok karanlık")
+        score -= 3
+    if same / (len(frames) - 1) > 0.3:
+        warns.append("görüntü uzun süre neredeyse hiç değişmiyor")
+        score -= 3
+    if bright[0] < 40:
+        warns.append("ilk kare karanlık (Shorts akışında ilk kare önemli)")
+        score -= 2
+    return warns, max(0, score)
+
+
 # ------------------------------------------------------------------ the CEO
 HOLD_PRODUCER_BELOW = 5.0     # the producer's overall score (0-10)
 HOLD_UNVERIFIED_FROM = 6      # claims the fact checkers could not confirm
@@ -211,6 +249,8 @@ def decide(kind, out=None):
     vf, vw, sec = inspect_video(kind, os.path.join(out, meta.get("video", "")))
     holds += vf
     warns += vw
+    fw, fscore = inspect_frames(os.path.join(out, meta.get("video", "")), sec)
+    warns += fw
     prod = m.get("producer_overall")
     if isinstance(prod, (int, float)) and prod < HOLD_PRODUCER_BELOW:
         holds.append(f"yapımcı puanı düşük ({prod}/10)")
@@ -223,10 +263,11 @@ def decide(kind, out=None):
     decision = "hold" if holds else "publish"
     meta["hold"] = holds
     meta["studio"] = {"decision": decision, "metadata_score": mscore, "thumbnail_score": tscore,
+                      "picture_score": fscore,
                       "seconds": round(sec or 0, 1), "warnings": warns[:12]}
     with open(meta_path, "w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=1, ensure_ascii=False)
-    text = summary(kind, log, meta, holds, warns, sec, mscore, tscore)
+    text = summary(kind, log, meta, holds, warns, sec, mscore, tscore, fscore)
     with open(os.path.join(out, "studio_summary.txt"), "w", encoding="utf-8") as fh:
         fh.write(text)
     try:  # also on the download page
@@ -238,7 +279,7 @@ def decide(kind, out=None):
     return decision, holds, warns
 
 
-def summary(kind, log, meta, holds, warns, sec, mscore, tscore):
+def summary(kind, log, meta, holds, warns, sec, mscore, tscore, fscore=None):
     m = log.get("metrics", {})
     head = ("GENEL MÜDÜR: BEKLETİLDİ - " + "; ".join(holds)) if holds else "GENEL MÜDÜR: ONAYLANDI"
     lines = [head]
@@ -267,6 +308,8 @@ def summary(kind, log, meta, holds, warns, sec, mscore, tscore):
     facts.append(f"başlık/açıklama {mscore}/10")
     if tscore is not None:
         facts.append(f"kapak {tscore}/10")
+    if fscore is not None:
+        facts.append(f"görüntü {fscore}/10")
     if meta.get("localizations"):
         facts.append(f"{len(meta['localizations'])} dilde başlık")
     lines.append(" | ".join(facts))
