@@ -45,7 +45,7 @@ def clean_chart(c):
         except (TypeError, ValueError, IndexError, KeyError):
             continue
         if label and math.isfinite(val):
-            pts.append((label[:14], val))
+            pts.append((short_label(label, 22 if typ in ("counter", "versus", "donut") else 16), val))
     need = 1 if typ == "counter" else 2 if typ in ("versus", "donut") else 3
     if len(pts) < need or len(pts) > 8:
         return None
@@ -391,6 +391,23 @@ def draw_donut(img, d, ch, area, t, dur, w, vertical, events):
         events.setdefault("winner", 0.55 * dur)
 
 
+def short_label(label, n=18):
+    """Shortens at a word boundary ('OVERHEATING REPORTS IN THE US' -> 'OVERHEATING REPORTS'), never mid-word."""
+    label = " ".join(str(label).split())
+    if len(label) <= n:
+        return label
+    out = ""
+    for word in label.split():
+        if len((out + " " + word).strip()) > n:
+            break
+        out = (out + " " + word).strip()
+    words = out.split()
+    while len(words) > 1 and words[-1].lower() in ("in", "of", "the", "and", "for", "to", "at", "by", "on", "a",
+                                                   "an", "per", "with", "from", "&"):
+        words.pop()  # no dangling 'in' / 'of'
+    return " ".join(words) or label[:n]
+
+
 def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
     x0, y0, x1, y1 = area
     label, v = ch["points"][0]
@@ -402,7 +419,7 @@ def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
         d.polygon([(cx, cy), (cx + math.cos(a0) * rr, cy + math.sin(a0) * rr),
                    (cx + math.cos(a0 + 0.18) * rr, cy + math.sin(a0 + 0.18) * rr)], fill=(250, 220, 160))
     s = fmt(v * p, ch["prefix"], ch["suffix"])
-    size = (x1 - x0) * 0.22
+    size = (x1 - x0) * (0.34 if vertical else 0.22)  # the number is the star of this chart
     f = F(size)
     while d.textlength(fmt(v, ch["prefix"], ch["suffix"]), font=f) > (x1 - x0) * 0.9 and size > 20:
         size -= 4
@@ -411,7 +428,11 @@ def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
     f = F(size * pop)
     text_c(d, (cx + 8, cy + 8), s, f, INK)
     text_c(d, (cx, cy), s, f, PALETTE[0] if trend(ch) == "down" else PALETTE[2], stroke=max(5, int(size / 14)))
-    lf = F(size * 0.32)
+    ls = size * 0.32
+    lf = F(ls)
+    while d.textlength(label.upper(), font=lf) > (x1 - x0) * 0.92 and ls > 14:  # the label always fits
+        ls -= 2
+        lf = F(ls)
     text_c(d, (cx, cy + size * 0.85), label.upper(), lf, INK)
     if t > 0.6 * dur:
         events.setdefault("winner", 0.6 * dur)

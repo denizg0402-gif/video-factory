@@ -808,6 +808,8 @@ def main():
             bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=i)
             if i == 0:
                 scene["action"] = "stand"  # the very first frame must already show the character big
+                if data.get("hook_text"):
+                    scene["sign_text"] = ""  # the hook text sits at the top: no wall sign behind it
             punches, shakes = scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
                                                     shot_len=2.6, seed=i, flash=(i == 0), whip=(i > 0),
                                                     first_framing="medium" if i == 0 else None)
