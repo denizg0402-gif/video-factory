@@ -1,14 +1,20 @@
 name: Health check
 
 # Every day 09:17 UTC (12:17 Turkey): checks that a video came out. On Mondays it also tests all keys
-# and the YouTube connection. A notification comes ONLY if something needs you, with the fix in Turkish.
+# and the YouTube connection (a notification comes ONLY if something needs you, with the fix in Turkish),
+# and sends the weekly channel report; the views go into produced.json so the channel learns what works.
 on:
   schedule:
     - cron: "17 9 * * *"
   workflow_dispatch:
+    inputs:
+      quiet:
+        description: "Test run: no notification to the tablet"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -20,6 +26,24 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests cryptography
+      - name: Weekly report + learning (Mondays)
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NTFY_TOPIC: ${{ inputs.quiet && 'none' || secrets.NTFY_TOPIC }}
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python stats.py
+            git config user.name "video-factory"
+            git config user.email "bot@users.noreply.github.com"
+            for f in produced.json stats.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+            if ! git diff --cached --quiet; then
+              git commit -m "weekly stats"
+              git pull --rebase -X theirs && git push
+            fi
+          fi
       - run: python health.py
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -30,5 +54,5 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOPIC: ${{ inputs.quiet && 'none' || secrets.NTFY_TOPIC }}
           GH_TOKEN: ${{ github.token }}

@@ -49,5 +49,7 @@ jobs:
         run: python tests/upload_test.py
       - name: Agent rules test (fake AI, no network)
         run: python tests/agents_test.py
+      - name: Learning loop + weekly report test (fake data)
+        run: python tests/learn_test.py
       - name: Smoke test (Short + long video, faked network)
         run: python tests/smoke_test.py all

@@ -21,6 +21,7 @@ import requests
 from PIL import Image
 
 import agents
+import learn
 import fx
 import rig
 import scene as scene_mod
@@ -265,18 +266,7 @@ def call_openrouter(prompt):
 
 
 # Rotating story angles keep the channel from repeating the same kind of video.
-ANGLES = [
-    "THE RISE: how a small start became a giant",
-    "THE COLLAPSE: how a giant fell",
-    "THE COMEBACK: a company that almost died and came back",
-    "THE RIVALRY: two companies fighting for the same customers",
-    "THE GAMBLE: one risky decision that changed everything",
-    "THE BIG MISTAKE: a famous business blunder and what it cost",
-    "THE HIDDEN MACHINE: how a company really makes its money",
-    "THE NUMBERS: how fast a company grew or shrank, year by year",
-    "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
-    "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
-]
+ANGLES = learn.ANGLES  # the story angles live in learn.py, next to their view statistics
 
 
 def ask(prompt, check):
@@ -366,7 +356,7 @@ def build_prompt(used, angle, pick=None):
 
 
 def generate_script(used):
-    angle = random.choice(ANGLES)
+    angle = learn.pick_angle(ANGLES, "short")
     print("Story angle:", angle)
     pick = agents.choose_story(ask, used, angle, "Short (45 seconds)")
     for attempt in range(3):
@@ -799,6 +789,7 @@ def main():
 
     used.append(" - ".join(x for x in (data.get("brand"), data.get("topic") or data["title"]) if x))
     HIST.write_text(json.dumps(used, indent=1))
+    learn.log_produced("short", data["title"][:95], data.get("alt_titles"), data.get("angle", ""), data.get("brand", ""))
     print(f"DONE: {final} ({offset:.1f}s)")
 
 

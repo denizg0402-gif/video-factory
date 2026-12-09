@@ -150,7 +150,7 @@ def notify_problems():
         msg = "Otomasyon çalışmaya devam ediyor ama şunlara bakman lazım:\n" + "\n".join(problems)
         print(msg)
         topic = env("NTFY_TOPIC")
-        if topic:
+        if topic and topic != "none":  # 'none' = quiet test run
             requests.post(f"https://ntfy.sh/{topic}", data=msg.encode("utf-8"), timeout=T,
                           headers={"Title": "Boardroom Tales: bakim gerekiyor", "Tags": "wrench", "Priority": "high"})
 

@@ -1,0 +1,113 @@
+"""The channel learns from its own numbers.
+
+- every produced video is logged in produced.json (title, other titles, story angle, brand)
+- stats.py fills in the YouTube views once a week (matched by title, so hand uploads count too)
+- pick_angle() then chooses story angles that got more views more often, while still trying the others
+"""
+import datetime
+import json
+import random
+import re
+
+PRODUCED = "produced.json"
+
+ANGLES = [
+    "THE RISE: how a small start became a giant",
+    "THE COLLAPSE: how a giant fell",
+    "THE COMEBACK: a company that almost died and came back",
+    "THE RIVALRY: two companies fighting for the same customers",
+    "THE GAMBLE: one risky decision that changed everything",
+    "THE BIG MISTAKE: a famous business blunder and what it cost",
+    "THE HIDDEN MACHINE: how a company really makes its money",
+    "THE NUMBERS: how fast a company grew or shrank, year by year",
+    "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
+    "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
+]
+
+MIN_AGE_DAYS = 7  # views are compared after a video has had a week
+
+
+def load(path=None):
+    try:
+        with open(path or PRODUCED, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+def save(items, path=None):
+    with open(path or PRODUCED, "w", encoding="utf-8") as f:
+        json.dump(items[-400:], f, indent=1, ensure_ascii=False)
+
+
+def log_produced(kind, title, alt_titles=(), angle="", brand="", path=None):
+    items = load(path)
+    items.append({"date": str(datetime.date.today()), "kind": kind, "title": str(title),
+                  "alt_titles": [str(t) for t in alt_titles or [] if t][:6], "angle": angle, "brand": brand or ""})
+    save(items, path)
+
+
+def _norm(t):
+    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", str(t).lower()).split())
+
+
+def _median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return 0 if not n else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
+
+
+def angle_weights(angles, kind, items=None):
+    """Weight per angle: median views of that angle compared with the median of all videos of this kind.
+    Angles with fewer than 2 measured videos keep weight 1 (keep exploring)."""
+    items = load() if items is None else items
+    done = [x for x in items if x.get("kind") == kind and isinstance(x.get("views"), (int, float))
+            and x.get("age_days", 0) >= MIN_AGE_DAYS]
+    base = _median([x["views"] for x in done])
+    w = {}
+    for a in angles:
+        v = [x["views"] for x in done if x.get("angle") == a]
+        if len(v) >= 2 and base > 0:
+            w[a] = max(0.4, min(2.5, _median(v) / base))
+        else:
+            w[a] = 1.0
+    return w
+
+
+def pick_angle(angles, kind, items=None, rng=random, quiet=False):
+    items = load() if items is None else items
+    w = angle_weights(angles, kind, items)
+    last = [x.get("angle") for x in items[-2:]]  # never the same angle as the last two videos
+    pool = [a for a in angles if a not in last] or list(angles)
+    choice = rng.choices(pool, weights=[w[a] for a in pool])[0]
+    if not quiet and any(abs(v - 1) > 1e-9 for v in w.values()):
+        print("Angle weights from past views:", {a.split(":")[0]: round(v, 2) for a, v in w.items()})
+    return choice
+
+
+def match_uploads(items, uploads, today=None):
+    """Puts YouTube numbers on the logged videos. uploads: [{id, title, published (YYYY-MM-DD), views}].
+    Returns how many logged videos were matched."""
+    today = today or datetime.date.today()
+    by_title = {}
+    for u in uploads:
+        by_title.setdefault(_norm(u.get("title")), u)
+    n = 0
+    for x in items:
+        u = next((by_title[t] for t in [_norm(x.get("title"))] + [_norm(a) for a in x.get("alt_titles") or []]
+                  if t in by_title), None)
+        if not u and x.get("video_id"):
+            u = next((v for v in uploads if v.get("id") == x["video_id"]), None)
+        if not u:
+            continue
+        x["video_id"] = u.get("id")
+        x["views"] = int(u.get("views") or 0)
+        x["likes"] = int(u.get("likes") or 0)
+        try:
+            pub = datetime.date.fromisoformat(str(u.get("published"))[:10])
+            x["age_days"] = (today - pub).days
+        except ValueError:
+            pass
+        n += 1
+    return n

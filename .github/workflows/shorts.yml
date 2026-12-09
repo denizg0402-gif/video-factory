@@ -132,7 +132,7 @@ jobs:
         run: |
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
-          git add topics.json yt_state.json 2>/dev/null || git add topics.json
+          git add topics.json yt_state.json produced.json 2>/dev/null || git add topics.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "update topics"
           git pull --rebase -X theirs

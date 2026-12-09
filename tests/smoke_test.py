@@ -16,10 +16,14 @@ sys.path.insert(0, ROOT)
 sys.modules.setdefault("edge_tts", types.ModuleType("edge_tts"))
 os.environ.update(CLOUDFLARE_ACCOUNT_ID="test", CLOUDFLARE_API_TOKEN="test", AI_IMAGE_BUDGET="3")
 
+import learn  # noqa: E402
 import long_video as lv  # noqa: E402
 import main  # noqa: E402
 import scene as sc  # noqa: E402
 import visuals  # noqa: E402
+
+import tempfile  # noqa: E402
+learn.PRODUCED = os.path.join(tempfile.mkdtemp(), "produced.json")  # never touch the real log
 
 NARR = ["In 1971, three friends opened a tiny shop selling coffee beans in Seattle.",
         "By 2007 the chain had 15,000 stores and $10 billion in sales. Then it started to crash.",

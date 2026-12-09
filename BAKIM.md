@@ -82,3 +82,9 @@ Actions > Dry run > Artifacts altından indirilebilir.
 Gizli depolarda ayda 2000 dakika ücretsizdir. Bu otomasyon ayda yaklaşık 600-800 dakika kullanır.
 Aynı hesaptaki başka projeler (Nova APK gibi) de bu dakikayı kullanır. Dakika biterse videolar ay sonuna kadar
 durur ve "bakim gerekiyor" bildirimi gelir; yeni ayda kendiliğinden devam eder.
+
+## Haftalık rapor ve öğrenme (otomatik)
+Her pazartesi 12:17'de tablete "haftalık rapor" bildirimi gelir: abone sayısı (1000 hedefine yüzde kaç),
+haftalık izlenme, haftanın en iyi videosu. Otomasyon her videonun izlenmesini kaydeder (produced.json) ve
+daha çok izlenen hikaye türlerini (örneğin "THE COMEBACK") daha sık seçer; diğerlerini de denemeye devam eder.
+Elle yüklediğin videolar da başlıktan tanınır ve sayılır. Senin bir şey yapmana gerek yok.

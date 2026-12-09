@@ -21,6 +21,7 @@ import visuals
 import rig
 import scene as scene_mod
 import agents
+import learn
 from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, NARRATOR, WORK, ask, ass_time,
                   clean_scene, make_cast, norm_text, pick_background, run, voice_scene, write_meta, VOICE_RATE,
                   sources_line)
@@ -540,7 +541,7 @@ def main():
     OUT.mkdir(exist_ok=True)
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
-    angle = random.choice(ANGLES)
+    angle = learn.pick_angle(ANGLES, "long")
     print("Story angle:", angle)
     pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)")
     o = ask(outline_prompt(used, angle, pick), ok_outline)
@@ -740,6 +741,7 @@ def main():
 
     used.append(" - ".join(x for x in (o.get("brand"), o["topic"]) if x))
     HIST.write_text(json.dumps(used, indent=1))
+    learn.log_produced("long", o["title"], o.get("alt_titles"), o.get("angle", ""), o.get("brand", ""))
     print(f"DONE: {final} ({mmss(offset)})")
 
 
