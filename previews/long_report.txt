@@ -1,82 +1,145 @@
-Story angle: THE COMEBACK: a company that almost died and came back
-Agent 'story scout': LEGO - The Rise, Fall, and Resurrection of LEGO: From Bankruptcy to Billion-Dollar Playgrounds (37); Nintendo - How Nintendo Bounced Back After the GameCube Flop with the Wii Revolution (35); Airbnb - Airbnb's 2008 Crash and Its Meteoric Return After the 2011 Funding Round (34); Uber - Uber's 2017 Legal Crisis and Its Rebound to Global Dominance (34)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Rise, Fall, and Resurrection of LEGO: From Bankruptcy to Billion-Dollar Playgrounds (22 facts from Wikipedia: Lego, Wikipedia: The Lego Movie, Wikipedia: The Lego Group)
-Agent 'researcher' (Wikipedia): SUPPORTED - Lego's growth and innovation over decades (22 facts from Wikipedia: Lego, Wikipedia: The Lego Movie, Wikipedia: The Lego Group)
-Topic: Lego's Comeback | 36 BILLION: How LEGO Rebuilt Itself After Near Collapse | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
-Agent 'retention editor': improved 0 of 16 scenes
-Agent 'retention editor': improved 16 of 16 scenes
-Agent 'fact checker': corrected 1 scenes
-Agent 'source checker': corrected 5 scenes against the research text
-Agent 'source checker': corrected 0 scenes against the research text
-Agent 'source checker': corrected 0 scenes against the research text
+Story angle: THE NUMBERS: one shocking number and the true story behind it
+Agent 'story scout': Coca‑Cola - The 1‑In‑10‑Million Odds That Saved Coca‑Cola’s Secret Formula (38); LEGO - The 1‑In‑100‑000 Chance That Saved LEGO’s ‘Star Wars’ License (37); Disney - The $1.5 Billion Mistake That Almost Sank Disney’s ‘The Lion King’ Musical (36); Uber - The $5 Million Bet That Made Uber’s Surge Pricing Legal in One City (36)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 1‑In‑10‑Million Odds That Saved Coca‑Cola’s Secret Formula (0 facts from Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Coca-Cola Vanilla)
+Agent 'researcher' (Wikipedia): SUPPORTED - The 2011 Coca‑Cola Formula Heist and FBI Sting (15 facts from Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola)
+Topic: The 2011 Coca‑Cola Formula Heist and FBI Sting | Coca‑Cola’s $1.5 Million Formula Heist: How the FBI Crushed It | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+call_groq failed: Expecting value: line 1 column 1 (char 0)
+call_gemini failed: Gemini key is out of quota today
+  openrouter google/gemma-4-26b-a4b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+  openrouter google/gemma-4-31b-it:free: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google
+call_openrouter failed: all OpenRouter models failed: (20.0, '{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y')
+Agent 'comedy writer': added jokes to 6 scenes
+Agent 'retention editor': improved 1 of 15 scenes
+Agent 'retention editor': improved 9 of 16 scenes
+Agent 'fact checker': corrected 0 scenes
 Agent 'source checker': corrected 1 scenes against the research text
+Agent 'source checker': corrected 1 scenes against the research text
+Agent 'source checker': corrected 0 scenes against the research text
+Agent 'source checker': corrected 0 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
+Agent 'producer': 3 rewrites ignored (too long/short or unchanged)
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: humor
 Agent 'packager': new titles and thumbnail text
+Agent 'standards editor': titles and description are truthful
 Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
 HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
 HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (09:53)
-SECONDS: 2174
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+Agent 'translator': titles in 7 languages (es, pt, fr, de, hi, id, tr)
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (09:36)
+SECONDS: 2201
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-36 BILLION BRICKS: LEGO’S SHOCKING TURNAROUND
+Coca‑Cola’s 86‑Year Vault: The Secret Inside
 
 OTHER TITLE OPTIONS (pick one if you like it more):
-- How LEGO Saved Itself After a 25% Share Drop
-- Is LEGO’s $1 BILLION Richmond Plant the Future?
-- LEGO’s 1,140 PER SECOND Miracle Exposed
-- The 340‑Acre Solar Factory That Changed LEGO’s Destiny
+- How $1.5 Million Tempted Coca‑Cola’s Formula?
+- Coca‑Cola 200‑Country Empire—What’s the Real Secret?
+- Coca‑Cola 94 on Fortune 500: The Untold Heist
+- Coca‑Cola’s 2011 Museum Move—Why It Shocked the World
 
 DESCRIPTION:
-LEGO was on the brink of bankruptcy in 2003, but a bold pivot and a $1 billion Richmond factory changed everything. Discover how the company turned a 25% stock plunge into a 36 billion‑brick renaissance. Watch the full story of resilience, sustainability, and engineering precision that saved a global icon.
+Coca‑Cola’s 86‑year‑old vault was the world’s most guarded secret—until a $1.5 million plot almost broke it. Watch how the FBI sting caught the thieves and kept the formula safe. Discover why this moment reshaped the Cola Wars forever.
 
 CHAPTERS:
-00:00 Cold Open: The Tower Falls
-01:23 The Crisis Deepens
-02:42 Turning Point: New Vision
-03:48 Global Expansion Begins
-05:14 Innovation in Production
-06:26 Sustainability Milestone
-07:30 Rebuilding the Brand
-08:45 The Comeback Complete
+00:00 Cold Open – The FBI Sting in Action
+01:13 The Legend of the Secret Formula
+02:45 The Inside Job – Meet the Thieves
+04:07 Pepsi’s Unexpected Role
+05:18 The Arrest and Aftermath
+06:41 Why It Almost Changed the Cola Wars
+07:51 Legacy of the Heist
+08:42 Takeaway – The Power of a Secret Recipe
 
 #business #brandstory #businesshistory
 
 TAGS:
-LEGO, brickmaking, sustainability, innovation, corporatecomeback, solarenergy, manufacturing, economics, engineering, brandstory
+CocaCola, SecretFormula, FBIsting, 86Years, 2011Museum, Fortune500, 200Countries, Pepsi, Interbrand2023, ColaWars
 
 PINNED COMMENT (post it right after upload):
-What’s your favorite LEGO brick that still fits with the 1958 pieces?
+What would have happened if Pepsi had actually bought the formula?
 
 THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
 
-STORY ANGLE: THE COMEBACK: a company that almost died and came back
-SCENE VISUALS: {'ai background': 26, 'chart': 2, 'same place': 1, 'reused background': 3}
+STORY ANGLE: THE NUMBERS: one shocking number and the true story behind it
+SCENE VISUALS: {'drawn background': 22, 'chart': 9}
+
+PRODUCER SCORES (opening): {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
 
 FACT CHECKER AGENT CORRECTED:
-- Replaced incorrect waste recycling figure with 99 % recycled, 1 % landfill per fact sheet.
-- (source) The source does not provide a specific 14 % decline in 2003; the figure is not confirmed.
-- (source) No specific 30 % figure is cited in the source; the exact percentage is unverified.
-- (source) The source does not provide a 12 % decline for that period; the figure is unsubstantiated.
-- (source) No specific 25 % drop is cited in the source; the figure is unverified.
-- (source) The source does not mention analysts’ warnings or the specific crisis task force plan; these details are not supported.
-- (source) The source does not provide details about a 15% overhead cut or a partnership announcement; these specifics are not corroborated.
-- (source) The source text does not mention a "near collapse" or that LEGO is specifically an eco‑friendly powerhouse; it only notes the company’s growth and continued focus on quality. The revised narration removes the unsupported claim and keeps the tone consistent.
+- (source) The arrest actually occurred on July 6 2006, not an unspecified time; the scene now reflects the correct date while keeping the tone and length.
+- (source) The source states the conspirators were trying to sell a new beverage, not the Coca‑Cola formula. The scene has been softened to reflect that the seized item was a new drink sample, not the original formula.
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- None
-- Lego began manufacturing interlocking toy bricks in 1949.
-- Moulding is done in Denmark, Hungary, Mexico, China, Vietnam and the United States.
-- Annual production of the bricks averages approximately 36 billion, or about 1140 elements per second.
-- As of July 2015, 600 billion Lego parts had been produced.
-- In 2018, Lego set a self‑imposed 2030 deadline to find a more eco‑friendly alternative to ABS plastic.
-- In April 2023, Lego broke ground on its first manufacturing facility in the United States near Richmond, Virginia.
-- The new carbon‑neutral factory will be located near Richmond, Virginia and will amount to over $1 billion in investment once completed in 2025.
-- The 340‑acre site will have rooftop and ground solar panels and an on‑site 35–40 MW solar plant, generating the equivalent of the energy of powering 10,000 American homes.
-- In April 2025, Lego opened its sixth factory worldwide, located in Vietnam, with Lego saying the location is its most environmentally sustainable factory to date.
-- In 2018, Lego announced that it will be using bio‑derived polyethylene to make its botanical elements (parts such as leaves, bushes and trees).
-- The New York Times reported the company's footprint that year was "about a million tons of carbon dioxide each year".
-- Lego pieces from 1958 still interlock with those made presently.
-- Six bricks of 2 × 4 studs can be combined in 915,103,765 ways.
+- claims a human should still verify
+- $1.5 million price tag
+- 86 years vault storage
+- December 8 2011 move to museum
+- Joya Williams stole the formula
+- FBI sting led to arrests
+- Pepsi reported the offer
+- FBI agents posed as Pepsi execs on a secret call
+- Joya Williams stole the formula and conspired with Ibrahim Dimson and Edmund Duhaney
+- The deal was $1.5 million
+- The FBI sting led to the arrest of Williams and her accomplices
+- John Stith Pemberton invented Coca‑Cola in the late 19th century
+- Original formula kept in Truist Financial's main vault for 86 years
+- Moved on December 8 2011 to World of Coca‑Cola museum
+- She conspired with Ibrahim Dimson and Edmund Duhaney
+- $1.5 million offer to Pepsi
+- Pepsi reported the offer to Coca‑Cola and the FBI
+- FBI sting led to the arrest of Williams and accomplices
+-----
+{
+ "kind": "long",
+ "title": "Coca‑Cola’s 86‑Year Vault: The Secret Inside",
+ "description": "Coca‑Cola’s 86‑year‑old vault was the world’s most guarded secret—until a $1.5 million plot almost broke it. Watch how the FBI sting caught the thieves and kept the formula safe. Discover why this moment reshaped the Cola Wars forever.\n\n00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory",
+ "tags": [
+  "CocaCola",
+  "SecretFormula",
+  "FBIsting",
+  "86Years",
+  "2011Museum",
+  "Fortune500",
+  "200Countries",
+  "Pepsi",
+  "Interbrand2023",
+  "ColaWars"
+ ],
+ "thumbnail": "thumbnail_a.jpg",
+ "localizations": {
+  "es": {
+   "title": "El Secreto de 86 años de la Bóveda de Coca‑Cola",
+   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+  },
+  "pt": {
+   "title": "O Cofre de 86 Anos da Coca‑Cola: O Segredo Revelado",
+   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+  },
+  "fr": {
+   "title": "Le Coffre de 86 Ans de Coca‑Cola : Le Secret Dévoilé",
+   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+  },
+  "de": {
+   "title": "Der 86‑jährige Tresor von Coca‑Cola: Das Geheimnis enthüllt",
+   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+  },
+  "hi": {
+   "title": "कोका‑कोला का 86‑वर्षीय तिजोरी: अंदर का रहस्य",
+   "description": "कोका‑कोला की 86‑वर्षीय तिजोरी दुनिया का सबसे सुरक्षित रहस्य था—जब तक कि 1.5 मिलियन डॉलर की योजना ने इसे लगभग तोड़ नहीं दिया। देखें कैसे एफबीआई की जासूसी ने चोरों को पकड़ा और सूत्र को सुरक्षित रखा। जानें कि यह क्षण कैसे कोला युद्ध को हमेशा के लिए बदल गया।\n\n00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+  },
+  "id": {
+   "title": "Gudang 86 Tahun Coca‑Cola: Rahasia Tersembunyi",
+   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+  },
+  "tr": {
+   "title": "Coca‑Cola’nın 86 Yıllık Kiler: Gizli İçeriği",
+   "description": "00:00 Cold Open – The FBI Sting in Action\n01:13 The Legend of the Secret Formula\n02:45 The Inside Job – Meet the Thieves\n04:07 Pepsi’s Unexpected Role\n05:18 The Arrest and Aftermath\n06:41 Why It Almost Changed the Cola Wars\n07:51 Legacy of the Heist\n08:42 Takeaway – The Power of a Secret Recipe\n\nSources checked: Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+  }
+ },
+ "video": "long.mp4"
+}
