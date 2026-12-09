@@ -5,6 +5,7 @@
 Each agent gets one clear job. Every agent is optional: if it fails or returns something odd,
 the pipeline keeps the previous version, so a bad answer can never break a video."""
 import json
+import re
 import time
 import os
 
@@ -112,7 +113,9 @@ def fact_check(ask, scenes, context, verify, sheet=""):
     rules = CHECKER_RULES if not sheet else (
         "You are the FACT CHECKER of 'Boardroom Tales'. The scenes must agree with the VERIFIED FACT SHEET below. "
         "Rewrite ONLY a scene that contradicts the sheet, uses a number without its context (when/where/what), "
-        "or states a specific detail that is not on the sheet (then soften or remove that detail). Do not use "
+        "uses a number with a DIFFERENT MEANING than on the sheet (the sheet says a park cost $3.5B, the scene "
+        "calls the company a '$3.5B empire'), or states a specific detail that is not on the sheet, such as an "
+        "invented event, reaction, quote or result (then soften or remove that detail). Do not use "
         "your memory to change facts that are on the sheet. Keep jokes, tone and length.\n" + sheet)
     prompt = (rules + f"\nVideo: {context}\nClaims to double-check: {json.dumps(verify[:30])}\n"
               "Scenes (JSON):\n" + json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
@@ -803,6 +806,51 @@ def claim_check(ask, titles, description, screen_texts, sheet, script):
     else:
         print("Agent 'standards editor': titles and description are truthful")
     return good, description, bad_screen, safe
+
+
+_DATED = re.compile(r"^\W*(?:in|by|on|back in|since)?\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+)?"
+                    r"(?:1[89]\d\d|20\d\d)\b", re.I)
+
+
+def is_timeline(scenes):
+    """True when the script reads like a dated list ('1923: ... 1928: ...') instead of a story."""
+    if len(scenes) < 4:
+        return False
+    dated = 0
+    for s in scenes:
+        t = str(s.get("narration", ""))
+        if _DATED.match(t) or len(re.findall(r"\b(?:1[89]\d\d|20\d\d)\b", t)) >= 3:
+            dated += 1
+    return dated / len(scenes) >= 0.4
+
+
+def story_shape(ask, scenes, sheet="", kind="Short", max_ratio=1.3):
+    """Story editor: turns a dated list into one thread of cause and effect (only when it reads like a timeline).
+    Returns the number of rewritten scenes."""
+    if not is_timeline(scenes):
+        return 0
+    known = _numbers(" ".join(s["narration"] for s in scenes) + " " + sheet)
+    prompt = ("You are the STORY EDITOR of 'Boardroom Tales' (true business stories as cartoons, dry humor). This "
+              f"{kind} script reads like a dated timeline ('1923: ... 1928: ...'), and viewers swipe away from lists. "
+              "Rewrite it as ONE story: a person or company wants something, something goes wrong or surprising, "
+              "and each scene CAUSES the next ('so', 'but', 'which meant'). Keep at most one or two dates, only "
+              "where they matter; open with the most surprising true moment, not with a year. Keep every fact and "
+              "number with the same meaning, keep the jokes, keep the same number of scenes and about the same "
+              "length. Add nothing that is not in the script or the fact sheet.\n" + sheet +
+              "\nScenes (JSON):\n" + json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
+              "\nReturn ONLY JSON: {\"scenes\": [{\"i\": 0, \"narration\": \"...\"}, ...]} with ALL scenes.")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("scenes"), list) and len(d["scenes"]) >= len(scenes) - 1)
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'story editor' skipped:", str(e)[:100])
+        return 0
+    new = [f for f in data["scenes"] if isinstance(f, dict) and _nums_ok(str(f.get("narration", "")), known)]
+    if len(new) < len(data["scenes"]):
+        print(f"Agent 'story editor': {len(data['scenes']) - len(new)} scenes kept (new numbers)")
+    n = _apply(scenes, new, 0.6, max_ratio)
+    print(f"Agent 'story editor': the script read like a timeline - rewrote {n} scenes as a story"
+          + ("" if not is_timeline(scenes) else " (still list-like)"))
+    return n
 
 
 def fact_sheet(pick):

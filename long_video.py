@@ -21,7 +21,7 @@ import visuals
 import rig
 import scene as scene_mod
 import agents
-from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICES, WORK, ask, ass_time,
+from main import (ANGLES, BANNED_SLUG, FALLBACK_QUERIES, GRADES, HIST, OUT, NARRATOR, WORK, ask, ass_time,
                   clean_scene, make_cast, norm_text, pick_background, run, voice_scene, write_meta, VOICE_RATE,
                   sources_line)
 
@@ -562,6 +562,8 @@ def main():
 
     # ---- agent team: retention editor -> fact checker -> packager
     context = f"{o['topic']} | {o['title']} | angle: {angle}"
+    for scenes in chapters:  # the story editor only steps in when a chapter reads like a dated list
+        agents.story_shape(ask, scenes, agents.fact_sheet(o.get("_pick")), "documentary chapter", max_ratio=1.3)
     flat = [sc for scenes in chapters for sc in scenes]
     half = len(flat) // 2
     for part_scenes in (flat[:half], flat[half:]):  # two halves keep each request small
@@ -605,7 +607,7 @@ def main():
     o["agent_notes"] = notes
 
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
-    voice = random.choice(VOICES)
+    voice = NARRATOR
     print("Voice:", voice)
 
     cast = make_cast(o, H)

@@ -31,6 +31,8 @@ WORK = ROOT / "work"
 OUT = ROOT / "output"
 HIST = ROOT / "topics.json"
 
+# one narrator for every video: a recognisable voice builds a channel (and random voices look like a content farm)
+NARRATOR = os.environ.get("NARRATOR_VOICE", "en-US-AndrewNeural")
 VOICES = [
     "en-US-AndrewNeural", "en-US-GuyNeural", "en-US-ChristopherNeural",
     "en-US-BrianNeural", "en-GB-RyanNeural", "en-US-EricNeural",
@@ -682,6 +684,7 @@ def main():
     data["verify"] = still + data.get("verify", [])
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
     agents.validate_charts(data["scenes"], data.get("pick"))
+    agents.story_shape(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short", max_ratio=1.3)
     scores, better_title = agents.producer_review(ask, data["scenes"], data["title"], data.get("hook_text", ""),
                                                   "YouTube Short (45 seconds)", agents.fact_sheet(data.get("pick")),
                                                   max_fix=3, max_ratio=1.4)
@@ -723,7 +726,7 @@ def main():
             best = 0
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
-    voice = random.choice(VOICES)
+    voice = NARRATOR
     print("Voice:", voice, "| Cast:", data.get("cast"))
 
     W_, H_ = 1080, 1920

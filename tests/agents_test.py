@@ -1,0 +1,128 @@
+"""Fast checks of the agents' safety rules with a fake AI (no network). Run: python tests/agents_test.py"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import agents  # noqa: E402
+
+FAILS = []
+
+
+def check(name, cond):
+    print(("PASS " if cond else "FAIL ") + name)
+    if not cond:
+        FAILS.append(name)
+
+
+def sc(lines):
+    return [{"narration": x} for x in lines]
+
+
+TIMELINE = ["1923: a speck of a studio; 1928: Steamboat Willie splashes into fame.",
+            "Walt dies 1966 and the studio shrinks to 125 animators.",
+            "1970: The Aristocats debuts with a small crew.",
+            "2005: Bob Iger arrives and Hong Kong Disneyland costs $3.5B.",
+            "In 2006 Pirates of the Caribbean makes $1B.",
+            "So next time you watch a Disney film, remember the tiny studio."]
+STORY = ["Imagine a studio where a mouse named Mortimer was about to debut in 1928.",
+         "Walt's wife thought Mortimer sounded pompous and said: call him Mickey.",
+         "She was right: Steamboat Willie became an instant hit.",
+         "But the real money came from merchandise, not films.",
+         "A Mickey watch even saved a clock company from bankruptcy.",
+         "So next time you see a mouse, thank a wife with an ear for names."]
+
+# 1. timeline detection
+check("timeline detected", agents.is_timeline(sc(TIMELINE)))
+check("story not flagged", not agents.is_timeline(sc(STORY)))
+check("short scripts ignored", not agents.is_timeline(sc(TIMELINE[:3])))
+
+# 2. story editor rewrites, but never lets a new number in
+calls = []
+
+
+def fake_story(prompt, check_fn):
+    calls.append(prompt)
+    d = {"scenes": [{"i": i, "narration": STORY[i]} for i in range(6)]}
+    d["scenes"][2]["narration"] = "She was right: it earned $480 million overnight."  # invented number
+    assert check_fn(d)
+    return d
+
+
+s = sc(TIMELINE)
+n = agents.story_shape(fake_story, s, "", "Short")
+check("story editor called once", len(calls) == 1)
+check("story editor rewrote the 4 clean scenes", n == 4)
+check("invented number kept out", "$480" not in " ".join(x["narration"] for x in s))
+calls.clear()
+check("story editor skips good stories", agents.story_shape(fake_story, sc(STORY), "", "Short") == 0 and not calls)
+
+# 3. standards editor: drops false titles, keeps true ones, flags screen text
+SHEET = "VERIFIED FACT SHEET:\n- In 2005 Hong Kong Disneyland launched for $3.5B.\n"
+
+
+def fake_standards(prompt, check_fn):
+    d = {"checks": [{"i": 0, "claim": "company worth $3.5B", "proof": "NONE", "true": False},
+                    {"i": 1, "claim": "park cost $3.5B", "proof": "Hong Kong Disneyland launched for $3.5B",
+                     "true": True}],
+         "false_titles": [], "false_screen_texts": ["$3.5B EMPIRE"], "description_ok": False,
+         "fixed_description": "Hong Kong Disneyland cost $3.5B. Here is how Disney got there.",
+         "safe_title": "Disney's $3.5B Park Gamble", "why": "number used with another meaning"}
+    assert check_fn(d)
+    return d
+
+
+good, desc, bad, safe = agents.claim_check(fake_standards, ["Disney: The $3.5B Empire", "Disney's $3.5B Park Bet"],
+                                           "Disney became a $3.5B empire.", ["$3.5B EMPIRE"], SHEET, " ".join(STORY))
+check("false title removed (proof NONE)", good == ["Disney's $3.5B Park Bet"])
+check("description fixed", desc.startswith("Hong Kong Disneyland"))
+check("screen text flagged", bad == ["$3.5B EMPIRE"])
+check("safe title kept", safe == "Disney's $3.5B Park Gamble")
+
+
+def fake_bad_safe(prompt, check_fn):
+    return {"false_titles": [0], "safe_title": "Disney's $7 Trillion Secret", "description_ok": False,
+            "fixed_description": "Disney is worth $7 trillion now and forever, trust us."}
+
+
+good, desc, bad, safe = agents.claim_check(fake_bad_safe, ["A", "Disney's Park Bet"], "Old description.", [],
+                                           SHEET, " ".join(STORY))
+check("unverified safe title refused", safe == "")
+check("unverified fixed description refused", desc == "Old description.")
+
+
+def fake_broken(prompt, check_fn):
+    raise RuntimeError("all providers down")
+
+
+good, desc, bad, safe = agents.claim_check(fake_broken, ["T1", "T2"], "D", [], SHEET, "x")
+check("standards editor fails safe", good == ["T1", "T2"] and desc == "D")
+
+# 4. producer: forgotten rewrites are asked for separately; too-long rewrites ignored
+asked = []
+
+
+def fake_producer(prompt, check_fn):
+    asked.append(prompt[:40])
+    if "Then ALWAYS rewrite" in prompt:
+        d = {"scores": {"hook": 6, "story": 6, "humor": 5, "clarity": 8, "pacing": 7, "packaging": 6}, "fixes": []}
+    else:
+        d = {"fixes": [{"i": 0, "narration": "A mouse almost got the most pompous name in cartoon history."},
+                       {"i": 3, "narration": "x " * 200}]}
+    assert check_fn(d)
+    return d
+
+
+s = sc(STORY)
+scores, better = agents.producer_review(fake_producer, s, "T", "H", "Short", "", max_fix=3, max_ratio=1.4)
+check("producer asked twice when rewrites were missing", len(asked) == 2)
+check("producer applied the good rewrite", s[0]["narration"].startswith("A mouse almost"))
+check("producer ignored the overlong rewrite", s[3]["narration"] == STORY[3])
+check("producer overall score", scores.get("overall") == 6.3)
+
+# 5. number checks used by every agent
+check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
+check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
+
+print(json.dumps({"failed": FAILS}))
+sys.exit(1 if FAILS else 0)
