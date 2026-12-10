@@ -79,8 +79,10 @@ def shorten(ask, scenes, max_words):
     if total <= max_words:
         return 0
     prompt = (f"Shorten this YouTube Short script to AT MOST {max_words} words in total (now {total}). Keep the "
-              "same number of scenes, the hook, every key number, the best jokes and the ending. Cut filler words "
-              "and side details first. Do not add anything new.\nScenes (JSON):\n" +
+              "same number of scenes, the hook, every key number, the best jokes and the ending. Cut whole side "
+              "details first, not little words: every line must stay a natural, grammatical sentence a narrator "
+              "would say out loud - never telegraph style like 'Execs wanted flagship, crammed battery, ignited'. "
+              "Keep the cause and effect clear. Do not add anything new.\nScenes (JSON):\n" +
               json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
               "\nReturn ONLY JSON: {\"scenes\": [{\"i\": 0, \"narration\": \"...\"}, ...]} with ALL scenes.")
     try:

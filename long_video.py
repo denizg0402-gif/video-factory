@@ -24,7 +24,7 @@ import agents
 import learn
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
-                  add_beat, ask, ask_light, ass_time, clean_scene, make_cast, norm_text, pick_background, real_claim, run,
+                  add_beat, ask, ask_light, ass_time, clean_scene, make_cast, norm_text, pick_background, real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720
@@ -629,6 +629,7 @@ def main():
         agents.edit_for_retention(ask, part_scenes, context)
     notes, still = agents.fact_check(ask, flat, context, verify, agents.fact_sheet(o.get("_pick")))
     verify = still + verify
+    checked = [s["narration"] for s in flat]  # what the fact checker approved
     S.log("quality", "Doğruluk kontrolü", "fixed" if notes else "ok", f"{len(notes)} fixes, {len(still)} unconfirmed")
     web_notes, sources = agents.web_verify(flat, context, ask, o.get("_pick"))
     S.log("quality", "Kaynak + web kontrolü", "fixed" if web_notes else "ok",
@@ -647,6 +648,7 @@ def main():
     hook = agents.hook_doctor(ask, flat, agents.fact_sheet(o.get("_pick")), "documentary (the cold open)",
                               topic=f"{o.get('brand', '')}: {o['topic']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
+    recheck(S, flat, checked, context, agents.fact_sheet(o.get("_pick")))
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))

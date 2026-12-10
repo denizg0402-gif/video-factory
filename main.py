@@ -502,6 +502,18 @@ def make_cast(data, h, w=None):
     return cast
 
 
+def recheck(S, scenes, checked, context, sheet):
+    """Final fact check: every line a later agent wrote (comedy writer, producer, hook doctor...) is checked
+    against the fact sheet once more, so no new sentence reaches the video unchecked."""
+    changed = [s for s, old in zip(scenes, checked) if s["narration"] != old]
+    if not changed:
+        return 0
+    notes, still = agents.fact_check(ask, changed, context, [], sheet)
+    S.log("quality", "Son doğruluk kontrolü", "fixed" if notes else "ok",
+          f"{len(changed)} rewritten scenes checked again, {len(notes)} fixes")
+    return len(notes)
+
+
 def write_short(used, S):
     """Everything with words: story, script, the agent team, titles, description, translations.
     Returns the finished script (render-ready). Raises SystemExit when no AI writer works."""
@@ -517,6 +529,7 @@ def write_short(used, S):
     notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []),
                                      agents.fact_sheet(data.get("pick")))
     data["verify"] = still + data.get("verify", [])
+    checked = [s["narration"] for s in data["scenes"]]  # what the fact checker approved
     S.log("quality", "Doğruluk kontrolü", "fixed" if notes else "ok", f"{len(notes)} fixes, {len(still)} unconfirmed")
     web_notes, sources = agents.web_verify(data["scenes"], context, ask, data.get("pick"))
     S.log("quality", "Kaynak + web kontrolü", "fixed" if web_notes else "ok", f"{len(web_notes)} fixes, "
@@ -541,6 +554,7 @@ def write_short(used, S):
     hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short",
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
+    recheck(S, data["scenes"], checked, context, agents.fact_sheet(data.get("pick")))
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),
