@@ -787,13 +787,25 @@ CLAIM_RULES = (
 )
 
 
-def claim_check(ask, titles, description, screen_texts, sheet, script):
+def _topic_words(topic):
+    stop = _STOP | {"rise", "fall", "story", "move", "one", "small", "start", "giant", "turned", "true", "big"}
+    return {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'&-]{2,}", str(topic)) if w.lower() not in stop}
+
+
+def on_topic(text, topic):
+    """True if a title / opening line is about the video's story (shares a key word with the topic)."""
+    words = _topic_words(topic)
+    return not words or bool(words & {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'&-]{2,}", str(text))})
+
+
+def claim_check(ask, titles, description, screen_texts, sheet, script, topic=""):
     """Finds false or misleading titles / screen texts / description. Returns
     (good_titles, description, bad_screen_texts, safe_title)."""
     titles = [str(t) for t in titles if str(t).strip()]
     if not titles or not (sheet or script):
         return titles, description, [], ""
-    prompt = (CLAIM_RULES + "FACT SHEET:\n" + (sheet or "(none)")[:5000] + "\nSCRIPT:\n" + script[:5000] +
+    prompt = (CLAIM_RULES + (f"THE VIDEO'S STORY: {topic}. A title about a side fact instead of this story "
+                             "is MISLEADING too (false).\n" if topic else "") + "FACT SHEET:\n" + (sheet or "(none)")[:5000] + "\nSCRIPT:\n" + script[:5000] +
               "\nTITLES:\n" + "\n".join(f"{i}: {t}" for i, t in enumerate(titles)) +
               "\nON-SCREEN TEXTS: " + json.dumps([str(x) for x in screen_texts if x], ensure_ascii=False) +
               "\nDESCRIPTION: " + str(description) +
@@ -801,7 +813,7 @@ def claim_check(ask, titles, description, screen_texts, sheet, script):
               "\"the fact that proves it, or NONE\", \"true\": false}], \"false_titles\": [0], "
               "\"false_screen_texts\": [\"...\"], "
               "\"description_ok\": true, \"fixed_description\": \"\", \"safe_title\": \"a true, curious "
-              "title, max 60 characters, contains the brand\", \"why\": \"...\"}")
+              "title about THE VIDEO'S STORY, max 60 characters, contains the brand\", \"why\": \"...\"}")
     try:
         data = ask(prompt, lambda d: isinstance(d.get("false_titles", []), list))
     except (Exception, SystemExit) as e:  # noqa: BLE001
@@ -820,10 +832,10 @@ def claim_check(ask, titles, description, screen_texts, sheet, script):
                 bad.add(int(c.get("i")))
         except (TypeError, ValueError):
             pass
-    good = [t for i, t in enumerate(titles) if i not in bad]
+    good = [t for i, t in enumerate(titles) if i not in bad and on_topic(t, topic)]
     known = _numbers(sheet + " " + script)
     safe = str(data.get("safe_title") or "").strip()
-    if len(safe) > 70 or len(safe) < 15 or not _nums_ok(safe, known):
+    if len(safe) > 70 or len(safe) < 15 or not _nums_ok(safe, known) or not on_topic(safe, topic):
         safe = ""
     if data.get("description_ok") is False:
         fixed = str(data.get("fixed_description") or "").strip()
@@ -842,8 +854,9 @@ _DATED = re.compile(r"^\W*(?:in|by|on|back in|since)?\s*(?:(?:jan|feb|mar|apr|ma
                     r"(?:1[89]\d\d|20\d\d)\b", re.I)
 
 
-def is_timeline(scenes):
-    """True when the script reads like a dated list ('1923: ... 1928: ...') instead of a story."""
+def is_timeline(scenes, documentary=False):
+    """True when the script reads like a dated list ('1923: ... 1928: ...') instead of a story.
+    A documentary chapter may name a year in most scenes; only lines that OPEN with dates count there."""
     if len(scenes) < 4:
         return False
     starts = with_year = 0
@@ -855,13 +868,14 @@ def is_timeline(scenes):
         if years:
             with_year += 1
     # a list either opens most lines with a date, or nearly every line carries one
-    return starts / len(scenes) >= 0.4 or with_year / len(scenes) >= 0.6
+    return starts / len(scenes) >= 0.4 or (not documentary and with_year / len(scenes) >= 0.6)
 
 
 def story_shape(ask, scenes, sheet="", kind="Short", max_ratio=1.3):
     """Story editor: turns a dated list into one thread of cause and effect (only when it reads like a timeline).
     Returns the number of rewritten scenes."""
-    if not is_timeline(scenes):
+    documentary = "documentary" in kind
+    if not is_timeline(scenes, documentary):
         return 0
     known = _numbers(" ".join(s["narration"] for s in scenes) + " " + sheet)
     prompt = ("You are the STORY EDITOR of 'Boardroom Tales' (true business stories as cartoons, dry humor). This "
@@ -883,7 +897,7 @@ def story_shape(ask, scenes, sheet="", kind="Short", max_ratio=1.3):
         print(f"Agent 'story editor': {len(data['scenes']) - len(new)} scenes kept (new numbers)")
     n = _apply(scenes, new, 0.6, max_ratio)
     print(f"Agent 'story editor': the script read like a timeline - rewrote {n} scenes as a story"
-          + ("" if not is_timeline(scenes) else " (still list-like)"))
+          + ("" if not is_timeline(scenes, documentary) else " (still list-like)"))
     return n
 
 
@@ -1024,7 +1038,7 @@ def weak_opening(text):
     return reasons
 
 
-def hook_doctor(ask, scenes, sheet="", kind="video"):
+def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
     """Hook doctor: the first sentence decides if people stay. Writes several openings, keeps the best one
     if it is clearly better than the current one. Returns the new first sentence or ''."""
     if not scenes:
@@ -1034,7 +1048,9 @@ def hook_doctor(ask, scenes, sheet="", kind="video"):
     reasons = weak_opening(first)
     known = _numbers(" ".join(s["narration"] for s in scenes) + " " + sheet)
     prompt = ("You are the HOOK DOCTOR of 'Boardroom Tales' (true business stories as cartoons, dry humor). The "
-              f"first sentence of this {kind} decides whether viewers stay. Current first sentence: \"{s0}\"\n"
+              f"first sentence of this {kind} decides whether viewers stay. "
+              + (f"The video's story: {topic}. The opening must be about THIS story, never a side fact.\n"
+                 if topic else "") + f"Current first sentence: \"{s0}\"\n"
               + (f"Problems: {'; '.join(reasons)}.\n" if reasons else "") +
               "Write 4 alternative first sentences, each max 18 words, each using a different formula: (1) the "
               "most dramatic moment, dropped in the middle of the action; (2) a contradiction or irony; (3) the "
@@ -1061,7 +1077,8 @@ def hook_doctor(ask, scenes, sheet="", kind="video"):
             sc = float(o.get("score") or 0)
         except (TypeError, ValueError):
             continue
-        if not t or len(t.split()) > 22 or _BAD_OPENING.match(t) or not _nums_ok(t, known):
+        if (not t or len(t.split()) > 22 or _BAD_OPENING.match(t) or not _nums_ok(t, known)
+                or not on_topic(t, topic)):
             continue
         if t[-1] not in ".!?":
             t += "."

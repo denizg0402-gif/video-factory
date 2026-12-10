@@ -41,6 +41,7 @@ ZOOM = ["As of April 2020, Zoom saw over 300 million daily meeting participants.
         "March 2020 saw 2.13 million app downloads.", "Zoom became the 5th most downloaded app of 2020.",
         "So the next time you join a call, remember the beta.", "What number will your startup hit next?"]
 check("year-in-every-line list detected", agents.is_timeline(sc(ZOOM)))
+check("a documentary chapter may name years", not agents.is_timeline(sc(ZOOM), documentary=True))
 check("short scripts ignored", not agents.is_timeline(sc(TIMELINE[:3])))
 
 # 2. story editor rewrites, but never lets a new number in
@@ -209,7 +210,21 @@ s = sc(STORY)
 check("hook doctor keeps a good opening", agents.hook_doctor(fake_hook_meh, s) == "" and s[0]["narration"] == STORY[0])
 check("hook doctor fails safe", agents.hook_doctor(fake_broken, sc(STORY)) == "")
 
-# 11. number checks used by every agent
+# 11. staying on the video's story
+T = "Airbnb: Airbnb's $30,000 Cereal Fund"
+check("side-fact opening is off topic", not agents.on_topic("How did a startup shut down extremist bookings?", T))
+check("story opening is on topic", agents.on_topic("Two broke founders sold cereal to save their startup.", T))
+
+
+def fake_offtopic(prompt, check_fn):
+    return {"current_score": 3, "options": [{"text": "A startup once banned a whole rally from its homes.", "score": 10},
+                                            {"text": "Two founders sold cereal boxes to keep Airbnb alive.", "score": 8}]}
+
+
+s = sc(["Airbnb started in 2008 and grew over the years."] + STORY[1:])
+check("hook doctor keeps to the story", agents.hook_doctor(fake_offtopic, s, topic=T).startswith("Two founders sold cereal"))
+
+# 12. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 

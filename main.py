@@ -538,7 +538,8 @@ def write_short(used, S):
     if better_title:
         data["title"] = better_title
     agents.shorten(ask, data["scenes"], 125)  # ~45-50 seconds at Shorts speed
-    hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short")
+    hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short",
+                              topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
@@ -554,7 +555,8 @@ def write_short(used, S):
     cand = list(dict.fromkeys([data["title"]] + [str(t) for t in (pk.get("titles") or [])]))
     good, data["description"], bad_screen, safe = agents.claim_check(
         ask_light, cand, data.get("description", ""), [data.get("hook_text", "")], agents.fact_sheet(data.get("pick")),
-        " ".join(s["narration"] for s in data["scenes"]))
+        " ".join(s["narration"] for s in data["scenes"]),
+        topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     if pk.get("titles"):
         try:
             best_t = pk["titles"][int(pk.get("best_title", 0))]

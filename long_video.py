@@ -53,7 +53,8 @@ def outline_prompt(used, angle, pick=None):
         "the viewer will understand by the end.\n"
         "Rules: use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "Key points must be facts you are confident about. Tell stories; never give investment advice.\n"
-        "Chapter 1 is a COLD OPEN: start at the most dramatic moment of the story, then promise the payoff. "
+        "Chapter 1 is a COLD OPEN: start at the most dramatic moment OF THIS STORY (the topic above, never a "
+        "side fact from the sheet), then promise the payoff. "
         "Every chapter ends with an open question that the next chapter answers (a re-hook every ~70 seconds). "
         "Chapters 3 and 6 end on a natural pause (good mid-roll ad spots).\n"
         "TITLES: write 5 options (max 65 characters). Each must contain the brand name. Use different "
@@ -636,7 +637,8 @@ def main():
     o["producer"] = scores
     S.log("quality", "Yapımcı", "ok" if scores else "skip", str(scores or "no score"),
           producer_overall=(scores or {}).get("overall"))
-    hook = agents.hook_doctor(ask, flat, agents.fact_sheet(o.get("_pick")), "documentary (the cold open)")
+    hook = agents.hook_doctor(ask, flat, agents.fact_sheet(o.get("_pick")), "documentary (the cold open)",
+                              topic=f"{o.get('brand', '')}: {o['topic']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
@@ -656,7 +658,7 @@ def main():
     now = [o["title"]] + list(o.get("alt_titles") or [])
     good, o["description"], bad_screen, safe = agents.claim_check(
         ask_light, now, o.get("description", ""), [o.get("thumb_number", "")] + list(o["thumb_texts"]),
-        agents.fact_sheet(o.get("_pick")), script_text)
+        agents.fact_sheet(o.get("_pick")), script_text, topic=f"{o.get('brand', '')}: {o['topic']}")
     if not good and safe:
         good = [safe]
     if good and good != now:
