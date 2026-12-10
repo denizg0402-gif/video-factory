@@ -489,7 +489,7 @@ def make_cast(data, h, w=None):
     seed = sum(map(ord, data.get("topic", "x")))
     main_look = rig.clean_look(looks.get("main"), seed)
     colors = rig.brand_colors(data.get("brand"))
-    if colors and not (looks.get("main") or {}).get("suit_color"):
+    if colors:  # (the writers always name a suit colour, usually the same blue: the brand wins)
         suit, tie = colors
         if sum(rig._hex(tie, (0, 0, 0, 255))[:3]) > 640:  # a white tie would vanish on the white shirt
             tie = "#1a1a1a"

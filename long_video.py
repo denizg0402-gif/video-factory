@@ -189,9 +189,14 @@ def ok_outline(d):
     for c in ch:
         title = norm_text(c.get("title")).strip()
         title = re.sub(r"^\s*chapter\s*\d+\s*[-–—:.]\s*", "", title, flags=re.I)  # the card already numbers it
-        c["title"] = title or "Chapter"
+        # writing jargon never reaches the screen or the description ('Cold open - The cancelled bookings')
+        title = re.sub(r"^\s*(?:the\s+)?(?:cold\s+open|intro(?:duction)?|hook|teaser|outro|conclusion)\s*"
+                       r"(?:[-–—:|.]\s*|$)", "", title, flags=re.I).strip()
         kp = c.get("key_points", [])
         c["key_points"] = [norm_text(x) for x in kp] if isinstance(kp, list) else [norm_text(kp)]
+        if not title and c["key_points"]:  # a chapter called only 'Cold open': name it after what happens
+            title = " ".join(c["key_points"][0].split()[:6]).rstrip(".,;:")
+        c["title"] = title or "The Story"
     tags = d.get("tags", [])
     d["tags"] = [norm_text(t) for t in tags] if isinstance(tags, list) else []
     cast = d.get("cast") if isinstance(d.get("cast"), dict) else {}
