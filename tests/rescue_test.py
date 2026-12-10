@@ -1,0 +1,78 @@
+"""Second chance for slow videos, with a fake YouTube (no network). Run: python tests/rescue_test.py"""
+import datetime
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import rescue  # noqa: E402
+
+FAILS = []
+
+
+def check(name, cond):
+    print(("PASS " if cond else "FAIL ") + name)
+    if not cond:
+        FAILS.append(name)
+
+
+class R:
+    def __init__(self, data, code=200):
+        self._d, self.status_code = data, code
+
+    def json(self):
+        return self._d
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(self.status_code)
+
+
+VIDEOS = {
+    "slow": {"privacy": "public", "views": 12, "title": "Old Title"},
+    "fine": {"privacy": "public", "views": 900, "title": "Good"},
+    "held": {"privacy": "unlisted", "views": 0, "title": "Held"},
+}
+puts, thumbs = [], []
+
+
+def fake_call(method, url, **kw):
+    if method == "GET":
+        v = VIDEOS.get(kw["params"]["id"])
+        if not v:
+            return R({"items": []})
+        return R({"items": [{"snippet": {"title": v["title"], "description": "d", "tags": ["a"], "categoryId": "27",
+                                         "defaultLanguage": "en"},
+                             "status": {"privacyStatus": v["privacy"]}, "statistics": {"viewCount": str(v["views"])}}]})
+    puts.append(kw["json"])
+    return R({})
+
+
+rescue._call = fake_call
+rescue.set_thumbnail = lambda tok, vid, path: thumbs.append((vid, path))
+os.chdir(tempfile.mkdtemp())
+os.makedirs("rescue")
+open("rescue/slow.jpg", "wb").write(b"jpg")
+d = lambda n: str(datetime.date(2026, 12, 20) - datetime.timedelta(days=n))  # noqa: E731
+st = {"rescue": [
+    {"id": "slow", "kind": "long", "date": d(2), "alt_titles": ["Old Title", "Better Title"], "thumb": "rescue/slow.jpg"},
+    {"id": "fine", "kind": "long", "date": d(3), "alt_titles": ["X"], "thumb": ""},
+    {"id": "held", "kind": "short", "date": d(3), "alt_titles": ["Y"], "thumb": ""},
+    {"id": "young", "kind": "short", "date": d(1), "alt_titles": ["Z"], "thumb": ""},
+    {"id": "gone", "kind": "short", "date": d(2), "alt_titles": ["Z"], "thumb": ""},
+    {"id": "ancient", "kind": "long", "date": d(9), "alt_titles": ["Z"], "thumb": ""},
+]}
+lines = rescue.rescue("tok", st, datetime.date(2026, 12, 20))
+e = {x["id"]: x for x in st["rescue"]}
+check("slow video: new title (not the same as the old one) and thumbnail B",
+      puts and puts[0]["snippet"]["title"] == "Better Title" and thumbs == [("slow", "rescue/slow.jpg")])
+check("the rest of the snippet is sent back unchanged", puts[0]["snippet"]["categoryId"] == "27"
+      and puts[0]["snippet"]["description"] == "d")
+check("one Turkish line about it", len(lines) == 1 and "Better Title" in lines[0])
+check("a video that is doing fine is left alone", e["fine"]["done"].startswith("fine"))
+check("held / unlisted and too young videos are not judged", "done" not in e["held"] and "done" not in e["young"])
+check("deleted video and old video closed", e["gone"]["done"] == "video gone" and e["ancient"]["done"] == "too old")
+check("backup thumbnail deleted after use", not os.path.exists("rescue/slow.jpg") and e["slow"]["thumb"] == "")
+puts.clear()
+check("never twice", rescue.rescue("tok", st, datetime.date(2026, 12, 21)) == [] and not puts)
+sys.exit(1 if FAILS else 0)

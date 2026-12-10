@@ -127,6 +127,9 @@ def build_body(meta, privacy, st=None):
     # cross-promotion: every Short points to the newest full story, every long video to the playlist
     if kind == "short" and st.get("last_long"):
         desc = f"Full story: https://youtu.be/{st['last_long']}\n\n" + desc
+    if kind == "long" and st.get("last_long"):  # the viewer who finished one story gets the next one
+        nxt = st.get("last_long_title") or "the previous full story"
+        desc = desc.rstrip() + f"\n\nWatch next: {nxt}\nhttps://youtu.be/{st['last_long']}"
     if kind == "long" and st.get("playlist_long"):
         desc = desc.rstrip() + f"\n\nMore full stories: https://www.youtube.com/playlist?list={st['playlist_long']}"
     if kind == "short" and "#shorts" not in desc.lower():
@@ -347,6 +350,27 @@ def main():
                    "Studio and set this video to Public; do NOT upload it again") from None
 
 
+RESCUE_DIR = "rescue"
+
+
+def remember_for_rescue(st, vid, meta):
+    """Keeps the checked backup title (and thumbnail B) so rescue.py can give a slow video a second chance."""
+    entry = {"id": vid, "kind": meta.get("kind", "long"), "date": str(today()),
+             "alt_titles": [t for t in meta.get("alt_titles") or [] if t and t != meta.get("title")][:3],
+             "thumb": ""}
+    b = os.path.join("output", "thumbnail_b.jpg")
+    if entry["kind"] == "long" and os.path.exists(b):
+        try:
+            import shutil
+            os.makedirs(RESCUE_DIR, exist_ok=True)
+            entry["thumb"] = os.path.join(RESCUE_DIR, f"{vid}.jpg")
+            shutil.copyfile(_small_jpeg(b), entry["thumb"])
+        except OSError as e:
+            print("backup thumbnail not kept:", e)
+            entry["thumb"] = ""
+    st["rescue"] = (st.get("rescue") or [])[-19:] + [entry]
+
+
 def finish(tok, vid, meta, body, st):
     """Everything after the upload: lock check, thumbnail, playlist, scheduled publish."""
     item = wait_processed(tok, vid)
@@ -394,7 +418,9 @@ def finish(tok, vid, meta, body, st):
     except Exception as e:  # noqa: BLE001
         print("translations skipped:", str(e)[:100])
     st.update(locked_until="", last_result="uploaded", last_video=vid, approved=True)
-    st[f"last_{meta.get('kind', 'long')}"] = vid
+    kind = meta.get("kind", "long")
+    st[f"last_{kind}"], st[f"last_{kind}_title"] = vid, body["snippet"]["title"]
+    remember_for_rescue(st, vid, meta)
     save_state(st)
     out("youtube", f"https://youtu.be/{vid}")
     out("ytmsg", f"uploaded, goes public {when[11:16]} UTC (20:00 Turkey)")

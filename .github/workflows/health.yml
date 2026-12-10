@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests cryptography
-      - name: Channel stats (daily snapshot, report on Mondays) + learning
+      - name: Channel stats (daily snapshot, report on Mondays) + learning + second chances
         continue-on-error: true
         timeout-minutes: 4
         env:
@@ -39,9 +39,13 @@ jobs:
           else
             python stats.py
           fi
+          python rescue.py   # second chance: a slow video switches to its backup title / thumbnail once
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
-          for f in produced.json stats.json video_stats.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in produced.json stats.json video_stats.json yt_state.json rescue_log.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git add -A rescue 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "channel stats"
             git pull --rebase -X theirs && git push

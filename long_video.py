@@ -824,7 +824,8 @@ def main():
     rest = f"{chapter_lines}\n\n" + sources_line(o.get("sources")) + "#business #brandstory #businesshistory"
     loc = agents.translate_meta(ask_light, o["title"], o.get("description", ""))
     S.log("publishing", "Çevirmen", "ok" if loc else "warn", f"{len(loc)} languages")
-    write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg", loc, rest)
+    write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg", loc, rest,
+               o.get("alt_titles"))
 
     used.append(" - ".join(x for x in (o.get("brand"), o["topic"]) if x))
     HIST.write_text(json.dumps(used, indent=1))

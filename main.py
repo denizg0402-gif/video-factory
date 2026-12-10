@@ -447,9 +447,10 @@ def sources_line(sources):
             "fact-checked.\n\n") if s else "Animated with AI-assisted tools; story researched and fact-checked.\n\n"
 
 
-def write_meta(kind, title, description, tags, thumbnail, localizations=None, rest=""):
+def write_meta(kind, title, description, tags, thumbnail, localizations=None, rest="", alt_titles=()):
     """Machine-readable upload data (used by upload.py and handy for any assistant).
-    localizations: {lang: {title, description}}; `rest` (chapters, sources) is added under each translation."""
+    localizations: {lang: {title, description}}; `rest` (chapters, sources) is added under each translation.
+    alt_titles: checked backup titles - rescue.py uses one if the video does not take off."""
     loc = {}
     for k, v in (localizations or {}).items():
         d = (v.get("description") or "").strip()
@@ -457,6 +458,7 @@ def write_meta(kind, title, description, tags, thumbnail, localizations=None, re
     (OUT / "meta.json").write_text(json.dumps({
         "kind": kind, "title": title[:100], "description": description[:4900],
         "tags": [t for t in tags if t][:15], "thumbnail": thumbnail, "localizations": loc,
+        "alt_titles": [str(t)[:100] for t in alt_titles or [] if t and str(t) != title][:3],
         "video": "short.mp4" if kind == "short" else "long.mp4"}, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
@@ -708,7 +710,7 @@ def main():
           f"{offset:.0f}s, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1))
     rest = sources_line(data.get("sources")) + "#Shorts #business #brandstory"
     write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None,
-               data.get("localizations"), rest)
+               data.get("localizations"), rest, data.get("alt_titles"))
 
     used.append(" - ".join(x for x in (data.get("brand"), data.get("topic") or data["title"]) if x))
     HIST.write_text(json.dumps(used, indent=1))

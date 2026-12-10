@@ -106,3 +106,9 @@ sadece başlık yoksa, video çok kısa/uzunsa, yapımcı puanı 5'in altındays
 - Her pazar akşamı (21:17) otomasyon 2 hazır, doğruluğu kontrol edilmiş Short senaryosu yazıp bank/
   klasörüne koyar (en fazla 3). Bir sabah bütün yapay zekalar çalışmazsa video bunlardan biriyle yapılır.
 - Uzun video iki denemede de yapılamazsa, o gün yerine bir Short yapılır. Kanal hiçbir gün boş kalmaz.
+
+## İkinci şans (rescue.py)
+Bir video yayından 2 gün sonra hâlâ çok az izlendiyse (uzun video 60, Short 150 izlenmenin altı),
+otomasyon onu bir kez yedek başlığına, uzun videoda da yedek kapağına (B) geçirir. Yedek başlıklar da
+doğruluk kontrolünden geçmiş başlıklardır. 5 günden eski videolara dokunulmaz. Yapılan değişiklikler
+rescue_log.json dosyasına yazılır. Uzun videoların açıklamasında bir önceki uzun videoya "Watch next" linki var.

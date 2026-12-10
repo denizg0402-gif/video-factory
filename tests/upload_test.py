@@ -115,6 +115,7 @@ def run(mode, state=None, kind="short", loc=None, hold=None):
     os.makedirs("output")
     with open("output/meta.json", "w") as fh:
         json.dump({"kind": kind, "title": "Test Title For Upload", "description": "Desc.", "tags": ["a"],
+                   "alt_titles": ["Test Title For Upload", "Backup Title Two"],
                    "thumbnail": "thumbnail_a.jpg" if kind == "long" else None, "localizations": loc or {}, "hold": hold or [],
                    "video": "short.mp4" if kind == "short" else "long.mp4"}, fh)
     with open(f"output/{'short' if kind == 'short' else 'long'}.mp4", "wb") as fh:
@@ -152,8 +153,17 @@ if __name__ == "__main__":
     check("youtube=https://youtu.be/VID123" in out and st.get("last_short") == "VID123", "normal upload is scheduled")
     check(st.get("last_upload_date") == today and st.get("playlist_short") == "PL_NEW", "state + playlist saved")
 
-    f, st, msg, out = run("ok", kind="long", state={"last_short": "S1", "playlist_long": "PL9"})
+    f, st, msg, out = run("ok", kind="long", state={"last_short": "S1", "playlist_long": "PL9", "last_long": "L0",
+                                                     "last_long_title": "The Previous Story"})
     check("youtube=" in out and any("thumbnails/set" in u for _, u in f.calls), "long video with thumbnail")
+    check(st.get("last_long") == "VID123" and st.get("last_long_title") == "Test Title For Upload",
+          "the newest long video becomes the next one's 'watch next'")
+    check(st["rescue"][-1]["id"] == "VID123" and st["rescue"][-1]["alt_titles"] == ["Backup Title Two"],
+          "backup title kept for a second chance")
+    body = upload.build_body({"kind": "long", "title": "T", "description": "D"}, "unlisted",
+                             {"last_long": "L0", "last_long_title": "The Previous Story"})
+    check("Watch next: The Previous Story\nhttps://youtu.be/L0" in body["snippet"]["description"],
+          "long description points to the previous full story")
 
     f, st, msg, out = run("locked")
     check("locked" in msg and f.deleted == ["VID123"] and st.get("locked_until") > today, "locked upload deleted")

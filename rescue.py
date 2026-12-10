@@ -1,0 +1,121 @@
+"""Second chance for a video that did not take off (Yayın Müdürü's job, runs every day after the stats).
+
+A video's first 48 hours decide whether YouTube keeps showing it. If one of our videos is public and still has
+very few views after 2 days, it switches - once - to its backup title (already checked for truth by the
+standards editor) and, for long videos, to thumbnail B. Big channels do this by hand; here it is automatic.
+After 5 days nothing is touched any more. It only ever changes the title and thumbnail of our own uploads.
+
+    python rescue.py
+"""
+import datetime
+import json
+import os
+import sys
+
+from upload import API, _call, access_token, load_state, load_token, save_state, set_thumbnail
+
+MIN_AGE_DAYS, MAX_AGE_DAYS = 2, 5
+SLOW = {"long": 60, "short": 150}   # fewer views than this after 2 days = it did not take off
+
+
+def _get(tok, vid):
+    r = _call("GET", f"{API}/videos", params={"part": "snippet,status,statistics", "id": vid},
+              headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    r.raise_for_status()
+    items = r.json().get("items") or []
+    return items[0] if items else None
+
+
+def set_title(tok, vid, snippet, title):
+    """videos.update needs the whole snippet back: only the title changes."""
+    keep = {k: snippet[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
+            if k in snippet}
+    keep["title"] = title
+    r = _call("PUT", f"{API}/videos", params={"part": "snippet"}, headers={"Authorization": f"Bearer {tok}"},
+              json={"id": vid, "snippet": keep}, timeout=30)
+    r.raise_for_status()
+
+
+def rescue(tok, st, today=None):
+    """Returns a list of short Turkish lines about what was done."""
+    today = today or datetime.date.today()
+    done = []
+    for e in st.get("rescue") or []:
+        if e.get("done"):
+            continue
+        try:
+            age = (today - datetime.date.fromisoformat(e["date"])).days
+        except (KeyError, ValueError):
+            e["done"] = "bad entry"
+            continue
+        if age > MAX_AGE_DAYS:
+            e["done"] = "too old"
+        if age < MIN_AGE_DAYS or e.get("done"):
+            continue
+        item = _get(tok, e["id"])
+        if not item:
+            e["done"] = "video gone"
+            continue
+        if item.get("status", {}).get("privacyStatus") != "public":
+            continue  # held or not yet public: not judged
+        views = int(item.get("statistics", {}).get("viewCount") or 0)
+        if views >= SLOW.get(e.get("kind"), 100):
+            e["done"] = f"fine ({views} views)"
+            continue
+        old = item["snippet"]["title"]
+        new = next((t for t in e.get("alt_titles") or [] if t and t != old), "")
+        changed = []
+        if new:
+            set_title(tok, e["id"], item["snippet"], new)
+            changed.append("başlık")
+        if e.get("thumb") and os.path.exists(e["thumb"]):
+            set_thumbnail(tok, e["id"], e["thumb"])
+            changed.append("kapak")
+        e["done"] = "swapped" if changed else "nothing to swap"
+        e["old_title"], e["views_at_swap"] = old, views
+        if changed:
+            done.append(f"\"{old[:50]}\" {age} günde {views} izlenmede kaldı: {' ve '.join(changed)} değişti"
+                        + (f" -> \"{new[:50]}\"" if new else ""))
+    for e in st.get("rescue") or []:  # backup thumbnails are not needed once a video is decided
+        if e.get("done") and e.get("thumb") and os.path.exists(e["thumb"]):
+            os.remove(e["thumb"])
+            e["thumb"] = ""
+    return done
+
+
+def main():
+    cid, secret = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET")
+    if not (cid and secret):
+        print("not connected to YouTube - no rescue")
+        return 0
+    refresh = load_token(secret)
+    if not refresh:
+        print("no YouTube token - no rescue")
+        return 0
+    st = load_state()
+    if not st.get("rescue"):
+        print("nothing to check")
+        return 0
+    tok = access_token(cid, secret, refresh)
+    lines = rescue(tok, st)
+    save_state(st)
+    for line in lines:
+        print("second chance:", line)
+    if lines:
+        try:
+            with open("rescue_log.json", encoding="utf-8") as fh:
+                log = json.load(fh)
+        except (OSError, ValueError):
+            log = []
+        log = (log + [{"date": str(datetime.date.today()), "line": x} for x in lines])[-100:]
+        with open("rescue_log.json", "w", encoding="utf-8") as fh:
+            json.dump(log, fh, indent=1, ensure_ascii=False)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:  # noqa: BLE001  (a second chance is a bonus, it must never break anything)
+        print("rescue skipped:", str(e)[:200])
+        sys.exit(0)

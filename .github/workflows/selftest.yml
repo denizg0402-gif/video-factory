@@ -68,6 +68,8 @@ jobs:
         run: python tests/trends_test.py
       - name: Music + sound effects test
         run: python tests/audio_test.py
+      - name: Second-chance test
+        run: python tests/rescue_test.py
       - name: Smoke test (faked network)
         # every push: Short + script-bank fallback (~2 min). Saturday / by hand: the long video too (~7 min)
         run: |
