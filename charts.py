@@ -188,6 +188,8 @@ def callout(d, x, y, change, t, w, vertical, above=None):
     go_up = up if above is None else above
     bx, by = x, y - size * (2.4 if go_up else -2.4)
     bx = min(max(bx, tw / 2 + pad + 10), w * (0.66 if not vertical else 1.0) - tw / 2 - pad - 10)
+    title_bottom = (w * 16 / 9 * 0.14) if vertical else (w * 9 / 16 * 0.17)
+    by = max(by, title_bottom + size * 0.9)  # never hidden behind the chart's title pill
     col = GREEN if up else RED
     d.line([(x, y), (bx, by)], fill=INK, width=max(4, int(w / 300)))
     d.rounded_rectangle((bx - tw / 2 - pad + 6, by - size * 0.75 + 6, bx + tw / 2 + pad + 6, by + size * 0.75 + 6),
@@ -472,7 +474,7 @@ def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
     if vertical:
         area = (w * 0.07, h * 0.19, w * 0.93, h * 0.60)  # big chart, captions sit below it
     else:
-        area = (w * 0.07, h * 0.24, w * (0.70 if has_char else 0.93), h * 0.80)
+        area = (w * 0.07, h * 0.22, w * (0.70 if has_char else 0.93), h * 0.72)  # axis labels stay above captions
     draw = DRAW.get(chart["type"], draw_line)
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
     emo_main = "shocked" if (trend(chart) == "down" or chart["type"] == "counter") else "excited"

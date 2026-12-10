@@ -565,6 +565,8 @@ def thumbnails(o, plain_video, ai_bgs):
     # A: big number + the story's words (or the brand), yellow;  B: brand name + second text, red arrow
     badge = ANGLE_BADGE.get(str(o.get("angle", "")).split(":")[0].strip().upper()) or o["thumb_badge"]
     weak = (t1 or "").upper().strip("!?. ") in HYPE
+    if num and t1 and set(t1.upper().split()) <= set(num.upper().split()):
+        weak = True  # '$30,000 CEREAL FUND' over 'CEREAL FUND' only repeats itself
     make_thumb(bg_a, num or t1, (brand if weak and brand else t1) if num else brand, badge, (255, 220, 0), False,
                OUT / "thumbnail_a.jpg", char_a)
     make_thumb(bg_b, brand or t2, t2, badge, (255, 70, 50), True, OUT / "thumbnail_b.jpg", char_b)
