@@ -23,6 +23,7 @@ from PIL import Image
 import agents
 import bank
 import learn
+import newspaper
 from llm import (GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _model_size, ask, ask_light,  # noqa: F401
                  call_gemini, call_groq, call_openrouter, check, groq_model, parse_json, with_retry)
 from studio import Studio
@@ -332,6 +333,28 @@ def add_beat(voiced, beat=BEAT_SEC):
     return words, longer, out
 
 
+def add_headline(clip, scene, length, bg, cast, w, h, brand=""):
+    """If the scene has a news moment: the spinning front page first, then the rest of the cartoon scene.
+    Returns (clip, [(time, sound)]). Any problem -> the plain scene (a headline is a bonus)."""
+    news = scene.get("headline")
+    if not news:
+        return clip, []
+    try:
+        sec = newspaper.headline_seconds(length)
+        colors = rig.brand_colors(brand)
+        color = rig._hex(colors[0], (200, 40, 40, 255))[:3] if colors else (200, 40, 40)
+        portrait = rig.draw_character(cast["main"].look, rig.clean_emotion(scene.get("emotion")), "hands_up",
+                                      mouth=1, size=500)
+        paper = clip.with_name(clip.stem + "_news.mp4")
+        events = newspaper.segment(news["text"], sec, paper, w, h, bg, news.get("date", ""), color, portrait)
+        final = clip.with_name(clip.stem + "_headline.mp4")
+        newspaper.with_headline(clip, paper, sec, final)
+        return final, events
+    except Exception as e:  # noqa: BLE001
+        print("headline skipped:", str(e)[:120])
+        return clip, []
+
+
 def voice_all(texts, voice, prefix="voice_", tail=0.25):
     """Voices every scene BEFORE the picture is made. If the main voice dies half way, the scenes already done
     are voiced again with the backup voice: one video never switches voices in the middle."""
@@ -557,6 +580,9 @@ def write_short(used, S):
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     recheck(S, data["scenes"], checked, context, agents.fact_sheet(data.get("pick")))
+    n = agents.headlines(ask_light, data["scenes"], agents.fact_sheet(data.get("pick")), n=1, gap=3,
+                         skip=(0, len(data["scenes"]) - 1))
+    S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),
@@ -667,6 +693,8 @@ def main():
                 chart_sfx.append((offset, "whoosh"))
             chart_sfx.extend((offset + st, "boom") for st in shakes)
             chart_sfx.extend((offset + st, k) for st, k in scene.get("_sfx", []))
+            out, news_sfx = add_headline(out, scene, length, bg, cast, W_, H_, data.get("brand", ""))
+            chart_sfx.extend((offset + st, k) for st, k in news_sfx)
         video_parts.append(out)
         kinds[kind] = kinds.get(kind, 0) + 1
         all_words += [(w, s + offset, e + offset) for (w, s, e) in words]

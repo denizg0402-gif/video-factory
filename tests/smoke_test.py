@@ -76,6 +76,9 @@ def fake_ask(prompt, check):
                  "still_check": ["opening year"]}
         else:
             d = {"scenes": [{"i": s["i"], "narration": s["narration"].replace("tiny", "small")} for s in scenes]}
+    elif "HEADLINE WRITER" in prompt:
+        first = int(prompt.split("\nScenes:\n")[1].split(":")[0])
+        d = {"headlines": [{"i": first, "text": "Starbucks closes every store for one afternoon", "date": "2008"}]}
     elif "HOOK DOCTOR" in prompt:
         d = {"current_score": 5, "options": [{"text": "Starbucks once closed every US store on one afternoon.",
                                               "score": 9}]}

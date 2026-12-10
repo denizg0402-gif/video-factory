@@ -1094,6 +1094,53 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
     return ""
 
 
+_EVENT = re.compile(r"\b(recall\w*|bankrupt\w*|acquir\w+|bought|sold|launch\w*|su(?:ed|es|ing)|banned|fired|"
+                    r"resign\w*|merg\w+|collaps\w*|crash\w*|went public|IPO|shut\w*|clos(?:ed|es|ing)|"
+                    r"announc\w+|bailout|scandal|fined|filed|rejected|turned down|record)\b", re.I)
+
+
+def headlines(ask, scenes, sheet="", n=2, gap=6, skip=(0,)):
+    """Headline writer: the biggest news moments of the story become spinning newspaper front pages.
+    Sets scene['headline'] = {'text', 'date'} on up to n scenes (never next to each other). Returns the count."""
+    cands = [i for i, s in enumerate(scenes) if i not in skip and not s.get("chart") and _EVENT.search(s["narration"])]
+    picked = []
+    for i in cands:
+        if all(abs(i - j) >= gap for j in picked):
+            picked.append(i)
+    picked = picked[: n * 2]  # the model chooses the best of a few
+    if not picked:
+        return 0
+    known = _numbers(" ".join(scenes[i]["narration"] for i in picked) + " " + sheet)
+    prompt = ("You are the HEADLINE WRITER of 'Boardroom Tales' (true business stories as cartoons). For the "
+              f"{min(n, len(picked))} biggest news moments below, write the front-page newspaper headline of that "
+              "day: max 8 words, punchy, past or present tense like a real paper ('SAMSUNG RECALLS EVERY NOTE 7'). "
+              "Only facts from the scene or the fact sheet; no new numbers. Give the date of the news (e.g. "
+              "'September 2, 2016' or 'June 2000') only if the scene or the sheet says it, else ''.\n" + sheet[:2500] +
+              "\nScenes:\n" + "\n".join(f"{i}: {scenes[i]['narration']}" for i in picked) +
+              "\nReturn ONLY JSON: {\"headlines\": [{\"i\": 3, \"text\": \"...\", \"date\": \"...\"}]}")
+    try:
+        data = ask(prompt, lambda d: isinstance(d.get("headlines"), list))
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'headline writer' skipped:", str(e)[:100])
+        return 0
+    done = 0
+    for h in data["headlines"]:
+        try:
+            i = int(h.get("i"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        text = " ".join(str(h.get("text", "")).replace('"', "").split())
+        date = " ".join(str(h.get("date", "")).split())[:30]
+        if i not in picked or not text or len(text.split()) > 9 or not _nums_ok(text, known) or done >= n:
+            continue
+        if date and not _nums_ok(date, known):
+            date = ""
+        scenes[i]["headline"] = {"text": text, "date": date}
+        done += 1
+    print(f"Agent 'headline writer': {done} newspaper front pages")
+    return done
+
+
 LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German"}
 
 

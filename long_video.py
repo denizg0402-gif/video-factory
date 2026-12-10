@@ -24,7 +24,7 @@ import agents
 import learn
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
-                  add_beat, ask, ask_light, ass_time, clean_scene, make_cast, norm_text, pick_background, real_claim, recheck, run,
+                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, make_cast, norm_text, pick_background, real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720
@@ -649,6 +649,8 @@ def main():
                               topic=f"{o.get('brand', '')}: {o['topic']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     recheck(S, flat, checked, context, agents.fact_sheet(o.get("_pick")))
+    n = agents.headlines(ask_light, flat, agents.fact_sheet(o.get("_pick")), n=3, gap=8)
+    S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
@@ -740,6 +742,8 @@ def main():
                     fx_events.append((offset, "whoosh"))
                 fx_events += [(offset + st, "boom") for st in shakes]
                 fx_events += [(offset + st, k) for st, k in scene.get("_sfx", [])]
+                part, news_sfx = add_headline(part, scene, length, bg, cast, W, H, o.get("brand", ""))
+                fx_events += [(offset + st, k) for st, k in news_sfx]
             video_parts.append(part)
             kinds[kind] = kinds.get(kind, 0) + 1
             all_words += [(w, s + offset, e + offset) for (w, s, e) in words]

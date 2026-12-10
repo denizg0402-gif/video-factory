@@ -224,7 +224,30 @@ def fake_offtopic(prompt, check_fn):
 s = sc(["Airbnb started in 2008 and grew over the years."] + STORY[1:])
 check("hook doctor keeps to the story", agents.hook_doctor(fake_offtopic, s, topic=T).startswith("Two founders sold cereal"))
 
-# 12. number checks used by every agent
+# 12. headline writer
+NEWS = ["Samsung launched the Note 7 in August 2016.", "Fans loved it.", "x", "y", "z", "w",
+        "On September 2, 2016 Samsung recalled 2.5 million phones.", "a", "b", "c", "d", "e",
+        "In October 2016 Samsung shut down Note 7 production for good."]
+
+
+def fake_news(prompt, check_fn):
+    d = {"headlines": [{"i": 6, "text": "Samsung recalls 2.5 million Note 7 phones", "date": "September 2, 2016"},
+                       {"i": 12, "text": "Samsung kills the Note 7 after 9 million fires", "date": "October 2016"},
+                       {"i": 0, "text": "Not allowed: the hook scene", "date": ""}]}
+    assert check_fn(d)
+    return d
+
+
+s = sc(NEWS)
+n = agents.headlines(fake_news, s, "", n=2, gap=6)
+check("headline on a real news moment", s[6].get("headline", {}).get("text") == "Samsung recalls 2.5 million Note 7 phones"
+      and s[6]["headline"]["date"] == "September 2, 2016")
+check("headline with an invented number refused", "headline" not in s[12])
+check("the hook scene never gets a headline", "headline" not in s[0] and n == 1)
+check("headline writer fails safe", agents.headlines(fake_broken, sc(NEWS)) == 0)
+check("no news moment, no call", agents.headlines(fake_broken, sc(STORY[:3]), skip=(0, 1, 2)) == 0)
+
+# 13. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 
