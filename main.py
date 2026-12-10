@@ -647,13 +647,14 @@ def main():
                 # so when the Short replays, the cut back to the start is invisible
                 bg, kind = first_bg, "loop"
                 scene["action"], scene["sign_text"] = "stand", ""
-                for key in ("mood", "prop", "effect"):  # same light and props as the first frame
+                for key in ("mood", "prop", "effect", "rival", "extras"):  # same light, props and people
                     scene[key] = data["scenes"][0].get(key)
+                scene["show_character"] = True  # the narrator stands where the first frame begins
             else:
                 bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=i)
             if i == 0:
                 first_bg = bg
-                scene["action"] = "stand"  # the very first frame must already show the character big
+                scene["action"], scene["show_character"] = "stand", True  # the first frame shows the character
                 if data.get("hook_text"):
                     scene["sign_text"] = ""  # the hook text sits at the top: no wall sign behind it
             punches, shakes = scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
