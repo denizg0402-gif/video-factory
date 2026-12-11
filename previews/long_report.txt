@@ -1,140 +1,149 @@
-Story angle: THE RISE: the one move that turned a small start into a giant
-Agent 'story scout': Airbnb - The $5,000 Bet That Turned Airbnb Into a Global Empire (37); Air Jordan - How a $1,000 ‘Sneaker‑Drop’ Gamble Made Nike’s Air Jordan a Cultural Icon (36); Uber - Why a $2.5 Million Patent Fight Made Uber a Household Name (34); LEGO - How a 1995 ‘Cereal‑Box’ Promotion Turned LEGO into a Media Powerhouse (33)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $5,000 Bet That Turned Airbnb Into a Global Empire (0 facts from Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby)
-Agent 'researcher' (Wikipedia): SUPPORTED - Airbed to Airbnb: The $30,000 Cereal Fund (22 facts from Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby)
-Topic: The Rise: The one move that turned a small start into a giant | Airbnb’s $30,000 Cereal Fund That Launched a $31B Empire | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
-Agent 'story editor': the script read like a timeline - rewrote 4 scenes as a story (still list-like)
-Agent 'story editor': the script read like a timeline - rewrote 3 scenes as a story (still list-like)
-Agent 'story editor': the script read like a timeline - rewrote 4 scenes as a story (still list-like)
+Story angle: THE COMEBACK: a company that almost died and came back
+Agent 'story scout': Airbnb - Airbnb's 2020 Near‑Death Crisis and Its Pandemic Pivot (36); Nintendo - Nintendo's 1983 Crash and the Game Boy Resurrection (35); Polaroid - Polaroid's 2008 Collapse and the Retro Instant Revival (34); Ford - Ford's 2006 Financial Meltdown and the $5.9 Billion Government Bailout (34)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - Airbnb's 2020 Near‑Death Crisis and Its Pandemic Pivot (0 facts from Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby)
+Agent 'researcher' (Wikipedia): SUPPORTED - Airbnb's Pandemic Restructuring and $1B Funding Round (14 facts from Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby)
+Topic: THE COMEBACK: Airbnb's Pandemic Restructuring and $1 B Funding Round | Airbnb's $31 B Valuation: How a Pandemic Turned Disaster into a Billion‑Dollar Rescue | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+Agent 'story editor': the script read like a timeline - rewrote 2 scenes as a story (still list-like)
+Agent 'story editor': the script read like a timeline - rewrote 4 scenes as a story
 Agent 'story editor': the script read like a timeline - rewrote 1 scenes as a story (still list-like)
-Agent 'story editor': the script read like a timeline - rewrote 4 scenes as a story (still list-like)
-Agent 'comedy writer': added jokes to 3 scenes
-Agent 'retention editor': improved 7 of 16 scenes
-Agent 'retention editor': improved 14 of 16 scenes
-Agent 'fact checker': corrected 3 scenes
-Agent 'source checker': corrected 4 scenes against the research text
+Agent 'story editor': the script read like a timeline - rewrote 3 scenes as a story
+Agent 'comedy writer': added jokes to 6 scenes
+Agent 'retention editor': improved 15 of 16 scenes
+Agent 'retention editor': improved 10 of 16 scenes
+Agent 'fact checker': corrected 1 scenes
+Agent 'source checker': corrected 1 scenes against the research text
 Agent 'source checker': corrected 0 scenes against the research text
 Agent 'source checker': corrected 1 scenes against the research text
 Agent 'source checker': corrected 1 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
-Agent 'producer': 3 rewrites ignored (too long/short or unchanged)
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: scene 1
-Agent 'hook doctor': new opening (6 -> 10): How did a home‑sharing startup decide to shut down extremist bookings?
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 3 scenes | weakest: scenes 0, 2, 7
+Agent 'hook doctor': new opening (6 -> 8): $31 billion hung over Airbnb’s pandemic pivot, the exact sum needed to survive the crisis.
+Agent 'fact checker': corrected 0 scenes
+Agent 'headline writer': 2 newspaper front pages
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': 9 misleading titles removed, screen texts flagged [] | All titles that claim the $30,000 cereal fundraiser directly created the $3 billion (or $31 billion) valuation are false because the fact sheet shows 
+Agent 'standards editor': 3 misleading titles removed, screen texts flagged [] | Titles 1, 3, and 4 misrepresent the facts by implying the $31 B valuation was maintained during the pandemic or that the $1 B rescue restored it to $3
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before it finished sending the audio, so the audio is truncated (close code 1006, rece
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (09:54)
-SECONDS: 2196
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (10:26)
+SECONDS: 2177
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-Did Airbnb Really Cancel Extremist Bookings?
+Can Airbnb Survive? The $1 B Lifeline That Saved It
 
 OTHER TITLE OPTIONS (pick one if you like it more):
-
+- How Airbnb Turned $30,000 Cereal Sales into a $31 B Empire
 
 DESCRIPTION:
-What does a box of cereal have to do with a $31 billion hospitality giant? We’ll trace Airbnb’s wild ride from a makeshift air‑mattress in 2007 to a global platform, revealing the $30,000 cereal sale that sparked it all. By the end you’ll see how a tiny fundraiser became the launchpad for the world’s biggest home‑sharing network.
+What kept Airbnb afloat when bookings vanished? In March 2017 a $1 B round pushed its valuation to $31 B, but COVID‑19 forced a $1 B equity rescue at an $18 B valuation in April 2020. This video breaks down how those exact numbers shaped the company’s survival and future growth.
 
 CHAPTERS:
-00:00 Cold Open – The Cancelled Bookings
-01:19 From Air Mattress to Startup Idea
-02:49 The $30,000 Cereal Gamble
-04:04 Y Combinator and Early Traction
-04:59 First Big Wins and Funding Rounds
-05:51 Scaling Up – From Design to Global Brand
-07:21 Diversification and Massive Valuations
-08:33 Payoff – The $31 B Empire
+00:00 The $31 B Question
+01:26 From Airbedandbreakfast to Global Platform
+02:41 The Rise – Funding After the Flood
+04:06 The Crash – COVID‑19 Shuts the World
+05:15 The Turnaround – The $1 B Lifeline
+06:31 Rebuilding the Brand
+07:42 The New Era – Valuation at $31 B
+09:11 Payoff – Lessons from the Comeback
 
 #business #brandstory #businesshistory
 
 TAGS:
-Airbnb, Airbnb history, Airbnb story, Airbnb documentary, Rise one move turned, startup story, business rise, cereal fund, air mattress, Y Combinator, venture funding, tech history, success story, business stories, animated business story
+Airbnb, Airbnb history, Airbnb story, Airbnb documentary, COMEBACK Airbnb's Pandemic Restructuring, funding, pandemic, valuation, startup, investment, COVID-19, Silicon Valley, comeback story, business turnaround, business stories
 
 PINNED COMMENT (post it right after upload):
-If you could fund a startup with a quirky cereal, would you take the risk? Share your thoughts!
+If you could invest $30,000 today, would you back a startup like Airbnb? Share your thoughts!
 
 THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
 
-STORY ANGLE: THE RISE: the one move that turned a small start into a giant
-SCENE VISUALS: {'ai background': 23, 'chart': 7, 'same place': 2}
+STORY ANGLE: THE COMEBACK: a company that almost died and came back
+SCENE VISUALS: {'ai background': 25, 'chart': 7}
 
 PRODUCER SCORES (opening): {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
 
 FACT CHECKER AGENT CORRECTED:
-- Price of $80 a night is not in the verified facts sheet; removed to avoid invented detail.
-- The $240 figure is not supported by the fact sheet; removed to avoid invented detail.
-- The claim that the fundraiser was "technically illegal" is not in the fact sheet; removed to maintain factual accuracy.
-- Adjusted the amount to $30,000 as per the fact sheet; removed the range $20,000–$30,000.
-- (source) The source text does not state a $31 billion valuation; the company was valued at over $3 billion after the March 2017 raise. The $31 B figure is incorrect.
-- (source) The source does not mention an $80 nightly rate; the price is unspecified.
-- (source) The source does not state that the bookings generated $240; the amount is unspecified.
-- (source) The source states the fundraiser generated between $20,000 and $30,000, not a specific $30,000.
-- (source) The source states the valuation was $30 billion, not $31 billion.
-- (source) The original text claimed a $31 billion empire, but the source does not provide that figure. The number was softened to "multi‑billion‑dollar" to remain accurate yet still dramatic.
+- Corrects the inaccurate claim that a $1 billion share purchase raised the valuation to $31 billion; the sheet states the valuation was $18 billion.
+- (source) The original scene implied a "billion‑dollar lifeline" reshaping the valuation, but the source only mentions a $1 billion equity investment and $1 billion of debt at an $18 billion valuation in April 2020. The claim was softened to reflect the actual facts.
+- (source) The original scene incorrectly placed a $1 billion rescue in 2017. According to the source, the $1 billion investment by Silver Lake and Sixth Street occurred in April 2020 at an $18 billion valuation, not in 2017.
+- (source) The original scene linked strategic layoffs to the March 2017 funding round, but the source text indicates major layoffs occurred during the coronavirus pandemic (2020), not in 2017. The narration was adjusted to reflect the correct timing while preserving tone.
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- Verify that all dates, names, and monetary amounts match the fact sheet.
-- October 2007 air mattress experiment in San Francisco
-- February 2008 Nathan Blecharczyk joined as CTO
-- August 11 2008 launch of Airbedandbreakfast.com
-- $30,000 raised by selling Obama O's and Cap'n McCains cereal at 2008 DNC
-- January 2009 Y Combinator $20,000 for 6% equity
-- March 2009 10,000 users and 2,500 listings
-- March 2009 name shortened to Airbnb.com
-- March 2011 SXSW app award
-- July 2014 new logo and Concur partnership
-- April 2015 expansion to Cuba
-- July 2016 Eric Holder hired for anti‑discrimination policy
-- November 2016 launch of Experiences
+- Verify that all other scenes match the fact sheet and contain no invented details.
+- March 2017 Airbnb raised $1 billion, valuing the company at $31 billion
+- During the coronavirus pandemic Airbnb eliminated several departmental divisions and laid off staff
+- April 2020 Silver Lake and Sixth Street Partners acquired $1 billion in shares at an $18 billion valuation
+- Airbnb’s founders raised $30,000 by selling cereal boxes labeled “Obama O’s” and “Cap’n McCains” at the 2008 Democratic National Convention
+- March 2017 Airbnb raised $1 billion
+- valuation $31 billion
+- total funding over $3 billion
+- shares sold for $52.50 each
+- chart counter shows $31 B
+- August 11 2008 launch
+- March 2009 10,000 users
+- March 2009 2,500 listings
+- April 2009 $600,000 seed
+- April 2009 $600,000 seed from Sequoia
+- July 2011 $112,000,000 round at $3.21 per share
+- June 2015 $1,500,000,000 round at $46.55 per share
+- 2020 pandemic halted travel worldwide
+- Airbnb eliminated several departmental divisions and laid off staff during the coronavirus pandemic
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 5 iş, 3 düzeltme
-Kalite: 5 iş, 4 düzeltme
+İçerik: 6 iş, 3 düzeltme
+Kalite: 6 iş, 4 düzeltme
 Yapım: 1 iş
 Yayın: 2 iş
-Konu: The Rise: The one move that turned a small start into a giant | yapımcı puanı 7.0/10 | süre 9:54 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | 4 dilde başlık-----
+Konu: THE COMEBACK: Airbnb's Pandemic Restructuring and $1 B Funding Round | yapımcı puanı 7.0/10 | süre 10:26 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | 4 dilde başlık-----
 {
  "kind": "long",
- "title": "Did Airbnb Really Cancel Extremist Bookings?",
- "description": "What does a box of cereal have to do with a $31 billion hospitality giant? We’ll trace Airbnb’s wild ride from a makeshift air‑mattress in 2007 to a global platform, revealing the $30,000 cereal sale that sparked it all. By the end you’ll see how a tiny fundraiser became the launchpad for the world’s biggest home‑sharing network.\n\n00:00 Cold Open – The Cancelled Bookings\n01:19 From Air Mattress to Startup Idea\n02:49 The $30,000 Cereal Gamble\n04:04 Y Combinator and Early Traction\n04:59 First Big Wins and Funding Rounds\n05:51 Scaling Up – From Design to Global Brand\n07:21 Diversification and Massive Valuations\n08:33 Payoff – The $31 B Empire\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory",
+ "title": "Can Airbnb Survive? The $1 B Lifeline That Saved It",
+ "description": "What kept Airbnb afloat when bookings vanished? In March 2017 a $1 B round pushed its valuation to $31 B, but COVID‑19 forced a $1 B equity rescue at an $18 B valuation in April 2020. This video breaks down how those exact numbers shaped the company’s survival and future growth.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
  "tags": [
   "Airbnb",
   "Airbnb history",
   "Airbnb story",
   "Airbnb documentary",
-  "Rise one move turned",
-  "startup story",
-  "business rise",
-  "cereal fund",
-  "air mattress",
-  "Y Combinator",
-  "venture funding",
-  "tech history",
-  "success story",
-  "business stories",
-  "animated business story"
+  "COMEBACK Airbnb's Pandemic Restructuring",
+  "funding",
+  "pandemic",
+  "valuation",
+  "startup",
+  "investment",
+  "COVID-19",
+  "Silicon Valley",
+  "comeback story",
+  "business turnaround",
+  "business stories"
  ],
  "thumbnail": "thumbnail_a.jpg",
  "localizations": {
   "es": {
-   "title": "¿Airbnb realmente canceló reservas extremistas?",
-   "description": "00:00 Cold Open – The Cancelled Bookings\n01:19 From Air Mattress to Startup Idea\n02:49 The $30,000 Cereal Gamble\n04:04 Y Combinator and Early Traction\n04:59 First Big Wins and Funding Rounds\n05:51 Scaling Up – From Design to Global Brand\n07:21 Diversification and Massive Valuations\n08:33 Payoff – The $31 B Empire\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+   "title": "¿Puede Sobrevivir Airbnb? La Salvación de 1 B$ que lo Rescató",
+   "description": "¿Qué mantuvo a Airbnb a flote cuando las reservas desaparecieron? En marzo de 2017 una ronda de 1 B$ elevó su valoración a 31 B$, pero COVID‑19 obligó a un rescate de 1 B$ con una valoración de 18 B$ en abril de 2020. Este video desglosa cómo esos números exactos moldearon la supervivencia y el crecimiento futuro de la compañía.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "pt": {
-   "title": "Airbnb realmente cancelou reservas extremistas?",
-   "description": "00:00 Cold Open – The Cancelled Bookings\n01:19 From Air Mattress to Startup Idea\n02:49 The $30,000 Cereal Gamble\n04:04 Y Combinator and Early Traction\n04:59 First Big Wins and Funding Rounds\n05:51 Scaling Up – From Design to Global Brand\n07:21 Diversification and Massive Valuations\n08:33 Payoff – The $31 B Empire\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+   "title": "O Airbnb Vai Sobreviver? A Salvação de 1 B$ que Salvou a Empresa",
+   "description": "O que manteve o Airbnb à tona quando as reservas desapareceram? Em março de 2017, uma rodada de 1 B$ elevou sua avaliação para 31 B$, mas a COVID‑19 exigiu uma resgate de 1 B$ com avaliação de 18 B$ em abril de 2020. Este vídeo explica como esses números exatos moldaram a sobrevivência e o crescimento futuro da empresa.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "fr": {
-   "title": "Airbnb a vraiment annulé les réservations extrémistes ?",
-   "description": "00:00 Cold Open – The Cancelled Bookings\n01:19 From Air Mattress to Startup Idea\n02:49 The $30,000 Cereal Gamble\n04:04 Y Combinator and Early Traction\n04:59 First Big Wins and Funding Rounds\n05:51 Scaling Up – From Design to Global Brand\n07:21 Diversification and Massive Valuations\n08:33 Payoff – The $31 B Empire\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+   "title": "Airbnb Peut‑Il Survivre ? Le Sauvetage de 1 B$ qui a Sauvé l’Entreprise",
+   "description": "Qu’est‑ce qui a maintenu Airbnb à flot lorsque les réservations ont disparu ? En mars 2017, un tour de 1 B$ a porté sa valorisation à 31 B$, mais la COVID‑19 a imposé un sauvetage de 1 B$ à une valorisation de 18 B$ en avril 2020. Cette vidéo détaille comment ces chiffres précis ont façonné la survie et la croissance future de l’entreprise.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "de": {
-   "title": "Hat Airbnb wirklich extremistische Buchungen storniert?",
-   "description": "00:00 Cold Open – The Cancelled Bookings\n01:19 From Air Mattress to Startup Idea\n02:49 The $30,000 Cereal Gamble\n04:04 Y Combinator and Early Traction\n04:59 First Big Wins and Funding Rounds\n05:51 Scaling Up – From Design to Global Brand\n07:21 Diversification and Massive Valuations\n08:33 Payoff – The $31 B Empire\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#business #brandstory #businesshistory"
+   "title": "Kann Airbnb Überleben? Die 1 B$ Rettungswelle, die es rettete",
+   "description": "Was hielt Airbnb am Leben, als die Buchungen verschwanden? Im März 2017 steigerte eine 1 B$‑Runde den Wert auf 31 B$, doch COVID‑19 zwang im April 2020 zu einer 1 B$‑Rettung bei 18 B$‑Bewertung. Dieses Video zeigt, wie diese Zahlen das Überleben und das zukünftige Wachstum des Unternehmens prägten.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   }
  },
+ "alt_titles": [
+  "How Airbnb Turned $30,000 Cereal Sales into a $31 B Empire"
+ ],
  "video": "long.mp4",
  "hold": [],
  "studio": {
@@ -142,7 +151,7 @@ Konu: The Rise: The one move that turned a small start into a giant | yapımcı 
   "metadata_score": 10,
   "thumbnail_score": 10,
   "picture_score": 10,
-  "seconds": 594.6,
+  "seconds": 626.7,
   "warnings": []
  }
 }
