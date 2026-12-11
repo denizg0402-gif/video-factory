@@ -265,7 +265,14 @@ check("the hook scene never gets a headline", "headline" not in s[0] and n == 1)
 check("headline writer fails safe", agents.headlines(fake_broken, sc(NEWS)) == 0)
 check("no news moment, no call", agents.headlines(fake_broken, sc(STORY[:3]), skip=(0, 1, 2)) == 0)
 
-# 13. number checks used by every agent
+# 13. the same chart never twice
+cs = [{"narration": "a", "chart": {"type": "counter", "title": "Valuation", "points": [["Valuation", 31.0]]}},
+      {"narration": "b", "chart": {"type": "bar", "title": "Funding", "points": [["2009", 0.6], ["2011", 112]]}},
+      {"narration": "c", "chart": {"type": "counter", "title": "$31B valuation", "points": [["Value", 31]]}}]
+check("repeated chart dropped, others kept", agents.drop_repeated_charts(cs) == 1 and cs[2]["chart"] is None
+      and cs[1]["chart"] is not None)
+
+# 14. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 

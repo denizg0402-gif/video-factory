@@ -570,11 +570,39 @@ def _numbers(text):
     return out
 
 
+def _chart_key(ch):
+    vals = []
+    for p in ch.get("points") or []:
+        try:
+            vals.append(round(float(p[1]), 2))
+        except (TypeError, ValueError, IndexError):
+            vals.append(str(p))
+    return (str(ch.get("type")), tuple(vals))
+
+
+def drop_repeated_charts(scenes):
+    """The same chart twice (the '$31B VALUATION' counter in chapter 1 and again in chapter 7) looks like a
+    loop: only the first one stays. Returns how many were dropped."""
+    seen, dropped = set(), 0
+    for s in scenes:
+        ch = s.get("chart")
+        if not ch:
+            continue
+        key = _chart_key(ch)
+        if key in seen:
+            print(f"Chart dropped (shown before): {ch.get('title')}")
+            s["chart"] = None
+            dropped += 1
+        seen.add(key)
+    return dropped
+
+
 def validate_charts(scenes, pick):
-    """A chart is only shown when EVERY number on it is in the verified research. Charts with a number
-    that cannot be found are dropped (the scene is drawn as a normal cartoon scene). Returns dropped count."""
+    """A chart is only shown when EVERY number on it is in the verified research, and only once. Charts with
+    a number that cannot be found are dropped (the scene is drawn as a normal cartoon scene). Returns the count."""
+    repeated = drop_repeated_charts(scenes)
     if not pick or not pick.get("facts"):
-        return 0
+        return repeated
     known = _numbers(" ".join(pick["facts"]) + " " + str(pick.get("source_text", "")))
     mult = {"B": 1e9, "M": 1e6, "K": 1e3, "T": 1e12, "%": 1, "": 1}
     dropped = 0
@@ -598,7 +626,7 @@ def validate_charts(scenes, pick):
             print(f"Chart dropped (number not in the research): {ch.get('title')} {ch.get('points')}")
             s["chart"] = None
             dropped += 1
-    return dropped
+    return dropped + repeated
 
 
 def _nums_ok(text, known):
