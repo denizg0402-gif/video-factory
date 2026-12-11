@@ -62,4 +62,31 @@ check("month goes with its year", "MARCH 2020" in labels and abs(st[0][0] - 3.7)
 check("money and percent always shown", "80 PERCENT" in labels and "$2 BILLION" in labels)
 check("a bare year too close to another pop-up is skipped", "2021" not in labels)
 
+# big reveals: the music drops just before the sting, and only the biggest few get it
+rv = fx.reveal_times([(30.0, "bar"), (50.0, "counter"), (200.0, "line"), (230.0, "donut"), (400.0, "versus")],
+                     max_n=3, gap=60.0)
+check("counters first, reveals spaced apart, at most 3", rv == [50.35, 200.35, 400.35])
+check("no charts, no reveals", fx.reveal_times([]) == [] and fx.dip_expr([]) == "")
+import subprocess  # noqa: E402
+voice = os.path.join(tmp, "v.wav")
+music = os.path.join(tmp, "m.wav")
+sfxw = os.path.join(tmp, "s.wav")
+for path, src in ((voice, "anullsrc=r=44100:cl=mono"), (music, "sine=f=220:r=44100"),
+                  (sfxw, "anullsrc=r=44100:cl=stereo")):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", src, "-t", "8", path], check=True)
+mixed = os.path.join(tmp, "mix.wav")
+fc = fx.final_audio_filter(8.0, reveals=[4.0])
+r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", voice, "-i", voice, "-i", music, "-i", sfxw, "-filter_complex", fc, "-map", "[a]",
+                    "-ac", "1", "-ar", "8000", "-c:a", "pcm_s16le", mixed], capture_output=True, text=True)
+check("mix with a music dip runs in ffmpeg", r.returncode == 0)
+if r.returncode == 0:
+    m, sr_m = fx.read_wav(mixed)
+    m = m[:, 0] if m.ndim > 1 else m
+
+    def rms(a, b):
+        seg = m[int(a * sr_m):int(b * sr_m)]
+        return float(np.sqrt(np.mean(seg ** 2)) + 1e-9)
+    check("music is much quieter just before the reveal", rms(3.6, 3.9) < 0.45 * rms(2.6, 2.9))
+    check("music comes back after the reveal", rms(4.4, 4.7) > 0.8 * rms(2.6, 2.9))
+
 sys.exit(1 if FAILS else 0)

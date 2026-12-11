@@ -647,6 +647,7 @@ def main():
     VOICE_RATE["value"] = "+18%"
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
+    chart_kinds = []
     offset = 0.0
     first_bg = None
     voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06)
@@ -664,6 +665,7 @@ def main():
             for et, ek in visuals.chart_segment(scene["chart"], length, out, W_, H_, cast["chart"], samples):
                 chart_sfx.append((offset + et, ek))
             chart_times.append((offset, offset + length))
+            chart_kinds.append((offset, scene["chart"].get("type")))
             kind = "chart"
             prev_bg = None
         else:
@@ -711,13 +713,15 @@ def main():
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
     stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""), chart_times)
-    events = ([(a, "whoosh") for a, _ in chart_times] + [(a + 0.35, "sting") for a, _ in chart_times]
+    reveals = fx.reveal_times(chart_kinds, max_n=1)  # one big reveal per Short
+    events = ([(a, "whoosh") for a, _ in chart_times] + [(r, "sting") for r in reveals]
               + chart_sfx  # (no whoosh at 0: it would mark the loop)
               + [(t, "pop") for t, _ in stats])
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(data.get("angle")))
     final = OUT / "short.mp4"
-    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset, voice_lufs=-14, loop=True)
+    fc = (f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];"
+          + fx.final_audio_filter(offset, voice_lufs=-14, loop=True, reveals=reveals))
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{offset:.2f}",

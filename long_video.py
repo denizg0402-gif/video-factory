@@ -91,6 +91,24 @@ def outline_prompt(used, angle, pick=None):
     )
 
 
+CLIFF_WORDS = 9
+
+
+def clean_cliffhanger(text):
+    """The on-screen re-hook question: one short question (max CLIFF_WORDS words, ends with '?'), never cut
+    mid-sentence and never ad-unfriendly. Anything that cannot be made into that is dropped (no box)."""
+    import studio as studio_mod  # noqa: PLC0415
+    q = re.sub(r"\s+", " ", norm_text(text)).strip().strip('"\'').strip()
+    q = re.sub(r"^(cliffhanger|question|teaser)\s*[:\-]\s*", "", q, flags=re.I)
+    if "?" in q:
+        q = q[:q.index("?") + 1]      # only the first question
+    words = q.rstrip("?.!").split()
+    if not words or len(words) > CLIFF_WORDS or not re.search(r"[A-Za-z]", q) or studio_mod.ad_words(q):
+        return ""
+    q = " ".join(words) + "?"
+    return q[:1].upper() + q[1:]
+
+
 def chapter_prompt(o, i, titles):
     last = len(o["chapters"]) - 1
     ch = o["chapters"][i]
@@ -103,6 +121,18 @@ def chapter_prompt(o, i, titles):
     else:
         pos = ("Continue the story smoothly from the previous chapter and end with a short teaser line "
                "that makes the viewer want the next chapter.")
+    # re-hooks that keep their promise: the teaser points at what the NEXT chapter really covers, and the
+    # question the previous chapter left open is answered early in this one (an open loop that never
+    # closes feels like clickbait and viewers leave)
+    if i < last:
+        nxt = o["chapters"][i + 1]
+        pos += (f"\nThe NEXT chapter is '{nxt.get('title', '')}' and covers: "
+                f"{json.dumps(nxt.get('key_points', [])[:3])}. The teaser line and the 'cliffhanger' question "
+                "must point at THAT (without giving the answer away), never at something no chapter covers.")
+    prev_q = str(o["chapters"][i - 1].get("cliffhanger") or "").strip() if i > 0 else ""
+    if prev_q:
+        pos += (f"\nThe previous chapter ended on the question \"{prev_q}\". Answer it clearly within the "
+                "first two scenes of this chapter.")
     return (
         f"Video topic: {o['topic']}\nVideo title: {o['title']}\n"
         f"All chapters: {json.dumps(titles)}\n"
@@ -599,7 +629,7 @@ def main():
         cd = ask(chapter_prompt(o, i, titles), ok_chapter)
         chapters.append(cd["scenes"])
         o["chapters"][i]["fact_box"] = norm_text(cd.get("fact_box"))[:90]
-        o["chapters"][i]["cliffhanger"] = norm_text(cd.get("cliffhanger"))[:70]
+        o["chapters"][i]["cliffhanger"] = clean_cliffhanger(cd.get("cliffhanger"))
         verify += cd.get("verify", [])
         print(f"Chapter {i + 1}/{len(o['chapters'])} written")
         time.sleep(2)
@@ -688,7 +718,7 @@ def main():
     cast = make_cast(o, H)
     VOICE_RATE["value"] = "+10%"
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
-    pool, chart_times, kinds, places, chart_sfx = [], [], {}, {}, []
+    pool, chart_times, kinds, places, chart_sfx, chart_kinds = [], [], {}, {}, [], []
     shown_facts = []
     voiced = voice_all([sc["narration"] for scenes in chapters for sc in scenes], voice, "voice_", tail=0.12)
     for k, sc in enumerate(sc for scenes in chapters for sc in scenes):
@@ -722,6 +752,7 @@ def main():
                 for et, ek in visuals.chart_segment(scene["chart"], length, part, W, H, cast["chart"], samples):
                     chart_sfx.append((offset + et, ek))
                 chart_times.append((offset, offset + length))
+                chart_kinds.append((offset, scene["chart"].get("type")))
                 kind = "chart"
                 prev_bg = None
             else:
@@ -790,13 +821,14 @@ def main():
 
     opener = o.get("thumb_number") or o["thumb_texts"][0]
     stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times, extras)
+    reveals = fx.reveal_times(chart_kinds, max_n=3, gap=60.0)  # the 3 biggest reveals, not every chart
     events = ([(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times]
-              + [(a + 0.35, "sting") for a, _ in chart_times]  # a reveal sting for every big number
+              + [(r, "sting") for r in reveals]
               + chart_sfx + fx_events + [(t, "pop") for t, _ in stats])
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(o.get("angle")))
     final = OUT / "long.mp4"
-    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset)
+    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset, reveals=reveals)
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]",

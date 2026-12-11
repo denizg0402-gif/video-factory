@@ -547,13 +547,41 @@ def caption_chunks(words, max_words=3):
     return chunks
 
 
-def final_audio_filter(total, sfx=True, voice_lufs=-16, loop=False):
+REVEAL_PRIORITY = {"counter": 0, "versus": 1, "line": 2, "bar": 3, "donut": 4}
+
+
+def reveal_times(charts, max_n=3, gap=60.0):
+    """The biggest number reveals of a video get the 'drop the music, then sting' treatment; a sting on
+    every chart stops meaning anything. charts: [(start_seconds, chart_type)]. Prefers one-number counters,
+    keeps reveals at least `gap` seconds apart, returns sorted reveal times (chart start + 0.35 s)."""
+    picked = []
+    for start, kind in sorted(charts, key=lambda c: (REVEAL_PRIORITY.get(str(c[1]), 5), c[0])):
+        if len(picked) < max_n and all(abs(start - p) >= gap for p in picked):
+            picked.append(start)
+    return sorted(round(p + 0.35, 3) for p in picked)
+
+
+def dip_expr(reveals, lead=0.6, depth=0.75):
+    """ffmpeg volume expression: the music ducks for `lead` seconds before each reveal (short ramps, no
+    clicks) and comes back on the reveal, so the sting lands in a moment of near-silence."""
+    terms = []
+    for r in reveals:
+        a, b = r - lead, r + 0.05
+        terms.append(f"between(t,{a:.3f},{b:.3f})*min(1,(t-{a:.3f})/0.12)*min(1,({b:.3f}-t)/0.08)")
+    if not terms:
+        return ""
+    return f"volume='1-{depth}*min(1,{'+'.join(terms)})':eval=frame"
+
+
+def final_audio_filter(total, sfx=True, voice_lufs=-16, loop=False, reveals=()):
     """Inputs: 1=voice, 2=music, 3=sfx. Music dips gently under the voice (no pumping).
     Shorts use -14 LUFS like top story channels; music sits well under the voice.
-    loop=True (Shorts): no fade in or out, so the replay runs on without a seam."""
+    loop=True (Shorts): no fade in or out, so the replay runs on without a seam.
+    reveals: times of the big number reveals; the music drops just before each one."""
     fade_in, fade_out = (0.03, 0.06) if loop else (2.0, 2.5)
+    dip = dip_expr(reveals)
     fc = (f"[1:a]loudnorm=I={voice_lufs}:TP=-1.5:LRA=11,asplit=2[vo][sc];"
-          f"[2:a]loudnorm=I={voice_lufs - 12}:TP=-3:LRA=7,afade=t=in:d={fade_in}[bed];"
+          f"[2:a]loudnorm=I={voice_lufs - 12}:TP=-3:LRA=7,afade=t=in:d={fade_in}{',' + dip if dip else ''}[bed];"
           "[bed][sc]sidechaincompress=threshold=0.05:ratio=3:attack=40:release=1500[duck];")
     if sfx:
         fc += ("[3:a]volume=0.5[fx];"

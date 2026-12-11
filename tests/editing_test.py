@@ -50,4 +50,28 @@ check("same place is the same picture", scene.same_picture(room, room.copy()))
 check("a new place is a different picture", not scene.same_picture(room, street))
 check("after a chart (no picture) there is no whip", not scene.same_picture(room, None))
 
+# re-hooks: one short clean question; the next chapter is told to answer it
+import types  # noqa: E402
+
+sys.modules.setdefault("edge_tts", types.ModuleType("edge_tts"))  # no voice needed for these checks
+import long_video  # noqa: E402
+
+cc = long_video.clean_cliffhanger
+check("cliffhanger gets a question mark and a capital", cc("so why did they say no") == "So why did they say no?")
+check("only the first question is kept", cc("Why did it fail? And who paid?") == "Why did it fail?")
+check("label in front is removed", cc("Cliffhanger: Who blinked first?") == "Who blinked first?")
+check("too long a question is dropped, not cut", cc("So what exactly did the two founders decide to do after "
+                                                   "the bank said no again?") == "")
+check("ad-unfriendly question is dropped", cc("Was it murder?") == "")
+check("empty stays empty", cc("") == "" and cc(None) == "")
+o = {"topic": "Airbnb", "title": "How Airbnb survived", "_pick": None,
+     "chapters": [{"title": "Cereal", "key_points": ["sold cereal"], "cliffhanger": "So who said yes?"},
+                  {"title": "Y Combinator", "key_points": ["Paul Graham invested"]},
+                  {"title": "The end", "key_points": ["IPO"]}]}
+p1 = long_video.chapter_prompt(o, 1, ["Cereal", "Y Combinator", "The end"])
+check("chapter answers the question the last one left open", "So who said yes?" in p1 and "Answer it" in p1)
+check("teaser points at the real next chapter", "The NEXT chapter is 'The end'" in p1)
+p2 = long_video.chapter_prompt(o, 2, ["Cereal", "Y Combinator", "The end"])
+check("last chapter gets no next-chapter teaser", "The NEXT chapter" not in p2)
+
 sys.exit(1 if FAILS else 0)
