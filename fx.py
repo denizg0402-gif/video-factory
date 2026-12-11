@@ -513,6 +513,32 @@ def music_input(work, seconds, mood="neutral"):
     return bed
 
 
+_WEAK_END = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "and", "or", "but", "with", "by", "from", "its",
+             "his", "her", "their", "our", "my", "your", "this", "that", "these", "those", "is", "was", "were", "be",
+             "as", "into", "than", "who", "which", "very", "so", "not", "no", "$"}
+
+
+def caption_chunks(words, max_words=3):
+    """Groups timed words into caption chunks that read like phrases: a chunk ends at a full stop, a comma,
+    a pause in the voice or max_words - but never on a small word like 'the' or 'of' (it moves to the next)."""
+    chunks, cur = [], []
+    for k, w in enumerate(words):
+        cur.append(w)
+        text = str(w[0]).rstrip()
+        nxt = words[k + 1] if k + 1 < len(words) else None
+        sentence_end = text.endswith((".", "?", "!"))
+        clause_end = text.endswith((",", ";", ":")) and len(cur) >= 2
+        pause = nxt is not None and nxt[1] - w[2] > 0.35 and len(cur) >= 2
+        full = len(cur) >= max_words
+        weak = text.lower().strip(",.;:!?\"'") in _WEAK_END and len(cur) < max_words + 2
+        if sentence_end or ((clause_end or pause or full) and not weak):
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
 def final_audio_filter(total, sfx=True, voice_lufs=-16, loop=False):
     """Inputs: 1=voice, 2=music, 3=sfx. Music dips gently under the voice (no pumping).
     Shorts use -14 LUFS like top story channels; music sits well under the voice.

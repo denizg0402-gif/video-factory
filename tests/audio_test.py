@@ -43,4 +43,13 @@ check("reveal sting is short and loud enough", 0.8 < len(s) / fx.SR < 1.0 and 0.
 out = os.path.join(tmp, "sfx.wav")
 fx.sfx_track([(0.5, "sting"), (1.0, "boing"), (2.0, "unknown-kind")], 3.0, out)
 check("sfx track built (unknown kinds ignored)", fx.wav_duration(out) > 3.5)
+words, t0 = [], 0.0
+for w in "By 2007 the chain had 15,000 stores and $10 billion in sales, then it crashed. Nobody saw it.".split():
+    words.append((w, t0, t0 + 0.3))
+    t0 += 0.32
+chunks = [" ".join(x[0] for x in c) for c in fx.caption_chunks(words, 3)]
+check("captions never end on 'the' / 'of' / 'and'", not any(c.split()[-1].lower() in ("the", "of", "and", "in")
+                                                            for c in chunks))
+check("captions break at commas and full stops", "in sales," in chunks and any(c.endswith("crashed.") for c in chunks))
+check("every word captioned once, in order", " ".join(chunks).split() == [w[0] for w in words])
 sys.exit(1 if FAILS else 0)

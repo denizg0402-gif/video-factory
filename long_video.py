@@ -341,14 +341,7 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=()):
         f"Style: Question,{fx.big_font_name()},66,&H00FFFFFF,&H000000FF,&H003040E0,&H00000000,{fx.big_bold()},0,0,0,100,100,1,0,3,18,0,4,50,50,0,1\n"
         f"Style: Sub,{fx.big_font_name()},44,&H00FFFFFF,&H000000FF,&H000000E6,&H00000000,{fx.big_bold()},0,0,0,100,100,1,0,3,14,0,9,40,40,40,1\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
-    chunks, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) >= 6 or w[0].rstrip().endswith((".", "?", "!")):
-            chunks.append(cur)
-            cur = []
-    if cur:
-        chunks.append(cur)
+    chunks = fx.caption_chunks(words, 6)
     lines = []
     for ci, ch in enumerate(chunks):
         chunk_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ch[-1][2] + 0.25

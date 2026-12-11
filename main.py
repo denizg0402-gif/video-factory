@@ -432,14 +432,7 @@ def write_ass(words, path, hook_text="", skip=()):
         f"Style: Hook,{fx.big_font_name()},172,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,150,1\n"
         + fx.stat_style(1080, 1920, 210) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
-    chunks, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) >= 3 or w[0].rstrip().endswith((".", "?", "!")):
-            chunks.append(cur)
-            cur = []
-    if cur:
-        chunks.append(cur)
+    chunks = fx.caption_chunks(words, 3)
     lines = []
     for i, ch in enumerate(chunks):
         chunk_end = chunks[i + 1][0][1] if i + 1 < len(chunks) else ch[-1][2] + 0.2
