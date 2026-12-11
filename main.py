@@ -120,7 +120,7 @@ def build_prompt(used, angle, pick=None):
         "told like a cartoon story: a character, a goal, a problem, ONE surprising twist near the end. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
-        "Include at least 2 concrete numbers or years. The last scene lands the payoff in one short punchy line, then a quick question for the comments. Shorts replay in a loop: write the very last line so it leads naturally back into the first line (the viewer keeps watching the start again).\n"
+        "Include at least 2 concrete numbers or years. The last scene lands the payoff in one short punchy line, then a quick question for the comments: ONE specific question answerable in a few words, best a choice the viewer would make in the story (e.g. 'Would you have said yes?'), never a vague 'what do you think?'. Shorts replay in a loop: write the very last line so it leads naturally back into the first line (the viewer keeps watching the start again).\n"
         "- cast: the main cartoon character (an archetype like 'the founder' or 'the CEO', NOT a real person's "
         "likeness) and optionally a rival. Each look uses ONLY these options: hat one of none|fedora|cap|top|"
         "hardhat|beanie, hair one of none|spiky|side|bun, mustache true/false, beard true/false, glasses "

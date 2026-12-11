@@ -116,8 +116,10 @@ def chapter_prompt(o, i, titles):
         pos = ("This is the FIRST chapter: open with a gripping hook in the very first sentence, then "
                "promise what the viewer will understand by the end.")
     elif i == last:
-        pos = ("This is the LAST chapter: finish with the main lesson, then ask viewers a question "
-               "and invite them to subscribe.")
+        pos = ("This is the LAST chapter: finish with the main lesson, then ask viewers ONE specific question "
+               "they can answer in a few words, best a choice they would make in the story (e.g. 'Would you have "
+               "sold for a billion, or held on?'), never a vague 'what do you think?'. Then invite them to "
+               "subscribe.")
     else:
         pos = ("Continue the story smoothly from the previous chapter and end with a short teaser line "
                "that makes the viewer want the next chapter.")
