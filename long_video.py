@@ -155,6 +155,9 @@ def chapter_prompt(o, i, titles):
     )
 
 
+ANGLE_LABEL = re.compile(r"^\s*(?:" + "|".join(re.escape(a.split(":")[0]) for a in ANGLES) + r")\s*[:\-–—]\s*", re.I)
+
+
 def ok_outline(d):
     ch = d.get("chapters")
     if not isinstance(ch, list) or len(ch) < 6 or not all(isinstance(c, dict) for c in ch):
@@ -162,6 +165,8 @@ def ok_outline(d):
     for k in ("topic", "brand", "description", "thumb_number", "thumb_badge", "thumb_prompt",
               "thumb_prompt_b", "thumb_query", "pinned_comment", "thumb_emotion"):
         d[k] = norm_text(d.get(k)).strip()
+    # the writer sometimes copies the angle label into the topic ('THE COMEBACK: Airbnb's ...')
+    d["topic"] = ANGLE_LABEL.sub("", d["topic"]).strip()
     titles = d.get("titles")
     if not isinstance(titles, list):
         titles = [d.get("title")]

@@ -174,6 +174,8 @@ def generate_script(used):
                 data = parse_json(fn(prompt))
                 for k in ("title", "topic", "description", "hook_text"):
                     data[k] = norm_text(data.get(k)).strip()
+                data["topic"] = re.sub(r"^\s*(?:" + "|".join(re.escape(a.split(":")[0]) for a in ANGLES)
+                                       + r")\s*[:\-–—]\s*", "", data["topic"], flags=re.I)  # no angle labels
                 cast = data.get("cast") if isinstance(data.get("cast"), dict) else {}
                 data["cast"] = {"main": cast.get("main") if isinstance(cast.get("main"), dict) else {},
                                 "rival": cast.get("rival") if isinstance(cast.get("rival"), dict) else None}
