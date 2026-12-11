@@ -100,6 +100,13 @@ check("moving, bright video passes the frame inspector", sc == 10 and not w)
 f, w, sc = studio.inspect_metadata({"title": "YOU WON'T BELIEVE THIS INSANE CRAZY STORY " * 3, "description": "x",
                                     "tags": []}, "long")
 check("bad metadata found", "açıklama yok" in f and "başlık 100 karakterden uzun" in f and sc <= 2)
+h, w = studio.inspect_policy({"title": "How Netflix Killed Blockbuster", "description": "A true story."},
+                             "The plan was a massacre of margins. Heroin chic ads. Nazi-era factory.",
+                             ["How Netflix Killed Blockbuster!", "Kodak's Big Miss"])
+check("business talk allowed, narration words and a repeated title warned",
+      not h and any("anlatımda" in x for x in w) and any("benziyor" in x for x in w))
+h, w = studio.inspect_policy({"title": "The Cocaine Deal That Built a Soda Empire", "description": "x"})
+check("ad-unfriendly title held", h and "cocaine" in h[0])
 broken = tempfile.mkdtemp()
 try:
     studio.decide("short", broken)

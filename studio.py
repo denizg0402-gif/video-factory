@@ -16,6 +16,7 @@ Holds are rare on purpose: a channel needs a video every day, so only real probl
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -65,6 +66,41 @@ def load_log(out=None):
 # ------------------------------------------------------------------ inspectors (Yayın Müdürü's team)
 HYPE = {"unbelievable", "shocking", "insane", "crazy", "you won't believe", "mind-blowing", "gone wrong",
         "must watch", "omg", "epic"}
+
+
+# YouTube's advertiser-friendly guidelines: these words in a title, the first line of the description or a lot of
+# them in the narration can mean "limited ads" (yellow icon) - less money for the same views
+AD_UNFRIENDLY = re.compile(r"\b(f+u+c+k\w*|shit\w*|bitch\w*|porn\w*|sex\w*|nude\w*|rape\w*|murder\w*|"
+                           r"suicide\w*|massacre\w*|terroris\w*|nazi\w*|cocaine|heroin|overdose\w*|gore|"
+                           r"bloodbath|genocide)\b", re.I)  # ('killed Blockbuster' is business talk: allowed)
+
+
+def ad_words(text):
+    return sorted({m.group(0).lower() for m in AD_UNFRIENDLY.finditer(str(text))})
+
+
+def similar_titles(title, previous, limit=0.8):
+    """Earlier titles that look almost the same (YouTube's 'repetitive content' rule watches for templates)."""
+    import difflib
+    t = str(title).lower()
+    return [p for p in previous if p and difflib.SequenceMatcher(None, t, str(p).lower()).ratio() >= limit]
+
+
+def inspect_policy(meta, script="", previous_titles=()):
+    """YouTube rules that touch money: advertiser-friendly words and repeated titles. Returns (holds, warns)."""
+    holds, warns = [], []
+    title = str(meta.get("title", ""))
+    first = str(meta.get("description", "")).split("\n")[0]
+    bad = ad_words(title + " " + first)
+    if bad:
+        holds.append("başlıkta/açıklamada reklam dostu olmayan kelime: " + ", ".join(bad))
+    many = ad_words(script)
+    if len(many) >= 3:
+        warns.append("anlatımda reklamları kısıtlayabilecek kelimeler: " + ", ".join(many[:5]))
+    same = similar_titles(title, previous_titles)
+    if same:
+        warns.append(f"başlık önceki bir videoya çok benziyor: \"{same[0][:50]}\"")
+    return holds, warns
 
 
 def inspect_metadata(meta, kind):
@@ -251,6 +287,14 @@ def decide(kind, out=None):
     warns += vw
     fw, fscore = inspect_frames(os.path.join(out, meta.get("video", "")), sec)
     warns += fw
+    try:
+        import learn
+        previous = [x.get("title") for x in learn.load()[-30:] if x.get("title") != meta.get("title")]
+    except Exception:  # noqa: BLE001
+        previous = []
+    ph, pw = inspect_policy(meta, m.get("script", ""), previous)
+    holds += ph
+    warns += pw
     prod = m.get("producer_overall")
     if isinstance(prod, (int, float)) and prod < HOLD_PRODUCER_BELOW:
         holds.append(f"yapımcı puanı düşük ({prod}/10)")

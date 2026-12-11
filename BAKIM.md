@@ -112,3 +112,13 @@ Bir video yayından 2 gün sonra hâlâ çok az izlendiyse (uzun video 60, Short
 otomasyon onu bir kez yedek başlığına, uzun videoda da yedek kapağına (B) geçirir. Yedek başlıklar da
 doğruluk kontrolünden geçmiş başlıklardır. 5 günden eski videolara dokunulmaz. Yapılan değişiklikler
 rescue_log.json dosyasına yazılır. Uzun videoların açıklamasında bir önceki uzun videoya "Watch next" linki var.
+
+## YouTube kuralları ve para kazanma
+- Her yüklemede YouTube'un "Değiştirilmiş veya yapay içerik" sorusu **Evet** işaretlenir (test bunu her
+  değişiklikte kontrol eder; yayın saati ayarlanırken de silinmez). "Çocuklar için yapılmadı" da işaretlenir.
+- Bu etiket para kazanmaya engel değildir. YouTube'un baktığı şey içeriğin özgün ve değerli olması:
+  araştırma + doğruluk kontrolü, kendi çizdiğimiz karakterler, her videoya özel müzik, kaynaklar açıklamada.
+  Açıklamada dürüst bir satır var: karakterler, animasyon ve müzik kanalın kendi işi; senaryo ve ses yapay zeka
+  yardımıyla.
+- Genel müdür ayrıca bakar: başlıkta/açıklamada reklamı kısıtlayan kelime (uyuşturucu, şiddet...) varsa video
+  bekletilir; anlatımda çok varsa ya da başlık önceki bir videoya çok benziyorsa uyarı verir.

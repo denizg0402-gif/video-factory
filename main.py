@@ -466,8 +466,9 @@ def write_ass(words, path, hook_text="", skip=()):
 def sources_line(sources):
     """'Sources: ...' for the description - shows the facts were checked (trust + original-content signal)."""
     s = [str(x).strip() for x in (sources or []) if str(x).strip()]
-    return ("Sources checked: " + ", ".join(s[:6]) + "\nAnimated with AI-assisted tools; story researched and "
-            "fact-checked.\n\n") if s else "Animated with AI-assisted tools; story researched and fact-checked.\n\n"
+    made = ("Original characters, animation and music by Boardroom Tales. Story researched and fact-checked; "
+            "script and voice made with AI assistance.\n\n")
+    return ("Sources checked: " + ", ".join(s[:6]) + "\n" + made) if s else made
 
 
 def write_meta(kind, title, description, tags, thumbnail, localizations=None, rest="", alt_titles=()):
@@ -735,7 +736,8 @@ def main():
             + "\n".join(f"- {v}" for v in data.get("verify", [])) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
     S.log("production", "Ses + görüntü + montaj", "ok" if visuals._state["used"] else "warn",
-          f"{offset:.0f}s, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1))
+          f"{offset:.0f}s, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1),
+          script=" ".join(s["narration"] for s in data["scenes"]))
     rest = sources_line(data.get("sources")) + "#Shorts #business #brandstory"
     write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None,
                data.get("localizations"), rest, data.get("alt_titles"))

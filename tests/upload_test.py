@@ -33,7 +33,7 @@ class FakeYouTube:
 
     def __init__(self, mode="ok"):
         self.mode, self.calls, self.deleted, self.put_fails, self.sched_fails = mode, [], [], 0, 0
-        self.privacy, self.loc = "unlisted", None
+        self.privacy, self.loc, self.statuses = "unlisted", None, []
 
     def request(self, method, url, **kw):
         if self.mode == "flaky" and method == "GET" and not getattr(self, "flaked", False):
@@ -43,6 +43,9 @@ class FakeYouTube:
 
     def post(self, url, **kw):
         self.calls.append(("POST", url))
+        sent = kw.get("json") or (json.loads(kw["data"]) if isinstance(kw.get("data"), str) else None)
+        if isinstance(sent, dict) and "status" in sent and "/videos" in url:  # (not playlists)
+            self.statuses.append(sent["status"])
         if "oauth2.googleapis.com/token" in url:
             if self.mode == "expired":
                 return Resp(400, {"error": "invalid_grant"})
@@ -62,6 +65,8 @@ class FakeYouTube:
 
     def put(self, url, **kw):
         self.calls.append(("PUT", url))
+        if isinstance(kw.get("json"), dict) and "status" in kw["json"] and "/videos" in url:
+            self.statuses.append(kw["json"]["status"])
         if "upload.example" in url:
             hdr = kw.get("headers", {})
             if hdr.get("Content-Range", "").startswith("bytes */"):  # progress question
@@ -194,6 +199,10 @@ if __name__ == "__main__":
     f, st, msg, out = run("schedfail")
     check("do NOT upload it again" in msg and st.get("last_upload_date") == today, "late failure: no duplicate")
 
+    f, st, msg, out = run("ok")
+    check(len(f.statuses) >= 2 and all(s.get("containsSyntheticMedia") is True and s.get("selfDeclaredMadeForKids")
+                                       is False for s in f.statuses),
+          "AI label ('altered or synthetic: yes') and 'not made for kids' sent on upload AND kept when scheduling")
     f, st, msg, out = run("flaky")
     check("youtube=https://youtu.be/VID123" in out and "goes public" in out, "network hiccup while checking: retried")
     f, st, msg, out = run("netdrop")

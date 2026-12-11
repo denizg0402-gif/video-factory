@@ -824,7 +824,8 @@ def main():
             + "\n\nCHECK BEFORE UPLOAD (verify these facts online):\n" + "\n".join(f"- {v}" for v in checks) + "\n")
     (OUT / "upload_info.txt").write_text(info, encoding="utf-8")
     S.log("production", "Ses + görüntü + montaj", "ok" if visuals._state["used"] else "warn",
-          f"{mmss(offset)}, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1))
+          f"{mmss(offset)}, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1),
+          script=script_text)
     rest = f"{chapter_lines}\n\n" + sources_line(o.get("sources")) + "#business #brandstory #businesshistory"
     loc = agents.translate_meta(ask_light, o["title"], o.get("description", ""))
     S.log("publishing", "Çevirmen", "ok" if loc else "warn", f"{len(loc)} languages")

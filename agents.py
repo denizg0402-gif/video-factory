@@ -834,10 +834,12 @@ def claim_check(ask, titles, description, screen_texts, sheet, script, topic="")
                 bad.add(int(c.get("i")))
         except (TypeError, ValueError):
             pass
-    good = [t for i, t in enumerate(titles) if i not in bad and on_topic(t, topic)]
+    from studio import ad_words  # words that cost ad money never make it into a title
+    good = [t for i, t in enumerate(titles) if i not in bad and on_topic(t, topic) and not ad_words(t)]
     known = _numbers(sheet + " " + script)
     safe = str(data.get("safe_title") or "").strip()
-    if len(safe) > 70 or len(safe) < 15 or not _nums_ok(safe, known) or not on_topic(safe, topic):
+    if (len(safe) > 70 or len(safe) < 15 or not _nums_ok(safe, known) or not on_topic(safe, topic)
+            or ad_words(safe)):
         safe = ""
     if data.get("description_ok") is False:
         fixed = str(data.get("fixed_description") or "").strip()
