@@ -711,7 +711,7 @@ def main():
             offset += CARD_SEC
         ch_marks.append((offset, titles[ci]))
         ch_start = offset
-        last_bg = None
+        last_bg = prev_bg = None
         for si, scene in enumerate(scenes):
             words, length, wav = voiced[n_scene]
             words = align_tokens(words, scene["narration"])
@@ -723,6 +723,7 @@ def main():
                     chart_sfx.append((offset + et, ek))
                 chart_times.append((offset, offset + length))
                 kind = "chart"
+                prev_bg = None
             else:
                 place = (scene.get("background") or "").lower().strip()[:80]
                 if place and place in places:          # same place as an earlier scene -> same background
@@ -734,10 +735,14 @@ def main():
                     if kind == "ai background":
                         places[place] = pool[-1]
                         last_bg = pool[-1]
+                # whip pan (and its whoosh) only for a change of place between two cartoon scenes;
+                # after a chart or in the same place it is a clean cut
+                whip = si > 0 and prev_bg is not None and not scene_mod.same_picture(bg, prev_bg)
                 punches, shakes = scene_mod.build_scene(part, W, H, length, scene, words, str(wav), cast, bg,
-                                                        shot_len=SEG, seed=n_scene, flash=(si == 0), whip=(si > 0))
-                if si > 0:
+                                                        shot_len=SEG, seed=n_scene, flash=(si == 0), whip=whip)
+                if whip:
                     fx_events.append((offset, "whoosh"))
+                prev_bg = bg
                 fx_events += [(offset + st, "boom") for st in shakes]
                 fx_events += [(offset + st, k) for st, k in scene.get("_sfx", [])]
                 part, news_sfx = add_headline(part, scene, length, bg, cast, W, H, o.get("brand", ""))

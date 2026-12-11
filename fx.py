@@ -21,6 +21,8 @@ UNITS = {"billion", "million", "trillion", "thousand", "percent", "%", "stores",
          "countries", "users", "customers", "cars", "phones", "units", "years", "locations", "restaurants",
          "dollars", "subscribers", "people", "workers", "jobs", "products", "cities", "outlets"}
 WORD_NUM = {"billion", "million", "trillion"}
+MONTHS = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+          "november", "december"}
 
 
 def run(cmd, cwd=None):
@@ -109,10 +111,16 @@ def find_stats(words, min_gap=6.0, start_after=3.0):
             score = 1
         else:
             continue  # tiny numbers like "3 friends"
+        if is_year and i > 0:
+            prev = words[i - 1][0].strip(".,!?;:\"'()").lower()
+            if prev in MONTHS:  # "MARCH 2020" says what happened when; a bare "2020" says little
+                label, s = f"{prev} {clean}", words[i - 1][1]
         cands.append((score, s, label.upper()))
     picked = []
     for score, s, label in sorted(cands, key=lambda c: (-c[0], c[1])):
-        if all(abs(s - p[0]) >= min_gap for p in picked):
+        # a bare year is the weakest pop-up: it needs twice the room, so money and counts get the screen
+        gap = min_gap * (2 if score == 1 else 1)
+        if all(abs(s - p[0]) >= gap for p in picked):
             picked.append((s, label))
     return sorted(picked)
 

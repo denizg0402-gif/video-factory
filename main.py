@@ -654,6 +654,7 @@ def main():
         if s.get("joke") and i < len(data["scenes"]) - 1:  # (the last scene loops back to the start)
             voiced[i] = add_beat(voiced[i], 0.4)
             s["_beat"] = 0.4
+    prev_bg = None
     for i, scene in enumerate(data["scenes"]):
         words, length, wav = voiced[i]
         audio_parts.append(wav)
@@ -664,6 +665,7 @@ def main():
                 chart_sfx.append((offset + et, ek))
             chart_times.append((offset, offset + length))
             kind = "chart"
+            prev_bg = None
         else:
             last = i == len(data["scenes"]) - 1
             if last and first_bg is not None:
@@ -681,16 +683,20 @@ def main():
                 scene["action"], scene["show_character"] = "stand", True  # the first frame shows the character
                 if data.get("hook_text"):
                     scene["sign_text"] = ""  # the hook text sits at the top: no wall sign behind it
+            # whip pan (and its whoosh) only for a change of place between two cartoon scenes;
+            # after a chart or into the same room it is a clean cut
+            whip = 0 < i and not last and prev_bg is not None and not scene_mod.same_picture(bg, prev_bg)
             punches, shakes = scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
                                                     shot_len=length + 1 if last else 2.6, seed=i, flash=False,
-                                                    whip=(0 < i and not last),
+                                                    whip=whip,
                                                     first_framing="medium" if i == 0 or last else None)
-            if i > 0:
+            if whip:
                 chart_sfx.append((offset, "whoosh"))
             chart_sfx.extend((offset + st, "boom") for st in shakes)
             chart_sfx.extend((offset + st, k) for st, k in scene.get("_sfx", []))
             out, news_sfx = add_headline(out, scene, length, bg, cast, W_, H_, data.get("brand", ""))
             chart_sfx.extend((offset + st, k) for st, k in news_sfx)
+            prev_bg = bg
         video_parts.append(out)
         kinds[kind] = kinds.get(kind, 0) + 1
         all_words += [(w, s + offset, e + offset) for (w, s, e) in words]

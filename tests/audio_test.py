@@ -52,4 +52,14 @@ check("captions never end on 'the' / 'of' / 'and'", not any(c.split()[-1].lower(
                                                             for c in chunks))
 check("captions break at commas and full stops", "in sales," in chunks and any(c.endswith("crashed.") for c in chunks))
 check("every word captioned once, in order", " ".join(chunks).split() == [w[0] for w in words])
+# pop-up numbers: a month goes with its year; bare years leave room for money and counts
+ws = [("In", 3.5, 3.7), ("March", 3.7, 4.1), ("2020", 4.1, 4.6), ("bookings", 4.6, 5.0), ("fell", 5.0, 5.3),
+      ("By", 9.0, 9.2), ("2021", 9.2, 9.7), ("it", 9.7, 9.8), ("raised", 9.8, 10.2),
+      ("80", 15.0, 15.3), ("percent", 15.3, 15.8), ("$2", 21.0, 21.3), ("billion", 21.3, 21.8)]
+st = fx.find_stats(ws, min_gap=5.0, start_after=3.0)
+labels = [lab for _t, lab in st]
+check("month goes with its year", "MARCH 2020" in labels and abs(st[0][0] - 3.7) < 1e-6)
+check("money and percent always shown", "80 PERCENT" in labels and "$2 BILLION" in labels)
+check("a bare year too close to another pop-up is skipped", "2021" not in labels)
+
 sys.exit(1 if FAILS else 0)

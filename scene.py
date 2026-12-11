@@ -187,10 +187,45 @@ def theme_for(text, fallback_seed=None):
 
 
 # ---------------------------------------------------------------- shot planning
-def plan_shots(sec, shot_len, has_char, rnd, first_wide=False, first=None):
-    """Splits a scene into shots with different framings (a new 'camera angle' every few seconds)."""
+CUT_SNAP = 0.9      # a camera cut may move this far to land on a pause in the voice
+MIN_SHOT = 1.2      # no shot shorter than this after snapping
+
+
+def cut_points(words, sec):
+    """Natural places for a camera cut: the start of a word after a sentence/clause end or after a short
+    pause. Cutting there (like an editor cuts on the voice) feels intentional; cutting mid-phrase feels random."""
+    out = []
+    for k in range(1, len(words)):
+        prev, (_tok, s, _e) = words[k - 1], words[k]
+        if not 0 < s < sec:
+            continue
+        if str(prev[0]).rstrip()[-1:] in ".!?,;:" or s - prev[2] >= 0.12:
+            out.append(round(s - 0.03, 3))  # a hair before the word, so the new picture leads the voice
+    return out
+
+
+def snap_cuts(bounds, cuts, sec):
+    """Moves each inner cut to the nearest natural cut point within CUT_SNAP seconds, keeping order and
+    every shot at least MIN_SHOT long. bounds: inner cut times (sorted)."""
+    out, lo = [], 0.0
+    for k, b in enumerate(bounds):
+        hi = (bounds[k + 1] if k + 1 < len(bounds) else sec) - MIN_SHOT
+        near = [c for c in cuts if abs(c - b) <= CUT_SNAP and lo + MIN_SHOT <= c <= hi]
+        nb = min(near, key=lambda c: abs(c - b)) if near else b
+        out.append(nb)
+        lo = nb
+    return out
+
+
+def plan_shots(sec, shot_len, has_char, rnd, first_wide=False, first=None, cuts=()):
+    """Splits a scene into shots with different framings (a new 'camera angle' every few seconds).
+    cuts: natural cut points from the voice (cut_points); the shot changes snap to them."""
     n = max(1, int(round(sec / shot_len)))
     frames = ["wide", "medium", "close"] if has_char else ["wide", "left", "right"]
+    bounds = [k * sec / n for k in range(1, n)]
+    if cuts:
+        bounds = snap_cuts(bounds, cuts, sec)
+    edges = [0.0] + bounds + [sec]
     shots, last = [], None
     for k in range(n):
         opts = [f for f in frames if f != last]
@@ -198,7 +233,7 @@ def plan_shots(sec, shot_len, has_char, rnd, first_wide=False, first=None):
             f = first
         else:
             f = "wide" if k == 0 and (first_wide or rnd.random() < 0.5) else rnd.choice(opts)
-        shots.append((k * sec / n, (k + 1) * sec / n, f))
+        shots.append((edges[k], edges[k + 1], f))
         last = f
     return shots
 
@@ -224,7 +259,7 @@ def _camera(framing, w, h, char_box, p):
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
                  punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None, whip=False,
                  prop=None, effect=None, extras=(), first_framing=None, gag=None, gag_at=None,
-                 foreground=None, beat=0.0):
+                 foreground=None, beat=0.0, cuts=()):
     """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
     walk=(x_from, x_to, t_from, t_to) optional}. voice: mono samples of the narration (drives the mouth).
     prop: name from props.PROPS shown next to the main character; effect: money_rain/confetti/sparkles;
@@ -240,7 +275,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
     walking_start = any(c.get("walk") for c in cast)
     beat = beat if (cast and 0 < beat < sec * 0.5) else 0.0
     shots = plan_shots(sec - beat, shot_len, bool(cast), rnd, first_wide=flash_at_start or walking_start,
-                       first=None if walking_start else first_framing)
+                       first=None if walking_start else first_framing, cuts=cuts)
     if beat:  # comedy timing: after the punchline, a hard cut to a deadpan close-up and a moment of silence
         shots.append((sec - beat, sec, "deadpan"))
     vertical = h > w
@@ -580,6 +615,17 @@ def add_sign(img, text, seed=0):
     return img
 
 
+def same_picture(a, b):
+    """True when two backgrounds are the same picture (same place): then the next scene simply cuts,
+    a whip pan is only for a change of place."""
+    if a is None or b is None:
+        return False
+    try:
+        return a.convert("RGB").resize((16, 9)).tobytes() == b.convert("RGB").resize((16, 9)).tobytes()
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, flash=False, whip=False,
                 first_framing=None):
     """scene: dict with emotion/show_character/rival; cast: {'main': Puppet, 'rival': Puppet|None};
@@ -641,7 +687,7 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
                  punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
                  prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
-                 foreground=foreground, beat=float(scene.get("_beat") or 0))
+                 foreground=foreground, beat=float(scene.get("_beat") or 0), cuts=cut_points(words, length))
     scene["_sfx"] = scene_sounds(members, length, gag, gag_at, effect, len(extras))
     return punches, shakes
 
