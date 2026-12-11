@@ -59,6 +59,8 @@ async def fake_synth(text, voice, path):
 
 
 def fake_ask(prompt, check):
+    if "strict FACT CHECKER" in prompt:  # the hook doctor's single-sentence check
+        return {"supported": True, "why": "test"}
     if "COMEDY WRITER" in prompt or "STORY EDITOR" in prompt or "LENGTH EDITOR" in prompt:
         scenes = json.loads(prompt[prompt.index("Scenes (JSON):") + 14:].split("\nReturn ONLY JSON")[0])
         if "COMEDY WRITER" in prompt:

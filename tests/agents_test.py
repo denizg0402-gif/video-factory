@@ -189,6 +189,8 @@ check("angle + channel tags", "business failure" in tg and "Boardroom Tales" in 
 
 # 10. hook doctor: replaces a slow opening, keeps a good one, never adds numbers
 def fake_hook(prompt, check_fn):
+    if "strict FACT CHECKER" in prompt:  # the opening's own check: the wife story is true
+        return {"supported": "wife" in prompt.split("SENTENCE:")[1].split("\n")[0]}
     d = {"current_score": 4, "options": [{"text": "In 1928 a mouse was born.", "score": 9},
                                          {"text": "Mickey almost earned $9 million in a week.", "score": 9.5},
                                          {"text": "Walt's wife saved Mickey Mouse from a terrible name.", "score": 8}]}
@@ -210,6 +212,20 @@ s = sc(STORY)
 check("hook doctor keeps a good opening", agents.hook_doctor(fake_hook_meh, s) == "" and s[0]["narration"] == STORY[0])
 check("hook doctor fails safe", agents.hook_doctor(fake_broken, sc(STORY)) == "")
 
+
+def fake_hook_false(prompt, check_fn):
+    if "strict FACT CHECKER" in prompt:
+        sent = prompt.split("SENTENCE:")[1].split("\n")[0]
+        return {"supported": "survive" not in sent, "why": "a valuation is not money needed to survive"}
+    return {"current_score": 4, "options": [
+        {"text": "Airbnb needed exactly 31 billion dollars to survive the crisis.", "score": 9.5},
+        {"text": "Two founders sold cereal boxes to keep Airbnb alive.", "score": 8}]}
+
+
+s = sc(["Airbnb started in 2008 and grew over the years."] + STORY[1:])
+check("an opening that changes what a number means is rejected, the next true one used",
+      agents.hook_doctor(fake_hook_false, s, topic="Airbnb cereal").startswith("Two founders"))
+
 # 11. staying on the video's story
 T = "Airbnb: Airbnb's $30,000 Cereal Fund"
 check("side-fact opening is off topic", not agents.on_topic("How did a startup shut down extremist bookings?", T))
@@ -217,6 +233,8 @@ check("story opening is on topic", agents.on_topic("Two broke founders sold cere
 
 
 def fake_offtopic(prompt, check_fn):
+    if "strict FACT CHECKER" in prompt:
+        return {"supported": True}
     return {"current_score": 3, "options": [{"text": "A startup once banned a whole rally from its homes.", "score": 10},
                                             {"text": "Two founders sold cereal boxes to keep Airbnb alive.", "score": 8}]}
 

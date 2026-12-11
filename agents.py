@@ -1042,6 +1042,24 @@ def weak_opening(text):
     return reasons
 
 
+def verify_claim(ask, sentence, sheet, script=""):
+    """One sentence, checked on its own against the facts - including what each number MEANS (a valuation is
+    not 'the money needed to survive'). True only when the checker is sure it is supported."""
+    prompt = ("You are a strict FACT CHECKER. Is EVERY claim in this sentence supported by the facts below, "
+              "including what each number means (a valuation is not revenue, a cost is not a price, a total is not "
+              "a yearly figure) and any cause or purpose the sentence states? Dramatic wording is fine; a new or "
+              "changed fact is not.\nSENTENCE: " + sentence + "\nFACTS:\n" + (sheet or "")[:4000] +
+              "\nSCRIPT CONTEXT: " + script[:1500] +
+              "\nReturn ONLY JSON: {\"supported\": true, \"why\": \"...\"}")
+    try:
+        d = ask(prompt, lambda d: isinstance(d.get("supported"), bool))
+    except (Exception, SystemExit):  # noqa: BLE001
+        return False  # not sure -> not used
+    if not d["supported"]:
+        print("Agent 'hook doctor': rejected an opening -", str(d.get("why", ""))[:120])
+    return d["supported"]
+
+
 def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
     """Hook doctor: the first sentence decides if people stay. Writes several openings, keeps the best one
     if it is clearly better than the current one. Returns the new first sentence or ''."""
@@ -1059,7 +1077,8 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
               "Write 4 alternative first sentences, each max 18 words, each using a different formula: (1) the "
               "most dramatic moment, dropped in the middle of the action; (2) a contradiction or irony; (3) the "
               "stakes as a hard number; (4) a question the video answers. Only facts from the script or the fact "
-              "sheet; no greetings, no 'did you know', never open with a date. Then score the current sentence and "
+              "sheet - never invent what a number means or why something happened; no greetings, no 'did you "
+              "know', never open with a date. Then score the current sentence and "
               "each alternative 1-10 for 'would a scrolling viewer stop?'.\n" + sheet[:3000] +
               "\nScript start: " + " ".join(s["narration"] for s in scenes[:3])[:1200] +
               "\nReturn ONLY JSON: {\"current_score\": 6, \"options\": [{\"text\": \"...\", \"score\": 8}]}")
@@ -1072,7 +1091,7 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
         cur = float(data.get("current_score") or 0)
     except (TypeError, ValueError):
         cur = 0.0
-    best, best_score = "", -1.0
+    ranked = []
     for o in data["options"]:
         if not isinstance(o, dict):
             continue
@@ -1086,9 +1105,16 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
             continue
         if t[-1] not in ".!?":
             t += "."
-        if sc > best_score:
+        ranked.append((sc, t))
+    ranked.sort(key=lambda x: -x[0])
+    best, best_score = "", -1.0
+    for sc, t in ranked[:3]:  # the opening is the most-heard sentence: it is verified on its own
+        if not (reasons or sc >= cur + 1.5):
+            break
+        if verify_claim(ask, t, sheet, " ".join(s["narration"] for s in scenes[:6])):
             best, best_score = t, sc
-    if best and (reasons or best_score >= cur + 1.5):
+            break
+    if best:
         scenes[0]["narration"] = (best + " " + first[len(s0):].strip()).strip()
         print(f"Agent 'hook doctor': new opening ({cur:.0f} -> {best_score:.0f}): {best}")
         return best
