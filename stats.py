@@ -23,7 +23,9 @@ T = 30
 HISTORY = "stats.json"          # channel totals per day
 VIDEOS = "video_stats.json"     # views per video per day
 WATCH_SHARE = 0.35              # assumed share of a long video that viewers watch (for the estimate only)
-YPP_HOURS, YPP_SUBS, YPP_SHORTS = 8000, 1000, 20_000_000   # Partner Program needs from Feb 2027
+# YouTube Partner Program steps (as YouTube Studio shows them for the channel):
+TIER1 = {"subs": 500, "hours": 3000, "shorts": 3_000_000}      # memberships, Supers, shopping
+TIER2 = {"subs": 1000, "hours": 4000, "shorts": 10_000_000}    # ad revenue
 
 
 def get(tok, path, **params):
@@ -129,8 +131,10 @@ def report(subs, total_views, uploads, items, history, today, vids=None):
     week_ago = str(today - datetime.timedelta(days=7))
     prev = _entry_before(history, today, 7)
     prev2 = _entry_before(history, today, 14)
+    goal = TIER1 if subs < TIER1["subs"] else TIER2
+    step = "1. basamak (üyelik)" if goal is TIER1 else "reklam geliri"
     lines = [f"Abone: {subs}" + (f" ({subs - prev['subs']:+d} bu hafta)" if prev else "")
-             + f" | para kazanma için {YPP_SUBS} gerekiyor (%{min(100, subs * 100 / YPP_SUBS):.0f})"]
+             + f" | {step} için {goal['subs']} gerekiyor (%{min(100, subs * 100 / goal['subs']):.0f})"]
     line = f"Toplam izlenme: {total_views}"
     if prev:
         wk = total_views - prev["views"]
@@ -161,12 +165,12 @@ def report(subs, total_views, uploads, items, history, today, vids=None):
     year_ago = str(today - datetime.timedelta(days=365))
     hours = sum(u["views"] * u["seconds"] * WATCH_SHARE / 3600 for u in uploads
                 if u["kind"] == "long" and u["public"] and u["published"] >= year_ago)
-    lines.append(f"Tahmini izlenme saati (365 gün, uzun videolar): ~{hours:.0f} / {YPP_HOURS} saat "
-                 f"(%{min(100, hours * 100 / YPP_HOURS):.0f}). Gerçek sayı: YouTube Studio > Para kazanma")
+    lines.append(f"Tahmini izlenme saati (365 gün, uzun videolar): ~{hours:.0f} / {goal['hours']} saat "
+                 f"(%{min(100, hours * 100 / goal['hours']):.0f}). Gerçek sayı: YouTube Studio > Gelir")
     q = str(today - datetime.timedelta(days=90))
     sv = sum(u["views"] for u in uploads if u["kind"] == "short" and u["published"] >= q)
     if sv:
-        lines.append(f"Shorts izlenmesi (son 90 gün yüklenenler): {sv} / {YPP_SHORTS // 1_000_000} milyon")
+        lines.append(f"Shorts izlenmesi (son 90 gün yüklenenler): {sv} / {goal['shorts'] // 1_000_000} milyon")
     old = [u for u in uploads if u["public"] and u["published"] < week_ago]
     if old:
         top = max(old, key=lambda u: u["views"])
