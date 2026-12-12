@@ -61,8 +61,44 @@ check("chart is still while it builds", z0 == (1.0, 540.0, 960.0))
 check("then the camera pushes in slowly", 1.0 < z1[0] < 1.06)
 check("long hold cuts to a closer framing", z2[0] >= 1.16)
 check("short chart: only a gentle push, no cut", charts.hold_camera(3.9, 4.0, area, 1080, 1920)[0] < 1.07)
+hc = charts.humanize({"type": "counter", "prefix": "", "suffix": "", "points": [["600 billion", 600000000000]]})
+check("raw big number shown as 600B", charts.fmt(hc["points"][0][1], hc["prefix"], hc["suffix"]) == "600B")
+hb = charts.humanize({"type": "bar", "prefix": "$", "suffix": "", "points": [["a", 4.8e9], ["b", 9e8]]})
+check("mixed sizes use the biggest unit", hb["suffix"] == "B" and hb["points"][1][1] == 0.9)
+check("a chart with a unit is left alone", charts.humanize({"type": "bar", "suffix": "%", "points": [["a", 5e6]]})
+      ["points"][0][1] == 5e6)
 im = Image.new("RGB", (108, 192), (10, 20, 30))
 check("camera keeps the frame size", charts.apply_camera(im, 1.2, 54, 40).size == (108, 192))
+
+# backup painter: used when Cloudflare is out, switched off after two failures, capped per run
+import io  # noqa: E402
+import visuals  # noqa: E402
+
+
+class _R:
+    def __init__(self, ok, content=b"", ctype="image/jpeg"):
+        self.ok, self.status_code, self.content, self.text = ok, 200 if ok else 502, content, "" if ok else "busy"
+        self.headers = {"content-type": ctype}
+
+
+buf = io.BytesIO()
+Image.new("RGB", (64, 36), (90, 120, 200)).save(buf, "JPEG")
+_get, _env = visuals.requests.get, dict(os.environ)
+for k in ("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "HF_TOKEN"):
+    os.environ.pop(k, None)
+visuals._dead.clear()
+visuals._state.update(used=0, fails=0, poll_used=0, poll_fails=0)
+visuals.requests.get = lambda url, **kw: _R(True, buf.getvalue())
+check("backup painter gives a picture when Cloudflare is out", visuals.ai_image("an office", w=64, h=36) is not None)
+visuals.requests.get = lambda url, **kw: _R(False, ctype="text/html")
+visuals.ai_image("an office", w=64, h=36)
+visuals.ai_image("an office", w=64, h=36)
+check("backup painter switched off after two failures", not visuals.poll_alive())
+visuals.requests.get = _get
+os.environ.clear()
+os.environ.update(_env)
+visuals._dead.clear()
+visuals._state.update(used=0, fails=0, poll_used=0, poll_fails=0)
 
 # re-hooks: one short clean question; the next chapter is told to answer it
 import types  # noqa: E402
@@ -96,6 +132,16 @@ lk = main_mod.main_look({"brand": "Coca-Cola", "topic": "x", "cast": {"main": {"
 check("thumbnail and video share the brand-coloured character",
       lk == main_mod.main_look({"brand": "Coca-Cola", "topic": "x", "cast": {"main": {"suit": "#2255aa"}}})
       and tuple(lk["suit"][:3]) == (200, 16, 46))
+check("fact box avoids a chart", long_video.fact_box_time(0.0, 80.0, [(10.0, 20.0)]) == 20.5)
+check("fact box never over the closing question", long_video.fact_box_time(0.0, 20.0, [(5.0, 14.0)]) is None)
+check("fact box repeating the narration is caught", long_video.same_fact(
+    "LEGO makes 1,140 bricks each second.", "LEGO now cranks out about 1,140 bricks every second."))
+A = "THE RISE: the one move that turned a small start into a giant"
+P = {"topic": "Lego's 1958 brick patent"}
+check("topic that copies the angle falls back to the researched story",
+      main_mod.clean_topic("the one move that turned a small start into a giant", A, P, "LEGO") == P["topic"])
+check("bare brand topic falls back too", main_mod.clean_topic("Lego", A, P, "LEGO") == P["topic"])
+check("a real topic only loses its label", main_mod.clean_topic("THE RISE: LEGO's patent war", A, P) == "LEGO's patent war")
 p1 = long_video.chapter_prompt(o, 1, ["Cereal", "Y Combinator", "The end"])
 check("chapter answers the question the last one left open", "So who said yes?" in p1 and "Answer it" in p1)
 check("teaser points at the real next chapter", "The NEXT chapter is 'The end'" in p1)

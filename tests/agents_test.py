@@ -274,6 +274,17 @@ cs = [{"narration": "a", "chart": {"type": "counter", "title": "Valuation", "poi
 check("repeated chart dropped, others kept", agents.drop_repeated_charts(cs) == 1 and cs[2]["chart"] is None
       and cs[1]["chart"] is not None)
 
+# 13b. researcher: a generic 'rise of X' replacement is never used; the next real candidate wins
+_sc, _rs = agents.scout_candidates, agents.research_story
+agents.scout_candidates = lambda *a, **k: [{"topic": "LEGO debt myth", "brand": "LEGO"},
+                                           {"topic": "Nintendo's Switch comeback", "brand": "Nintendo"}]
+agents.research_story = lambda topic, brand, kind, ask: (
+    {"real": False, "better": "Lego's Rise from Wooden Toys to Global Giant"} if brand == "LEGO" else
+    {"real": True, "facts": ["f"], "funny": [], "sources": [], "story": "s"})
+pk = agents.choose_story(None, [], "THE COMEBACK: x", "Short")
+check("generic history replacement skipped, next real story chosen", pk and pk["brand"] == "Nintendo")
+agents.scout_candidates, agents.research_story = _sc, _rs
+
 # 14. description sentences with a number nobody checked are dropped (a worked-out 'every 0.88 seconds')
 kn = agents._numbers("36 billion bricks a year, about 1,140 per second. Patent filed in 1958.")
 dd = agents.verified_text("A brick every 0.88 seconds? The 1958 patent made 36 billion bricks a year possible. #lego", kn)

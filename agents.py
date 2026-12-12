@@ -188,8 +188,8 @@ SCOUT_RULES = (
     "Company That Almost Died From Too Many Ideas', 'Why Blockbuster Laughed Netflix Out of the Room', 'The Typo "
     "That Named Google'.\n"
 )
-_GENERIC = re.compile(r"\b(rise of|history of|story of|evolution of|journey|from .{3,40} to |the numbers|"
-                      r"meteoric|explained|overview)\b", re.I)
+_GENERIC = re.compile(r"\b(rise of|'s rise|history of|story of|evolution of|journey|from .{3,40} to |the numbers|"
+                      r"meteoric|explained|overview|global expansion|global giant|toy empire|to global)\b", re.I)
 
 
 def scout_topic(ask, used, angle, kind="Short"):
@@ -534,11 +534,10 @@ def choose_story(ask, used, angle, kind="Short"):
     """Story scout + researcher: the best NEW candidate that Google Search confirms as real, with its
     verified fact sheet. Returns a pick dict (topic, brand, hook, facts, funny, sources) or None."""
     cands = scout_candidates(ask, used, angle, kind)
-    tried = 0
-    for c in cands:
-        if tried >= 4:
-            break
-        tried += 1
+    betters = []
+    # first the scout's own candidates (they fit the angle), then the researcher's suggested replacements -
+    # never a generic 'rise of / from X to Y' history: that makes a dated list, not a story
+    for c in cands[:4]:
         r = research_story(c["topic"], c["brand"], kind, ask)
         if r is None:                      # no research possible today: keep the scout's pick
             print("Agent 'researcher' unavailable:", GROUND_LOG[-1:] or "")
@@ -546,11 +545,16 @@ def choose_story(ask, used, angle, kind="Short"):
         if r["real"]:
             return dict(c, facts=r["facts"], funny=r["funny"], sources=r["sources"], story=r["story"],
                         source_text=r.get("source_text", ""), verified=True)
-        if r.get("better") and len(r["better"]) < 120 and not is_repeat(r["better"], c["brand"], used, brand_window=0):
-            r2 = research_story(r["better"], c["brand"], kind, ask)
-            if r2 and r2["real"]:
-                return dict(c, topic=r["better"], facts=r2["facts"], funny=r2["funny"], sources=r2["sources"],
-                            story=r2["story"], source_text=r2.get("source_text", ""), verified=True)
+        b = str(r.get("better") or "").strip()
+        if (b and len(b) < 120 and not _GENERIC.search(b) and not is_repeat(b, c["brand"], used, brand_window=0)):
+            betters.append((c, b))
+        elif b:
+            print(f"Agent 'researcher': suggested '{b[:70]}' skipped (a general history, not one story)")
+    for c, b in betters[:2]:
+        r2 = research_story(b, c["brand"], kind, ask)
+        if r2 and r2["real"]:
+            return dict(c, topic=b, facts=r2["facts"], funny=r2["funny"], sources=r2["sources"],
+                        story=r2["story"], source_text=r2.get("source_text", ""), verified=True)
     return None
 
 
@@ -959,7 +963,9 @@ COMEDY_RULES = (
     "- 'It was a bold strategy. It was also, technically, illegal.'\n"
     "- 'He called it a minor setback. The company did not survive the minor setback.'\n"
     "No puns, no slapstick, no 'imagine if', no jokes about real people's looks, no mean jokes about victims. "
-    "A joke must never change or add a fact or a number.\n"
+    "A joke must never change or add a fact or a number. A comparison must be TRUE and make sense (1,140 a "
+    "second is NOT 'more than the seconds in a lunch break'); if you are not sure, use irony instead of a "
+    "comparison. No vague filler like 'you'll feel it in your bones' or 'buckle up'.\n"
 )
 
 

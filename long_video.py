@@ -573,6 +573,22 @@ def fetch_thumb_images(o):
     return a, b
 
 
+FACT_SEC = 5.0
+
+
+def fact_box_time(ch_start, ch_end, busy, want=12.0):
+    """When the 'did you know' box appears: about 12 s into the chapter, never over a chart (the chart's numbers
+    and the box would compete) and never into the closing question. None when there is no free spot."""
+    t = ch_start + min(want, (ch_end - ch_start) * 0.4)
+    last = ch_end - 3.5 - FACT_SEC
+    while t <= last:
+        clash = [b for a, b in busy if a < t + FACT_SEC and t < b]
+        if not clash:
+            return round(t, 2)
+        t = max(clash) + 0.5
+    return None
+
+
 def same_fact(a, b):
     """'The formula sat in a vault for 86 years' ~ 'The vault stayed locked for 86 years?' -> True"""
     stop = {"the", "a", "an", "of", "in", "for", "and", "to", "was", "is", "its", "it", "that", "did", "you",
@@ -821,10 +837,13 @@ def main():
         fact = fact[:1].upper() + fact[1:]
         if fact and any(same_fact(fact, f) for f in shown_facts):
             fact = ""  # the same fact twice looks lazy: show it once
-        if fact:
+        said = [x for sc in scenes for x in re.split(r"(?<=[.!?])\s+", sc["narration"]) if x.strip()]
+        if fact and any(same_fact(fact, x) for x in said):
+            fact = ""  # 'did you know' must add something: never what the narrator says in this chapter
+        t0 = fact_box_time(ch_start, offset, chart_times) if fact else None
+        if fact and t0 is not None:
             shown_facts.append(fact)
-            t0 = ch_start + min(12.0, (offset - ch_start) * 0.4)
-            extras.append((t0, t0 + 5.0, "Fact", fact))
+            extras.append((t0, t0 + FACT_SEC, "Fact", fact))
             fx_events.append((t0, "ding"))
         cliff = norm_text(o["chapters"][ci].get("cliffhanger")).strip()
         if cliff and ci < len(chapters) - 1:

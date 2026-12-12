@@ -430,11 +430,37 @@ def counter_title_repeats(ch):
     return bool(nums) and same_num and _norm_words(title) <= (_norm_words(label) | _norm_words(shown))
 
 
+COUNTER_ROLL = 2.8   # seconds the counter rolls up (a 5 s roll of 600,000,000,000 digits loses the viewer)
+SCALES = ((1e12, "T"), (1e9, "B"), (1e6, "M"))
+
+
+def humanize(ch):
+    """A chart of raw big numbers (600000000000) is shown as 600B: readable at a glance, big on screen.
+    Only when the writer gave no unit; returns a new chart dict."""
+    vals = []
+    for p in ch.get("points") or []:
+        try:
+            vals.append(abs(float(p[1])))
+        except (TypeError, ValueError, IndexError):
+            return ch
+    suf = str(ch.get("suffix") or "").strip()
+    if not vals or suf or min(vals) < 1e6:
+        return ch
+    div, unit = next((d, u) for d, u in SCALES if max(vals) >= d or d == 1e6)  # '$4.8B, $0.9B', not '$4,800M'
+    if min(vals) / div < 0.01:
+        return ch  # the small values would read as 0
+    out = dict(ch)
+    out["points"] = [[p[0], round(float(p[1]) / div, 2)] for p in ch["points"]]
+    out["suffix"] = unit
+    return out
+
+
 def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
     x0, y0, x1, y1 = area
     label, v = ch["points"][0]
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    p = ease_out(t / (0.6 * dur))
+    roll = min(0.6 * dur, COUNTER_ROLL)  # the number lands fast, then the camera keeps it alive
+    p = ease_out(t / roll)
     for k in range(16):  # rotating rays
         a0 = t * 0.4 + k * math.pi / 8
         rr = max(x1 - x0, y1 - y0)
@@ -446,7 +472,7 @@ def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
     while d.textlength(fmt(v, ch["prefix"], ch["suffix"]), font=f) > (x1 - x0) * 0.9 and size > 20:
         size -= 4
         f = F(size)
-    pop = 1 + 0.08 * math.sin(min(1.0, max(0.0, (t - 0.6 * dur) / 0.3)) * math.pi)
+    pop = 1 + 0.08 * math.sin(min(1.0, max(0.0, (t - roll) / 0.3)) * math.pi)
     f = F(size * pop)
     text_c(d, (cx + 8, cy + 8), s, f, INK)
     text_c(d, (cx, cy), s, f, PALETTE[0] if trend(ch) == "down" else PALETTE[2], stroke=max(5, int(size / 14)))
@@ -459,8 +485,8 @@ def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
             ls -= 2
             lf = F(ls)
         text_c(d, (cx, cy + size * 0.85), label.upper(), lf, INK)
-    if t > 0.6 * dur:
-        events.setdefault("winner", 0.6 * dur)
+    if t > roll:
+        events.setdefault("winner", roll)
 
 
 DRAW = {"line": draw_line, "bar": draw_bar, "versus": draw_versus, "donut": draw_donut, "counter": draw_counter}
@@ -503,6 +529,7 @@ def apply_camera(img, zoom, cx, cy):
 def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
     """Renders the chart (and optionally the puppet reacting beside it). Returns sound-effect events
     as [(seconds, 'pop'|'ding')] relative to the start of the segment."""
+    chart = humanize(chart)
     vertical = h > w
     frames = max(2, int(round(sec * FPS)))
     has_char = puppet is not None

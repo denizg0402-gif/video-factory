@@ -526,7 +526,8 @@ def clean_topic(topic, angle, pick=None, brand=""):
     words = set(re.findall(r"[a-z]+", t.lower())) - {"a", "the", "and", "of", "to"}
     copied = bool(desc) and len(words & desc) >= max(3, 0.6 * len(words))
     fallback = str((pick or {}).get("topic") or "").strip()
-    if (copied or not t) and fallback:
+    bare = len(t.split()) <= 2 or (brand and t.lower().strip(" .") == str(brand).lower())  # 'Lego' says nothing
+    if (copied or not t or bare) and fallback:
         return fallback
     if copied and brand:
         return f"{brand}: {t}"
