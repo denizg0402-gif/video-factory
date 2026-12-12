@@ -236,6 +236,10 @@ if __name__ == "__main__":
     f, st, msg, out = run("chanfail")
     check("youtube=https://youtu.be/VID123" in out, "a failed channel check never blocks a normal day")
 
+    long_desc = ("Story — “quotes” and dashes. " * 400)
+    check(len(upload.clip_bytes(long_desc, 4900).encode("utf-8")) <= 4900, "description cut by bytes, not characters")
+    check(upload.clean_title("  <b>Why</b>  Crocs   ") == "bWhy/b Crocs" and upload.clean_title("", "x") == "x",
+          "titles cleaned (no < >, single spaces)")
     import datetime as _dt
     u = _dt.timezone.utc
     check(upload.publish_time(_dt.datetime(2026, 12, 17, 2, 10, tzinfo=u)) == "2026-12-17T17:00:00Z",

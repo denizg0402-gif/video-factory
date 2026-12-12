@@ -122,10 +122,30 @@ def clean_tags(tags):
     return res
 
 
+def clip_bytes(text, limit):
+    """YouTube counts description limits in bytes (5000): an em dash or a curly quote is 3 bytes, so a cut by
+    characters can still be rejected. Cuts on a line or word boundary."""
+    text = str(text or "")
+    raw = text.encode("utf-8")
+    if len(raw) <= limit:
+        return text
+    cut = raw[:limit].decode("utf-8", errors="ignore")
+    for sep in ("\n", " "):
+        k = cut.rfind(sep)
+        if k > limit * 0.8:
+            return cut[:k].rstrip()
+    return cut
+
+
+def clean_title(text, fallback="Boardroom Tales"):
+    t = " ".join(str(text or "").replace("<", "").replace(">", "").split())
+    return (t or fallback)[:100]
+
+
 def build_body(meta, privacy, st=None):
     st = st or {}
     kind = meta.get("kind", "long")
-    title = " ".join(str(meta.get("title", "Boardroom Tales")).replace("<", "").replace(">", "").split())[:100]
+    title = clean_title(meta.get("title"))
     desc = str(meta.get("description", "")).replace("<", "").replace(">", "")
     # cross-promotion: every Short points to the newest full story, every long video to the playlist
     if kind == "short" and st.get("last_long"):
@@ -140,7 +160,7 @@ def build_body(meta, privacy, st=None):
     tags = clean_tags((meta.get("tags") or []) + ["business stories", "brand history", "animated story",
                                                   "Boardroom Tales"])
     return {
-        "snippet": {"title": title, "description": desc[:4900], "tags": tags, "categoryId": "27",  # Education
+        "snippet": {"title": title, "description": clip_bytes(desc, 4900), "tags": tags, "categoryId": "27",  # Education
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": True,   # honest label: AI voice and AI-made visuals
@@ -278,7 +298,9 @@ def schedule_public(tok, vid, body, when):
 
 def set_localizations(tok, vid, loc):
     """Translated title/description for viewers in other languages (the video itself stays English)."""
-    loc = {k: v for k, v in (loc or {}).items() if isinstance(v, dict) and v.get("title")}
+    loc = {k: {"title": clean_title(v["title"], ""),
+               "description": clip_bytes(str(v.get("description") or "").replace("<", "").replace(">", ""), 4900)}
+           for k, v in (loc or {}).items() if isinstance(v, dict) and clean_title(v.get("title"), "")}
     if not loc:
         return 0
     r = _call("PUT", f"{API}/videos", params={"part": "localizations"}, headers={"Authorization": f"Bearer {tok}"},

@@ -100,7 +100,19 @@ def youtube():
         "client_id": cid, "client_secret": secret, "refresh_token": refresh, "grant_type": "refresh_token"})
     if not r.ok:
         return "bağlantı kopmuş"
-    tok = r.json()["access_token"]
+    data = r.json()
+    tok = data["access_token"]
+    # Google apps left in 'Testing' get refresh tokens that die after 7 days; Google then reports the time left
+    left = data.get("refresh_token_expires_in")
+    if left is not None:
+        days = int(left) / 86400
+        print(f"YouTube token expires in {days:.1f} days (app in Testing mode)")
+        if days < 3:
+            return (f"YouTube bağlantısı {days:.0f} gün içinde kopacak (Google uygulaması 'Testing' modunda). "
+                    "console.cloud.google.com > APIs & Services > OAuth consent screen > 'Publish app', sonra "
+                    "GitHub > Actions > 'YouTube connect' ile yeniden bağlan")
+    else:
+        print("YouTube token: no expiry reported (app published)")
     c = requests.get(f"{upload.API}/channels", params={"part": "snippet", "mine": "true"},
                      headers={"Authorization": f"Bearer {tok}"}, timeout=T)
     return True if c.ok else f"kanal okunamadı ({c.status_code})"
@@ -130,6 +142,8 @@ def last_video():
 def main():
     import datetime
     weekly = datetime.datetime.now(datetime.timezone.utc).weekday() == 0 or env("GITHUB_EVENT_NAME") != "schedule"
+    test("YouTube bağlantısı", youtube, "GitHub > Actions > 'YouTube connect' > Run workflow, gelen kodu "
+                                        "google.com/device adresine gir.")
     test("Günlük video üretimi", last_video,
          "GitHub > Actions sayfasını aç. Kırmızı çalıştırmalar varsa 'Long Video' ya da 'Shorts' > Run workflow "
          "ile elle başlat. Aynı hata sürerse Actions'ın aylık dakikası bitmiş olabilir (Settings > Billing).")
@@ -148,8 +162,6 @@ def main():
          "dash.cloudflare.com > My Profile > API Tokens > 'Workers AI' şablonuyla yeni token, "
          "CLOUDFLARE_API_TOKEN'ı güncelle.")
     test("Pexels (yedek görseller)", pexels, "pexels.com/api > yeni anahtar, PEXELS_API_KEY'i güncelle.")
-    test("YouTube bağlantısı", youtube, "GitHub > Actions > 'YouTube connect' > Run workflow, gelen kodu "
-                                        "google.com/device adresine gir.")
     print("OK:", ", ".join(ok))
     if problems:
         notify_problems()
