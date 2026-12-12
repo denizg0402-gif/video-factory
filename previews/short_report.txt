@@ -1,89 +1,100 @@
 Story angle: THE COMEBACK: a company that almost died and came back
-Agent 'story scout': LEGO - The Brick Miracle: How LEGO Survived a $1.4 Billion Debt Crisis (37); LEGO - How LEGO’s ‘Star Wars’ License Saved the Company (36); Nintendo - The Comeback Console: Nintendo's Switch Saved the Company (35); Patagonia - The Unexpected Turnaround of Patagonia’s ‘Don't Buy This Jacket’ Campaign (33)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Brick Miracle: How LEGO Survived a $1.4 Billion Debt Crisis (0 facts from Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe)
-Agent 'researcher' (Wikipedia): SUPPORTED - Lego's Rise from Wooden Toys to Global Giant (10 facts from Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe)
-Script by call_groq: The LEGO Comeback: From 1932 Workshop to 600 Billion Bricks
-Agent 'retention editor': improved 1 of 7 scenes
-Agent 'fact checker': corrected 1 scenes
-Agent 'source checker': corrected 1 scenes against the research text
+Agent 'story scout': Samsung - Samsung’s Galaxy Note 7 Disaster and the Epic Recovery with the S Series (36); Crocs - Crocs’ 2008 Collapse and the Unexpected Resurgence via Meme Culture (34); Harley‑Davidson - Harley‑Davidson’s Darkest Hour: How a 1970s Near‑Death Led to the Modern Biker Icon (33); GoPro - GoPro’s 2016 Crash and the Pivot That Brought It Back (32)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - Samsung’s Galaxy Note 7 Disaster and the Epic Recovery with the S Series (0 facts from Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - Crocs’ 2008 Collapse and the Unexpected Resurgence via Meme Culture (0 facts from Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - Harley‑Davidson’s Darkest Hour: How a 1970s Near‑Death Led to the Modern Biker Icon (0 facts from Wikipedia: Harley-Davidson, Wikipedia: Harley and the Davidsons, Wikipedia: Harley Davidson and the Marlboro Man, Wikipedia: Harley-Davidson Sportster)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - GoPro’s 2016 Crash and the Pivot That Brought It Back (0 facts from Wikipedia: GoPro, Wikipedia: GoPro Karma, Wikipedia: Nick Woodman)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - Samsung Note 7 Recall and Subsequent S Series Success (0 facts from Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series)
+Agent 'researcher' (Wikipedia): SUPPORTED - Crocs 2008 Crash and 2020-2022 Sales Surge (10 facts from Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2)
+Script by call_groq: Crocs' 30% Crash to 2022 Surge
+Agent 'retention editor': improved 0 of 7 scenes
+Agent 'fact checker': corrected 0 scenes
+Agent 'source checker': corrected 0 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
-Agent 'story editor': the script read like a timeline - rewrote 0 scenes as a story (still list-like)
-Agent 'comedy writer': added jokes to 2 scenes
-Agent 'producer': a rewrite added an unverified number, ignored
+Agent 'comedy writer': added jokes to 0 scenes
 Agent 'producer': 1 rewrites ignored (too long/short or unchanged)
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: scene 0 (hook) and scene 3 (humor)
-Agent 'editor': shortened 134 -> 127 words
-Agent 'hook doctor': new opening (6 -> 8): Lego’s name means “play well,” yet it began as a wooden toy shop in 1932.
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: Scene 0
+Agent 'hook doctor': new opening (6 -> 9): Crocs’ stock plunged 30% to $0.79 after the 2008 earnings cut announcement.
 Agent 'fact checker': corrected 1 scenes
+Agent 'headline writer': 0 newspaper front pages
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': 1 misleading titles removed, screen texts flagged ['600 BILLION BRICKS'] | Title 0 and the on‑screen text incorrectly use "brick" instead of "part"; the fact sheet states 600 billion *parts*, not bricks. All other titles accu
-Agent 'translator': titles in 4 languages (es, pt, fr, de)
+Agent 'standards editor': titles and description are truthful
+Agent 'translator': titles in 1 languages (es)
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
 Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
 HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
 HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (41.9s)
-SECONDS: 283
+Pollinations failed: 503 application/json; charset=utf-8 {"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"T
+Pollinations failed: 402 application/json; charset=utf-8 {"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (36.8s)
+SECONDS: 411
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-LEGO: 5 MILLION Pieces Lost at Sea—What Happens Next?
+Crocs 30% Stock Crash: $0.79 to $15.50—How They Recovered
 
 DESCRIPTION:
-A quick look at how Lego survived near‑death and became the world’s biggest toy maker. From wooden toys to space‑age minifigures.
+Crocs saw a 30% stock plunge in 2008, hitting just $0.79. A bold pivot and free shoes for healthcare sparked a two‑digit sales rise through 2022.
 
 #Shorts #business #brandstory
 
 TAGS:
-LEGO, LEGO history, LEGO story, LEGO documentary, Business Story, Brand Rise, Toy Industry, comeback story, business turnaround, business stories, animated business story, Boardroom Tales
+Crocs, Crocs history, Crocs story, Crocs documentary, Crocs Crash Sales Surge, business comeback, brand revival, stock crash, sales surge, comeback story, business turnaround, business stories, animated business story, Boardroom Tales
 
 OTHER TITLE OPTIONS:
-- LEGO: How 1932 Began a Toy Empire
-- LEGO 1978: First Minifigures—Did They Change Everything?
-- LEGO 1947 Plastic Revolution—Why It Matters
-- LEGO 600 BILLION Parts—The Untold Mystery
+- $0.79 to $15.50: Crocs’ 30% Crash & Comeback Explained
+- Crocs’ $2.3B Heydude Deal—Why It Was a Game Changer
+- How Crocs Turned 600 Jobs Lost Into 100,000 Free Pairs
+- Crocs 30% Drop: The Untold Story of a $0.79 Crash
 
 STORY ANGLE: THE COMEBACK: a company that almost died and came back
-FACT CHECKER AGENT CORRECTED: Corrects the timeline: the workshop started in 1932, the name was adopted in 1934.; (source) The source states the patent application was filed on that date by the Lego Group, not that 'he' patented it, and it does not mention sales lagging.
+FACT CHECKER AGENT CORRECTED: nothing
 PRODUCER SCORES: {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
 AI IMAGES USED: 0 | SCENES: {'drawn background': 5, 'chart': 1, 'loop': 1}
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- In 1932 Ole Kirk Christiansen began making wooden toys in Billund, Denmark.
-- In 1934 his company was named "Lego" meaning "play well" in Danish.
-- In 1947 Lego expanded to begin producing plastic toys.
-- In 1949 the business began producing an early version of interlocking bricks called "Automatic Binding Bricks".
-- In 1958 the modern brick design was developed and a patent application was filed on 28 January 1958 in Denmark.
-- In 1978 Lego produced the first minifigures.
-- As of July 2015, 600 billion Lego parts had been produced.
-- In 1997 more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England.
+- claims a human should still verify
+- April 14, 2008 stock dropped 30% after‑hours
+- stock fell to $0.79 in 2008
+- price rebounded to $15.50 by November 2010
+- 600 Quebec City factory employees laid off
+- June 2020 HQ moved to Broomfield
+- 100,000 free pairs sent to hospitals in 2020
+- two‑digit sales rise annually from 2020 to 2022
+- best‑selling item on Amazon by 2022
+- February 2022 acquisition of Heydude for $2.3 billion
 
 STUDIO REPORT:
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 2 düzeltme
-Kalite: 6 iş, 4 düzeltme
+İçerik: 6 iş, 1 düzeltme
+Kalite: 6 iş, 1 düzeltme
 Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
 Yayın: 2 iş
-Konu: Lego | yapımcı puanı 7.0/10 | süre 42 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.77 değişim/10 sn | 4 dilde başlık
+Konu: Crocs 2008 Crash and 2020-2022 Sales Surge | yapımcı puanı 7.0/10 | süre 37 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 2.99 değişim/10 sn | 1 dilde başlık
+Uyarılar: 0:09'dan itibaren 10 sn hiçbir şey değişmiyor
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 2 düzeltme
-Kalite: 6 iş, 4 düzeltme
+İçerik: 6 iş, 1 düzeltme
+Kalite: 6 iş, 1 düzeltme
 Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
 Yayın: 2 iş
-Konu: Lego | yapımcı puanı 7.0/10 | süre 42 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.77 değişim/10 sn | 4 dilde başlık-----
+Konu: Crocs 2008 Crash and 2020-2022 Sales Surge | yapımcı puanı 7.0/10 | süre 37 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 2.99 değişim/10 sn | 1 dilde başlık
+Uyarılar: 0:09'dan itibaren 10 sn hiçbir şey değişmiyor-----
 {
  "kind": "short",
- "title": "LEGO: 5 MILLION Pieces Lost at Sea—What Happens Next?",
- "description": "A quick look at how Lego survived near‑death and became the world’s biggest toy maker. From wooden toys to space‑age minifigures.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
+ "title": "Crocs 30% Stock Crash: $0.79 to $15.50—How They Recovered",
+ "description": "Crocs saw a 30% stock plunge in 2008, hitting just $0.79. A bold pivot and free shoes for healthcare sparked a two‑digit sales rise through 2022.\n\nSources checked: Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
  "tags": [
-  "LEGO",
-  "LEGO history",
-  "LEGO story",
-  "LEGO documentary",
-  "Business Story",
-  "Brand Rise",
-  "Toy Industry",
+  "Crocs",
+  "Crocs history",
+  "Crocs story",
+  "Crocs documentary",
+  "Crocs Crash Sales Surge",
+  "business comeback",
+  "brand revival",
+  "stock crash",
+  "sales surge",
   "comeback story",
   "business turnaround",
   "business stories",
@@ -93,26 +104,14 @@ Konu: Lego | yapımcı puanı 7.0/10 | süre 42 sn | başlık/açıklama 10/10 |
  "thumbnail": null,
  "localizations": {
   "es": {
-   "title": "LEGO: 5 MILLONES DE Piezas Perdidas en el Mar—¿Qué Sucede?",
-   "description": "Un vistazo rápido a cómo LEGO sobrevivió al borde de la muerte y se convirtió en el mayor fabricante de juguetes del mundo. De juguetes de madera a miniaturas de la era espacial.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
-  },
-  "pt": {
-   "title": "LEGO: 5 MILHÕES DE Peças Perdidas no Mar—O que Acontece?",
-   "description": "Um olhar rápido sobre como a LEGO sobreviveu à quase morte e se tornou o maior fabricante de brinquedos do mundo. De brinquedos de madeira a miniaturas da era espacial.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
-  },
-  "fr": {
-   "title": "LEGO : 5 MILLIONS DE Pièces Perdues en Mer—Que Se Passe-t-Il?",
-   "description": "Un aperçu rapide de comment LEGO a survécu à la mort imminente et est devenu le plus grand fabricant de jouets du monde. Des jouets en bois aux miniatures de l’ère spatiale.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
-  },
-  "de": {
-   "title": "LEGO: 5 MILLIONEN Stücke im Meer Verloren—Was Dann?",
-   "description": "Ein schneller Blick darauf, wie LEGO dem Tod entging und zum größten Spielzeughersteller der Welt wurde. Vom Holzspielzeug zur Weltraum-Miniatur.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Caída del 30% de Crocs: de $0.79 a $15.50—¿Cómo se recuperaron?",
+   "description": "En 2008 Crocs sufrió una caída del 30% en sus acciones, alcanzando solo $0.79. Un giro audaz y la entrega de zapatos gratuitos a la sanidad impulsaron un aumento de ventas de dos dígitos hasta 2022.\n\nSources checked: Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   }
  },
  "alt_titles": [
-  "LEGO: How 1932 Began a Toy Empire",
-  "LEGO 1978: First Minifigures—Did They Change Everything?",
-  "LEGO 1947 Plastic Revolution—Why It Matters"
+  "$0.79 to $15.50: Crocs’ 30% Crash & Comeback Explained",
+  "Crocs’ $2.3B Heydude Deal—Why It Was a Game Changer",
+  "How Crocs Turned 600 Jobs Lost Into 100,000 Free Pairs"
  ],
  "video": "short.mp4",
  "hold": [],
@@ -122,12 +121,14 @@ Konu: Lego | yapımcı puanı 7.0/10 | süre 42 sn | başlık/açıklama 10/10 |
   "thumbnail_score": null,
   "picture_score": 10,
   "pacing": {
-   "changes": 20,
-   "per_10s": 4.77,
-   "longest_still": 7.0,
-   "longest_at": 16.6
+   "changes": 11,
+   "per_10s": 2.99,
+   "longest_still": 10.5,
+   "longest_at": 9.6
   },
-  "seconds": 41.9,
-  "warnings": []
+  "seconds": 36.8,
+  "warnings": [
+   "0:09'dan itibaren 10 sn hiçbir şey değişmiyor"
+  ]
  }
 }
