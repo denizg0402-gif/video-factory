@@ -1,141 +1,145 @@
-Story angle: THE RISE: the one move that turned a small start into a giant
-Agent 'story scout': LEGO - The $1,000,000 ‘Space‑Age’ Marketing Stunt That Put a Toy Company on the Map (38); Coca‑Cola - The Accidental Logo That Saved a Beverage Empire (38); Uber - How a $7,000 ‘Hackathon’ Turned a Ride‑Sharing App into a Global Disruptor (36); Domino's Pizza - The $1,000,000 Bet That Turned a Small Pizza Shop into a Global Delivery Giant (35)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $1,000,000 ‘Space‑Age’ Marketing Stunt That Put a Toy Company on the Map (0 facts from Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe)
-Agent 'researcher' (Wikipedia): SUPPORTED - Lego's 1958 Patent and Global Expansion (13 facts from Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe)
-Topic: the one move that turned a small start into a giant | LEGO's 600 BILLION PARTS: How One Patent Changed the World | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
-Agent 'comedy writer': added jokes to 5 scenes
-Agent 'retention editor': improved 7 of 16 scenes
-Agent 'retention editor': improved 16 of 16 scenes
-Agent 'fact checker': corrected 0 scenes
-Agent 'source checker': corrected 0 scenes against the research text
+Story angle: THE COMEBACK: a company that almost died and came back
+Agent 'story scout': Samsung - The 2011 Samsung Galaxy Note 7 Explosion Crisis and the Turnaround (38); Nintendo - The 1993 Nintendo Game Boy Crash and the Game Boy Color Comeback (36); LEGO - The 2008 LEGO Bankruptcy and the Brick Revival (35); Chrysler - The 2004 Chrysler Bankruptcy and the Fiat Rescue (32)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 2011 Samsung Galaxy Note 7 Explosion Crisis and the Turnaround (15 facts from Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 1993 Nintendo Game Boy Crash and the Game Boy Color Comeback (0 facts from Wikipedia: Nintendo video game consoles, Wikipedia: Nintendo 64, Wikipedia: Nintendo, Wikipedia: Nintendo Switch)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 2008 LEGO Bankruptcy and the Brick Revival (0 facts from Wikipedia: Lego, Wikipedia: The Lego Group)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 2004 Chrysler Bankruptcy and the Fiat Rescue (0 facts from Wikipedia: Chrysler, Wikipedia: History of Chrysler, Wikipedia: Chrysler Hemi engine, Wikipedia: Chrysler Building)
+Agent 'researcher' (Wikipedia): SUPPORTED - Samsung Galaxy Note 7 Battery Crisis 2016 (14 facts from Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics)
+Topic: Samsung Galaxy Note 7 Battery Crisis 2016 | Samsung's $0.2% Failure: How 35 Reports Sparked a Global Recall | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+Agent 'comedy writer': added jokes to 6 scenes
+Agent 'retention editor': improved 15 of 16 scenes
+Agent 'retention editor': improved 15 of 16 scenes
+Agent 'fact checker': corrected 1 scenes
 Agent 'source checker': corrected 1 scenes against the research text
 Agent 'source checker': corrected 0 scenes against the research text
+Agent 'source checker': corrected 4 scenes against the research text
 Agent 'source checker': corrected 0 scenes against the research text
-Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 3 scenes | weakest: scenes 0, 4, 5
-Agent 'hook doctor': rejected an opening - The fact sheet confirms that LEGO's annual production averages about 36 billion bricks and that the modern brick patent 
-Agent 'hook doctor': new opening (6 -> 8): The patent ink dries as the filing clerk slams the seal—LEGO’s destiny ignites in 1958.
+Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 3 scenes | weakest: scenes 0, 2, 6
+Agent 'hook doctor': new opening (6 -> 8): On 14 October 2016 the FAA barred the Note 7 from every airline cabin, even powered off.
 Agent 'fact checker': corrected 0 scenes
 Agent 'headline writer': 0 newspaper front pages
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': 3 misleading titles removed, screen texts flagged ['UNSTOPPABLE', 'BRICK FURY'] | Titles 2–4 claim things (secret to success, size doesn’t matter, mystery of the date) that are not supported by the fact sheet. The on‑screen texts “U
+Agent 'standards editor': 4 misleading titles removed, screen texts flagged [] | The titles 0, 1, 2, and 4 make specific causal or strategic claims that are not supported by the fact sheet. The on‑screen text is accurate, but the d
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
+HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
+HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (10:41)
-SECONDS: 1631
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (11:09)
+SECONDS: 2601
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-LEGO’s 36 Billion Bricks Per Year – The Scale
+The Note 7 Disaster: Samsung’s Tiny Flaw, Massive Fallout
 
 OTHER TITLE OPTIONS (pick one if you like it more):
-- How Did LEGO Reach 1,140 Bricks Every Second?
+
 
 DESCRIPTION:
-Ever wondered how LEGO can churn out a brick every 0.88 seconds? In this video we break down the 1958 patent, the 36 billion‑piece annual output, and the global factory network that makes it possible. Stay till the end for the surprising reason a tiny Danish airstrip changed the whole game.
+The FAA banned the Samsung Note 7 from every airline cabin after safety concerns, following reports of battery overheating. Discover how a sub‑0.2 percent defect rate sparked a worldwide recall, airline bans, and a brand crisis. We’ll break down the numbers, the ban, and Samsung’s bold pivot to new colors.
 
 CHAPTERS:
-00:00 The Day the World Got 1,140 Bricks Per Second
-00:52 From Wooden Toys to Plastic Bricks
-02:20 The 1958 Patent – A Game‑Changing Blueprint
-03:51 Material Upgrade – From Cellulose to ABS
-05:07 Building a Global Factory Network
-06:27 The Airport That Took LEGO Worldwide
-07:47 North America – A Partnership That Opened a Continent
-09:08 The Payoff – 600 Billion Parts and Counting
+00:00 The Phone That Turned the Sky Into a Fireworks Show
+01:08 The First Sparks: Early Failure Reports
+02:27 The Recall Begins: From Exchange to Recall
+03:59 Numbers That Shocked the World
+05:18 The Flight Ban and Global Blackout
+06:45 The End of Production and a Colorful Distraction
+08:00 Rebuilding Trust: Lessons and New Strategies
+09:39 Did Samsung Really Come Back?
 
 #business #brandstory #businesshistory
 
 TAGS:
-LEGO, LEGO history, LEGO story, LEGO documentary, one move turned small, bricks, 1958 patent, 36 billion, ABS plastic, global factories, Billund airport, North America, success story, startup story, business stories
+Samsung, Samsung history, Samsung story, Samsung documentary, Samsung Galaxy Note Battery, Note7, Recall, FAA ban, Battery fire, Airline safety, CPSC, Galaxy S7 Edge, comeback story, business turnaround, business stories
 
 PINNED COMMENT (post it right after upload):
-What LEGO fact surprised you the most?
+Did you ever think a single phone could ground an entire airline fleet? Share your thoughts!
 
 THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
 
-STORY ANGLE: THE RISE: the one move that turned a small start into a giant
-SCENE VISUALS: {'ai background': 29, 'chart': 2, 'same place': 1}
+STORY ANGLE: THE COMEBACK: a company that almost died and came back
+SCENE VISUALS: {'ai background': 16, 'chart': 3, 'reused background': 13}
 
 PRODUCER SCORES (opening): {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
 
 FACT CHECKER AGENT CORRECTED:
-- (source) The original claim that LEGO ships from six continents is inaccurate; the moulding plants are located on three continents (Europe, North America, and Asia). The narration was softened to reflect the correct number of continents.
+- Removed invented detail about a “faint swelling” that isn’t in the verified facts.
+- (source) The source states that Qantas, Virgin Australia and Singapore Airlines banned the Note 7 with effect from midnight on 15 October, and Mexico’s major airlines also banned it, but does not specify a one‑day lag. The original scene’s timeline (“within hours” and “the next day”) is not supported. The narration should be softened to reflect the bans occurring around the same time without asserting a precise sequence.
+- (source) The original scene added the unsupported detail “from an empty showroom.” The source only states the halt was announced on 11 Oct 2016.
+- (source) The source mentions the delay for extra tests but does not specify that engineers added new thermal‑runaway checks. The narration was softened to reflect only the confirmed delay and added testing.
+- (source) The source does not provide specific data about quarterly reports or a rebound. The claim was softened to “indicated a modest rebound” without asserting definite figures.
+- (source) The source does not confirm that S7/S7 Edge sales offset the Note 7 loss or provide exact timing. The narration was adjusted to reflect a partial offset and a general improvement.
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- 1949 Automatic Binding Bricks
-- 28 January 1958 patent filing
-- 600 billion parts produced as of July 2015
-- 36 billion bricks per year (~1140 per second)
-- ABS replaced cellulose acetate in 1963
-- Moulding in Denmark, Hungary, Mexico, China, Vietnam, USA
-- Decoration and packaging in Denmark, Hungary, Mexico, Czech Republic
-- Billund Airport built in 1961
-- North America managed by Samsonite 1961‑1972 (US) and until 1986 (Canada)
-- U.S. National Toy Hall of Fame 1998
-- 1,140 bricks per second
-- 36 billion annual production
-- 600 billion parts by July 2015
-- Factories in Denmark, Hungary, Mexico, China, Vietnam, United States
-- 1947 plastic toys expansion
-- 1951 plastic toys 50% of output
-- 1958 patent filed 28 January
-- modern brick design protected
-- basic brick unchanged since patent
-- 600 billion parts produced by July 2015
-- ABS allowed lower cost, higher durability production
-- Annual production averages 36 billion bricks, about 1,140 per second
+- On 1 September 2016 Samsung said it had received 35 reports of battery failure, accounting for less than 0.2 percent of the total volume sold.
+- The initial battery‑failure reports represented less than two‑tenths of one percent of all Note 7 units sold.
+- The U.S. Consumer Product Safety Commission issued an official recall notice on 15 September 2016.
+- The CPSC said Samsung received at least 92 reports of Note 7 batteries overheating in the United States.
+- Among those 92 reports, 26 involved burns to users and 55 involved property damage.
+- On 11 October 2016 Samsung announced it would permanently end production of the Note 7.
+- On 14 October 2016 the U.S. Federal Aviation Administration and the Department of Transportation banned the Note 7 from being taken aboard any airline flight, even if powered off.
+- Qantas, Virgin Australia and Singapore Airlines banned the carriage of Note 7s with effect from midnight on 15 October 2016.
+- Mexico’s largest airlines Aeromexico, Interjet, Volaris and VivaAerobus also banned the handset on 15 October 2016.
+- 14 October 2016 FAA ban
+- 35 reports, <0.2% of sales
+- Qantas, Virgin Australia, Singapore Airlines bans
+- Mexico airlines ban on 15 October 2016
+- 31 August 2016 delayed shipments
+- 1 September 2016 35 reports <0.2% of sales
+- 35 incidents
+- 2 September 2016 sales suspension and exchange program
 -----
 GENEL MÜDÜR: ONAYLANDI
 İçerik: 6 iş, 2 düzeltme
-Kalite: 6 iş, 3 düzeltme
+Kalite: 6 iş, 4 düzeltme
 Yapım: 1 iş
 Yayın: 2 iş
-Konu: the one move that turned a small start into a giant | yapımcı puanı 7.0/10 | süre 10:41 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.73 değişim/10 sn | 4 dilde başlık
-Uyarılar: 6:07'dan itibaren 18 sn hiçbir şey değişmiyor-----
+Konu: Samsung Galaxy Note 7 Battery Crisis 2016 | yapımcı puanı 7.0/10 | süre 11:09 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.48 değişim/10 sn | 4 dilde başlık
+Uyarılar: 0:15'dan itibaren 17 sn hiçbir şey değişmiyor-----
 {
  "kind": "long",
- "title": "LEGO’s 36 Billion Bricks Per Year – The Scale",
- "description": "Ever wondered how LEGO can churn out a brick every 0.88 seconds? In this video we break down the 1958 patent, the 36 billion‑piece annual output, and the global factory network that makes it possible. Stay till the end for the surprising reason a tiny Danish airstrip changed the whole game.\n\n00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
+ "title": "The Note 7 Disaster: Samsung’s Tiny Flaw, Massive Fallout",
+ "description": "The FAA banned the Samsung Note 7 from every airline cabin after safety concerns, following reports of battery overheating. Discover how a sub‑0.2 percent defect rate sparked a worldwide recall, airline bans, and a brand crisis. We’ll break down the numbers, the ban, and Samsung’s bold pivot to new colors.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
  "tags": [
-  "LEGO",
-  "LEGO history",
-  "LEGO story",
-  "LEGO documentary",
-  "one move turned small",
-  "bricks",
-  "1958 patent",
-  "36 billion",
-  "ABS plastic",
-  "global factories",
-  "Billund airport",
-  "North America",
-  "success story",
-  "startup story",
+  "Samsung",
+  "Samsung history",
+  "Samsung story",
+  "Samsung documentary",
+  "Samsung Galaxy Note Battery",
+  "Note7",
+  "Recall",
+  "FAA ban",
+  "Battery fire",
+  "Airline safety",
+  "CPSC",
+  "Galaxy S7 Edge",
+  "comeback story",
+  "business turnaround",
   "business stories"
  ],
  "thumbnail": "thumbnail_a.jpg",
  "localizations": {
   "es": {
-   "title": "LEGO: 36 mil millones de ladrillos al año – La escala",
-   "description": "¿Alguna vez te has preguntado cómo LEGO produce un ladrillo cada 0.88 segundos? En este video analizamos la patente de 1958, la producción anual de 36 mil millones de piezas y la red global de fábricas que lo hace posible. Quédate hasta el final para descubrir la sorprendente razón por la que una pequeña pista aérea danesa cambió todo.\n\n00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "El desastre del Note 7: el pequeño fallo de Samsung y su gran impacto",
+   "description": "La FAA prohibió el Note 7 en todas las cabinas de aerolíneas tras preocupaciones de seguridad por sobrecalentamiento de baterías. Descubre cómo una tasa de defecto inferior al 0,2 % provocó un retiro global, prohibiciones de aerolíneas y la crisis de la marca. Analizaremos números, la prohibición y el audaz cambio de Samsung a nuevos colores.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "pt": {
-   "title": "LEGO: 36 bilhões de peças por ano – Escala enorme",
-   "description": "00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "O desastre do Note 7: o pequeno defeito da Samsung e seu grande impacto",
+   "description": "A FAA proibiu o Note 7 em todas as cabines de aeronaves após preocupações de segurança por superaquecimento de baterias. Descubra como uma taxa de defeito inferior a 0,2 % provocou um recall mundial, proibições de companhias aéreas e a crise da marca. Analisaremos números, a proibição e a ousada mudança da Samsung para novas cores.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "fr": {
-   "title": "LEGO : 36 milliards de briques par an – L'échelle",
-   "description": "00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Le désastre du Note 7 : le petit défaut de Samsung et son énorme impact",
+   "description": "La FAA a interdit le Note 7 dans toutes les cabines d’avion après des inquiétudes de sécurité liées à la surchauffe des batteries. Découvrez comment un taux de défaut inférieur à 0,2 % a déclenché un rappel mondial, des interdictions de compagnies aériennes et une crise de marque. Nous décomposons les chiffres, l’interdiction et le pivot audacieux de Samsung vers de nouvelles couleurs.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "de": {
-   "title": "LEGO: 36 Milliarden Steine pro Jahr – Die Skala",
-   "description": "00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Der Note 7‑Katastrophe: Samsungs winziger Fehler und seine riesigen Folgen",
+   "description": "Die FAA untersagte den Note 7 in allen Flugzeugkabinen nach Sicherheitsbedenken wegen Batterieüberhitzung. Erfahren Sie, wie ein Defektratenwert unter 0,2 % einen weltweiten Rückruf, Fluggesellschaftsverbote und eine Markenkrise auslöste. Wir analysieren Zahlen, das Verbot und Samsungs mutigen Wechsel zu neuen Farben.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   }
  },
- "alt_titles": [
-  "How Did LEGO Reach 1,140 Bricks Every Second?"
- ],
+ "alt_titles": [],
  "video": "long.mp4",
  "hold": [],
  "studio": {
@@ -144,14 +148,14 @@ Uyarılar: 6:07'dan itibaren 18 sn hiçbir şey değişmiyor-----
   "thumbnail_score": 10,
   "picture_score": 10,
   "pacing": {
-   "changes": 175,
-   "per_10s": 2.73,
-   "longest_still": 17.9,
-   "longest_at": 367.8
+   "changes": 166,
+   "per_10s": 2.48,
+   "longest_still": 16.9,
+   "longest_at": 15.5
   },
-  "seconds": 641.3,
+  "seconds": 669.8,
   "warnings": [
-   "6:07'dan itibaren 18 sn hiçbir şey değişmiyor"
+   "0:15'dan itibaren 17 sn hiçbir şey değişmiyor"
   ]
  }
 }
