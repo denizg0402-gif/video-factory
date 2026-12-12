@@ -117,6 +117,11 @@ rescue_log.json dosyasına yazılır. Uzun videoların açıklamasında bir önc
 Yüklemeden önce otomasyon YouTube'a sorar: "kanala bugün video yüklendi mi?" Yüklendiyse ikinci video
 yüklenmez (bir çalıştırma yarıda kesilip kaydını yazamasa bile). Kayıt her durumda kaydedilir.
 
+## Shorts formülü (rakip analizi, docs/RAKIP_RAPORU.md)
+Shorts ~55 saniye ve en çok izlenen çizgi-hikaye Shorts'larının kalıbıyla yazılır: şaşırtıcı bir gerçekle
+açılış, kısa kurulum, alay eden/şüphe eden insanlarla tırmanış, "Peki neden?" anı, "You see," + gündelik bir
+benzetme, ironik son. Başlıklar "Why ... / The ... That ..." tarzında, cevabı vermez. Her kesmede hafif bir ses.
+
 ## Yorum masası (comments.py)
 Her gün son 10 videonun yorumlarını okur (sadece okur: cevap yazmaz, silmez). Spam'i atlar. İzleyicilerin
 istediği markalar ("Nokia'yı yap!") hikaye avcısına öneri olarak gider; pazartesi raporunda yorum sayısı,

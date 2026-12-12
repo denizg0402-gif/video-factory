@@ -50,3 +50,5 @@ Optional: put royalty-free `.mp3` files in a `music/` folder to replace the gene
 It only runs when the secrets `YT_AUTO_UPLOAD=on`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`
 exist. YouTube locks API uploads as private unless the Google Cloud project passed the YouTube API audit,
 so turn it on only after the audit is approved.
+
+Competitor report and the measured targets behind the Shorts format: `docs/RAKIP_RAPORU.md`.
