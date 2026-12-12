@@ -359,6 +359,10 @@ def fake_wiki(params):
             return {"query": {"search": [{"title": "Samsung Galaxy Note 7", "snippet": "Samsung phone recall"}]}}
         return {"query": {"search": [{"title": n, "snippet": "Samsung"} for n in
                                      ("Samsung", "Samsung Electronics", "Samsung Galaxy", "Samsung Galaxy S series")]}}
+    if "prop" not in params:  # exact title lookup
+        asked = params["titles"].split("|")
+        return {"query": {"pages": [{"title": x} if x == "Samsung Galaxy Note 7" else {"title": x, "missing": True}
+                                    for x in asked]}}
     return {"query": {"pages": [{"title": params["titles"], "extract": ("Intro about " + params["titles"] + ". ") * 40
                                  + "\n== History ==\n" + "Battery fires led to a recall in 2016. " * 20}]}}
 

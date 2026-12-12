@@ -428,6 +428,34 @@ _FILLER = {"how", "why", "the", "a", "an", "and", "of", "to", "that", "with", "i
            "move", "one", "big", "bet", "genius", "trick", "hidden", "behind", "inside", "rise", "fall"}
 
 
+def exact_titles(topic, brand_words, most=2):
+    """Wikipedia articles whose title is a run of words in the topic ('Samsung Galaxy Note 7' inside 'The 2016
+    Samsung Galaxy Note 7 Battery Crisis'); search ranking sometimes buries them under 'Note 3 Neo'."""
+    toks = [t.strip("'’:,.!?\"()") for t in str(topic).replace("’s", "").replace("'s", "").split()]
+    toks = [t for t in toks if t]
+    cands = []
+    for n in range(6, 1, -1):
+        for k in range(0, len(toks) - n + 1):
+            run = " ".join(toks[k:k + n])
+            if any(w in run.lower() for w in brand_words) and run not in cands:
+                cands.append(run)
+    if not cands:
+        return []
+    try:
+        pages = _wiki({"action": "query", "titles": "|".join(cands[:50]), "redirects": 1}).get("query", {})
+    except Exception:  # noqa: BLE001
+        return []
+    found = [p["title"] for p in pages.get("pages", []) if not p.get("missing") and "title" in p
+             and any(w in p["title"].lower() for w in brand_words)
+             and "(disambiguation)" not in p["title"]]
+    found.sort(key=len, reverse=True)
+    out = []
+    for t in found:
+        if t not in out:
+            out.append(t)
+    return out[:most]
+
+
 def wiki_text(topic, brand, limit=10000):
     """Text of the Wikipedia articles that best match the story: the most relevant sections first
     (history, controversies, finances). Returns (text, sources)."""
@@ -441,6 +469,7 @@ def wiki_text(topic, brand, limit=10000):
     # (query, fill the list up to, the brand must be in the TITLE): the story searches only take articles
     # named after the brand ('Google Ads'), never 'Cryptocurrency' or 'MC Hammer' that merely mention it
     plan = [(f"{brand} {core}", 2, True), (core, 2, True), (brand, 4, False)]
+    titles += exact_titles(topic, bw)  # 'Samsung Galaxy Note 7' itself, when the topic names it
     for q, upto, strict in plan:
         if len(titles) >= upto:
             continue
@@ -1271,21 +1300,35 @@ def headlines(ask, scenes, sheet="", n=2, gap=6, skip=(0,)):
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Agent 'headline writer' skipped:", str(e)[:100])
         return 0
-    done = 0
+    done, why = 0, []
+    given = []
+    for h in data["headlines"]:
+        try:
+            given.append(int(h.get("i")))
+        except (TypeError, ValueError, AttributeError):
+            pass
+    # the model sometimes counts the listed scenes 0, 1, 2 instead of using their numbers
+    recount = bool(given) and not any(g in picked for g in given) and all(0 <= g < len(picked) for g in given)
     for h in data["headlines"]:
         try:
             i = int(h.get("i"))
         except (TypeError, ValueError, AttributeError):
+            why.append("no scene number")
             continue
         text = " ".join(str(h.get("text", "")).replace('"', "").split())
         date = " ".join(str(h.get("date", "")).split())[:30]
+        if recount:
+            i = picked[i]
         if i not in picked or not text or len(text.split()) > 9 or not _nums_ok(text, known) or done >= n:
+            why.append(f"{i}: '{text[:40]}' " + ("not offered" if i not in picked else "too long" if len(
+                text.split()) > 9 else "new number" if text and not _nums_ok(text, known) else "empty/extra"))
             continue
         if date and not _nums_ok(date, known):
             date = ""
         scenes[i]["headline"] = {"text": text, "date": date}
         done += 1
-    print(f"Agent 'headline writer': {done} newspaper front pages")
+    print(f"Agent 'headline writer': {done} newspaper front pages" + (f" (rejected: {why[:3]})" if why and
+                                                                       not done else ""))
     return done
 
 

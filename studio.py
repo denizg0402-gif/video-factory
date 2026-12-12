@@ -230,6 +230,31 @@ def change_times(path, threshold=0.12, timeout=180):
     return [float(m) for m in re.findall(r"pts_time:([0-9.]+)", r.stdout)]
 
 
+def motion_times(path, kind, fps=2, thresh=5.0, timeout=180):
+    """Times where the picture MOVES (camera glides, walks, zooms - which a cut detector misses): tiny grey
+    frames every 0.5 s, the caption band left out (captions change all the time), mean difference > thresh."""
+    import numpy as np
+    w, h = (36, 64) if kind == "short" else (64, 36)
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-i", path, "-vf",
+                            f"fps={fps},scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
+                           capture_output=True, timeout=timeout)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    data = np.frombuffer(r.stdout, dtype=np.uint8)
+    n = len(data) // (w * h)
+    if n < 2:
+        return None
+    f = data[:n * w * h].reshape(n, h, w).astype(np.int16)
+    keep = np.ones(h, bool)
+    if kind == "short":
+        keep[int(h * 0.62):int(h * 0.80)] = False   # the caption band of a Short
+    else:
+        keep[int(h * 0.80):] = False                 # subtitles at the bottom of a long video
+    diff = np.abs(np.diff(f[:, keep, :], axis=0)).mean(axis=(1, 2))
+    return [round((k + 1) / fps, 2) for k, d in enumerate(diff) if d > thresh]
+
+
 def pacing(times, seconds):
     """(changes per 10 s, longest stretch without a change, where it starts)."""
     pts = [0.0] + sorted(t for t in times if 0 < t < seconds) + [seconds]
@@ -246,7 +271,9 @@ def inspect_pacing(kind, path, seconds):
     times = change_times(path)
     if times is None:
         return [], {}
-    n, rate, longest, at = pacing(times, seconds)
+    n, rate, _l, _a = pacing(times, seconds)
+    moving = motion_times(path, kind)  # the still stretch counts camera moves too, not only cuts
+    _n, _r, longest, at = pacing(sorted(set(times) | set(moving or [])), seconds)
     lo, gap = PACING["short" if kind == "short" else "long"]
     warns = []
     if rate < lo:
