@@ -1,148 +1,140 @@
-Story angle: THE COMEBACK: a company that almost died and came back
-Agent 'story scout': Airbnb - Airbnb's 2020 Near‑Death Crisis and Its Pandemic Pivot (36); Nintendo - Nintendo's 1983 Crash and the Game Boy Resurrection (35); Polaroid - Polaroid's 2008 Collapse and the Retro Instant Revival (34); Ford - Ford's 2006 Financial Meltdown and the $5.9 Billion Government Bailout (34)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - Airbnb's 2020 Near‑Death Crisis and Its Pandemic Pivot (0 facts from Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby)
-Agent 'researcher' (Wikipedia): SUPPORTED - Airbnb's Pandemic Restructuring and $1B Funding Round (14 facts from Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby)
-Topic: THE COMEBACK: Airbnb's Pandemic Restructuring and $1 B Funding Round | Airbnb's $31 B Valuation: How a Pandemic Turned Disaster into a Billion‑Dollar Rescue | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
-Agent 'story editor': the script read like a timeline - rewrote 2 scenes as a story (still list-like)
-Agent 'story editor': the script read like a timeline - rewrote 4 scenes as a story
-Agent 'story editor': the script read like a timeline - rewrote 1 scenes as a story (still list-like)
-Agent 'story editor': the script read like a timeline - rewrote 3 scenes as a story
-Agent 'comedy writer': added jokes to 6 scenes
-Agent 'retention editor': improved 15 of 16 scenes
-Agent 'retention editor': improved 10 of 16 scenes
-Agent 'fact checker': corrected 1 scenes
-Agent 'source checker': corrected 1 scenes against the research text
+Story angle: THE RISE: the one move that turned a small start into a giant
+Agent 'story scout': LEGO - The $1,000,000 ‘Space‑Age’ Marketing Stunt That Put a Toy Company on the Map (38); Coca‑Cola - The Accidental Logo That Saved a Beverage Empire (38); Uber - How a $7,000 ‘Hackathon’ Turned a Ride‑Sharing App into a Global Disruptor (36); Domino's Pizza - The $1,000,000 Bet That Turned a Small Pizza Shop into a Global Delivery Giant (35)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $1,000,000 ‘Space‑Age’ Marketing Stunt That Put a Toy Company on the Map (0 facts from Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe)
+Agent 'researcher' (Wikipedia): SUPPORTED - Lego's 1958 Patent and Global Expansion (13 facts from Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe)
+Topic: the one move that turned a small start into a giant | LEGO's 600 BILLION PARTS: How One Patent Changed the World | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+Agent 'comedy writer': added jokes to 5 scenes
+Agent 'retention editor': improved 7 of 16 scenes
+Agent 'retention editor': improved 16 of 16 scenes
+Agent 'fact checker': corrected 0 scenes
 Agent 'source checker': corrected 0 scenes against the research text
 Agent 'source checker': corrected 1 scenes against the research text
-Agent 'source checker': corrected 1 scenes against the research text
+Agent 'source checker': corrected 0 scenes against the research text
+Agent 'source checker': corrected 0 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 3 scenes | weakest: scenes 0, 2, 7
-Agent 'hook doctor': new opening (6 -> 8): $31 billion hung over Airbnb’s pandemic pivot, the exact sum needed to survive the crisis.
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 3 scenes | weakest: scenes 0, 4, 5
+Agent 'hook doctor': rejected an opening - The fact sheet confirms that LEGO's annual production averages about 36 billion bricks and that the modern brick patent 
+Agent 'hook doctor': new opening (6 -> 8): The patent ink dries as the filing clerk slams the seal—LEGO’s destiny ignites in 1958.
 Agent 'fact checker': corrected 0 scenes
-Agent 'headline writer': 2 newspaper front pages
+Agent 'headline writer': 0 newspaper front pages
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': 3 misleading titles removed, screen texts flagged [] | Titles 1, 3, and 4 misrepresent the facts by implying the $31 B valuation was maintained during the pandemic or that the $1 B rescue restored it to $3
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before it finished sending the audio, so the audio is truncated (close code 1006, rece
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+Agent 'standards editor': 3 misleading titles removed, screen texts flagged ['UNSTOPPABLE', 'BRICK FURY'] | Titles 2–4 claim things (secret to success, size doesn’t matter, mystery of the date) that are not supported by the fact sheet. The on‑screen texts “U
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (10:26)
-SECONDS: 2177
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (10:41)
+SECONDS: 1631
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-Can Airbnb Survive? The $1 B Lifeline That Saved It
+LEGO’s 36 Billion Bricks Per Year – The Scale
 
 OTHER TITLE OPTIONS (pick one if you like it more):
-- How Airbnb Turned $30,000 Cereal Sales into a $31 B Empire
+- How Did LEGO Reach 1,140 Bricks Every Second?
 
 DESCRIPTION:
-What kept Airbnb afloat when bookings vanished? In March 2017 a $1 B round pushed its valuation to $31 B, but COVID‑19 forced a $1 B equity rescue at an $18 B valuation in April 2020. This video breaks down how those exact numbers shaped the company’s survival and future growth.
+Ever wondered how LEGO can churn out a brick every 0.88 seconds? In this video we break down the 1958 patent, the 36 billion‑piece annual output, and the global factory network that makes it possible. Stay till the end for the surprising reason a tiny Danish airstrip changed the whole game.
 
 CHAPTERS:
-00:00 The $31 B Question
-01:26 From Airbedandbreakfast to Global Platform
-02:41 The Rise – Funding After the Flood
-04:06 The Crash – COVID‑19 Shuts the World
-05:15 The Turnaround – The $1 B Lifeline
-06:31 Rebuilding the Brand
-07:42 The New Era – Valuation at $31 B
-09:11 Payoff – Lessons from the Comeback
+00:00 The Day the World Got 1,140 Bricks Per Second
+00:52 From Wooden Toys to Plastic Bricks
+02:20 The 1958 Patent – A Game‑Changing Blueprint
+03:51 Material Upgrade – From Cellulose to ABS
+05:07 Building a Global Factory Network
+06:27 The Airport That Took LEGO Worldwide
+07:47 North America – A Partnership That Opened a Continent
+09:08 The Payoff – 600 Billion Parts and Counting
 
 #business #brandstory #businesshistory
 
 TAGS:
-Airbnb, Airbnb history, Airbnb story, Airbnb documentary, COMEBACK Airbnb's Pandemic Restructuring, funding, pandemic, valuation, startup, investment, COVID-19, Silicon Valley, comeback story, business turnaround, business stories
+LEGO, LEGO history, LEGO story, LEGO documentary, one move turned small, bricks, 1958 patent, 36 billion, ABS plastic, global factories, Billund airport, North America, success story, startup story, business stories
 
 PINNED COMMENT (post it right after upload):
-If you could invest $30,000 today, would you back a startup like Airbnb? Share your thoughts!
+What LEGO fact surprised you the most?
 
 THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
 
-STORY ANGLE: THE COMEBACK: a company that almost died and came back
-SCENE VISUALS: {'ai background': 25, 'chart': 7}
+STORY ANGLE: THE RISE: the one move that turned a small start into a giant
+SCENE VISUALS: {'ai background': 29, 'chart': 2, 'same place': 1}
 
 PRODUCER SCORES (opening): {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
 
 FACT CHECKER AGENT CORRECTED:
-- Corrects the inaccurate claim that a $1 billion share purchase raised the valuation to $31 billion; the sheet states the valuation was $18 billion.
-- (source) The original scene implied a "billion‑dollar lifeline" reshaping the valuation, but the source only mentions a $1 billion equity investment and $1 billion of debt at an $18 billion valuation in April 2020. The claim was softened to reflect the actual facts.
-- (source) The original scene incorrectly placed a $1 billion rescue in 2017. According to the source, the $1 billion investment by Silver Lake and Sixth Street occurred in April 2020 at an $18 billion valuation, not in 2017.
-- (source) The original scene linked strategic layoffs to the March 2017 funding round, but the source text indicates major layoffs occurred during the coronavirus pandemic (2020), not in 2017. The narration was adjusted to reflect the correct timing while preserving tone.
+- (source) The original claim that LEGO ships from six continents is inaccurate; the moulding plants are located on three continents (Europe, North America, and Asia). The narration was softened to reflect the correct number of continents.
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- Verify that all other scenes match the fact sheet and contain no invented details.
-- March 2017 Airbnb raised $1 billion, valuing the company at $31 billion
-- During the coronavirus pandemic Airbnb eliminated several departmental divisions and laid off staff
-- April 2020 Silver Lake and Sixth Street Partners acquired $1 billion in shares at an $18 billion valuation
-- Airbnb’s founders raised $30,000 by selling cereal boxes labeled “Obama O’s” and “Cap’n McCains” at the 2008 Democratic National Convention
-- March 2017 Airbnb raised $1 billion
-- valuation $31 billion
-- total funding over $3 billion
-- shares sold for $52.50 each
-- chart counter shows $31 B
-- August 11 2008 launch
-- March 2009 10,000 users
-- March 2009 2,500 listings
-- April 2009 $600,000 seed
-- April 2009 $600,000 seed from Sequoia
-- July 2011 $112,000,000 round at $3.21 per share
-- June 2015 $1,500,000,000 round at $46.55 per share
-- 2020 pandemic halted travel worldwide
-- Airbnb eliminated several departmental divisions and laid off staff during the coronavirus pandemic
+- 1949 Automatic Binding Bricks
+- 28 January 1958 patent filing
+- 600 billion parts produced as of July 2015
+- 36 billion bricks per year (~1140 per second)
+- ABS replaced cellulose acetate in 1963
+- Moulding in Denmark, Hungary, Mexico, China, Vietnam, USA
+- Decoration and packaging in Denmark, Hungary, Mexico, Czech Republic
+- Billund Airport built in 1961
+- North America managed by Samsonite 1961‑1972 (US) and until 1986 (Canada)
+- U.S. National Toy Hall of Fame 1998
+- 1,140 bricks per second
+- 36 billion annual production
+- 600 billion parts by July 2015
+- Factories in Denmark, Hungary, Mexico, China, Vietnam, United States
+- 1947 plastic toys expansion
+- 1951 plastic toys 50% of output
+- 1958 patent filed 28 January
+- modern brick design protected
+- basic brick unchanged since patent
+- 600 billion parts produced by July 2015
+- ABS allowed lower cost, higher durability production
+- Annual production averages 36 billion bricks, about 1,140 per second
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 3 düzeltme
-Kalite: 6 iş, 4 düzeltme
+İçerik: 6 iş, 2 düzeltme
+Kalite: 6 iş, 3 düzeltme
 Yapım: 1 iş
 Yayın: 2 iş
-Konu: THE COMEBACK: Airbnb's Pandemic Restructuring and $1 B Funding Round | yapımcı puanı 7.0/10 | süre 10:26 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | 4 dilde başlık-----
+Konu: the one move that turned a small start into a giant | yapımcı puanı 7.0/10 | süre 10:41 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.73 değişim/10 sn | 4 dilde başlık
+Uyarılar: 6:07'dan itibaren 18 sn hiçbir şey değişmiyor-----
 {
  "kind": "long",
- "title": "Can Airbnb Survive? The $1 B Lifeline That Saved It",
- "description": "What kept Airbnb afloat when bookings vanished? In March 2017 a $1 B round pushed its valuation to $31 B, but COVID‑19 forced a $1 B equity rescue at an $18 B valuation in April 2020. This video breaks down how those exact numbers shaped the company’s survival and future growth.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
+ "title": "LEGO’s 36 Billion Bricks Per Year – The Scale",
+ "description": "Ever wondered how LEGO can churn out a brick every 0.88 seconds? In this video we break down the 1958 patent, the 36 billion‑piece annual output, and the global factory network that makes it possible. Stay till the end for the surprising reason a tiny Danish airstrip changed the whole game.\n\n00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
  "tags": [
-  "Airbnb",
-  "Airbnb history",
-  "Airbnb story",
-  "Airbnb documentary",
-  "COMEBACK Airbnb's Pandemic Restructuring",
-  "funding",
-  "pandemic",
-  "valuation",
-  "startup",
-  "investment",
-  "COVID-19",
-  "Silicon Valley",
-  "comeback story",
-  "business turnaround",
+  "LEGO",
+  "LEGO history",
+  "LEGO story",
+  "LEGO documentary",
+  "one move turned small",
+  "bricks",
+  "1958 patent",
+  "36 billion",
+  "ABS plastic",
+  "global factories",
+  "Billund airport",
+  "North America",
+  "success story",
+  "startup story",
   "business stories"
  ],
  "thumbnail": "thumbnail_a.jpg",
  "localizations": {
   "es": {
-   "title": "¿Puede Sobrevivir Airbnb? La Salvación de 1 B$ que lo Rescató",
-   "description": "¿Qué mantuvo a Airbnb a flote cuando las reservas desaparecieron? En marzo de 2017 una ronda de 1 B$ elevó su valoración a 31 B$, pero COVID‑19 obligó a un rescate de 1 B$ con una valoración de 18 B$ en abril de 2020. Este video desglosa cómo esos números exactos moldearon la supervivencia y el crecimiento futuro de la compañía.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "LEGO: 36 mil millones de ladrillos al año – La escala",
+   "description": "¿Alguna vez te has preguntado cómo LEGO produce un ladrillo cada 0.88 segundos? En este video analizamos la patente de 1958, la producción anual de 36 mil millones de piezas y la red global de fábricas que lo hace posible. Quédate hasta el final para descubrir la sorprendente razón por la que una pequeña pista aérea danesa cambió todo.\n\n00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "pt": {
-   "title": "O Airbnb Vai Sobreviver? A Salvação de 1 B$ que Salvou a Empresa",
-   "description": "O que manteve o Airbnb à tona quando as reservas desapareceram? Em março de 2017, uma rodada de 1 B$ elevou sua avaliação para 31 B$, mas a COVID‑19 exigiu uma resgate de 1 B$ com avaliação de 18 B$ em abril de 2020. Este vídeo explica como esses números exatos moldaram a sobrevivência e o crescimento futuro da empresa.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "LEGO: 36 bilhões de peças por ano – Escala enorme",
+   "description": "00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "fr": {
-   "title": "Airbnb Peut‑Il Survivre ? Le Sauvetage de 1 B$ qui a Sauvé l’Entreprise",
-   "description": "Qu’est‑ce qui a maintenu Airbnb à flot lorsque les réservations ont disparu ? En mars 2017, un tour de 1 B$ a porté sa valorisation à 31 B$, mais la COVID‑19 a imposé un sauvetage de 1 B$ à une valorisation de 18 B$ en avril 2020. Cette vidéo détaille comment ces chiffres précis ont façonné la survie et la croissance future de l’entreprise.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "LEGO : 36 milliards de briques par an – L'échelle",
+   "description": "00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "de": {
-   "title": "Kann Airbnb Überleben? Die 1 B$ Rettungswelle, die es rettete",
-   "description": "Was hielt Airbnb am Leben, als die Buchungen verschwanden? Im März 2017 steigerte eine 1 B$‑Runde den Wert auf 31 B$, doch COVID‑19 zwang im April 2020 zu einer 1 B$‑Rettung bei 18 B$‑Bewertung. Dieses Video zeigt, wie diese Zahlen das Überleben und das zukünftige Wachstum des Unternehmens prägten.\n\n00:00 The $31 B Question\n01:26 From Airbedandbreakfast to Global Platform\n02:41 The Rise – Funding After the Flood\n04:06 The Crash – COVID‑19 Shuts the World\n05:15 The Turnaround – The $1 B Lifeline\n06:31 Rebuilding the Brand\n07:42 The New Era – Valuation at $31 B\n09:11 Payoff – Lessons from the Comeback\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "LEGO: 36 Milliarden Steine pro Jahr – Die Skala",
+   "description": "00:00 The Day the World Got 1,140 Bricks Per Second\n00:52 From Wooden Toys to Plastic Bricks\n02:20 The 1958 Patent – A Game‑Changing Blueprint\n03:51 Material Upgrade – From Cellulose to ABS\n05:07 Building a Global Factory Network\n06:27 The Airport That Took LEGO Worldwide\n07:47 North America – A Partnership That Opened a Continent\n09:08 The Payoff – 600 Billion Parts and Counting\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   }
  },
  "alt_titles": [
-  "How Airbnb Turned $30,000 Cereal Sales into a $31 B Empire"
+  "How Did LEGO Reach 1,140 Bricks Every Second?"
  ],
  "video": "long.mp4",
  "hold": [],
@@ -151,7 +143,15 @@ Konu: THE COMEBACK: Airbnb's Pandemic Restructuring and $1 B Funding Round | y
   "metadata_score": 10,
   "thumbnail_score": 10,
   "picture_score": 10,
-  "seconds": 626.7,
-  "warnings": []
+  "pacing": {
+   "changes": 175,
+   "per_10s": 2.73,
+   "longest_still": 17.9,
+   "longest_at": 367.8
+  },
+  "seconds": 641.3,
+  "warnings": [
+   "6:07'dan itibaren 18 sn hiçbir şey değişmiyor"
+  ]
  }
 }
