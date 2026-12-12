@@ -68,6 +68,18 @@ def norm_text(x):
     return "" if x is None else str(x)
 
 
+def speakable(text):
+    """Symbols a narrator cannot say: '<0.2%' was read as '0.2' and captioned '<0.2'. Written out in words,
+    so the voice, the captions and the script all say the same thing."""
+    t = str(text or "")
+    t = re.sub(r"<\s*(?=[$\d])", "less than ", t)
+    t = re.sub(r">\s*(?=[$\d])", "more than ", t)
+    t = re.sub(r"~\s*(?=[$\d])", "about ", t)
+    t = re.sub(r"(?<=\w)\s*&\s*(?=\w)", " and ", t)
+    t = re.sub(r"(?<=\d)\s*(?:x|×)(?=\s|$|[.,])", " times", t)  # '10x' -> '10 times'
+    return re.sub(r"[ \t]+", " ", t).strip()
+
+
 def clean_scene(s):
     if not isinstance(s, dict):
         return False
@@ -691,6 +703,8 @@ def main():
     chart_kinds = []
     offset = 0.0
     first_bg = None
+    for s in data["scenes"]:
+        s["narration"] = speakable(s["narration"])
     voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06)
     for i, s in enumerate(data["scenes"]):
         if s.get("joke") and i < len(data["scenes"]) - 1:  # (the last scene loops back to the start)

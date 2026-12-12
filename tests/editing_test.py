@@ -123,6 +123,10 @@ check("topic that copies the angle falls back to the researched story",
       main_mod.clean_topic("the one move that turned a small start into a giant", A, P, "LEGO") == P["topic"])
 check("bare brand topic falls back too", main_mod.clean_topic("Lego", A, P, "LEGO") == P["topic"])
 check("a real topic only loses its label", main_mod.clean_topic("THE RISE: LEGO's patent war", A, P) == "LEGO's patent war")
+sp = main_mod.speakable
+check("symbols are written as words for the voice", sp("under <0.2% of phones") == "under less than 0.2% of phones"
+      and sp("~$5 million") == "about $5 million" and sp("grew 10x") == "grew 10 times" and sp("R&D") == "R and D"
+      and sp("a < b") == "a < b")
 p1 = long_video.chapter_prompt(o, 1, ["Cereal", "Y Combinator", "The end"])
 check("chapter answers the question the last one left open", "So who said yes?" in p1 and "Answer it" in p1)
 check("teaser points at the real next chapter", "The NEXT chapter is 'The end'" in p1)

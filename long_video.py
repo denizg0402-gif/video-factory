@@ -24,7 +24,7 @@ import agents
 import learn
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
-                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, main_look, make_cast, norm_text, pick_background, real_claim, recheck, run,
+                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, main_look, speakable, make_cast, norm_text, pick_background, real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720
@@ -388,7 +388,7 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=()):
                 end = start + 0.05
             parts = []
             for j, t in enumerate(ch):
-                tok = clean_tok(t[0])
+                tok = clean_tok(str(t[0]).rstrip("—–"))  # a dash only marks the pause
                 parts.append("{\\c&H00FFFF&}" + tok + "{\\c&HFFFFFF&}" if j == k else tok)
             lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{' '.join(parts)}")
     for n, (t0, title) in enumerate(chapters):
@@ -763,6 +763,9 @@ def main():
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
     pool, chart_times, kinds, places, chart_sfx, chart_kinds = [], [], {}, {}, [], []
     shown_facts = []
+    for scenes in chapters:
+        for sc in scenes:
+            sc["narration"] = speakable(sc["narration"])
     voiced = voice_all([sc["narration"] for scenes in chapters for sc in scenes], voice, "voice_", tail=0.12)
     for k, sc in enumerate(sc for scenes in chapters for sc in scenes):
         if sc.get("joke"):
