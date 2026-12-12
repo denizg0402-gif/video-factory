@@ -217,7 +217,7 @@ def draw_line(img, d, ch, area, t, dur, w, vertical, events):
         gy = y0 + (y1 - y0) * k / 4
         d.line([(x0, gy), (x1, gy)], fill=(228, 214, 190), width=max(2, lw // 3))
     d.line([(x0 - 10, y1), (x1 + 10, y1)], fill=INK, width=lw)
-    lf = F(w * (0.036 if vertical else 0.024))
+    lf = F(w * (0.046 if vertical else 0.024))
     for (label, _), x in zip(pts, xs):
         text_c(d, (x, y1 + lf.size * 0.9), label, lf, INK)
     grow = 0.62 * dur
@@ -239,7 +239,7 @@ def draw_line(img, d, ch, area, t, dur, w, vertical, events):
         img.paste(layer, (0, 0), layer)
         d.line([(x + 3, y + 4) for x, y in path], fill=INK, width=lw + 6, joint="curve")
         d.line(path, fill=col, width=lw + 2, joint="curve")
-    vf = F(w * (0.04 if vertical else 0.027))
+    vf = F(w * (0.054 if vertical else 0.027))
     for i in range(n):
         if i <= p + 1e-6:
             local = spring((t - grow * i / max(1, n - 1)) / 0.35)
@@ -273,8 +273,8 @@ def draw_bar(img, d, ch, area, t, dur, w, vertical, events):
     slot = (x1 - x0) / n
     bw = slot * 0.62
     d.line([(x0 - 10, y1), (x1 + 10, y1)], fill=INK, width=lw + 2)
-    lf = F(w * (0.036 if vertical else 0.024))
-    vf = F(w * (0.042 if vertical else 0.028))
+    lf = F(w * (0.044 if vertical else 0.024))
+    vf = F(w * (0.052 if vertical else 0.028))
     top = vals.index(max(vals))
     for i, (label, v) in enumerate(pts):
         cx = x0 + slot * (i + 0.5)

@@ -395,13 +395,25 @@ def _n_facts(kind):
     return "15-20" if "long" in str(kind).lower() else "8-12"
 
 
+_FILLER = {"how", "why", "the", "a", "an", "and", "of", "to", "that", "with", "its", "it", "epic", "disaster",
+           "unexpected", "secret", "untold", "story", "true", "incredible", "shocking", "insane", "crazy", "via",
+           "darkest", "hour", "giant", "led", "brought", "back", "saved", "company", "near-death", "modern"}
+
+
 def wiki_text(topic, brand, limit=10000):
     """Text of the Wikipedia articles that best match the story: the most relevant sections first
     (history, controversies, finances). Returns (text, sources)."""
     import re
     titles = []
     bw = [w for w in _words(brand)] or list(_words(topic))[:1]
-    for q in (brand, f"{brand} {topic}", topic):
+    # the story's own article first ('Samsung Galaxy Note 7'), then the company's: searching the brand first
+    # filled the list with 'Samsung', 'Samsung Electronics', 'Samsung Galaxy' and the story was 'not supported'
+    core = " ".join(w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'&.-]*", str(topic))
+                    if w.lower().strip("'s") not in _FILLER)
+    plan = [(f"{brand} {core}", 2), (core, 2), (brand, 4)]
+    for q, upto in plan:
+        if len(titles) >= upto:
+            continue
         if not str(q).strip():
             continue
         try:
@@ -419,9 +431,8 @@ def wiki_text(topic, brand, limit=10000):
                 continue  # films, games and songs about the brand crowd out the company's real history
             if bw and not any(w in hay for w in bw):
                 continue  # must be about this brand
-            titles.append(t)
-        if len(titles) >= 3:
-            break
+            if len(titles) < upto:
+                titles.append(t)
     keys = _words(topic) | _words(brand)
     intros, sections, sources = [], [], []
     for t in titles[:4]:
@@ -1095,6 +1106,15 @@ def weak_opening(text):
     return reasons
 
 
+def _repeats(a, b):
+    """True when sentence a states the same fact as b (shares a number and two key words, or most words)."""
+    na = set(re.findall(r"\d[\d.,]*\d|\d", a))
+    nb = set(re.findall(r"\d[\d.,]*\d|\d", b))
+    wa, wb = _words(a), _words(b)
+    shared = len(wa & wb)
+    return (bool(na & nb) and shared >= 2) or (bool(wa) and shared >= max(3, 0.6 * min(len(wa), len(wb))))
+
+
 def verify_claim(ask, sentence, sheet, script=""):
     """One sentence, checked on its own against the facts - including what each number MEANS (a valuation is
     not 'the money needed to survive'). True only when the checker is sure it is supported."""
@@ -1162,6 +1182,10 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
             t += "."
         ranked.append((sc, t))
     ranked.sort(key=lambda x: -x[0])
+    # the new opening must not say what the next lines say anyway ('plunged 30% to $0.79' ... 'sank 30%... $0.79')
+    rest = [x for x in re.split(r"(?<=[.!?])\s+", (first[len(s0):] + " " + " ".join(
+        s["narration"] for s in scenes[1:3])).strip()) if x.strip()]
+    ranked = [(sc, t) for sc, t in ranked if not any(_repeats(t, x) for x in rest)] or []
     best, best_score = "", -1.0
     for sc, t in ranked[:3]:  # the opening is the most-heard sentence: it is verified on its own
         if not (reasons or sc >= cur + 1.5):

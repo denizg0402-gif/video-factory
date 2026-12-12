@@ -285,6 +285,42 @@ pk = agents.choose_story(None, [], "THE COMEBACK: x", "Short")
 check("generic history replacement skipped, next real story chosen", pk and pk["brand"] == "Nintendo")
 agents.scout_candidates, agents.research_story = _sc, _rs
 
+# 13d. the hook doctor never opens with what the next line says anyway
+def fake_dup(prompt, check_fn):
+    if "strict FACT CHECKER" in prompt:
+        return {"supported": True}
+    return {"current_score": 4, "options": [{"text": "Crocs stock plunged 30% to $0.79 after the earnings cut.",
+                                             "score": 9}]}
+
+
+sd = sc(["Crocs had a rough 2008.", "Shares sank 30% after the earnings cut, sliding to $0.79.",
+         "Then came a comeback.", "Hospitals got free pairs.", "Sales rose.", "The end."])
+check("hook doctor skips an opening that repeats the next line", agents.hook_doctor(fake_dup, sd) == ""
+      and sd[0]["narration"] == "Crocs had a rough 2008.")
+
+# 13c. research reads the story's own Wikipedia article first, not three company pages
+_w = agents._wiki
+QUERIES = []
+
+
+def fake_wiki(params):
+    if params.get("list") == "search":
+        q = params["srsearch"]
+        QUERIES.append(q)
+        if "Note" in q:
+            return {"query": {"search": [{"title": "Samsung Galaxy Note 7", "snippet": "Samsung phone recall"}]}}
+        return {"query": {"search": [{"title": n, "snippet": "Samsung"} for n in
+                                     ("Samsung", "Samsung Electronics", "Samsung Galaxy", "Samsung Galaxy S series")]}}
+    return {"query": {"pages": [{"title": params["titles"], "extract": ("Intro about " + params["titles"] + ". ") * 40
+                                 + "\n== History ==\n" + "Battery fires led to a recall in 2016. " * 20}]}}
+
+
+agents._wiki = fake_wiki
+txt, src = agents.wiki_text("Samsung's Galaxy Note 7 Disaster and the Epic Recovery", "Samsung")
+agents._wiki = _w
+check("story's own article first", src and src[0]["title"] == "Wikipedia: Samsung Galaxy Note 7"
+      and txt.startswith("### Wikipedia: Samsung Galaxy Note 7") and "Disaster" not in QUERIES[0])
+
 # 14. description sentences with a number nobody checked are dropped (a worked-out 'every 0.88 seconds')
 kn = agents._numbers("36 billion bricks a year, about 1,140 per second. Patent filed in 1958.")
 dd = agents.verified_text("A brick every 0.88 seconds? The 1958 patent made 36 billion bricks a year possible. #lego", kn)

@@ -43,37 +43,11 @@ def budget_left():
     return max(0, BUDGET - _state["used"])
 
 
-# free backup painter (no key) when Cloudflare's daily budget is used up: slower, so used for a few images only
-POLLINATIONS = "https://image.pollinations.ai/prompt/"
-POLL_MAX = int(os.environ.get("POLLINATIONS_MAX", "12"))
-
-
 def providers_alive():
     cf = bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")) \
         and "cloudflare" not in _dead
     hf = bool(os.environ.get("HF_TOKEN")) and any(m not in _dead for m in HF_MODELS)
-    return cf or hf or poll_alive()
-
-
-def poll_alive():
-    return "pollinations" not in _dead and _state.get("poll_used", 0) < POLL_MAX and \
-        os.environ.get("POLLINATIONS", "on").lower() != "off"
-
-
-def poll_image(prompt, w, h):
-    """One picture from the free Pollinations service. Two failures in a run switch it off for the run."""
-    from urllib.parse import quote
-    seed = random.randint(1, 10 ** 6)
-    url = POLLINATIONS + quote(prompt[:400], safe="")
-    r = requests.get(url, params={"width": w, "height": h, "nologo": "true", "model": "flux", "seed": seed},
-                     timeout=90)
-    if not r.ok or not r.headers.get("content-type", "").startswith("image") or not valid_image(r.content):
-        _state["poll_fails"] = _state.get("poll_fails", 0) + 1
-        if _state["poll_fails"] >= 2:
-            _dead.add("pollinations")
-        raise RuntimeError(f"{r.status_code} {r.headers.get('content-type', '')} {r.text[:80] if not r.ok else ''}")
-    _state["poll_used"] = _state.get("poll_used", 0) + 1
-    return r.content
+    return cf or hf
 
 
 def available():
@@ -176,15 +150,6 @@ def ai_image(prompt, important=False, w=1280, h=720):
                     return r.content
             except Exception as e:  # noqa: BLE001
                 print(f"HuggingFace {model} failed:", e)
-    if poll_alive():
-        try:
-            data = poll_image(prompt, w, h)
-            _state["fails"] = 0
-            _state["used"] += 1
-            print("  picture from the backup painter (Pollinations)")
-            return data
-        except Exception as e:  # noqa: BLE001
-            print("Pollinations failed:", str(e)[:120])
     _state["fails"] += 1
     return None
 

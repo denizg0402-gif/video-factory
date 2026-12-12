@@ -70,36 +70,6 @@ check("a chart with a unit is left alone", charts.humanize({"type": "bar", "suff
 im = Image.new("RGB", (108, 192), (10, 20, 30))
 check("camera keeps the frame size", charts.apply_camera(im, 1.2, 54, 40).size == (108, 192))
 
-# backup painter: used when Cloudflare is out, switched off after two failures, capped per run
-import io  # noqa: E402
-import visuals  # noqa: E402
-
-
-class _R:
-    def __init__(self, ok, content=b"", ctype="image/jpeg"):
-        self.ok, self.status_code, self.content, self.text = ok, 200 if ok else 502, content, "" if ok else "busy"
-        self.headers = {"content-type": ctype}
-
-
-buf = io.BytesIO()
-Image.new("RGB", (64, 36), (90, 120, 200)).save(buf, "JPEG")
-_get, _env = visuals.requests.get, dict(os.environ)
-for k in ("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "HF_TOKEN"):
-    os.environ.pop(k, None)
-visuals._dead.clear()
-visuals._state.update(used=0, fails=0, poll_used=0, poll_fails=0)
-visuals.requests.get = lambda url, **kw: _R(True, buf.getvalue())
-check("backup painter gives a picture when Cloudflare is out", visuals.ai_image("an office", w=64, h=36) is not None)
-visuals.requests.get = lambda url, **kw: _R(False, ctype="text/html")
-visuals.ai_image("an office", w=64, h=36)
-visuals.ai_image("an office", w=64, h=36)
-check("backup painter switched off after two failures", not visuals.poll_alive())
-visuals.requests.get = _get
-os.environ.clear()
-os.environ.update(_env)
-visuals._dead.clear()
-visuals._state.update(used=0, fails=0, poll_used=0, poll_fails=0)
-
 # re-hooks: one short clean question; the next chapter is told to answer it
 import types  # noqa: E402
 

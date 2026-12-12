@@ -32,7 +32,7 @@ Script: writer -> **agent team** (retention editor, fact checker, packager for t
 - `rig.py` – code-drawn puppet characters (looks, brand colours, emotions, poses, walking, blinking, talking)
 - `props.py` – code-drawn props (money bag, phone, coffee...) and effects (money rain, confetti, sparkles)
 - `scene.py` – animated scenes: camera framings, zoom punches, shakes, gags, deadpan beats after punchlines
-- `visuals.py` – AI backgrounds (with a daily budget; a free backup painter when the budget is used up)
+- `visuals.py` – AI backgrounds (with a daily budget)
 - `fx.py` – caption effects, the pizzicato score made in code, sound effects, audio mix
 - `charts.py` – animated charts: line, bar, versus, donut, counter, with callouts and the character
 - `qc.py` – technical quality control of the finished video; `health.py` – daily health check
