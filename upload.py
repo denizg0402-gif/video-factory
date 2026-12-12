@@ -309,6 +309,31 @@ def delete_video(tok, vid):
     _call("DELETE", f"{API}/videos", params={"id": vid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
 
 
+def uploaded_today_on_channel(tok):
+    """Asks YouTube itself whether the channel already got a video today (UTC). yt_state.json can miss an
+    upload when a run dies before its state is saved; then a backup run would upload a second video.
+    Returns the video id, or '' (also when the check itself fails: it never blocks a normal day)."""
+    h = {"Authorization": f"Bearer {tok}"}
+    try:
+        r = _call("GET", f"{API}/channels", params={"part": "contentDetails", "mine": "true"}, headers=h, timeout=30)
+        r.raise_for_status()
+        items = r.json().get("items") or []
+        pl = ((items[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads") if items else None
+        if not pl:
+            return ""
+        r = _call("GET", f"{API}/playlistItems", params={"part": "snippet,contentDetails", "playlistId": pl,
+                                                         "maxResults": 5}, headers=h, timeout=30)
+        r.raise_for_status()
+        day = str(today())
+        for it in r.json().get("items") or []:
+            when = str((it.get("snippet") or {}).get("publishedAt") or "")
+            if when.startswith(day):
+                return str((it.get("contentDetails") or {}).get("videoId") or "?")
+    except Exception as e:  # noqa: BLE001
+        print("channel check skipped:", str(e)[:100])
+    return ""
+
+
 # ---------------------------------------------------------------- main
 def main():
     if os.environ.get("YT_AUTO_UPLOAD", "").lower() == "off":
@@ -331,6 +356,13 @@ def main():
     meta = json.load(open("output/meta.json", encoding="utf-8"))
     video = os.path.join("output", meta["video"])
     tok = access_token(cid, secret, refresh)
+    if not os.environ.get("YT_ALLOW_SECOND"):
+        prev = uploaded_today_on_channel(tok)
+        if prev:  # fail closed: never two videos on one day because a saved state got lost
+            st.update(last_upload_date=str(today()), last_video=prev)
+            save_state(st)
+            raise Stop(f"the channel already has a video from today (https://youtu.be/{prev}) - "
+                       "this one was not uploaded")
     body = build_body(meta, "unlisted", st)
     vid = upload_video(tok, video, body)
     print("uploaded as unlisted:", vid)

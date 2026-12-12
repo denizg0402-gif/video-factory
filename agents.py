@@ -202,7 +202,8 @@ def scout_candidates(ask, used, angle, kind="Short"):
     """Returns NEW candidate stories ranked best first: [{'topic', 'brand', 'hook'}]."""
     import trends
     recent = [str(u).split(" - ")[0] for u in used[-12:]]
-    prompt = (SCOUT_RULES + trends.hint(recent) +
+    import comments
+    prompt = (SCOUT_RULES + trends.hint(recent) + comments.hint(recent) +
               f"Format: YouTube {kind}.\nAngle: {angle}\nUsed (newest first): {used_digest(used)}\n"
               "Score each candidate 1-10 on: fame (how many people know the brand), twist (how surprising), "
               "funny (real absurd detail), facts (how well documented, be strict).\n"

@@ -465,6 +465,39 @@ DRAW = {"line": draw_line, "bar": draw_bar, "versus": draw_versus, "donut": draw
 
 
 # ---------------------------------------------------------------- render
+HOLD_START = 3.2    # by now the chart has built up; after this the camera keeps the picture alive
+HOLD_CUT = 3.5      # a hold longer than this gets a cut to a closer framing of the chart halfway through
+
+
+def hold_camera(t, sec, area, w, h):
+    """(zoom, centre_x, centre_y) for a chart that has finished animating: a slow push-in, and on long holds
+    a cut to a closer framing of the chart (a still chart for 5+ seconds is where viewers swipe away)."""
+    t0 = min(HOLD_START, sec * 0.5)
+    if t <= t0:
+        return 1.0, w / 2, h / 2
+    cx, cy = (area[0] + area[2]) / 2, (area[1] + area[3]) / 2
+    span = sec - t0
+    if span > HOLD_CUT:
+        mid = t0 + span / 2
+        if t < mid:
+            p = (t - t0) / (mid - t0)
+            return 1.0 + 0.05 * p, w / 2 + (cx - w / 2) * p * 0.3, h / 2 + (cy - h / 2) * p * 0.3
+        p = (t - mid) / max(1e-6, sec - mid)
+        return 1.16 + 0.05 * p, cx, cy
+    p = (t - t0) / max(1e-6, span)
+    return 1.0 + 0.06 * p, w / 2 + (cx - w / 2) * p * 0.3, h / 2 + (cy - h / 2) * p * 0.3
+
+
+def apply_camera(img, zoom, cx, cy):
+    if zoom <= 1.0005:
+        return img
+    w, h = img.size
+    cw, ch = w / zoom, h / zoom
+    x0 = min(max(0.0, cx - cw / 2), w - cw)
+    y0 = min(max(0.0, cy - ch / 2), h - ch)
+    return img.resize((w, h), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+
+
 def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
     """Renders the chart (and optionally the puppet reacting beside it). Returns sound-effect events
     as [(seconds, 'pop'|'ding')] relative to the start of the segment."""
@@ -498,6 +531,8 @@ def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
                 sf = F(w * (0.022 if vertical else 0.014))
                 d.text((w * 0.04, h * 0.965), "Source: " + chart["source"], font=sf, fill=(130, 116, 100),
                        anchor="lm")
+            # the camera moves over the chart only: the presenter stays whole, beside it
+            img = apply_camera(img, *hold_camera(t, sec, area, w, h))
             if has_char:
                 hit = any(0 <= t - et < 0.8 for et in events.values())
                 emo = ("shocked" if emo_main == "shocked" else "excited") if hit else (

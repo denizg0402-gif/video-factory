@@ -106,6 +106,16 @@ class FakeYouTube:
                                          "processingDetails": {"processingStatus": "succeeded"}}]})
         if url.endswith("/playlists"):
             return Resp(200, {"items": []})
+        if url.endswith("/channels"):
+            if self.mode == "chanfail":
+                return Resp(500, {})
+            return Resp(200, {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]})
+        if url.endswith("/playlistItems"):
+            items = [{"snippet": {"publishedAt": "2020-01-01T10:00:00Z"}, "contentDetails": {"videoId": "OLD"}}]
+            if self.mode == "already":
+                items.insert(0, {"snippet": {"publishedAt": str(upload.today()) + "T05:01:00Z"},
+                                 "contentDetails": {"videoId": "TODAY1"}})
+            return Resp(200, {"items": items})
         return Resp(404, {})
 
     def delete(self, url, **kw):
@@ -213,12 +223,18 @@ if __name__ == "__main__":
     f, st, msg, out = run("ok", hold=["fact check weak"])
     sched = [c for c in f.calls if c[0] == "PUT" and c[1].endswith("/videos")]
     check("ON HOLD" in msg and st.get("last_result") == "held" and not any(
-        "playlistItems" in c[1] for c in f.calls), "CEO hold: stays unlisted, no playlist, message explains")
+        c[0] == "POST" and "playlistItems" in c[1] for c in f.calls), "CEO hold: stays unlisted, no playlist, message explains")
     LOC = {"es": {"title": "El titulo", "description": "Desc es"}, "tr": {"title": "Başlık", "description": ""}}
     f, st, msg, out = run("ok", loc=LOC)
     check(f.loc == LOC and "youtube=" in out, "translated titles sent after scheduling")
     f, st, msg, out = run("locfail", loc=LOC)
     check("youtube=https://youtu.be/VID123" in out and not msg, "failed translations never break the upload")
+
+    f, st, msg, out = run("already")
+    check("already has a video from today" in msg and not any("upload/youtube" in c[1] for c in f.calls)
+          and st.get("last_video") == "TODAY1", "lost state: a video already on the channel today blocks a second one")
+    f, st, msg, out = run("chanfail")
+    check("youtube=https://youtu.be/VID123" in out, "a failed channel check never blocks a normal day")
 
     os.environ["YT_AUTO_UPLOAD"] = "off"
     f, st, msg, out = run("ok")

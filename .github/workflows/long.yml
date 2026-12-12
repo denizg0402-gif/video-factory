@@ -39,7 +39,10 @@ jobs:
           TODAY=$(date -u +%Y-%m-%d)
           N=$(gh release list -R "${{ github.repository }}" --limit 30 --json tagName,createdAt \
               -q "[.[] | select(.tagName|startswith(\"long-\")) | select(.createdAt|startswith(\"$TODAY\"))] | length")
-          if [ "${N:-0}" != "0" ]; then echo "Already made today"; echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+          # also skip when today's video is already on YouTube (even if its download page failed)
+          UP=$(gh api "repos/${{ github.repository }}/contents/yt_state.json" --jq .content 2>/dev/null | base64 -d 2>/dev/null \
+               | python3 -c "import json,sys; print(json.load(sys.stdin).get('last_upload_date',''))" 2>/dev/null || true)
+          if [ "${N:-0}" != "0" ] || [ "$UP" = "$TODAY" ]; then echo "Already made today"; echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
 
   make:
     needs: guard
@@ -129,6 +132,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
 
       - name: Publish download page
+        continue-on-error: true   # a GitHub hiccup here must never stop the state from being saved
         env:
           ZIPNAME: ${{ steps.pack.outputs.zip }}
           TITLE: ${{ steps.pack.outputs.title }}
@@ -140,6 +144,8 @@ jobs:
           done
 
       - name: Save topic history
+        # always: if the upload happened, a backup run later today must know it (no second video)
+        if: always()
         continue-on-error: true
         run: |
           git config user.name "video-factory"

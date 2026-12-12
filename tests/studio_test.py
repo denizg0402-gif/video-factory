@@ -107,6 +107,14 @@ check("business talk allowed, narration words and a repeated title warned",
       not h and any("anlatımda" in x for x in w) and any("benziyor" in x for x in w))
 h, w = studio.inspect_policy({"title": "The Cocaine Deal That Built a Soda Empire", "description": "x"})
 check("ad-unfriendly title held", h and "cocaine" in h[0])
+# pacing: how often the picture changes, and the longest still stretch
+n, rate, longest, at = studio.pacing([2.0, 4.5, 7.0, 9.0, 21.0, 23.0], 30.0)
+check("pacing measured", n == 6 and rate == 2.0 and longest == 12.0 and at == 9.0)
+pv = os.path.join(tempfile.mkdtemp(), "still.mp4")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=gray:s=320x180:d=12", "-pix_fmt",
+                "yuv420p", pv], check=True)
+w, pace = studio.inspect_pacing("short", pv, 12.0)
+check("a picture that never changes is flagged", pace.get("changes") == 0 and len(w) == 2)
 broken = tempfile.mkdtemp()
 try:
     studio.decide("short", broken)

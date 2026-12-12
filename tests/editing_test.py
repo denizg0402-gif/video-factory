@@ -50,6 +50,20 @@ check("same place is the same picture", scene.same_picture(room, room.copy()))
 check("a new place is a different picture", not scene.same_picture(room, street))
 check("after a chart (no picture) there is no whip", not scene.same_picture(room, None))
 
+# a finished chart never just sits there: slow push, then a cut to a closer framing on long holds
+import charts  # noqa: E402
+
+area = (75.6, 364.8, 1004.4, 1152.0)
+z0 = charts.hold_camera(2.0, 8.6, area, 1080, 1920)
+z1 = charts.hold_camera(5.0, 8.6, area, 1080, 1920)
+z2 = charts.hold_camera(6.2, 8.6, area, 1080, 1920)
+check("chart is still while it builds", z0 == (1.0, 540.0, 960.0))
+check("then the camera pushes in slowly", 1.0 < z1[0] < 1.06)
+check("long hold cuts to a closer framing", z2[0] >= 1.16)
+check("short chart: only a gentle push, no cut", charts.hold_camera(3.9, 4.0, area, 1080, 1920)[0] < 1.07)
+im = Image.new("RGB", (108, 192), (10, 20, 30))
+check("camera keeps the frame size", charts.apply_camera(im, 1.2, 54, 40).size == (108, 192))
+
 # re-hooks: one short clean question; the next chapter is told to answer it
 import types  # noqa: E402
 

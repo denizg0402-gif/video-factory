@@ -216,6 +216,46 @@ def inspect_video(kind, path):
     return fails, warns, sec
 
 
+PACING = {"short": (2.0, 7.0), "long": (1.0, 15.0)}  # min visual changes per 10 s, longest still stretch (s)
+
+
+def change_times(path, threshold=0.12, timeout=180):
+    """Times (s) where the picture visibly changes (cuts, new framing, pop-ups), measured on small frames."""
+    try:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-threads", "2", "-i", path, "-vf",
+                            f"scale=192:-2,select='gt(scene,{threshold})',metadata=print:file=-", "-an",
+                            "-f", "null", "-"], capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return [float(m) for m in re.findall(r"pts_time:([0-9.]+)", r.stdout)]
+
+
+def pacing(times, seconds):
+    """(changes per 10 s, longest stretch without a change, where it starts)."""
+    pts = [0.0] + sorted(t for t in times if 0 < t < seconds) + [seconds]
+    gaps = [(b - a, a) for a, b in zip(pts, pts[1:])]
+    longest, at = max(gaps) if gaps else (seconds, 0.0)
+    return len(pts) - 2, round(10 * (len(pts) - 2) / max(1.0, seconds), 2), round(longest, 1), round(at, 1)
+
+
+def inspect_pacing(kind, path, seconds):
+    """Editor's measure (like measuring a reference channel frame by frame): how often the picture changes and
+    the longest stretch where nothing changes - the moments viewers swipe away. Returns (warns, metrics)."""
+    if not seconds or not path or not os.path.exists(path):
+        return [], {}
+    times = change_times(path)
+    if times is None:
+        return [], {}
+    n, rate, longest, at = pacing(times, seconds)
+    lo, gap = PACING["short" if kind == "short" else "long"]
+    warns = []
+    if rate < lo:
+        warns.append(f"görüntü az değişiyor ({rate} değişim / 10 sn, hedef ≥{lo})")
+    if longest > gap:
+        warns.append(f"{int(at // 60)}:{int(at % 60):02d}'dan itibaren {longest:.0f} sn hiçbir şey değişmiyor")
+    return warns, {"changes": n, "per_10s": rate, "longest_still": longest, "longest_at": at}
+
+
 def inspect_frames(path, seconds, samples=24):
     """Yapım Müdürü's visual check: small frames across the video. Finds long dark stretches, a picture that
     hardly changes (viewers leave when nothing moves) and a weak first frame. Returns (warns, score 0-10)."""
@@ -287,6 +327,8 @@ def decide(kind, out=None):
     warns += vw
     fw, fscore = inspect_frames(os.path.join(out, meta.get("video", "")), sec)
     warns += fw
+    pw_, pace = inspect_pacing(kind, os.path.join(out, meta.get("video", "")), sec)
+    warns += pw_
     try:
         import learn
         previous = [x.get("title") for x in learn.load()[-30:] if x.get("title") != meta.get("title")]
@@ -307,7 +349,7 @@ def decide(kind, out=None):
     decision = "hold" if holds else "publish"
     meta["hold"] = holds
     meta["studio"] = {"decision": decision, "metadata_score": mscore, "thumbnail_score": tscore,
-                      "picture_score": fscore,
+                      "picture_score": fscore, "pacing": pace,
                       "seconds": round(sec or 0, 1), "warnings": warns[:12]}
     with open(meta_path, "w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=1, ensure_ascii=False)
@@ -354,6 +396,9 @@ def summary(kind, log, meta, holds, warns, sec, mscore, tscore, fscore=None):
         facts.append(f"kapak {tscore}/10")
     if fscore is not None:
         facts.append(f"görüntü {fscore}/10")
+    pace = (meta.get("studio") or {}).get("pacing") or {}
+    if pace.get("per_10s") is not None:
+        facts.append(f"tempo {pace['per_10s']} değişim/10 sn")
     if meta.get("localizations"):
         facts.append(f"{len(meta['localizations'])} dilde başlık")
     lines.append(" | ".join(facts))

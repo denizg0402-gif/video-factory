@@ -179,6 +179,11 @@ def report(subs, total_views, uploads, items, history, today, vids=None):
     good = sorted((a for a in w if w[a] > 1.15), key=lambda a: -w[a])
     if good:
         lines.append("Otomasyon daha çok bu tür hikayeleri seçecek: " + ", ".join(a.split(":")[0] for a in good[:3]))
+    try:
+        import comments  # noqa: PLC0415
+        lines += comments.report_lines()
+    except Exception:  # noqa: BLE001
+        pass
     lines += advice(vids, history, today)
     return "\n".join(lines)
 
@@ -225,6 +230,13 @@ def main(argv):
     _save(HISTORY, history)
     _save(VIDEOS, vids)
     print(f"snapshot saved: {subs} subscribers, {total_views} views, {len(uploads)} videos, {n} matched")
+    try:  # comment desk: what viewers say and ask for (read-only)
+        import comments  # noqa: PLC0415
+        newest = sorted((u for u in uploads if u.get("public")), key=lambda u: u.get("published", ""),
+                        reverse=True)[:10]
+        comments.update(tok, [u["id"] for u in newest])
+    except Exception as e:  # noqa: BLE001
+        print("comment desk skipped:", str(e)[:100])
     if not want_report:
         return 0
     msg = report(subs, total_views, uploads, items, history, today, vids)
