@@ -95,9 +95,14 @@ def find_stats(words, min_gap=6.0, start_after=3.0):
         clean = tok.strip(".,!?;:\"'()")
         if not re.search(r"\d", clean) or s < start_after:
             continue
-        parts = clean.split()  # the voice engine sometimes merges words, e.g. "By 2004"
+        parts = clean.split()  # the voice engine sometimes merges words, e.g. "By 2004" or "11, 2008"
         first = next(k for k, p in enumerate(parts) if re.search(r"\d", p))
-        clean = " ".join(parts[first:first + 3]).strip(".,!?;:\"'()")
+        years = [p.strip(".,!?;:\"'()") for p in parts if re.fullmatch(r"(1[89]|20)\d\d", p.strip(".,!?;:\"'()"))]
+        day_first = re.fullmatch(r"\d{1,2}", parts[first].strip(".,!?;:\"'()")) is not None
+        if years and day_first and "$" not in clean:
+            clean = years[0]  # 'August 11, 2008' -> a date: shown as AUGUST 2008, never '11, 2008'
+        else:
+            clean = " ".join(parts[first:first + 3]).strip(".,!?;:\"'()")
         nxt = words[i + 1][0].strip(".,!?;:\"'()").lower() if i + 1 < len(words) else ""
         label = f"{clean} {nxt}" if nxt in UNITS else clean
         digits = re.sub(r"[^\d]", "", clean)
@@ -113,8 +118,11 @@ def find_stats(words, min_gap=6.0, start_after=3.0):
             continue  # tiny numbers like "3 friends"
         if is_year and i > 0:
             prev = words[i - 1][0].strip(".,!?;:\"'()").lower()
+            before = words[i - 2][0].strip(".,!?;:\"'()").lower() if i > 1 else ""
             if prev in MONTHS:  # "MARCH 2020" says what happened when; a bare "2020" says little
                 label, s = f"{prev} {clean}", words[i - 1][1]
+            elif re.fullmatch(r"\d{1,2}", prev) and before in MONTHS:  # 'August 11, 2008'
+                label, s = f"{before} {clean}", words[i - 2][1]
         cands.append((score, s, label.upper()))
     picked = []
     for score, s, label in sorted(cands, key=lambda c: (-c[0], c[1])):
@@ -554,7 +562,8 @@ def punctuate(words, text):
     """The voice service returns words without punctuation; the captions need it to end a chunk at a full stop
     ('REVENUE IN OCTOBER 2000' crossed a sentence). Lines the timed words up with the script (difflib) and gives
     every matched word its written form. Unmatched words stay as they were; timings never change."""
-    toks = str(text or "").split()
+    # '$30,000—enough' is one written token but two spoken words: split at dashes, the dash ends a clause
+    toks = re.sub(r"\s*[—–]\s*", "— ", str(text or "")).split()
     if not words or not toks:
         return words
     if len(toks) == len(words):
@@ -579,7 +588,7 @@ def caption_chunks(words, max_words=3):
         text = str(w[0]).rstrip()
         nxt = words[k + 1] if k + 1 < len(words) else None
         sentence_end = text.endswith((".", "?", "!"))
-        clause_end = text.endswith((",", ";", ":")) and len(cur) >= 2
+        clause_end = text.endswith((",", ";", ":", "—")) and len(cur) >= 2
         pause = nxt is not None and nxt[1] - w[2] > 0.35 and len(cur) >= 2
         full = len(cur) >= max_words
         weak = text.lower().strip(",.;:!?\"'") in _WEAK_END and len(cur) < max_words + 1

@@ -112,7 +112,8 @@ def build_prompt(used, angle, pick=None):
         "cartoon-story Shorts): 1 = HOOK, a paradox stated as a plain fact, no setup, 10-16 words ('A company sold "
         "the ugliest shoe in America and made a billion dollars.'); 2 = SETTING in 1-2 lines, present tense, one exact "
         "number or year; 3-5 = ESCALATION, each beat bigger: people who doubt or mock the hero (critics, investors, "
-        "the press - what they REALLY said or did), the stakes climbing; 6 = a MYSTERY beat ('So why did it work?' or "
+        "the press - what they REALLY did, e.g. 'Seven investors passed.'; never put invented words in their "
+        "mouths), the stakes climbing; 6 = a MYSTERY beat ('So why did it work?' or "
         "'Wait...'); 7 = the PIVOT, start with 'You see,' and explain the real business trick with an everyday "
         "comparison the viewer knows ('like a restaurant that loses money on fries to sell you the drink'); "
         "8 = the ironic PAYOFF in one or two short lines - the biggest reveal comes last; last = a short question. "
@@ -453,7 +454,7 @@ def write_ass(words, path, hook_text="", skip=()):
                 end = start + 0.05
             parts = []
             for j, t in enumerate(ch):
-                tok = fx.ass_safe(str(t[0]).rstrip(".,;:")).upper()  # captions show no full stops
+                tok = fx.ass_safe(str(t[0]).rstrip(".,;:—")).upper()  # captions show no full stops
                 parts.append("{\\c&H00FFFF&\\fscx110\\fscy110}" + tok + "{\\c&HFFFFFF&\\fscx100\\fscy100}" if j == k else tok)
             lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{' '.join(parts)}")
     if hook_text:

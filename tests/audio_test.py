@@ -62,6 +62,12 @@ ch2 = fx.caption_chunks(pw, 2)
 check("no caption chunk crosses a full stop", not any("revenue." in " ".join(w[0] for w in c[:-1]) for c in ch2)
       and all(len(c) <= 3 for c in ch2))
 
+pd = fx.punctuate([("raise", 1.0, 1.3), ("$30,000", 1.3, 2.0), ("enough", 2.1, 2.4), ("to", 2.4, 2.5),
+                   ("buy", 2.5, 2.8)], "They raise $30,000—enough to buy")
+check("a dash ends a caption chunk", any(c[-1][0] == "$30,000—" for c in fx.caption_chunks(pd, 2)))
+check("a full date pops up as month and year", [x[1] for x in fx.find_stats(
+    [("on", 9.0, 9.2), ("August", 9.2, 9.6), ("11, 2008", 9.6, 10.4)], start_after=3)] == ["AUGUST 2008"])
+
 # pop-up numbers: a month goes with its year; bare years leave room for money and counts
 ws = [("In", 3.5, 3.7), ("March", 3.7, 4.1), ("2020", 4.1, 4.6), ("bookings", 4.6, 5.0), ("fell", 5.0, 5.3),
       ("By", 9.0, 9.2), ("2021", 9.2, 9.7), ("it", 9.7, 9.8), ("raised", 9.8, 10.2),

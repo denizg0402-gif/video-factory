@@ -187,6 +187,9 @@ SCOUT_RULES = (
     "company history. Bad: 'The Rise of LEGO: From Carpentry to Empire', 'The History of Zoom'. Good: 'The Toy "
     "Company That Almost Died From Too Many Ideas', 'Why Blockbuster Laughed Netflix Out of the Room', 'The Typo "
     "That Named Google'.\n"
+    "Only stories famous enough to be in Wikipedia (the company's article or the story's own article): never a "
+    "small anecdote you are not sure really happened ('a wrong barcode', 'a wrong-turn road trip', 'a silly ad "
+    "that sparked a boom'). Every candidate the researcher cannot confirm costs a day's quota.\n"
 )
 _GENERIC = re.compile(r"\b(rise of|'s rise|history of|story of|evolution of|journey|from .{3,40} to |the numbers|"
                       r"meteoric|explained|overview|global expansion|global giant|toy empire|to global)\b", re.I)
