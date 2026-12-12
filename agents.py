@@ -992,7 +992,8 @@ COMEDY_RULES = (
     "No puns, no slapstick, no 'imagine if', no jokes about real people's looks, no mean jokes about victims. "
     "A joke must never change or add a fact or a number. A comparison must be TRUE and make sense (1,140 a "
     "second is NOT 'more than the seconds in a lunch break'); if you are not sure, use irony instead of a "
-    "comparison. No vague filler like 'you'll feel it in your bones' or 'buckle up'.\n"
+    "comparison. No vague filler like 'you'll feel it in your bones' or 'buckle up'. Read the joke literally: "
+    "if it means nothing ('who needs rent when you can eat your investors?'), cut it.\n"
 )
 
 
@@ -1175,8 +1176,9 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
               + (f"Problems: {'; '.join(reasons)}.\n" if reasons else "") +
               "Write 4 alternative first sentences, each max 18 words, each using a different formula: (1) the "
               "most dramatic REAL moment, dropped in the middle of the action (a documented event, never an invented "
-              "scene: no clerks, doors, ink or rain that the facts do not mention); (2) a contradiction or irony; (3) the "
-              "stakes as a hard number; (4) a question the video answers. Only facts from the script or the fact "
+              "scene: no clerks, doors, ink or rain that the facts do not mention); (2) a paradox stated as a plain fact, "
+              "no setup (the formula of the most-watched story Shorts: 'A company sold the ugliest shoe in America "
+              "and made a billion dollars.'); (3) the stakes as a hard number; (4) a question the video answers. Only facts from the script or the fact "
               "sheet - never invent what a number means or why something happened; no greetings, no 'did you "
               "know', never open with a date. Then score the current sentence and "
               "each alternative 1-10 for 'would a scrolling viewer stop?'.\n" + sheet[:3000] +
