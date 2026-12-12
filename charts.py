@@ -450,7 +450,9 @@ def draw_counter(img, d, ch, area, t, dur, w, vertical, events):
     f = F(size * pop)
     text_c(d, (cx + 8, cy + 8), s, f, INK)
     text_c(d, (cx, cy), s, f, PALETTE[0] if trend(ch) == "down" else PALETTE[2], stroke=max(5, int(size / 14)))
-    if not (_norm_words(label) and _norm_words(label) <= _norm_words(fmt(v, ch["prefix"], ch["suffix"]))):
+    # no label when the number already says it ('86 yrs' + 'YEARS') or the label is only a number ('600B' + '600')
+    if re.search(r"[A-Za-z]", str(label)) and not (
+            _norm_words(label) and _norm_words(label) <= _norm_words(fmt(v, ch["prefix"], ch["suffix"]))):
         ls = size * 0.32  # (no label when the number already says it: '86 yrs' + 'YEARS')
         lf = F(ls)
         while d.textlength(label.upper(), font=lf) > (x1 - x0) * 0.92 and ls > 14:  # the label always fits

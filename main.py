@@ -174,8 +174,7 @@ def generate_script(used):
                 data = parse_json(fn(prompt))
                 for k in ("title", "topic", "description", "hook_text"):
                     data[k] = norm_text(data.get(k)).strip()
-                data["topic"] = re.sub(r"^\s*(?:" + "|".join(re.escape(a.split(":")[0]) for a in ANGLES)
-                                       + r")\s*[:\-–—]\s*", "", data["topic"], flags=re.I)  # no angle labels
+                data["topic"] = clean_topic(data["topic"], angle, pick, data.get("brand"))
                 cast = data.get("cast") if isinstance(data.get("cast"), dict) else {}
                 data["cast"] = {"main": cast.get("main") if isinstance(cast.get("main"), dict) else {},
                                 "rival": cast.get("rival") if isinstance(cast.get("rival"), dict) else None}
@@ -515,6 +514,23 @@ def main_look(data):
             tie = "#1a1a1a"
         look["suit"], look["tie"] = rig._hex(suit, look["suit"]), rig._hex(tie, look["tie"])
     return look
+
+
+def clean_topic(topic, angle, pick=None, brand=""):
+    """The story's topic, never the angle: writers copy 'THE RISE: the one move that turned a small start into a
+    giant' into the topic. The label is removed; if what is left is the angle's own description, the
+    researched story topic is used instead (it is what the video is about)."""
+    t = re.sub(r"^\s*(?:" + "|".join(re.escape(x.split(":")[0]) for x in ANGLES) + r")\s*[:\-–—]\s*", "",
+               str(topic or ""), flags=re.I).strip()
+    desc = set(re.findall(r"[a-z]+", str(angle or "").split(":", 1)[-1].lower())) - {"a", "the", "and", "of", "to"}
+    words = set(re.findall(r"[a-z]+", t.lower())) - {"a", "the", "and", "of", "to"}
+    copied = bool(desc) and len(words & desc) >= max(3, 0.6 * len(words))
+    fallback = str((pick or {}).get("topic") or "").strip()
+    if (copied or not t) and fallback:
+        return fallback
+    if copied and brand:
+        return f"{brand}: {t}"
+    return t
 
 
 def make_cast(data, h, w=None):

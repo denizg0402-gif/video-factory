@@ -193,6 +193,7 @@ def fake_hook(prompt, check_fn):
         return {"supported": "wife" in prompt.split("SENTENCE:")[1].split("\n")[0]}
     d = {"current_score": 4, "options": [{"text": "In 1928 a mouse was born.", "score": 9},
                                          {"text": "Mickey almost earned $9 million in a week.", "score": 9.5},
+                                         {"text": "Walt's destiny ignites as the ink dries on Mickey.", "score": 9.8},
                                          {"text": "Walt's wife saved Mickey Mouse from a terrible name.", "score": 8}]}
     assert check_fn(d)
     return d
@@ -201,7 +202,8 @@ def fake_hook(prompt, check_fn):
 s = sc(["In 1928, Walt Disney sat down with a new character idea and a pen."] + STORY[1:])
 new = agents.hook_doctor(fake_hook, s)
 check("hook doctor replaces a slow opening", new.startswith("Walt's wife saved") and s[0]["narration"].startswith(new))
-check("hook doctor refuses date openings and new numbers", "$9" not in s[0]["narration"] and "In 1928 a mouse" not in s[0]["narration"])
+check("hook doctor refuses date openings, new numbers and melodrama", "$9" not in s[0]["narration"]
+      and "In 1928 a mouse" not in s[0]["narration"] and "destiny" not in s[0]["narration"])
 
 
 def fake_hook_meh(prompt, check_fn):
@@ -272,7 +274,13 @@ cs = [{"narration": "a", "chart": {"type": "counter", "title": "Valuation", "poi
 check("repeated chart dropped, others kept", agents.drop_repeated_charts(cs) == 1 and cs[2]["chart"] is None
       and cs[1]["chart"] is not None)
 
-# 14. number checks used by every agent
+# 14. description sentences with a number nobody checked are dropped (a worked-out 'every 0.88 seconds')
+kn = agents._numbers("36 billion bricks a year, about 1,140 per second. Patent filed in 1958.")
+dd = agents.verified_text("A brick every 0.88 seconds? The 1958 patent made 36 billion bricks a year possible. #lego", kn)
+check("unchecked decimal sentence dropped, true one kept", "0.88" not in dd and "1958 patent" in dd and "#lego" in dd)
+check("small whole counts are not claims", agents._nums_ok("3 founders and 2 cereals", kn))
+
+# 15. number checks used by every agent
 check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._numbers(SHEET)))
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 

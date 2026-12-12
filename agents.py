@@ -639,14 +639,28 @@ def _nums_ok(text, known):
             v = float(m.group(1).replace(",", ""))
         except ValueError:
             continue
-        if v <= 12 and not m.group(2):
-            continue
+        if v <= 12 and not m.group(2) and "." not in m.group(1):
+            continue  # small whole counts ('3 mistakes'); a decimal like '0.88 seconds' is a claim and is checked
         scale = {"trillion": 1e12, "billion": 1e9, "bn": 1e9, "b": 1e9, "million": 1e6, "m": 1e6,
                  "thousand": 1e3, "k": 1e3}.get(m.group(2) or "", 1)
         cands = {v, v * scale}
         if not any(abs(c - k) <= max(0.015 * abs(k), 1e-9) for c in cands for k in known if k):
             return False
     return True
+
+
+def verified_text(text, known):
+    """Drops every sentence of a description whose numbers are not in the research or the script (a sum
+    worked out by the writer - 'a brick every 0.88 seconds' - is wrong more often than not). Keeps the
+    order and the hashtags. Returns the text unchanged when nothing is left."""
+    import re
+    parts = re.split(r"(?<=[.!?])\s+", str(text or "").strip())
+    keep = [s for s in parts if _nums_ok(s, known)]
+    if len(keep) == len(parts):
+        return text
+    dropped = [s for s in parts if s not in keep]
+    print(f"Agent 'standards editor': description sentences with unchecked numbers removed: {dropped[:2]}")
+    return " ".join(keep) if keep else text
 
 
 ACRONYMS = {"IPO", "CEO", "CFO", "COO", "USA", "US", "UK", "EU", "AI", "TV", "PC", "IBM", "AMD", "BMW", "HP", "GM",
@@ -874,6 +888,7 @@ def claim_check(ask, titles, description, screen_texts, sheet, script, topic="")
         fixed = str(data.get("fixed_description") or "").strip()
         if 40 <= len(fixed) <= 1000 and _nums_ok(fixed, known):
             description = fixed
+    description = verified_text(description, known)
     bad_screen = [str(x) for x in data.get("false_screen_texts") or [] if str(x).strip()]
     if bad or bad_screen or data.get("description_ok") is False:
         print(f"Agent 'standards editor': {len(bad)} misleading titles removed, screen texts flagged {bad_screen}"
@@ -1047,6 +1062,9 @@ def smart_tags(brand, topic, angle, given=(), limit=15):
 
 # languages whose viewers also watch English videos and are worth more to advertisers. No Hindi, Indonesian or
 # Turkish titles on purpose: they would pull the channel towards low-paying audiences.
+# melodrama reads as AI filler and promises a film, not a true story
+_PURPLE = re.compile(r"\b(destiny|ignit\w*|fate\b|fateful|little did|forever chang\w*|the world would never|"
+                     r"history was made|legend was born|empire was born)", re.I)
 _BAD_OPENING = re.compile(r"^\W*(?:in (?:the (?:early |late |mid-)?)?\d{4}s?\b|back in \d{4}|welcome|today\b|"
                           r"have you ever|ever wondered|let'?s\b|in this video|once upon|hey\b|hi\b|so,|"
                           r"imagine a world|picture this|did you know)", re.I)
@@ -1077,7 +1095,8 @@ def verify_claim(ask, sentence, sheet, script=""):
     prompt = ("You are a strict FACT CHECKER. Is EVERY claim in this sentence supported by the facts below, "
               "including what each number means (a valuation is not revenue, a cost is not a price, a total is not "
               "a yearly figure) and any cause or purpose the sentence states? Dramatic wording is fine; a new or "
-              "changed fact is not.\nSENTENCE: " + sentence + "\nFACTS:\n" + (sheet or "")[:4000] +
+              "changed fact is not, and neither is an invented scene detail: a person, an action, a sound, the "
+              "weather or an object the facts do not mention ('the clerk slams the seal', 'rain hit the window').\nSENTENCE: " + sentence + "\nFACTS:\n" + (sheet or "")[:4000] +
               "\nSCRIPT CONTEXT: " + script[:1500] +
               "\nReturn ONLY JSON: {\"supported\": true, \"why\": \"...\"}")
     try:
@@ -1104,7 +1123,8 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
                  if topic else "") + f"Current first sentence: \"{s0}\"\n"
               + (f"Problems: {'; '.join(reasons)}.\n" if reasons else "") +
               "Write 4 alternative first sentences, each max 18 words, each using a different formula: (1) the "
-              "most dramatic moment, dropped in the middle of the action; (2) a contradiction or irony; (3) the "
+              "most dramatic REAL moment, dropped in the middle of the action (a documented event, never an invented "
+              "scene: no clerks, doors, ink or rain that the facts do not mention); (2) a contradiction or irony; (3) the "
               "stakes as a hard number; (4) a question the video answers. Only facts from the script or the fact "
               "sheet - never invent what a number means or why something happened; no greetings, no 'did you "
               "know', never open with a date. Then score the current sentence and "
@@ -1129,7 +1149,7 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
             sc = float(o.get("score") or 0)
         except (TypeError, ValueError):
             continue
-        if (not t or len(t.split()) > 22 or _BAD_OPENING.match(t) or not _nums_ok(t, known)
+        if (not t or len(t.split()) > 22 or _BAD_OPENING.match(t) or _PURPLE.search(t) or not _nums_ok(t, known)
                 or not on_topic(t, topic)):
             continue
         if t[-1] not in ".!?":

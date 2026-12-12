@@ -24,7 +24,7 @@ import agents
 import learn
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
-                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, main_look, make_cast, norm_text, pick_background, real_claim, recheck, run,
+                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, main_look, make_cast, norm_text, pick_background, real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720
@@ -647,6 +647,7 @@ def main():
     print("Story angle:", angle)
     pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)")
     o = ask(outline_prompt(used, angle, pick), ok_outline)
+    o["topic"] = clean_topic(o["topic"], angle, pick, o.get("brand"))
     o["_pick"] = pick
     o["angle"] = angle
     o["chapters"] = o["chapters"][:N_CHAPTERS]

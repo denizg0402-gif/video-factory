@@ -69,6 +69,13 @@ jobs:
             ffmpeg -loglevel error -y -i "$V" -vf "fps=1/$STEP,$SC,tile=$TILE" -frames:v 1 previews/${KIND}_frames.jpg || true
             # the opening decides who stays: one frame every 2 seconds of the first 32 seconds
             ffmpeg -loglevel error -y -t 32 -i "$V" -vf "fps=1/2,$SC,tile=$TILE" -frames:v 1 previews/${KIND}_opening.jpg || true
+            # the longest stretch where the picture does not change (studio pacing inspector): 8 frames of it
+            AT=$(python3 -c "import json; p=(json.load(open('output/meta.json')).get('studio') or {}).get('pacing') or {}; print(p.get('longest_at', ''), p.get('longest_still', ''))" 2>/dev/null || true)
+            set -- $AT
+            if [ -n "${1:-}" ] && [ -n "${2:-}" ]; then
+              SSTEP=$(python3 -c "print(max(0.5, $2/8))")
+              ffmpeg -loglevel error -y -ss "$1" -t "$2" -i "$V" -vf "fps=1/$SSTEP,$SC,tile=$TILE" -frames:v 1 previews/${KIND}_still.jpg || true
+            fi
             # the narration of the first 30 seconds, with times, from the captions
             python3 - <<'PY' > previews/${KIND}_opening.txt || true
           import re
