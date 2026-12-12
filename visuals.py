@@ -188,7 +188,7 @@ def motion_segment(img_path, sec, out, w, h, motion=None, grade="", crop=None):
         "out": (f"1.18-0.18*on/{f}", cx, cy),
         "pan_l": ("1.15", f"(iw-iw/zoom)*(1-on/{f})", cy),
         "pan_r": ("1.15", f"(iw-iw/zoom)*on/{f}", cy),
-        "bob": ("1.1", cx, f"(ih-ih/zoom)/2+ih*0.012*sin(on/9)"),       # gentle 'alive' bounce
+        "bob": ("1.1", cx, "(ih-ih/zoom)/2+ih*0.012*sin(on/9)"),       # gentle 'alive' bounce
         "drift_up": ("1.14", cx, f"(ih-ih/zoom)*(1-on/{f})"),
         "breathe": ("1.08+0.03*sin(on/22)", cx, cy),                    # slow push in and out
     }[motion]
