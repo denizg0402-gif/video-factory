@@ -149,7 +149,7 @@ def chapter_prompt(o, i, titles):
         "invent weather, dialogue, quotes, feelings of real people or specific moments that are not documented; "
         "describe places only in general terms (an office, a factory). Avoid filler and clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
-        "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then.\n"
+        "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then. When a chapter has doubters (critics, investors, the press, rivals) let them doubt or laugh in what they REALLY said or did - the payoff lands harder. When you explain a business mechanism, start with 'You see,' or 'Here's the trick:' and compare it with something everyday the viewer knows (a lemonade stand, a gym membership, a restaurant menu).\n"
         "Write the narration as exactly 4 scenes. Each scene narration is 65-80 words, conversational "
         "English meant to be spoken aloud, short punchy sentences, no stage directions. Use only the key "
         "points and other facts you are certain about. Never invent numbers or quotes.\n"
@@ -892,6 +892,9 @@ def main():
 
     tags = agents.smart_tags(o.get("brand"), o.get("topic"), o.get("angle"),
                              [t.strip().lstrip("#") for t in o.get("tags", [])])
+    if ch_marks:  # YouTube only shows chapters when the first one starts at 0:00 and each lasts 10 s or more
+        ch_marks[0] = (0.0, ch_marks[0][1])
+        ch_marks = [m for k, m in enumerate(ch_marks) if k == 0 or m[0] - ch_marks[k - 1][0] >= 10]
     chapter_lines = "\n".join(f"{mmss(t)} {title}" for t, title in ch_marks)
     seen, checks = set(), []
     for v in verify:
