@@ -27,7 +27,8 @@ from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST,
                   add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, main_look, speakable, make_cast, norm_text, pick_background, real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 
-W, H = 1280, 720
+W, H = 1280, 720          # the picture is drawn at this size
+OUT_W, OUT_H = 1920, 1080  # and delivered at this size
 N_CHAPTERS = 8
 SEG = 4.5  # seconds per shot: a new camera framing every ~4.5s keeps attention
 CARD_SEC = 1.7  # full-screen chapter card between chapters
@@ -877,7 +878,10 @@ def main():
     fx.sfx_track(events, offset, WORK / "sfx.wav")
     music = fx.music_input(str(WORK), offset, fx.mood_for(o.get("angle")))
     final = OUT / "long.mp4"
-    fc = f"[0:v]{fx.CINEMA},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(offset, reveals=reveals)
+    # drawn at 720p (render time), delivered at 1080p: captions are drawn sharp at full size, and YouTube gives
+    # 1080p uploads a much higher bitrate (and VP9) than 720p ones
+    fc = (f"[0:v]scale={OUT_W}:{OUT_H}:flags=lanczos,{fx.CINEMA},{fx.subtitles_filter()}[v];"
+          + fx.final_audio_filter(offset, reveals=reveals))
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
