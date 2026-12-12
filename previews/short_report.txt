@@ -1,88 +1,91 @@
-Story angle: THE BIG MISTAKE: a famous business blunder and what it cost
-Agent 'story scout': Samsung - Galaxy Note 7: The Phone That Exploded Everywhere (40); Boeinge - Boeing 737 Max: The Crash That Grounded an Industry (37); Coca-Cola - The New Coke Disaster: How a Classic Taste Got Killed (37); Google - Google Glass: The Wearable That Went Blind (35)
-Agent 'researcher' (Wikipedia): SUPPORTED - Galaxy Note 7: The Phone That Exploded Everywhere (8 facts from Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series)
-Script by call_groq: Samsung’s Exploding Note 7: The $92 Recall Mistake
-Agent 'retention editor': improved 6 of 8 scenes
+Story angle: THE COMEBACK: a company that almost died and came back
+Agent 'story scout': LEGO - The Brick Miracle: How LEGO Survived a $1.4 Billion Debt Crisis (37); LEGO - How LEGO’s ‘Star Wars’ License Saved the Company (36); Nintendo - The Comeback Console: Nintendo's Switch Saved the Company (35); Patagonia - The Unexpected Turnaround of Patagonia’s ‘Don't Buy This Jacket’ Campaign (33)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Brick Miracle: How LEGO Survived a $1.4 Billion Debt Crisis (0 facts from Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe)
+Agent 'researcher' (Wikipedia): SUPPORTED - Lego's Rise from Wooden Toys to Global Giant (10 facts from Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe)
+Script by call_groq: The LEGO Comeback: From 1932 Workshop to 600 Billion Bricks
+Agent 'retention editor': improved 1 of 7 scenes
 Agent 'fact checker': corrected 1 scenes
-Agent 'source checker': corrected 2 scenes against the research text
+Agent 'source checker': corrected 1 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
+Agent 'story editor': the script read like a timeline - rewrote 0 scenes as a story (still list-like)
 Agent 'comedy writer': added jokes to 2 scenes
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 3 scenes | weakest: scene 5
-Agent 'editor': shortened 162 -> 136 words
-Agent 'hook doctor': new opening (6 -> 9): A Note 7 exploded mid‑flight, forcing the FAA to ban the phone from every airline cabin.
+Agent 'producer': a rewrite added an unverified number, ignored
+Agent 'producer': 1 rewrites ignored (too long/short or unchanged)
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: scene 0 (hook) and scene 3 (humor)
+Agent 'editor': shortened 134 -> 127 words
+Agent 'hook doctor': new opening (6 -> 8): Lego’s name means “play well,” yet it began as a wooden toy shop in 1932.
+Agent 'fact checker': corrected 1 scenes
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': 6 misleading titles removed, screen texts flagged [] | All titles exaggerate or misstate facts: they imply a cost of $92, that 92 batteries exploded, that 92 phones burned, or that the phone exploded on a 
+Agent 'standards editor': 1 misleading titles removed, screen texts flagged ['600 BILLION BRICKS'] | Title 0 and the on‑screen text incorrectly use "brick" instead of "part"; the fact sheet states 600 billion *parts*, not bricks. All other titles accu
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 5 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (51.2s)
-SECONDS: 684
+Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
+HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
+HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (41.9s)
+SECONDS: 283
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-Samsung’s Note 7: 92 Reports and the Airline Ban
+LEGO: 5 MILLION Pieces Lost at Sea—What Happens Next?
 
 DESCRIPTION:
-The Samsung Galaxy Note 7 was recalled after 92 reports of overheating batteries, leading to a permanent shutdown of the model and bans on airline use.
+A quick look at how Lego survived near‑death and became the world’s biggest toy maker. From wooden toys to space‑age minifigures.
 
 #Shorts #business #brandstory
 
 TAGS:
-Samsung, Samsung history, Samsung story, Samsung documentary, Galaxy Note, Galaxy Note7, Business Blunder, Tech History, business mistakes, worst business decisions, business stories, animated business story, Boardroom Tales
+LEGO, LEGO history, LEGO story, LEGO documentary, Business Story, Brand Rise, Toy Industry, comeback story, business turnaround, business stories, animated business story, Boardroom Tales
 
-STORY ANGLE: THE BIG MISTAKE: a famous business blunder and what it cost
-FACT CHECKER AGENT CORRECTED: Adds required date/context for the 92 reports; (source) The source states the CPSC issued a recall notice on 15 September 2016 with 92 reports, but does not say Samsung ignored them until the ban; the claim of ignoring is unsupported and should be softened.; (source) The source provides no information about executives’ motives or a larger battery; this speculative detail should be softened to indicate it is reported, not confirmed.
+OTHER TITLE OPTIONS:
+- LEGO: How 1932 Began a Toy Empire
+- LEGO 1978: First Minifigures—Did They Change Everything?
+- LEGO 1947 Plastic Revolution—Why It Matters
+- LEGO 600 BILLION Parts—The Untold Mystery
+
+STORY ANGLE: THE COMEBACK: a company that almost died and came back
+FACT CHECKER AGENT CORRECTED: Corrects the timeline: the workshop started in 1932, the name was adopted in 1934.; (source) The source states the patent application was filed on that date by the Lego Group, not that 'he' patented it, and it does not mention sales lagging.
 PRODUCER SCORES: {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
-AI IMAGES USED: 6 | SCENES: {'ai background': 6, 'chart': 1, 'loop': 1}
+AI IMAGES USED: 0 | SCENES: {'drawn background': 5, 'chart': 1, 'loop': 1}
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- 31 August 2016 delayed shipments due to exploding batteries
-- 2 September 2016 suspended sales and announced exchange program
-- 1 September 2016 35 reports <0.2% volume sold
-- 15 September 2016 US CPSC recall 92 reports, 26 burns, 55 property damage
-- 14 October 2016 FAA and DOT banned Note 7 on flights even powered off
-- 11 October 2016 permanent production end
+- In 1932 Ole Kirk Christiansen began making wooden toys in Billund, Denmark.
+- In 1934 his company was named "Lego" meaning "play well" in Danish.
+- In 1947 Lego expanded to begin producing plastic toys.
+- In 1949 the business began producing an early version of interlocking bricks called "Automatic Binding Bricks".
+- In 1958 the modern brick design was developed and a patent application was filed on 28 January 1958 in Denmark.
+- In 1978 Lego produced the first minifigures.
+- As of July 2015, 600 billion Lego parts had been produced.
+- In 1997 more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England.
 
 STUDIO REPORT:
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 5 iş, 2 düzeltme
-Kalite: 5 iş, 3 düzeltme
-Yapım: 1 iş
-Yayın: 2 iş, sorun: Paketleyici (uyarı)
-Konu: Galaxy Note 7 | yapımcı puanı 7.0/10 | süre 51 sn | başlık/açıklama 10/10 | görüntü 10/10 | 4 dilde başlık
+İçerik: 6 iş, 2 düzeltme
+Kalite: 6 iş, 4 düzeltme
+Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
+Yayın: 2 iş
+Konu: Lego | yapımcı puanı 7.0/10 | süre 42 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.77 değişim/10 sn | 4 dilde başlık
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 5 iş, 2 düzeltme
-Kalite: 5 iş, 3 düzeltme
-Yapım: 1 iş
-Yayın: 2 iş, sorun: Paketleyici (uyarı)
-Konu: Galaxy Note 7 | yapımcı puanı 7.0/10 | süre 51 sn | başlık/açıklama 10/10 | görüntü 10/10 | 4 dilde başlık-----
+İçerik: 6 iş, 2 düzeltme
+Kalite: 6 iş, 4 düzeltme
+Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
+Yayın: 2 iş
+Konu: Lego | yapımcı puanı 7.0/10 | süre 42 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.77 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "short",
- "title": "Samsung’s Note 7: 92 Reports and the Airline Ban",
- "description": "The Samsung Galaxy Note 7 was recalled after 92 reports of overheating batteries, leading to a permanent shutdown of the model and bans on airline use.\n\nSources checked: Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#Shorts #business #brandstory",
+ "title": "LEGO: 5 MILLION Pieces Lost at Sea—What Happens Next?",
+ "description": "A quick look at how Lego survived near‑death and became the world’s biggest toy maker. From wooden toys to space‑age minifigures.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
  "tags": [
-  "Samsung",
-  "Samsung history",
-  "Samsung story",
-  "Samsung documentary",
-  "Galaxy Note",
-  "Galaxy Note7",
-  "Business Blunder",
-  "Tech History",
-  "business mistakes",
-  "worst business decisions",
+  "LEGO",
+  "LEGO history",
+  "LEGO story",
+  "LEGO documentary",
+  "Business Story",
+  "Brand Rise",
+  "Toy Industry",
+  "comeback story",
+  "business turnaround",
   "business stories",
   "animated business story",
   "Boardroom Tales"
@@ -90,22 +93,27 @@ Konu: Galaxy Note 7 | yapımcı puanı 7.0/10 | süre 51 sn | başlık/açıkl
  "thumbnail": null,
  "localizations": {
   "es": {
-   "title": "Samsung Note 7: 92 reportes y la prohibición aérea",
-   "description": "El Samsung Galaxy Note 7 fue retirado del mercado tras 92 casos de baterías sobrecalentadas, provocando su cierre definitivo y la prohibición de su uso en aviones.\n\nSources checked: Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#Shorts #business #brandstory"
+   "title": "LEGO: 5 MILLONES DE Piezas Perdidas en el Mar—¿Qué Sucede?",
+   "description": "Un vistazo rápido a cómo LEGO sobrevivió al borde de la muerte y se convirtió en el mayor fabricante de juguetes del mundo. De juguetes de madera a miniaturas de la era espacial.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "pt": {
-   "title": "Samsung Note 7: 92 relatos e proibição aérea",
-   "description": "O Samsung Galaxy Note 7 foi retirado do mercado após 92 relatos de baterias superaquecendo, levando ao desligamento permanente do modelo e à proibição de uso em companhias aéreas.\n\nSources checked: Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#Shorts #business #brandstory"
+   "title": "LEGO: 5 MILHÕES DE Peças Perdidas no Mar—O que Acontece?",
+   "description": "Um olhar rápido sobre como a LEGO sobreviveu à quase morte e se tornou o maior fabricante de brinquedos do mundo. De brinquedos de madeira a miniaturas da era espacial.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "fr": {
-   "title": "Samsung Note 7 : 92 signalements et interdiction aérienne",
-   "description": "Le Samsung Galaxy Note 7 a été rappelé après 92 signalements de batteries surchauffées, entraînant sa mise hors service définitive et l’interdiction d’usage sur les avions.\n\nSources checked: Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#Shorts #business #brandstory"
+   "title": "LEGO : 5 MILLIONS DE Pièces Perdues en Mer—Que Se Passe-t-Il?",
+   "description": "Un aperçu rapide de comment LEGO a survécu à la mort imminente et est devenu le plus grand fabricant de jouets du monde. Des jouets en bois aux miniatures de l’ère spatiale.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "de": {
-   "title": "Samsung Note 7: 92 Meldungen & Flugverbots",
-   "description": "Der Samsung Galaxy Note 7 wurde nach 92 Meldungen über überhitzte Batterien zurückgerufen, was zum dauerhaften Ausstieg des Modells und dem Flugzeugverbots führte.\n\nSources checked: Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series\nAnimated with AI-assisted tools; story researched and fact-checked.\n\n#Shorts #business #brandstory"
+   "title": "LEGO: 5 MILLIONEN Stücke im Meer Verloren—Was Dann?",
+   "description": "Ein schneller Blick darauf, wie LEGO dem Tod entging und zum größten Spielzeughersteller der Welt wurde. Vom Holzspielzeug zur Weltraum-Miniatur.\n\nSources checked: Wikipedia: Lego, Wikipedia: The Lego Group, Wikipedia: Lego Universe\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   }
  },
+ "alt_titles": [
+  "LEGO: How 1932 Began a Toy Empire",
+  "LEGO 1978: First Minifigures—Did They Change Everything?",
+  "LEGO 1947 Plastic Revolution—Why It Matters"
+ ],
  "video": "short.mp4",
  "hold": [],
  "studio": {
@@ -113,7 +121,13 @@ Konu: Galaxy Note 7 | yapımcı puanı 7.0/10 | süre 51 sn | başlık/açıkl
   "metadata_score": 10,
   "thumbnail_score": null,
   "picture_score": 10,
-  "seconds": 51.2,
+  "pacing": {
+   "changes": 20,
+   "per_10s": 4.77,
+   "longest_still": 7.0,
+   "longest_at": 16.6
+  },
+  "seconds": 41.9,
   "warnings": []
  }
 }
