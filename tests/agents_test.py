@@ -274,6 +274,36 @@ cs = [{"narration": "a", "chart": {"type": "counter", "title": "Valuation", "poi
 check("repeated chart dropped, others kept", agents.drop_repeated_charts(cs) == 1 and cs[2]["chart"] is None
       and cs[1]["chart"] is not None)
 
+# 13a. translations: European number formats are not 'new numbers'
+kt = agents._numbers("Why Crocs Gave Away 100,000 Free Shoes at $0.79 and $1.4 billion")
+check("100.000 / 100 000 / 0,79 / 1,4 Mrd. accepted", all(agents._nums_ok(agents.delocalize_numbers(x), kt) for x in
+      ("Crocs regaló 100.000 zapatos", "Crocs a offert 100 000 chaussures", "Aktie bei 0,79 $", "1,4 Mrd. Dollar")))
+check("a really new number is still caught", not agents._nums_ok(agents.delocalize_numbers("Crocs regaló 250.000"), kt))
+
+# 13a2. Gemini: a used-up model is skipped, the next one answers (quotas are per model)
+import requests as _rq  # noqa: E402
+
+
+class _GR:
+    def __init__(self, status, data, text=""):
+        self.status_code, self._d, self.text, self.ok = status, data, text, status == 200
+
+    def json(self):
+        return self._d
+
+
+_post, _gm = _rq.post, agents.gemini_models
+os.environ.setdefault("GEMINI_API_KEY", "x")
+agents.gemini_models = lambda key, pref=(): ["gemini-2.5-flash", "gemini-2.0-flash"]
+agents.GEMINI_STATE.update(dead=False, models=set())
+_rq.post = lambda url, **kw: (_GR(429, {}, "RESOURCE_EXHAUSTED exceeded your current quota") if "2.5" in url else
+                              _GR(200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}))
+txt_, _src, mdl = agents.grounded("q")
+check("used-up Gemini model skipped, next model answers", txt_ == "ok" and mdl == "gemini-2.0-flash"
+      and not agents.GEMINI_STATE["dead"])
+_rq.post, agents.gemini_models = _post, _gm
+agents.GEMINI_STATE.update(dead=False, models=set())
+
 # 13b. researcher: a generic 'rise of X' replacement is never used; the next real candidate wins
 _sc, _rs = agents.scout_candidates, agents.research_story
 agents.scout_candidates = lambda *a, **k: [{"topic": "LEGO debt myth", "brand": "LEGO"},

@@ -180,6 +180,8 @@ def call_gemini(prompt):
     if agents.GEMINI_STATE["dead"]:
         raise RuntimeError("Gemini key is out of quota today")
     for model in agents.gemini_models(key, GEMINI_MODELS):
+        if model in agents.GEMINI_STATE["models"]:
+            continue
         try:
             r = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -187,8 +189,8 @@ def call_gemini(prompt):
                 json={"contents": [{"parts": [{"text": prompt}]}],
                       "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}},
                 timeout=60)
-            if agents.gemini_quota_gone(r.status_code, r.text):
-                raise RuntimeError("Gemini key is out of quota today")
+            if agents.gemini_quota_gone(r.status_code, r.text, model):
+                raise RuntimeError(f"{model} is out of quota today")
             return check(r).json()["candidates"][0]["content"]["parts"][0]["text"]
         except Exception as e:  # noqa: BLE001  (503 busy / 404 retired / 429 quota -> next model)
             last = e

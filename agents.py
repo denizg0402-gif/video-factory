@@ -283,14 +283,19 @@ WEB_MODELS = [os.environ.get("GEMINI_SEARCH_MODEL"), "gemini-2.5-flash", "gemini
 
 
 GROUND_LOG = []  # what the grounded (Google Search) calls answered, for the run log / probe
-GEMINI_STATE = {"dead": False}  # set when the key is out of quota: no more waiting on Gemini in this run
+GEMINI_STATE = {"dead": False, "models": set()}  # free quotas are per model: a used-up model is skipped,
+GEMINI_DEAD_AFTER = 3                             # the whole key only after 3 models are used up
 
 
-def gemini_quota_gone(status, text):
+def gemini_quota_gone(status, text, model=None):
     if status == 429 and ("exceeded your current quota" in text or "RESOURCE_EXHAUSTED" in text):
-        if not GEMINI_STATE["dead"]:
-            print("Gemini: key is out of quota, skipping Gemini for the rest of this run")
-        GEMINI_STATE["dead"] = True
+        GEMINI_STATE["models"].add(model or "?")
+        if len(GEMINI_STATE["models"]) >= GEMINI_DEAD_AFTER or model is None:
+            if not GEMINI_STATE["dead"]:
+                print("Gemini: key is out of quota, skipping Gemini for the rest of this run")
+            GEMINI_STATE["dead"] = True
+        else:
+            print(f"Gemini: {model} is used up today, trying the next model")
         return True
     return False
 
@@ -306,6 +311,10 @@ def grounded(prompt, temperature=0.2):
     if GEMINI_STATE["dead"]:
         return None, [], None
     for model in gemini_models(key, WEB_MODELS):
+        if model in GEMINI_STATE["models"]:
+            continue
+        if GEMINI_STATE["dead"]:
+            break
         for attempt in range(2):
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -316,9 +325,9 @@ def grounded(prompt, temperature=0.2):
             except Exception as e:  # noqa: BLE001
                 GROUND_LOG.append(f"{model}: {str(e)[:120]}")
                 break
-            if gemini_quota_gone(r.status_code, r.text):
+            if gemini_quota_gone(r.status_code, r.text, model):
                 GROUND_LOG.append(f"{model}: out of quota")
-                return None, [], None
+                break
             if r.status_code in (429, 503) and attempt == 0:
                 time.sleep(8)
                 continue
@@ -994,15 +1003,24 @@ def punch_up(ask, scenes, sheet="", jokes=2, max_ratio=1.3, chunk=16):
                   "length (a few words longer at most). Leave every other scene alone.\n" + sheet[:3000] +
                   "\nScenes (JSON):\n" + json.dumps(_scenes_payload(part), ensure_ascii=False) +
                   "\nReturn ONLY JSON: {\"fixes\": [{\"i\": 3, \"narration\": \"...\"}]}")
-        try:
-            data = ask(prompt, lambda d: isinstance(d.get("fixes"), list))
-        except (Exception, SystemExit) as e:  # noqa: BLE001
-            print("Agent 'comedy writer' skipped:", str(e)[:100])
-            return total
-        fixes = [f for f in data["fixes"][:jokes] if isinstance(f, dict)
-                 and _nums_ok(str(f.get("narration", "")), known)]
         before = [s["narration"] for s in part]
-        total += _apply(part, fixes, 0.8, max_ratio, add_words=14)
+        got = 0
+        for attempt in range(2):  # a second try when every joke was thrown out (new numbers, wrong length)
+            try:
+                data = ask(prompt, lambda d: isinstance(d.get("fixes"), list))
+            except (Exception, SystemExit) as e:  # noqa: BLE001
+                print("Agent 'comedy writer' skipped:", str(e)[:100])
+                return total
+            raw = [f for f in data["fixes"][:jokes] if isinstance(f, dict)]
+            fixes = [f for f in raw if _nums_ok(str(f.get("narration", "")), known)]
+            got = _apply(part, fixes, 0.8, max_ratio, add_words=14)
+            if got or not raw:
+                break
+            print(f"Agent 'comedy writer': {len(raw)} jokes rejected ({len(raw) - len(fixes)} added a number, "
+                  "the rest changed the line too much) - one more try")
+            prompt += ("\nYOUR LAST JOKES WERE REJECTED: do not add any number, keep each line about as long as "
+                       "the original plus at most 12 words, and keep its facts word for word.")
+        total += got
         for s, old in zip(part, before):
             if s["narration"] != old:
                 s["joke"] = True  # the renderer gives a punchline a deadpan beat
@@ -1251,6 +1269,19 @@ def headlines(ask, scenes, sheet="", n=2, gap=6, skip=(0,)):
 LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German"}
 
 
+def delocalize_numbers(text):
+    """Spanish, Portuguese, French and German write 100,000 as 100.000 / 100 000 and 15.50 as 15,50. Turns
+    those back into English form so the number check compares like with like (it used to reject 3 of 4
+    good translations)."""
+    s = str(text or "")
+    s = re.sub(r"(?<=\d)[\u00a0\u202f ](?=\d{3}\b)", "", s)            # 100 000 -> 100000
+    s = re.sub(r"(?<=\d)\.(?=\d{3}(?:\D|$))", "", s)                   # 100.000 -> 100000
+    s = re.sub(r"(?<=\d),(?=\d{1,2}(?:\D|$))", ".", s)                  # 15,50 -> 15.50
+    s = re.sub(r"(\d)\s?(Mrd\.?|mil millones|bilhões|bilhão|milliards?)", r"\1 billion", s, flags=re.I)
+    s = re.sub(r"(\d)\s?(Mio\.?|millones|milhões|milhão|millions?)\b", r"\1 million", s, flags=re.I)
+    return s
+
+
 def translate_meta(ask, title, description):
     """Title + description in other languages: YouTube shows them to viewers who use those languages
     (the video stays English). Returns {lang: {"title", "description"}} or {} - never blocks a video."""
@@ -1275,9 +1306,10 @@ def translate_meta(ask, title, description):
             continue
         t = " ".join(str(v.get("title", "")).replace("<", "").replace(">", "").split())
         d = str(v.get("description", "")).replace("<", "").replace(">", "").strip()
-        if not (5 <= len(t) <= 100) or not _nums_ok(t, known) or t.lower() == title.lower():
+        if not (5 <= len(t) <= 100) or not _nums_ok(delocalize_numbers(t), known) or t.lower() == title.lower():
+            print(f"Agent 'translator': {k} title rejected: {t[:60]}")
             continue
-        out[k] = {"title": t, "description": d[:3000] if _nums_ok(d, known) else ""}
+        out[k] = {"title": t, "description": d[:3000] if _nums_ok(delocalize_numbers(d), known) else ""}
     print(f"Agent 'translator': titles in {len(out)} languages ({', '.join(out)})")
     return out
 

@@ -114,7 +114,7 @@ jobs:
 
       - name: Studio CEO decision (inspectors + publish or hold)
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 6
         run: python studio.py decide short
 
       - name: Pack into one file

@@ -14,7 +14,9 @@ import sys
 
 OUT = "output"
 RULES = {
-    "short": dict(video="short.mp4", w=1080, h=1920, min_s=25, max_s=62),
+    # Shorts may run up to 3 minutes; ours aim at ~55 s (the top story Shorts run about a minute), and a
+    # few seconds over must never fail a finished video
+    "short": dict(video="short.mp4", w=1080, h=1920, min_s=25, max_s=95),
     "long": dict(video="long.mp4", w=1280, h=720, min_s=240, max_s=900),
 }
 

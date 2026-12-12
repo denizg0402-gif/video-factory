@@ -204,8 +204,8 @@ def inspect_video(kind, path):
     if kind == "short":
         if sec > 180:
             fails.append(f"Short 3 dakikadan uzun ({sec:.0f} sn)")
-        elif sec > 62:
-            warns.append(f"Short 60 saniyeden uzun ({sec:.0f} sn)")
+        elif sec > 75:
+            warns.append(f"Short hedeften uzun ({sec:.0f} sn, hedef ~55)")
         if sec < 20:
             fails.append(f"Short çok kısa ({sec:.0f} sn)")
     else:
