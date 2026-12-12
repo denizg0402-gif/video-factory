@@ -41,6 +41,22 @@ vidIQ and other Shorts/thumbnail data, and YouTube's 2025 "inauthentic content" 
 - Pollinations (free images) now refuses anonymous use: removed.
 - HuggingFace hf-inference FLUX/SDXL return 410: kept only as dead fallbacks (marked dead on the first 410).
 
+## 3b. Night of 12-13 Dec: verified with 3 Short dry runs (Google, Airbnb) and 1 long dry run (Samsung)
+- Shorts came out at 38 s: the length editor now lifts a short draft to about 55 s.
+- Captions crossed full stops: words get the script's punctuation; dashes end a chunk; max 3 words.
+- Dates popped up as '11, 2008': now 'AUGUST 2008'.
+- Research took 'MC Hammer' and 'Cryptocurrency' pages: story searches take only brand-titled articles, plus
+  an exact title lookup ('Samsung Galaxy Note 7').
+- The scout proposed unconfirmable anecdotes (wrong barcode, 2011 Note 7): it now proposes only stories famous
+  enough for Wikipedia.
+- '<0.2%' was read as '0.2': symbols are spoken as words.
+- The pacing inspector warned about 'nothing changes' while the camera moved: it now measures motion too.
+- A cut at 62 s in QC would have failed the new ~55 s Shorts: the limit is now 95 s.
+- GitHub started a scheduled run 10 h late: there are now 5 daily chances, and a late video goes public 30 min
+  after it is ready.
+- Gemini quota is per model: a used-up model no longer disables the key.
+- Translations were rejected for '100.000' / '0,79': European number formats are understood.
+
 ## 4. What not to build (not possible or not worth it)
 - Pinned or posted comments, and retention per second: these need scopes that the device-flow sign-in does not allow.
 - Thumbnail Test & Compare: Studio only, no API. Our rescue job swaps to thumbnail B after 2-5 days instead.
