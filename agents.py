@@ -1346,9 +1346,18 @@ def web_verify(scenes, context, ask=None, pick=None):
     return notes, [s["title"] for s in sources][:8]
 
 
-def package(ask, script_text, brand_hint="", sheet=""):
+SHORT_TITLE_RULE = (
+    "- THIS IS A SHORT: every title follows the formulas of the most-watched story Shorts - 'Why ...', 'The ... "
+    "That ...', 'How a ...', 'What ... Really ...' - naming a surprising object or outcome WITHOUT giving the "
+    "answer, max 55 characters, at most one number (e.g. 'Why Crocs Gave Away 100,000 Free Shoes', 'The Ugly Shoe "
+    "That Saved Crocs'). Never a list of numbers, never the ending.\n"
+)
+
+
+def package(ask, script_text, brand_hint="", sheet="", kind="long"):
     """Packager: titles/thumbnail/description written from the FINAL script. Returns dict or {}."""
-    prompt = (PACKAGER_RULES + (f"Brand: {brand_hint}\n" if brand_hint else "") + sheet +
+    prompt = (PACKAGER_RULES + (SHORT_TITLE_RULE if kind == "short" else "")
+              + (f"Brand: {brand_hint}\n" if brand_hint else "") + sheet +
               "FINAL SCRIPT:\n" + script_text[:9000] +
               "\nReturn ONLY JSON: {\"titles\": [\"...\"], \"best_title\": 0, \"thumb_number\": \"...\", "
               "\"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", \"thumb_emotion\": \"shocked\", "

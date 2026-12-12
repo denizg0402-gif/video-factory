@@ -238,10 +238,15 @@ def plan_shots(sec, shot_len, has_char, rnd, first_wide=False, first=None, cuts=
     return shots
 
 
-def _camera(framing, w, h, char_box, p):
-    """Returns (zoom, centre_x, centre_y) in world pixels; p = 0..1 progress inside the shot."""
+CREEP = 0.03       # zoom per second while a shot holds (the top channels never sit dead still: ~0.1 %/frame)
+CREEP_MAX = 0.10
+
+
+def _camera(framing, w, h, char_box, p, held=None):
+    """Returns (zoom, centre_x, centre_y) in world pixels; p = 0..1 progress inside the shot, held = seconds
+    since the shot began (every hold creeps in slowly; moves still come in short bursts)."""
     cx0, cy_head, cy_body = char_box
-    drift = 1 + 0.02 * p  # the camera mostly holds still; moves come in short bursts
+    drift = 1 + (min(CREEP_MAX, CREEP * held) if held is not None else 0.02 * p)
     if framing == "medium" and cx0 is not None:
         return 1.35 * drift, cx0, cy_body
     if framing == "close" and cx0 is not None:
@@ -328,10 +333,11 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             s_idx = next((k for k, s in enumerate(shots) if s[0] <= t < s[1]), len(shots) - 1)
             s0, s1, framing = shots[s_idx]
             p = (t - s0) / max(0.01, s1 - s0)
-            z, cx, cy = _camera(framing, w, h, char_box, p)
+            z, cx, cy = _camera(framing, w, h, char_box, p, held=t - s0)
             if s_idx > 0 and t - s0 < MOVE_SEC and framing != "deadpan":
                 # instead of a hard cut, the camera glides to the new framing in a quick ease-out burst
-                pz, pcx, pcy = _camera(shots[s_idx - 1][2], w, h, char_box, 1.0)
+                ps0, ps1, pframing = shots[s_idx - 1]
+                pz, pcx, pcy = _camera(pframing, w, h, char_box, 1.0, held=ps1 - ps0)
                 q = 1 - (1 - (t - s0) / MOVE_SEC) ** 3
                 z, cx, cy = pz + (z - pz) * q, pcx + (cx - pcx) * q, pcy + (cy - pcy) * q
             for pt in punch_times:  # quick zoom punch on big numbers
@@ -341,10 +347,11 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             ox = oy = 0.0
             for st in shake_times:  # camera shake on dramatic words
                 dt = t - st
-                if 0 <= dt < 0.5:
-                    amp = 14 * (1 - dt / 0.5)
-                    ox += amp * math.sin(dt * 90)
-                    oy += amp * math.cos(dt * 77)
+                if 0 <= dt < 0.3:  # a hit: the offset flips every frame and is gone in ~8 frames
+                    amp = 12 * (1 - dt / 0.3)
+                    flip = 1 if int(dt * FPS) % 2 == 0 else -1
+                    ox += amp * flip
+                    oy += amp * 0.4 * -flip
             vw, vh = w / z, h / z
             x0 = min(max(0, cx - vw / 2 + ox / z), w - vw)
             y0 = min(max(0, cy - vh / 2 + oy / z), h - vh)
@@ -437,6 +444,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         proc.stdin.close()
         if proc.wait() != 0:
             raise SystemExit("scene render failed")
+    return shots
 
 
 # ---------------------------------------------------------------- characters lit by the scene
@@ -684,12 +692,26 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     if gag_at is not None:
         gag_at = min(gag_at, max(0.0, length - 1.0))
     foreground = rnd.choice(FOREGROUNDS) if (members and rnd.random() < 0.45) else None
-    render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
-                 punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
-                 prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
-                 foreground=foreground, beat=float(scene.get("_beat") or 0), cuts=cut_points(words, length))
+    shots = render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
+                         punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
+                         prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
+                         foreground=foreground, beat=float(scene.get("_beat") or 0), cuts=cut_points(words, length))
     scene["_sfx"] = scene_sounds(members, length, gag, gag_at, effect, len(extras))
+    if shot_len < 4.0:  # Shorts: a soft swish or tick on every camera cut, like the top story Shorts
+        scene["_sfx"] += cut_sounds(shots or [], scene["_sfx"])
     return punches, shakes
+
+
+def cut_sounds(shots, taken=()):
+    """(time, 'swish'|'tick') at each shot change after the first, alternating; skipped when another sound
+    already plays within 0.25 s (a cut sound never covers a gag or a footstep pattern)."""
+    out = []
+    for k, sh in enumerate(shots[1:]):
+        t = round(float(sh[0]), 3)
+        if any(abs(t - x[0]) < 0.25 for x in list(taken) + out):
+            continue
+        out.append((t, "swish" if k % 2 == 0 else "tick"))
+    return out
 
 
 GAG_SOUND = {"jump": "boing", "fall_over": "slide_down", "spin": "zip", "shiver": "wobble", "shrink": "deflate"}

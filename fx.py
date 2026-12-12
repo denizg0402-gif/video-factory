@@ -156,6 +156,25 @@ def make_whoosh(sec=0.7):
     return (sig / (np.abs(sig).max() + 1e-9) * 0.55).astype(np.float32)
 
 
+def make_swish(sec=0.24):
+    """A small, quiet air swish for a camera cut (the top Shorts put a sound on nearly every cut)."""
+    n = int(sec * SR)
+    t = np.linspace(0, 1, n, dtype=np.float32)
+    env = np.sin(np.pi * t ** 0.6) ** 2
+    white = np.random.randn(n).astype(np.float32)
+    hp = white - np.convolve(white, np.ones(6) / 6, mode="same")  # airy, not a rumble
+    sig = hp * env
+    return (sig / (np.abs(sig).max() + 1e-9) * 0.22).astype(np.float32)
+
+
+def make_tick(sec=0.07):
+    """A soft wooden tick for a camera cut."""
+    n = int(sec * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    sig = np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 90) + 0.4 * np.sin(2 * np.pi * 950 * t) * np.exp(-t * 60)
+    return (sig * 0.2).astype(np.float32)
+
+
 def make_pop(sec=0.11):
     n = int(sec * SR)
     t = np.arange(n, dtype=np.float32) / SR
@@ -327,7 +346,8 @@ def sfx_track(events, duration, path, work=None):
              "riser": make_riser(), "boing": make_boing(), "slide_down": make_slide_down(), "zip": make_zip(),
              "wobble": make_wobble(), "deflate": make_deflate(), "step": make_step(), "kaching": make_kaching(),
              "sparkle": make_sparkle(), "crackle": make_crackle(), "murmur": make_murmur(),
-             "confetti": make_confetti(), "puff": make_whoosh(1.0) * 0.5, "sting": make_sting()}
+             "confetti": make_confetti(), "puff": make_whoosh(1.0) * 0.5, "sting": make_sting(),
+             "swish": make_swish(), "tick": make_tick()}
     buf = np.zeros(int((duration + 1) * SR), dtype=np.float32)
     for t, kind in events:
         clip = clips.get(kind)

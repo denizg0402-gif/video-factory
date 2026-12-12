@@ -108,15 +108,21 @@ def build_prompt(used, angle, pick=None):
         "Rules:\n"
         "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then.\n"
         "- Do NOT list events like a timeline. Pick the single most surprising thread of the story and leave out facts "
-        "that do not serve it. A Short is one punchline, not a summary. Scene roles: 1 = hook (the most surprising "
-        "true claim or question), 2-3 = setup (who wanted what), 4-5 = the problem or the bold move, 6 = the twist, "
-        "7 = the payoff with a punchline, last = a short question. Each scene follows from the previous one "
-        "('but', 'so', 'then'), never a list of dates.\n"
+        "that do not serve it. A Short is one punchline, not a summary. The beats (the formula of the most-watched "
+        "cartoon-story Shorts): 1 = HOOK, a paradox stated as a plain fact, no setup, 10-16 words ('A company sold "
+        "the ugliest shoe in America and made a billion dollars.'); 2 = SETTING in 1-2 lines, present tense, one exact "
+        "number or year; 3-5 = ESCALATION, each beat bigger: people who doubt or mock the hero (critics, investors, "
+        "the press - what they REALLY said or did), the stakes climbing; 6 = a MYSTERY beat ('So why did it work?' or "
+        "'Wait...'); 7 = the PIVOT, start with 'You see,' and explain the real business trick with an everyday "
+        "comparison the viewer knows ('like a restaurant that loses money on fries to sell you the drink'); "
+        "8 = the ironic PAYOFF in one or two short lines - the biggest reveal comes last; last = a short question. "
+        "Each scene follows from the previous one ('but', 'so', 'then'), never a list of dates. Present tense "
+        "storytelling, contractions, sentences around 12 words.\n"
         "- Humor is observational: point out the irony or absurdity of what REALLY happened (e.g. 'They had one "
         "job.'), not random comparisons with unrelated things.\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
-        "- Total narration 105-130 words (about 45 seconds), 7-9 scenes, conversational English, short punchy sentences, "
+        "- Total narration 125-150 words (about 55 seconds; the top Shorts in this style run about a minute), 8-10 scenes, conversational English, short punchy sentences, "
         "told like a cartoon story: a character, a goal, a problem, ONE surprising twist near the end. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
@@ -149,7 +155,10 @@ def build_prompt(used, angle, pick=None):
         "(companies compared, 2-5 names), \"donut\" (market share %), \"counter\" (one shocking number, 1 point), "
         "\"title\": \"short title\", \"prefix\": \"$ or empty\", \"suffix\": \"B, M, % or empty\", "
         "\"points\": [[\"label\", number], ...]}. Only numbers you are sure about.\n"
-        "- Title max 70 characters, curiosity-driven, includes the brand name, no clickbait lies.\n"
+        "- Title max 60 characters, includes the brand name, in the style of the most-watched story Shorts: 'Why ...', "
+        "'The ... That ...', 'How a ... ' or 'What ... Really ...', naming a surprising object or outcome WITHOUT "
+        "giving the answer (e.g. 'Why Crocs Gave Away 100,000 Free Shoes', 'The Ugly Shoe That Saved Crocs'). "
+        "At most one number. No clickbait lies.\n"
         "- hook_text: 2-5 words ALL CAPS shown on screen during the first 3 seconds (e.g. 'THE $1 BILLION MISTAKE'). "
         "Any number in it must be a real number from the story (fact sheet), never invented.\n"
         "- verify: every number, date and claim in the script (including chart numbers).\n"
@@ -166,7 +175,7 @@ def build_prompt(used, angle, pick=None):
 def generate_script(used):
     angle = learn.pick_angle(ANGLES, "short")
     print("Story angle:", angle)
-    pick = agents.choose_story(ask, used, angle, "Short (45 seconds)")
+    pick = agents.choose_story(ask, used, angle, "Short (55 seconds)")
     for attempt in range(3):
         prompt = build_prompt(used, angle, pick)
         for fn in (call_groq, call_gemini, call_openrouter):
@@ -433,7 +442,7 @@ def write_ass(words, path, hook_text="", skip=()):
         f"Style: Hook,{fx.big_font_name()},172,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,150,1\n"
         + fx.stat_style(1080, 1920, 210) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
-    chunks = fx.caption_chunks(words, 3)
+    chunks = fx.caption_chunks(words, 2)  # top Shorts swap 1-2 words at a time: eyes stay on the action
     lines = []
     for i, ch in enumerate(chunks):
         chunk_end = chunks[i + 1][0][1] if i + 1 < len(chunks) else ch[-1][2] + 0.2
@@ -570,7 +579,7 @@ def write_short(used, S):
           (data.get("pick") or {}).get("topic", "no verified story, free writing"), topic=data.get("topic") or data["title"])
     S.log("content", "Senarist", "ok", f"{len(data['scenes'])} scenes, {words0} words", angle=data.get("angle", ""))
     # ---- agent team: retention editor -> fact checker -> packager
-    context = f"{data.get('topic')} | {data['title']} | YouTube Short, 40-55 seconds"
+    context = f"{data.get('topic')} | {data['title']} | YouTube Short, 50-60 seconds"
     agents.edit_for_retention(ask, data["scenes"], context, max_ratio=1.05,
                               length_rule="- this is a Short: make every scene SHORTER or equal, never longer.\n")
     notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []),
@@ -590,14 +599,14 @@ def write_short(used, S):
     n = agents.punch_up(ask, data["scenes"], agents.fact_sheet(data.get("pick")), jokes=2, max_ratio=1.3)
     S.log("content", "Komedi yazarı", "fixed" if n else "ok", f"{n} jokes added")
     scores, better_title = agents.producer_review(ask, data["scenes"], data["title"], data.get("hook_text", ""),
-                                                  "YouTube Short (45 seconds)", agents.fact_sheet(data.get("pick")),
+                                                  "YouTube Short (55 seconds)", agents.fact_sheet(data.get("pick")),
                                                   max_fix=3, max_ratio=1.4)
     data["producer"] = scores
     S.log("quality", "Yapımcı", "ok" if scores else "skip", str(scores or "no score"),
           producer_overall=(scores or {}).get("overall"))
     if better_title:
         data["title"] = better_title
-    agents.shorten(ask, data["scenes"], 125)  # ~45-50 seconds at Shorts speed
+    agents.shorten(ask, data["scenes"], 150)  # ~55-58 seconds at Shorts speed (studio warns past 60 s)
     hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short",
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
@@ -608,7 +617,7 @@ def write_short(used, S):
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),
-                        agents.fact_sheet(data.get("pick")))
+                        agents.fact_sheet(data.get("pick")), kind="short")
     known = "\n".join([" ".join(s["narration"] for s in data["scenes"]), agents.fact_sheet(data.get("pick")),
                        str((data.get("pick") or {}).get("source_text", ""))])
     agents.clean_package(pk, known)

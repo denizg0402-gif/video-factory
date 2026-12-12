@@ -50,6 +50,17 @@ check("same place is the same picture", scene.same_picture(room, room.copy()))
 check("a new place is a different picture", not scene.same_picture(room, street))
 check("after a chart (no picture) there is no whip", not scene.same_picture(room, None))
 
+# a sound on every cut (Shorts), alternating, never on top of another sound
+cs_ = scene.cut_sounds([(0, 2.5, "wide"), (2.5, 5.0, "close"), (5.0, 7.0, "medium"), (7.0, 9.0, "close")],
+                       [(5.1, "boing")])
+check("cut sounds on shot changes, skipped next to a gag", cs_ == [(2.5, "swish"), (7.0, "swish")])
+# the camera never sits dead still: every hold creeps in
+z_a = scene._camera("wide", 1080, 1920, (540, 700, 1000), 0.0, held=0.0)[0]
+z_b = scene._camera("wide", 1080, 1920, (540, 700, 1000), 1.0, held=2.5)[0]
+check("holds creep in (~0.1 %/frame)", 1.06 < z_b / z_a < 1.09)
+check("creep is capped on long shots", scene._camera("wide", 1080, 1920, (540, 700, 1000), 1.0, held=30)[0]
+      <= 1.05 * 1.1 + 1e-9)
+
 # a finished chart never just sits there: slow push, then a cut to a closer framing on long holds
 import charts  # noqa: E402
 

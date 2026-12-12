@@ -634,6 +634,8 @@ def thumbnails(o, plain_video, ai_bgs):
     if num and t1 and set(t1.upper().split()) <= set(num.upper().split()):
         weak = True  # '$30,000 CEREAL FUND' over 'CEREAL FUND' only repeats itself
     big_a, small_a = num or t1, (brand if weak and brand else t1) if num else brand
+    if num and small_a and len(str(small_a).split()) > 2 and brand and len(brand.split()) <= 2:
+        small_a = brand  # thumbnails with 3 words or fewer get more clicks (never cut a phrase in half)
     badge_a, fill_a, text_a = badge, (225, 20, 30), (255, 255, 255)
     shown = f"{big_a} {small_a}".upper()
     if brand and brand.upper() not in shown and len(brand) <= 18:
