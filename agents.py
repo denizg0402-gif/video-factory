@@ -395,12 +395,26 @@ WIKI_API = "https://en.wikipedia.org/w/api.php"
 WIKI_HEADERS = {"User-Agent": "BoardroomTalesBot/1.0 (https://denizg0402-gif.github.io/boardroom-tales/)"}
 
 
-def _wiki(params):
+def _wiki(params, tries=3):
+    """Wikipedia API call; a busy answer (429/5xx) or a dropped connection is tried again after a pause,
+    so one hiccup never turns a true story into 'not supported'."""
     import requests
-    r = requests.get(WIKI_API, params=dict(params, format="json", formatversion=2), headers=WIKI_HEADERS,
-                     timeout=30)
-    r.raise_for_status()
-    return r.json()
+    last = None
+    for k in range(tries):
+        try:
+            r = requests.get(WIKI_API, params=dict(params, format="json", formatversion=2), headers=WIKI_HEADERS,
+                             timeout=30)
+            if r.status_code == 429 or r.status_code >= 500:
+                raise requests.HTTPError(f"{r.status_code} busy")
+            r.raise_for_status()
+            return r.json()
+        except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as e:
+            last = e
+            transient = "busy" in str(e) or isinstance(e, (requests.ConnectionError, requests.Timeout))
+            if not transient or k == tries - 1:
+                raise
+            time.sleep(2 + 3 * k)
+    raise last
 
 
 def _n_facts(kind):

@@ -291,6 +291,10 @@ class _GR:
     def json(self):
         return self._d
 
+    def raise_for_status(self):
+        if not self.ok:
+            raise _rq.HTTPError(str(self.status_code))
+
 
 _post, _gm = _rq.post, agents.gemini_models
 os.environ.setdefault("GEMINI_API_KEY", "x")
@@ -327,6 +331,20 @@ sd = sc(["Crocs had a rough 2008.", "Shares sank 30% after the earnings cut, sli
          "Then came a comeback.", "Hospitals got free pairs.", "Sales rose.", "The end."])
 check("hook doctor skips an opening that repeats the next line", agents.hook_doctor(fake_dup, sd) == ""
       and sd[0]["narration"] == "Crocs had a rough 2008.")
+
+# 13c0. a busy Wikipedia answer is tried again
+_get, _sl = _rq.get, agents.time.sleep
+calls = []
+
+
+def _busy_then_ok(url, **kw):
+    calls.append(1)
+    return _GR(503, {}) if len(calls) == 1 else _GR(200, {"query": {"search": []}})
+
+
+_rq.get, agents.time.sleep = _busy_then_ok, (lambda s: None)
+check("Wikipedia hiccup retried", agents._wiki({"action": "query"}) == {"query": {"search": []}} and len(calls) == 2)
+_rq.get, agents.time.sleep = _get, _sl
 
 # 13c. research reads the story's own Wikipedia article first, not three company pages
 _w = agents._wiki
