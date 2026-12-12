@@ -52,6 +52,16 @@ check("captions never end on 'the' / 'of' / 'and'", not any(c.split()[-1].lower(
                                                             for c in chunks))
 check("captions break at commas and full stops", "in sales," in chunks and any(c.endswith("crashed.") for c in chunks))
 check("every word captioned once, in order", " ".join(chunks).split() == [w[0] for w in words])
+# captions: punctuation from the script, so a chunk never runs across a full stop
+tw = [("yet", 2.8, 3.0), ("it", 3.0, 3.1), ("dominates", 3.1, 3.4), ("ad", 3.4, 3.5), ("revenue", 3.5, 3.9),
+      ("In", 4.2, 4.3), ("October", 4.3, 4.7), ("2000", 4.7, 5.2), ("Google", 5.3, 5.6), ("launches", 5.6, 6.0)]
+txt = "Yet it dominates ad revenue. In October 2000, Google launches AdWords."
+pw = fx.punctuate(tw, txt)
+check("timed words get the script's punctuation", pw[4][0] == "revenue." and pw[7][0] == "2000," and pw[4][1] == 3.5)
+ch2 = fx.caption_chunks(pw, 2)
+check("no caption chunk crosses a full stop", not any("revenue." in " ".join(w[0] for w in c[:-1]) for c in ch2)
+      and all(len(c) <= 3 for c in ch2))
+
 # pop-up numbers: a month goes with its year; bare years leave room for money and counts
 ws = [("In", 3.5, 3.7), ("March", 3.7, 4.1), ("2020", 4.1, 4.6), ("bookings", 4.6, 5.0), ("fell", 5.0, 5.3),
       ("By", 9.0, 9.2), ("2021", 9.2, 9.7), ("it", 9.7, 9.8), ("raised", 9.8, 10.2),

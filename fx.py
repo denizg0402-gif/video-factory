@@ -546,6 +546,30 @@ _WEAK_END = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "and", "or",
              "as", "into", "than", "who", "which", "very", "so", "not", "no", "$"}
 
 
+def _norm_tok(t):
+    return re.sub(r"[^a-z0-9]", "", str(t).lower())
+
+
+def punctuate(words, text):
+    """The voice service returns words without punctuation; the captions need it to end a chunk at a full stop
+    ('REVENUE IN OCTOBER 2000' crossed a sentence). Lines the timed words up with the script (difflib) and gives
+    every matched word its written form. Unmatched words stay as they were; timings never change."""
+    toks = str(text or "").split()
+    if not words or not toks:
+        return words
+    if len(toks) == len(words):
+        return [(t, w[1], w[2]) for t, w in zip(toks, words)]
+    import difflib
+    a = [_norm_tok(w[0]) for w in words]
+    b = [_norm_tok(t) for t in toks]
+    out = list(words)
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            w = words[blk.a + k]
+            out[blk.a + k] = (toks[blk.b + k], w[1], w[2])
+    return out
+
+
 def caption_chunks(words, max_words=3):
     """Groups timed words into caption chunks that read like phrases: a chunk ends at a full stop, a comma,
     a pause in the voice or max_words - but never on a small word like 'the' or 'of' (it moves to the next)."""
@@ -558,7 +582,7 @@ def caption_chunks(words, max_words=3):
         clause_end = text.endswith((",", ";", ":")) and len(cur) >= 2
         pause = nxt is not None and nxt[1] - w[2] > 0.35 and len(cur) >= 2
         full = len(cur) >= max_words
-        weak = text.lower().strip(",.;:!?\"'") in _WEAK_END and len(cur) < max_words + 2
+        weak = text.lower().strip(",.;:!?\"'") in _WEAK_END and len(cur) < max_words + 1
         if sentence_end or ((clause_end or pause or full) and not weak):
             chunks.append(cur)
             cur = []

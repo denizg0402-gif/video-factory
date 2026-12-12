@@ -341,13 +341,6 @@ def clip_segment(clip, cdur, sub, out):
 
 
 # ---------------------------------------------------------------- Captions (highlighted words + chapter label)
-def align_tokens(words, text):
-    toks = text.split()
-    if len(toks) == len(words):
-        return [(t, w[1], w[2]) for t, w in zip(toks, words)]
-    return words
-
-
 def clean_tok(t):
     return re.sub(r"[{}\\]", "", t)
 
@@ -794,7 +787,7 @@ def main():
         last_bg = prev_bg = None
         for si, scene in enumerate(scenes):
             words, length, wav = voiced[n_scene]
-            words = align_tokens(words, scene["narration"])
+            words = fx.punctuate(words, scene["narration"])
             audio_parts.append(wav)
             part = WORK / f"part_{n_scene}.mp4"
             if scene.get("chart"):

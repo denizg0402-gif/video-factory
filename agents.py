@@ -406,7 +406,9 @@ def _n_facts(kind):
 
 _FILLER = {"how", "why", "the", "a", "an", "and", "of", "to", "that", "with", "its", "it", "epic", "disaster",
            "unexpected", "secret", "untold", "story", "true", "incredible", "shocking", "insane", "crazy", "via",
-           "darkest", "hour", "giant", "led", "brought", "back", "saved", "company", "near-death", "modern"}
+           "darkest", "hour", "giant", "led", "brought", "back", "saved", "company", "near-death", "modern",
+           "real", "gold", "mine", "behind", "every", "sauce", "made", "billions", "fortune", "overnight", "code",
+           "move", "one", "big", "bet", "genius", "trick", "hidden", "behind", "inside", "rise", "fall"}
 
 
 def wiki_text(topic, brand, limit=10000):
@@ -419,8 +421,10 @@ def wiki_text(topic, brand, limit=10000):
     # filled the list with 'Samsung', 'Samsung Electronics', 'Samsung Galaxy' and the story was 'not supported'
     core = " ".join(w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'&.-]*", str(topic))
                     if w.lower().strip("'s") not in _FILLER)
-    plan = [(f"{brand} {core}", 2), (core, 2), (brand, 4)]
-    for q, upto in plan:
+    # (query, fill the list up to, the brand must be in the TITLE): the story searches only take articles
+    # named after the brand ('Google Ads'), never 'Cryptocurrency' or 'MC Hammer' that merely mention it
+    plan = [(f"{brand} {core}", 2, True), (core, 2, True), (brand, 4, False)]
+    for q, upto, strict in plan:
         if len(titles) >= upto:
             continue
         if not str(q).strip():
@@ -438,7 +442,7 @@ def wiki_text(topic, brand, limit=10000):
             if any(x in t.lower() for x in ("(film)", "movie", "(video game)", "(album)", "(song)", "season",
                                             "(tv series)", "(novel)", "character")):
                 continue  # films, games and songs about the brand crowd out the company's real history
-            if bw and not any(w in hay for w in bw):
+            if bw and not any(w in (t.lower() if strict else hay) for w in bw):
                 continue  # must be about this brand
             if len(titles) < upto:
                 titles.append(t)

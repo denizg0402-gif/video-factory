@@ -453,7 +453,7 @@ def write_ass(words, path, hook_text="", skip=()):
                 end = start + 0.05
             parts = []
             for j, t in enumerate(ch):
-                tok = fx.ass_safe(t[0]).upper()
+                tok = fx.ass_safe(str(t[0]).rstrip(".,;:")).upper()  # captions show no full stops
                 parts.append("{\\c&H00FFFF&\\fscx110\\fscy110}" + tok + "{\\c&HFFFFFF&\\fscx100\\fscy100}" if j == k else tok)
             lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{' '.join(parts)}")
     if hook_text:
@@ -570,6 +570,9 @@ def recheck(S, scenes, checked, context, sheet):
     return len(notes)
 
 
+SHORT_WORDS = 135  # target narration length of a Short (expand() acts below 90 % of it)
+
+
 def write_short(used, S):
     """Everything with words: story, script, the agent team, titles, description, translations.
     Returns the finished script (render-ready). Raises SystemExit when no AI writer works."""
@@ -606,7 +609,9 @@ def write_short(used, S):
           producer_overall=(scores or {}).get("overall"))
     if better_title:
         data["title"] = better_title
-    agents.shorten(ask, data["scenes"], 150)  # ~55-58 seconds at Shorts speed (studio warns past 60 s)
+    # length: the top story Shorts run about a minute; a 38 s draft gets more true detail, a long one is cut
+    agents.expand(ask, data["scenes"], SHORT_WORDS, agents.fact_sheet(data.get("pick")))
+    agents.shorten(ask, data["scenes"], 150)  # ~55-58 seconds at Shorts speed
     hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short",
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
@@ -693,6 +698,7 @@ def main():
     prev_bg = None
     for i, scene in enumerate(data["scenes"]):
         words, length, wav = voiced[i]
+        words = fx.punctuate(words, scene["narration"])  # captions end chunks at full stops
         audio_parts.append(wav)
         out = WORK / f"scene_{i}.mp4"
         if scene.get("chart"):
