@@ -236,6 +236,13 @@ if __name__ == "__main__":
     f, st, msg, out = run("chanfail")
     check("youtube=https://youtu.be/VID123" in out, "a failed channel check never blocks a normal day")
 
+    import datetime as _dt
+    u = _dt.timezone.utc
+    check(upload.publish_time(_dt.datetime(2026, 12, 17, 2, 10, tzinfo=u)) == "2026-12-17T17:00:00Z",
+          "early run: public at 17:00 UTC the same day")
+    check(upload.publish_time(_dt.datetime(2026, 12, 17, 20, 7, 30, tzinfo=u)) == "2026-12-17T20:37:00Z",
+          "late GitHub run: public 30 min later the same day, never on top of tomorrow's video")
+
     os.environ["YT_AUTO_UPLOAD"] = "off"
     f, st, msg, out = run("ok")
     os.environ.pop("YT_AUTO_UPLOAD", None)

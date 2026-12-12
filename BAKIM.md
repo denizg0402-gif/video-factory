@@ -5,7 +5,7 @@ Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
 
 ## Her gün ne olur
 
-- 07:43'te video üretilir (bir gün uzun video, ertesi gün Shorts). Olmazsa 10:37 ve 13:07'de tekrar denenir.
+- Günde 5 deneme saati var (04:17, 07:43, 10:37, 13:07, 16:23 Türkiye saati). GitHub zamanlanmış işleri bazen saatlerce geç başlatıyor; ilk çalışan videoyu üretir, diğerleri saniyeler içinde atlar (bir gün uzun video, ertesi gün Shorts). Video 20:00'de (TR) yayına girer; geç kalırsa hazır olduktan 30 dakika sonra.
 - Video kalite kontrolünden geçer, sorun varsa baştan üretilir.
 - YouTube denetimi onaylandıysa video kendiliğinden yüklenir ve 20:00'de yayına girer (Amerika'da öğle saati).
 - Onaylanmadıysa zip dosyası gelir, videoyu elle yüklersin.

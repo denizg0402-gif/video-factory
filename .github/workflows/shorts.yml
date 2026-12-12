@@ -7,9 +7,13 @@ on:
     # GitHub sometimes skips scheduled runs, so there are backup times:
     # 04:43 / 07:37 / 10:07 UTC = 07:43 / 10:37 / 13:07 Turkey time (off the full hour:
     # GitHub delays or skips many scheduled runs at :00). Only one video per day is made.
+    # GitHub often starts scheduled runs hours late (seen 12 Dec: a 10:07 run began at 20:07), so there are
+    # five chances a day; the first one that runs makes the video, the rest skip in seconds
+    - cron: "17 1 * * *"
     - cron: "43 4 * * *"
     - cron: "37 7 * * *"
     - cron: "7 10 * * *"
+    - cron: "23 13 * * *"
   workflow_dispatch:
 
 permissions:

@@ -95,11 +95,14 @@ def today():
     return datetime.datetime.now(datetime.timezone.utc).date()
 
 
-def publish_time():
-    now = datetime.datetime.now(datetime.timezone.utc)
+def publish_time(now=None):
+    """Today at 17:00 UTC (noon in New York). GitHub sometimes starts scheduled runs hours late: a video that
+    is ready after that goes public 30 minutes later the same day - never tomorrow at 17:00, where it would
+    land on top of tomorrow's own video."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
     t = now.replace(hour=PUBLISH_HOUR_UTC, minute=0, second=0, microsecond=0)
-    if t - now < datetime.timedelta(hours=1):
-        t += datetime.timedelta(days=1)
+    if t - now < datetime.timedelta(minutes=30):
+        t = (now + datetime.timedelta(minutes=30)).replace(second=0, microsecond=0)
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
