@@ -502,24 +502,33 @@ def pick_background(scene, idx, w, h, pool, allow_new=True, seed=0):
         "drawn background"
 
 
+def main_look(data):
+    """The main character's look: the writer's choice, dressed in the brand's colours. The video and the
+    thumbnail use this same function, so the thumbnail shows the character the viewer will see."""
+    looks = data.get("cast") or {}
+    seed = sum(map(ord, data.get("topic", "x")))
+    look = rig.clean_look(looks.get("main"), seed)
+    colors = rig.brand_colors(data.get("brand"))
+    if colors:  # (the writers always name a suit colour, usually the same blue: the brand wins)
+        suit, tie = colors
+        if sum(rig._hex(tie, (0, 0, 0, 255))[:3]) > 640:  # a white tie would vanish on the white shirt
+            tie = "#1a1a1a"
+        look["suit"], look["tie"] = rig._hex(suit, look["suit"]), rig._hex(tie, look["tie"])
+    return look
+
+
 def make_cast(data, h, w=None):
     """Puppets are drawn at about their on-screen size (bigger = slower, not sharper)."""
     if w is not None and h > w:
         h = int(h * 0.62)
     looks = data.get("cast") or {}
     seed = sum(map(ord, data.get("topic", "x")))
-    main_look = rig.clean_look(looks.get("main"), seed)
-    colors = rig.brand_colors(data.get("brand"))
-    if colors:  # (the writers always name a suit colour, usually the same blue: the brand wins)
-        suit, tie = colors
-        if sum(rig._hex(tie, (0, 0, 0, 255))[:3]) > 640:  # a white tie would vanish on the white shirt
-            tie = "#1a1a1a"
-        main_look["suit"], main_look["tie"] = rig._hex(suit, main_look["suit"]), rig._hex(tie, main_look["tie"])
-    cast = {"main": rig.Puppet(main_look, int(h * 0.9), seed)}
+    look = main_look(data)
+    cast = {"main": rig.Puppet(look, int(h * 0.9), seed)}
     cast["rival"] = (rig.Puppet(rig.clean_look(looks["rival"], seed + 1), int(h * 0.9), seed + 1, facing=-1)
                      if looks.get("rival") else None)
     # the same character, facing the chart, drawn at the size it has next to a chart
-    cast["chart"] = rig.Puppet(main_look, int(h * (0.6 if w is not None and h > w else 0.8)), seed + 2, facing=-1)
+    cast["chart"] = rig.Puppet(look, int(h * (0.6 if w is not None and h > w else 0.8)), seed + 2, facing=-1)
     return cast
 
 

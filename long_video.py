@@ -24,7 +24,7 @@ import agents
 import learn
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
-                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, make_cast, norm_text, pick_background, real_claim, recheck, run,
+                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, main_look, make_cast, norm_text, pick_background, real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720
@@ -91,6 +91,9 @@ def outline_prompt(used, angle, pick=None):
     )
 
 
+STRUCTURE_LABEL = (r"^\s*(?:the\s+)?(?:payoff|pay-off|setup|set-up|climax|resolution|epilogue|prologue|aftermath|"
+                   r"rise|fall|crash|turnaround|twist|turning\s+point|lessons?|new\s+era|act\s+\w+|part\s+\w+)"
+                   r"\s*[-–—:|]\s+(?=\S)")
 CLIFF_WORDS = 9
 
 
@@ -229,6 +232,8 @@ def ok_outline(d):
         # writing jargon never reaches the screen or the description ('Cold open - The cancelled bookings')
         title = re.sub(r"^\s*(?:the\s+)?(?:cold\s+open|intro(?:duction)?|hook|teaser|outro|conclusion)\s*"
                        r"(?:[-–—:|.]\s*|$)", "", title, flags=re.I).strip()
+        # story-structure labels in front of the real title ('Payoff – Lessons from the Comeback')
+        title = re.sub(STRUCTURE_LABEL, "", title, flags=re.I).strip() or title
         kp = c.get("key_points", [])
         c["key_points"] = [norm_text(x) for x in kp] if isinstance(kp, list) else [norm_text(kp)]
         if not title and c["key_points"]:  # a chapter called only 'Cold open': name it after what happens
@@ -468,7 +473,22 @@ def draw_arrow(img, tip, color):
     img.alpha_composite(layer)
 
 
-def make_thumb(bg, big, small, badge, accent, arrow, path, char=None):
+def badge_colors(hex_color):
+    """(fill, text) for a brand-coloured badge: the brand colour, with black or white text that reads on it."""
+    try:
+        h = str(hex_color).lstrip("#")
+        rgb = tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    except (ValueError, TypeError):
+        return (225, 20, 30), (255, 255, 255)
+    lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]
+    if lum > 225:  # a white brand colour would vanish on the white outline: use dark grey
+        rgb = (35, 35, 35)
+        lum = 35
+    return rgb, ((20, 20, 20) if lum > 150 else (255, 255, 255))
+
+
+def make_thumb(bg, big, small, badge, accent, arrow, path, char=None, badge_fill=(225, 20, 30),
+               badge_text=(255, 255, 255)):
     img = ImageOps.fit(bg, (W, H), Image.LANCZOS, centering=(0.65, 0.45))
     img = ImageEnhance.Brightness(img).enhance(1.12)
     img = ImageEnhance.Contrast(img).enhance(1.25)
@@ -521,9 +541,9 @@ def make_thumb(bg, big, small, badge, accent, arrow, path, char=None):
     bf = ImageFont.truetype(fx.big_font_path(), 50)
     badge = clean_caps(badge) or "TRUE STORY"
     l, t, r, b = d.textbbox((0, 0), badge, font=bf)
-    d.rounded_rectangle((40, 30, 40 + (r - l) + 44, 30 + (b - t) + 30), radius=12, fill=(225, 20, 30),
+    d.rounded_rectangle((40, 30, 40 + (r - l) + 44, 30 + (b - t) + 30), radius=12, fill=tuple(badge_fill),
                         outline=(255, 255, 255), width=3)
-    d.text((62 - l, 45 - t), badge, font=bf, fill=(255, 255, 255))
+    d.text((62 - l, 45 - t), badge, font=bf, fill=tuple(badge_text))
     if arrow:
         if head:
             tip = (head[0] - head[2] - 10, head[1] + head[2] // 2)
@@ -584,7 +604,7 @@ def thumbnails(o, plain_video, ai_bgs):
     num = o.get("thumb_number", "")
     t1, t2 = o["thumb_texts"]
     brand = o.get("brand", "")
-    look = rig.clean_look((o.get("cast") or {}).get("main"), sum(map(ord, o.get("topic", "x"))))
+    look = main_look(o)  # the same character (and brand colours) as in the video
     emo_a = rig.clean_emotion(o.get("thumb_emotion") or "shocked")
     if emo_a in ("neutral", "thinking", "sad"):
         emo_a = "shocked"
@@ -597,8 +617,17 @@ def thumbnails(o, plain_video, ai_bgs):
     weak = (t1 or "").upper().strip("!?. ") in HYPE
     if num and t1 and set(t1.upper().split()) <= set(num.upper().split()):
         weak = True  # '$30,000 CEREAL FUND' over 'CEREAL FUND' only repeats itself
-    make_thumb(bg_a, num or t1, (brand if weak and brand else t1) if num else brand, badge, (255, 220, 0), False,
-               OUT / "thumbnail_a.jpg", char_a)
+    big_a, small_a = num or t1, (brand if weak and brand else t1) if num else brand
+    badge_a, fill_a, text_a = badge, (225, 20, 30), (255, 255, 255)
+    shown = f"{big_a} {small_a}".upper()
+    if brand and brand.upper() not in shown and len(brand) <= 18:
+        # viewers must see WHICH company it is: the brand name goes in the corner, in the brand's colour
+        badge_a = brand.upper()
+        cols = rig.brand_colors(brand)
+        if cols:
+            fill_a, text_a = badge_colors(cols[0])
+    make_thumb(bg_a, big_a, small_a, badge_a, (255, 220, 0), False, OUT / "thumbnail_a.jpg", char_a,
+               badge_fill=fill_a, badge_text=text_a)
     make_thumb(bg_b, brand or t2, t2, badge, (255, 70, 50), True, OUT / "thumbnail_b.jpg", char_b)
 
 

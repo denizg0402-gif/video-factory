@@ -82,6 +82,20 @@ o = {"topic": "Airbnb", "title": "How Airbnb survived", "_pick": None,
      "chapters": [{"title": "Cereal", "key_points": ["sold cereal"], "cliffhanger": "So who said yes?"},
                   {"title": "Y Combinator", "key_points": ["Paul Graham invested"]},
                   {"title": "The end", "key_points": ["IPO"]}]}
+import re  # noqa: E402
+
+lab = long_video.STRUCTURE_LABEL
+check("story-structure label removed from chapter titles",
+      re.sub(lab, "", "Payoff – Lessons from the Comeback", flags=re.I) == "Lessons from the Comeback"
+      and re.sub(lab, "", "Rise of the Machines", flags=re.I) == "Rise of the Machines")
+check("brand badge: readable text on the brand colour", long_video.badge_colors("#ffc72c")[1] == (20, 20, 20)
+      and long_video.badge_colors("#c8102e")[1] == (255, 255, 255))
+check("a white brand colour never vanishes", long_video.badge_colors("#ffffff")[0] == (35, 35, 35))
+import main as main_mod  # noqa: E402
+lk = main_mod.main_look({"brand": "Coca-Cola", "topic": "x", "cast": {"main": {"suit": "#2255aa"}}})
+check("thumbnail and video share the brand-coloured character",
+      lk == main_mod.main_look({"brand": "Coca-Cola", "topic": "x", "cast": {"main": {"suit": "#2255aa"}}})
+      and tuple(lk["suit"][:3]) == (200, 16, 46))
 p1 = long_video.chapter_prompt(o, 1, ["Cereal", "Y Combinator", "The end"])
 check("chapter answers the question the last one left open", "So who said yes?" in p1 and "Answer it" in p1)
 check("teaser points at the real next chapter", "The NEXT chapter is 'The end'" in p1)
