@@ -1,102 +1,87 @@
-Story angle: THE COMEBACK: a company that almost died and came back
-Agent 'story scout': Samsung - Samsung’s Galaxy Note 7 Disaster and the Epic Recovery with the S Series (36); Crocs - Crocs’ 2008 Collapse and the Unexpected Resurgence via Meme Culture (34); Harley‑Davidson - Harley‑Davidson’s Darkest Hour: How a 1970s Near‑Death Led to the Modern Biker Icon (33); GoPro - GoPro’s 2016 Crash and the Pivot That Brought It Back (32)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - Samsung’s Galaxy Note 7 Disaster and the Epic Recovery with the S Series (0 facts from Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - Crocs’ 2008 Collapse and the Unexpected Resurgence via Meme Culture (0 facts from Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - Harley‑Davidson’s Darkest Hour: How a 1970s Near‑Death Led to the Modern Biker Icon (0 facts from Wikipedia: Harley-Davidson, Wikipedia: Harley and the Davidsons, Wikipedia: Harley Davidson and the Marlboro Man, Wikipedia: Harley-Davidson Sportster)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - GoPro’s 2016 Crash and the Pivot That Brought It Back (0 facts from Wikipedia: GoPro, Wikipedia: GoPro Karma, Wikipedia: Nick Woodman)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - Samsung Note 7 Recall and Subsequent S Series Success (0 facts from Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series)
-Agent 'researcher' (Wikipedia): SUPPORTED - Crocs 2008 Crash and 2020-2022 Sales Surge (10 facts from Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2)
-Script by call_groq: Crocs' 30% Crash to 2022 Surge
-Agent 'retention editor': improved 0 of 7 scenes
+Story angle: THE HIDDEN MACHINE: how a company really makes its money
+Agent 'story scout': Uber - Uber’s Surge Pricing Algorithm: The Code That Made a Fortune Overnight (36); Coca‑Cola - The Secret Sauce: How Coca‑Cola’s Syrup Licensing Made Billions (35); Google - Google’s Ad Auction: The Real Gold Mine Behind Every Search (35); Patagonia - Patagonia’s ‘Don’t Buy This Jacket’ Campaign: Turning Anti‑Consumerism Into Profit (34)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - Uber’s Surge Pricing Algorithm: The Code That Made a Fortune Overnight (0 facts from Wikipedia: Uber, Wikipedia: Über, Wikipedia: Uber Eats)
+Agent 'researcher': suggested 'Uber’s Rapid Global Expansion' skipped (a general history, not one story)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Secret Sauce: How Coca‑Cola’s Syrup Licensing Made Billions (0 facts from Wikipedia: Capri-Sun, Wikipedia: Brand, Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company)
+Agent 'researcher' (Wikipedia): SUPPORTED - Google’s Ad Auction: The Real Gold Mine Behind Every Search (10 facts from Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome)
+Script by call_groq: Why Google’s Search Ads Hide a Gold Mine
+Agent 'retention editor': improved 7 of 8 scenes
 Agent 'fact checker': corrected 0 scenes
 Agent 'source checker': corrected 0 scenes against the research text
-Agent 'web fact checker' unavailable: ['gemini-2.5-flash: out of quota']
-Agent 'comedy writer': added jokes to 0 scenes
+Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
+Agent 'comedy writer': added jokes to 2 scenes
 Agent 'producer': 1 rewrites ignored (too long/short or unchanged)
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: Scene 0
-Agent 'hook doctor': new opening (6 -> 9): Crocs’ stock plunged 30% to $0.79 after the 2008 earnings cut announcement.
-Agent 'fact checker': corrected 1 scenes
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: scene 3, scene 4, scene 7
+Agent 'hook doctor': new opening (6 -> 9): Google lets ads appear in only 15 percent of searches, yet it dominates ad revenue.
+Agent 'fact checker': corrected 0 scenes
 Agent 'headline writer': 0 newspaper front pages
 Agent 'packager': new titles and thumbnail text
 Agent 'standards editor': titles and description are truthful
-Agent 'translator': titles in 1 languages (es)
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-Pollinations failed: 503 application/json; charset=utf-8 {"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"T
-Pollinations failed: 402 application/json; charset=utf-8 {"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (36.8s)
-SECONDS: 411
+Agent 'translator': titles in 4 languages (es, pt, fr, de)
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (38.0s)
+SECONDS: 377
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-Crocs 30% Stock Crash: $0.79 to $15.50—How They Recovered
+The 73% Secret Behind Google’s Ad Empire
 
 DESCRIPTION:
-Crocs saw a 30% stock plunge in 2008, hitting just $0.79. A bold pivot and free shoes for healthcare sparked a two‑digit sales rise through 2022.
+A calm narrator explains how Google’s tiny ad slice fuels massive revenue. You’ll learn the hidden Vickrey auction trick.
 
 #Shorts #business #brandstory
 
 TAGS:
-Crocs, Crocs history, Crocs story, Crocs documentary, Crocs Crash Sales Surge, business comeback, brand revival, stock crash, sales surge, comeback story, business turnaround, business stories, animated business story, Boardroom Tales
+Google, Google history, Google story, Google documentary, Google Ad Auction, Ad Auction, Business, Hidden Machine, Shorts, how it works, business model explained, business stories, animated business story, Boardroom Tales
 
 OTHER TITLE OPTIONS:
-- $0.79 to $15.50: Crocs’ 30% Crash & Comeback Explained
-- Crocs’ $2.3B Heydude Deal—Why It Was a Game Changer
-- How Crocs Turned 600 Jobs Lost Into 100,000 Free Pairs
-- Crocs 30% Drop: The Untold Story of a $0.79 Crash
+- Why Google Caps Ads at 15%
+- How Google’s Vickrey Auction Turns Clicks Into Gold
+- What If Google Only Shows Ads in 15% of Searches?
+- Google’s Hidden Engine: 15% Ads, 73% Revenue
 
-STORY ANGLE: THE COMEBACK: a company that almost died and came back
+STORY ANGLE: THE HIDDEN MACHINE: how a company really makes its money
 FACT CHECKER AGENT CORRECTED: nothing
 PRODUCER SCORES: {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
-AI IMAGES USED: 0 | SCENES: {'drawn background': 5, 'chart': 1, 'loop': 1}
+AI IMAGES USED: 6 | SCENES: {'ai background': 6, 'chart': 1, 'loop': 1}
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- claims a human should still verify
-- April 14, 2008 stock dropped 30% after‑hours
-- stock fell to $0.79 in 2008
-- price rebounded to $15.50 by November 2010
-- 600 Quebec City factory employees laid off
-- June 2020 HQ moved to Broomfield
-- 100,000 free pairs sent to hospitals in 2020
-- two‑digit sales rise annually from 2020 to 2022
-- best‑selling item on Amazon by 2022
-- February 2022 acquisition of Heydude for $2.3 billion
+- Google AdWords introduced October 2000
+- AdWords added cost‑per‑click Vickrey auction February 2002
+- Google generated 73% of revenues from advertising in 2025
+- Google only allowed ads in 15% of searches
+- Vickrey auction model charges second‑highest bid
 
 STUDIO REPORT:
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 1 düzeltme
-Kalite: 6 iş, 1 düzeltme
-Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
+İçerik: 6 iş, 2 düzeltme
+Kalite: 6 iş
+Yapım: 1 iş
 Yayın: 2 iş
-Konu: Crocs 2008 Crash and 2020-2022 Sales Surge | yapımcı puanı 7.0/10 | süre 37 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 2.99 değişim/10 sn | 1 dilde başlık
-Uyarılar: 0:09'dan itibaren 10 sn hiçbir şey değişmiyor
+Konu: Google Ad Auction | yapımcı puanı 7.0/10 | süre 38 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.52 değişim/10 sn | 4 dilde başlık
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 1 düzeltme
-Kalite: 6 iş, 1 düzeltme
-Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
+İçerik: 6 iş, 2 düzeltme
+Kalite: 6 iş
+Yapım: 1 iş
 Yayın: 2 iş
-Konu: Crocs 2008 Crash and 2020-2022 Sales Surge | yapımcı puanı 7.0/10 | süre 37 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 2.99 değişim/10 sn | 1 dilde başlık
-Uyarılar: 0:09'dan itibaren 10 sn hiçbir şey değişmiyor-----
+Konu: Google Ad Auction | yapımcı puanı 7.0/10 | süre 38 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.52 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "short",
- "title": "Crocs 30% Stock Crash: $0.79 to $15.50—How They Recovered",
- "description": "Crocs saw a 30% stock plunge in 2008, hitting just $0.79. A bold pivot and free shoes for healthcare sparked a two‑digit sales rise through 2022.\n\nSources checked: Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
+ "title": "The 73% Secret Behind Google’s Ad Empire",
+ "description": "A calm narrator explains how Google’s tiny ad slice fuels massive revenue. You’ll learn the hidden Vickrey auction trick.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
  "tags": [
-  "Crocs",
-  "Crocs history",
-  "Crocs story",
-  "Crocs documentary",
-  "Crocs Crash Sales Surge",
-  "business comeback",
-  "brand revival",
-  "stock crash",
-  "sales surge",
-  "comeback story",
-  "business turnaround",
+  "Google",
+  "Google history",
+  "Google story",
+  "Google documentary",
+  "Google Ad Auction",
+  "Ad Auction",
+  "Business",
+  "Hidden Machine",
+  "Shorts",
+  "how it works",
+  "business model explained",
   "business stories",
   "animated business story",
   "Boardroom Tales"
@@ -104,14 +89,26 @@ Uyarılar: 0:09'dan itibaren 10 sn hiçbir şey değişmiyor-----
  "thumbnail": null,
  "localizations": {
   "es": {
-   "title": "Caída del 30% de Crocs: de $0.79 a $15.50—¿Cómo se recuperaron?",
-   "description": "En 2008 Crocs sufrió una caída del 30% en sus acciones, alcanzando solo $0.79. Un giro audaz y la entrega de zapatos gratuitos a la sanidad impulsaron un aumento de ventas de dos dígitos hasta 2022.\n\nSources checked: Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "El secreto del 73% que impulsa el imperio publicitario de Google",
+   "description": "Un narrador tranquilo explica cómo la pequeña porción de anuncios de Google genera ingresos enormes. Descubre el truco oculto de la subasta de Vickrey.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+  },
+  "pt": {
+   "title": "O segredo de 73% que impulsiona o império de anúncios do Google",
+   "description": "Um narrador calmo explica como a pequena fatia de anúncios do Google gera receitas enormes. Você vai descobrir a técnica oculta da leilão de Vickrey.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+  },
+  "fr": {
+   "title": "Le secret du 73 % qui propulse l’empire publicitaire de Google",
+   "description": "Un narrateur calme explique comment la petite part publicitaire de Google génère d'énormes revenus. Vous découvrirez l'astuce cachée de l'enchère de Vickrey.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+  },
+  "de": {
+   "title": "Das 73%-Geheimnis hinter Googles Werbeimperium",
+   "description": "Ein ruhiger Erzähler erklärt, wie Googles winzige Werbeflanke enorme Einnahmen erzeugt. Du lernst das versteckte Vickrey-Auktion-Trick.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   }
  },
  "alt_titles": [
-  "$0.79 to $15.50: Crocs’ 30% Crash & Comeback Explained",
-  "Crocs’ $2.3B Heydude Deal—Why It Was a Game Changer",
-  "How Crocs Turned 600 Jobs Lost Into 100,000 Free Pairs"
+  "Why Google Caps Ads at 15%",
+  "How Google’s Vickrey Auction Turns Clicks Into Gold",
+  "What If Google Only Shows Ads in 15% of Searches?"
  ],
  "video": "short.mp4",
  "hold": [],
@@ -121,14 +118,12 @@ Uyarılar: 0:09'dan itibaren 10 sn hiçbir şey değişmiyor-----
   "thumbnail_score": null,
   "picture_score": 10,
   "pacing": {
-   "changes": 11,
-   "per_10s": 2.99,
-   "longest_still": 10.5,
-   "longest_at": 9.6
+   "changes": 21,
+   "per_10s": 5.52,
+   "longest_still": 4.1,
+   "longest_at": 28.7
   },
-  "seconds": 36.8,
-  "warnings": [
-   "0:09'dan itibaren 10 sn hiçbir şey değişmiyor"
-  ]
+  "seconds": 38.0,
+  "warnings": []
  }
 }
