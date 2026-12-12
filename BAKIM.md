@@ -113,6 +113,20 @@ otomasyon onu bir kez yedek başlığına, uzun videoda da yedek kapağına (B) 
 doğruluk kontrolünden geçmiş başlıklardır. 5 günden eski videolara dokunulmaz. Yapılan değişiklikler
 rescue_log.json dosyasına yazılır. Uzun videoların açıklamasında bir önceki uzun videoya "Watch next" linki var.
 
+## Günde asla iki video
+Yüklemeden önce otomasyon YouTube'a sorar: "kanala bugün video yüklendi mi?" Yüklendiyse ikinci video
+yüklenmez (bir çalıştırma yarıda kesilip kaydını yazamasa bile). Kayıt her durumda kaydedilir.
+
+## Yorum masası (comments.py)
+Her gün son 10 videonun yorumlarını okur (sadece okur: cevap yazmaz, silmez). Spam'i atlar. İzleyicilerin
+istediği markalar ("Nokia'yı yap!") hikaye avcısına öneri olarak gider; pazartesi raporunda yorum sayısı,
+en beğenilen yorum ve istekler yazar. Kayıt: viewer_requests.json (kullanıcı adı tutulmaz).
+
+## Tempo ölçümü
+Genel müdür her videoda görüntünün 10 saniyede kaç kez değiştiğini ve hiçbir şeyin değişmediği en uzun
+anı ölçer; çok uzun durgun an varsa raporda uyarır. Grafikler bitince kamera yavaşça yaklaşır, uzun
+grafiklerde yakın plana kesilir.
+
 ## YouTube kuralları ve para kazanma
 - Her yüklemede YouTube'un "Değiştirilmiş veya yapay içerik" sorusu **Evet** işaretlenir (test bunu her
   değişiklikte kontrol eder; yayın saati ayarlanırken de silinmez). "Çocuklar için yapılmadı" da işaretlenir.

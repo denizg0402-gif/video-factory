@@ -25,11 +25,14 @@ Script: writer -> **agent team** (retention editor, fact checker, packager for t
 - `studio.py` – the company: departments log their work, inspectors check the result, the CEO publishes or holds
 - `trends.py` – famous brands that are in the news this week (Wikipedia's most-read list)
 - `learn.py` / `stats.py` – which story angles get views; daily channel numbers and the Monday report
+- `comments.py` – the comment desk: reads comments (read-only), brands viewers ask for go to the story scout
+- `rescue.py` – second chance: a slow video switches once to its checked backup title / thumbnail
+- `newspaper.py` – spinning newspaper front pages for the big news moments
 - `bank.py` – finished scripts kept for days when every AI writer is down
 - `rig.py` – code-drawn puppet characters (looks, brand colours, emotions, poses, walking, blinking, talking)
 - `props.py` – code-drawn props (money bag, phone, coffee...) and effects (money rain, confetti, sparkles)
 - `scene.py` – animated scenes: camera framings, zoom punches, shakes, gags, deadpan beats after punchlines
-- `visuals.py` – AI backgrounds (with a daily budget)
+- `visuals.py` – AI backgrounds (with a daily budget; a free backup painter when the budget is used up)
 - `fx.py` – caption effects, the pizzicato score made in code, sound effects, audio mix
 - `charts.py` – animated charts: line, bar, versus, donut, counter, with callouts and the character
 - `qc.py` – technical quality control of the finished video; `health.py` – daily health check
