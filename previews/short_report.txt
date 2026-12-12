@@ -1,87 +1,90 @@
-Story angle: THE HIDDEN MACHINE: how a company really makes its money
-Agent 'story scout': Uber - Uber’s Surge Pricing Algorithm: The Code That Made a Fortune Overnight (36); Coca‑Cola - The Secret Sauce: How Coca‑Cola’s Syrup Licensing Made Billions (35); Google - Google’s Ad Auction: The Real Gold Mine Behind Every Search (35); Patagonia - Patagonia’s ‘Don’t Buy This Jacket’ Campaign: Turning Anti‑Consumerism Into Profit (34)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - Uber’s Surge Pricing Algorithm: The Code That Made a Fortune Overnight (0 facts from Wikipedia: Uber, Wikipedia: Über, Wikipedia: Uber Eats)
-Agent 'researcher': suggested 'Uber’s Rapid Global Expansion' skipped (a general history, not one story)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Secret Sauce: How Coca‑Cola’s Syrup Licensing Made Billions (0 facts from Wikipedia: Capri-Sun, Wikipedia: Brand, Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company)
-Agent 'researcher' (Wikipedia): SUPPORTED - Google’s Ad Auction: The Real Gold Mine Behind Every Search (10 facts from Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome)
-Script by call_groq: Why Google’s Search Ads Hide a Gold Mine
-Agent 'retention editor': improved 7 of 8 scenes
-Agent 'fact checker': corrected 0 scenes
+Story angle: THE RISE: the one move that turned a small start into a giant
+Agent 'story scout': Airbnb - The $2.5M Bet That Made Airbnb a Global Empire (38); Uber - How a 2005 ‘Wrong‑Turn’ Road Trip Gave Uber Its First Ride‑Sharing License (37); Nintendo - How a 1992 ‘Silly’ Ad for the Nintendo Game Boy Sparked the Mobile Gaming Boom (37); Crocs - How a Wrong Barcode Turned the Crocs Craze Into a Billion‑Dollar Brand (35)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $2.5M Bet That Made Airbnb a Global Empire (0 facts from Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Joe Gebbia)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - How a 2005 ‘Wrong‑Turn’ Road Trip Gave Uber Its First Ride‑Sharing License (0 facts from Wikipedia: Uber, Wikipedia: Über, Wikipedia: Uber Eats)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - How a 1992 ‘Silly’ Ad for the Nintendo Game Boy Sparked the Mobile Gaming Boom (0 facts from Wikipedia: Nintendo, Wikipedia: Nintendo Switch, Wikipedia: Wii, Wikipedia: Nintendo DS)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - How a Wrong Barcode Turned the Crocs Craze Into a Billion‑Dollar Brand (0 facts from Wikipedia: Crocs, Wikipedia: Croc, Wikipedia: Croc 2)
+Agent 'researcher': suggested 'Crocs Rise from Boat Show to Billion‑Dollar Brand' skipped (a general history, not one story)
+Agent 'researcher' (Wikipedia): SUPPORTED - Airbnb's 2008 Cereal Fundraising and Y Combinator Bet (8 facts from Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby)
+Script by call_groq: Why Cereal Fundraised a Startup
+Agent 'retention editor': improved 9 of 9 scenes
+Agent 'fact checker': corrected 1 scenes
 Agent 'source checker': corrected 0 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
 Agent 'comedy writer': added jokes to 2 scenes
 Agent 'producer': 1 rewrites ignored (too long/short or unchanged)
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: scene 3, scene 4, scene 7
-Agent 'hook doctor': new opening (6 -> 9): Google lets ads appear in only 15 percent of searches, yet it dominates ad revenue.
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: scene 2, scene 7, scene 0
+Agent 'hook doctor': rejected an opening - The facts confirm that the founders raised $30,000 from cereal sales, and that by March 2009 there were 2,500 listings. 
+Agent 'hook doctor': kept the opening (6/10)
 Agent 'fact checker': corrected 0 scenes
 Agent 'headline writer': 0 newspaper front pages
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': titles and description are truthful
+Agent 'standards editor': 1 misleading titles removed, screen texts flagged [] | All titles except #4 accurately reflect the verified facts about Airbnb’s $30,000 cereal fundraising. Title #4 exaggerates the impact by claiming the 
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (38.0s)
-SECONDS: 377
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (48.5s)
+SECONDS: 441
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-The 73% Secret Behind Google’s Ad Empire
+Why Airbnb Raised $30,000 in Cereal
 
 DESCRIPTION:
-A calm narrator explains how Google’s tiny ad slice fuels massive revenue. You’ll learn the hidden Vickrey auction trick.
+A tiny breakfast stall funds a global travel platform. The weird trick that sparked Airbnb’s rise.
 
 #Shorts #business #brandstory
 
 TAGS:
-Google, Google history, Google story, Google documentary, Google Ad Auction, Ad Auction, Business, Hidden Machine, Shorts, how it works, business model explained, business stories, animated business story, Boardroom Tales
+Airbnb, Airbnb history, Airbnb story, Airbnb documentary, Airbnb's Cereal Fundraising Combinator, startup, fundraising, Y Combinator, cereal, success story, startup story, business stories, animated business story, Boardroom Tales
 
 OTHER TITLE OPTIONS:
-- Why Google Caps Ads at 15%
-- How Google’s Vickrey Auction Turns Clicks Into Gold
-- What If Google Only Shows Ads in 15% of Searches?
-- Google’s Hidden Engine: 15% Ads, 73% Revenue
+- Did Airbnb Really Fund Itself With Breakfast?
+- How Airbnb Turned $30,000 Cereal Into Success
+- The Secret Behind Airbnb’s $30,000 Cereal Startup
 
-STORY ANGLE: THE HIDDEN MACHINE: how a company really makes its money
-FACT CHECKER AGENT CORRECTED: nothing
+STORY ANGLE: THE RISE: the one move that turned a small start into a giant
+FACT CHECKER AGENT CORRECTED: Removed invented detail about 1,200 boxes, which is not on the fact sheet.
 PRODUCER SCORES: {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
-AI IMAGES USED: 6 | SCENES: {'ai background': 6, 'chart': 1, 'loop': 1}
+AI IMAGES USED: 7 | SCENES: {'ai background': 7, 'chart': 1, 'loop': 1}
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- Google AdWords introduced October 2000
-- AdWords added cost‑per‑click Vickrey auction February 2002
-- Google generated 73% of revenues from advertising in 2025
-- Google only allowed ads in 15% of searches
-- Vickrey auction model charges second‑highest bid
+- Airbnb founded 2008 by Brian Chesky, Nathan Blecharczyk, and Joe Gebbia
+- Airbedandbreakfast.com launched August 11 2008
+- Founders raised $30,000 by selling Obama O's and Cap'n McCains cereal at the 2008 Democratic National Convention
+- Paul Graham invited founders to January 2009 Y Combinator winter session, providing $20,000 for 6% equity
+- By March 2009 site had 10,000 users and 2,500 listings
 
 STUDIO REPORT:
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 2 düzeltme
-Kalite: 6 iş
+İçerik: 6 iş, 1 düzeltme
+Kalite: 6 iş, 2 düzeltme
 Yapım: 1 iş
 Yayın: 2 iş
-Konu: Google Ad Auction | yapımcı puanı 7.0/10 | süre 38 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.52 değişim/10 sn | 4 dilde başlık
+Konu: Airbnb's 2008 Cereal Fundraising and Y Combinator Bet | yapımcı puanı 7.0/10 | süre 48 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 6.6 değişim/10 sn | 4 dilde başlık
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 2 düzeltme
-Kalite: 6 iş
+İçerik: 6 iş, 1 düzeltme
+Kalite: 6 iş, 2 düzeltme
 Yapım: 1 iş
 Yayın: 2 iş
-Konu: Google Ad Auction | yapımcı puanı 7.0/10 | süre 38 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.52 değişim/10 sn | 4 dilde başlık-----
+Konu: Airbnb's 2008 Cereal Fundraising and Y Combinator Bet | yapımcı puanı 7.0/10 | süre 48 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 6.6 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "short",
- "title": "The 73% Secret Behind Google’s Ad Empire",
- "description": "A calm narrator explains how Google’s tiny ad slice fuels massive revenue. You’ll learn the hidden Vickrey auction trick.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
+ "title": "Why Airbnb Raised $30,000 in Cereal",
+ "description": "A tiny breakfast stall funds a global travel platform. The weird trick that sparked Airbnb’s rise.\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
  "tags": [
-  "Google",
-  "Google history",
-  "Google story",
-  "Google documentary",
-  "Google Ad Auction",
-  "Ad Auction",
-  "Business",
-  "Hidden Machine",
-  "Shorts",
-  "how it works",
-  "business model explained",
+  "Airbnb",
+  "Airbnb history",
+  "Airbnb story",
+  "Airbnb documentary",
+  "Airbnb's Cereal Fundraising Combinator",
+  "startup",
+  "fundraising",
+  "Y Combinator",
+  "cereal",
+  "success story",
+  "startup story",
   "business stories",
   "animated business story",
   "Boardroom Tales"
@@ -89,26 +92,26 @@ Konu: Google Ad Auction | yapımcı puanı 7.0/10 | süre 38 sn | başlık/açı
  "thumbnail": null,
  "localizations": {
   "es": {
-   "title": "El secreto del 73% que impulsa el imperio publicitario de Google",
-   "description": "Un narrador tranquilo explica cómo la pequeña porción de anuncios de Google genera ingresos enormes. Descubre el truco oculto de la subasta de Vickrey.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Airbnb recaudó $30,000 con cereales",
+   "description": "Una pequeña taquilla de desayuno financió una plataforma de viajes global. El truco extraño que impulsó el ascenso de Airbnb.\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "pt": {
-   "title": "O segredo de 73% que impulsiona o império de anúncios do Google",
-   "description": "Um narrador calmo explica como a pequena fatia de anúncios do Google gera receitas enormes. Você vai descobrir a técnica oculta da leilão de Vickrey.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Airbnb Levantou $30.000 com Aveia",
+   "description": "Um pequeno quiosque de café da manhã financiou uma plataforma de viagens global. O truque estranho que impulsionou o crescimento da Airbnb.\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "fr": {
-   "title": "Le secret du 73 % qui propulse l’empire publicitaire de Google",
-   "description": "Un narrateur calme explique comment la petite part publicitaire de Google génère d'énormes revenus. Vous découvrirez l'astuce cachée de l'enchère de Vickrey.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Airbnb a levé 30 000$ avec du céréales",
+   "description": "Un petit stand de petit‑déjeuner finance une plateforme de voyage mondiale. Le truc bizarre qui a propulsé Airbnb.\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "de": {
-   "title": "Das 73%-Geheimnis hinter Googles Werbeimperium",
-   "description": "Ein ruhiger Erzähler erklärt, wie Googles winzige Werbeflanke enorme Einnahmen erzeugt. Du lernst das versteckte Vickrey-Auktion-Trick.\n\nSources checked: Wikipedia: Cryptocurrency, Wikipedia: MC Hammer, Wikipedia: Google, Wikipedia: Google Chrome\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Airbnb hat 30.000 $ mit Frühstücksflocken eingewirtschaftet",
+   "description": "Ein kleiner Frühstücksbude finanziert eine globale Reiseplattform. Der seltsame Trick, der Airbnb zum Aufstieg brachte.\n\nSources checked: Wikipedia: Airbnb, Wikipedia: Inside Airbnb, Wikipedia: Brian Chesky, Wikipedia: Murder of Sonia Exelby\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   }
  },
  "alt_titles": [
-  "Why Google Caps Ads at 15%",
-  "How Google’s Vickrey Auction Turns Clicks Into Gold",
-  "What If Google Only Shows Ads in 15% of Searches?"
+  "Did Airbnb Really Fund Itself With Breakfast?",
+  "How Airbnb Turned $30,000 Cereal Into Success",
+  "The Secret Behind Airbnb’s $30,000 Cereal Startup"
  ],
  "video": "short.mp4",
  "hold": [],
@@ -118,12 +121,12 @@ Konu: Google Ad Auction | yapımcı puanı 7.0/10 | süre 38 sn | başlık/açı
   "thumbnail_score": null,
   "picture_score": 10,
   "pacing": {
-   "changes": 21,
-   "per_10s": 5.52,
-   "longest_still": 4.1,
-   "longest_at": 28.7
+   "changes": 32,
+   "per_10s": 6.6,
+   "longest_still": 5.5,
+   "longest_at": 15.7
   },
-  "seconds": 38.0,
+  "seconds": 48.5,
   "warnings": []
  }
 }
