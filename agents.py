@@ -1239,7 +1239,7 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
         cur = float(data.get("current_score") or 0)
     except (TypeError, ValueError):
         cur = 0.0
-    ranked = []
+    ranked, why = [], {}
     for o in data["options"]:
         if not isinstance(o, dict):
             continue
@@ -1248,8 +1248,11 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
             sc = float(o.get("score") or 0)
         except (TypeError, ValueError):
             continue
-        if (not t or len(t.split()) > 22 or _BAD_OPENING.match(t) or _PURPLE.search(t) or not _nums_ok(t, known)
-                or not on_topic(t, topic)):
+        bad = ("empty/long" if not t or len(t.split()) > 22 else "weak start" if _BAD_OPENING.match(t) else
+               "melodrama" if _PURPLE.search(t) else "new number" if not _nums_ok(t, known) else
+               "off topic" if not on_topic(t, topic) else "")
+        if bad:
+            why[bad] = why.get(bad, 0) + 1
             continue
         if t[-1] not in ".!?":
             t += "."
@@ -1257,8 +1260,12 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
     ranked.sort(key=lambda x: -x[0])
     # the new opening must not say what the next lines say anyway ('plunged 30% to $0.79' ... 'sank 30%... $0.79')
     rest = [x for x in re.split(r"(?<=[.!?])\s+", (first[len(s0):] + " " + " ".join(
-        s["narration"] for s in scenes[1:3])).strip()) if x.strip()]
-    ranked = [(sc, t) for sc, t in ranked if not any(_repeats(t, x) for x in rest)] or []
+        s["narration"] for s in scenes[1:3])).strip()) if x.strip()][:2]  # only the very next lines: a big
+    # number may come back later in the story, but never right after the opening that just said it
+    keep = [(sc, t) for sc, t in ranked if not any(_repeats(t, x) for x in rest)]
+    if len(keep) < len(ranked):
+        why["repeats the next line"] = len(ranked) - len(keep)
+    ranked = keep
     best, best_score = "", -1.0
     for sc, t in ranked[:3]:  # the opening is the most-heard sentence: it is verified on its own
         if not (reasons or sc >= cur + 1.5):
@@ -1270,7 +1277,7 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
         scenes[0]["narration"] = (best + " " + first[len(s0):].strip()).strip()
         print(f"Agent 'hook doctor': new opening ({cur:.0f} -> {best_score:.0f}): {best}")
         return best
-    print(f"Agent 'hook doctor': kept the opening ({cur:.0f}/10)")
+    print(f"Agent 'hook doctor': kept the opening ({cur:.0f}/10)" + (f" - options dropped: {why}" if why else ""))
     return ""
 
 
