@@ -309,7 +309,9 @@ _rq.post, agents.gemini_models = _post, _gm
 agents.GEMINI_STATE.update(dead=False, models=set())
 
 # 13b. researcher: a generic 'rise of X' replacement is never used; the next real candidate wins
-_sc, _rs = agents.scout_candidates, agents.research_story
+import story_seeds  # noqa: E402
+_sc, _rs, _sd = agents.scout_candidates, agents.research_story, story_seeds.candidates
+story_seeds.candidates = lambda *a, **k: []
 agents.scout_candidates = lambda *a, **k: [{"topic": "LEGO debt myth", "brand": "LEGO"},
                                            {"topic": "Nintendo's Switch comeback", "brand": "Nintendo"}]
 agents.research_story = lambda topic, brand, kind, ask: (
@@ -317,6 +319,14 @@ agents.research_story = lambda topic, brand, kind, ask: (
     {"real": True, "facts": ["f"], "funny": [], "sources": [], "story": "s"})
 pk = agents.choose_story(None, [], "THE COMEBACK: x", "Short")
 check("generic history replacement skipped, next real story chosen", pk and pk["brand"] == "Nintendo")
+agents.scout_candidates, agents.research_story, story_seeds.candidates = _sc, _rs, _sd
+
+# 13b2. a seed story (famous, with its own Wikipedia article) comes before the AI scout
+agents.scout_candidates = lambda *a, **k: [{"topic": "made-up anecdote", "brand": "X"}]
+agents.research_story = lambda topic, brand, kind, ask: {"real": topic in agents.WIKI_HINT,
+                                                         "facts": ["f"], "funny": [], "sources": [], "story": "s"}
+pk = agents.choose_story(None, [], "THE BIG MISTAKE: x", "Short")
+check("seed story chosen first", pk and pk["brand"] != "X" and pk["verified"])
 agents.scout_candidates, agents.research_story = _sc, _rs
 
 # 13d. the hook doctor never opens with what the next line says anyway

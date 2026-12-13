@@ -429,6 +429,9 @@ _FILLER = {"how", "why", "the", "a", "an", "and", "of", "to", "that", "with", "i
            "move", "one", "big", "bet", "genius", "trick", "hidden", "behind", "inside", "rise", "fall"}
 
 
+WIKI_HINT = {}  # topic -> its Wikipedia article (set for seed stories)
+
+
 def exact_titles(topic, brand_words, most=2):
     """Wikipedia articles whose title is a run of words in the topic ('Samsung Galaxy Note 7' inside 'The 2016
     Samsung Galaxy Note 7 Battery Crisis'); search ranking sometimes buries them under 'Note 3 Neo'."""
@@ -472,7 +475,9 @@ def wiki_text(topic, brand, limit=10000):
     # (query, fill the list up to, the brand must be in the TITLE): the story searches only take articles
     # named after the brand ('Google Ads'), never 'Cryptocurrency' or 'MC Hammer' that merely mention it
     plan = [(f"{brand} {core}", 2, True), (core, 2, True), (brand, 4, False)]
-    titles += exact_titles(topic, bw)  # 'Samsung Galaxy Note 7' itself, when the topic names it
+    if WIKI_HINT.get(topic):
+        titles.append(WIKI_HINT[topic])  # a seed story knows its own article
+    titles += [t for t in exact_titles(topic, bw) if t not in titles]  # 'Samsung Galaxy Note 7' when named
     for q, upto, strict in plan:
         if len(titles) >= upto:
             continue
@@ -606,6 +611,18 @@ def google_research(topic, brand, kind="Short"):
 def choose_story(ask, used, angle, kind="Short"):
     """Story scout + researcher: the best NEW candidate that Google Search confirms as real, with its
     verified fact sheet. Returns a pick dict (topic, brand, hook, facts, funny, sources) or None."""
+    # famous, documented stories first (each has its own Wikipedia article), then the AI scout's ideas
+    import datetime
+    import story_seeds
+    for s in story_seeds.candidates(angle, used, is_repeat, datetime.date.today().toordinal(), limit=2):
+        WIKI_HINT[s["topic"]] = s["wiki"]
+        r = research_story(s["topic"], s["brand"], kind, ask)
+        if r is None:
+            break
+        if r["real"]:
+            print(f"Agent 'story editor': a seed story - {s['brand']}: {s['topic']}")
+            return dict(topic=s["topic"], brand=s["brand"], facts=r["facts"], funny=r["funny"],
+                        sources=r["sources"], story=r["story"], source_text=r.get("source_text", ""), verified=True)
     cands = scout_candidates(ask, used, angle, kind)
     betters = []
     # first the scout's own candidates (they fit the angle), then the researcher's suggested replacements -

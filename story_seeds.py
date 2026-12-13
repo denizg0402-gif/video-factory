@@ -1,0 +1,180 @@
+"""Story seeds: famous, well-documented business stories, each with the Wikipedia article that proves it.
+
+Why: the AI story scout often invents anecdotes ('a wrong barcode made Crocs', 'a 2005 Google typo created
+Gmail'). Each one fails the research check and burns the day's AI quota, and the fallback story is often weak.
+These seeds are real stories that viewers know. Each one has its own Wikipedia article, so the research always
+finds them. The scout still runs when every fitting seed has been used.
+
+Each seed: (angles, brand, topic, wikipedia title). The angle keys are the first word(s) of learn.ANGLES.
+"""
+
+SEEDS = [
+    # THE BIG MISTAKE / WENT HILARIOUSLY WRONG
+    (("MISTAKE", "WRONG"), "Coca-Cola", "The 'New Coke' Flop That Made America Beg for the Old Formula", "New Coke"),
+    (("MISTAKE", "COLLAPSE"), "Blockbuster", "Why Blockbuster Laughed Netflix Out of the Room", "Blockbuster LLC"),
+    (("MISTAKE",), "Kodak", "The Kodak Engineer Who Invented the Digital Camera in 1975", "Kodak"),
+    (("WRONG", "MISTAKE"), "Hoover", "The Hoover Free Flights Promotion That Cost Millions", "Hoover free flights promotion"),
+    (("WRONG", "MISTAKE"), "Pepsi", "The 'Number Fever' Bottle Cap That Started Riots", "Number Fever"),
+    (("MISTAKE",), "Ford", "The Ford Edsel: A Car America Refused to Buy", "Edsel"),
+    (("WRONG", "MISTAKE"), "Netflix", "The Qwikster Split That Lost Netflix 800,000 Subscribers", "Qwikster"),
+    (("WRONG",), "McDonald's", "The Arch Deluxe: McDonald's Burger for Grown-Ups Nobody Wanted", "Arch Deluxe"),
+    (("WRONG",), "Pepsi", "Crystal Pepsi: The Clear Cola That Vanished", "Crystal Pepsi"),
+    (("MISTAKE",), "Microsoft", "The Zune: Microsoft's iPod Killer That Died", "Zune"),
+    (("WRONG", "MISTAKE"), "Amazon", "The Fire Phone That Cost Amazon $170 Million", "Fire Phone"),
+    (("WRONG",), "Google", "Google Glass: Why the Future Got Banned from Bars", "Google Glass"),
+    (("WRONG", "MISTAKE"), "Juicero", "Juicero: The $400 Juicer You Could Beat With Your Hands", "Juicero"),
+    (("MISTAKE", "COLLAPSE", "NUMBERS"), "Quibi", "Quibi: $1.75 Billion Gone in Six Months", "Quibi"),
+    (("WRONG",), "Nintendo", "The Virtual Boy: Nintendo's Red Headache", "Virtual Boy"),
+    (("MISTAKE",), "Atari", "The E.T. Game Atari Buried in the Desert", "E.T. the Extra-Terrestrial (video game)"),
+    (("MISTAKE",), "Apple", "The Apple Newton: The Tablet Too Early for Its Time", "Apple Newton"),
+    (("WRONG",), "Segway", "Segway: The Scooter That Was Supposed to Change Cities", "Segway"),
+    (("MISTAKE",), "Ford", "The Ford Pinto Memo That Put a Price on Lives", "Ford Pinto"),
+    (("WRONG",), "Heinz", "Heinz EZ Squirt: Green Ketchup for Kids", "Heinz"),
+    (("MISTAKE",), "Yahoo", "Yahoo Said No to Buying Google for $1 Million", "Yahoo"),
+    (("MISTAKE",), "Excite", "The Search Engine That Turned Down Google for $750,000", "Excite"),
+    (("WRONG",), "Burger King", "The Satisfries Low-Fat Fries Nobody Ordered", "Burger King"),
+    (("MISTAKE",), "Decca Records", "The Record Label That Rejected the Beatles", "Decca Records"),
+
+    # THE COLLAPSE
+    (("COLLAPSE",), "Enron", "Enron: The Smartest Guys in the Room Who Hid Billions", "Enron scandal"),
+    (("COLLAPSE",), "Theranos", "Theranos: The Blood Test That Never Worked", "Theranos"),
+    (("COLLAPSE",), "WeWork", "WeWork: From $47 Billion to Bankruptcy", "WeWork"),
+    (("COLLAPSE",), "Nokia", "How Nokia Lost the Phone It Invented", "Nokia"),
+    (("COLLAPSE",), "BlackBerry", "BlackBerry: The Keyboard That Lost to a Touchscreen", "BlackBerry Limited"),
+    (("COLLAPSE",), "Toys R Us", "How a Buyout Killed Toys R Us", "Toys \"R\" Us"),
+    (("COLLAPSE",), "Lehman Brothers", "Lehman Brothers: The Weekend Wall Street Broke", "Bankruptcy of Lehman Brothers"),
+    (("COLLAPSE",), "Pets.com", "Pets.com: The Sock Puppet That Burned Through Millions", "Pets.com"),
+    (("COLLAPSE",), "Webvan", "Webvan: Grocery Delivery Twenty Years Too Early", "Webvan"),
+    (("COLLAPSE",), "MySpace", "How MySpace Lost the Internet to Facebook", "Myspace"),
+    (("COLLAPSE",), "Sears", "Sears: The Amazon of 1900 That Missed the Internet", "Sears"),
+    (("COLLAPSE",), "Pan Am", "Pan Am: The Airline That Owned the Sky", "Pan Am"),
+    (("COLLAPSE",), "Polaroid", "Polaroid: Instant Photos, Slow Decline", "Polaroid Corporation"),
+    (("COLLAPSE",), "FTX", "FTX: The Crypto Exchange That Vanished in a Week", "Bankruptcy of FTX"),
+    (("COLLAPSE",), "Circuit City", "Circuit City Fired Its Best Salespeople", "Circuit City"),
+    (("COLLAPSE",), "Borders", "Borders: The Bookstore That Let Amazon Sell Its Books", "Borders Group"),
+    (("COLLAPSE",), "Kmart", "Kmart and the Blue Light Special", "Kmart"),
+    (("COLLAPSE",), "RadioShack", "RadioShack: From Every Mall to Bankruptcy", "RadioShack"),
+    (("COLLAPSE",), "Wirecard", "Wirecard: The $2 Billion That Never Existed", "Wirecard scandal"),
+    (("COLLAPSE",), "Bed Bath & Beyond", "Bed Bath & Beyond and the 20% Coupon", "Bed Bath & Beyond"),
+
+    # THE COMEBACK
+    (("COMEBACK",), "Apple", "The 1997 Deal: Microsoft's $150 Million That Saved Apple", "History of Apple Inc."),
+    (("COMEBACK",), "LEGO", "How LEGO Almost Went Bankrupt in 2003", "The Lego Group"),
+    (("COMEBACK",), "Marvel", "Marvel: From Bankruptcy to the Biggest Films Ever", "Marvel Entertainment"),
+    (("COMEBACK",), "Starbucks", "The Day Starbucks Closed 7,100 Stores to Teach Coffee", "Starbucks"),
+    (("COMEBACK",), "Domino's", "Domino's Admitted Its Pizza Tasted Like Cardboard", "Domino's"),
+    (("COMEBACK",), "Old Spice", "The Man Your Man Could Smell Like", "The Man Your Man Could Smell Like"),
+    (("COMEBACK",), "Crocs", "Crocs: The Ugly Shoe That Came Back Twice", "Crocs"),
+    (("COMEBACK",), "Johnson & Johnson", "The Tylenol Crisis: The Recall That Saved a Brand", "Chicago Tylenol murders"),
+    (("COMEBACK",), "Nintendo", "How the Wii Saved Nintendo After the GameCube", "Wii"),
+    (("COMEBACK",), "Ford", "Ford Said No to the Bailout", "Ford Motor Company"),
+    (("COMEBACK",), "Harley-Davidson", "The Harley-Davidson Buyback That Saved the Company", "Harley-Davidson"),
+    (("COMEBACK",), "Netflix", "Netflix: From Mailing DVDs to Making Movies", "Netflix"),
+    (("COMEBACK",), "Samsung", "The Galaxy Note 7 Recall and Samsung's Comeback", "Samsung Galaxy Note 7"),
+    (("COMEBACK",), "Airbnb", "Airbnb's Cereal Boxes That Kept the Lights On", "Airbnb"),
+    (("COMEBACK",), "Chipotle", "Chipotle After the Food Safety Crisis", "Chipotle Mexican Grill"),
+    (("COMEBACK",), "Fiat", "How Fiat Rescued Chrysler", "Chrysler"),
+    (("COMEBACK",), "Microsoft", "Microsoft's Comeback Under Satya Nadella", "Microsoft"),
+    (("COMEBACK",), "Best Buy", "Best Buy Beat Amazon's Showrooming", "Best Buy"),
+
+    # THE RIVALRY
+    (("RIVALRY",), "Pepsi", "The Pepsi Challenge: The Blind Test Coke Lost", "Pepsi Challenge"),
+    (("RIVALRY",), "Adidas", "Adidas vs Puma: Two Brothers, One Town, One Feud", "Puma (brand)"),
+    (("RIVALRY",), "Nintendo", "The Console War: Sega Does What Nintendon't", "Console war"),
+    (("RIVALRY",), "McDonald's", "The Burger Wars: McDonald's vs Burger King", "Burger wars"),
+    (("RIVALRY",), "Apple", "Get a Mac: Apple's Ads That Mocked the PC", "Get a Mac"),
+    (("RIVALRY",), "Sony", "Betamax vs VHS: The Better Tape Lost", "Videotape format war"),
+    (("RIVALRY",), "Uber", "Uber vs Lyft: The Price War That Burned Billions", "Lyft"),
+    (("RIVALRY",), "Boeing", "Boeing vs Airbus: The A380 Gamble", "Airbus A380"),
+    (("RIVALRY",), "Ferrari", "Ford vs Ferrari: The Insult That Won Le Mans", "Ford GT40"),
+    (("RIVALRY",), "Toshiba", "Blu-ray vs HD DVD: The Last Disc War", "High-definition optical disc format war"),
+    (("RIVALRY",), "Microsoft", "The Browser War: Netscape vs Internet Explorer", "Browser wars"),
+    (("RIVALRY",), "Instagram", "Instagram Stories: The Day Snapchat Got Copied", "Snapchat"),
+
+    # THE GAMBLE
+    (("GAMBLE",), "Disney", "Walt Disney Bet Everything on Snow White", "Snow White and the Seven Dwarfs (1937 film)"),
+    (("GAMBLE",), "Disney", "Disney Bought Pixar for $7.4 Billion", "Pixar"),
+    (("GAMBLE", "NUMBERS"), "Facebook", "Why Facebook Paid $1 Billion for Instagram", "Instagram"),
+    (("GAMBLE", "NUMBERS"), "Facebook", "The $19 Billion WhatsApp Deal", "WhatsApp"),
+    (("GAMBLE",), "Google", "Google Bought YouTube for $1.65 Billion", "YouTube"),
+    (("GAMBLE",), "Red Bull", "Red Bull Stratos: A Drink Company in Space", "Red Bull Stratos"),
+    (("GAMBLE",), "FedEx", "The Founder Who Saved FedEx at a Blackjack Table", "FedEx"),
+    (("GAMBLE",), "Amazon", "Amazon Prime: Free Shipping That Should Have Lost Money", "Amazon Prime"),
+    (("GAMBLE",), "Tesla", "Tesla's Roadster: A Startup Building a Car", "Tesla Roadster (first generation)"),
+    (("GAMBLE",), "Boeing", "The Boeing 747: The Plane That Nearly Broke Boeing", "Boeing 747"),
+    (("GAMBLE",), "Netflix", "Netflix Bet $100 Million on House of Cards", "House of Cards (American TV series)"),
+    (("GAMBLE",), "SpaceX", "SpaceX's Fourth Launch: The Last Rocket Musk Could Afford", "Falcon 1"),
+    (("GAMBLE",), "Nike", "Nike Signed a Rookie Named Michael Jordan", "Air Jordan"),
+    (("GAMBLE",), "Ford", "The $5 Workday That Shocked Henry Ford's Rivals", "Ford Motor Company"),
+
+    # THE RISE
+    (("RISE",), "Nike", "Blue Ribbon Sports: Nike Started Selling Shoes From a Car", "Nike, Inc."),
+    (("RISE",), "Google", "The Garage Where Google Started", "History of Google"),
+    (("RISE",), "Amazon", "Amazon Started as a Bookstore in a Garage", "History of Amazon"),
+    (("RISE",), "McDonald's", "The Speedee System: How Two Brothers Invented Fast Food", "Richard and Maurice McDonald"),
+    (("RISE",), "IKEA", "IKEA's Flat Pack Started With a Table Leg", "IKEA"),
+    (("RISE",), "Spanx", "Spanx: $5,000 and a Pair of Cut Pantyhose", "Spanx"),
+    (("RISE",), "Dollar Shave Club", "The $4,500 Video That Sold for $1 Billion", "Dollar Shave Club"),
+    (("RISE",), "Zoom", "Zoom: From Startup to Verb in One Year", "Zoom Communications"),
+    (("RISE",), "Rolex", "Rolex and the First Waterproof Watch", "Rolex"),
+    (("RISE",), "Walmart", "Sam Walton's Five-and-Dime", "Walmart"),
+    (("RISE",), "Coca-Cola", "Coca-Cola Sold Nine Drinks a Day in Its First Year", "History of Coca-Cola"),
+    (("RISE",), "Toyota", "The Toyota Way: A Loom Maker Builds Cars", "Toyota"),
+    (("RISE",), "Nintendo", "Nintendo Sold Playing Cards for 70 Years", "History of Nintendo"),
+    (("RISE",), "Samsung", "Samsung Started by Selling Dried Fish", "Samsung"),
+
+    # THE HIDDEN MACHINE
+    (("MACHINE",), "McDonald's", "McDonald's Is Really a Real Estate Company", "McDonald's"),
+    (("MACHINE",), "Costco", "Costco Makes Its Money on Membership Cards", "Costco"),
+    (("MACHINE",), "Gillette", "The Razor and Blades Trick", "Razor and blades model"),
+    (("MACHINE",), "Google", "How Google's Ad Auction Really Works", "Google Ads"),
+    (("MACHINE",), "Visa", "Visa Never Lends You a Cent", "Visa Inc."),
+    (("MACHINE",), "Ticketmaster", "Why Ticketmaster Fees Are So High", "Ticketmaster"),
+    (("MACHINE",), "De Beers", "A Diamond Is Forever: The Slogan That Built a Market", "De Beers"),
+    (("MACHINE",), "Apple", "The App Store's 30% Cut", "App Store (Apple)"),
+    (("MACHINE",), "Spotify", "Spotify Pays Artists Fractions of a Cent", "Spotify"),
+    (("MACHINE",), "Nespresso", "Nespresso Sells the Machine to Sell the Pods", "Nespresso"),
+
+    # THE NUMBERS / THE ABSURD DETAIL
+    (("NUMBERS",), "Bitcoin", "The Man Who Paid 10,000 Bitcoin for Two Pizzas", "Bitcoin"),
+    (("NUMBERS",), "Apple", "Ronald Wayne Sold 10% of Apple for $800", "Ronald Wayne"),
+    (("ABSURD",), "Michelin", "Why a Tire Company Gives Stars to Restaurants", "Michelin Guide"),
+    (("ABSURD",), "Guinness", "The Guinness Book Started With a Bar Argument", "Guinness World Records"),
+    (("ABSURD",), "Lamborghini", "Lamborghini Started Because Ferrari Insulted a Tractor Maker", "Lamborghini"),
+    (("ABSURD",), "Nokia", "Nokia Started as a Paper Mill", "Nokia"),
+    (("ABSURD",), "Play-Doh", "Play-Doh Was Wallpaper Cleaner", "Play-Doh"),
+    (("ABSURD",), "Bubble Wrap", "Bubble Wrap Was Supposed to Be Wallpaper", "Bubble wrap"),
+    (("ABSURD",), "Listerine", "Listerine Was a Floor Cleaner Before It Was Mouthwash", "Listerine"),
+    (("ABSURD",), "Coca-Cola", "Fanta Was Invented in Wartime Germany", "Fanta"),
+    (("ABSURD",), "Hershey", "Hershey's Chocolate Bar Went to War", "Hershey's"),
+    (("NUMBERS",), "Pepsi", "The Harrier Jet Lawsuit: 7 Million Pepsi Points", "Leonard v. Pepsico, Inc."),
+    (("NUMBERS",), "Wendy's", "Where's the Beef? The Ad That Sold Burgers", "Where's the beef?"),
+]
+
+
+def angle_key(angle):
+    """'THE BIG MISTAKE: ...' -> 'MISTAKE'; 'WENT HILARIOUSLY WRONG: ...' -> 'WRONG'."""
+    head = str(angle or "").split(":")[0].upper()
+    for key in ("MISTAKE", "WRONG", "COLLAPSE", "COMEBACK", "RIVALRY", "GAMBLE", "RISE", "MACHINE", "NUMBERS",
+                "ABSURD"):
+        if key in head:
+            return key
+    return ""
+
+
+def candidates(angle, used, is_repeat, day_seed=0, limit=3):
+    """Unused seeds for this angle (topic and brand not used recently), a different order each day.
+    Returns [{'topic', 'brand', 'wiki'}]."""
+    import random
+    key = angle_key(angle)
+    pool = [s for s in SEEDS if key in s[0]] or []
+    rnd = random.Random(day_seed)
+    rnd.shuffle(pool)
+    out = []
+    for _angles, brand, topic, wiki in pool:
+        if is_repeat(topic, brand, used) or is_repeat(wiki, brand, used, brand_window=0):
+            continue
+        out.append({"topic": topic, "brand": brand, "wiki": wiki})
+        if len(out) >= limit:
+            break
+    return out

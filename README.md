@@ -25,6 +25,7 @@ Script: writer -> **agent team** (retention editor, fact checker, packager for t
 - `studio.py` – the company: departments log their work, inspectors check the result, the CEO publishes or holds
 - `trends.py` – famous brands that are in the news this week (Wikipedia's most-read list)
 - `learn.py` / `stats.py` – which story angles get views; daily channel numbers and the Monday report
+- `story_seeds.py` – 125 famous, documented business stories (each with its Wikipedia article), used before the AI scout
 - `comments.py` – the comment desk: reads comments (read-only), brands viewers ask for go to the story scout
 - `rescue.py` – second chance: a slow video switches once to its checked backup title / thumbnail
 - `newspaper.py` – spinning newspaper front pages for the big news moments

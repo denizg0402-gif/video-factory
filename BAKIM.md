@@ -122,6 +122,12 @@ Shorts ~55 saniye ve en çok izlenen çizgi-hikaye Shorts'larının kalıbıyla 
 açılış, kısa kurulum, alay eden/şüphe eden insanlarla tırmanış, "Peki neden?" anı, "You see," + gündelik bir
 benzetme, ironik son. Başlıklar "Why ... / The ... That ..." tarzında, cevabı vermez. Her kesmede hafif bir ses.
 
+## Hikaye tohumları (story_seeds.py)
+Yapay zeka hikaye avcısı bazen olmayan anekdotlar uyduruyordu (doğrulanamayınca günün kotası boşa gidiyordu).
+Artık önce 125 ünlü, belgelenmiş iş hikayesinden (her birinin Wikipedia makalesi var) o günün açısına uyan ve
+daha önce anlatılmamış olan seçilir; hepsi bitince yapay zeka avcısı devreye girer. Yeni hikaye eklemek için
+listeye bir satır eklemek yeterli.
+
 ## Yorum masası (comments.py)
 Her gün son 10 videonun yorumlarını okur (sadece okur: cevap yazmaz, silmez). Spam'i atlar. İzleyicilerin
 istediği markalar ("Nokia'yı yap!") hikaye avcısına öneri olarak gider; pazartesi raporunda yorum sayısı,
