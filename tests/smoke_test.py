@@ -20,6 +20,8 @@ import learn  # noqa: E402
 import llm  # noqa: E402
 import trends  # noqa: E402
 trends.trending_brands = lambda *a, **k: [("Starbucks", 1000)]  # no network in the smoke test
+import agents  # noqa: E402
+agents._wiki = lambda params, tries=3: {"query": {"search": [], "pages": []}}  # no Wikipedia either
 import long_video as lv  # noqa: E402
 import main  # noqa: E402
 import scene as sc  # noqa: E402
