@@ -1,84 +1,95 @@
-Story angle: THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money
-Agent 'story scout': McDonald’s - Why the 2008 ‘McDonald’s’ McMuffin Sauce Was Made From Soy Sauce (39); Google - How a 2005 Google ‘Typo’ Created Gmail’s Free Storage Revolution (38); Disney - Why Disney’s ‘Frozen’ Snowflake Was Actually a Real Ice Cube (37); Coca‑Cola - The 1999 ‘Coke‑Zero’ Mistake That Gave Pepsi a $1 Billion Win (37)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why the 2008 ‘McDonald’s’ McMuffin Sauce Was Made From Soy Sauce (0 facts from Wikipedia: McDonald's, Wikipedia: Michael McDonald (musician), Wikipedia: Richard and Maurice McDonald, Wikipedia: Liebeck v. McDonald's Restaurants)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - How a 2005 Google ‘Typo’ Created Gmail’s Free Storage Revolution (0 facts from Wikipedia: Google, Wikipedia: Google Chrome, Wikipedia: Google Maps, Wikipedia: Google Search)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why Disney’s ‘Frozen’ Snowflake Was Actually a Real Ice Cube (0 facts from Wikipedia: Frozen, Wikipedia: The Walt Disney Company, Wikipedia: Disney+, Wikipedia: Walt Disney)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 1999 ‘Coke‑Zero’ Mistake That Gave Pepsi a $1 Billion Win (0 facts from Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Cola)
-Agent 'researcher' (Wikipedia): SUPPORTED - 2008 Switch to Trans‑Fat‑Free Cooking Oil (12 facts from Wikipedia: McDonald's, Wikipedia: Criticism of McDonald's, Wikipedia: Michael McDonald (musician), Wikipedia: Richard and Maurice McDonald)
-Script by call_groq: Why McDonald’s Switched to Trans‑Fat‑Free Oil
-Agent 'retention editor': improved 0 of 7 scenes
-Agent 'fact checker': corrected 2 scenes
-Agent 'source checker': corrected 0 scenes against the research text
+Story angle: THE COMEBACK: a company that almost died and came back
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Harley-Davidson Buyback That Saved the Company (11 facts from Wikipedia: Harley-Davidson, Wikipedia: Harley and the Davidsons, Wikipedia: Harley Davidson and the Marlboro Man, Wikipedia: Harley-Davidson Sportster)
+Agent 'researcher' (Wikipedia): SUPPORTED - Marvel: From Bankruptcy to the Biggest Films Ever (17 facts from Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics)
+Agent 'story editor': a seed story - Marvel: Marvel: From Bankruptcy to the Biggest Films Ever
+Script by call_groq: How Marvel Beat Bankruptcy and Became a Film Giant
+Agent 'retention editor': improved 5 of 9 scenes
+Agent 'fact checker': corrected 1 scenes
+Agent 'source checker': corrected 2 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
 Agent 'comedy writer': added jokes to 1 scenes
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: Scene 0 (hook) and Scene 2 (humor) are the weakest parts.
-Agent 'length editor': 109 -> 118 words
-Agent 'hook doctor': rejected an opening - The facts confirm that in May 2008 McDonald’s announced the use of cooking oil with no trans fats for its French fries, 
-Agent 'hook doctor': rejected an opening - The facts state that McDonald’s eliminated trans‑fat from its French fries in May 2008, but they contain no information 
-Agent 'hook doctor': rejected an opening - The facts state that in May 2008 McDonald’s announced a switch to trans‑fat‑free oil for its French fries only in the Un
-Agent 'hook doctor': kept the opening (6/10)
+Agent 'producer': 3 rewrites ignored (too long/short or unchanged)
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: hook, humor, pacing
+Agent 'editor': shortened 180 -> 140 words
+Agent 'hook doctor': new opening (6 -> 9): On December 27, 1996, Marvel filed for Chapter 11 while still selling 7.5 million ToyBiz shares for $150 million.
 Agent 'fact checker': corrected 0 scenes
+Agent 'headline writer': 1 newspaper front pages
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': 4 misleading titles removed, screen texts flagged [] | The titles that claim a 2018 change saved fries, beat health critics, shocked investors, or imply a customer impact lack supporting facts in the verif
+Agent 'standards editor': titles and description are truthful
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
 Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (frees up within 24 h): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
 HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
 HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (40.1s)
-SECONDS: 381
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (50.9s)
+SECONDS: 423
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-Why McDonald’s Switched to Trans‑Fat‑Free Oil – The Crunchy Truth
+Why Marvel Sold 7.5M Shares and Survived
 
 DESCRIPTION:
-McDonald’s switched to trans‑fat‑free cooking oil for its fries in 2008, and by 2018 it had moved to canola‑based oil for baked items, pies, and cookies.
+Marvel nearly collapsed in 1996, but a bold merger and film deals turned it into a blockbuster empire.
 
 #Shorts #business #brandstory
 
 TAGS:
-Mc Donald’s, Mc Donald’s history, Mc Donald’s story, Mc Donald’s documentary, Mc Donald Trans Fat Switch, food, business, innovation, weird business facts, business trivia, business stories, animated business story, Boardroom Tales
+Marvel, Marvel history, Marvel story, Marvel documentary, Marvel Bankruptcy Biggest Films, Business, Film, Animation, comeback story, business turnaround, business stories, animated business story, Boardroom Tales
 
-STORY ANGLE: THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money
-FACT CHECKER AGENT CORRECTED: The original claim of saving millions in settlements is not supported by the fact sheet.; The claim that health ratings rose is not included in the verified facts.
+OTHER TITLE OPTIONS:
+- The 150M Deal That Saved Marvel
+- How a $131M Hit Turned Marvel Into a Giant
+- What Happened When Marvel Bought 7 Years of Fox
+- The 1996 Collapse That Sparked a Marvel Empire
+
+STORY ANGLE: THE COMEBACK: a company that almost died and came back
+FACT CHECKER AGENT CORRECTED: Corrected the share price and total amount; removed the incorrect $350 million figure.; (source) The source states 7.5 million shares were offered at $20.125, not 1 million.; (source) The source indicates Icahn took stock control in February 1997 and replaced the board in June 1997, not February.
 PRODUCER SCORES: {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
-AI IMAGES USED: 0 | SCENES: {'drawn background': 6, 'loop': 1}
+AI IMAGES USED: 0 | SCENES: {'drawn background': 8, 'loop': 1}
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- Verify that the updated scenes accurately reflect the fact sheet and do not introduce unsupported claims.
-- In May 2008 McDonald’s announced that, in the United States and Canada, it had switched to using cooking oil that contains no trans fats for its French fries.
-- In May 2008 McDonald’s announced that, in the United States and Canada, it had switched to using canola‑based oil with corn and soy oils for its baked items, pies, and cookies, by the end of 2018.
+- claims a human should still verify
+- Marvel Entertainment, LLC was founded on June 2, 1998, through the merger of Marvel Entertainment Group and Toy Biz.
+- In late 1995, Marvel reported its first annual loss under Perelman.
+- On January 4, 1996, Marvel laid off 275 employees.
+- In late 1996, Perelman proposed a plan to save Marvel by merging with Toy Biz after spending $350 million for shares.
+- In July 1996, Marvel filed to raise money to create Marvel Studios.
+- On December 27, 1996, Marvel filed for Chapter 11 bankruptcy.
+- In February 1997, Icahn won the bankruptcy court's approval to take control of the company's stock.
+- In June 1997, Icahn won the right to replace Marvel's board.
+- In December 1997, Toy Biz purchased Marvel from the banks.
+- The first film Marvel Studios packaged was Blade (1998) released August 21, 1998, grossing $131.2 million worldwide.
+- X‑Men released July 14, 2000, grossing $296.3 million worldwide.
 
 STUDIO REPORT:
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 1 düzeltme
+İçerik: 6 iş, 2 düzeltme
 Kalite: 6 iş, 3 düzeltme
 Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
-Yayın: 2 iş, sorun: Paketleyici (uyarı)
-Konu: McDonald’s Trans‑Fat Switch | yapımcı puanı 7.0/10 | süre 40 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.24 değişim/10 sn | 4 dilde başlık
+Yayın: 2 iş
+Konu: Marvel: From Bankruptcy to the Biggest Films Ever | yapımcı puanı 7.0/10 | süre 51 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.69 değişim/10 sn | 4 dilde başlık
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 1 düzeltme
+İçerik: 6 iş, 2 düzeltme
 Kalite: 6 iş, 3 düzeltme
 Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
-Yayın: 2 iş, sorun: Paketleyici (uyarı)
-Konu: McDonald’s Trans‑Fat Switch | yapımcı puanı 7.0/10 | süre 40 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.24 değişim/10 sn | 4 dilde başlık-----
+Yayın: 2 iş
+Konu: Marvel: From Bankruptcy to the Biggest Films Ever | yapımcı puanı 7.0/10 | süre 51 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.69 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "short",
- "title": "Why McDonald’s Switched to Trans‑Fat‑Free Oil – The Crunchy Truth",
- "description": "McDonald’s switched to trans‑fat‑free cooking oil for its fries in 2008, and by 2018 it had moved to canola‑based oil for baked items, pies, and cookies.\n\nSources checked: Wikipedia: McDonald's, Wikipedia: Criticism of McDonald's, Wikipedia: Michael McDonald (musician), Wikipedia: Richard and Maurice McDonald\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
+ "title": "Why Marvel Sold 7.5M Shares and Survived",
+ "description": "Marvel nearly collapsed in 1996, but a bold merger and film deals turned it into a blockbuster empire.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
  "tags": [
-  "Mc Donald’s",
-  "Mc Donald’s history",
-  "Mc Donald’s story",
-  "Mc Donald’s documentary",
-  "Mc Donald Trans Fat Switch",
-  "food",
-  "business",
-  "innovation",
-  "weird business facts",
-  "business trivia",
+  "Marvel",
+  "Marvel history",
+  "Marvel story",
+  "Marvel documentary",
+  "Marvel Bankruptcy Biggest Films",
+  "Business",
+  "Film",
+  "Animation",
+  "comeback story",
+  "business turnaround",
   "business stories",
   "animated business story",
   "Boardroom Tales"
@@ -86,23 +97,27 @@ Konu: McDonald’s Trans‑Fat Switch | yapımcı puanı 7.0/10 | süre 40 sn | 
  "thumbnail": null,
  "localizations": {
   "es": {
-   "title": "McDonald's dejó el aceite trans‑grasos: la crujiente verdad",
-   "description": "En 2008 McDonald's cambió el aceite de sus papas a uno sin grasa trans, y en 2018 pasó a aceite de canola para productos horneados, pasteles y galletas.\n\nSources checked: Wikipedia: McDonald's, Wikipedia: Criticism of McDonald's, Wikipedia: Michael McDonald (musician), Wikipedia: Richard and Maurice McDonald\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "¿Por qué Marvel vendió 7.5M de acciones y sobrevivió?",
+   "description": "Marvel estuvo al borde del colapso en 1996, pero una audaz fusión y acuerdos cinematográficos la convirtieron en un imperio de éxitos.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "pt": {
-   "title": "McDonald's trocou o óleo por livre de gorduras trans – a verdade crocante",
-   "description": "Em 2008, o McDonald's mudou o óleo das batatas fritas para um sem gorduras trans, e em 2018 passou a usar óleo de canola para itens assados, tortas e biscoitos.\n\nSources checked: Wikipedia: McDonald's, Wikipedia: Criticism of McDonald's, Wikipedia: Michael McDonald (musician), Wikipedia: Richard and Maurice McDonald\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Por que a Marvel vendeu 7,5M de ações e sobreviveu?",
+   "description": "A Marvel quase entrou em colapso em 1996, mas uma fusão ousada e acordos de filmes transformaram-na em um império de sucesso.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "fr": {
-   "title": "McDonald's passe à l’huile sans gras trans – la vérité croustillante",
-   "description": "En 2008, McDonald's a remplacé l’huile de ses frites par une huile sans gras trans, puis en 2018 a opté pour l’huile de colza pour les produits cuits, les tartes et les biscuits.\n\nSources checked: Wikipedia: McDonald's, Wikipedia: Criticism of McDonald's, Wikipedia: Michael McDonald (musician), Wikipedia: Richard and Maurice McDonald\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Pourquoi Marvel a vendu 7,5M d'actions et a survécu ?",
+   "description": "Marvel était proche de l'effondrement en 1996, mais une fusion audacieuse et des accords cinématographiques l'ont transformée en un empire de blockbusters.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "de": {
-   "title": "McDonald's wechselt zu trans‑freiem Öl – die knusprige Wahrheit",
-   "description": "Im Jahr 2008 wechselte McDonald's zum trans‑freien Kochöl für Pommes, und 2018 setzte es auf Rapsöl für Backwaren, Kuchen und Kekse.\n\nSources checked: Wikipedia: McDonald's, Wikipedia: Criticism of McDonald's, Wikipedia: Michael McDonald (musician), Wikipedia: Richard and Maurice McDonald\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Warum hat Marvel 7,5 Mio. Aktien verkauft und überlebt?",
+   "description": "Marvel stand 1996 kurz vor dem Kollaps, doch ein mutiger Zusammenschluss und Filmverträge verwandelten es in ein Blockbuster-Imperium.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   }
  },
- "alt_titles": [],
+ "alt_titles": [
+  "The 150M Deal That Saved Marvel",
+  "How a $131M Hit Turned Marvel Into a Giant",
+  "What Happened When Marvel Bought 7 Years of Fox"
+ ],
  "video": "short.mp4",
  "hold": [],
  "studio": {
@@ -111,12 +126,12 @@ Konu: McDonald’s Trans‑Fat Switch | yapımcı puanı 7.0/10 | süre 40 sn | 
   "thumbnail_score": null,
   "picture_score": 10,
   "pacing": {
-   "changes": 17,
-   "per_10s": 4.24,
-   "longest_still": 2.0,
-   "longest_at": 10.0
+   "changes": 29,
+   "per_10s": 5.69,
+   "longest_still": 1.5,
+   "longest_at": 38.0
   },
-  "seconds": 40.1,
+  "seconds": 50.9,
   "warnings": []
  }
 }
