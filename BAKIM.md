@@ -124,7 +124,7 @@ benzetme, ironik son. Başlıklar "Why ... / The ... That ..." tarzında, cevab�
 
 ## Hikaye tohumları (story_seeds.py)
 Yapay zeka hikaye avcısı bazen olmayan anekdotlar uyduruyordu (doğrulanamayınca günün kotası boşa gidiyordu).
-Artık önce 125 ünlü, belgelenmiş iş hikayesinden (her birinin Wikipedia makalesi var) o günün açısına uyan ve
+Artık önce 200 ünlü, belgelenmiş iş hikayesinden (her birinin Wikipedia makalesi var) o günün açısına uyan ve
 daha önce anlatılmamış olan seçilir; hepsi bitince yapay zeka avcısı devreye girer. Yeni hikaye eklemek için
 listeye bir satır eklemek yeterli.
 
