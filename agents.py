@@ -119,7 +119,10 @@ def fact_check(ask, scenes, context, verify, sheet=""):
         "Rewrite ONLY a scene that contradicts the sheet, uses a number without its context (when/where/what), "
         "uses a number with a DIFFERENT MEANING than on the sheet (the sheet says a park cost $3.5B, the scene "
         "calls the company a '$3.5B empire'), or states a specific detail that is not on the sheet, such as an "
-        "invented event, reaction, quote or result (then soften or remove that detail). Do not use "
+        "invented event, reaction, quote or result (then soften or remove that detail). Invented SCENE COLOUR "
+        "counts too: a room, a sound, the weather, a clock, a mood, half-empty shelves, what someone stared at - "
+        "if the sheet does not say it, rewrite the line to what the sheet does say (jokes and irony may stay, "
+        "as long as they claim no new fact). Do not use "
         "your memory to change facts that are on the sheet. Keep jokes, tone and length.\n" + sheet)
     prompt = (rules + f"\nVideo: {context}\nClaims to double-check: {json.dumps(verify[:30])}\n"
               "Scenes (JSON):\n" + json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
