@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 80   # a 1080p long video takes ~48 min
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install system packages
@@ -103,7 +103,7 @@ jobs:
           git push
       - name: Keep the video for 5 days (Actions > this run > Artifacts)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: dry-run-video
           path: output/*.mp4
