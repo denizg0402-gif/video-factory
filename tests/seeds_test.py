@@ -28,4 +28,9 @@ check("a told story is not offered again", all("Blockbuster" not in x["topic"] f
 check("a different order on another day", [x["topic"] for x in story_seeds.candidates(
     "THE COLLAPSE: x", [], agents.is_repeat, 1, 5)] != [x["topic"] for x in story_seeds.candidates(
     "THE COLLAPSE: x", [], agents.is_repeat, 2, 5)])
+import datetime  # noqa: E402
+xmas = story_seeds.candidates("THE COLLAPSE: x", [], agents.is_repeat, datetime.date(2026, 12, 18).toordinal(), 2)
+check("late December: a Christmas story first", xmas[0]["wiki"] in {s[3] for s in story_seeds.SEASONAL})
+jan = story_seeds.candidates("THE COLLAPSE: x", [], agents.is_repeat, datetime.date(2027, 1, 18).toordinal(), 2)
+check("January: back to the angle's stories", jan[0]["wiki"] not in {s[3] for s in story_seeds.SEASONAL})
 sys.exit(1 if FAILS else 0)

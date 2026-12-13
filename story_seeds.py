@@ -151,6 +151,17 @@ SEEDS = [
     (("NUMBERS",), "Wendy's", "Where's the Beef? The Ad That Sold Burgers", "Where's the beef?"),
 ]
 
+# Christmas stories: from 10 to 31 December they come first, whatever the day's angle (viewers search for them)
+SEASONAL = [
+    (("XMAS", "ABSURD"), "Montgomery Ward", "Rudolph Was a Department Store Giveaway", "Rudolph the Red-Nosed Reindeer"),
+    (("XMAS", "RISE"), "Coca-Cola", "How Coca-Cola Ads Shaped the Modern Santa", "Haddon Sundblom"),
+    (("XMAS", "WRONG"), "Coleco", "The Cabbage Patch Kids Riots of 1983", "Cabbage Patch Kids"),
+    (("XMAS", "NUMBERS"), "Tyco", "Tickle Me Elmo: The Toy People Fought Over", "Tickle Me Elmo"),
+    (("XMAS", "RISE"), "Tiger Electronics", "The Furby Craze That Sold Millions", "Furby"),
+    (("XMAS", "MACHINE"), "Walmart", "Why Black Friday Is Called Black Friday", "Black Friday (shopping)"),
+    (("XMAS", "RISE"), "CCA and B", "The Elf on the Shelf: A Self-Published Book Turned Empire", "The Elf on the Shelf"),
+]
+
 
 def angle_key(angle):
     """'THE BIG MISTAKE: ...' -> 'MISTAKE'; 'WENT HILARIOUSLY WRONG: ...' -> 'WRONG'."""
@@ -165,11 +176,15 @@ def angle_key(angle):
 def candidates(angle, used, is_repeat, day_seed=0, limit=3):
     """Unused seeds for this angle (topic and brand not used recently), a different order each day.
     Returns [{'topic', 'brand', 'wiki'}]."""
+    import datetime
     import random
     key = angle_key(angle)
     pool = [s for s in SEEDS if key in s[0]] or []
     rnd = random.Random(day_seed)
     rnd.shuffle(pool)
+    day = datetime.date.fromordinal(day_seed) if day_seed > 700000 else None
+    if day and day.month == 12 and day.day >= 10:
+        pool = SEASONAL + pool  # in late December the Christmas stories go first
     out = []
     for _angles, brand, topic, wiki in pool:
         if is_repeat(topic, brand, used) or is_repeat(wiki, brand, used, brand_window=0):
