@@ -4,9 +4,8 @@ on:
   schedule:
     # Long video and Short ALTERNATE every day (even day number = long, odd = short), so the
     # channel never posts the same type two days in a row, even across weeks.
-    # GitHub sometimes skips scheduled runs, so there are backup times:
-    # 04:43 / 07:37 / 10:07 UTC = 07:43 / 10:37 / 13:07 Turkey time (off the full hour:
-    # GitHub delays or skips many scheduled runs at :00). Only one video per day is made.
+    # Times are off the full hour (GitHub delays or skips many scheduled runs at :00).
+    # Only one video per day is made.
     # GitHub often starts scheduled runs hours late (seen 12 Dec: a 10:07 run began at 20:07), so there are
     # five chances a day; the first one that runs makes the video, the rest skip in seconds
     - cron: "17 1 * * *"
@@ -171,7 +170,7 @@ jobs:
           MSG="$TITLE"
           if [ -n "$YT" ]; then MSG="$MSG | YouTube: $YT ($YTMSG)"; elif [ -n "$YTMSG" ]; then MSG="$MSG | YouTube: $YTMSG"; fi
           HEAD="Short is ready - upload it by hand (tap to download)"; CLICK="$ZIP"
-          if [ -n "$YT" ]; then HEAD="Short uploaded to YouTube - goes public 20:00"; CLICK="$YT"; fi
+          if [ -n "$YT" ]; then HEAD="Short uploaded to YouTube - goes public 20:00 Turkey (30 min after upload if late)"; CLICK="$YT"; fi
           case "$YTMSG" in "ON HOLD"*) HEAD="Video ON HOLD - unlisted on YouTube, watch it and set Public";; esac
           if [ -f output/studio_summary.txt ]; then MSG="$MSG
           $(head -c 1200 output/studio_summary.txt)"; fi
@@ -184,4 +183,4 @@ jobs:
           if [ -z "$NTFY_TOPIC" ]; then exit 0; fi
           curl -s -H "Title: Short FAILED" -H "Tags: warning" \
             -H "Click: https://github.com/${{ github.repository }}/actions" \
-            -d "This attempt failed. A backup run will try again automatically later today (10:37 / 13:07 Turkey)." "https://ntfy.sh/$NTFY_TOPIC"
+            -d "This attempt failed. A backup run will try again automatically later today (up to 5 tries a day)." "https://ntfy.sh/$NTFY_TOPIC"
