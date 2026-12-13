@@ -79,9 +79,9 @@ Actions > Dry run > Artifacts altından indirilebilir.
 
 ## GitHub Actions dakikaları
 
-Gizli depolarda ayda 2000 dakika ücretsizdir. Bu otomasyon ayda yaklaşık 600-800 dakika kullanır.
-Aynı hesaptaki başka projeler de bu dakikayı kullanır (Nova APK kapatıldı). Dakika biterse videolar ay sonuna kadar
-durur ve "bakim gerekiyor" bildirimi gelir; yeni ayda kendiliğinden devam eder.
+Depo herkese açık (public) olduğu için GitHub Actions dakikaları sınırsız ve ücretsizdir. Depoyu tekrar gizli
+(private) yaparsan ayda 2000 dakika sınırı gelir; bu otomasyon ayda 1000 dakikadan fazla kullanır, o yüzden depoyu
+açık bırak. Depoda hiçbir anahtar yoktur, anahtarlar sadece GitHub Secrets'tadır.
 
 ## Haftalık rapor ve öğrenme (otomatik)
 Her pazartesi 12:17'de tablete "haftalık rapor" bildirimi gelir: abone sayısı (1000 hedefine yüzde kaç), Shorts ve uzun video karşılaştırması, tahmini izlenme saati,
