@@ -743,6 +743,33 @@ def _nums_ok(text, known):
     return True
 
 
+_QUOTE = re.compile(r"[\"“”]([^\"“”]{8,200})[\"“”]")
+
+
+def drop_invented_quotes(scenes, source):
+    """A quoted sentence is a claim that someone said exactly this. Quotes the research does not contain
+    ('The board answered "We were just looking for a new lease."') are invented: that sentence is removed
+    (never the scene's only sentence - then the quote marks go and it is reported). Returns the count."""
+    src = re.sub(r"\s+", " ", str(source or "")).lower()
+    norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower()).strip()  # noqa: E731
+    src_n = re.sub(r"\s+", " ", norm(src))
+    n = 0
+    for s in scenes:
+        parts = re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”]))\s+", s["narration"])
+        keep = []
+        for sent in parts:
+            bad = [q for q in _QUOTE.findall(sent) if norm(q) and norm(q) not in src_n]
+            if bad:
+                n += 1
+                print(f"Agent 'standards editor': invented quote removed: {sent[:80]}")
+                continue
+            keep.append(sent)
+        if not keep:  # the whole scene was the quote: keep the words, lose the claim that someone said them
+            keep = [re.sub(r"[\"“”]", "", s["narration"])]
+        s["narration"] = " ".join(keep).strip()
+    return n
+
+
 def verified_text(text, known):
     """Drops every sentence of a description whose numbers are not in the research or the script (a sum
     worked out by the writer - 'a brick every 0.88 seconds' - is wrong more often than not). Keeps the
@@ -1171,7 +1198,10 @@ def smart_tags(brand, topic, angle, given=(), limit=15):
 # melodrama reads as AI filler and promises a film, not a true story
 _PURPLE = re.compile(r"\b(destiny|ignit\w*|fate\b|fateful|little did|forever chang\w*|the world would never|"
                      r"history was made|legend was born|empire was born)", re.I)
-_BAD_OPENING = re.compile(r"^\W*(?:in (?:the (?:early |late |mid-)?)?\d{4}s?\b|back in \d{4}|welcome|today\b|"
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+_BAD_OPENING = re.compile(r"^\W*(?:(?:on|in|by) (?:" + _MONTH + r"\s+\d{1,2}(?:st|nd|rd|th)?,?\s*\d{4}|\d{1,2}\s+"
+                          + _MONTH + r",?\s*\d{4}|" + _MONTH + r",?\s+\d{4})\b|"
+                          r"in (?:the (?:early |late |mid-)?)?\d{4}s?\b|back in \d{4}|welcome|today\b|"
                           r"have you ever|ever wondered|let'?s\b|in this video|once upon|hey\b|hi\b|so,|"
                           r"imagine a world|picture this|did you know)", re.I)
 

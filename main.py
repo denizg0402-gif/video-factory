@@ -629,6 +629,8 @@ def write_short(used, S):
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     recheck(S, data["scenes"], checked, context, agents.fact_sheet(data.get("pick")))
+    agents.drop_invented_quotes(data["scenes"], agents.fact_sheet(data.get("pick")) + " " +
+                                str((data.get("pick") or {}).get("source_text", "")))
     n = agents.headlines(ask_light, data["scenes"], agents.fact_sheet(data.get("pick")), n=1, gap=3,
                          skip=(0, len(data["scenes"]) - 1))
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")

@@ -721,6 +721,8 @@ def main():
                               topic=f"{o.get('brand', '')}: {o['topic']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     recheck(S, flat, checked, context, agents.fact_sheet(o.get("_pick")))
+    agents.drop_invented_quotes(flat, agents.fact_sheet(o.get("_pick")) + " " +
+                                str((o.get("_pick") or {}).get("source_text", "")))
     n = agents.headlines(ask_light, flat, agents.fact_sheet(o.get("_pick")), n=3, gap=8)
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
     notes = notes + web_notes

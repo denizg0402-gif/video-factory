@@ -391,6 +391,15 @@ check("quoted name found ('New Coke')", agents.exact_titles("The ‘New Coke’ 
       == ["New Coke"])
 agents._wiki = _w2
 
+# 13f. invented quotes removed, real quotes kept
+qs = sc(['Investors scoffed. The board answered "We were just looking for a new lease." Then came Icahn.',
+         'Jobs called it "a thousand songs in your pocket" on stage.'])
+nq = agents.drop_invented_quotes(qs, "Apple's slogan: 1,000 songs in your pocket... Jobs said a thousand songs in "
+                                     "your pocket")
+check("invented quote removed, documented quote kept", nq == 1 and "new lease" not in qs[0]["narration"]
+      and "Then came Icahn." in qs[0]["narration"] and "thousand songs" in qs[1]["narration"])
+check("a short date opening is a weak opening", bool(agents._BAD_OPENING.match("On December 27, 1996, Marvel filed.")))
+
 # 14. description sentences with a number nobody checked are dropped (a worked-out 'every 0.88 seconds')
 kn = agents._numbers("36 billion bricks a year, about 1,140 per second. Patent filed in 1958.")
 dd = agents.verified_text("A brick every 0.88 seconds? The 1958 patent made 36 billion bricks a year possible. #lego", kn)
