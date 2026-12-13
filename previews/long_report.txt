@@ -1,145 +1,158 @@
-Story angle: THE COMEBACK: a company that almost died and came back
-Agent 'story scout': Samsung - The 2011 Samsung Galaxy Note 7 Explosion Crisis and the Turnaround (38); Nintendo - The 1993 Nintendo Game Boy Crash and the Game Boy Color Comeback (36); LEGO - The 2008 LEGO Bankruptcy and the Brick Revival (35); Chrysler - The 2004 Chrysler Bankruptcy and the Fiat Rescue (32)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 2011 Samsung Galaxy Note 7 Explosion Crisis and the Turnaround (15 facts from Wikipedia: Samsung, Wikipedia: Samsung Electronics, Wikipedia: Samsung Galaxy, Wikipedia: Samsung Galaxy S series)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 1993 Nintendo Game Boy Crash and the Game Boy Color Comeback (0 facts from Wikipedia: Nintendo video game consoles, Wikipedia: Nintendo 64, Wikipedia: Nintendo, Wikipedia: Nintendo Switch)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 2008 LEGO Bankruptcy and the Brick Revival (0 facts from Wikipedia: Lego, Wikipedia: The Lego Group)
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 2004 Chrysler Bankruptcy and the Fiat Rescue (0 facts from Wikipedia: Chrysler, Wikipedia: History of Chrysler, Wikipedia: Chrysler Hemi engine, Wikipedia: Chrysler Building)
-Agent 'researcher' (Wikipedia): SUPPORTED - Samsung Galaxy Note 7 Battery Crisis 2016 (14 facts from Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics)
-Topic: Samsung Galaxy Note 7 Battery Crisis 2016 | Samsung's $0.2% Failure: How 35 Reports Sparked a Global Recall | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
-Agent 'comedy writer': added jokes to 6 scenes
-Agent 'retention editor': improved 15 of 16 scenes
-Agent 'retention editor': improved 15 of 16 scenes
-Agent 'fact checker': corrected 1 scenes
+Story angle: THE GAMBLE: one risky decision that changed everything
+Agent 'story scout': Red Bull - The 2011 ‘Red Bull Stratos’ Jump: A Beverage Brand Funding a Space Dive (40); Coca‑Cola - The 1998 ‘Coca‑Cola’s New Coke’ Re‑Launch: The $1 Billion Comeback Attempt (38); Disney - The $5 Billion Bet: Disney’s Acquisition of Pixar (36); Marlboro - The 1975 ‘Marlboro Man’ Crash: Philip Morris’ Risky Shift to Filter Cigarettes (33)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 2011 ‘Red Bull Stratos’ Jump: A Beverage Brand Funding a Space Dive (0 facts from Wikipedia: Red Bull GmbH, Wikipedia: Red Bull, Wikipedia: Red Bull Racing, Wikipedia: FC Red Bull Salzburg)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 1998 ‘Coca‑Cola’s New Coke’ Re‑Launch: The $1 Billion Comeback Attempt (0 facts from Wikipedia: Coca-Cola, Wikipedia: The Coca-Cola Company, Wikipedia: Coca-Cola Zero Sugar, Wikipedia: Coca-Cola Fatwa)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $5 Billion Bet: Disney’s Acquisition of Pixar (0 facts from Wikipedia: Acquisition of 21st Century Fox by Disney, Wikipedia: Disney+ Hotstar, Wikipedia: The Walt Disney Company, Wikipedia: Disney+)
+Agent 'researcher' (Wikipedia): NOT SUPPORTED - The 1975 ‘Marlboro Man’ Crash: Philip Morris’ Risky Shift to Filter Cigarettes (0 facts from Wikipedia: Marlboro, Wikipedia: Marlboro Man, Wikipedia: Upper Marlboro, Maryland, Wikipedia: Marlboro College)
+Agent 'researcher' (Wikipedia): SUPPORTED - Red Bull Racing's Record‑Breaking 2011 Formula One Season (16 facts from Wikipedia: Red Bull Racing, Wikipedia: Red Bull, Wikipedia: Red Bull GmbH, Wikipedia: FC Red Bull Salzburg)
+Topic: Red Bull Racing's Record‑Breaking 2011 Formula One Season | Red Bull’s 2011 Shock: 650 Points, 11 Wins, 15 Poles | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
+Agent 'story editor': the script read like a timeline - rewrote 3 scenes as a story (still list-like)
+Agent 'comedy writer': added jokes to 5 scenes
+Agent 'retention editor': improved 16 of 16 scenes
+Agent 'retention editor': improved 4 of 16 scenes
+Agent 'fact checker': corrected 0 scenes
+Agent 'source checker': corrected 2 scenes against the research text
 Agent 'source checker': corrected 1 scenes against the research text
-Agent 'source checker': corrected 0 scenes against the research text
-Agent 'source checker': corrected 4 scenes against the research text
+Agent 'source checker': corrected 3 scenes against the research text
 Agent 'source checker': corrected 0 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 3 scenes | weakest: scenes 0, 2, 6
-Agent 'hook doctor': new opening (6 -> 8): On 14 October 2016 the FAA barred the Note 7 from every airline cabin, even powered off.
-Agent 'fact checker': corrected 0 scenes
-Agent 'headline writer': 0 newspaper front pages
+Agent 'producer': 1 rewrites ignored (too long/short or unchanged)
+Agent 'producer': scores {'hook': 5.0, 'story': 4.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 5.0, 'packaging': 6.0, 'overall': 5.7} - rewrote 2 scenes | weakest: The opening hook is a vague teaser that fails to deliver a surprising true claim, and the narrative meanders through rep
+Agent 'hook doctor': kept the opening (4/10)
+Agent 'fact checker': corrected 1 scenes
+Agent 'headline writer': 2 newspaper front pages
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': 4 misleading titles removed, screen texts flagged [] | The titles 0, 1, 2, and 4 make specific causal or strategic claims that are not supported by the fact sheet. The on‑screen text is accurate, but the d
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+Agent 'standards editor': 3 misleading titles removed, screen texts flagged ['TOTAL MONOPOLY'] | Title 0 is false because 'Won Everything' implies winning all races/outcomes, which is factually incorrect (Vettel won 11, not all). Title 1 is false 
 Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (resets 03:00 Turkey time): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
 HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
 HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 5 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 6 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+main voice failed mid-video: re-voicing the earlier scenes with the backup voice
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (11:09)
-SECONDS: 2601
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (10:29)
+SECONDS: 2863
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-The Note 7 Disaster: Samsung’s Tiny Flaw, Massive Fallout
+Red Bull: 650 Points From a Free Gift?
 
 OTHER TITLE OPTIONS (pick one if you like it more):
-
+- Red Bull: The 'Free' Engine Secret Revealed
 
 DESCRIPTION:
-The FAA banned the Samsung Note 7 from every airline cabin after safety concerns, following reports of battery overheating. Discover how a sub‑0.2 percent defect rate sparked a worldwide recall, airline bans, and a brand crisis. We’ll break down the numbers, the ban, and Samsung’s bold pivot to new colors.
+What if the greatest advantage in F1 history cost absolutely nothing? Red Bull’s 2011 dominance wasn't just luck; it was a strategic masterpiece built on free Renault engines. Discover how a single business decision created a 153-point gap and a 650-point record that redefined the sport.
 
 CHAPTERS:
-00:00 The Phone That Turned the Sky Into a Fireworks Show
-01:08 The First Sparks: Early Failure Reports
-02:27 The Recall Begins: From Exchange to Recall
-03:59 Numbers That Shocked the World
-05:18 The Flight Ban and Global Blackout
-06:45 The End of Production and a Colorful Distraction
-08:00 Rebuilding Trust: Lessons and New Strategies
-09:39 Did Samsung Really Come Back?
+00:00 The Final Lap in Brazil
+01:16 The Engine Gamble – Free Renault Power
+02:30 Building the Winning Package – Drivers & Partners
+03:44 Dominance Unleashed – Pole Positions & Wins
+04:59 The Numbers Game – 650 Points Explained
+06:39 Mid‑Season Crisis – The Infiniti Question
+08:03 Legacy – From 2011 to Future Dominance
+09:01 How One Decision Redefined F1
 
 #business #brandstory #businesshistory
 
 TAGS:
-Samsung, Samsung history, Samsung story, Samsung documentary, Samsung Galaxy Note Battery, Note7, Recall, FAA ban, Battery fire, Airline safety, CPSC, Galaxy S7 Edge, comeback story, business turnaround, business stories
+Red Bull, Red Bull history, Red Bull story, Red Bull documentary, Red Bull Racing's Record, Red Bull Racing, Formula 1, F1 Business, Sebastian Vettel, 2011 F1 Season, Renault Engines, F1 Strategy, Mark Webber, risky business decisions, big bet
 
 PINNED COMMENT (post it right after upload):
-Did you ever think a single phone could ground an entire airline fleet? Share your thoughts!
+Could a team dominate F1 today with free engines? 🏎️💨
 
 THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
 
-STORY ANGLE: THE COMEBACK: a company that almost died and came back
-SCENE VISUALS: {'ai background': 16, 'chart': 3, 'reused background': 13}
+STORY ANGLE: THE GAMBLE: one risky decision that changed everything
+SCENE VISUALS: {'drawn background': 30, 'chart': 2}
 
-PRODUCER SCORES (opening): {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
+PRODUCER SCORES (opening): {'hook': 5.0, 'story': 4.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 5.0, 'packaging': 6.0, 'overall': 5.7}
 
 FACT CHECKER AGENT CORRECTED:
-- Removed invented detail about a “faint swelling” that isn’t in the verified facts.
-- (source) The source states that Qantas, Virgin Australia and Singapore Airlines banned the Note 7 with effect from midnight on 15 October, and Mexico’s major airlines also banned it, but does not specify a one‑day lag. The original scene’s timeline (“within hours” and “the next day”) is not supported. The narration should be softened to reflect the bans occurring around the same time without asserting a precise sequence.
-- (source) The original scene added the unsupported detail “from an empty showroom.” The source only states the halt was announced on 11 Oct 2016.
-- (source) The source mentions the delay for extra tests but does not specify that engineers added new thermal‑runaway checks. The narration was softened to reflect only the confirmed delay and added testing.
-- (source) The source does not provide specific data about quarterly reports or a rebound. The claim was softened to “indicated a modest rebound” without asserting definite figures.
-- (source) The source does not confirm that S7/S7 Edge sales offset the Note 7 loss or provide exact timing. The narration was adjusted to reflect a partial offset and a general improvement.
+- Corrects the point gap direction to match the fact sheet.
+- (source) The original scene stated Red Bull was '153 behind McLaren'. The source text states Red Bull finished with 650 points, '153 points ahead of the next closest team, McLaren'.
+- (source) The original scene described the partnership as a 'short-lived fashion statement'. The source text indicates the partnership was for '2011 and 2012 seasons' (two years), which is not accurately described as 'short-lived' in the context of multi-year F1 partnerships, and the text does not characterize it as such. The correction removes the subjective label not found in the text while keeping the tone.
+- (source) The source text does not state the total number of races in the 2011 season (it was 19, but the text omits this). The scene claimed 'out of nineteen races', which is a specific detail not contained in the source. Softened to 'out of the season's race calendar'.
+- (source) The source text states Infiniti joined for the 2011 and 2012 seasons but does not explicitly state when the partnership ended. Changing 'faded after 2012' to 'reportedly faded after 2012' softens the specific claim to align with the text's boundaries.
+- (source) The original scene implied the 2011 engine 'sparked' the streak starting in 2010, which is chronologically contradictory (an event in 2011 cannot spark a streak that began in 2010). The corrected version clarifies the timeline: the engine partnership was part of the streak period, rather than the cause of its start.
+- (source) The text specifies that Red Bull won the *World Drivers' Championship* in 2021-2024, but lost the *Constructors' Championship* in 2021, 2024, and 2025 to McLaren or Mercedes. The original scene vaguely said 'championships,' which could imply both titles were won every year. Specifying 'Drivers' championships' aligns strictly with the text's distinction between the two titles.
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- On 1 September 2016 Samsung said it had received 35 reports of battery failure, accounting for less than 0.2 percent of the total volume sold.
-- The initial battery‑failure reports represented less than two‑tenths of one percent of all Note 7 units sold.
-- The U.S. Consumer Product Safety Commission issued an official recall notice on 15 September 2016.
-- The CPSC said Samsung received at least 92 reports of Note 7 batteries overheating in the United States.
-- Among those 92 reports, 26 involved burns to users and 55 involved property damage.
-- On 11 October 2016 Samsung announced it would permanently end production of the Note 7.
-- On 14 October 2016 the U.S. Federal Aviation Administration and the Department of Transportation banned the Note 7 from being taken aboard any airline flight, even if powered off.
-- Qantas, Virgin Australia and Singapore Airlines banned the carriage of Note 7s with effect from midnight on 15 October 2016.
-- Mexico’s largest airlines Aeromexico, Interjet, Volaris and VivaAerobus also banned the handset on 15 October 2016.
-- 14 October 2016 FAA ban
-- 35 reports, <0.2% of sales
-- Qantas, Virgin Australia, Singapore Airlines bans
-- Mexico airlines ban on 15 October 2016
-- 31 August 2016 delayed shipments
-- 1 September 2016 35 reports <0.2% of sales
-- 35 incidents
-- 2 September 2016 sales suspension and exchange program
+- Verify that all other scenes correctly reflect the fact sheet and that no other inconsistencies remain.
+- Red Bull Racing finished the 2011 season with 650 points in the Constructors’ Championship
+- Sebastian Vettel won eleven races in 2011
+- Vettel achieved 15 pole positions in 2011, breaking Nigel Mansell’s 1992 record
+- Mark Webber finished third in the championship and won the final race in Brazil
+- Red Bull was promoted to Renault’s full‑works partnership and received free engines in 2011
+- Infiniti was an official partner for the 2011 and 2012 seasons
+- Christian Horner led Red Bull from 2005 until 2025
+- Red Bull won four successive Drivers’ and Constructors’ titles from 2010 to 2013
+- Mark Webber won the Brazilian Grand Prix
+- Red Bull finished with 650 points
+- 153‑point lead over McLaren
+- Renault supplied free engines in 2011
+- Red Bull promoted to Renault’s full‑works partnership in 2011
+- Red Bull received free Renault engines in 2011
+- Sebastian Vettel and Mark Webber retained for 2011
 -----
 GENEL MÜDÜR: ONAYLANDI
 İçerik: 6 iş, 2 düzeltme
-Kalite: 6 iş, 4 düzeltme
-Yapım: 1 iş
+Kalite: 6 iş, 5 düzeltme
+Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
 Yayın: 2 iş
-Konu: Samsung Galaxy Note 7 Battery Crisis 2016 | yapımcı puanı 7.0/10 | süre 11:09 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.48 değişim/10 sn | 4 dilde başlık
-Uyarılar: 0:15'dan itibaren 17 sn hiçbir şey değişmiyor-----
+Konu: Red Bull Racing's Record‑Breaking 2011 Formula One Season | yapımcı puanı 5.7/10 | süre 10:29 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.4 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "long",
- "title": "The Note 7 Disaster: Samsung’s Tiny Flaw, Massive Fallout",
- "description": "The FAA banned the Samsung Note 7 from every airline cabin after safety concerns, following reports of battery overheating. Discover how a sub‑0.2 percent defect rate sparked a worldwide recall, airline bans, and a brand crisis. We’ll break down the numbers, the ban, and Samsung’s bold pivot to new colors.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
+ "title": "Red Bull: 650 Points From a Free Gift?",
+ "description": "What if the greatest advantage in F1 history cost absolutely nothing? Red Bull’s 2011 dominance wasn't just luck; it was a strategic masterpiece built on free Renault engines. Discover how a single business decision created a 153-point gap and a 650-point record that redefined the sport.\n\n00:00 The Final Lap in Brazil\n01:16 The Engine Gamble – Free Renault Power\n02:30 Building the Winning Package – Drivers & Partners\n03:44 Dominance Unleashed – Pole Positions & Wins\n04:59 The Numbers Game – 650 Points Explained\n06:39 Mid‑Season Crisis – The Infiniti Question\n08:03 Legacy – From 2011 to Future Dominance\n09:01 How One Decision Redefined F1\n\nSources checked: Wikipedia: Red Bull Racing, Wikipedia: Red Bull, Wikipedia: Red Bull GmbH, Wikipedia: FC Red Bull Salzburg\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
  "tags": [
-  "Samsung",
-  "Samsung history",
-  "Samsung story",
-  "Samsung documentary",
-  "Samsung Galaxy Note Battery",
-  "Note7",
-  "Recall",
-  "FAA ban",
-  "Battery fire",
-  "Airline safety",
-  "CPSC",
-  "Galaxy S7 Edge",
-  "comeback story",
-  "business turnaround",
-  "business stories"
+  "Red Bull",
+  "Red Bull history",
+  "Red Bull story",
+  "Red Bull documentary",
+  "Red Bull Racing's Record",
+  "Red Bull Racing",
+  "Formula 1",
+  "F1 Business",
+  "Sebastian Vettel",
+  "2011 F1 Season",
+  "Renault Engines",
+  "F1 Strategy",
+  "Mark Webber",
+  "risky business decisions",
+  "big bet"
  ],
  "thumbnail": "thumbnail_a.jpg",
  "localizations": {
   "es": {
-   "title": "El desastre del Note 7: el pequeño fallo de Samsung y su gran impacto",
-   "description": "La FAA prohibió el Note 7 en todas las cabinas de aerolíneas tras preocupaciones de seguridad por sobrecalentamiento de baterías. Descubre cómo una tasa de defecto inferior al 0,2 % provocó un retiro global, prohibiciones de aerolíneas y la crisis de la marca. Analizaremos números, la prohibición y el audaz cambio de Samsung a nuevos colores.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Red Bull: ¿650 puntos con un regalo gratis?",
+   "description": "¿Y si la mayor ventaja en la historia de la F1 no costó nada? La dominancia de Red Bull en 2011 no fue suerte; fue una obra maestra estratégica basada en motores Renault gratis. Descubre cómo una sola decisión de negocios creó una diferencia de 153 puntos y un récord de 650 que redefinió el deporte.\n\n00:00 The Final Lap in Brazil\n01:16 The Engine Gamble – Free Renault Power\n02:30 Building the Winning Package – Drivers & Partners\n03:44 Dominance Unleashed – Pole Positions & Wins\n04:59 The Numbers Game – 650 Points Explained\n06:39 Mid‑Season Crisis – The Infiniti Question\n08:03 Legacy – From 2011 to Future Dominance\n09:01 How One Decision Redefined F1\n\nSources checked: Wikipedia: Red Bull Racing, Wikipedia: Red Bull, Wikipedia: Red Bull GmbH, Wikipedia: FC Red Bull Salzburg\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "pt": {
-   "title": "O desastre do Note 7: o pequeno defeito da Samsung e seu grande impacto",
-   "description": "A FAA proibiu o Note 7 em todas as cabines de aeronaves após preocupações de segurança por superaquecimento de baterias. Descubra como uma taxa de defeito inferior a 0,2 % provocou um recall mundial, proibições de companhias aéreas e a crise da marca. Analisaremos números, a proibição e a ousada mudança da Samsung para novas cores.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Red Bull: 650 Pontos com um Brinde Grátis?",
+   "description": "E se a maior vantagem na história da F1 não custasse nada? A dominância da Red Bull em 2011 não foi sorte; foi uma obra-prima estratégica construída sobre motores Renault gratuitos. Descubra como uma única decisão de negócios criou uma diferença de 153 pontos e um recorde de 650 que redefiniu o esporte.\n\n00:00 The Final Lap in Brazil\n01:16 The Engine Gamble – Free Renault Power\n02:30 Building the Winning Package – Drivers & Partners\n03:44 Dominance Unleashed – Pole Positions & Wins\n04:59 The Numbers Game – 650 Points Explained\n06:39 Mid‑Season Crisis – The Infiniti Question\n08:03 Legacy – From 2011 to Future Dominance\n09:01 How One Decision Redefined F1\n\nSources checked: Wikipedia: Red Bull Racing, Wikipedia: Red Bull, Wikipedia: Red Bull GmbH, Wikipedia: FC Red Bull Salzburg\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "fr": {
-   "title": "Le désastre du Note 7 : le petit défaut de Samsung et son énorme impact",
-   "description": "La FAA a interdit le Note 7 dans toutes les cabines d’avion après des inquiétudes de sécurité liées à la surchauffe des batteries. Découvrez comment un taux de défaut inférieur à 0,2 % a déclenché un rappel mondial, des interdictions de compagnies aériennes et une crise de marque. Nous décomposons les chiffres, l’interdiction et le pivot audacieux de Samsung vers de nouvelles couleurs.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Red Bull : 650 points avec un cadeau gratuit ?",
+   "description": "Et si l'avantage le plus énorme de l'histoire de la F1 ne coûtait rien ? La domination de Red Bull en 2011 n'était pas de la chance ; c'était un chef-d'œuvre stratégique bâti sur des moteurs Renault gratuits. Découvrez comment une seule décision d'affaires a créé un écart de 153 points et un record de 650 qui a redéfini le sport.\n\n00:00 The Final Lap in Brazil\n01:16 The Engine Gamble – Free Renault Power\n02:30 Building the Winning Package – Drivers & Partners\n03:44 Dominance Unleashed – Pole Positions & Wins\n04:59 The Numbers Game – 650 Points Explained\n06:39 Mid‑Season Crisis – The Infiniti Question\n08:03 Legacy – From 2011 to Future Dominance\n09:01 How One Decision Redefined F1\n\nSources checked: Wikipedia: Red Bull Racing, Wikipedia: Red Bull, Wikipedia: Red Bull GmbH, Wikipedia: FC Red Bull Salzburg\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "de": {
-   "title": "Der Note 7‑Katastrophe: Samsungs winziger Fehler und seine riesigen Folgen",
-   "description": "Die FAA untersagte den Note 7 in allen Flugzeugkabinen nach Sicherheitsbedenken wegen Batterieüberhitzung. Erfahren Sie, wie ein Defektratenwert unter 0,2 % einen weltweiten Rückruf, Fluggesellschaftsverbote und eine Markenkrise auslöste. Wir analysieren Zahlen, das Verbot und Samsungs mutigen Wechsel zu neuen Farben.\n\n00:00 The Phone That Turned the Sky Into a Fireworks Show\n01:08 The First Sparks: Early Failure Reports\n02:27 The Recall Begins: From Exchange to Recall\n03:59 Numbers That Shocked the World\n05:18 The Flight Ban and Global Blackout\n06:45 The End of Production and a Colorful Distraction\n08:00 Rebuilding Trust: Lessons and New Strategies\n09:39 Did Samsung Really Come Back?\n\nSources checked: Wikipedia: Samsung Galaxy Note 3 Neo, Wikipedia: Samsung Galaxy Z Fold 8, Wikipedia: Samsung, Wikipedia: Samsung Electronics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Red Bull: 650 Punkte für ein Gratis-Geschenk?",
+   "description": "Was, wenn der größte Vorteil in der F1-Geschichte absolut nichts gekostet hätte? Die Dominanz von Red Bull 2011 war kein Zufall; es war ein strategisches Meisterwerk, basierend auf kostenlosen Renault-Motoren. Entdecke, wie eine einzige Geschäftsentscheidung einen Vorsprung von 153 Punkten und einen Rekord von 650 Punkten schuf, der den Sport neu definierte.\n\n00:00 The Final Lap in Brazil\n01:16 The Engine Gamble – Free Renault Power\n02:30 Building the Winning Package – Drivers & Partners\n03:44 Dominance Unleashed – Pole Positions & Wins\n04:59 The Numbers Game – 650 Points Explained\n06:39 Mid‑Season Crisis – The Infiniti Question\n08:03 Legacy – From 2011 to Future Dominance\n09:01 How One Decision Redefined F1\n\nSources checked: Wikipedia: Red Bull Racing, Wikipedia: Red Bull, Wikipedia: Red Bull GmbH, Wikipedia: FC Red Bull Salzburg\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   }
  },
- "alt_titles": [],
+ "alt_titles": [
+  "Red Bull: The 'Free' Engine Secret Revealed"
+ ],
  "video": "long.mp4",
  "hold": [],
  "studio": {
@@ -148,14 +161,12 @@ Uyarılar: 0:15'dan itibaren 17 sn hiçbir şey değişmiyor-----
   "thumbnail_score": 10,
   "picture_score": 10,
   "pacing": {
-   "changes": 166,
-   "per_10s": 2.48,
-   "longest_still": 16.9,
-   "longest_at": 15.5
+   "changes": 151,
+   "per_10s": 2.4,
+   "longest_still": 5.5,
+   "longest_at": 57.5
   },
-  "seconds": 669.8,
-  "warnings": [
-   "0:15'dan itibaren 17 sn hiçbir şey değişmiyor"
-  ]
+  "seconds": 629.7,
+  "warnings": []
  }
 }
