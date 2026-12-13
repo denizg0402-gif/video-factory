@@ -18,9 +18,9 @@
   marka renklerinde karakterler, ses servisi çökse bile tek sesli video, yükleme sırasında kopmalara dayanıklılık.
 
 ## Aşama A — yayından önce (10-16 Aralık)
-- [x] Uzun video + Short gerçek deneme üretimi, tüm yeni ajanlarla (12-13 Aralık: 3 Short, 3 uzun video)
-- [ ] Bir uzun videonun harcadığı yapay zeka kotasını ölç, gerekirse işleri modellere yay
-- [ ] Bekletme eşiklerini deneme sonuçlarına göre ayarla
+- [x] Uzun video + Short gerçek deneme üretimi, tüm yeni ajanlarla (12-13 Aralık: 6 Short, 4 uzun video)
+- [x] Bir uzun videonun harcadığı yapay zeka kotasını ölç (~75 bin Groq token, ~32 Cloudflare resmi; ikisi de yetiyor)
+- [x] Bekletme eşiklerini deneme sonuçlarına göre ayarla (Shorts 95 sn'ye kadar, uzun 1080p)
 - [x] Kapak ve ilk 5 saniyeyi deneme videolarından kare kare incele
 
 - [ ] ÖNEMLİ: 16 Aralık 07:43'ten (Türkiye) sonraki 24 saatte gerçek yapay zeka denemesi YAPMA: ücretsiz
@@ -37,10 +37,11 @@
 - [ ] İzlenmesi yüksek/düşük videoların başlık ve kapaklarını karşılaştır, kuralları güncelle
 - [ ] Hikaye türü öğrenmesini kontrol et (her tür için en az 2 ölçülmüş video gerekiyor)
 - [ ] Görsel çeşitlilik: yeni setler, yeni karakter pozları, müzik çeşitliliği
+- [x] 200 hikaye tohumu (aylarca uydurma hikaye riski yok) + Noel hikayeleri 10-31 Aralık
 
 ## Aşama D — teslim (1-5 Ocak)
-- [ ] Son tam kod taraması ve testler
-- [ ] BAKIM.md son hali: Claude olmadan nelere bakılacağı
+- [x] Son tam kod taraması ve testler (13 Aralık; GitHub eylemleri Node 24, kütüphaneler sabitlendi)
+- [x] BAKIM.md son hali: Claude olmadan nelere bakılacağı
 - [ ] Sağlık kontrolü ve haftalık rapor dışında hiçbir şeyin elle yapılmasına gerek kalmaması
 
 ## Fikir deposu (karar bekleyenler)
