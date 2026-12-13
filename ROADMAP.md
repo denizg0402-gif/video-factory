@@ -18,13 +18,15 @@
   marka renklerinde karakterler, ses servisi çökse bile tek sesli video, yükleme sırasında kopmalara dayanıklılık.
 
 ## Aşama A — yayından önce (10-16 Aralık)
-- [ ] Uzun video + Short gerçek deneme üretimi, tüm yeni ajanlarla (kota yenilenince)
+- [x] Uzun video + Short gerçek deneme üretimi, tüm yeni ajanlarla (12-13 Aralık: 3 Short, 3 uzun video)
 - [ ] Bir uzun videonun harcadığı yapay zeka kotasını ölç, gerekirse işleri modellere yay
 - [ ] Bekletme eşiklerini deneme sonuçlarına göre ayarla
-- [ ] Kapak ve ilk 5 saniyeyi deneme videolarından kare kare incele
+- [x] Kapak ve ilk 5 saniyeyi deneme videolarından kare kare incele
 
 - [ ] ÖNEMLİ: 16 Aralık 07:43'ten (Türkiye) sonraki 24 saatte gerçek yapay zeka denemesi YAPMA: ücretsiz
-  Groq hakkı denemelerle bitiyor ve 17 Aralık sabahki ilk uzun video yazarsız kalabilir.
+  Groq hakkı denemelerle bitiyor ve 17 Aralık sabahki ilk uzun video yazarsız kalabilir. Cloudflare resim hakkı
+  da 24 saatlik kayan bir pencere gibi davranıyor: 15 Aralık'tan sonra deneme yapılırsa ilk video çizim
+  arka planlarla çıkabilir.
 
 ## Aşama B — ilk hafta (17-24 Aralık)
 - [ ] Her günün yönetim raporunu kontrol et, çıkan sorunları düzelt

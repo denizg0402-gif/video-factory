@@ -30,7 +30,9 @@ def scene_prompt(desc, character="", vertical=False):
 
 
 # ---------------------------------------------------------------- AI images with a budget
-# Cloudflare's free plan allows roughly 40-55 images per day at 4 steps (resets 03:00 Turkey time).
+# Cloudflare's free plan allows roughly 40-55 images per day at 4 steps. Seen 12-13 Dec 2026: the allowance
+# behaves like a rolling 24 h window (still empty 15 min after 00:00 UTC), so a long video (~32 images) and the
+# next day's Short (~9) fit, but extra test runs the day before launch would eat the launch video's pictures.
 BUDGET = int(os.environ.get("AI_IMAGE_BUDGET", "40"))
 CF_PREFERRED = ["@cf/black-forest-labs/flux-1-schnell", "@cf/leonardo/lucid-origin", "@cf/leonardo/phoenix-1.0",
                 "@cf/black-forest-labs/flux-2-klein", "@cf/stabilityai/stable-diffusion-xl-base-1.0"]
@@ -103,7 +105,7 @@ def cf_image(acc, tok, model, prompt, w, h):
         break
     if "daily free allocation" in r.text or ("neurons" in r.text.lower() and r.status_code == 429):
         _dead.add("cloudflare")
-        raise RuntimeError("daily free image budget used up (resets 03:00 Turkey time): " + r.text[:160])
+        raise RuntimeError("daily free image budget used up (frees up within 24 h): " + r.text[:160])
     if r.status_code == 429:
         raise RuntimeError("429 busy: " + r.text[:160])
     if r.status_code in (400, 404, 410):
