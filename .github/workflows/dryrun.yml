@@ -18,7 +18,7 @@ concurrency:
 jobs:
   dry:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 80   # a 1080p long video takes ~48 min
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -189,7 +189,8 @@ SCOUT_RULES = (
     "That Named Google'.\n"
     "Only stories famous enough to be in Wikipedia (the company's article or the story's own article): never a "
     "small anecdote you are not sure really happened ('a wrong barcode', 'a wrong-turn road trip', 'a silly ad "
-    "that sparked a boom'). Every candidate the researcher cannot confirm costs a day's quota.\n"
+    "that sparked a boom'). Every candidate the researcher cannot confirm costs a day's quota. Put a year in "
+    "the topic only when you are sure of it (a wrong year makes a true story fail the check).\n"
 )
 _GENERIC = re.compile(r"\b(rise of|'s rise|history of|story of|evolution of|journey|from .{3,40} to |the numbers|"
                       r"meteoric|explained|overview|global expansion|global giant|toy empire|to global)\b", re.I)
@@ -431,9 +432,10 @@ _FILLER = {"how", "why", "the", "a", "an", "and", "of", "to", "that", "with", "i
 def exact_titles(topic, brand_words, most=2):
     """Wikipedia articles whose title is a run of words in the topic ('Samsung Galaxy Note 7' inside 'The 2016
     Samsung Galaxy Note 7 Battery Crisis'); search ranking sometimes buries them under 'Note 3 Neo'."""
-    toks = [t.strip("'’:,.!?\"()") for t in str(topic).replace("’s", "").replace("'s", "").split()]
+    quoted = [q.strip() for q in re.findall(r"[‘“\"']([^‘’“”\"']{3,40})[’”\"']", str(topic))]
+    toks = [t.strip("'‘’“”:,.!?\"()") for t in str(topic).replace("’s", "").replace("'s", "").split()]
     toks = [t for t in toks if t]
-    cands = []
+    cands = list(dict.fromkeys(quoted))  # a quoted name ('Red Bull Stratos', 'New Coke') is checked as is
     for n in range(6, 1, -1):
         for k in range(0, len(toks) - n + 1):
             run = " ".join(toks[k:k + n])
@@ -445,8 +447,9 @@ def exact_titles(topic, brand_words, most=2):
         pages = _wiki({"action": "query", "titles": "|".join(cands[:50]), "redirects": 1}).get("query", {})
     except Exception:  # noqa: BLE001
         return []
+    named = {q.lower() for q in quoted}
     found = [p["title"] for p in pages.get("pages", []) if not p.get("missing") and "title" in p
-             and any(w in p["title"].lower() for w in brand_words)
+             and (any(w in p["title"].lower() for w in brand_words) or p["title"].lower() in named)
              and "(disambiguation)" not in p["title"]]
     found.sort(key=len, reverse=True)
     out = []

@@ -373,6 +373,14 @@ agents._wiki = _w
 check("story's own article first", src and src[0]["title"] == "Wikipedia: Samsung Galaxy Note 7"
       and txt.startswith("### Wikipedia: Samsung Galaxy Note 7") and "Disaster" not in QUERIES[0])
 
+# 13e. a quoted name in the topic is looked up as a Wikipedia title even without the brand in it
+_w2 = agents._wiki
+agents._wiki = lambda params: {"query": {"pages": [{"title": "New Coke"}] + [
+    {"title": x, "missing": True} for x in params["titles"].split("|") if x != "New Coke"]}}
+check("quoted name found ('New Coke')", agents.exact_titles("The ‘New Coke’ Flop of 1985", ["coca", "cola"])
+      == ["New Coke"])
+agents._wiki = _w2
+
 # 14. description sentences with a number nobody checked are dropped (a worked-out 'every 0.88 seconds')
 kn = agents._numbers("36 billion bricks a year, about 1,140 per second. Patent filed in 1958.")
 dd = agents.verified_text("A brick every 0.88 seconds? The 1958 patent made 36 billion bricks a year possible. #lego", kn)
