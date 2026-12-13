@@ -135,7 +135,7 @@ def build_prompt(used, angle, pick=None):
         "job.'), not random comparisons with unrelated things.\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
-        "- Total narration 125-150 words (about 55 seconds; the top Shorts in this style run about a minute), 8-10 scenes, conversational English, short punchy sentences, "
+        "- Total narration 140-170 words (about 55 seconds at the fast Shorts voice; the top Shorts in this style run about a minute), 8-10 scenes, conversational English, short punchy sentences, "
         "told like a cartoon story: a character, a goal, a problem, ONE surprising twist near the end. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
         "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
@@ -583,7 +583,7 @@ def recheck(S, scenes, checked, context, sheet):
     return len(notes)
 
 
-SHORT_WORDS = 135  # target narration length of a Short (expand() acts below 90 % of it)
+SHORT_WORDS = 160  # Short narration target; expand() acts below 90 % (dry runs: 152 words = 46 s)
 
 
 def write_short(used, S):
@@ -624,7 +624,7 @@ def write_short(used, S):
         data["title"] = better_title
     # length: the top story Shorts run about a minute; a 38 s draft gets more true detail, a long one is cut
     agents.expand(ask, data["scenes"], SHORT_WORDS, agents.fact_sheet(data.get("pick")))
-    agents.shorten(ask, data["scenes"], 150)  # ~55-58 seconds at Shorts speed
+    agents.shorten(ask, data["scenes"], 180)  # at most ~57 seconds
     hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short",
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
