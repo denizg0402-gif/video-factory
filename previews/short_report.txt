@@ -1,95 +1,88 @@
-Story angle: THE COMEBACK: a company that almost died and came back
-Agent 'researcher' (Wikipedia): NOT SUPPORTED - The Harley-Davidson Buyback That Saved the Company (11 facts from Wikipedia: Harley-Davidson, Wikipedia: Harley and the Davidsons, Wikipedia: Harley Davidson and the Marlboro Man, Wikipedia: Harley-Davidson Sportster)
-Agent 'researcher' (Wikipedia): SUPPORTED - Marvel: From Bankruptcy to the Biggest Films Ever (17 facts from Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics)
-Agent 'story editor': a seed story - Marvel: Marvel: From Bankruptcy to the Biggest Films Ever
-Script by call_groq: How Marvel Beat Bankruptcy and Became a Film Giant
-Agent 'retention editor': improved 5 of 9 scenes
-Agent 'fact checker': corrected 1 scenes
+Story angle: THE COLLAPSE: how a giant fell
+Agent 'researcher' (Wikipedia): SUPPORTED - Rudolph Was a Department Store Giveaway (8 facts from Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward)
+Agent 'story editor': a seed story - Montgomery Ward: Rudolph Was a Department Store Giveaway
+Script by call_groq: Why a Red Nose Saved Montgomery Ward
+Agent 'retention editor': improved 7 of 8 scenes
+Agent 'fact checker': corrected 0 scenes
 Agent 'source checker': corrected 2 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
 Agent 'comedy writer': added jokes to 1 scenes
 Agent 'producer': 3 rewrites ignored (too long/short or unchanged)
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: hook, humor, pacing
-Agent 'editor': shortened 180 -> 140 words
-Agent 'hook doctor': new opening (6 -> 9): On December 27, 1996, Marvel filed for Chapter 11 while still selling 7.5 million ToyBiz shares for $150 million.
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: scenes 2, 5, 7
+Agent 'length editor': 118 -> 152 words
+Agent 'editor': shortened 152 -> 152 words
+Agent 'hook doctor': rejected an opening - The facts state that Montgomery Ward distributed 2.4 million copies of the Rudolph booklet in its first year, but they d
+Agent 'hook doctor': kept the opening (6/10) - options dropped: {'repeats the next line': 1}
 Agent 'fact checker': corrected 0 scenes
-Agent 'headline writer': 1 newspaper front pages
+Agent 'headline writer': 0 newspaper front pages (rejected: ["3: 'Montgomery Ward Shuts Doors, Lays Off 37' not offered"])
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': titles and description are truthful
+Agent 'standards editor': 3 misleading titles removed, screen texts flagged [] | Titles 0–2 overstate the reindeer's role by implying it saved the company or that the booklets sold out, which the facts do not support. Titles 3–5 ac
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
 Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (frees up within 24 h): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
 HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
 HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (50.9s)
-SECONDS: 423
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (46.0s)
+SECONDS: 363
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-Why Marvel Sold 7.5M Shares and Survived
+How a Cheap Reindeer Story Boosted Montgomery Ward Sales
 
 DESCRIPTION:
-Marvel nearly collapsed in 1996, but a bold merger and film deals turned it into a blockbuster empire.
+Rudolph the Red‑Nosed Reindeer started as a cheap giveaway. Montgomery Ward turned a budget trick into a holiday legend.
 
 #Shorts #business #brandstory
 
 TAGS:
-Marvel, Marvel history, Marvel story, Marvel documentary, Marvel Bankruptcy Biggest Films, Business, Film, Animation, comeback story, business turnaround, business stories, animated business story, Boardroom Tales
+Montgomery Ward, Montgomery Ward history, Montgomery Ward story, Montgomery Ward documentary, Rudolph Department Store Giveaway, Rudolph, Christmas, Business History, Brand Story, business failure, how a company failed, business stories, animated business story, Boardroom Tales
 
 OTHER TITLE OPTIONS:
-- The 150M Deal That Saved Marvel
-- How a $131M Hit Turned Marvel Into a Giant
-- What Happened When Marvel Bought 7 Years of Fox
-- The 1996 Collapse That Sparked a Marvel Empire
+- What 2.4 MILLION Free Booklets Really Did for Montgomery Ward
+- The Secret Behind Montgomery Ward's 2.4 MILLION Rudolph Giveaway
 
-STORY ANGLE: THE COMEBACK: a company that almost died and came back
-FACT CHECKER AGENT CORRECTED: Corrected the share price and total amount; removed the incorrect $350 million figure.; (source) The source states 7.5 million shares were offered at $20.125, not 1 million.; (source) The source indicates Icahn took stock control in February 1997 and replaced the board in June 1997, not February.
+STORY ANGLE: THE COLLAPSE: how a giant fell
+FACT CHECKER AGENT CORRECTED: (source) The source says Montgomery Ward gave away a booklet, not an actual reindeer.; (source) The source confirms the 2.4 million copies but does not mention hand‑delivery; the wording was softened.
 PRODUCER SCORES: {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
-AI IMAGES USED: 0 | SCENES: {'drawn background': 8, 'loop': 1}
+AI IMAGES USED: 0 | SCENES: {'drawn background': 6, 'chart': 1, 'loop': 1}
 
 CHECK BEFORE UPLOAD (verify these facts online):
 - claims a human should still verify
-- Marvel Entertainment, LLC was founded on June 2, 1998, through the merger of Marvel Entertainment Group and Toy Biz.
-- In late 1995, Marvel reported its first annual loss under Perelman.
-- On January 4, 1996, Marvel laid off 275 employees.
-- In late 1996, Perelman proposed a plan to save Marvel by merging with Toy Biz after spending $350 million for shares.
-- In July 1996, Marvel filed to raise money to create Marvel Studios.
-- On December 27, 1996, Marvel filed for Chapter 11 bankruptcy.
-- In February 1997, Icahn won the bankruptcy court's approval to take control of the company's stock.
-- In June 1997, Icahn won the right to replace Marvel's board.
-- In December 1997, Toy Biz purchased Marvel from the banks.
-- The first film Marvel Studios packaged was Blade (1998) released August 21, 1998, grossing $131.2 million worldwide.
-- X‑Men released July 14, 2000, grossing $296.3 million worldwide.
+- In 1939 Montgomery Ward published the first booklet featuring Rudolph the Red‑Nosed Reindeer.
+- In its first year of publication, Montgomery Ward distributed 2.4 million copies of Rudolph's story.
+- Robert L. May originally considered naming the reindeer Rollo or Reginald before choosing Rudolph.
+- The bright red nose in the 1930s was popularly associated with chronic alcoholism, a fact that initially caused the story idea to be rejected.
 
 STUDIO REPORT:
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 2 düzeltme
-Kalite: 6 iş, 3 düzeltme
+İçerik: 6 iş, 1 düzeltme
+Kalite: 6 iş, 2 düzeltme
 Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
 Yayın: 2 iş
-Konu: Marvel: From Bankruptcy to the Biggest Films Ever | yapımcı puanı 7.0/10 | süre 51 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.69 değişim/10 sn | 4 dilde başlık
+Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 46 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.78 değişim/10 sn | 4 dilde başlık
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 2 düzeltme
-Kalite: 6 iş, 3 düzeltme
+İçerik: 6 iş, 1 düzeltme
+Kalite: 6 iş, 2 düzeltme
 Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
 Yayın: 2 iş
-Konu: Marvel: From Bankruptcy to the Biggest Films Ever | yapımcı puanı 7.0/10 | süre 51 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.69 değişim/10 sn | 4 dilde başlık-----
+Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 46 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.78 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "short",
- "title": "Why Marvel Sold 7.5M Shares and Survived",
- "description": "Marvel nearly collapsed in 1996, but a bold merger and film deals turned it into a blockbuster empire.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
+ "title": "How a Cheap Reindeer Story Boosted Montgomery Ward Sales",
+ "description": "Rudolph the Red‑Nosed Reindeer started as a cheap giveaway. Montgomery Ward turned a budget trick into a holiday legend.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
  "tags": [
-  "Marvel",
-  "Marvel history",
-  "Marvel story",
-  "Marvel documentary",
-  "Marvel Bankruptcy Biggest Films",
-  "Business",
-  "Film",
-  "Animation",
-  "comeback story",
-  "business turnaround",
+  "Montgomery Ward",
+  "Montgomery Ward history",
+  "Montgomery Ward story",
+  "Montgomery Ward documentary",
+  "Rudolph Department Store Giveaway",
+  "Rudolph",
+  "Christmas",
+  "Business History",
+  "Brand Story",
+  "business failure",
+  "how a company failed",
   "business stories",
   "animated business story",
   "Boardroom Tales"
@@ -97,26 +90,25 @@ Konu: Marvel: From Bankruptcy to the Biggest Films Ever | yapımcı puanı 7.0/1
  "thumbnail": null,
  "localizations": {
   "es": {
-   "title": "¿Por qué Marvel vendió 7.5M de acciones y sobrevivió?",
-   "description": "Marvel estuvo al borde del colapso en 1996, pero una audaz fusión y acuerdos cinematográficos la convirtieron en un imperio de éxitos.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Cómo una historia barata de reno impulsó las ventas de Montgomery Ward",
+   "description": "Rudolph el reno de nariz roja empezó como un obsequio económico. Montgomery Ward convirtió un truco barato en una leyenda navideña.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "pt": {
-   "title": "Por que a Marvel vendeu 7,5M de ações e sobreviveu?",
-   "description": "A Marvel quase entrou em colapso em 1996, mas uma fusão ousada e acordos de filmes transformaram-na em um império de sucesso.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Como uma história barata de rena impulsionou as vendas da Montgomery Ward",
+   "description": "Rudolph, o Reninho de Nariz Vermelho, começou como um brinde barato. A Montgomery Ward transformou um truque econômico em uma lenda festiva.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "fr": {
-   "title": "Pourquoi Marvel a vendu 7,5M d'actions et a survécu ?",
-   "description": "Marvel était proche de l'effondrement en 1996, mais une fusion audacieuse et des accords cinématographiques l'ont transformée en un empire de blockbusters.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Comment une histoire de renne bon marché a boosté les ventes de Montgomery Ward",
+   "description": "Rudolph, le Renne à Nez Rouge, a commencé comme un cadeau bon marché. Montgomery Ward a transformé un tour économique en légende de Noël.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "de": {
-   "title": "Warum hat Marvel 7,5 Mio. Aktien verkauft und überlebt?",
-   "description": "Marvel stand 1996 kurz vor dem Kollaps, doch ein mutiger Zusammenschluss und Filmverträge verwandelten es in ein Blockbuster-Imperium.\n\nSources checked: Wikipedia: Marvel Entertainment, Wikipedia: Marvel Studios, Wikipedia: Marvel, Wikipedia: Marvel Comics\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Wie eine günstige Rentiergeschichte den Umsatz von Montgomery Ward steigerte",
+   "description": "Rudolph, das rote Nasenrenne, begann als günstiges Werbegeschenk. Montgomery Ward verwandelte einen Spartrick in eine Weihnachtslegende.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   }
  },
  "alt_titles": [
-  "The 150M Deal That Saved Marvel",
-  "How a $131M Hit Turned Marvel Into a Giant",
-  "What Happened When Marvel Bought 7 Years of Fox"
+  "What 2.4 MILLION Free Booklets Really Did for Montgomery Ward",
+  "The Secret Behind Montgomery Ward's 2.4 MILLION Rudolph Giveaway"
  ],
  "video": "short.mp4",
  "hold": [],
@@ -126,12 +118,12 @@ Konu: Marvel: From Bankruptcy to the Biggest Films Ever | yapımcı puanı 7.0/1
   "thumbnail_score": null,
   "picture_score": 10,
   "pacing": {
-   "changes": 29,
-   "per_10s": 5.69,
-   "longest_still": 1.5,
-   "longest_at": 38.0
+   "changes": 22,
+   "per_10s": 4.78,
+   "longest_still": 1.0,
+   "longest_at": 45.0
   },
-  "seconds": 50.9,
+  "seconds": 46.0,
   "warnings": []
  }
 }
