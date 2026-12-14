@@ -156,3 +156,5 @@ grafiklerde yakın plana kesilir.
 - **Altyazı:** Shorts'ta Archivo Black 100 punto kullanılıyor. Söylenen kelime sarıya dönüp "pop" yapıyor. Uzun videoda Poppins Bold kullanılıyor. Fontlar fonts/ klasöründe, OFL lisanslı.
 - **Başlık:** Başlık kuralları vidIQ'nun 2026 araştırmasına dayanıyor. Somut bir hikaye vaadi veren başlık seçiliyor. Soru işaretiyle biten başlıklar ve "Secret / Empire / Money Machine" gibi belirsiz kelimeler eksi puan alıyor (agents.title_score / pick_title). Kapak yazısında sayı neyi saydığını söylüyor, boş sıfatlar ise yasak.
 - **Test:** tests/look_test.py.
+- **Ses servisi:** Microsoft'un ücretsiz ses servisi, arka arkaya çağrılınca bağlantıyı kesebiliyor (kod 1006). 14 Aralık denemesinde yaklaşık 100 çağrının 29'u en az bir kez kesildi, hepsi yeniden denemeyle düzeldi. Artık çağrılar arasında 0,7 saniye ara var (VOICE_GAP). Yedek sese geçmeden önce de 8 deneme yapılıyor, toplam bekleme yaklaşık 3 dakika.
+- **Başlıkta marka:** Model markayı başlığın önüne yapıştırırsa ("Montgomery Ward The ...") araya otomatik olarak iki nokta konuyor (agents.fix_brand_glue).

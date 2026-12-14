@@ -369,7 +369,7 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=()):
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
         "BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,"
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-        f"Style: Default,{fx.sentence_font()[0]},44,&H00FFFFFF,&H000000FF,&H00000000,&H78000000,{fx.sentence_font()[1]},"
+        f"Style: Default,{fx.sentence_font()[0]},50,&H00FFFFFF,&H000000FF,&H00000000,&H78000000,{fx.sentence_font()[1]},"
         "0,0,0,100,100,0,0,1,3.6,1.6,2,80,80,38,1\n"
         "Style: Chap,DejaVu Sans,30,&H00FFFFFF,&H000000FF,&H00A0561F,&H00000000,-1,0,0,0,100,100,1,0,3,10,0,7,40,40,34,1\n"
         f"Style: Open,{fx.big_font_name()},140,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,4,60,60,0,1\n"
@@ -626,8 +626,15 @@ def thumbnails(o, plain_video, ai_bgs):
     char_b = rig.draw_character(look, emo_b, rig.pick_pose(emo_b), mouth=1, size=900, facing=-1)
     # A: big number + the story's words (or the brand), yellow;  B: brand name + second text, red arrow
     badge = ANGLE_BADGE.get(str(o.get("angle", "")).split(":")[0].strip().upper()) or o["thumb_badge"]
+    def stems(x):
+        return {w.rstrip("S") for w in re.findall(r"[A-Z]{3,}", str(x or "").upper())}
+
+    def repeats(text):  # '2.4M BOOKLETS' over 'FREE BOOKLET' says the same word twice
+        return bool(num and text and stems(text) & stems(num))
+    if repeats(t1) and t2 and not repeats(t2) and t2.upper().strip("!?. ") not in HYPE:
+        t1, t2 = t2, t1
     weak = (t1 or "").upper().strip("!?. ") in HYPE
-    if num and t1 and set(t1.upper().split()) <= set(num.upper().split()):
+    if num and t1 and (set(t1.upper().split()) <= set(num.upper().split()) or repeats(t1)):
         weak = True  # '$30,000 CEREAL FUND' over 'CEREAL FUND' only repeats itself
     big_a, small_a = num or t1, (brand if weak and brand else t1) if num else brand
     if num and small_a and len(str(small_a).split()) > 2 and brand and len(brand.split()) <= 2:
@@ -750,6 +757,8 @@ def main():
         good = [safe]
     if good and good != now:
         o["titles"], o["best_title"] = good, 0
+    if o.get("titles"):
+        o["titles"] = [agents.fix_brand_glue(t, o.get("brand", "")) for t in o["titles"]]
     if len(o.get("titles") or []) > 1:  # research-based guard against vague or question titles
         o["best_title"] = agents.pick_title(o["titles"], int(o.get("best_title") or 0), o.get("brand", ""), "long")
     if o.get("thumb_number") in bad_screen:

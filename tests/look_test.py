@@ -87,4 +87,12 @@ check("a clearly better title replaces a vague first choice", agents.pick_title(
 check("close calls keep the writer's choice", agents.pick_title(
     ["How Nokia Ruled Phones and Lost the Crown", "Why Nokia Lost the Phone War"], 0, "Nokia") == 0)
 
+check("a brand glued in front of a title gets a colon",
+      agents.fix_brand_glue("Montgomery Ward The 2.4 Million Copy Blitz", "Montgomery Ward")
+      == "Montgomery Ward: The 2.4 Million Copy Blitz")
+check("a normal sentence with the brand first is left alone",
+      agents.fix_brand_glue("Montgomery Ward Turned Free Booklets Into an Icon", "Montgomery Ward")
+      == "Montgomery Ward Turned Free Booklets Into an Icon")
+check("hands on the head are drawn in front of the head", rig.POSES["hands_on_head"][0][1] < 200)
+
 sys.exit(1 if FAILS else 0)

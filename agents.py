@@ -36,7 +36,8 @@ TITLE_FRAMES = (
     "Frames that beat the average on YouTube in 2026 (vidIQ study of 4M videos): 'How X turned A into B', "
     "'Inside X's ...', 'The ... nobody saw coming / nobody knows', 'How X did <surprising concrete thing>', "
     "a specific superlative ('The worst deal in toy history'), a time span ('In 18 months ...'), 'Why X banned "
-    "/ refused / never ...'. Put the brand name in the first three words (people search for it). "
+    "/ refused / never ...'. The brand name sits EARLY and NATURALLY inside the sentence ('How LEGO ...', "
+    "'Inside Nokia's ...', 'Why Crocs ...') - never glued in front of a phrase like 'Nike The ...'. "
     "Never end a title with a question mark (question titles do ~18 % worse); never vague words like Secret, "
     "Empire, Money Machine, Giant, Everything, Game-Changer, Redefine, Could; at most ONE number, with what it "
     "counts. Good: 'How LEGO Turned a Near-Bankruptcy Into a Toy Empire Comeback' is still too vague - better "
@@ -1289,7 +1290,9 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
               "most dramatic REAL moment, dropped in the middle of the action (a documented event, never an invented "
               "scene: no clerks, doors, ink or rain that the facts do not mention); (2) a paradox stated as a plain fact, "
               "no setup (the formula of the most-watched story Shorts: 'A company sold the ugliest shoe in America "
-              "and made a billion dollars.'); (3) the stakes as a hard number; (4) a question the video answers. Only facts from the script or the fact "
+              "and made a billion dollars.'); (3) the stakes as a hard number; (4) a strange thing someone DID with the reason hidden (the hook of "
+              "the most-watched cartoon story Shorts: '<who> did <strange, concrete thing>' - the why comes later). "
+              "Statements stop the scroll better than questions. Only facts from the script or the fact "
               "sheet - never invent what a number means or why something happened; no greetings, no 'did you "
               "know', never open with a date. Then score the current sentence and "
               "each alternative 1-10 for 'would a scrolling viewer stop?'.\n" + sheet[:3000] +
@@ -1321,6 +1324,8 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
             continue
         if t[-1] not in ".!?":
             t += "."
+        if t.endswith("?"):
+            sc -= 1.0  # top story Shorts open on a strange statement, not a question
         ranked.append((sc, t))
     ranked.sort(key=lambda x: -x[0])
     # the new opening must not say what the next lines say anyway ('plunged 30% to $0.79' ... 'sank 30%... $0.79')
@@ -1548,6 +1553,17 @@ def title_score(title, brand="", kind="long"):
         pos = t.lower().find(b)
         s += 1 if 0 <= pos <= 20 else (0 if pos > 20 else -1)
     return s
+
+
+def fix_brand_glue(title, brand):
+    """'Montgomery Ward The 2.4 Million Copy Blitz' -> 'Montgomery Ward: The 2.4 Million Copy Blitz'
+    (a writer told to put the brand first sometimes just glues it in front of the real title)."""
+    t, b = str(title or "").strip(), str(brand or "").strip()
+    if b and t.lower().startswith(b.lower() + " "):
+        rest = t[len(b) + 1:]
+        if re.match(r"(The|How|Why|What|Inside|A|An|When|Who|This|One|From)\b", rest):
+            return f"{t[:len(b)]}: {rest}"
+    return t
 
 
 def pick_title(titles, preferred=0, brand="", kind="long"):

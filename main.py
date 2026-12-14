@@ -300,20 +300,28 @@ def fake_words(text, duration):
     return res
 
 
+VOICE_GAP = float(os.environ.get("VOICE_GAP", "0.7"))  # seconds between calls to the voice service
+
+
 def voice_scene(text, voice, base, tail=0.25):
     """Text -> clean wav with exact length. Retries when the voice service sends back
     cut-off audio (one cause of 'the sound stops in some places')."""
     mp3, wav = WORK / f"{base}.mp3", WORK / f"{base}.wav"
     expected = max(1, len(text.split()))
     words, dur = [], 0.0
-    for attempt in range(0 if PIPER["dead_edge"] else 6):  # the voice service often recovers within a minute
+    # the free voice service drops connections (close code 1006) when it is called back to back - in the
+    # 14 Dec dry run 29 of ~100 calls failed once or more. A short breath between calls and a patient back-off
+    # (up to ~3 minutes in total) keep the main voice; the robotic backup voice is the very last resort.
+    waits = (3, 6, 12, 20, 30, 45, 60, 0)
+    for attempt in range(0 if PIPER["dead_edge"] else len(waits)):
         try:
+            time.sleep(VOICE_GAP)
             words = asyncio.run(synth(text, voice, mp3))
             run(["ffmpeg", "-y", "-i", str(mp3), "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(wav)])
             dur = fx.wav_duration(wav)
         except (Exception, SystemExit) as e:  # noqa: BLE001
             print(f"  voice attempt {attempt + 1} failed: {str(e)[:120]}")
-            time.sleep((3, 6, 12, 20, 30, 0)[attempt])
+            time.sleep(waits[attempt])
             continue
         too_short = dur < expected * 0.2          # nobody speaks 5 words per second
         cut = bool(words) and (len(words) < expected * 0.6 or words[-1][2] > dur + 0.3)
@@ -673,6 +681,7 @@ def write_short(used, S):
             best = int(pk.get("best_title", 0))
         except (TypeError, ValueError):
             best = 0
+        titles = [agents.fix_brand_glue(t, data.get("brand", "")) for t in titles]
         best = agents.pick_title(titles, best, data.get("brand", ""), "short")
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
