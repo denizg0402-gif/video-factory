@@ -15,7 +15,10 @@ MOUTH = (120, 30, 40, 255)
 TONGUE = (226, 96, 104, 255)
 
 HATS = ["none", "fedora", "cap", "top", "hardhat", "beanie"]
-HAIRS = ["none", "spiky", "side", "bun"]
+HAIRS = ["none", "spiky", "side", "bun", "short"]
+# light to deep skin tones: the cast looks like real people, not white blobs
+SKINS = [(255, 228, 206, 255), (246, 208, 178, 255), (226, 176, 136, 255), (176, 122, 86, 255), (120, 80, 56, 255)]
+HAIR_COLORS = [(52, 38, 30, 255), (28, 24, 26, 255), (110, 70, 40, 255), (196, 150, 80, 255), (150, 150, 155, 255)]
 EMOTIONS = ["neutral", "happy", "excited", "shocked", "worried", "angry", "sad", "smug", "thinking"]
 POSES_FOR = {
     "neutral": ["down", "point", "wave", "shrug", "presenting", "hands_on_hips"],
@@ -138,7 +141,8 @@ def clean_look(look, seed=None):
         "suit": _hex(look.get("suit_color"), _hex(rnd.choice(SUITS), None)),
         "tie": _hex(look.get("tie_color"), _hex(rnd.choice(["#d64045", "#e9b44c", "#ffffff", "#50a2a7"]), None)),
         "hat_color": _hex(look.get("hat_color"), _hex(rnd.choice(HATCOL), None)),
-        "skin": WHITE,
+        "skin": SKINS[rnd.choices(range(len(SKINS)), weights=[4, 4, 3, 2, 2])[0]],
+        "hair_color": HAIR_COLORS[rnd.choices(range(len(HAIR_COLORS)), weights=[4, 3, 2, 1, 1])[0]],
     }
     if out["hat"] == "hardhat":
         out["hat_color"] = (242, 196, 48, 255)
@@ -191,7 +195,7 @@ POSES = {
     "wave": ((12, 6), (150, 175)),
     "point": ((12, 6), (82, 88)),
     "arms_up": ((155, 168), (155, 168)),
-    "hands_on_head": ((140, 210), (140, 210)),
+    "hands_on_head": ((150, 185), (150, 185)),  # hands on the upper sides of the head, eyes free
     "thinking": ((12, 6), (35, 200)),
     "shrug": ((48, 115), (48, 115)),
     "hands_on_hips": ((40, -40), (40, -40)),
@@ -202,15 +206,114 @@ POSES = {
 }
 
 
-def _arm(pen, sx, sy, side, upper, fore, sleeve, length=0.21):
-    """side = -1 (left of screen) or +1 (right)."""
+OUT = 0.013  # outline width (character units): one thick dark contour around every body part
+
+
+def _chaikin(pts, n=3):
+    """Rounds the corners of a closed polygon (corner cutting): jackets get soft shoulders, no sharp kinks."""
+    for _ in range(n):
+        m, out = len(pts), []
+        for i in range(m):
+            (px, py), (qx, qy) = pts[i], pts[(i + 1) % m]
+            out += [(0.75 * px + 0.25 * qx, 0.75 * py + 0.25 * qy), (0.25 * px + 0.75 * qx, 0.25 * py + 0.75 * qy)]
+        pts = out
+    return pts
+
+
+def _clip(pts, a, b, c):
+    """Part of a convex-ish polygon where a*x + b*y + c >= 0 (Sutherland-Hodgman) - used for cel shading."""
+    out = []
+    for i in range(len(pts)):
+        p, q = pts[i], pts[(i + 1) % len(pts)]
+        fp, fq = a * p[0] + b * p[1] + c, a * q[0] + b * q[1] + c
+        if fp >= 0:
+            out.append(p)
+        if (fp >= 0) != (fq >= 0):
+            k = fp / (fp - fq)
+            out.append((p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k))
+    return out
+
+
+def _shade(c, k):
+    return tuple(max(0, min(255, int(v * k))) for v in c[:3]) + (255,)
+
+
+class _Group:
+    """Body parts drawn as ONE piece: first every part's dark outline (slightly bigger), then every fill on top.
+    Where parts overlap the inner lines disappear, so joints (shoulder, elbow, hip) never show a gap or a seam -
+    the trick cut-out animators use so limbs look attached when they rotate."""
+
+    def __init__(self):
+        self.items = []
+
+    def ell(self, cx, cy, rx, ry, fill):
+        self.items.append(("e", (cx, cy, rx, ry), fill))
+        return self
+
+    def poly(self, pts, fill):
+        self.items.append(("p", list(pts), fill))
+        return self
+
+    def cap(self, x0, y0, r0, x1, y1, r1, fill):
+        """Tapered capsule (a limb segment) from (x0, y0) radius r0 to (x1, y1) radius r1."""
+        self.items.append(("c", (x0, y0, r0, x1, y1, r1), fill))
+        return self
+
+    @staticmethod
+    def _cap_pts(x0, y0, r0, x1, y1, r1):
+        dx, dy = x1 - x0, y1 - y0
+        ln = math.hypot(dx, dy) or 1e-6
+        nx, ny = -dy / ln, dx / ln
+        return [(x0 + nx * r0, y0 + ny * r0), (x1 + nx * r1, y1 + ny * r1),
+                (x1 - nx * r1, y1 - ny * r1), (x0 - nx * r0, y0 - ny * r0)]
+
+    def draw(self, pen, ink=OUT):
+        d, s = pen.d, pen.s
+        for grow, colour in ((ink, INK), (0.0, None)):
+            for kind, g, fill in self.items:
+                col = colour or fill
+                if kind == "e":
+                    cx, cy, rx, ry = g
+                    d.ellipse(((cx - rx - grow) * s, (cy - ry - grow) * s, (cx + rx + grow) * s, (cy + ry + grow) * s),
+                              fill=col)
+                elif kind == "c":
+                    x0, y0, r0, x1, y1, r1 = g
+                    for (x, y, r) in ((x0, y0, r0), (x1, y1, r1)):
+                        d.ellipse(((x - r - grow) * s, (y - r - grow) * s, (x + r + grow) * s, (y + r + grow) * s),
+                                  fill=col)
+                    d.polygon([(x * s, y * s) for x, y in self._cap_pts(x0, y0, r0 + grow, x1, y1, r1 + grow)],
+                              fill=col)
+                else:
+                    pts = [(x * s, y * s) for x, y in g]
+                    d.polygon(pts, fill=col)
+                    if grow:
+                        d.line(pts + pts[:2], fill=col, width=max(1, int(2 * grow * s)), joint="curve")
+
+
+def _arm(pen, sx, sy, side, upper, fore, sleeve, skin, length=0.2):
+    """side = -1 (left of screen) or +1 (right). The arm is one outlined piece (upper arm, elbow, forearm,
+    shirt cuff); a patch of jacket colour then covers the outline where it enters the shoulder, so the
+    sleeve grows out of the jacket instead of being stuck on top of it."""
     a1 = math.radians(upper)
     ex, ey = sx + side * math.sin(a1) * length, sy + math.cos(a1) * length
     a2 = math.radians(fore)
-    hx, hy = ex + side * math.sin(a2) * length * 0.95, ey + math.cos(a2) * length * 0.95
-    pen.line([(sx, sy), (ex, ey), (hx, hy)], fill=INK, w=0.078)
-    pen.line([(sx, sy), (ex, ey), (hx, hy)], fill=sleeve, w=0.056)
-    pen.ell(hx, hy, 0.042, 0.042, WHITE, w=0.011)
+    ux, uy = side * math.sin(a2), math.cos(a2)
+    fl = length * 0.95
+    wx, wy = ex + ux * fl, ey + uy * fl
+    cx_, cy_ = ex + ux * (fl - 0.028), ey + uy * (fl - 0.028)
+    rs, re, rw = 0.038, 0.034, 0.031
+    _Group().cap(sx, sy, rs, ex, ey, re, sleeve).cap(ex, ey, re, cx_, cy_, rw, sleeve) \
+        .cap(cx_, cy_, rw, wx, wy, rw * 0.92, WHITE).draw(pen)
+    hx, hy = wx + ux * 0.03, wy + uy * 0.03
+    tx = hx + math.cos(a2) * side * 0.034
+    ty = hy - math.sin(a2) * 0.034 * 0.6
+    return hx, hy, tx, ty
+
+
+def _hand(pen, hand, skin):
+    """Mitten hand with a thumb, outlined on its own so it reads against the cuff (or the face)."""
+    hx, hy, tx, ty = hand
+    _Group().ell(hx, hy, 0.043, 0.045, skin).ell(tx, ty, 0.019, 0.019, skin).draw(pen)
 
 
 def _hat(pen, look, hx, top):
@@ -227,7 +330,7 @@ def _hat(pen, look, hx, top):
         pen.ell(hx + 0.17, top + 0.09, 0.14, 0.03, c)
     elif h == "top":
         pen.ell(hx, top + 0.075, 0.24, 0.04, c)
-        pen.rrect(hx - 0.13, top - 0.2, hx + 0.13, top + 0.08, 0.02, c)
+        pen.rrect(hx - 0.13, top - 0.17, hx + 0.13, top + 0.08, 0.02, c)  # stays inside the canvas
         pen.poly([(hx - 0.125, top + 0.0), (hx + 0.125, top + 0.0), (hx + 0.125, top + 0.04),
                   (hx - 0.125, top + 0.04)], (180, 40, 40, 255), w=0)
     elif h == "hardhat":
@@ -285,9 +388,12 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
         pen.line([(hx - ex + 0.17 * r, ey), (hx + ex - 0.17 * r, ey)], w=0.01)
     # mouth
     my = hy + 0.42 * r
-    if look["beard"]:
-        pen.d.chord(tuple(v * pen.s for v in (hx - 0.8 * r, hy - 0.2 * r, hx + 0.8 * r, hy + 1.0 * r)), 20, 160,
-                    fill=(70, 50, 40, 255))
+    if look["beard"]:  # a crescent along the jaw, the mouth stays free
+        outer = [(hx + math.cos(math.radians(a)) * r * 0.99, hy + math.sin(math.radians(a)) * r * 0.97)
+                 for a in range(12, 169, 6)]
+        inner = [(hx + math.cos(math.radians(a)) * r * 0.5, my + 0.05 * r + math.sin(math.radians(a)) * r * 0.28)
+                 for a in range(168, 11, -6)]
+        pen.poly(outer + inner, look.get("hair_color", (70, 50, 40, 255)), w=0.008)
     if mouth > 0:
         w_ = (0.2 if mouth == 1 else 0.26) * r
         h_ = (0.1 if mouth == 1 else 0.2) * r
@@ -337,75 +443,144 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
         pen.ell(hx + 0.13 * r, mz, 0.15 * r, 0.07 * r, INK, w=0)
 
 
+def _hair(pen, look, hx, hy, r, facing):
+    """Hair drawn as an outlined cap over the skull (the forehead line stays visible)."""
+    style, col = look["hair"], look.get("hair_color", HAIR_COLORS[0])
+    if style == "none":
+        return
+    g = _Group()
+    if style == "spiky":
+        a0, a1 = math.pi + 0.36, 2 * math.pi - 0.36   # hairline above the eyebrows
+        pts = []
+        for k in range(8):
+            a = a0 + (a1 - a0) * k / 7
+            pts.append((hx + math.cos(a) * r * 1.0, hy + math.sin(a) * r * 1.0))
+            if k < 7:
+                a2 = a + (a1 - a0) / 14
+                pts.append((hx + math.cos(a2) * r * 1.24, hy + math.sin(a2) * r * 1.24))
+        g.poly(pts + [(hx + r * 0.55, hy - r * 0.42), (hx - r * 0.55, hy - r * 0.42)], col)
+    elif style == "bun":
+        g.ell(hx, hy - r * 1.02, r * 0.3, r * 0.26, col)
+    if style in ("side", "short", "bun"):
+        # skull cap: upper part of a slightly bigger circle, fringe swept to one side
+        pts = [(hx + math.cos(math.radians(a)) * r * 1.04, hy - 0.02 * r + math.sin(math.radians(a)) * r * 1.04)
+               for a in range(190, 351, 8)]
+        f = facing or 1
+        fringe = [(hx + f * r * 0.99, hy - r * 0.22), (hx + f * r * 0.4, hy - r * 0.5),
+                  (hx - f * r * 0.15, hy - r * (0.4 if style == "side" else 0.56)), (hx - f * r * 0.99, hy - r * 0.22)]
+        g.poly((pts if f > 0 else pts[::-1]) + fringe if f > 0 else pts + fringe[::-1], col)
+    g.draw(pen, ink=OUT * 0.85)
+
+
 def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, phase=0.0, size=600,
                    facing=1, arms=None, look_dx=None, sway=0.0, walk=None):
     """Returns an RGBA sprite (feet at the bottom centre). size = total canvas height in px.
     arms = (left_upper, left_fore, right_upper, right_fore) in degrees overrides the pose;
     look_dx = -1..1 eye direction; sway = -1..1 sideways lean of the upper body;
-    walk = 0..1 walk-cycle phase (legs swing, body bounces) or None when standing."""
-    ss = 2  # draw at 2x, then shrink -> smooth outlines
+    walk = 0..1 walk-cycle phase (legs swing, body bounces) or None when standing.
+    Style: a cartoon person (not a stick figure) - one thick dark outline around the whole body, a jacket
+    with rounded shoulders, sleeves that grow out of the jacket, elbows, cuffs, mitten hands, ears, a nose
+    and soft cel shading on the side away from the light."""
+    ss = 2  # draw at 2x, then average 2x2 pixels -> smooth (anti-aliased) outlines
     s = size / CH * ss
-    img = Image.new("RGBA", (int(CW * s), int(CH * s)), (0, 0, 0, 0))
+    img = Image.new("RGBA", (int(CW * s) // ss * ss, int(CH * s) // ss * ss), (0, 0, 0, 0))
     pen = _Pen(ImageDraw.Draw(img), s)
     bob = 0.006 * math.sin(phase * 2 * math.pi)
     lean = 0.018 * sway
     hx, hy, r = CX + lean * 1.6, 0.44 + bob, 0.235  # big head = more expressive
     suit, tie = look["suit"], look["tie"]
-    sleeve = tuple(max(0, int(c * 0.85)) for c in suit[:3]) + (255,)
+    skin = look.get("skin", SKINS[0])
+    pants = look.get("pants", (46, 46, 60, 255))
     # soft floor shadow grounds the character in the scene
-    pen.ell(CX, 1.285, 0.24, 0.03, (0, 0, 0, 70), w=0)
+    pen.ell(CX, 1.285, 0.25, 0.032, (0, 0, 0, 70), w=0)
     # legs + shoes
+    legs, feet = _Group(), []
     if walk is None:
         for sx in (-1, 1):
-            pen.rrect(CX + sx * 0.075 - 0.045, 1.0, CX + sx * 0.075 + 0.045, 1.25, 0.02, (45, 45, 58, 255))
-            pen.ell(CX + sx * 0.09, 1.27, 0.075, 0.035, INK, w=0)
+            legs.cap(CX + sx * 0.068, 1.0, 0.05, CX + sx * 0.078, 1.228, 0.043, pants)
+            feet.append((CX + sx * 0.088 + 0.012 * facing, 1.262))
     else:
         for k, sx in enumerate((-1, 1)):
             a = math.radians(28 * math.sin(2 * math.pi * walk + k * math.pi))  # legs swing in opposite phase
-            hipx, hipy, ln = CX + sx * 0.06, 1.0, 0.25
+            hipx, hipy, ln = CX + sx * 0.055, 1.0, 0.24
             fx_, fy_ = hipx + math.sin(a) * ln * facing, hipy + math.cos(a) * ln
-            pen.line([(hipx, hipy), (fx_, fy_)], fill=INK, w=0.104)
-            pen.line([(hipx, hipy), (fx_, fy_)], fill=(45, 45, 58, 255), w=0.08)
-            pen.ell(fx_ + 0.02 * facing, fy_ + 0.015, 0.075, 0.035, INK, w=0)
-    # arms behind the body for down-poses look better in front; draw after body
+            legs.cap(hipx, hipy, 0.05, fx_, fy_, 0.043, pants)
+            feet.append((fx_ + 0.022 * facing, fy_ + 0.03))
+    legs.draw(pen)
+    shoes = _Group()
+    for fx_, fy_ in feet:
+        shoes.ell(fx_, fy_, 0.078, 0.036, (38, 30, 30, 255))
+    shoes.draw(pen)
+    for fx_, fy_ in feet:  # a glint on each shoe
+        pen.ell(fx_ - 0.025, fy_ - 0.014, 0.022, 0.008, (110, 100, 100, 255), w=0)
     (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
     wig = 6 * math.sin(phase * 2 * math.pi)
-    # body
-    pen.poly([(CX - 0.15 + lean, 0.66 + bob), (CX + 0.15 + lean, 0.66 + bob), (CX + 0.19, 1.03), (CX - 0.19, 1.03)],
-             suit)
-    pen.poly([(CX - 0.05, 0.665 + bob), (CX + 0.05, 0.665 + bob), (CX, 0.77 + bob)], WHITE, w=0.008)
-    pen.poly([(CX - 0.025, 0.69 + bob), (CX + 0.025, 0.69 + bob), (CX + 0.035, 0.9), (CX, 0.94),
-              (CX - 0.035, 0.9)], tie, w=0.008)
-    shoulder_y = 0.7 + bob
+    # neck (behind the collar)
+    _Group().cap(hx * 0.5 + CX * 0.5, hy + r * 0.7, 0.048, CX + lean, 0.7 + bob, 0.05, skin).draw(pen)
+    # jacket: one rounded shape, slightly narrower at the waist
+    t = 0.665 + bob
+    torso = _chaikin([(CX - 0.105 + lean, t), (CX + 0.105 + lean, t), (CX + 0.178 + lean * 0.7, t + 0.03),
+                      (CX + 0.182, 0.82), (CX + 0.168, 1.045), (CX - 0.168, 1.045), (CX - 0.182, 0.82),
+                      (CX - 0.178 + lean * 0.7, t + 0.03)], 3)
+    _Group().poly(torso, suit).draw(pen)
+    lit = facing if facing else 1  # the light comes from the side the character faces
+    shade = _clip(torso, lit * -1.0, lit * 0.12, lit * (CX + lean) - 0.095 - lit * 0.12 * 0.7)  # far side in shadow
+    shade = _clip(shade, 0.0, 1.0, -(0.8 + bob)) if len(shade) >= 3 else shade  # below the shoulder joints
+    if len(shade) >= 3:
+        pen.poly(shade, _shade(suit, 0.8), w=0)
+    # shirt V, collar, tie, button
+    pen.poly([(CX - 0.066 + lean, t + 0.004), (CX + 0.066 + lean, t + 0.004), (CX + lean * 0.4, 0.835)], WHITE,
+             w=0.008)
+    pen.poly([(CX - 0.026 + lean, t + 0.03), (CX + 0.026 + lean, t + 0.03), (CX + 0.034 + lean * 0.3, 0.9),
+              (CX + lean * 0.3, 0.945), (CX - 0.034 + lean * 0.3, 0.9)], tie, w=0.008)
+    pen.poly([(CX - 0.03 + lean, t + 0.004), (CX + 0.03 + lean, t + 0.004), (CX + 0.02 + lean, t + 0.04),
+              (CX - 0.02 + lean, t + 0.04)], _shade(tie, 0.82), w=0.007)  # tie knot
+    pen.ell(CX, 0.985, 0.011, 0.011, _shade(suit, 0.55), w=0)
+    pen.line([(CX - 0.15, 0.81), (CX - 0.085, 0.81)], fill=_shade(suit, 0.6), w=0.007)  # breast pocket
+    shoulder_y = 0.73 + bob
     left = (lu + (wig if pose in ("wave", "shrug", "arms_up") else 0), lf + wig * 0.5)
     right = (ru + (wig if pose in ("wave", "point", "arms_up", "shrug") else 0), rf + wig)
     if arms is not None:
         left, right = (arms[0], arms[1]), (arms[2], arms[3])
     side_r = facing
-    _arm(pen, CX - 0.14 * side_r + lean, shoulder_y, -side_r, left[0], left[1], sleeve)
-    _arm(pen, CX + 0.14 * side_r + lean, shoulder_y, side_r, right[0], right[1], sleeve)
-    # neck + head
-    pen.rrect(CX - 0.04, hy + r * 0.85, CX + 0.04, 0.69 + bob, 0.01, WHITE, w=0.01)
-    if look["hair"] == "bun" and look["hat"] == "none":
-        pen.ell(hx, hy - r * 1.05, 0.07, 0.06, (60, 40, 30, 255))
-    pen.ell(hx, hy, r, r, look["skin"], w=0.014)
+    # shoulder joints: the jacket under each shoulder is saved before the arms are drawn and laid back on top
+    # afterwards through a round mask, so the sleeve grows out of the jacket - no seam, no gap, any angle
+    shoulders = [(CX - 0.118 * side_r + lean, shoulder_y), (CX + 0.118 * side_r + lean, shoulder_y)]
+    rad = (0.038 + OUT) * s
+    patches = []
+    for px_, py_ in shoulders:
+        box = tuple(int(v) for v in (px_ * s - rad - 2, py_ * s - rad - 2, px_ * s + rad + 3, py_ * s + rad + 3))
+        m = Image.new("L", (box[2] - box[0], box[3] - box[1]), 0)
+        ImageDraw.Draw(m).ellipse((px_ * s - rad - box[0], py_ * s - rad - box[1], px_ * s + rad - box[0],
+                                   py_ * s + rad - box[1]), fill=255)
+        patches.append((box, img.crop(box), m))
+    hands = [_arm(pen, shoulders[0][0], shoulder_y, -side_r, left[0], left[1], suit, skin),
+             _arm(pen, shoulders[1][0], shoulder_y, side_r, right[0], right[1], suit, skin)]
+    for box, crop, m in patches:
+        img.paste(crop, box[:2], m)
+    # hands near the head (hands on head, thinking, scratching) go in FRONT of it, the others now
+    late = [hd for hd in hands if math.hypot(hd[0] - hx, hd[1] - hy) < r * 1.3]
+    for hd in hands:
+        if hd not in late:
+            _hand(pen, hd, skin)
+    # head with ears (one outlined piece), soft shading on the far side, a small nose
+    _Group().ell(hx - r * 0.96, hy + r * 0.08, r * 0.17, r * 0.22, skin) \
+        .ell(hx + r * 0.96, hy + r * 0.08, r * 0.17, r * 0.22, skin).ell(hx, hy, r, r * 0.98, skin).draw(pen)
+    pen.ell(hx, hy, r * 0.995, r * 0.975, _shade(skin, 0.9), w=0)
+    pen.ell(hx - lit * r * 0.07, hy - r * 0.06, r * 0.925, r * 0.91, skin, w=0)
+    for sx in (-1, 1):  # inner ear
+        pen.arc(hx + sx * r * 0.98, hy + r * 0.08, r * 0.08, r * 0.12, 90 - 70 * sx, 270 - 70 * sx, w=0.006,
+                fill=_shade(skin, 0.7))
     if look["hat"] == "none":
-        if look["hair"] == "spiky":
-            pts = []
-            for k in range(7):
-                a = math.pi * (1.05 + k * 0.15)
-                pts.append((hx + math.cos(a) * r * 1.0, hy + math.sin(a) * r * 1.0))
-                a2 = a + 0.075 * math.pi
-                pts.append((hx + math.cos(a2) * r * 1.25, hy + math.sin(a2) * r * 1.25))
-            pen.poly([(hx - r * 0.98, hy - r * 0.05)] + pts + [(hx + r * 0.98, hy - r * 0.05)], (50, 38, 30, 255), w=0.01)
-        elif look["hair"] == "side":
-            pen.d.chord(tuple(v * pen.s for v in (hx - r * 1.02, hy - r * 1.02, hx + r * 1.02, hy + r * 0.7)),
-                        190, 350, fill=(60, 45, 35, 255), outline=INK, width=max(1, int(0.012 * s)))
+        _hair(pen, look, hx, hy, r, facing)
     _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=(0.6 * facing if look_dx is None else look_dx))
+    nx = hx + (look_dx if look_dx is not None else 0.6 * facing) * r * 0.06
+    pen.arc(nx, hy + r * 0.12, r * 0.075, r * 0.065, 20, 160, w=0.008, fill=_shade(skin, 0.62))
     if look["hat"] != "none":
         _hat(pen, look, hx, hy - r - 0.02)
-    out = img.resize((int(CW * size / CH), int(size)), Image.LANCZOS)
-    return out
+    for hd in late:
+        _hand(pen, hd, skin)
+    return img.reduce(ss)
 
 
 # ---------------------------------------------------------------- animation helpers
@@ -428,14 +603,31 @@ class Puppet:
         self.eye, self.eye_target, self.next_eye = 0.6 * facing, 0.6 * facing, 0.0
         self.talk = 0.0             # smoothed speaking energy
 
-    def _draw(self, key):
+    TIER = 1.12          # close-ups are drawn bigger in 12 % steps instead of being blown up (blurry)
+    MAX_UP = 1.7
+    CACHE_BYTES = 1.4e9  # memory budget for drawn sprites
+
+    def tier(self, px):
+        """Drawing size for a sprite shown `px` pixels tall: the base size, or the next 12 % step above px so
+        the sprite is only ever scaled DOWN (sharp outlines in close-ups)."""
+        if not px or px <= self.size * 1.04:
+            return self.size
+        k = math.ceil(math.log(min(px, self.size * self.MAX_UP) / self.size) / math.log(self.TIER) - 1e-9)
+        return int(self.size * self.TIER ** k)
+
+    def _draw(self, key, px=None):
+        size = self.tier(px)
+        key = key + (size,)
         if key not in self.cache:
-            if len(self.cache) > 400:
+            if getattr(self, "_bytes", 0) > self.CACHE_BYTES or len(self.cache) > 400:
                 self.cache.clear()
-            emotion, mouth, blink, lu, lf, ru, rf, eye, bob, sway, walk, facing = key
-            self.cache[key] = draw_character(self.look, emotion, "down", mouth, blink, bob / 8.0, self.size,
-                                             facing, arms=(lu, lf, ru, rf), look_dx=eye, sway=sway,
-                                             walk=None if walk < 0 else walk / 8.0)
+                self._bytes = 0
+            emotion, mouth, blink, lu, lf, ru, rf, eye, bob, sway, walk, facing, _ = key
+            spr = draw_character(self.look, emotion, "down", mouth, blink, bob / 8.0, size,
+                                 facing, arms=(lu, lf, ru, rf), look_dx=eye, sway=sway,
+                                 walk=None if walk < 0 else walk / 8.0)
+            self.cache[key] = spr
+            self._bytes = getattr(self, "_bytes", 0) + spr.size[0] * spr.size[1] * 4
         return self.cache[key]
 
     def sprite(self, emotion, pose, mouth, blink, phase):
@@ -444,9 +636,9 @@ class Puppet:
         return self._draw((emotion, mouth, blink, lu, lf, ru, rf, _q(0.6 * self.facing, 0.25),
                            int(phase * 8) % 8, 0.0, -1, self.facing))
 
-    def act(self, t, emotion, pose, mouth, blink, dt=1 / 30, walking=False, facing=None):
+    def act(self, t, emotion, pose, mouth, blink, dt=1 / 30, walking=False, facing=None, px=None):
         """Sprite for time t with natural motion. Call once per frame, in order.
-        walking=True plays a walk cycle (arms swing opposite to the legs)."""
+        walking=True plays a walk cycle (arms swing opposite to the legs); px = on-screen height (sharpness)."""
         facing = self.facing if facing is None else facing
         if walking:
             sw = 30 * math.sin(2 * math.pi * t * 1.8)
@@ -455,7 +647,7 @@ class Puppet:
             lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
             wp = int((t * 1.8 % 1.0) * 8) % 8
             return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(0.9 * facing, 0.3), wp, 0.0, wp,
-                               facing))
+                               facing), px)
         (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
         self.talk += ((mouth / 2.0) - self.talk) * 0.25
         e = self.talk
@@ -483,7 +675,7 @@ class Puppet:
         bob = int(((t * (1.6 if e > 0.15 else 0.45)) % 1.0) * 8) % 8
         lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
         return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(self.eye, 0.3), bob, _q(sway, 0.5), -1,
-                           facing))
+                           facing), px)
 
     def blink_at(self, t):
         if t >= self.next_blink:

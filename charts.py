@@ -546,7 +546,7 @@ def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
     events = {}
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-frames:v", str(frames),
-                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                              str(out)], stdin=subprocess.PIPE)
     try:
         for fi in range(frames):

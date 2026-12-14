@@ -16,6 +16,20 @@ DEJAVU = next((p for p in (os.path.join(FONT_DIR, "DejaVuSansCondensed-Bold.ttf"
                            "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf") if os.path.exists(p)),
               "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf")
 SR = 44100
+# caption faces: a heavy grotesque for the 1-2 word Shorts captions (what top Shorts use: Montserrat
+# ExtraBold / Archivo Black class), a rounded bold sans for full sentences in long videos
+ARCHIVO = os.path.join(FONT_DIR, "ArchivoBlack-Regular.ttf")
+POPPINS = os.path.join(FONT_DIR, "Poppins-Bold.ttf")
+
+
+def caption_font():
+    """(font name, ASS bold flag) for Shorts captions."""
+    return ("Archivo Black", "0") if os.path.exists(ARCHIVO) else ("DejaVu Sans", "-1")
+
+
+def sentence_font():
+    """(font name, ASS bold flag) for long-video captions."""
+    return ("Poppins", "-1") if os.path.exists(POPPINS) else ("DejaVu Sans", "-1")
 
 UNITS = {"billion", "million", "trillion", "thousand", "percent", "%", "stores", "shops", "employees",
          "countries", "users", "customers", "cars", "phones", "units", "years", "locations", "restaurants",
@@ -47,7 +61,18 @@ def big_bold():
 
 
 # cinematic finish applied to the whole video (before captions): gentle contrast, vignette, film grain
-CINEMA = "eq=contrast=1.05:saturation=1.06,vignette=PI/6,noise=alls=4:allf=t"
+CINEMA = "eq=contrast=1.05:saturation=1.06,vignette=PI/6,noise=alls=2:allf=t"  # grain only as dither (no banding)
+
+
+def final_encode(kind):
+    """x264 + AAC settings for the delivered file. YouTube re-encodes everything, so a clean, high-bitrate
+    master keeps the outlines crisp after its compression: -tune animation suits flat cartoon colour and
+    hard edges, a 2 s keyframe interval and 48 kHz AAC at 256k are what YouTube's upload guide asks for.
+    Shorts are short, so they get the slower, better preset; long videos stay fast enough for the time limit."""
+    preset, crf = ("medium", "18") if kind == "short" else ("faster", "20")
+    return ["-c:v", "libx264", "-preset", preset, "-tune", "animation", "-crf", crf, "-profile:v", "high",
+            "-pix_fmt", "yuv420p", "-g", "60", "-bf", "2",
+            "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart"]
 
 
 def subtitles_filter(ass_name="captions.ass"):
@@ -626,15 +651,24 @@ def dip_expr(reveals, lead=0.6, depth=0.75):
     return f"volume='1-{depth}*min(1,{'+'.join(terms)})':eval=frame"
 
 
-def final_audio_filter(total, sfx=True, voice_lufs=-16, loop=False, reveals=()):
+# narrator 'radio' chain: rumble cut, less mud, more presence, tamed S sounds, gentle 3:1 compression -
+# the voice sounds close and stays at one level, so no word gets lost under the music on a phone speaker
+VOICE_CHAIN = ("highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,deesser=i=0.35,"
+               "acompressor=threshold=0.125:ratio=3:attack=8:release=120:makeup=1.5")
+
+
+def final_audio_filter(total, sfx=True, voice_lufs=-14, loop=False, reveals=(), music_gap=None):
     """Inputs: 1=voice, 2=music, 3=sfx. Music dips gently under the voice (no pumping).
-    Shorts use -14 LUFS like top story channels; music sits well under the voice.
+    Both formats are mixed to -14 LUFS, YouTube's playback level (quieter uploads are not turned up).
+    music_gap: how many LU the music bed sits under the voice before ducking - 16 for Shorts (energy),
+    19 for long videos (business narration is easier to follow with the music further back).
     loop=True (Shorts): no fade in or out, so the replay runs on without a seam.
     reveals: times of the big number reveals; the music drops just before each one."""
     fade_in, fade_out = (0.03, 0.06) if loop else (2.0, 2.5)
+    gap = music_gap if music_gap is not None else (16 if loop else 19)
     dip = dip_expr(reveals)
-    fc = (f"[1:a]loudnorm=I={voice_lufs}:TP=-1.5:LRA=11,asplit=2[vo][sc];"
-          f"[2:a]loudnorm=I={voice_lufs - 12}:TP=-3:LRA=7,afade=t=in:d={fade_in}{',' + dip if dip else ''}[bed];"
+    fc = (f"[1:a]{VOICE_CHAIN},loudnorm=I={voice_lufs}:TP=-1.5:LRA=11,asplit=2[vo][sc];"
+          f"[2:a]loudnorm=I={voice_lufs - gap}:TP=-3:LRA=7,afade=t=in:d={fade_in}{',' + dip if dip else ''}[bed];"
           "[bed][sc]sidechaincompress=threshold=0.05:ratio=3:attack=40:release=1500[duck];")
     if sfx:
         fc += ("[3:a]volume=0.5[fx];"

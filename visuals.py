@@ -202,7 +202,7 @@ def motion_segment(img_path, sec, out, w, h, motion=None, grade="", crop=None):
           f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={w}x{h}:fps=30,setsar=1"
           + (f",{grade}" if grade else ""))
     fx.run(["ffmpeg", "-y", "-i", str(img_path), "-vf", vf, "-frames:v", str(frames),
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", str(out)])
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", str(out)])
 
 
 ANGLES = [None, (0.0, 0.0, 0.75, 0.75), (0.25, 0.1, 1.0, 0.85), (0.1, 0.2, 0.9, 1.0), (0.2, 0.0, 0.95, 0.75)]

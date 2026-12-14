@@ -247,12 +247,18 @@ def _camera(framing, w, h, char_box, p, held=None):
     since the shot began (every hold creeps in slowly; moves still come in short bursts)."""
     cx0, cy_head, cy_body = char_box
     drift = 1 + (min(CREEP_MAX, CREEP * held) if held is not None else 0.02 * p)
+
+    def headroom(z, cy):
+        # never cut the top of the head (or the hat): its top stays >= 7 % below the frame edge, even after
+        # a zoom punch (+12 %) - cropped heads were the most common framing flaw in the dry runs
+        head_top = cy_head - 1.38 * (cy_body - cy_head)
+        return min(cy, head_top + (h / (z * 1.12)) * 0.43)
     if framing == "medium" and cx0 is not None:
-        return 1.35 * drift, cx0, cy_body
+        return 1.35 * drift, cx0, headroom(1.35 * drift, cy_body)
     if framing == "close" and cx0 is not None:
-        return 1.85 * drift, cx0, cy_head + h * 0.02
+        return 1.85 * drift, cx0, headroom(1.85 * drift, cy_head + h * 0.02)
     if framing == "deadpan" and cx0 is not None:  # dead still, a little tighter than a close-up
-        return 2.0, cx0, cy_head + h * 0.03
+        return 2.0, cx0, headroom(2.0, cy_head + h * 0.03)
     if framing == "left":
         return 1.25 * drift, w * (0.42 - 0.04 * p), h * 0.5
     if framing == "right":
@@ -262,7 +268,7 @@ def _camera(framing, w, h, char_box, p, held=None):
 
 # ---------------------------------------------------------------- rendering
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
-                 punch_times=(), shake_times=(), flash_at_start=False, crf=21, flash=None, whip=False,
+                 punch_times=(), shake_times=(), flash_at_start=False, crf=16, flash=None, whip=False,
                  prop=None, effect=None, extras=(), first_framing=None, gag=None, gag_at=None,
                  foreground=None, beat=0.0, cuts=()):
     """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
@@ -411,7 +417,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                     if walking:
                         char_box_live[k] = wx
                 spr = pup.act(t + k * 0.37, emo, shot_poses[s_idx][k], m, pup.blink_at(t), walking=walking,
-                              facing=facing)
+                              facing=facing, px=z * size)
                 ref_h = None
                 if gag and k == 0:
                     ref_h = spr.size[1]
@@ -769,7 +775,7 @@ def chapter_card(out, w, h, number, title, sec=1.7, seed=0):
         tf = ImageFont.truetype(fx.big_font_path(), tsize)
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-frames:v", str(frames),
-                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                              str(out)], stdin=subprocess.PIPE)
     try:
         for fi in range(frames):

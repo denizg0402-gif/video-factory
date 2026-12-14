@@ -31,13 +31,28 @@ CHECKER_RULES = (
     "you changed so a human can double-check it.\n"
 )
 
+TITLE_FRAMES = (
+    "A title is a CONCRETE STORY PROMISE about one surprising thing in THIS story, never a vague label. "
+    "Frames that beat the average on YouTube in 2026 (vidIQ study of 4M videos): 'How X turned A into B', "
+    "'Inside X's ...', 'The ... nobody saw coming / nobody knows', 'How X did <surprising concrete thing>', "
+    "a specific superlative ('The worst deal in toy history'), a time span ('In 18 months ...'), 'Why X banned "
+    "/ refused / never ...'. Put the brand name in the first three words (people search for it). "
+    "Never end a title with a question mark (question titles do ~18 % worse); never vague words like Secret, "
+    "Empire, Money Machine, Giant, Everything, Game-Changer, Redefine, Could; at most ONE number, with what it "
+    "counts. Good: 'How LEGO Turned a Near-Bankruptcy Into a Toy Empire Comeback' is still too vague - better "
+    "'How LEGO Was Saved by a Movie Nobody Wanted to Make'; 'Inside Nokia's Meeting That Laughed at the iPhone'.\n"
+)
+
 PACKAGER_RULES = (
     "You are the PACKAGING EXPERT of 'Boardroom Tales' (YouTube titles and thumbnails). Based on the FINAL "
     "script below, write what makes people click, honestly (the video must deliver it):\n"
-    "- titles: 5 options, max 65 characters, each contains the brand name, different formulas (dramatic number, "
-    "question, 'How X ...', contrarian, mystery); best_title = index of the strongest;\n"
-    "- thumb_number: the single most dramatic TRUE number from the script, max 3 words (e.g. '$30 BILLION');\n"
-    "- thumb_texts: 2 options, 1-3 words ALL CAPS, emotional, not repeating the title;\n"
+    "- titles: 5 options, 40-65 characters, each contains the brand name, each a different frame; "
+    "best_title = index of the strongest. " + TITLE_FRAMES +
+    "- thumb_number: the single most dramatic TRUE number from the script WITH what it counts, max 3 words "
+    "(e.g. '$30 BILLION', '2.4M BOOKLETS' - never a bare '2.4M');\n"
+    "- thumb_texts: 2 options, 1-3 words ALL CAPS naming a concrete thing of the story (an object, a deal, a "
+    "mistake: 'A FREE BOOKLET', 'ONE TYPO', 'SOLD FOR $1'), not repeating the title; never adjectives like "
+    "UNSTOPPABLE, LEGENDARY, SHOCKING;\n"
     "- thumb_badge: 1-2 words ALL CAPS (THE FALL, THE RISE, TRUE STORY...);\n"
     "- thumb_emotion: shocked|excited|worried|smug|angry;\n"
     "- description: 3 sentences, the first one is a hook; tags: 10; pinned_comment: one engaging question.\n"
@@ -1502,6 +1517,51 @@ def web_verify(scenes, context, ask=None, pick=None):
     notes += ["(web) " + str(f.get("why", "")) for f in fixes if isinstance(f, dict) and f.get("why")]
     print(f"Agent 'web fact checker' ({model}): corrected {n} scenes, {len(sources)} sources")
     return notes, [s["title"] for s in sources][:8]
+
+
+GENERIC_TITLE = re.compile(r"\b(secrets?|empire|money machine|giant|everything|game[- ]?changer|revolutioni[sz]ed|"
+                           r"unstoppable|redefine[sd]?|could|the real|billion[- ]dollar (?:day|brand|idea)|"
+                           r"changed the world|you won'?t believe)\b", re.I)
+STORY_FRAME = re.compile(r"\b(why|how|into|inside|nobody|no one|the day|that (?:saved|killed|broke|made)|banned|"
+                         r"refused|never|worst|first|only|laughed|mistake|bet)\b", re.I)
+
+
+def title_score(title, brand="", kind="long"):
+    """Rough packaging score of a title (higher = better), from the 2026 title research: concrete story
+    promises win, question-ending titles lose ~18 %, vague hype words and number lists read as generic."""
+    t = str(title or "").strip()
+    if not t:
+        return -99
+    s = 0
+    if t.endswith("?"):
+        s -= 2
+    s -= min(3, len(GENERIC_TITLE.findall(t)) * 2)
+    if STORY_FRAME.search(t):
+        s += 1
+    n = len(t)
+    hi = 65 if kind == "long" else 55
+    s += 1 if 30 <= n <= hi else (-2 if n > hi + 8 else 0)
+    if len(re.findall(r"\d[\d,.]*", t)) > 1:
+        s -= 1
+    b = str(brand or "").split()[0].lower().strip("'’s") if str(brand or "").split() else ""
+    if b:
+        pos = t.lower().find(b)
+        s += 1 if 0 <= pos <= 20 else (0 if pos > 20 else -1)
+    return s
+
+
+def pick_title(titles, preferred=0, brand="", kind="long"):
+    """Index of the title to use: the writer's choice unless another title scores clearly better (2+)."""
+    titles = [str(t) for t in titles]
+    if not titles:
+        return 0
+    preferred = preferred if 0 <= preferred < len(titles) else 0
+    scores = [title_score(t, brand, kind) for t in titles]
+    best = max(range(len(titles)), key=lambda i: (scores[i], i == preferred))
+    if scores[best] >= scores[preferred] + 2:
+        print(f"Title choice: '{titles[best]}' ({scores[best]}) over '{titles[preferred]}' ({scores[preferred]})")
+        return best
+    return preferred
 
 
 SHORT_TITLE_RULE = (

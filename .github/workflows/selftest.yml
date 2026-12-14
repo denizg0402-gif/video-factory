@@ -86,3 +86,5 @@ jobs:
           else
             python tests/smoke_test.py all
           fi
+      - name: Look test (one-piece character outline, sharp close-ups, headroom, encode, captions, titles)
+        run: python tests/look_test.py

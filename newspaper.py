@@ -93,7 +93,7 @@ def segment(headline, seconds, out, w, h, backdrop=None, date="", color=(200, 40
     frames = max(2, int(round(seconds * FPS)))
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-frames:v", str(frames),
-                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                              str(out)], stdin=subprocess.PIPE)
     shadow = Image.new("RGBA", paper.size, (0, 0, 0, 110))
     try:
@@ -127,7 +127,7 @@ def with_headline(scene_clip, news_clip, news_sec, out):
     """Paper first, then the rest of the cartoon scene: same total length as the scene clip."""
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(news_clip), "-ss", f"{news_sec:.3f}",
                     "-i", str(scene_clip), "-filter_complex", "[0:v][1:v]concat=n=2:v=1[v]", "-map", "[v]",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(out)],
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", str(out)],
                    check=True)
     return out
 

@@ -147,3 +147,12 @@ grafiklerde yakın plana kesilir.
   yardımıyla.
 - Genel müdür ayrıca bakar: başlıkta/açıklamada reklamı kısıtlayan kelime (uyuşturucu, şiddet...) varsa video
   bekletilir; anlatımda çok varsa ya da başlık önceki bir videoya çok benziyorsa uyarı verir.
+
+## Görünüm ve ses (14 Aralık güncellemesi)
+- **Karakter (rig.py):** Karakter artık çöp adam değil, çizgi film insanı. Tek parça kalın siyah dış çizgisi var. Bunu animatörlerin "önce çizgi, sonra renk" tekniği sağlıyor: önce bütün parçaların çizgisi çiziliyor, sonra renkleri. Omuz yuvarlak; kol ceketin içinden çıkıyor, çünkü kollar çizilmeden önce omuzdaki ceket kaydedilip sonra geri konuyor. Böylece hiçbir açıda boşluk ya da dikiş kalmıyor. Ayrıca dirsek, beyaz manşet, eldiven el, kulak, burun, ten rengi (5 ton), saç rengi ve ceketin gölge tarafı var.
+- **Netlik:** Yakın çekimde karakter büyütülmüyor, o boyutta yeniden çiziliyor (Puppet.tier, %12'lik adımlarla). Kamera kafanın ve şapkanın üstünü hiç kesmiyor (scene._camera headroom).
+- **Kodlama:** Ara dosyalar CRF 16. Son dosyada Shorts için medium/CRF 18, uzun video için faster/CRF 20 kullanılıyor, ikisi de `-tune animation`. Ses AAC 256k ve 48 kHz (fx.final_encode). Uzun videoda 1080p'ye büyütmeden sonra hafif keskinleştirme yapılıyor.
+- **Ses:** Seslendirme radyo zincirinden geçiyor: 80 Hz altı kesiliyor, çamur azaltılıyor, netlik artırılıyor, "s" sesleri yumuşatılıyor, 3:1 sıkıştırma uygulanıyor. Sonra -14 LUFS'e ayarlanıyor; bu, YouTube'un çalma seviyesi. Müzik sesin 16 LU (Shorts) ya da 19 LU (uzun video) altında duruyor.
+- **Altyazı:** Shorts'ta Archivo Black 100 punto kullanılıyor. Söylenen kelime sarıya dönüp "pop" yapıyor. Uzun videoda Poppins Bold kullanılıyor. Fontlar fonts/ klasöründe, OFL lisanslı.
+- **Başlık:** Başlık kuralları vidIQ'nun 2026 araştırmasına dayanıyor. Somut bir hikaye vaadi veren başlık seçiliyor. Soru işaretiyle biten başlıklar ve "Secret / Empire / Money Machine" gibi belirsiz kelimeler eksi puan alıyor (agents.title_score / pick_title). Kapak yazısında sayı neyi saydığını söylüyor, boş sıfatlar ise yasak.
+- **Test:** tests/look_test.py.

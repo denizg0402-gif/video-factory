@@ -451,7 +451,8 @@ def write_ass(words, path, hook_text="", skip=()):
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
         "BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,"
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-        "Style: Default,DejaVu Sans,86,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,560,1\n"
+        f"Style: Default,{fx.caption_font()[0]},100,&H00FFFFFF,&H000000FF,&H00000000,&H78000000,{fx.caption_font()[1]},"
+        "0,0,0,100,100,1,0,1,9,3,2,50,50,560,1\n"
         f"Style: Hook,{fx.big_font_name()},172,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,150,1\n"
         + fx.stat_style(1080, 1920, 210) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
@@ -467,7 +468,9 @@ def write_ass(words, path, hook_text="", skip=()):
             parts = []
             for j, t in enumerate(ch):
                 tok = fx.ass_safe(str(t[0]).rstrip(".,;:—")).upper()  # captions show no full stops
-                parts.append("{\\c&H00FFFF&\\fscx110\\fscy110}" + tok + "{\\c&HFFFFFF&\\fscx100\\fscy100}" if j == k else tok)
+                # the spoken word turns yellow and pops (118 % -> 110 % in 0.1 s): the eye follows the voice
+                parts.append("{\\c&H00FFFF&\\fscx118\\fscy118\\t(0,100,\\fscx110\\fscy110)}" + tok
+                             + "{\\c&HFFFFFF&\\fscx100\\fscy100}" if j == k else tok)
             lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{' '.join(parts)}")
     if hook_text:
         hook = fx.ass_safe(hook_text.upper())
@@ -670,6 +673,7 @@ def write_short(used, S):
             best = int(pk.get("best_title", 0))
         except (TypeError, ValueError):
             best = 0
+        best = agents.pick_title(titles, best, data.get("brand", ""), "short")
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
     data["tags"] = agents.smart_tags(data.get("brand"), data.get("topic"), data.get("angle"),
@@ -783,8 +787,7 @@ def main():
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{offset:.2f}",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)], cwd=WORK)
+         *fx.final_encode("short"), str(final)], cwd=WORK)
 
     tags = data.get("tags", [])
     info = (f"TITLE:\n{data['title'][:95]}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"

@@ -58,17 +58,17 @@ def outline_prompt(used, angle, pick=None):
         "side fact from the sheet), then promise the payoff. "
         "Every chapter ends with an open question that the next chapter answers (a re-hook every ~70 seconds). "
         "Chapters 3 and 6 end on a natural pause (good mid-roll ad spots).\n"
-        "TITLES: write 5 options (max 65 characters). Each must contain the brand name. Use different "
-        "formulas: a dramatic number, a question, 'How X built/lost Y', a contrarian claim, a mystery. "
-        "Honest: the video must deliver on it. best_title = index (0-4) of the most clickable one; "
-        "prefer one with a concrete number.\n"
+        "TITLES: write 5 options (40-65 characters). Each must contain the brand name and use a different "
+        "frame. " + agents.TITLE_FRAMES +
+        "Honest: the video must deliver on it. best_title = index (0-4) of the most clickable one.\n"
         "THUMBNAIL (most important for clicks):\n"
         "- thumb_number: the single most dramatic TRUE number of the story, very short, e.g. '$30 BILLION', "
         "'600 STORES CLOSED', '1 BAD DECISION'. Max 3 words. It must say WHAT is counted: '$36 BILLION' or "
         "'36 BILLION BRICKS', never a bare '36 BILLION'. Must be a real number from the story (on the verified fact sheet when there is one), never invented or rounded up.\n"
-        "- thumb_texts: 2 options, each 1-3 words ALL CAPS, specific to THIS story (e.g. 'HOW?!', 'TOTAL "
-        "COLLAPSE', 'ONE TYPO', 'SOLD FOR $1'). The brand name may be used. Never empty hype words like "
-        "UNBELIEVABLE, SHOCKING, INSANE. Do not just repeat the title.\n"
+        "- thumb_texts: 2 options, each 1-3 words ALL CAPS naming a concrete thing of THIS story (an object, a "
+        "deal, a mistake: 'A FREE BOOKLET', 'ONE TYPO', 'SOLD FOR $1'). The brand name may be used. Never "
+        "adjectives or hype words like UNBELIEVABLE, SHOCKING, INSANE, UNSTOPPABLE, LEGENDARY. Do not just "
+        "repeat the title.\n"
         "- thumb_badge: 1-2 words ALL CAPS label such as THE FALL, THE RISE, TRUE STORY.\n"
         "- thumb_prompt and thumb_prompt_b: two DIFFERENT sentences describing a dramatic cartoon BACKGROUND "
         "(no people) with one iconic prop of the story, e.g. 'a giant coffee cup on fire in a dark city', "
@@ -327,7 +327,7 @@ def scene_clips(query, n, used_ids, idx):
 
 # ---------------------------------------------------------------- Segment rendering
 def enc(out):
-    return ["-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p", str(out)]
+    return ["-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", str(out)]
 
 
 def clip_segment(clip, cdur, sub, out):
@@ -369,7 +369,8 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=()):
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
         "BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,"
         "Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-        "Style: Default,DejaVu Sans,46,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3.5,1,2,80,80,38,1\n"
+        f"Style: Default,{fx.sentence_font()[0]},44,&H00FFFFFF,&H000000FF,&H00000000,&H78000000,{fx.sentence_font()[1]},"
+        "0,0,0,100,100,0,0,1,3.6,1.6,2,80,80,38,1\n"
         "Style: Chap,DejaVu Sans,30,&H00FFFFFF,&H000000FF,&H00A0561F,&H00000000,-1,0,0,0,100,100,1,0,3,10,0,7,40,40,34,1\n"
         f"Style: Open,{fx.big_font_name()},140,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,2,0,1,7,3,4,60,60,0,1\n"
         + fx.stat_style(1280, 720, 110, align=4) + "\n"
@@ -599,7 +600,8 @@ def same_fact(a, b):
 
 HYPE = {"UNBELIEVABLE", "SHOCKING", "INSANE", "CRAZY", "WOW", "AMAZING", "INCREDIBLE", "MIND-BLOWING",
         "MIND BLOWING", "EPIC", "OMG", "WILD", "STUNNING", "JAW-DROPPING", "UNREAL", "MUST WATCH", "SHOCKED",
-        "STUNNED", "SHOCK", "WHOA"}
+        "STUNNED", "SHOCK", "WHOA", "UNSTOPPABLE", "LEGENDARY", "GENIUS", "HUGE", "MASSIVE", "BRILLIANT",
+        "GAME CHANGER", "GAME-CHANGER", "ICONIC", "EMPIRE", "SUCCESS", "BIG WIN", "RECORD"}
 # the corner badge follows the story angle (the writer's own badge was often a generic 'THE RISE')
 ANGLE_BADGE = {"THE RISE": "THE RISE", "THE COLLAPSE": "THE FALL", "THE COMEBACK": "COMEBACK",
                "THE RIVALRY": "RIVALRY", "THE GAMBLE": "THE BET", "THE BIG MISTAKE": "BIG MISTAKE",
@@ -748,6 +750,8 @@ def main():
         good = [safe]
     if good and good != now:
         o["titles"], o["best_title"] = good, 0
+    if len(o.get("titles") or []) > 1:  # research-based guard against vague or question titles
+        o["best_title"] = agents.pick_title(o["titles"], int(o.get("best_title") or 0), o.get("brand", ""), "long")
     if o.get("thumb_number") in bad_screen:
         o["thumb_number"] = ""
     o["thumb_texts"] = [t for t in o["thumb_texts"] if t not in bad_screen]
@@ -882,13 +886,13 @@ def main():
     final = OUT / "long.mp4"
     # drawn at 720p (render time), delivered at 1080p: captions are drawn sharp at full size, and YouTube gives
     # 1080p uploads a much higher bitrate (and VP9) than 720p ones
-    fc = (f"[0:v]scale={OUT_W}:{OUT_H}:flags=lanczos,{fx.CINEMA},{fx.subtitles_filter()}[v];"
+    fc = (f"[0:v]scale={OUT_W}:{OUT_H}:flags=lanczos,unsharp=5:5:0.45:5:5:0,{fx.CINEMA},"
+          f"{fx.subtitles_filter()}[v];"
           + fx.final_audio_filter(offset, reveals=reveals))
     run(["ffmpeg", "-y", "-i", str(WORK / "video.mp4"), "-i", str(WORK / "voice.wav"),
          "-stream_loop", "-1", "-i", music, "-i", str(WORK / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-         "-t", f"{offset:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)], cwd=WORK)
+         "-t", f"{offset:.2f}", *fx.final_encode("long"), str(final)], cwd=WORK)
 
     thumbnails(o, WORK / "video.mp4", thumb_imgs)
 
