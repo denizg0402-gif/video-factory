@@ -1,76 +1,75 @@
-Story angle: THE COLLAPSE: how a giant fell
-Agent 'researcher' (Wikipedia): SUPPORTED - Rudolph Was a Department Store Giveaway (8 facts from Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward)
+Story angle: THE HIDDEN MACHINE: how a company really makes its money
+Agent 'researcher' (Wikipedia): SUPPORTED - Rudolph Was a Department Store Giveaway (10 facts from Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward)
 Agent 'story editor': a seed story - Montgomery Ward: Rudolph Was a Department Store Giveaway
-Script by call_groq: Why a Red Nose Saved Montgomery Ward
-Agent 'retention editor': improved 7 of 8 scenes
+Script by call_groq: Why a Free Booklet Made Rudolph a Legend
+Agent 'retention editor': improved 2 of 8 scenes
 Agent 'fact checker': corrected 0 scenes
-Agent 'source checker': corrected 2 scenes against the research text
+Agent 'source checker': corrected 1 scenes against the research text
 Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
-Agent 'comedy writer': added jokes to 1 scenes
-Agent 'producer': 3 rewrites ignored (too long/short or unchanged)
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 0 scenes | weakest: scenes 2, 5, 7
-Agent 'length editor': 118 -> 152 words
-Agent 'editor': shortened 152 -> 152 words
-Agent 'hook doctor': rejected an opening - The facts state that Montgomery Ward distributed 2.4 million copies of the Rudolph booklet in its first year, but they d
-Agent 'hook doctor': kept the opening (6/10) - options dropped: {'repeats the next line': 1}
-Agent 'fact checker': corrected 0 scenes
-Agent 'headline writer': 0 newspaper front pages (rejected: ["3: 'Montgomery Ward Shuts Doors, Lays Off 37' not offered"])
+Agent 'comedy writer': added jokes to 2 scenes
+Agent 'producer': 2 rewrites ignored (too long/short or unchanged)
+Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 1 scenes | weakest: scene 2, scene 5, scene 7
+Agent 'length editor': 127 -> 145 words
+Agent 'hook doctor': rejected an opening - The facts confirm that Rudolph was created as a cheap department‑store giveaway and became a lasting Christmas icon, but
+Agent 'hook doctor': rejected an opening - The facts confirm that Montgomery Ward distributed 2.4 million Rudolph booklets in 1939, but there is no evidence provid
+Agent 'hook doctor': new opening (6 -> 8): How did a 2.4 million‑copy catalog giveaway turn a reindeer into a holiday legend?
+Agent 'fact checker': corrected 1 scenes
+Agent 'headline writer': 0 newspaper front pages (rejected: ["3: 'Critics Sniff Red Nose, Recall 1930s Jok' not offered"])
 Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': 3 misleading titles removed, screen texts flagged [] | Titles 0–2 overstate the reindeer's role by implying it saved the company or that the booklets sold out, which the facts do not support. Titles 3–5 ac
+Agent 'standards editor': 4 misleading titles removed, screen texts flagged [] | Titles 1,2,4,5 make unsupported claims (sales millions, unexpected 1904 giveaway, saved Rudolph, holiday empire) not backed by the fact sheet. Title 0
 Agent 'translator': titles in 4 languages (es, pt, fr, de)
-Cloudflare @cf/black-forest-labs/flux-1-schnell failed: daily free image budget used up (frees up within 24 h): {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-HuggingFace black-forest-labs/FLUX.1-schnell failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-HuggingFace stabilityai/stable-diffusion-xl-base-1.0 failed: 410 {"error":"The requested model is deprecated and no longer supported by provider hf-inference"}
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (46.0s)
-SECONDS: 363
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (46.9s)
+SECONDS: 548
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-How a Cheap Reindeer Story Boosted Montgomery Ward Sales
+Montgomery Ward Turned 2.4 M Free Booklets Into a Christmas Icon
 
 DESCRIPTION:
-Rudolph the Red‑Nosed Reindeer started as a cheap giveaway. Montgomery Ward turned a budget trick into a holiday legend.
+In 1939 Montgomery Ward gives away 2.4 million free Christmas booklets. The giveaway becomes the most famous reindeer ever.
 
 #Shorts #business #brandstory
 
 TAGS:
-Montgomery Ward, Montgomery Ward history, Montgomery Ward story, Montgomery Ward documentary, Rudolph Department Store Giveaway, Rudolph, Christmas, Business History, Brand Story, business failure, how a company failed, business stories, animated business story, Boardroom Tales
+Montgomery Ward, Montgomery Ward history, Montgomery Ward story, Montgomery Ward documentary, Rudolph Department Store Giveaway, Rudolph, Business, Marketing, History, how it works, business model explained, business stories, animated business story, Boardroom Tales
 
-OTHER TITLE OPTIONS:
-- What 2.4 MILLION Free Booklets Really Did for Montgomery Ward
-- The Secret Behind Montgomery Ward's 2.4 MILLION Rudolph Giveaway
-
-STORY ANGLE: THE COLLAPSE: how a giant fell
-FACT CHECKER AGENT CORRECTED: (source) The source says Montgomery Ward gave away a booklet, not an actual reindeer.; (source) The source confirms the 2.4 million copies but does not mention hand‑delivery; the wording was softened.
+STORY ANGLE: THE HIDDEN MACHINE: how a company really makes its money
+FACT CHECKER AGENT CORRECTED: (source) The original claim that Rudolph "sells more holiday cheer than any product, keeping Ward’s sales humming for decades" is not supported by the source text; the source only notes the story’s distribution and cultural impact, not specific sales effects.
 PRODUCER SCORES: {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
-AI IMAGES USED: 0 | SCENES: {'drawn background': 6, 'chart': 1, 'loop': 1}
+AI IMAGES USED: 7 | SCENES: {'chart': 1, 'ai background': 7}
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- claims a human should still verify
-- In 1939 Montgomery Ward published the first booklet featuring Rudolph the Red‑Nosed Reindeer.
-- In its first year of publication, Montgomery Ward distributed 2.4 million copies of Rudolph's story.
-- Robert L. May originally considered naming the reindeer Rollo or Reginald before choosing Rudolph.
-- The bright red nose in the 1930s was popularly associated with chronic alcoholism, a fact that initially caused the story idea to be rejected.
+- Rudolph the Red‑Nosed Reindeer was created in 1939 by Robert L. May as an assignment for Chicago‑based Montgomery Ward.
+- In its first year of publication, Montgomery Ward distributed 2.4 million copies of Rudolph’s story.
+- Montgomery Ward was founded in August 1872 with two fellow employees and a total capital of $1,600.
+- Rudolph the Red‑Nosed Reindeer was created in 1939 by Robert L. May as an assignment for Chicago‑based Montgomery Ward.
+- In its first year of publication, Montgomery Ward distributed 2.4 million copies of Rudolph’s story.
+- Montgomery Ward was founded in August 1872 with two fellow employees and a total capital of $1,600.
 
 STUDIO REPORT:
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 1 düzeltme
-Kalite: 6 iş, 2 düzeltme
-Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
+İçerik: 6 iş, 2 düzeltme
+Kalite: 6 iş, 3 düzeltme
+Yapım: 1 iş
 Yayın: 2 iş
-Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 46 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.78 değişim/10 sn | 4 dilde başlık
+Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 47 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.33 değişim/10 sn | 4 dilde başlık
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 1 düzeltme
-Kalite: 6 iş, 2 düzeltme
-Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
+İçerik: 6 iş, 2 düzeltme
+Kalite: 6 iş, 3 düzeltme
+Yapım: 1 iş
 Yayın: 2 iş
-Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 46 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 4.78 değişim/10 sn | 4 dilde başlık-----
+Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 47 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.33 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "short",
- "title": "How a Cheap Reindeer Story Boosted Montgomery Ward Sales",
- "description": "Rudolph the Red‑Nosed Reindeer started as a cheap giveaway. Montgomery Ward turned a budget trick into a holiday legend.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
+ "title": "Montgomery Ward Turned 2.4 M Free Booklets Into a Christmas Icon",
+ "description": "In 1939 Montgomery Ward gives away 2.4 million free Christmas booklets. The giveaway becomes the most famous reindeer ever.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
  "tags": [
   "Montgomery Ward",
   "Montgomery Ward history",
@@ -78,11 +77,11 @@ Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 
   "Montgomery Ward documentary",
   "Rudolph Department Store Giveaway",
   "Rudolph",
-  "Christmas",
-  "Business History",
-  "Brand Story",
-  "business failure",
-  "how a company failed",
+  "Business",
+  "Marketing",
+  "History",
+  "how it works",
+  "business model explained",
   "business stories",
   "animated business story",
   "Boardroom Tales"
@@ -90,26 +89,23 @@ Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 
  "thumbnail": null,
  "localizations": {
   "es": {
-   "title": "Cómo una historia barata de reno impulsó las ventas de Montgomery Ward",
-   "description": "Rudolph el reno de nariz roja empezó como un obsequio económico. Montgomery Ward convirtió un truco barato en una leyenda navideña.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Montgomery Ward convirtió 2,4 millones de folletos gratis en un icono navideño",
+   "description": "En 1939, Montgomery Ward regaló 2,4 millones de folletos de Navidad gratuitos. La campaña se convirtió en el reno más famoso de todos los tiempos.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "pt": {
-   "title": "Como uma história barata de rena impulsionou as vendas da Montgomery Ward",
-   "description": "Rudolph, o Reninho de Nariz Vermelho, começou como um brinde barato. A Montgomery Ward transformou um truque econômico em uma lenda festiva.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Montgomery Ward transformou 2,4 milhões de folhetos gratuitos em um ícone natalino",
+   "description": "Em 1939, Montgomery Ward distribuiu 2,4 milhões de folhetos de Natal gratuitos. A campanha tornou-se o reno mais famoso de todos os tempos.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "fr": {
-   "title": "Comment une histoire de renne bon marché a boosté les ventes de Montgomery Ward",
-   "description": "Rudolph, le Renne à Nez Rouge, a commencé comme un cadeau bon marché. Montgomery Ward a transformé un tour économique en légende de Noël.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Montgomery Ward a transformé 2,4 millions de brochures gratuits en une icône de Noël",
+   "description": "En 1939, Montgomery Ward a offert 2,4 millions de brochures de Noël gratuites. La campagne est devenue le renne le plus célèbre de tous les temps.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "de": {
-   "title": "Wie eine günstige Rentiergeschichte den Umsatz von Montgomery Ward steigerte",
-   "description": "Rudolph, das rote Nasenrenne, begann als günstiges Werbegeschenk. Montgomery Ward verwandelte einen Spartrick in eine Weihnachtslegende.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Montgomery Ward verwandelte 2,4 Millionen Gratis-Broschüren in ein Weihnachts-Icon",
+   "description": "1939 verteilte Montgomery Ward 2,4 Millionen kostenlose Weihnachtsbroschüren. Die Aktion wurde zum berühmtesten Rentier aller Zeiten.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   }
  },
- "alt_titles": [
-  "What 2.4 MILLION Free Booklets Really Did for Montgomery Ward",
-  "The Secret Behind Montgomery Ward's 2.4 MILLION Rudolph Giveaway"
- ],
+ "alt_titles": [],
  "video": "short.mp4",
  "hold": [],
  "studio": {
@@ -118,12 +114,12 @@ Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 
   "thumbnail_score": null,
   "picture_score": 10,
   "pacing": {
-   "changes": 22,
-   "per_10s": 4.78,
-   "longest_still": 1.0,
-   "longest_at": 45.0
+   "changes": 25,
+   "per_10s": 5.33,
+   "longest_still": 1.4,
+   "longest_at": 45.5
   },
-  "seconds": 46.0,
+  "seconds": 46.9,
   "warnings": []
  }
 }
