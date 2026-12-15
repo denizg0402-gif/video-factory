@@ -54,6 +54,8 @@ jobs:
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
+      NARRATOR_VOICE: ${{ vars.NARRATOR_VOICE }}            # optional override (GitHub > Settings > Variables)
+      NARRATOR_VOICE_FEMALE: ${{ vars.NARRATOR_VOICE_FEMALE }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
     steps:
       - uses: actions/checkout@v6

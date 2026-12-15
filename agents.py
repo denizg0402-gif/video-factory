@@ -762,6 +762,170 @@ def _nums_ok(text, known):
     return True
 
 
+_WORDNUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+            "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40,
+            "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "a hundred": 100,
+            "one hundred": 100, "half a": 0.5, "a": 1}
+_HARMLESS = {24.0, 365.0, 60.0, 100.0}  # '24 hours', '365 days', '60 seconds', '100 percent sure'
+
+
+def _source_numbers(text):
+    """Numbers in the research, also the spelled ones ('two million' -> 2e6, 'the 1930s' -> 1930)."""
+    t = str(text or "").lower()
+    extra = []
+    for w, v in _WORDNUM.items():
+        for m in re.finditer(r"\b" + w + r"\s+(trillion|billion|million|thousand)\b", t):
+            extra.append(f"{v} {m.group(1)}")
+    return _numbers(t + " " + " ".join(extra))
+
+
+def _audit_view(sentence, known):
+    """The sentence as the number audit sees it: ordinals ('20th century', '3rd store'), decades whose years
+    are in the research ('the 1930s') and harmless everyday numbers are not claims to check."""
+    s = re.sub(r"\b\d+(?:st|nd|rd|th)\b", " ", sentence)
+
+    def decade(m):
+        d = int(m.group(1)) * 10
+        return " " if any(d <= k < d + 10 for k in known) else m.group(0)
+    s = re.sub(r"\b(\d{3})0'?s\b", decade, s)
+    for v in _HARMLESS:
+        s = re.sub(r"\b" + str(int(v)) + r"\b(?!\s*(?:%|percent|million|billion|thousand|trillion))", " ", s)
+    return s
+
+
+def number_problems(scenes, source):
+    """Sentences of the narration with a number or year that is NOT in the research. Returns
+    [(scene index, sentence), ...]. Pure code, no AI: the last word on numbers is never a model's opinion."""
+    known = _source_numbers(source)
+    out = []
+    for i, s in enumerate(scenes):
+        for sent in re.split(r"(?<=[.!?])\s+", str(s.get("narration", "")).strip()):
+            if sent and not _nums_ok(_audit_view(sent, known), known):
+                out.append((i, sent))
+    return out
+
+
+NUMBER_FIX_RULES = (
+    "You are the NUMBERS DESK of 'Boardroom Tales'. Each sentence below contains a number or year that is NOT "
+    "in the source text. Rewrite ONLY that sentence so every number in it is exactly as in the source, or say "
+    "it without a number ('millions of', 'within a few years') when the source has no such number. Never "
+    "calculate new numbers. Keep the meaning, tone and length.\n"
+    'Return ONLY JSON: {"fixes": [{"id": 0, "sentence": "the rewritten sentence"}]}\n'
+)
+
+
+def audit_numbers(ask, scenes, source, context=""):
+    """EXTRA ACCURACY LAYER (runs last, after every writer): each number the narrator says must be in the
+    research. Wrong sentences get one targeted rewrite by the numbers desk; a rewrite is accepted only if the
+    code check passes; a sentence that is still wrong is removed (never the scene's only sentence).
+    Returns (fixed, removed, unresolved)."""
+    known = _source_numbers(source)
+    if len(known) < 6:  # no real research to compare with (free writing): nothing to audit against
+        print("Agent 'numbers desk': too little research text to audit numbers, skipped")
+        return 0, 0, 0
+    bad = number_problems(scenes, source)
+    if not bad:
+        print("Agent 'numbers desk': every number in the narration is in the research")
+        return 0, 0, 0
+    total_sents = sum(len(re.split(r"(?<=[.!?])\s+", str(s.get("narration", "")).strip())) for s in scenes)
+    max_remove = max(2, int(total_sents * 0.15))  # more would tear the story apart: then flag, do not cut
+    fixes = {}
+    if ask is not None:
+        listing = "\n".join(f"{k}. {sent}" for k, (_, sent) in enumerate(bad))
+        try:
+            data = ask(NUMBER_FIX_RULES + f"Video: {context}\nSOURCE TEXT:\n{str(source)[:9000]}\n\n"
+                       f"SENTENCES:\n{listing}", lambda d: isinstance(d, dict) and isinstance(d.get("fixes"), list))
+            for f in data.get("fixes") or []:
+                k = int(f.get("id"))
+                new = re.sub(r"\s+", " ", str(f.get("sentence") or "")).strip()
+                old = bad[k][1]
+                if (new and _nums_ok(_audit_view(new, known), known) and len(new) <= len(old) * 1.4 + 20
+                        and new[-1:] in ".!?"):
+                    fixes[k] = new
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            print("Agent 'numbers desk' failed:", str(e)[:120])
+    fixed = removed = unresolved = 0
+    for k, (i, sent) in enumerate(bad):
+        nar = scenes[i]["narration"]
+        if k in fixes and sent in nar:
+            scenes[i]["narration"] = nar.replace(sent, fixes[k], 1)
+            fixed += 1
+            print(f"Agent 'numbers desk': fixed '{sent[:70]}' -> '{fixes[k][:70]}'")
+            continue
+        parts = re.split(r"(?<=[.!?])\s+", nar.strip())
+        if len(parts) > 1 and sent in parts and removed < max_remove:
+            parts.remove(sent)
+            scenes[i]["narration"] = " ".join(parts)
+            removed += 1
+            print(f"Agent 'numbers desk': removed (number not in the research): {sent[:90]}")
+        else:
+            unresolved += 1
+            print(f"Agent 'numbers desk': could not verify (kept, flagged): {sent[:90]}")
+    return fixed, removed, unresolved
+
+
+# ---------------------------------------------------------------- English copy desk (LanguageTool)
+LT_URL = os.environ.get("LANGUAGETOOL_URL", "https://api.languagetool.org/v2/check")
+LT_SAFE = {"GRAMMAR", "TYPOS", "CONFUSED_WORDS", "COLLOCATIONS", "MISC", "PUNCTUATION", "CASING"}
+LT_SKIP_RULES = {"WHITESPACE_RULE", "UPPERCASE_SENTENCE_START", "EN_QUOTES", "DASH_RULE", "COMMA_PARENTHESIS_WHITESPACE",
+                 "EN_UNPAIRED_BRACKETS", "PUNCTUATION_PARAGRAPH_END", "MORFOLOGIK_RULE_EN_US"}
+
+
+def language_check(scenes, protect="", post=None):
+    """ENGLISH COPY DESK: the whole narration goes through LanguageTool (open-source grammar checker, free
+    public API) in ONE request. Only safe fixes are applied: one clear suggestion, grammar / wrong-word /
+    agreement / repeated-word rules, never a change to a name (capitalised words and words from the research
+    are protected - brand names are not typos) or a number. The service being down never stops a video.
+    Returns the number of fixes."""
+    import requests  # noqa: PLC0415
+    post = post or requests.post
+    names = {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'’-]+", str(protect or ""))}
+    texts = [str(s.get("narration", "")) for s in scenes]
+    spans, pos = [], 0
+    for t in texts:
+        spans.append((pos, pos + len(t)))
+        pos += len(t) + 2
+    full = "\n\n".join(texts)
+    if not full.strip():
+        return 0
+    try:
+        r = post(LT_URL, data={"text": full[:19000], "language": "en-US", "level": "default"}, timeout=40)
+        if r.status_code != 200:
+            print(f"Agent 'copy desk': LanguageTool answered {r.status_code}, skipped")
+            return 0
+        matches = r.json().get("matches") or []
+    except Exception as e:  # noqa: BLE001
+        print("Agent 'copy desk': LanguageTool unreachable, skipped:", str(e)[:80])
+        return 0
+    edits = {}
+    for m in matches:
+        rule = m.get("rule") or {}
+        cat = ((rule.get("category") or {}).get("id") or "").upper()
+        reps = [x.get("value") for x in (m.get("replacements") or []) if x.get("value") is not None]
+        off, ln = int(m.get("offset", -1)), int(m.get("length", 0))
+        if off < 0 or not ln or rule.get("id") in LT_SKIP_RULES or cat not in LT_SAFE or len(reps) != 1:
+            continue
+        wrong = full[off:off + ln]
+        if any(c.isupper() for c in wrong) or wrong.lower() in names or re.search(r"\d", wrong + reps[0]):
+            continue  # names, brands and numbers are never 'corrected'
+        if cat == "TYPOS" and (len(wrong) < 4 or abs(len(reps[0]) - len(wrong)) > 2):
+            continue
+        for i, (a0, a1) in enumerate(spans):
+            if a0 <= off and off + ln <= a1:
+                edits.setdefault(i, []).append((off - a0, ln, reps[0], rule.get("id"), wrong))
+    total = 0
+    for i, lst in edits.items():
+        t = texts[i]
+        for off, ln, rep, rid, wrong in sorted(lst, reverse=True):
+            t = t[:off] + rep + t[off + ln:]
+            total += 1
+            print(f"Agent 'copy desk': '{wrong}' -> '{rep}' ({rid})")
+        scenes[i]["narration"] = re.sub(r"\s{2,}", " ", t).strip()
+    if not total:
+        print(f"Agent 'copy desk': the English is clean ({len(matches)} notes, none needed a fix)")
+    return total
+
+
 _QUOTE = re.compile(r"[\"“”]([^\"“”]{8,200})[\"“”]")
 
 

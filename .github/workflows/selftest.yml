@@ -88,3 +88,5 @@ jobs:
           fi
       - name: Look test (one-piece character outline, sharp close-ups, headroom, encode, captions, titles)
         run: python tests/look_test.py
+      - name: Accuracy test (numbers desk + English copy desk)
+        run: python tests/accuracy_test.py

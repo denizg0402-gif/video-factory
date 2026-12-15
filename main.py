@@ -38,7 +38,57 @@ OUT = ROOT / "output"
 HIST = ROOT / "topics.json"
 
 # one narrator for every video: a recognisable voice builds a channel (and random voices look like a content farm)
-NARRATOR = os.environ.get("NARRATOR_VOICE", "en-US-AndrewNeural")
+NARRATOR = os.environ.get("NARRATOR_VOICE") or "en-US-AndrewNeural"  # empty GitHub variable = default
+# a woman's story is told by a woman: Ava is the female partner voice of Andrew (same warm, conversational style)
+NARRATOR_FEMALE = os.environ.get("NARRATOR_VOICE_FEMALE") or "en-US-AvaNeural"
+SHE = re.compile(r"\b(she|her|hers|herself)\b", re.I)
+HE = re.compile(r"\b(he|him|his|himself)\b", re.I)
+
+
+def _all_narration(d):
+    """Every 'narration' string anywhere in a script (Shorts scenes or long-video chapters)."""
+    out = []
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if k == "narration" and isinstance(v, str):
+                out.append(v)
+            elif isinstance(v, (dict, list)):
+                out += _all_narration(v)
+    elif isinstance(d, list):
+        for v in d:
+            out += _all_narration(v)
+    return out
+
+
+def story_gender(text, hint=None):
+    """Who the story is about, from the words the narrator actually says (she/her vs he/his): the writer's
+    guess only decides when the script itself is unclear."""
+    s, h = len(SHE.findall(text or "")), len(HE.findall(text or ""))
+    if s >= 2 and s >= 1.5 * h:
+        return "female"
+    if h >= 2 and h >= 1.5 * s:
+        return "male"
+    return "female" if str(hint or "").lower() == "female" else "male"
+
+
+def settle_gender(data):
+    """Fixes the main character's gender once per video (picture, thumbnail and voice all follow it)."""
+    cast = data.get("cast") if isinstance(data.get("cast"), dict) else {}
+    data["cast"] = cast
+    main_ = cast.get("main") if isinstance(cast.get("main"), dict) else {}
+    cast["main"] = main_
+    if not main_.get("gender_checked"):
+        facts = " ".join((data.get("_pick") or {}).get("facts") or [])
+        main_["gender"] = story_gender(" ".join(_all_narration(data)) + " " + facts, main_.get("gender"))
+        main_["gender_checked"] = True
+    return main_["gender"]
+
+
+def narrator_for(data):
+    """Narrator voice that matches the main character (the backup voice follows too)."""
+    g = settle_gender(data)
+    PIPER["gender"] = g
+    return NARRATOR_FEMALE if g == "female" else NARRATOR
 VOICES = [
     "en-US-AndrewNeural", "en-US-GuyNeural", "en-US-ChristopherNeural",
     "en-US-BrianNeural", "en-GB-RyanNeural", "en-US-EricNeural",
@@ -128,22 +178,33 @@ def build_prompt(used, angle, pick=None):
         "mouths), the stakes climbing; 6 = a MYSTERY beat ('So why did it work?' or "
         "'Wait...'); 7 = the PIVOT, start with 'You see,' and explain the real business trick with an everyday "
         "comparison the viewer knows ('like a restaurant that loses money on fries to sell you the drink'); "
-        "8 = the ironic PAYOFF in one or two short lines - the biggest reveal comes last; last = a short question. "
+        "8 = the ironic PAYOFF in one or two short lines - the biggest reveal is the VERY LAST line, nothing after it: "
+        "no moral, no lesson, no question (the most-watched story Shorts end on the reveal and loop back to the hook). "
+        "Around second 15 (scene 3 or 4) put ONE short open question the story answers later ('So why would a store "
+        "give its best idea away?'): it keeps people watching past the first swipe point. "
         "Each scene follows from the previous one ('but', 'so', 'then'), never a list of dates. Present tense "
         "storytelling, contractions, sentences around 12 words.\n"
         "- Humor is observational: point out the irony or absurdity of what REALLY happened (e.g. 'They had one "
         "job.'), not random comparisons with unrelated things.\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
-        "- Total narration 140-170 words (about 55 seconds at the fast Shorts voice; the top Shorts in this style run about a minute), 8-10 scenes, conversational English, short punchy sentences, "
+        "- Total narration 185-210 words (about 60-65 seconds: the 15 most-watched Shorts in this style all run "
+        "0:56-1:06), 9-11 scenes, conversational English, short punchy sentences, "
         "told like a cartoon story: a character, a goal, a problem, ONE surprising twist near the end. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
-        "- Scene 1 is a strong hook in the first 2 seconds (a surprising number, claim or question). "
-        "Include at least 2 concrete numbers or years. The last scene lands the payoff in one short punchy line, then a quick question for the comments: ONE specific question answerable in a few words, best a choice the viewer would make in the story (e.g. 'Would you have said yes?'), never a vague 'what do you think?'. Shorts replay in a loop: write the very last line so it leads naturally back into the first line (the viewer keeps watching the start again).\n"
+        "- Scene 1 is a strong hook in the first 2 seconds: a strange true statement, no date, no setup. "
+        "Include at least 2 concrete numbers or years. The last scene lands the payoff in one short punchy line and "
+        "STOPS - no question, no moral. Shorts replay in a loop: write the very last line so it leads naturally back "
+        "into the first line (the viewer keeps watching the start again).\n"
+        "- comment_question: ONE specific question for the comments, answerable in a few words, best a choice the "
+        "viewer would make in the story (e.g. 'Would you have said yes?'), never a vague 'what do you think?'. It goes "
+        "in the description, NOT in the narration.\n"
         "- cast: the main cartoon character (an archetype like 'the founder' or 'the CEO', NOT a real person's "
         "likeness) and optionally a rival. Each look uses ONLY these options: hat one of none|fedora|cap|top|"
-        "hardhat|beanie, hair one of none|spiky|side|bun, mustache true/false, beard true/false, glasses "
-        "true/false, suit_color and hat_color as hex like '#2f5fb3'. Pick a look that fits the story's era/industry.\n"
+        "hardhat|beanie, gender male|female (the gender of the real person the story is about - a woman's story "
+        "gets a woman), hair one of none|spiky|side|bun|short (men) or long|bob|ponytail|bun (women), mustache "
+        "true/false, beard true/false, glasses true/false, suit_color and hat_color as hex like '#2f5fb3'. "
+        "Pick a look that fits the story's era/industry.\n"
         "- For each scene:\n"
         "  * 'emotion' of the main character: one of neutral|happy|excited|shocked|worried|angry|sad|smug|thinking. "
         "Vary it with the story beats.\n"
@@ -176,8 +237,8 @@ def build_prompt(used, angle, pick=None):
         "Any number in it must be a real number from the story (fact sheet), never invented.\n"
         "- verify: every number, date and claim in the script (including chart numbers).\n"
         "Return ONLY JSON in this shape:\n"
-        '{"topic": "...", "title": "...", "hook_text": "...", "description": "2 sentences", "tags": ["..."], '
-        '"cast": {"main": {"hat": "fedora", "hair": "none", "mustache": true, "beard": false, "glasses": false, '
+        '{"topic": "...", "title": "...", "hook_text": "...", "description": "2 sentences", "comment_question": "...", "tags": ["..."], '
+        '"cast": {"main": {"gender": "male", "hat": "fedora", "hair": "none", "mustache": true, "beard": false, "glasses": false, '
         '"suit_color": "#2f5fb3", "hat_color": "#4f6b3a"}, "rival": null}, '
         '"scenes": [{"narration": "...", "emotion": "...", "background": "...", "show_character": true, '
         '"rival": false, "action": "walk_in", "prop": "none", "effect": "none", "gag": "none", "extras": 0, "mood": "day", "sign_text": "", '
@@ -252,23 +313,27 @@ async def synth(text, voice, path):
 # ---------------------------------------------------------------- backup voice (if edge-tts ever breaks)
 # Microsoft's free voice service has changed its protocol before. If it fails, a local neural voice (Piper)
 # is installed on the fly and used instead, so the video still comes out. Captions then use estimated timings.
-PIPER = {"dead_edge": False, "voice": None}
-PIPER_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx"
+PIPER = {"dead_edge": False, "voices": {}, "gender": "male"}
+PIPER_BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/"
+PIPER_URLS = {"male": PIPER_BASE + "ryan/high/en_US-ryan-high.onnx",
+              "female": PIPER_BASE + "lessac/high/en_US-lessac-high.onnx"}
+PIPER_URL = PIPER_URLS["male"]
 
 
 def piper_voice():
-    if PIPER["voice"] is None:
-        print("  installing the backup voice (Piper)...")
+    g = PIPER.get("gender") if PIPER.get("gender") in PIPER_URLS else "male"
+    if g not in PIPER["voices"]:
+        print(f"  installing the backup voice (Piper, {g})...")
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "piper-tts>=1.2,<2"], check=True)
-        model = WORK / "piper.onnx"
-        for url, path in ((PIPER_URL, model), (PIPER_URL + ".json", WORK / "piper.onnx.json")):
+        model = WORK / f"piper_{g}.onnx"
+        for url, path in ((PIPER_URLS[g], model), (PIPER_URLS[g] + ".json", WORK / f"piper_{g}.onnx.json")):
             if not path.exists():
                 r = requests.get(url, timeout=300)
                 r.raise_for_status()
                 path.write_bytes(r.content)
         from piper import PiperVoice  # noqa: PLC0415
-        PIPER["voice"] = PiperVoice.load(str(model))
-    return PIPER["voice"]
+        PIPER["voices"][g] = PiperVoice.load(str(model))
+    return PIPER["voices"][g]
 
 
 def piper_synth(text, wav_path):
@@ -537,6 +602,7 @@ def pick_background(scene, idx, w, h, pool, allow_new=True, seed=0):
 def main_look(data):
     """The main character's look: the writer's choice, dressed in the brand's colours. The video and the
     thumbnail use this same function, so the thumbnail shows the character the viewer will see."""
+    settle_gender(data)
     looks = data.get("cast") or {}
     seed = sum(map(ord, data.get("topic", "x")))
     look = rig.clean_look(looks.get("main"), seed)
@@ -594,7 +660,22 @@ def recheck(S, scenes, checked, context, sheet):
     return len(notes)
 
 
-SHORT_WORDS = 160  # Short narration target; expand() acts below 90 % (dry runs: 152 words = 46 s)
+def final_desks(S, scenes, pick, web_notes, context):
+    """The last two checks before the voice, after every writer is done:
+    1) numbers desk - every number and year said aloud must be in the research (code-checked);
+    2) copy desk - grammar / wrong-word check of the English (LanguageTool), names and numbers protected."""
+    pick = pick or {}
+    source = "\n".join([agents.fact_sheet(pick), str(pick.get("source_text", "")), " ".join(pick.get("facts") or []),
+                        " ".join(str(n) for n in (web_notes or []))])
+    fixed, removed, open_ = agents.audit_numbers(ask_light, scenes, source, context)
+    S.log("quality", "Sayı masası", "fixed" if fixed or removed else ("warn" if open_ else "ok"),
+          f"{fixed} sentences fixed, {removed} removed, {open_} unverified")
+    n = agents.language_check(scenes, protect=source)
+    S.log("quality", "İngilizce editörü", "fixed" if n else "ok", f"{n} grammar fixes")
+    return fixed + removed + n
+
+
+SHORT_WORDS = 195  # Short narration target, ~60 s (dry runs: 152 words = 46 s); the top story Shorts run 0:56-1:06
 
 
 def write_short(used, S):
@@ -635,13 +716,14 @@ def write_short(used, S):
         data["title"] = better_title
     # length: the top story Shorts run about a minute; a 38 s draft gets more true detail, a long one is cut
     agents.expand(ask, data["scenes"], SHORT_WORDS, agents.fact_sheet(data.get("pick")))
-    agents.shorten(ask, data["scenes"], 180)  # at most ~57 seconds
+    agents.shorten(ask, data["scenes"], 218)  # at most ~66 seconds
     hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short",
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
     recheck(S, data["scenes"], checked, context, agents.fact_sheet(data.get("pick")))
     agents.drop_invented_quotes(data["scenes"], agents.fact_sheet(data.get("pick")) + " " +
                                 str((data.get("pick") or {}).get("source_text", "")))
+    final_desks(S, data["scenes"], data.get("pick"), web_notes, context)
     n = agents.headlines(ask_light, data["scenes"], agents.fact_sheet(data.get("pick")), n=1, gap=3,
                          skip=(0, len(data["scenes"]) - 1))
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
@@ -687,6 +769,9 @@ def write_short(used, S):
         data["alt_titles"] = [t for t in titles if t != data["title"]]
     data["tags"] = agents.smart_tags(data.get("brand"), data.get("topic"), data.get("angle"),
                                      [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])])
+    q = re.sub(r"\s+", " ", norm_text(data.get("comment_question") or "")).strip()
+    if 10 <= len(q) <= 110 and q.endswith("?") and agents._nums_ok(q, agents._numbers(known)):
+        data["description"] = f"{q} 👇\n\n{data.get('description', '')}".strip()  # the comment prompt
     data["localizations"] = agents.translate_meta(ask_light, data["title"][:95], data.get("description", ""))
     S.log("publishing", "Çevirmen", "ok" if data["localizations"] else "warn",
           f"{len(data['localizations'])} languages")
@@ -708,7 +793,7 @@ def main():
             raise
         S.log("content", "Yedek senaryo deposu", "warn", f"{e} - used a banked script: {data['title'][:60]}",
               topic=data.get("topic") or data["title"], producer_overall=(data.get("producer") or {}).get("overall"))
-    voice = NARRATOR
+    voice = narrator_for(data)
     print("Voice:", voice, "| Cast:", data.get("cast"))
 
     W_, H_ = 1080, 1920

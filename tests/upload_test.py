@@ -242,8 +242,10 @@ if __name__ == "__main__":
           "titles cleaned (no < >, single spaces)")
     import datetime as _dt
     u = _dt.timezone.utc
-    check(upload.publish_time(_dt.datetime(2026, 12, 17, 2, 10, tzinfo=u)) == "2026-12-17T17:00:00Z",
-          "early run: public at 17:00 UTC the same day")
+    check(upload.publish_time(_dt.datetime(2026, 12, 17, 2, 10, tzinfo=u), "long") == "2026-12-17T19:00:00Z",
+          "early run: a long video goes public at 19:00 UTC (2 pm New York, 7 pm London) the same day")
+    check(upload.publish_time(_dt.datetime(2026, 12, 18, 2, 10, tzinfo=u), "short") == "2026-12-18T18:00:00Z",
+          "a Short goes public at 18:00 UTC (1 pm New York, 6 pm London)")
     check(upload.publish_time(_dt.datetime(2026, 12, 17, 20, 7, 30, tzinfo=u)) == "2026-12-17T20:37:00Z",
           "late GitHub run: public 30 min later the same day, never on top of tomorrow's video")
 

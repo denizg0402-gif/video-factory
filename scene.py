@@ -678,7 +678,7 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     except (TypeError, ValueError):
         n_extra = 0
     for k in range(n_extra if members else 0):
-        look = rig.clean_look({}, seed * 7 + k)
+        look = rig.clean_look({}, seed * 7 + k, gender="random")  # mixed crowd: men and women
         extras.append(rig.Puppet(look, int(h * (0.5 if not vertical else 0.34)), seed * 7 + k,
                                  facing=rnd.choice([-1, 1])))
     horizon = bg.info.get("horizon")

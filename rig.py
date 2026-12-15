@@ -128,15 +128,31 @@ def brand_colors(brand):
     return next((v for k, v in BRAND_COLORS.items() if k in b), None)
 
 
-def clean_look(look, seed=None):
-    """Validates a character look from the script writer (any missing field gets a sensible default)."""
+FEMALE_HAIRS = ["long", "bob", "ponytail", "bun"]
+LIPS = [(196, 60, 80, 255), (170, 70, 70, 255), (214, 96, 110, 255)]
+BLOUSES = ["#faf4ec", "#f6d6d0", "#d8e6f5", "#f3e3b0"]
+
+
+def clean_look(look, seed=None, gender=None):
+    """Validates a character look from the script writer (any missing field gets a sensible default).
+    gender: 'male' / 'female' wins over the look; 'random' picks one (about 40 % women, for crowds);
+    otherwise the look's own 'gender' field, default male."""
     rnd = random.Random(seed)
     look = look if isinstance(look, dict) else {}
+    g = gender or look.get("gender")
+    if g == "random":
+        g = "female" if rnd.random() < 0.4 else "male"
+    female = str(g).lower() in ("female", "woman", "f")
+    hairs = FEMALE_HAIRS if female else HAIRS
+    hat_ok = look.get("hat") in HATS and not (female and look.get("hat") in ("top", "hardhat"))
     out = {
-        "hat": look.get("hat") if look.get("hat") in HATS else rnd.choice([h for h in HATS if h != "hardhat"]),
-        "hair": look.get("hair") if look.get("hair") in HAIRS else rnd.choice(HAIRS),
-        "mustache": bool(look.get("mustache")) if "mustache" in look else rnd.random() < 0.4,
-        "beard": bool(look.get("beard")) if "beard" in look else rnd.random() < 0.15,
+        "gender": "female" if female else "male",
+        "hat": look.get("hat") if hat_ok else ("none" if female and rnd.random() < 0.75
+                                                else rnd.choice([h for h in HATS if h not in ("hardhat", "top")]
+                                                                if female else [h for h in HATS if h != "hardhat"])),
+        "hair": look.get("hair") if look.get("hair") in hairs else rnd.choice(hairs),
+        "mustache": False if female else (bool(look.get("mustache")) if "mustache" in look else rnd.random() < 0.4),
+        "beard": False if female else (bool(look.get("beard")) if "beard" in look else rnd.random() < 0.15),
         "glasses": bool(look.get("glasses")) if "glasses" in look else rnd.random() < 0.3,
         "suit": _hex(look.get("suit_color"), _hex(rnd.choice(SUITS), None)),
         "tie": _hex(look.get("tie_color"), _hex(rnd.choice(["#d64045", "#e9b44c", "#ffffff", "#50a2a7"]), None)),
@@ -144,6 +160,12 @@ def clean_look(look, seed=None):
         "skin": SKINS[rnd.choices(range(len(SKINS)), weights=[4, 4, 3, 2, 2])[0]],
         "hair_color": HAIR_COLORS[rnd.choices(range(len(HAIR_COLORS)), weights=[4, 3, 2, 1, 1])[0]],
     }
+    if female:
+        out["skirt"] = bool(look.get("skirt")) if "skirt" in look else rnd.random() < 0.5
+        out["lips"] = rnd.choice(LIPS)
+        out["blouse"] = _hex(rnd.choice(BLOUSES), None)
+        if out["hat"] != "none" and out["hair"] in ("long", "bob"):
+            out["hair"] = "bun"  # long hair under a hat would be hidden
     if out["hat"] == "hardhat":
         out["hat_color"] = (242, 196, 48, 255)
     return out
@@ -269,7 +291,7 @@ class _Group:
 
     def draw(self, pen, ink=OUT):
         d, s = pen.d, pen.s
-        for grow, colour in ((ink, INK), (0.0, None)):
+        for grow, colour in (((ink, INK), (0.0, None)) if ink > 0 else ((0.0, None),)):
             for kind, g, fill in self.items:
                 col = colour or fill
                 if kind == "e":
@@ -290,10 +312,8 @@ class _Group:
                         d.line(pts + pts[:2], fill=col, width=max(1, int(2 * grow * s)), joint="curve")
 
 
-def _arm(pen, sx, sy, side, upper, fore, sleeve, skin, length=0.2):
-    """side = -1 (left of screen) or +1 (right). The arm is one outlined piece (upper arm, elbow, forearm,
-    shirt cuff); a patch of jacket colour then covers the outline where it enters the shoulder, so the
-    sleeve grows out of the jacket instead of being stuck on top of it."""
+def _arm_geom(sx, sy, side, upper, fore, length=0.2):
+    """Joint positions of one arm. side = -1 (left of screen) or +1 (right)."""
     a1 = math.radians(upper)
     ex, ey = sx + side * math.sin(a1) * length, sy + math.cos(a1) * length
     a2 = math.radians(fore)
@@ -301,19 +321,20 @@ def _arm(pen, sx, sy, side, upper, fore, sleeve, skin, length=0.2):
     fl = length * 0.95
     wx, wy = ex + ux * fl, ey + uy * fl
     cx_, cy_ = ex + ux * (fl - 0.028), ey + uy * (fl - 0.028)
-    rs, re, rw = 0.038, 0.034, 0.031
-    _Group().cap(sx, sy, rs, ex, ey, re, sleeve).cap(ex, ey, re, cx_, cy_, rw, sleeve) \
-        .cap(cx_, cy_, rw, wx, wy, rw * 0.92, WHITE).draw(pen)
     hx, hy = wx + ux * 0.03, wy + uy * 0.03
-    tx = hx + math.cos(a2) * side * 0.034
-    ty = hy - math.sin(a2) * 0.034 * 0.6
-    return hx, hy, tx, ty
+    tx, ty = hx + math.cos(a2) * side * 0.034, hy - math.sin(a2) * 0.034 * 0.6
+    return {"s": (sx, sy), "e": (ex, ey), "c": (cx_, cy_), "w": (wx, wy), "hand": (hx, hy, tx, ty), "up": upper,
+            "side": side}
+
+
+RS, RE, RW = 0.046, 0.036, 0.032  # arm radii at shoulder (a deltoid bulge), elbow, wrist
 
 
 def _hand(pen, hand, skin):
     """Mitten hand with a thumb, outlined on its own so it reads against the cuff (or the face)."""
     hx, hy, tx, ty = hand
     _Group().ell(hx, hy, 0.043, 0.045, skin).ell(tx, ty, 0.019, 0.019, skin).draw(pen)
+    pen.ell(hx - 0.012, hy - 0.016, 0.014, 0.01, _tint(skin, 1.12), w=0)  # soft highlight
 
 
 def _hat(pen, look, hx, top):
@@ -366,9 +387,20 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
             pen.ell(hx + sx * ex + dx, ey + 0.02 * r, 0.07 * r, 0.05 * r, INK, w=0)
             pen.line([(hx + sx * ex - 0.11 * r, ey - 0.02 * r), (hx + sx * ex + 0.11 * r, ey - 0.02 * r)], w=0.01)
     else:
-        for sx in (-1, 1):
-            pen.ell(hx + sx * ex + dx, ey, 0.075 * r, 0.085 * r, INK, w=0)
-            pen.ell(hx + sx * ex + dx + 0.025 * r, ey - 0.03 * r, 0.022 * r, 0.022 * r, WHITE, w=0)  # sparkle
+        for sx in (-1, 1):  # white of the eye, a big pupil, a sparkle: the face reads alive, not dotted
+            pen.ell(hx + sx * ex, ey, 0.125 * r, 0.15 * r, WHITE, w=0.008)
+            pen.ell(hx + sx * ex + dx * 0.8, ey + 0.015 * r, 0.075 * r, 0.088 * r, INK, w=0)
+            pen.ell(hx + sx * ex + dx * 0.8 + 0.026 * r, ey - 0.02 * r, 0.026 * r, 0.026 * r, WHITE, w=0)
+            if emotion in ("worried", "sad"):  # heavy upper lids
+                pen.d.chord(tuple(v * pen.s for v in (hx + sx * ex - 0.13 * r, ey - 0.16 * r, hx + sx * ex + 0.13 * r,
+                                                      ey + 0.1 * r)), 180, 360, fill=_skin(look.get("skin", WHITE),
+                                                                                         0.9))
+    if look.get("gender") == "female" and not blink and emotion not in ("happy", "excited"):
+        for sx in (-1, 1):  # lashes on the outer corner
+            x0, y0 = hx + sx * (ex + 0.1 * r), ey - 0.1 * r
+            for k in range(2):
+                pen.line([(x0 - sx * k * 0.035 * r, y0 - k * 0.02 * r),
+                          (x0 + sx * (0.06 - k * 0.02) * r, y0 - (0.07 + k * 0.03) * r)], w=0.008)
     # eyebrows
     by = ey - 0.24 * r
     brows = {
@@ -414,7 +446,8 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
     elif emotion == "angry":
         pen.line([(hx - 0.17 * r, my + 0.03 * r), (hx + 0.17 * r, my + 0.03 * r)], w=0.016)
     else:
-        pen.arc(hx, my - 0.06 * r, 0.14 * r, 0.08 * r, 20, 160, w=0.013)
+        pen.arc(hx, my - 0.06 * r, 0.14 * r, 0.08 * r, 20, 160, w=0.013,
+                fill=look.get("lips", INK) if look.get("gender") == "female" else INK)
     # cartoon emotion symbols make the feeling readable at a glance
     if emotion in ("worried", "shocked"):
         sx0, sy0 = hx + r * 1.02, hy - r * 0.15
@@ -472,15 +505,85 @@ def _hair(pen, look, hx, hy, r, facing):
     g.draw(pen, ink=OUT * 0.85)
 
 
+def _tint(c, k, cool=False):
+    """Lighter (k > 1) or darker colour; darker shades drift a little towards blue-violet like painted
+    cel shading (plain black-mixed shadows look muddy)."""
+    r_, g_, b_ = c[:3]
+    if k >= 1:
+        return tuple(min(255, int(v + (255 - v) * (k - 1))) for v in (r_, g_, b_)) + (255,)
+    sh = (int(r_ * k * 0.92), int(g_ * k * 0.95), int(min(255, b_ * k * 1.08 + 10)))
+    return tuple(max(0, v) for v in sh) + (255,)
+
+
+def _skin(c, k):
+    """Skin shading stays warm (reddish-brown), never violet."""
+    r_, g_, b_ = c[:3]
+    if k >= 1:
+        return _tint(c, k)
+    return (int(r_ * k), int(g_ * k * 0.93), int(b_ * k * 0.88), 255)
+
+
+def _hair_back(pen, look, hx, hy, r):
+    """Long hair, bob and ponytail have a part BEHIND the head (drawn before it)."""
+    style, col = look["hair"], look.get("hair_color", HAIR_COLORS[0])
+    g = _Group()
+    if style == "long":
+        g.poly(_chaikin([(hx - r * 1.08, hy - r * 0.2), (hx - r * 1.15, hy + r * 1.25), (hx - r * 0.5, hy + r * 1.45),
+                         (hx + r * 0.5, hy + r * 1.45), (hx + r * 1.15, hy + r * 1.25), (hx + r * 1.08, hy - r * 0.2),
+                         (hx, hy - r * 1.1)], 3), col)
+    elif style == "bob":
+        g.poly(_chaikin([(hx - r * 1.12, hy - r * 0.3), (hx - r * 1.1, hy + r * 0.75), (hx - r * 0.7, hy + r * 0.9),
+                         (hx + r * 0.7, hy + r * 0.9), (hx + r * 1.1, hy + r * 0.75), (hx + r * 1.12, hy - r * 0.3),
+                         (hx, hy - r * 1.12)], 3), col)
+    elif style == "ponytail":
+        g.ell(hx - r * 0.95, hy - r * 0.1, r * 0.28, r * 0.5, col)
+    if g.items:
+        g.draw(pen)
+
+
+def _hair(pen, look, hx, hy, r, facing):
+    """Hair drawn as an outlined cap over the skull (the forehead line stays visible)."""
+    style, col = look["hair"], look.get("hair_color", HAIR_COLORS[0])
+    if style == "none":
+        return
+    g = _Group()
+    if style == "spiky":
+        a0, a1 = math.pi + 0.36, 2 * math.pi - 0.36   # hairline above the eyebrows
+        pts = []
+        for k in range(8):
+            a = a0 + (a1 - a0) * k / 7
+            pts.append((hx + math.cos(a) * r * 1.0, hy + math.sin(a) * r * 1.0))
+            if k < 7:
+                a2 = a + (a1 - a0) / 14
+                pts.append((hx + math.cos(a2) * r * 1.24, hy + math.sin(a2) * r * 1.24))
+        g.poly(pts + [(hx + r * 0.55, hy - r * 0.42), (hx - r * 0.55, hy - r * 0.42)], col)
+    elif style == "bun":
+        g.ell(hx, hy - r * 1.02, r * 0.3, r * 0.26, col)
+    if style in ("side", "short", "bun", "long", "bob", "ponytail"):
+        # skull cap: upper part of a slightly bigger circle, fringe swept to one side
+        pts = [(hx + math.cos(math.radians(a)) * r * 1.04, hy - 0.02 * r + math.sin(math.radians(a)) * r * 1.04)
+               for a in range(190, 351, 8)]
+        f = facing or 1
+        low = 0.05 if style in ("long", "bob") else 0.22  # long hair frames the face lower
+        fringe = [(hx + f * r * 0.99, hy - r * low), (hx + f * r * 0.4, hy - r * 0.5),
+                  (hx - f * r * 0.15, hy - r * (0.4 if style == "side" else 0.56)), (hx - f * r * 0.99, hy - r * low)]
+        g.poly((pts if f > 0 else pts[::-1]) + fringe if f > 0 else pts + fringe[::-1], col)
+    g.draw(pen, ink=OUT * 0.85)
+    # glossy highlight streak: the hair looks lit, not painted flat
+    pen.arc(hx - r * 0.25, hy - r * 0.62, r * 0.32, r * 0.2, 200, 290, w=0.012, fill=_tint(col, 1.35))
+
+
 def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, phase=0.0, size=600,
                    facing=1, arms=None, look_dx=None, sway=0.0, walk=None):
     """Returns an RGBA sprite (feet at the bottom centre). size = total canvas height in px.
     arms = (left_upper, left_fore, right_upper, right_fore) in degrees overrides the pose;
     look_dx = -1..1 eye direction; sway = -1..1 sideways lean of the upper body;
     walk = 0..1 walk-cycle phase (legs swing, body bounces) or None when standing.
-    Style: a cartoon person (not a stick figure) - one thick dark outline around the whole body, a jacket
-    with rounded shoulders, sleeves that grow out of the jacket, elbows, cuffs, mitten hands, ears, a nose
-    and soft cel shading on the side away from the light."""
+    Style: a cartoon person with ONE thick dark outline around the body. The jacket and both upper arms are
+    outlined as one silhouette (the line runs around their union), so a swinging arm grows out of the
+    shoulder at any angle - no seam, no notch, no 'dislocated' look. Forearms get their own outline where
+    they cross the body; a crease line shows a lowered upper arm. Cel shading is hue-shifted, eyes have
+    whites and a sparkle, hair has a gloss streak."""
     ss = 2  # draw at 2x, then average 2x2 pixels -> smooth (anti-aliased) outlines
     s = size / CH * ss
     img = Image.new("RGBA", (int(CW * s) // ss * ss, int(CH * s) // ss * ss), (0, 0, 0, 0))
@@ -490,92 +593,132 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
     hx, hy, r = CX + lean * 1.6, 0.44 + bob, 0.235  # big head = more expressive
     suit, tie = look["suit"], look["tie"]
     skin = look.get("skin", SKINS[0])
+    female = look.get("gender") == "female"
+    skirt = female and look.get("skirt", False)
     pants = look.get("pants", (46, 46, 60, 255))
+    lit = facing if facing else 1  # the light comes from the side the character faces
     # soft floor shadow grounds the character in the scene
     pen.ell(CX, 1.285, 0.25, 0.032, (0, 0, 0, 70), w=0)
     # legs + shoes
     legs, feet = _Group(), []
+    leg_col = _skin(skin, 0.93) if skirt else pants
+    leg_r = (0.036, 0.03) if skirt else (0.05, 0.043)
     if walk is None:
         for sx in (-1, 1):
-            legs.cap(CX + sx * 0.068, 1.0, 0.05, CX + sx * 0.078, 1.228, 0.043, pants)
+            legs.cap(CX + sx * 0.068, 1.0, leg_r[0], CX + sx * 0.074, 1.228, leg_r[1], leg_col)
             feet.append((CX + sx * 0.088 + 0.012 * facing, 1.262))
     else:
         for k, sx in enumerate((-1, 1)):
             a = math.radians(28 * math.sin(2 * math.pi * walk + k * math.pi))  # legs swing in opposite phase
             hipx, hipy, ln = CX + sx * 0.055, 1.0, 0.24
             fx_, fy_ = hipx + math.sin(a) * ln * facing, hipy + math.cos(a) * ln
-            legs.cap(hipx, hipy, 0.05, fx_, fy_, 0.043, pants)
+            legs.cap(hipx, hipy, leg_r[0], fx_, fy_, leg_r[1], leg_col)
             feet.append((fx_ + 0.022 * facing, fy_ + 0.03))
     legs.draw(pen)
     shoes = _Group()
+    shoe_col = _tint(suit, 0.55) if female else (38, 30, 30, 255)
     for fx_, fy_ in feet:
-        shoes.ell(fx_, fy_, 0.078, 0.036, (38, 30, 30, 255))
+        shoes.ell(fx_, fy_, 0.07 if female else 0.078, 0.032 if female else 0.036, shoe_col)
     shoes.draw(pen)
     for fx_, fy_ in feet:  # a glint on each shoe
-        pen.ell(fx_ - 0.025, fy_ - 0.014, 0.022, 0.008, (110, 100, 100, 255), w=0)
+        pen.ell(fx_ - 0.025, fy_ - 0.014, 0.022, 0.008, _tint(shoe_col, 1.5), w=0)
     (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
     wig = 6 * math.sin(phase * 2 * math.pi)
-    # neck (behind the collar)
-    _Group().cap(hx * 0.5 + CX * 0.5, hy + r * 0.7, 0.048, CX + lean, 0.7 + bob, 0.05, skin).draw(pen)
-    # jacket: one rounded shape, slightly narrower at the waist
+    # neck (behind the collar) and long hair behind the head
+    _Group().cap(hx * 0.5 + CX * 0.5, hy + r * 0.7, 0.046 if female else 0.048, CX + lean, 0.7 + bob, 0.05,
+                 skin).draw(pen)
+    _hair_back(pen, look, hx, hy, r)
+    pen.ell(CX + lean * 0.8, 0.672 + bob, 0.05, 0.02, _skin(skin, 0.75), w=0)  # chin shadow on the neck
+    # ---- jacket + both upper arms: ONE outlined silhouette
     t = 0.665 + bob
+    waist = 0.165 if female else 0.182
     torso = _chaikin([(CX - 0.105 + lean, t), (CX + 0.105 + lean, t), (CX + 0.178 + lean * 0.7, t + 0.03),
-                      (CX + 0.182, 0.82), (CX + 0.168, 1.045), (CX - 0.168, 1.045), (CX - 0.182, 0.82),
+                      (CX + waist, 0.82), (CX + 0.168, 1.045), (CX - 0.168, 1.045), (CX - waist, 0.82),
                       (CX - 0.178 + lean * 0.7, t + 0.03)], 3)
-    _Group().poly(torso, suit).draw(pen)
-    lit = facing if facing else 1  # the light comes from the side the character faces
-    shade = _clip(torso, lit * -1.0, lit * 0.12, lit * (CX + lean) - 0.095 - lit * 0.12 * 0.7)  # far side in shadow
-    shade = _clip(shade, 0.0, 1.0, -(0.8 + bob)) if len(shade) >= 3 else shade  # below the shoulder joints
-    if len(shade) >= 3:
-        pen.poly(shade, _shade(suit, 0.8), w=0)
-    # shirt V, collar, tie, button
-    pen.poly([(CX - 0.066 + lean, t + 0.004), (CX + 0.066 + lean, t + 0.004), (CX + lean * 0.4, 0.835)], WHITE,
-             w=0.008)
-    pen.poly([(CX - 0.026 + lean, t + 0.03), (CX + 0.026 + lean, t + 0.03), (CX + 0.034 + lean * 0.3, 0.9),
-              (CX + lean * 0.3, 0.945), (CX - 0.034 + lean * 0.3, 0.9)], tie, w=0.008)
-    pen.poly([(CX - 0.03 + lean, t + 0.004), (CX + 0.03 + lean, t + 0.004), (CX + 0.02 + lean, t + 0.04),
-              (CX - 0.02 + lean, t + 0.04)], _shade(tie, 0.82), w=0.007)  # tie knot
-    pen.ell(CX, 0.985, 0.011, 0.011, _shade(suit, 0.55), w=0)
-    pen.line([(CX - 0.15, 0.81), (CX - 0.085, 0.81)], fill=_shade(suit, 0.6), w=0.007)  # breast pocket
-    shoulder_y = 0.73 + bob
+    shoulder_y = 0.722 + bob
     left = (lu + (wig if pose in ("wave", "shrug", "arms_up") else 0), lf + wig * 0.5)
     right = (ru + (wig if pose in ("wave", "point", "arms_up", "shrug") else 0), rf + wig)
     if arms is not None:
         left, right = (arms[0], arms[1]), (arms[2], arms[3])
     side_r = facing
-    # shoulder joints: the jacket under each shoulder is saved before the arms are drawn and laid back on top
-    # afterwards through a round mask, so the sleeve grows out of the jacket - no seam, no gap, any angle
-    shoulders = [(CX - 0.118 * side_r + lean, shoulder_y), (CX + 0.118 * side_r + lean, shoulder_y)]
-    rad = (0.038 + OUT) * s
-    patches = []
-    for px_, py_ in shoulders:
-        box = tuple(int(v) for v in (px_ * s - rad - 2, py_ * s - rad - 2, px_ * s + rad + 3, py_ * s + rad + 3))
-        m = Image.new("L", (box[2] - box[0], box[3] - box[1]), 0)
-        ImageDraw.Draw(m).ellipse((px_ * s - rad - box[0], py_ * s - rad - box[1], px_ * s + rad - box[0],
-                                   py_ * s + rad - box[1]), fill=255)
-        patches.append((box, img.crop(box), m))
-    hands = [_arm(pen, shoulders[0][0], shoulder_y, -side_r, left[0], left[1], suit, skin),
-             _arm(pen, shoulders[1][0], shoulder_y, side_r, right[0], right[1], suit, skin)]
-    for box, crop, m in patches:
-        img.paste(crop, box[:2], m)
+    armg = [_arm_geom(CX - 0.135 * side_r + lean, shoulder_y, -side_r, left[0], left[1]),
+            _arm_geom(CX + 0.135 * side_r + lean, shoulder_y, side_r, right[0], right[1])]
+    skirt_pts = None
+    if skirt:  # a pencil skirt over the legs, outlined with the jacket hem
+        skirt_pts = _chaikin([(CX - 0.15, 0.98), (CX + 0.15, 0.98), (CX + 0.13, 1.13), (CX - 0.13, 1.13)], 2)
+        _Group().poly(skirt_pts, _tint(suit, 0.8)).draw(pen)
+    body = _Group().poly(torso, suit)
+    for a in armg:
+        body.cap(*a["s"], RS, *a["e"], RE, suit)
+        body.cap(*a["e"], RE, *a["c"], RW, suit).cap(*a["c"], RW, *a["w"], RW * 0.92, WHITE)
+    # pass 1: the dark outline of the whole union (torso, sleeves, cuffs)
+    ink = _Group()
+    ink.items = [(k, g, INK) for k, g, _ in body.items]
+    ink.draw(pen)  # fills everything with ink, grown by the outline width
+    # pass 2: jacket fill + painted shading
+    pen.poly(torso, suit, w=0)
+    shade = _clip(torso, lit * -1.0, lit * 0.12, lit * (CX + lean) - 0.095 - lit * 0.12 * 0.7)
+    shade = _clip(shade, 0.0, 1.0, -(0.8 + bob)) if len(shade) >= 3 else shade
+    if len(shade) >= 3:
+        pen.poly(shade, _tint(suit, 0.78), w=0)
+    rim = _clip(torso, lit * 1.0, 0.0, -lit * (CX + lean) - 0.15)  # thin lit rim on the near side
+    if len(rim) >= 3:
+        pen.poly(rim, _tint(suit, 1.14), w=0)
+    if female:  # blouse V, a necklace; no tie
+        pen.poly([(CX - 0.07 + lean, t + 0.004), (CX + 0.07 + lean, t + 0.004), (CX + lean * 0.4, 0.86)],
+                 _hex(look.get("blouse"), (250, 244, 236, 255)), w=0.008)
+        pen.arc(CX + lean, t + 0.005, 0.05, 0.07, 30, 150, w=0.006, fill=(236, 200, 90, 255))
+        pen.ell(CX + lean, t + 0.075, 0.011, 0.011, (236, 200, 90, 255), w=0.004)
+    else:  # shirt V, tie, knot
+        pen.poly([(CX - 0.066 + lean, t + 0.004), (CX + 0.066 + lean, t + 0.004), (CX + lean * 0.4, 0.835)], WHITE,
+                 w=0.008)
+        pen.poly([(CX - 0.026 + lean, t + 0.03), (CX + 0.026 + lean, t + 0.03), (CX + 0.034 + lean * 0.3, 0.9),
+                  (CX + lean * 0.3, 0.945), (CX - 0.034 + lean * 0.3, 0.9)], tie, w=0.008)
+        pen.poly([(CX - 0.03 + lean, t + 0.004), (CX + 0.03 + lean, t + 0.004), (CX + 0.02 + lean, t + 0.04),
+                  (CX - 0.02 + lean, t + 0.04)], _tint(tie, 0.8), w=0.007)  # tie knot
+        pen.line([(CX - 0.15, 0.81), (CX - 0.085, 0.81)], fill=_tint(suit, 0.6), w=0.007)  # breast pocket
+    pen.ell(CX, 0.985, 0.011, 0.011, _tint(suit, 0.55), w=0)
+    # pass 3: forearm outlines where they cross the jacket (the arm reads as IN FRONT of the body)
+    fore_ink = _Group()
+    for a in armg:
+        fore_ink.cap(*a["e"], RE, *a["c"], RW, INK).cap(*a["c"], RW, *a["w"], RW * 0.92, INK)
+    fore_ink.items = [(k, g, INK) for k, g, _ in fore_ink.items]
+    fore_ink.draw(pen)
+    # pass 4: sleeve and cuff fills (no line at the shoulder: it is one piece with the jacket)
+    for a in armg:
+        _Group().cap(*a["s"], RS, *a["e"], RE, suit).cap(*a["e"], RE, *a["c"], RW, suit) \
+            .cap(*a["c"], RW, *a["w"], RW * 0.92, WHITE).draw(pen, ink=0.0)
+        sx_, sy_ = a["s"]
+        ex_, ey_ = a["e"]
+        if a["up"] < 55:  # crease along the inner side of a lowered upper arm
+            nx_, ny_ = -(ey_ - sy_), (ex_ - sx_)
+            ln = math.hypot(nx_, ny_) or 1
+            k = a["side"] * RE * 0.95 / ln
+            p0 = (sx_ + (ex_ - sx_) * 0.4 + nx_ * k, sy_ + (ey_ - sy_) * 0.4 + ny_ * k)
+            pen.line([p0, (ex_ + nx_ * k, ey_ + ny_ * k)], fill=INK, w=OUT * 0.75)
     # hands near the head (hands on head, thinking, scratching) go in FRONT of it, the others now
+    hands = [a["hand"] for a in armg]
     late = [hd for hd in hands if math.hypot(hd[0] - hx, hd[1] - hy) < r * 1.3]
     for hd in hands:
         if hd not in late:
             _hand(pen, hd, skin)
-    # head with ears (one outlined piece), soft shading on the far side, a small nose
+    # head with ears (one outlined piece), hue-shifted shading on the far side, a small nose
     _Group().ell(hx - r * 0.96, hy + r * 0.08, r * 0.17, r * 0.22, skin) \
         .ell(hx + r * 0.96, hy + r * 0.08, r * 0.17, r * 0.22, skin).ell(hx, hy, r, r * 0.98, skin).draw(pen)
-    pen.ell(hx, hy, r * 0.995, r * 0.975, _shade(skin, 0.9), w=0)
+    pen.ell(hx, hy, r * 0.995, r * 0.975, _skin(skin, 0.86), w=0)
     pen.ell(hx - lit * r * 0.07, hy - r * 0.06, r * 0.925, r * 0.91, skin, w=0)
+    pen.ell(hx - lit * r * 0.42, hy - r * 0.5, r * 0.16, r * 0.09, _tint(skin, 1.25), w=0)  # forehead shine
     for sx in (-1, 1):  # inner ear
         pen.arc(hx + sx * r * 0.98, hy + r * 0.08, r * 0.08, r * 0.12, 90 - 70 * sx, 270 - 70 * sx, w=0.006,
-                fill=_shade(skin, 0.7))
+                fill=_skin(skin, 0.7))
+    if female:  # small earrings
+        for sx in (-1, 1):
+            pen.ell(hx + sx * r * 0.99, hy + r * 0.3, 0.014, 0.014, (236, 200, 90, 255), w=0.004)
     if look["hat"] == "none":
         _hair(pen, look, hx, hy, r, facing)
     _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=(0.6 * facing if look_dx is None else look_dx))
     nx = hx + (look_dx if look_dx is not None else 0.6 * facing) * r * 0.06
-    pen.arc(nx, hy + r * 0.12, r * 0.075, r * 0.065, 20, 160, w=0.008, fill=_shade(skin, 0.62))
+    pen.arc(nx, hy + r * 0.12, r * 0.075, r * 0.065, 20, 160, w=0.008, fill=_skin(skin, 0.62))
     if look["hat"] != "none":
         _hat(pen, look, hx, hy - r - 0.02)
     for hd in late:

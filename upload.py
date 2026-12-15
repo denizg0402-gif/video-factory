@@ -1,5 +1,5 @@
 """Automatic YouTube upload: title, description, tags, thumbnail, AI-content label, playlist and a scheduled
-publish time (17:00 UTC = 20:00 Turkey, noon in New York).
+publish time (long videos 19:00 UTC = 2 pm New York / 22:00 Turkey, Shorts 18:00 UTC = 1 pm New York / 21:00 Turkey).
 
 It runs by itself as soon as the channel is connected (workflow "YouTube connect"). Nothing to switch on.
 Set the secret YT_AUTO_UPLOAD to 'off' only if you want to stop it.
@@ -25,8 +25,14 @@ import time
 import requests
 
 API = "https://www.googleapis.com/youtube/v3"
-# 17:00 UTC = noon in New York, 9:00 in California (20:00 Turkey): the English-speaking audience is awake
-PUBLISH_HOUR_UTC = int(os.environ.get("YT_PUBLISH_HOUR_UTC", "17"))
+# Publish hours (UTC), from the 2026 timing studies (Buffer 1.8M videos, SocialPilot 301k, eClincher):
+# long-form does best uploaded at 2-4 pm US Eastern, so YouTube can test it before the 6-9 pm evening peak
+# -> 19:00 UTC = 2 pm New York, 7 pm London, 8 pm Berlin (10 pm Istanbul);
+# Shorts do best at midday US / early evening Europe, on their own schedule
+# -> 18:00 UTC = 1 pm New York, 6 pm London, 7 pm Berlin (9 pm Istanbul).
+PUBLISH_HOURS_UTC = {"long": int(os.environ.get("YT_PUBLISH_HOUR_LONG_UTC", "19")),
+                     "short": int(os.environ.get("YT_PUBLISH_HOUR_SHORT_UTC", "18"))}
+PUBLISH_HOUR_UTC = int(os.environ.get("YT_PUBLISH_HOUR_UTC", "0")) or None  # old single override, if set
 STATE = "yt_state.json"
 TOKEN_FILE = "yt_token.enc"
 RETRY_LOCKED_DAYS = 7
@@ -95,12 +101,13 @@ def today():
     return datetime.datetime.now(datetime.timezone.utc).date()
 
 
-def publish_time(now=None):
-    """Today at 17:00 UTC (noon in New York). GitHub sometimes starts scheduled runs hours late: a video that
-    is ready after that goes public 30 minutes later the same day - never tomorrow at 17:00, where it would
-    land on top of tomorrow's own video."""
+def publish_time(now=None, kind="short"):
+    """Today at the format's publish hour (long 19:00 UTC, Shorts 18:00 UTC). GitHub sometimes starts
+    scheduled runs hours late: a video that is ready after that goes public 30 minutes later the same day -
+    never tomorrow, where it would land on top of tomorrow's own video."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
-    t = now.replace(hour=PUBLISH_HOUR_UTC, minute=0, second=0, microsecond=0)
+    hour = PUBLISH_HOUR_UTC or PUBLISH_HOURS_UTC.get(kind, PUBLISH_HOURS_UTC["short"])
+    t = now.replace(hour=hour, minute=0, second=0, microsecond=0)
     if t - now < datetime.timedelta(minutes=30):
         t = (now + datetime.timedelta(minutes=30)).replace(second=0, microsecond=0)
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -458,7 +465,7 @@ def finish(tok, vid, meta, body, st):
             st[f"playlist_{meta.get('kind')}"] = pid
     except Exception as e:  # noqa: BLE001
         print("playlist skipped:", e)
-    when = publish_time()
+    when = publish_time(kind="long" if meta.get("kind") == "long" else "short")
     for attempt in range(3):
         try:
             schedule_public(tok, vid, body, when)
@@ -480,7 +487,8 @@ def finish(tok, vid, meta, body, st):
     remember_for_rescue(st, vid, meta)
     save_state(st)
     out("youtube", f"https://youtu.be/{vid}")
-    out("ytmsg", f"uploaded, goes public {when[11:16]} UTC (20:00 Turkey)")
+    tr = (int(when[11:13]) + 3) % 24  # Turkey is UTC+3 all year
+    out("ytmsg", f"uploaded, goes public {when[11:16]} UTC ({tr:02d}:{when[14:16]} Turkey)")
 
 
 if __name__ == "__main__":

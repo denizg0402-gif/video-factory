@@ -139,6 +139,40 @@ def last_video():
     return True if days < 2.2 else f"son video {days:.0f} gün önce üretildi"
 
 
+def voices():
+    """Both narrators (Andrew for men's stories, Ava for women's) must still answer: Microsoft has renamed and
+    retired voices before. Three tries each - the free service drops single calls now and then."""
+    import asyncio
+    import time
+    try:
+        import edge_tts
+    except ImportError:
+        return True  # not installed here: the video run installs it
+    bad = []
+    for v in ("en-US-AndrewNeural", "en-US-AvaNeural"):
+        for k in range(3):
+            try:
+                async def go():
+                    n = 0
+                    async for ch in edge_tts.Communicate("Quick voice check.", v).stream():
+                        n += len(ch.get("data") or b"") if ch.get("type") == "audio" else 0
+                    return n
+                if asyncio.run(go()) > 1000:
+                    break
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(5)
+        else:
+            bad.append(v)
+    return True if not bad else "cevap vermeyen ses: " + ", ".join(bad)
+
+
+def languagetool():
+    r = requests.post("https://api.languagetool.org/v2/check", data={"text": "This are a test.", "language": "en-US"},
+                      timeout=T)
+    return True if r.ok and r.json().get("matches") else f"hata {r.status_code}"
+
+
 def main():
     import datetime
     weekly = datetime.datetime.now(datetime.timezone.utc).weekday() == 0 or env("GITHUB_EVENT_NAME") != "schedule"
@@ -162,6 +196,12 @@ def main():
          "dash.cloudflare.com > My Profile > API Tokens > 'Workers AI' şablonuyla yeni token, "
          "CLOUDFLARE_API_TOKEN'ı güncelle.")
     test("Pexels (yedek görseller)", pexels, "pexels.com/api > yeni anahtar, PEXELS_API_KEY'i güncelle.")
+    test("Anlatıcı sesleri (Andrew + Ava)", voices,
+         "Microsoft bir sesi kaldırmış olabilir. Bir şey yapmana gerek yok: video yedek sesle çıkar. Sürerse "
+         "GitHub > Settings > Variables'a NARRATOR_VOICE / NARRATOR_VOICE_FEMALE ekleyip başka bir ses adı yaz "
+         "(ör. en-US-BrianNeural / en-US-EmmaNeural).")
+    test("İngilizce dil denetimi (LanguageTool)", languagetool,
+         "Bir şey yapmana gerek yok: videolar dil denetimi olmadan da çıkar. Birkaç hafta sürerse bana yaz.")
     print("OK:", ", ".join(ok))
     if problems:
         notify_problems()

@@ -24,7 +24,7 @@ import agents
 import learn
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
-                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, main_look, speakable, make_cast, norm_text, pick_background, real_claim, recheck, run,
+                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, final_desks, main_look, narrator_for, speakable, make_cast, norm_text, pick_background, real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720          # the picture is drawn at this size
@@ -76,8 +76,10 @@ def outline_prompt(used, angle, pick=None):
         "right half, dark simple left half. No text, no logos.\n"
         "- cast: the main cartoon character (an archetype like 'the founder' or 'the CEO', NOT a real person's "
         "likeness) and optionally a rival (for rivalry stories). Each look uses ONLY these options: hat one of "
-        "none|fedora|cap|top|hardhat|beanie, hair one of none|spiky|side|bun, mustache true/false, beard true/false, "
-        "glasses true/false, suit_color and hat_color as hex like '#2f5fb3'. Fit the era and industry.\n"
+        "none|fedora|cap|top|hardhat|beanie, gender male|female (the gender of the real person the story is "
+        "about - a woman's story gets a woman), hair one of none|spiky|side|bun|short (men) or "
+        "long|bob|ponytail|bun (women), mustache true/false, beard true/false, glasses true/false, suit_color and "
+        "hat_color as hex like '#2f5fb3'. Fit the era and industry.\n"
         "- thumb_emotion: the main character's emotion on the thumbnail: shocked|excited|worried|smug|angry.\n"
         "pinned_comment = one engaging question for viewers.\n"
         "verify = every number and claim used in titles, description and thumbnail.\n"
@@ -732,6 +734,7 @@ def main():
     recheck(S, flat, checked, context, agents.fact_sheet(o.get("_pick")))
     agents.drop_invented_quotes(flat, agents.fact_sheet(o.get("_pick")) + " " +
                                 str((o.get("_pick") or {}).get("source_text", "")))
+    final_desks(S, flat, o.get("_pick"), web_notes, context)
     n = agents.headlines(ask_light, flat, agents.fact_sheet(o.get("_pick")), n=3, gap=8)
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
     notes = notes + web_notes
@@ -771,8 +774,8 @@ def main():
     o["agent_notes"] = notes
 
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
-    voice = NARRATOR
-    print("Voice:", voice)
+    voice = narrator_for(o)
+    print("Voice:", voice, "| main character:", o["cast"]["main"].get("gender"))
 
     cast = make_cast(o, H)
     VOICE_RATE["value"] = "+10%"

@@ -5,16 +5,16 @@ Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
 
 ## Her gün ne olur
 
-- Günde 5 deneme saati var (04:17, 07:43, 10:37, 13:07, 16:23 Türkiye saati). GitHub zamanlanmış işleri bazen saatlerce geç başlatıyor; ilk çalışan videoyu üretir, diğerleri saniyeler içinde atlar (bir gün uzun video, ertesi gün Shorts). Video 20:00'de (TR) yayına girer; geç kalırsa hazır olduktan 30 dakika sonra.
+- Günde 5 deneme saati var (04:17, 07:43, 10:37, 13:07, 16:23 Türkiye saati). GitHub zamanlanmış işleri bazen saatlerce geç başlatıyor; ilk çalışan videoyu üretir, diğerleri saniyeler içinde atlar (bir gün uzun video, ertesi gün Shorts). Uzun video 22:00'de, Shorts 21:00'de (TR) yayına girer (New York'ta 14:00 / 13:00, Londra'da 19:00 / 18:00 - 2026 zamanlama araştırmalarına göre); geç kalırsa hazır olduktan 30 dakika sonra.
 - Video kalite kontrolünden geçer, sorun varsa baştan üretilir.
-- YouTube denetimi onaylandıysa video kendiliğinden yüklenir ve 20:00'de yayına girer (Amerika'da öğle saati).
+- YouTube denetimi onaylandıysa video kendiliğinden yüklenir ve uzun video 22:00'de, Shorts 21:00'de (TR) yayına girer.
 - Onaylanmadıysa zip dosyası gelir, videoyu elle yüklersin.
 
 ## Bildirimler ne demek
 
 | Bildirim | Anlamı | Ne yapmalısın |
 | --- | --- | --- |
-| "... uploaded to YouTube - goes public 20:00" | Video yüklendi | Hiçbir şey |
+| "... uploaded to YouTube - goes public ..." | Video yüklendi | Hiçbir şey |
 | "... is ready - upload it by hand" | YouTube henüz otomatik yüklemeye izin vermiyor | Bildirime dokun, zip'i indir, videoyu YouTube'a yükle |
 | "... FAILED" | O deneme başarısız oldu | Bekle, günün ilerleyen saatlerinde otomatik tekrar denenir |
 | "Boardroom Tales: bakim gerekiyor" | Bir anahtar bozuldu ya da video çıkmadı | Bildirimdeki Türkçe talimatı uygula |
@@ -158,3 +158,14 @@ grafiklerde yakın plana kesilir.
 - **Test:** tests/look_test.py.
 - **Ses servisi:** Microsoft'un ücretsiz ses servisi, arka arkaya çağrılınca bağlantıyı kesebiliyor (kod 1006). 14 Aralık denemesinde yaklaşık 100 çağrının 29'u en az bir kez kesildi, hepsi yeniden denemeyle düzeldi. Artık çağrılar arasında 0,7 saniye ara var (VOICE_GAP). Yedek sese geçmeden önce de 8 deneme yapılıyor, toplam bekleme yaklaşık 3 dakika.
 - **Başlıkta marka:** Model markayı başlığın önüne yapıştırırsa ("Montgomery Ward The ...") araya otomatik olarak iki nokta konuyor (agents.fix_brand_glue).
+
+## 15 Aralık güncellemesi
+- **Omuz:** Ceket ve iki üst kol artık tek siluet olarak çiziliyor; siyah çizgi bunların birleşiminin etrafından geçiyor. Kol hangi açıda olursa olsun omuzdan büyüyor: çentik yok, "yerinden çıkmış" görüntü yok. Ön kollar gövdenin önünden geçerken kendi çizgisini alıyor; aşağıdaki üst kolda bir kıvrım çizgisi var. Test: tests/look_test.py, omuzda 4 açıda iz yok.
+- **Canlılık:** Gözlerde beyazlık, iri göz bebeği ve parıltı var. Gölgeler renk tonlu (ten sıcak, kumaş soğuk), ceketin ışık alan kenarında parlaklık, saçta parlak bir şerit, alında hafif parlama var.
+- **Kadın karakterler:** Uzun saç, küt kesim, atkuyruğu ya da topuz; kirpik, ruj, küpe, bluz ve kolye; yarısında etek. Kalabalıklarda yaklaşık %40 kadın var.
+- **Ses karakteri izliyor:** Hikaye bir kadın hakkındaysa (anlatıcının kendi metninde she/her, he/his'ten belirgin şekilde fazlaysa) karakter kadın çiziliyor ve kadın anlatıcı Ava konuşuyor. Erkek hikayelerinde Andrew konuşuyor. Yedek Piper sesi de cinsiyete göre seçiliyor (ryan / lessac). Karakterler kendileri konuşmuyor, hikayeyi tek anlatıcı anlatıyor. Ses ten rengine göre seçilmiyor; bu basmakalıp olurdu.
+- **Ekstra doğruluk katmanı (sayı masası):** Bütün yazarlardan sonra, seslendirmeden hemen önce çalışıyor. Anlatıcının söylediği her sayı ve yıl araştırma metninde geçiyor mu, kod kontrol ediyor. Geçmiyorsa cümle bir kez düzeltiliyor; düzeltme de geçmezse cümle siliniyor. Bir sahnenin tek cümlesi asla silinmiyor ve hikayenin %15'inden fazlası kesilmiyor.
+- **İngilizce editörü:** LanguageTool (açık kaynak dil denetimi, ücretsiz) bütün anlatımı tek istekte tarıyor. Yalnızca tek ve net önerili dil bilgisi hataları düzeltiliyor (an/a, there/their, tekrarlanan kelime). İsimler, markalar ve sayılar asla değişmiyor. Servis çökerse video yine çıkıyor.
+- **Yayın saati:** Uzun video 19:00 UTC (22:00 TR, New York 14:00), Shorts 18:00 UTC (21:00 TR, New York 13:00). Değiştirmek için YT_PUBLISH_HOUR_LONG_UTC / YT_PUBLISH_HOUR_SHORT_UTC kullanılıyor.
+- **Shorts:** Hedef 185-210 kelime, yaklaşık 60-65 saniye; en çok izlenen 15 Ricks Clips Short'u 0:56 ile 1:06 arasında. 15. saniye civarında açık bir soru var. Video en büyük ters köşeyle bitiyor, sonunda ders ya da soru yok, başa dönüyor. Yorum sorusu açıklamanın ilk satırında.
+- **Haftalık sağlık kontrolü:** Artık iki anlatıcı sesini ve LanguageTool'u da kontrol ediyor.

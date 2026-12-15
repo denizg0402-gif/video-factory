@@ -37,6 +37,18 @@ for pose in ("down", "arms_up", "shrug", "point", "hands_on_hips", "fists_up"):
         patch = spr[y - 12:y + 13, x - 12:x + 13]
         hole |= bool((patch[..., 3] < 250).any())
     check(f"shoulder joint is solid in pose '{pose}'", not hole)
+for up in (40, 70, 100, 130):  # a raised arm grows out of the shoulder: no dark seam at the joint
+    spr = np.asarray(rig.draw_character(look, "happy", "down", size=size, arms=(12, 8, up, up + 20)))
+    x, y = int((rig.CX + 0.135) * s), int(0.722 * s)
+    win = spr[y - 8:y + 9, x - 8:x + 9, :3].astype(int).sum(axis=2)
+    check(f"no seam inside the shoulder with the arm at {up} degrees", int((win < 150).sum()) == 0)
+woman = rig.clean_look({}, 4, gender="female")
+check("female looks: no beard or moustache, a women's hairstyle",
+      woman["gender"] == "female" and not woman["beard"] and not woman["mustache"]
+      and woman["hair"] in rig.FEMALE_HAIRS)
+check("crowds mix men and women", len({rig.clean_look({}, k, gender="random")["gender"] for k in range(20)}) == 2)
+check("main character defaults to male when the story does not say", rig.clean_look({}, 1)["gender"] == "male")
+check("a woman is drawn", rig.draw_character(woman, "happy", "wave", size=400).size[1] == 400)
 spr = np.asarray(rig.draw_character(look, "neutral", "down", size=size))
 edge = spr[int(0.85 * s), :, :]
 ink = [i for i in range(edge.shape[0]) if edge[i, 3] > 200 and edge[i, :3].sum() < 120]
@@ -94,5 +106,20 @@ check("a normal sentence with the brand first is left alone",
       agents.fix_brand_glue("Montgomery Ward Turned Free Booklets Into an Icon", "Montgomery Ward")
       == "Montgomery Ward Turned Free Booklets Into an Icon")
 check("hands on the head are drawn in front of the head", rig.POSES["hands_on_head"][0][1] < 200)
+
+import main  # noqa: E402
+check("a woman's story is told by a woman",
+      main.story_gender("Sara Blakely cut the feet off her pantyhose. She had $5,000 and her idea.") == "female")
+check("a man's story keeps the male narrator",
+      main.story_gender("Robert May wrote the poem. His boss doubted him, but he kept going.") == "male")
+check("unclear script: the writer's hint decides", main.story_gender("The company grew fast.", "female") == "female")
+d = {"cast": {"main": {"gender": "male"}},
+     "scenes": [{"narration": "Estee Lauder mixed creams in her kitchen."}, {"narration": "She sold them herself."}]}
+check("the script beats a wrong guess from the writer", main.narrator_for(d) == main.NARRATOR_FEMALE
+      and main.PIPER["gender"] == "female")
+check("picture and thumbnail follow the same decision", main.main_look(d)["gender"] == "female")
+d2 = {"cast": {}, "chapters": [{"scenes": [{"narration": "He built Nokia's phones; his team laughed."}]}]}
+check("long videos (chapters) are read too", main.narrator_for(d2) == main.NARRATOR)
+check("backup voices exist for both", set(main.PIPER_URLS) == {"male", "female"})
 
 sys.exit(1 if FAILS else 0)
