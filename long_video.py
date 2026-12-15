@@ -23,7 +23,7 @@ import scene as scene_mod
 import agents
 import learn
 from studio import Studio
-from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, NARRATOR, OUT, VOICE_RATE, WORK,
+from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICE_RATE, WORK,
                   add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, final_desks, main_look, narrator_for, speakable, make_cast, norm_text, pick_background, real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 

@@ -476,35 +476,6 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
         pen.ell(hx + 0.13 * r, mz, 0.15 * r, 0.07 * r, INK, w=0)
 
 
-def _hair(pen, look, hx, hy, r, facing):
-    """Hair drawn as an outlined cap over the skull (the forehead line stays visible)."""
-    style, col = look["hair"], look.get("hair_color", HAIR_COLORS[0])
-    if style == "none":
-        return
-    g = _Group()
-    if style == "spiky":
-        a0, a1 = math.pi + 0.36, 2 * math.pi - 0.36   # hairline above the eyebrows
-        pts = []
-        for k in range(8):
-            a = a0 + (a1 - a0) * k / 7
-            pts.append((hx + math.cos(a) * r * 1.0, hy + math.sin(a) * r * 1.0))
-            if k < 7:
-                a2 = a + (a1 - a0) / 14
-                pts.append((hx + math.cos(a2) * r * 1.24, hy + math.sin(a2) * r * 1.24))
-        g.poly(pts + [(hx + r * 0.55, hy - r * 0.42), (hx - r * 0.55, hy - r * 0.42)], col)
-    elif style == "bun":
-        g.ell(hx, hy - r * 1.02, r * 0.3, r * 0.26, col)
-    if style in ("side", "short", "bun"):
-        # skull cap: upper part of a slightly bigger circle, fringe swept to one side
-        pts = [(hx + math.cos(math.radians(a)) * r * 1.04, hy - 0.02 * r + math.sin(math.radians(a)) * r * 1.04)
-               for a in range(190, 351, 8)]
-        f = facing or 1
-        fringe = [(hx + f * r * 0.99, hy - r * 0.22), (hx + f * r * 0.4, hy - r * 0.5),
-                  (hx - f * r * 0.15, hy - r * (0.4 if style == "side" else 0.56)), (hx - f * r * 0.99, hy - r * 0.22)]
-        g.poly((pts if f > 0 else pts[::-1]) + fringe if f > 0 else pts + fringe[::-1], col)
-    g.draw(pen, ink=OUT * 0.85)
-
-
 def _tint(c, k, cool=False):
     """Lighter (k > 1) or darker colour; darker shades drift a little towards blue-violet like painted
     cel shading (plain black-mixed shadows look muddy)."""
