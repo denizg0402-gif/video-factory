@@ -30,8 +30,9 @@ SENT = re.compile(r"(?<=[.!?])\s+")
 # seconds can. Slurs are never allowed.
 STRONG = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|bastard\w*|asshole\w*|cunt\w*|dick\w*|piss(?:ed)? off|whore\w*|"
                     r"slut\w*|retard\w*|nigg\w*|fag\w*|spic\w*|kike\w*|chink\w*|suicide\w*|porn\w*|rape\w*)\b", re.I)
-MILD = re.compile(r"\b(damn\w*|hell|crap\w*|sucks?|pissed|screw(?:ed)? (?:up|over)|kill(?:ed|ing)?|dead|murder\w*|"
-                  r"cocaine|heroin|drunk\w*|sex\w*|naked|bloody)\b", re.I)
+# moderate words: fine later in a video, but in the first seconds YouTube may limit ads -> repaired there
+# (never a reason to stop a video: 'Netflix killed Blockbuster' is ordinary business English)
+MILD = re.compile(r"\b(damn\w*|hell|crap\w*|sucks?|pissed|screw(?:ed)? (?:up|over)|bloody)\b", re.I)
 JARGON = re.compile(r"\b(EBITDA|amorti[sz]ation|arbitrage|derivatives?|securiti[sz]ation|quantitative easing|"
                     r"fiduciary|market capitali[sz]ation|P/E ratio|synerg(?:y|ies)|vertical integration|"
                     r"economies of scale|leveraged buyout|liquidity|accrual|capex|opex|KPIs?|B2B|B2C|"
@@ -103,10 +104,10 @@ def gate_facts(ask, scenes, source, context, can_drop=True):
     return open_ == 0, f"{fixed} fixed, {removed} removed, {open_} unverified"
 
 
-def clean_problems(scenes):
+def clean_problems(scenes, strong_only=False):
     out = []
     for i, sent in _sentences(scenes):
-        if STRONG.search(sent) or (MILD.search(sent) and _words_before(scenes, i) < 25):
+        if STRONG.search(sent) or (not strong_only and MILD.search(sent) and _words_before(scenes, i) < 25):
             out.append((i, sent))
     return out
 
@@ -130,8 +131,11 @@ def gate_clean(ask, scenes, context):
         if len(parts) > 1 and sent in parts:
             parts.remove(sent)
             scenes[i]["narration"] = " ".join(parts)
-    bad = clean_problems(scenes)
-    return not bad, f"{len(bad)} unclean sentences left" if bad else "removed"
+    strong = clean_problems(scenes, strong_only=True)  # only real profanity / slurs stop a video
+    if strong:
+        return False, f"{len(strong)} sentences with strong words left"
+    mild = clean_problems(scenes)
+    return True, f"{len(mild)} mild word(s) left in the opening (warning)" if mild else "removed"
 
 
 def gate_grammar(scenes, source, post=None):
@@ -253,7 +257,7 @@ def check_only(scenes, source, kind="short"):
     problems = []
     if len(agents._source_numbers(source)) >= 6 and agents.number_problems(scenes, source):
         problems.append("unverified numbers")
-    if clean_problems(scenes):
+    if clean_problems(scenes, strong_only=True):
         problems.append("unclean words")
     if not gate_length(scenes, kind)[0]:
         problems.append("too short")

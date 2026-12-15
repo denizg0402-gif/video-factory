@@ -75,6 +75,13 @@ def clean_ask(prompt, check_fn):
 ok, note = gates.gate_clean(clean_ask, bad, "t")
 check("the standards editor repairs it and the gate passes", ok and not gates.clean_problems(bad))
 
+s = good_script()
+s[0]["narration"] = "Netflix killed Blockbuster, and nobody saw it coming."
+check("ordinary business English ('killed') is not 'unclean'", not gates.clean_problems(s))
+s[0]["narration"] = "What the hell was Montgomery Ward thinking?"
+ok, note = gates.gate_clean(None, s, "t")
+check("a mild word in the opening that cannot be repaired is a warning, not a stop", ok and "warning" in note)
+
 # a gate that cannot be passed stops the script: no shortcut
 bad = good_script()
 bad[3]["narration"] = "The board said the idea was shit."
