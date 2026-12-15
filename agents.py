@@ -1312,25 +1312,34 @@ def punch_up(ask, scenes, sheet="", jokes=2, max_ratio=1.3, chunk=16):
 def expand(ask, scenes, target_words, sheet=""):
     """Length editor: a chapter that came out too short gets more TRUE detail from the fact sheet (the
     'why' and 'how'), never filler and never new numbers. Returns the number of scenes changed."""
-    now = sum(len(s["narration"].split()) for s in scenes)
-    if now >= target_words * 0.9 or not scenes:
-        return 0
-    known = _numbers(" ".join(s["narration"] for s in scenes) + " " + sheet)
-    prompt = ("You are the LENGTH EDITOR of 'Boardroom Tales' (true business stories as cartoons, dry humor). "
-              f"This chapter has {now} words but needs about {target_words}. Lengthen the scenes by explaining "
-              "WHY and HOW things happened (the business logic, what people expected, what it meant), using only "
-              "facts from the script and the fact sheet. No filler, no repetition, no new numbers or names. Keep "
-              "the tone, the jokes and the order.\n" + sheet[:3500] +
-              "\nScenes (JSON):\n" + json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
-              "\nReturn ONLY JSON: {\"scenes\": [{\"i\": 0, \"narration\": \"...\"}, ...]}")
-    try:
-        data = ask(prompt, lambda d: isinstance(d.get("scenes"), list) and len(d["scenes"]) > 0)
-    except (Exception, SystemExit) as e:  # noqa: BLE001
-        print("Agent 'length editor' skipped:", str(e)[:100])
-        return 0
-    new = [f for f in data["scenes"] if isinstance(f, dict) and _nums_ok(str(f.get("narration", "")), known)]
-    n = _apply(scenes, new, 1.0, 1.8)
-    print(f"Agent 'length editor': {now} -> {sum(len(s['narration'].split()) for s in scenes)} words")
+    n = 0
+    for _round in range(2):  # dry run 15 Dec: one round took a Short only from 140 to 151 words (45 s)
+        now = sum(len(s["narration"].split()) for s in scenes)
+        if now >= target_words * 0.9 or not scenes:
+            return n
+        known = _numbers(" ".join(s["narration"] for s in scenes) + " " + sheet)
+        need = target_words - now
+        k = max(2, min(len(scenes), need // 12))
+        prompt = ("You are the LENGTH EDITOR of 'Boardroom Tales' (true business stories as cartoons, dry humor). "
+                  f"This script has {now} words but needs about {target_words}: ADD about {need} words in total - "
+                  f"one or two more sentences in at least {k} scenes (return only those scenes, each one complete). "
+                  "Lengthen by explaining WHY and HOW things happened (the business logic, what people expected, "
+                  "what it meant), using only facts from the script and the fact sheet. No filler, no repetition, "
+                  "no new numbers or names. Keep the tone, the jokes and the order; the last scene still ends on "
+                  "the reveal.\n" + sheet[:3500] +
+                  "\nScenes (JSON):\n" + json.dumps(_scenes_payload(scenes), ensure_ascii=False) +
+                  "\nReturn ONLY JSON: {\"scenes\": [{\"i\": 0, \"narration\": \"...\"}, ...]}")
+        try:
+            data = ask(prompt, lambda d: isinstance(d.get("scenes"), list) and len(d["scenes"]) > 0)
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            print("Agent 'length editor' skipped:", str(e)[:100])
+            return n
+        new = [f for f in data["scenes"] if isinstance(f, dict) and _nums_ok(str(f.get("narration", "")), known)]
+        got = _apply(scenes, new, 1.0, 1.8)
+        n += got
+        print(f"Agent 'length editor': {now} -> {sum(len(s['narration'].split()) for s in scenes)} words")
+        if not got:
+            break
     return n
 
 
