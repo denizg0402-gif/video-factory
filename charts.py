@@ -526,7 +526,7 @@ def apply_camera(img, zoom, cx, cy):
     return img.resize((w, h), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
 
 
-def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
+def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100, narration=""):
     """Renders the chart (and optionally the puppet reacting beside it). Returns sound-effect events
     as [(seconds, 'pop'|'ding')] relative to the start of the segment."""
     chart = humanize(chart)
@@ -539,7 +539,11 @@ def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
         area = (w * 0.07, h * 0.22, w * (0.70 if has_char else 0.93), h * 0.72)  # axis labels stay above captions
     draw = DRAW.get(chart["type"], draw_line)
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
-    emo_main = "shocked" if (trend(chart) == "down" or chart["type"] == "counter") else "excited"
+    # the presenter reacts to what the number MEANS: a falling line or bad-news narration = stress (shocked,
+    # then worried); a big counter or a rising line = good news (amazed, then happy) - never sweat on a record
+    import acting  # noqa: PLC0415
+    bad = trend(chart) == "down" or acting.valence(narration) <= -1
+    emo_main = "shocked" if bad else ("amazed" if chart["type"] == "counter" else "excited")
     pose_main = "point"
     vig = vignette_mask(w, h)
     dark = Image.new("RGB", (w, h), (60, 40, 30))
@@ -564,8 +568,7 @@ def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
             img = apply_camera(img, *hold_camera(t, sec, area, w, h))
             if has_char:
                 hit = any(0 <= t - et < 0.8 for et in events.values())
-                emo = ("shocked" if emo_main == "shocked" else "excited") if hit else (
-                    "happy" if emo_main == "excited" else "worried")
+                emo = emo_main if hit else ("worried" if emo_main == "shocked" else "happy")
                 spr = puppet.act(t, emo, pose_main if fi < frames * 0.7 else "down", mouths[fi], puppet.blink_at(t))
                 size = h * (0.30 if vertical else 0.78)
                 scale = size / spr.size[1]

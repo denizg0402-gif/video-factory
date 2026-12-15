@@ -240,6 +240,16 @@ def main(argv):
     if not want_report:
         return 0
     msg = report(subs, total_views, uploads, items, history, today, vids)
+    try:  # the channel strategist moves the topic mix one careful step a week (strategy.py)
+        import json as _json  # noqa: PLC0415
+        import agents  # noqa: PLC0415
+        import strategy  # noqa: PLC0415
+        used = _json.load(open("topics.json")) if os.path.exists("topics.json") else []
+        state, _why = strategy.weekly(used, agents.is_repeat, items, today=today)
+        strategy.save(state)
+        msg += "\n\n" + "\n".join(strategy.report_lines(state))
+    except Exception as e:  # noqa: BLE001
+        print("strategist skipped:", str(e)[:120])
     print(msg)
     topic = os.environ.get("NTFY_TOPIC")
     if topic and topic != "none":  # 'none' = quiet test run

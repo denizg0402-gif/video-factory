@@ -22,7 +22,9 @@ from PIL import Image
 
 import agents
 import bank
+import gates
 import learn
+import strategy
 import newspaper
 from llm import (GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _model_size, ask, ask_light,  # noqa: F401
                  call_gemini, call_groq, call_openrouter, check, groq_model, parse_json, with_retry)
@@ -206,8 +208,9 @@ def build_prompt(used, angle, pick=None):
         "true/false, beard true/false, glasses true/false, suit_color and hat_color as hex like '#2f5fb3'. "
         "Pick a look that fits the story's era/industry.\n"
         "- For each scene:\n"
-        "  * 'emotion' of the main character: one of neutral|happy|excited|shocked|worried|angry|sad|smug|thinking. "
-        "Vary it with the story beats.\n"
+        "  * 'emotion' of the main character: one of neutral|happy|excited|amazed|shocked|worried|angry|sad|smug|"
+        "thinking. It must FIT what this scene says: amazed = a GOOD surprise, shocked = a BAD surprise, worried = "
+        "stress (the only ones that sweat). Good news never gets worried/shocked. Vary it with the story beats.\n"
         "  * 'background': one sentence describing the PLACE only (no people), e.g. 'a cozy 1970s coffee shop "
         "with sacks of beans', 'a glass skyscraper boardroom at night'.\n"
         "  * 'show_character': false only for scenes that should show just the place; 'rival': true when the "
@@ -248,8 +251,9 @@ def build_prompt(used, angle, pick=None):
 
 def generate_script(used):
     angle = learn.pick_angle(ANGLES, "short")
-    print("Story angle:", angle)
-    pick = agents.choose_story(ask, used, angle, "Short (55 seconds)")
+    niche = strategy.pick_niche()
+    print("Story angle:", angle, "| niche:", niche)
+    pick = agents.choose_story(ask, used, angle, "Short (60 seconds)", niche)
     for attempt in range(3):
         prompt = build_prompt(used, angle, pick)
         for fn in (call_groq, call_gemini, call_openrouter):
@@ -660,19 +664,22 @@ def recheck(S, scenes, checked, context, sheet):
     return len(notes)
 
 
-def final_desks(S, scenes, pick, web_notes, context):
-    """The last two checks before the voice, after every writer is done:
-    1) numbers desk - every number and year said aloud must be in the research (code-checked);
-    2) copy desk - grammar / wrong-word check of the English (LanguageTool), names and numbers protected."""
+def final_desks(S, scenes, pick, web_notes, context, brand="", kind="short"):
+    """The quality gates, after every writer is done and before the voice (see gates.py): facts, clean
+    language, grammar, native English, plain English, opening, length, acting - one by one. A gate that
+    cannot be passed stops this script (gates.GateFailed); the normal fallback takes over."""
     pick = pick or {}
     source = "\n".join([agents.fact_sheet(pick), str(pick.get("source_text", "")), " ".join(pick.get("facts") or []),
                         " ".join(str(n) for n in (web_notes or []))])
-    fixed, removed, open_ = agents.audit_numbers(ask_light, scenes, source, context)
-    S.log("quality", "Sayı masası", "fixed" if fixed or removed else ("warn" if open_ else "ok"),
-          f"{fixed} sentences fixed, {removed} removed, {open_} unverified")
-    n = agents.language_check(scenes, protect=source)
-    S.log("quality", "İngilizce editörü", "fixed" if n else "ok", f"{n} grammar fixes")
-    return fixed + removed + n
+    return gates.run(S, scenes, ask=ask_light, source=source, context=context, brand=brand, kind=kind)
+
+
+def history_entry(brand, topic, pick=None):
+    """'Brand - topic [wiki:Page]': the Wikipedia page marks the STORY, so the same story told in other
+    words is still recognised as used (agents.wiki_used)."""
+    wiki = (pick or {}).get("wiki") or ""
+    base = " - ".join(x for x in (brand, topic) if x)
+    return f"{base} [wiki:{wiki}]" if wiki else base
 
 
 SHORT_WORDS = 195  # Short narration target, ~60 s (dry runs: 152 words = 46 s); the top story Shorts run 0:56-1:06
@@ -723,7 +730,8 @@ def write_short(used, S):
     recheck(S, data["scenes"], checked, context, agents.fact_sheet(data.get("pick")))
     agents.drop_invented_quotes(data["scenes"], agents.fact_sheet(data.get("pick")) + " " +
                                 str((data.get("pick") or {}).get("source_text", "")))
-    final_desks(S, data["scenes"], data.get("pick"), web_notes, context)
+    data["gates"] = final_desks(S, data["scenes"], data.get("pick"), web_notes, context,
+                                brand=data.get("brand", ""), kind="short")
     n = agents.headlines(ask_light, data["scenes"], agents.fact_sheet(data.get("pick")), n=1, gap=3,
                          skip=(0, len(data["scenes"]) - 1))
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
@@ -818,7 +826,8 @@ def main():
         out = WORK / f"scene_{i}.mp4"
         if scene.get("chart"):
             samples = fx.read_wav(wav)[0][:, 0]
-            for et, ek in visuals.chart_segment(scene["chart"], length, out, W_, H_, cast["chart"], samples):
+            for et, ek in visuals.chart_segment(scene["chart"], length, out, W_, H_, cast["chart"], samples,
+                                                   narration=scene.get("narration", "")):
                 chart_sfx.append((offset + et, ek))
             chart_times.append((offset, offset + length))
             chart_kinds.append((offset, scene["chart"].get("type")))
@@ -902,9 +911,10 @@ def main():
     write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None,
                data.get("localizations"), rest, data.get("alt_titles"))
 
-    used.append(" - ".join(x for x in (data.get("brand"), data.get("topic") or data["title"]) if x))
+    used.append(history_entry(data.get("brand"), data.get("topic") or data["title"], data.get("pick")))
     HIST.write_text(json.dumps(used, indent=1))
-    learn.log_produced("short", data["title"][:95], data.get("alt_titles"), data.get("angle", ""), data.get("brand", ""))
+    learn.log_produced("short", data["title"][:95], data.get("alt_titles"), data.get("angle", ""), data.get("brand", ""),
+                       niche=(data.get("pick") or {}).get("niche", "business"))
     print(f"DONE: {final} ({offset:.1f}s)")
 
 

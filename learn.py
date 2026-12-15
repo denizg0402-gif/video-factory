@@ -41,10 +41,11 @@ def save(items, path=None):
         json.dump(items[-400:], f, indent=1, ensure_ascii=False)
 
 
-def log_produced(kind, title, alt_titles=(), angle="", brand="", path=None):
+def log_produced(kind, title, alt_titles=(), angle="", brand="", path=None, niche="business"):
     items = load(path)
     items.append({"date": str(datetime.date.today()), "kind": kind, "title": str(title),
-                  "alt_titles": [str(t) for t in alt_titles or [] if t][:6], "angle": angle, "brand": brand or ""})
+                  "alt_titles": [str(t) for t in alt_titles or [] if t][:6], "angle": angle, "brand": brand or "",
+                  "niche": niche or "business"})
     save(items, path)
 
 

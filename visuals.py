@@ -216,6 +216,6 @@ def clean_chart(c):
     return charts.clean_chart(c)
 
 
-def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100):
+def chart_segment(chart, sec, out, w, h, puppet=None, voice=None, sr=44100, narration=""):
     import charts
-    return charts.chart_segment(chart, sec, out, w, h, puppet, voice, sr)
+    return charts.chart_segment(chart, sec, out, w, h, puppet, voice, sr, narration=narration)

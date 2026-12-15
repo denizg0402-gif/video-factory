@@ -19,9 +19,11 @@ def check(name, cond):
 
 os.chdir(tempfile.mkdtemp())
 check("empty bank gives nothing", bank.take("short", []) is None)
-s1 = {"title": "How Nokia Lost", "topic": "Nokia's smartphone miss", "brand": "Nokia", "scenes": [{"narration": "x"}]}
+LINE = "Nobody at the company believed the idea would work, and then it did. "  # 14 words
+s1 = {"title": "How Nokia Lost", "topic": "Nokia's smartphone miss", "brand": "Nokia",
+      "scenes": [{"narration": LINE * 2} for _ in range(5)]}
 s2 = {"title": "The Typo That Named Google", "topic": "Google's name", "brand": "Google",
-      "scenes": [{"narration": "y"}]}
+      "scenes": [{"narration": LINE * 2} for _ in range(5)]}
 bank.save("short", s1)
 import time  # noqa: E402
 time.sleep(1.1)
@@ -33,5 +35,7 @@ check("bank emptied (taken + skipped removed)", bank.files("short") == [])
 with open(os.path.join("bank", "short_bad.json"), "w") as fh:
     fh.write("{broken")
 check("broken file ignored", bank.take("short", []) is None)
+bank.save("short", dict(s1, scenes=[{"narration": "Too short."}]))
+check("a banked script that fails the quality gates is never used", bank.take("short", []) is None)
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)

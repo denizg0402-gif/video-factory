@@ -7,6 +7,7 @@ import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import acting
 import rig
 
 FPS = 30
@@ -316,7 +317,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         span = (0.06, 0.42) if left else (0.58, 0.94)
         cxw = w * (span[0] + (span[1] - span[0]) * (k + 0.5) / max(1, len(extras)))
         crowd.append((pup, cxw, h * (0.80 if not vertical else 0.72), h * (0.46 if not vertical else 0.3),
-                      rnd.choice(["neutral", "happy", "worried", "thinking"])))
+                      rnd.choice(acting.crowd_moods(cast[0]["emotion"] if cast else "neutral"))))
     # each shot gets its own pose, so the character keeps 'acting' through the scene
     shot_poses = []
     for k, shot in enumerate(shots):
@@ -653,8 +654,8 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
         members.append({"puppet": cast["main"], "emotion": emotion, "pose": rig.pick_pose(emotion, rnd),
                         "x": 0.5 if vertical else 0.68, "talks": True})
         if scene.get("rival") and cast.get("rival") is not None:
-            remo = {"happy": "smug", "excited": "smug", "smug": "happy", "shocked": "smug", "sad": "smug",
-                    "worried": "smug", "angry": "angry"}.get(emotion, "neutral")
+            remo = {"happy": "smug", "excited": "smug", "amazed": "shocked", "smug": "happy", "shocked": "smug",
+                    "sad": "smug", "worried": "smug", "angry": "angry"}.get(emotion, "neutral")
             members.append({"puppet": cast["rival"], "emotion": remo, "pose": rig.pick_pose(remo, rnd),
                             "x": 0.24 if not vertical else 0.24, "talks": False})
             if vertical:

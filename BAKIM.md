@@ -169,3 +169,33 @@ grafiklerde yakın plana kesilir.
 - **Yayın saati:** Uzun video 19:00 UTC (22:00 TR, New York 14:00), Shorts 18:00 UTC (21:00 TR, New York 13:00). Değiştirmek için YT_PUBLISH_HOUR_LONG_UTC / YT_PUBLISH_HOUR_SHORT_UTC kullanılıyor.
 - **Shorts:** Hedef 185-210 kelime, yaklaşık 60-65 saniye; en çok izlenen 15 Ricks Clips Short'u 0:56 ile 1:06 arasında. 15. saniye civarında açık bir soru var. Video en büyük ters köşeyle bitiyor, sonunda ders ya da soru yok, başa dönüyor. Yorum sorusu açıklamanın ilk satırında.
 - **Haftalık sağlık kontrolü:** Artık iki anlatıcı sesini ve LanguageTool'u da kontrol ediyor.
+
+## 15 Aralık akşam güncellemesi: duygular, kapılar, strateji beyni
+- **Kollar** yaklaşık %10 kısaldı.
+- **Duygular (rig.py):** 10 duygu var. Her birinin kendi göz kapağı, göz bebeği, kaşı, ağzı, işareti ve beden hareketi var.
+  - Mutlu: gülen gözler. Coşkulu: gözler kısılı.
+  - Hayran (yeni, olumlu şaşkınlık): kocaman gözler ve yıldızlar.
+  - Şok (kötü sürpriz) ve endişe: aşağı kayan ter damlası. Endişede kıpır kıpır hareket ve titrek ağız da var.
+  - Öfke: öfke işareti, öne eğilme. Üzgün: düşük kapaklar, öne eğik kafa, yavaş hareket.
+  - Kendini beğenmiş: yarı kapalı kapaklar, geriye yaslanma. Düşünceli: yukarı bakan gözler.
+- **Oyunculuk yönetmeni (acting.py):** Sahnenin cümlesi iyi haber mi kötü haber mi, kelimelerden okuyor. İyi haberde ter ya da endişe çıkmaz ("şok" yüz "hayran"a döner), kötü haberde gülme olmaz.
+  - Arka plandaki kalabalık sahnenin havasına uyar.
+  - Grafik sunucusu da sayının anlamına göre tepki verir: rekor bir sayaçta artık terlemiyor.
+- **Kalite kapıları (gates.py):** Metin seslendirmeden önce 8 kapıdan sırayla geçiyor:
+  1. Doğruluk: her sayı ve yıl araştırmada geçmeli; yıllar birebir tutmalı.
+  2. Temiz dil: küfür ve reklamverene uygun olmayan kelime yok; ilk saniyelerde hafif kelime bile yok.
+  3. Dil bilgisi: LanguageTool.
+  4. Doğal İngilizce: yerli editör okuması, devrik cümle yok.
+  5. Sade anlatım: 30 kelimeyi geçen cümle yok, jargon açıklanıyor.
+  6. Açılış vaadi: ilk saniyelerde markanın adı geçiyor.
+  7. Süre: uzun video en az 8 dakika, yani reklam arası mümkün.
+  8. Oyunculuk.
+- **Kapı kuralı:** Her kapı önce kontrol ediyor, geçemezse onarıyor ve tekrar kontrol ediyor. Onarılamazsa metin seslendirmeye gitmiyor; yedek plan devreye giriyor. Depodaki yedek senaryolar da aynı kontrollerden geçmek zorunda.
+- **Konu hafızası:** Geçmiş kaydına hikayenin Wikipedia sayfası da yazılıyor ("[wiki:...]"). Aynı hikaye farklı kelimelerle anlatılsa bile tekrar sayılıyor.
+- **Strateji beyni (strategy.py):** Kanalın ana nişi iş dünyası hikayeleri. Komşu nişler sırasıyla:
+  - ürünlerin doğuşu (products)
+  - ünlü reklamlar (marketing)
+  - para, balonlar ve dolandırıcılıklar (money)
+  - teknoloji iş tarihi (tech)
+- **Strateji beyni nasıl karar veriyor:** Her hafta kalan hikaye stokuna ve izlenmelere bakıyor. Konu karışımını haftada en fazla 10 puan değiştiriyor; ana niş hikayesi oldukça en az %30 kalıyor. Kararlarını gerekçesiyle strategy.json'a ve haftalık rapora yazıyor. Yapay zeka çağırmıyor, kotası yok, hata vermez.
+- **Testler:** gates_test, strategy_test, look_test (duygular).

@@ -15,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.modules.setdefault("edge_tts", types.ModuleType("edge_tts"))
 os.environ.update(CLOUDFLARE_ACCOUNT_ID="test", CLOUDFLARE_API_TOKEN="test", AI_IMAGE_BUDGET="3")
+# the fake writers make tiny scripts: the length gate is tested in gates_test, not here
+os.environ.update(GATE_MIN_WORDS_SHORT="20", GATE_MIN_WORDS_LONG="20")
 
 import learn  # noqa: E402
 import llm  # noqa: E402

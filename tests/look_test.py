@@ -107,6 +107,37 @@ check("a normal sentence with the brand first is left alone",
       == "Montgomery Ward Turned Free Booklets Into an Icon")
 check("hands on the head are drawn in front of the head", rig.POSES["hands_on_head"][0][1] < 200)
 
+import acting  # noqa: E402
+
+
+def blue(img):
+    a = np.asarray(img).astype(int)
+    return int(((a[..., 2] > 230) & (a[..., 0] < 150) & (a[..., 1] > 170) & (a[..., 3] > 200)).sum())
+
+
+lk = rig.clean_look({"hat": "none", "hair": "short"}, 3)
+for emo in ("happy", "excited", "amazed", "neutral", "smug"):
+    check(f"no sweat drop on a '{emo}' face", blue(rig.draw_character(lk, emo, "down", size=500)) == 0)
+for emo in ("worried", "shocked"):
+    check(f"stress ('{emo}') shows the sweat drop", blue(rig.draw_character(lk, emo, "down", size=500)) > 30)
+d0 = blue(rig.draw_character(lk, "worried", "down", size=500, phase=0.0))
+check("the sweat drop slides (it moves with the animation phase)",
+      np.asarray(rig.draw_character(lk, "worried", "down", size=500, phase=0.0)).tobytes()
+      != np.asarray(rig.draw_character(lk, "worried", "down", size=500, phase=0.5)).tobytes() and d0 > 0)
+check("good news is never told with a worried face",
+      acting.fit_emotion("Sales exploded and the booklet became a bestseller.", "worried") == "happy")
+check("a good surprise becomes 'amazed', not 'shocked'", acting.fit_emotion("Sales exploded overnight.",
+                                                                             "shocked") == "amazed")
+check("bad news is never told laughing",
+      acting.fit_emotion("The company went bankrupt and lost everything.", "excited") == "worried")
+check("the smug face before a fall is kept (the joke)", acting.fit_emotion("Then it failed.", "smug") == "smug")
+check("unclear lines keep the writer's choice", acting.fit_emotion("The meeting started at nine.", "worried")
+      == "worried")
+check("crowds cheer on good news and look nervous on bad news",
+      "worried" not in acting.crowd_moods("amazed") and "happy" not in acting.crowd_moods("worried"))
+check("every emotion has body language", all(e in rig.MOTION for e in rig.EMOTIONS))
+check("arms are a bit shorter (more natural)", 0.17 <= rig._arm_geom.__defaults__[0] <= 0.19)
+
 import main  # noqa: E402
 check("a woman's story is told by a woman",
       main.story_gender("Sara Blakely cut the feet off her pantyhose. She had $5,000 and her idea.") == "female")

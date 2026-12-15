@@ -22,9 +22,12 @@ import rig
 import scene as scene_mod
 import agents
 import learn
+import strategy
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICE_RATE, WORK,
-                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, final_desks, main_look, narrator_for, speakable, make_cast, norm_text, pick_background, real_claim, recheck, run,
+                  add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, final_desks,
+                  history_entry, main_look, narrator_for, speakable, make_cast, norm_text, pick_background,
+                  real_claim, recheck, run,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720          # the picture is drawn at this size
@@ -157,8 +160,9 @@ def chapter_prompt(o, i, titles):
         "English meant to be spoken aloud, short punchy sentences, no stage directions. Use only the key "
         "points and other facts you are certain about. Never invent numbers or quotes.\n"
         "Each scene gets:\n"
-        "- 'emotion' of the main character: neutral|happy|excited|shocked|worried|angry|sad|smug|thinking "
-        "(follow the story beats, vary it).\n"
+        "- 'emotion' of the main character: neutral|happy|excited|amazed|shocked|worried|angry|sad|smug|thinking. "
+        "It must FIT what the scene says: amazed = a GOOD surprise, shocked = a BAD surprise, worried = stress (the "
+        "only ones that sweat); good news never gets worried/shocked (follow the story beats, vary it).\n"
         "- 'background': one sentence describing the PLACE only (no people), matching the era, e.g. 'a cramped "
         "1980s garage workshop full of circuit boards'. Keep the same place for scenes that happen there.\n"
         "- 'show_character': false only for scenes that should show just the place; 'rival': true when the "
@@ -667,8 +671,10 @@ def main():
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     S = Studio("long")
     angle = learn.pick_angle(ANGLES, "long")
-    print("Story angle:", angle)
-    pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)")
+    niche = strategy.pick_niche()
+    print("Story angle:", angle, "| niche:", niche)
+    pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)",
+                               niche)
     o = ask(outline_prompt(used, angle, pick), ok_outline)
     o["topic"] = clean_topic(o["topic"], angle, pick, o.get("brand"))
     o["_pick"] = pick
@@ -734,7 +740,7 @@ def main():
     recheck(S, flat, checked, context, agents.fact_sheet(o.get("_pick")))
     agents.drop_invented_quotes(flat, agents.fact_sheet(o.get("_pick")) + " " +
                                 str((o.get("_pick") or {}).get("source_text", "")))
-    final_desks(S, flat, o.get("_pick"), web_notes, context)
+    o["gates"] = final_desks(S, flat, o.get("_pick"), web_notes, context, brand=o.get("brand", ""), kind="long")
     n = agents.headlines(ask_light, flat, agents.fact_sheet(o.get("_pick")), n=3, gap=8)
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
     notes = notes + web_notes
@@ -814,7 +820,8 @@ def main():
             part = WORK / f"part_{n_scene}.mp4"
             if scene.get("chart"):
                 samples = fx.read_wav(wav)[0][:, 0]
-                for et, ek in visuals.chart_segment(scene["chart"], length, part, W, H, cast["chart"], samples):
+                for et, ek in visuals.chart_segment(scene["chart"], length, part, W, H, cast["chart"], samples,
+                                                      narration=scene.get("narration", "")):
                     chart_sfx.append((offset + et, ek))
                 chart_times.append((offset, offset + length))
                 chart_kinds.append((offset, scene["chart"].get("type")))
@@ -941,9 +948,10 @@ def main():
     write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg", loc, rest,
                o.get("alt_titles"))
 
-    used.append(" - ".join(x for x in (o.get("brand"), o["topic"]) if x))
+    used.append(history_entry(o.get("brand"), o["topic"], o.get("_pick")))
     HIST.write_text(json.dumps(used, indent=1))
-    learn.log_produced("long", o["title"], o.get("alt_titles"), o.get("angle", ""), o.get("brand", ""))
+    learn.log_produced("long", o["title"], o.get("alt_titles"), o.get("angle", ""), o.get("brand", ""),
+                       niche=(o.get("_pick") or {}).get("niche", "business"))
     print(f"DONE: {final} ({mmss(offset)})")
 
 

@@ -62,6 +62,13 @@ def take(kind, used):
         if agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0):
             print("banked script skipped (story used meanwhile):", d.get("title"))
             continue
+        import gates  # noqa: PLC0415
+        pick = d.get("pick") or {}
+        source = " ".join([str(pick.get("source_text", "")), " ".join(pick.get("facts") or [])])
+        bad = gates.check_only(d.get("scenes") or [], source, kind)
+        if bad:  # banked before today's gates existed: it must pass them too, no shortcut around the gates
+            print("banked script skipped (fails the quality gates):", d.get("title"), bad)
+            continue
         d["title"] = agents._dehype(d["title"])  # rules may have improved since it was banked
         print("Using a banked script:", d["title"])
         return d

@@ -1,0 +1,11 @@
+{
+ "weights": {
+  "business": 0.85,
+  "products": 0.15,
+  "marketing": 0.0,
+  "money": 0.0,
+  "tech": 0.0
+ },
+ "log": [],
+ "note": "weekly updates by stats.py report"
+}

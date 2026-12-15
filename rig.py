@@ -19,17 +19,28 @@ HAIRS = ["none", "spiky", "side", "bun", "short"]
 # light to deep skin tones: the cast looks like real people, not white blobs
 SKINS = [(255, 228, 206, 255), (246, 208, 178, 255), (226, 176, 136, 255), (176, 122, 86, 255), (120, 80, 56, 255)]
 HAIR_COLORS = [(52, 38, 30, 255), (28, 24, 26, 255), (110, 70, 40, 255), (196, 150, 80, 255), (150, 150, 155, 255)]
-EMOTIONS = ["neutral", "happy", "excited", "shocked", "worried", "angry", "sad", "smug", "thinking"]
+EMOTIONS = ["neutral", "happy", "excited", "amazed", "shocked", "worried", "angry", "sad", "smug", "thinking"]
+# 'amazed' = a GOOD surprise (wide eyes, big smile, sparkles); 'shocked' = a BAD surprise (sweat drop)
 POSES_FOR = {
     "neutral": ["down", "point", "wave", "shrug", "presenting", "hands_on_hips"],
     "happy": ["wave", "down", "point", "thumbs_up", "presenting"],
     "excited": ["arms_up", "wave", "point", "fists_up", "thumbs_up"],
+    "amazed": ["arms_up", "presenting", "wave", "fists_up"],
     "shocked": ["hands_on_head", "arms_up"],
     "worried": ["hands_on_head", "down", "shrug", "head_scratch"],
     "angry": ["point", "down", "fists_up", "hands_on_hips"],
     "sad": ["down", "head_scratch"],
     "smug": ["down", "point", "thinking", "hands_on_hips", "thumbs_up"],
     "thinking": ["thinking", "down", "head_scratch"],
+}
+
+# body language per feeling: (gesture size, bounce speed talking, bounce speed idle, sway, fidget)
+MOTION = {
+    "neutral": (1.0, 1.6, 0.45, 1.0, 0.0), "happy": (1.15, 1.8, 0.6, 1.1, 0.0),
+    "excited": (1.45, 2.3, 1.2, 1.3, 0.0), "amazed": (1.2, 2.0, 1.0, 1.0, 0.0),
+    "shocked": (0.25, 0.6, 0.3, 0.3, 0.6), "worried": (0.7, 1.4, 0.8, 0.5, 0.9),
+    "angry": (1.35, 1.9, 0.6, 0.7, 0.2), "sad": (0.35, 0.8, 0.25, 0.4, 0.0),
+    "smug": (0.6, 1.2, 0.35, 1.2, 0.0), "thinking": (0.4, 1.0, 0.3, 0.6, 0.0),
 }
 
 # canvas in character units (U): width 1.1, height 1.32; feet touch the bottom
@@ -312,13 +323,13 @@ class _Group:
                         d.line(pts + pts[:2], fill=col, width=max(1, int(2 * grow * s)), joint="curve")
 
 
-def _arm_geom(sx, sy, side, upper, fore, length=0.2):
+def _arm_geom(sx, sy, side, upper, fore, length=0.182):  # ~10 % shorter than before (more natural)
     """Joint positions of one arm. side = -1 (left of screen) or +1 (right)."""
     a1 = math.radians(upper)
     ex, ey = sx + side * math.sin(a1) * length, sy + math.cos(a1) * length
     a2 = math.radians(fore)
     ux, uy = side * math.sin(a2), math.cos(a2)
-    fl = length * 0.95
+    fl = length * 0.93
     wx, wy = ex + ux * fl, ey + uy * fl
     cx_, cy_ = ex + ux * (fl - 0.028), ey + uy * (fl - 0.028)
     hx, hy = wx + ux * 0.03, wy + uy * 0.03
@@ -365,55 +376,79 @@ def _hat(pen, look, hx, top):
         pen.ell(hx, top - 0.035, 0.035, 0.035, c)
 
 
-def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
+def _lid(pen, cx, cy, a, b, sx, inner_h, outer_h, skin):
+    """Upper eyelid: covers the eye down to a line from the inner corner (height inner_h * b above the
+    centre) to the outer corner. Slants make the feeling: inner low = angry, inner high = worried/sad,
+    flat and low = smug or sleepy."""
+    ix, ox = cx - sx * a * 1.15, cx + sx * a * 1.15
+    line = [(ix, cy - inner_h * b), (ox, cy - outer_h * b)]
+    pen.poly([(ix, cy - 1.45 * b), (ox, cy - 1.45 * b), line[1], line[0]], skin, w=0)
+    pen.line(line, w=0.012)
+
+
+def _star(pen, x, y, k, col=(255, 214, 80, 255)):
+    pts = []
+    for i in range(8):
+        rr = k if i % 2 == 0 else k * 0.32
+        ang = math.pi / 4 * i
+        pts.append((x + math.cos(ang) * rr, y + math.sin(ang) * rr))
+    pen.poly(pts, col, w=0.006)
+
+
+def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0, phase=0.0):
+    """Face acting: eyes (whites, pupils, lids), brows, mouth and a cartoon symbol tell ONE feeling clearly.
+    The sweat drop belongs to stress only (worried, a bad shock) and slides down; good news never sweats."""
+    skin = look.get("skin", WHITE)
     ex = 0.36 * r
     ey = hy - 0.06 * r
     dx = look_dx * r * 0.11
+    dy = {"sad": 0.035, "thinking": -0.05, "worried": 0.01}.get(emotion, 0.0) * r
     if emotion == "thinking":
         ey -= 0.05 * r
-    # eyes
+        dx = 0.06 * r  # looking up and to the side, like someone working it out
+    a, b = 0.125 * r, 0.15 * r
     if blink:
         for sx in (-1, 1):
             pen.line([(hx + sx * ex - 0.09 * r, ey), (hx + sx * ex + 0.09 * r, ey)], w=0.012)
-    elif emotion == "shocked":
-        for sx in (-1, 1):
-            pen.ell(hx + sx * ex, ey, 0.17 * r, 0.2 * r, WHITE, w=0.01)
-            pen.ell(hx + sx * ex + dx, ey + 0.02 * r, 0.065 * r, 0.065 * r, INK, w=0)
-    elif emotion in ("happy", "excited"):
+    elif emotion == "excited":  # laughing: eyes squeezed into happy arcs
         for sx in (-1, 1):
             pen.arc(hx + sx * ex, ey + 0.05 * r, 0.11 * r, 0.1 * r, 200, 340, w=0.014)
-    elif emotion == "smug":
-        for sx in (-1, 1):
-            pen.ell(hx + sx * ex + dx, ey + 0.02 * r, 0.07 * r, 0.05 * r, INK, w=0)
-            pen.line([(hx + sx * ex - 0.11 * r, ey - 0.02 * r), (hx + sx * ex + 0.11 * r, ey - 0.02 * r)], w=0.01)
     else:
-        for sx in (-1, 1):  # white of the eye, a big pupil, a sparkle: the face reads alive, not dotted
-            pen.ell(hx + sx * ex, ey, 0.125 * r, 0.15 * r, WHITE, w=0.008)
-            pen.ell(hx + sx * ex + dx * 0.8, ey + 0.015 * r, 0.075 * r, 0.088 * r, INK, w=0)
-            pen.ell(hx + sx * ex + dx * 0.8 + 0.026 * r, ey - 0.02 * r, 0.026 * r, 0.026 * r, WHITE, w=0)
-            if emotion in ("worried", "sad"):  # heavy upper lids
-                pen.d.chord(tuple(v * pen.s for v in (hx + sx * ex - 0.13 * r, ey - 0.16 * r, hx + sx * ex + 0.13 * r,
-                                                      ey + 0.1 * r)), 180, 360, fill=_skin(look.get("skin", WHITE),
-                                                                                         0.9))
-    if look.get("gender") == "female" and not blink and emotion not in ("happy", "excited"):
+        big = emotion in ("shocked", "amazed")
+        aa, bb = (a * 1.3, b * 1.3) if big else (a, b)
+        pr = {"shocked": 0.055, "amazed": 0.095, "angry": 0.064}.get(emotion, 0.075) * r
+        for sx in (-1, 1):
+            cx = hx + sx * ex
+            pen.ell(cx, ey, aa, bb, WHITE, w=0.008)
+            px, py = cx + dx * 0.8, ey + 0.015 * r + dy
+            pen.ell(px, py, pr, pr * 1.17, INK, w=0)
+            pen.ell(px + 0.026 * r, py - 0.035 * r, 0.026 * r, 0.026 * r, WHITE, w=0)
+            if emotion == "amazed":  # starry-eyed: a second sparkle
+                pen.ell(px - 0.03 * r, py + 0.035 * r, 0.014 * r, 0.014 * r, WHITE, w=0)
+            lids = {"angry": (0.1, 0.85), "worried": (0.9, 0.35), "sad": (0.8, 0.15), "smug": (0.15, 0.2),
+                    "happy": None}
+            if emotion in lids and lids[emotion]:
+                _lid(pen, cx, ey, aa, bb, sx, lids[emotion][0], lids[emotion][1], skin)
+            if emotion == "happy":  # smiling eyes: the cheeks push the lower lid up
+                pen.d.chord(tuple(v * pen.s for v in (cx - aa * 1.2, ey + 0.35 * bb, cx + aa * 1.2, ey + 2.2 * bb)),
+                            180, 360, fill=skin)
+                pen.arc(cx, ey + 1.0 * bb, aa * 1.05, bb * 0.55, 200, 340, w=0.01)
+    if look.get("gender") == "female" and not blink and emotion != "excited":
         for sx in (-1, 1):  # lashes on the outer corner
             x0, y0 = hx + sx * (ex + 0.1 * r), ey - 0.1 * r
             for k in range(2):
                 pen.line([(x0 - sx * k * 0.035 * r, y0 - k * 0.02 * r),
                           (x0 + sx * (0.06 - k * 0.02) * r, y0 - (0.07 + k * 0.03) * r)], w=0.008)
-    # eyebrows
+    # eyebrows: (inner, outer) offsets; negative = up
     by = ey - 0.24 * r
-    brows = {
-        "angry": (0.08, -0.06), "worried": (-0.08, 0.06), "sad": (-0.07, 0.05), "shocked": (0.0, 0.0),
-        "thinking": (0.0, 0.0), "smug": (0.0, 0.0),
-    }
-    if emotion in brows:
-        inner, outer = brows[emotion]
-        lift = -0.08 * r if emotion == "shocked" else 0
-        for sx in (-1, 1):
-            o_lift = (-0.08 * r if (emotion in ("thinking", "smug") and sx == 1) else 0)
-            pen.line([(hx + sx * (ex - 0.13 * r), by + inner * r + lift),
-                      (hx + sx * (ex + 0.13 * r), by + outer * r + lift + o_lift)], w=0.016)
+    brows = {"angry": (0.09, -0.07), "worried": (-0.1, 0.05), "sad": (-0.08, 0.06), "shocked": (-0.1, -0.1),
+             "amazed": (-0.1, -0.12), "thinking": (0.0, 0.0), "smug": (0.0, 0.0), "happy": (-0.02, -0.04),
+             "excited": (-0.06, -0.08), "neutral": (0.0, -0.01)}
+    inner, outer = brows.get(emotion, (0.0, 0.0))
+    for sx in (-1, 1):
+        o_lift = (-0.09 * r if (emotion in ("thinking", "smug") and sx == 1) else 0)
+        pen.line([(hx + sx * (ex - 0.13 * r), by + inner * r),
+                  (hx + sx * (ex + 0.13 * r), by + outer * r + o_lift)], w=0.017)
     if look["glasses"]:
         for sx in (-1, 1):
             pen.ell(hx + sx * ex, ey, 0.17 * r, 0.15 * r, None, w=0.011)
@@ -434,11 +469,18 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
         pen.ell(hx, my, w_, h_, MOUTH, w=0.011)
         if mouth == 2:
             pen.ell(hx, my + h_ * 0.45, w_ * 0.55, h_ * 0.35, TONGUE, w=0)
-    elif emotion in ("happy", "excited"):
-        pen.d.chord(tuple(v * pen.s for v in (hx - 0.24 * r, my - 0.18 * r, hx + 0.24 * r, my + 0.16 * r)), 0, 180,
+    elif emotion in ("happy", "excited", "amazed"):
+        k = 1.25 if emotion == "amazed" else 1.0
+        pen.d.chord(tuple(v * pen.s for v in (hx - 0.24 * r * k, my - 0.18 * r * k, hx + 0.24 * r * k,
+                                              my + 0.16 * r * k)), 0, 180,
                     fill=MOUTH, outline=INK, width=max(1, int(0.011 * pen.s)))
-    elif emotion in ("sad", "worried"):
+    elif emotion == "sad":
         pen.arc(hx, my + 0.12 * r, 0.18 * r, 0.1 * r, 200, 340, w=0.013)
+    elif emotion == "worried":  # a wobbly, unsure mouth
+        pts = [(hx - 0.17 * r + k * 0.0213 * r, my + 0.022 * r * math.sin(k * 0.85)) for k in range(17)]
+        pen.line(pts, w=0.013)
+    elif emotion == "thinking":  # 'hmm': a small mouth pulled to one side
+        pen.line([(hx - 0.02 * r, my + 0.01 * r), (hx + 0.14 * r, my - 0.03 * r)], w=0.013)
     elif emotion == "shocked":
         pen.ell(hx, my, 0.1 * r, 0.13 * r, MOUTH, w=0.011)
     elif emotion == "smug":
@@ -449,13 +491,23 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
         pen.arc(hx, my - 0.06 * r, 0.14 * r, 0.08 * r, 20, 160, w=0.013,
                 fill=look.get("lips", INK) if look.get("gender") == "female" else INK)
     # cartoon emotion symbols make the feeling readable at a glance
-    if emotion in ("worried", "shocked"):
-        sx0, sy0 = hx + r * 1.02, hy - r * 0.15
-        pen.d.polygon([pen.p(sx0, sy0 - 0.24 * r), pen.p(sx0 - 0.13 * r, sy0 + 0.03 * r),
-                       pen.p(sx0 + 0.13 * r, sy0 + 0.03 * r)], fill=(120, 190, 255, 255), outline=INK)
-        pen.ell(sx0, sy0 + 0.07 * r, 0.14 * r, 0.14 * r, (120, 190, 255, 255), w=0.007)
-        pen.ell(sx0 - 0.04 * r, sy0 + 0.04 * r, 0.035 * r, 0.035 * r, WHITE, w=0)
-    elif emotion in ("happy", "excited"):
+    if emotion in ("worried", "shocked"):  # stress only: a sweat drop sliding down the temple
+        slide = (phase % 1.0) * 0.28 * r
+        sx0, sy0 = hx + r * 0.8, hy - r * 0.12 + slide  # on the temple, where hands on the head do not hide it
+        pen.d.polygon([pen.p(sx0, sy0 - 0.2 * r), pen.p(sx0 - 0.1 * r, sy0 + 0.03 * r),
+                       pen.p(sx0 + 0.1 * r, sy0 + 0.03 * r)], fill=(120, 190, 255, 255), outline=INK)
+        pen.ell(sx0, sy0 + 0.06 * r, 0.11 * r, 0.11 * r, (120, 190, 255, 255), w=0.007)
+        pen.ell(sx0 - 0.035 * r, sy0 + 0.035 * r, 0.03 * r, 0.03 * r, WHITE, w=0)
+    elif emotion == "angry":  # the anger 'vein' mark on the forehead
+        vx, vy, g, L = hx + r * 0.62, hy - r * 0.6, 0.075 * r, 0.18 * r
+        for qx, qy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):  # four bent strokes around a centre: the classic mark
+            pen.line([(vx + qx * g, vy + qy * L), (vx + qx * g, vy + qy * g), (vx + qx * L, vy + qy * g)],
+                     fill=(220, 40, 40, 255), w=0.015)
+    elif emotion == "amazed":  # sparkles pulse around the head
+        k = 0.09 * r * (0.8 + 0.3 * math.sin(phase * 2 * math.pi))
+        _star(pen, hx - r * 1.15, hy - r * 0.75, k)
+        _star(pen, hx + r * 1.2, hy - r * 0.55, k * 0.8)
+    if emotion in ("happy", "excited", "amazed"):
         for sx in (-1, 1):
             pen.ell(hx + sx * r * 0.58, hy + r * 0.22, 0.13 * r, 0.07 * r, (255, 150, 150, 150), w=0)
         if emotion == "excited":
@@ -464,12 +516,6 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0):
                 pen.d.polygon([pen.p(cx, cy - rr), pen.p(cx + rr * 0.3, cy - rr * 0.3), pen.p(cx + rr, cy),
                                pen.p(cx + rr * 0.3, cy + rr * 0.3), pen.p(cx, cy + rr), pen.p(cx - rr * 0.3, cy + rr * 0.3),
                                pen.p(cx - rr, cy), pen.p(cx - rr * 0.3, cy - rr * 0.3)], fill=(255, 210, 60, 255))
-    elif emotion == "angry":
-        cx, cy, rr = hx + r * 0.98, hy - r * 0.3, 0.2 * r
-        for a in (45, 135, 225, 315):
-            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-            pen.line([(cx + ca * rr * 0.35, cy + sa * rr * 0.35), (cx + ca * rr, cy + sa * rr)], fill=(220, 40, 40, 255),
-                     w=0.02)
     if look["mustache"]:
         mz = hy + 0.25 * r
         pen.ell(hx - 0.13 * r, mz, 0.15 * r, 0.07 * r, INK, w=0)
@@ -561,7 +607,9 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
     pen = _Pen(ImageDraw.Draw(img), s)
     bob = 0.006 * math.sin(phase * 2 * math.pi)
     lean = 0.018 * sway
-    hx, hy, r = CX + lean * 1.6, 0.44 + bob, 0.235  # big head = more expressive
+    # posture: sad hangs the head, angry pushes it forward, amazed/excited lift it
+    hy0 = {"sad": 0.014, "angry": 0.006, "amazed": -0.008, "excited": -0.006}.get(emotion, 0.0)
+    hx, hy, r = CX + lean * 1.6, 0.44 + bob + hy0, 0.235  # big head = more expressive
     suit, tie = look["suit"], look["tie"]
     skin = look.get("skin", SKINS[0])
     female = look.get("gender") == "female"
@@ -661,7 +709,7 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
             .cap(*a["c"], RW, *a["w"], RW * 0.92, WHITE).draw(pen, ink=0.0)
         sx_, sy_ = a["s"]
         ex_, ey_ = a["e"]
-        if a["up"] < 55:  # crease along the inner side of a lowered upper arm
+        if a["up"] < 28:  # crease along the inner side of a hanging upper arm
             nx_, ny_ = -(ey_ - sy_), (ex_ - sx_)
             ln = math.hypot(nx_, ny_) or 1
             k = a["side"] * RE * 0.95 / ln
@@ -687,7 +735,8 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
             pen.ell(hx + sx * r * 0.99, hy + r * 0.3, 0.014, 0.014, (236, 200, 90, 255), w=0.004)
     if look["hat"] == "none":
         _hair(pen, look, hx, hy, r, facing)
-    _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=(0.6 * facing if look_dx is None else look_dx))
+    _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=(0.6 * facing if look_dx is None else look_dx),
+          phase=phase)
     nx = hx + (look_dx if look_dx is not None else 0.6 * facing) * r * 0.06
     pen.arc(nx, hy + r * 0.12, r * 0.075, r * 0.065, 20, 160, w=0.008, fill=_skin(skin, 0.62))
     if look["hat"] != "none":
@@ -765,9 +814,14 @@ class Puppet:
         (lu, lf), (ru, rf) = POSES.get(pose, POSES["down"])
         self.talk += ((mouth / 2.0) - self.talk) * 0.25
         e = self.talk
-        # speech 'beat' gestures: the free hand moves with the voice, the other a little
-        g1 = math.sin(t * 2 * math.pi * 1.15) * (6 + 22 * e)
-        g2 = math.sin(t * 2 * math.pi * 0.8 + 1.3) * (4 + 10 * e)
+        gain, spd_talk, spd_idle, sway_amp, jit = MOTION.get(emotion, MOTION["neutral"])
+        # speech 'beat' gestures: the free hand moves with the voice, the other a little; the feeling sets how
+        # big and how fast (excited people talk with their hands, sad people hardly move)
+        g1 = math.sin(t * 2 * math.pi * 1.15) * (6 + 22 * e) * gain
+        g2 = math.sin(t * 2 * math.pi * 0.8 + 1.3) * (4 + 10 * e) * gain
+        if jit:  # nervous fidgeting (worried) or a frozen tremble (shocked)
+            g1 += math.sin(t * 2 * math.pi * 5.3) * 7 * jit
+            g2 += math.sin(t * 2 * math.pi * 4.1 + 0.7) * 5 * jit
         if pose in ("down", "point", "thinking"):
             ru, rf = ru + max(0, g1) * 1.4 + 10 * e, rf + g1 * 1.6 + 30 * e
             lu, lf = lu + max(0, g2) * 0.6, lf + g2 * 0.8
@@ -785,8 +839,12 @@ class Puppet:
             self.eye_target = self.rnd.choice([-0.9, -0.4, 0.0, 0.4, 0.9, 0.6 * self.facing])
             self.next_eye = t + self.rnd.uniform(0.7, 2.2)
         self.eye += (self.eye_target - self.eye) * 0.45
-        sway = math.sin(t * 2 * math.pi * 0.23) * (0.6 + 0.6 * e)
-        bob = int(((t * (1.6 if e > 0.15 else 0.45)) % 1.0) * 8) % 8
+        sway = math.sin(t * 2 * math.pi * 0.23) * (0.6 + 0.6 * e) * sway_amp
+        if emotion == "angry":
+            sway = 0.7 * facing + sway * 0.4  # leans in
+        elif emotion == "smug":
+            sway = -0.6 * facing + sway * 0.5  # leans back
+        bob = int(((t * (spd_talk if e > 0.15 else spd_idle)) % 1.0) * 8) % 8
         lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
         return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(self.eye, 0.3), bob, _q(sway, 0.5), -1,
                            facing), px)

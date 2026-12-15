@@ -243,6 +243,82 @@ SEASONAL = [
 ]
 
 
+# Neighbour niches for the channel strategist (strategy.py): same viewers, a slightly different shelf.
+# Same format: (angles, brand, topic, Wikipedia title). Topics carry no numbers or years on purpose: the
+# research adds the exact ones (a wrong number in a topic makes a true story fail the check).
+NICHE_SEEDS = {
+    "products": [
+        (("ABSURD", "RISE"), "3M", "The Glue That Failed and Became the Post-it Note", "Post-it Note"),
+        (("ABSURD", "RISE"), "Velcro", "A Dog Walk Full of Burrs Invented Velcro", "Velcro"),
+        (("ABSURD", "RISE"), "Kellogg's", "Corn Flakes Began as a Kitchen Accident", "Corn flakes"),
+        (("ABSURD", "RISE"), "Raytheon", "A Melted Candy Bar Led to the Microwave Oven", "Microwave oven"),
+        (("ABSURD",), "Super Glue", "Super Glue Was Rejected Before It Stuck", "Cyanoacrylate"),
+        (("ABSURD",), "Wham-O", "The Frisbee Got Its Name From a Pie Company", "Frisbee"),
+        (("ABSURD", "MACHINE"), "Monopoly", "Monopoly Was Invented to Warn Against Monopolies", "The Landlord's Game"),
+        (("RISE",), "Rubik's Cube", "The Rubik's Cube Was Built as a Teaching Tool", "Rubik's Cube"),
+        (("ABSURD", "RISE"), "Barbie", "Barbie Was Based on a German Gag Doll", "Bild Lilli doll"),
+        (("ABSURD",), "Pringles", "The Pringles Can Designer Was Buried in One", "Pringles"),
+        (("ABSURD",), "DuPont", "Teflon Was Discovered by Accident", "Polytetrafluoroethylene"),
+        (("ABSURD", "RISE"), "Silly Putty", "Silly Putty Was a Failed War Rubber", "Silly Putty"),
+        (("ABSURD",), "Etch A Sketch", "The Etch A Sketch Nobody Wanted at First", "Etch A Sketch"),
+        (("RISE",), "Mars", "M&M's Were Made for Soldiers", "M&M's"),
+        (("RISE",), "Johnson & Johnson", "The Band-Aid Was Invented for His Wife's Kitchen Cuts", "Band-Aid"),
+        (("RISE", "ABSURD"), "Nestle", "The Chocolate Chip Cookie Was Traded for Free Chocolate", "Chocolate chip cookie"),
+        (("RISE", "MACHINE"), "Tupperware", "Tupperware Only Sold When It Left the Shops", "Tupperware Brands"),
+        (("ABSURD",), "Mattel", "Mr. Potato Head Came Without a Potato", "Mr. Potato Head"),
+        (("ABSURD", "RISE"), "Super Soaker", "A NASA Engineer Invented the Super Soaker", "Super Soaker"),
+        (("RISE",), "Hula hoop", "The Hula Hoop Craze That Sold Millions in Months", "Hula hoop"),
+    ],
+    "marketing": [
+        (("GAMBLE", "RISE"), "Apple", "The '1984' Ad That Aired Nationally Only Once", "1984 (advertisement)"),
+        (("RISE",), "California Milk Processor Board", "'Got Milk?' Sold Milk by Taking It Away", "Got Milk?"),
+        (("RISE", "GAMBLE"), "Volkswagen", "'Think Small': The Ad That Made the Beetle Cool", "Think Small"),
+        (("RISE",), "Coca-Cola", "'I'd Like to Buy the World a Coke' Was Written in an Airport", "Hilltop (advertisement)"),
+        (("RISE", "GAMBLE"), "Dove", "Dove's Real Beauty Campaign", "Dove Campaign for Real Beauty"),
+        (("RISE",), "Coca-Cola", "Share a Coke: Names on Bottles", "Share a Coke"),
+        (("ABSURD",), "Michelin", "The Michelin Man Was Born From a Pile of Tyres", "Bibendum"),
+        (("RISE",), "Apple", "'Think Different': The Ad That Saved Apple's Image", "Think different"),
+        (("WRONG", "ABSURD"), "Taco Bell", "The Taco Bell Chihuahua", "Gidget (dog)"),
+        (("RISE", "MACHINE"), "GEICO", "How a Gecko Sold Car Insurance", "GEICO"),
+    ],
+    "money": [
+        (("COLLAPSE", "MACHINE"), "Charles Ponzi", "The Stamp Trick That Named the Ponzi Scheme", "Charles Ponzi"),
+        (("NUMBERS", "ABSURD"), "Tulip mania", "When One Tulip Bulb Cost as Much as a House", "Tulip mania"),
+        (("COLLAPSE",), "South Sea Company", "The South Sea Bubble That Ruined Isaac Newton", "South Sea Company"),
+        (("COLLAPSE", "ABSURD"), "Ty Inc.", "The Beanie Babies Bubble", "Beanie Babies"),
+        (("GAMBLE", "RIVALRY"), "GameStop", "The GameStop Short Squeeze", "GameStop short squeeze"),
+        (("COLLAPSE", "GAMBLE"), "Long-Term Capital Management", "The Genius Fund That Almost Broke Wall Street",
+         "Long-Term Capital Management"),
+        (("COLLAPSE", "MISTAKE"), "Barings Bank", "One Trader Who Sank Britain's Oldest Merchant Bank", "Barings Bank"),
+        (("COLLAPSE", "MACHINE"), "Madoff", "The Biggest Ponzi Scheme Ever Uncovered", "Madoff investment scandal"),
+        (("COLLAPSE",), "Pets.com", "The Dot-com Bubble Burst", "Dot-com bubble"),
+        (("COLLAPSE", "NUMBERS"), "Wall Street", "Black Monday: The Day the Market Fell Off a Cliff", "Black Monday (1987)"),
+        (("GAMBLE", "COLLAPSE"), "Hunt brothers", "The Brothers Who Tried to Corner the World's Silver", "Silver Thursday"),
+        (("COLLAPSE",), "Mt. Gox", "Mt. Gox: The Bitcoin Exchange That Lost Its Coins", "Mt. Gox"),
+        (("COLLAPSE", "ABSURD"), "Bre-X", "Bre-X: The Gold Mine That Was Never There", "Bre-X"),
+    ],
+    "tech": [
+        (("MISTAKE",), "Xerox", "Xerox Invented the Modern Computer and Let Others Profit", "PARC (company)"),
+        (("MISTAKE", "GAMBLE"), "IBM", "IBM Let Microsoft Keep the Rights to DOS", "IBM Personal Computer"),
+        (("RISE", "GAMBLE"), "Sony", "The Walkman Nobody at Sony Wanted", "Walkman"),
+        (("RISE",), "Motorola", "The Razr: The Phone Everyone Had", "Motorola Razr"),
+        (("RISE",), "Commodore", "The Commodore 64: The Best-Selling Computer Ever", "Commodore 64"),
+        (("RIVALRY", "ABSURD"), "Tetris", "The Cold War Fight Over Who Owned Tetris", "Tetris"),
+        (("WRONG", "MISTAKE"), "Sinclair", "The Sinclair C5: The Electric Car Too Early to Survive", "Sinclair C5"),
+        (("RISE",), "Nintendo", "The Game Boy Beat Better Screens", "Game Boy"),
+        (("WRONG",), "Mattel", "The Power Glove: Cool on TV, Useless at Home", "Power Glove"),
+        (("MISTAKE",), "Apple", "The Apple Lisa: Too Expensive to Sell", "Apple Lisa"),
+        (("COLLAPSE", "GAMBLE"), "Iridium", "Iridium: The Satellite Phone That Went Bankrupt", "Iridium Communications"),
+        (("GAMBLE", "COLLAPSE"), "Concorde", "Concorde: Faster Than Sound, Slower Than Profit", "Concorde"),
+    ],
+}
+
+
+def niche_pool(niche):
+    """All seeds of one niche (the core niche is SEEDS)."""
+    return list(SEEDS) if niche in (None, "", "business") else list(NICHE_SEEDS.get(niche, []))
+
+
 def angle_key(angle):
     """'THE BIG MISTAKE: ...' -> 'MISTAKE'; 'WENT HILARIOUSLY WRONG: ...' -> 'WRONG'."""
     head = str(angle or "").split(":")[0].upper()
@@ -253,17 +329,24 @@ def angle_key(angle):
     return ""
 
 
-def candidates(angle, used, is_repeat, day_seed=0, limit=3):
+def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business"):
     """Unused seeds for this angle (topic and brand not used recently), a different order each day.
+    Outside the core niche the angle is only a preference (a neighbour niche has fewer stories).
     Returns [{'topic', 'brand', 'wiki'}]."""
     import datetime
     import random
     key = angle_key(angle)
-    pool = [s for s in SEEDS if key in s[0]] or []
+    base = niche_pool(niche)
+    pool = [s for s in base if key in s[0]] or []
+    if niche not in (None, "", "business"):
+        rest = [s for s in base if s not in pool]
+        random.Random(day_seed + 1).shuffle(rest)
+        pool = pool + rest
     rnd = random.Random(day_seed)
-    rnd.shuffle(pool)
+    if niche in (None, "", "business"):
+        rnd.shuffle(pool)
     day = datetime.date.fromordinal(day_seed) if day_seed > 700000 else None
-    if day and day.month == 12 and day.day >= 10:
+    if day and day.month == 12 and day.day >= 10 and niche in (None, "", "business"):
         pool = SEASONAL + pool  # in late December the Christmas stories go first
     out = []
     for _angles, brand, topic, wiki in pool:

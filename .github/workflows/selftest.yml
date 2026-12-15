@@ -90,3 +90,7 @@ jobs:
         run: python tests/look_test.py
       - name: Accuracy test (numbers desk + English copy desk)
         run: python tests/accuracy_test.py
+      - name: Quality gates test (8 gates, check -> repair -> recheck, no shortcut)
+        run: python tests/gates_test.py
+      - name: Strategist test (careful niche drift, no repeated stories)
+        run: python tests/strategy_test.py

@@ -1,0 +1,157 @@
+"""Quality gates: each gate checks, repairs, re-checks - and a script that cannot pass never moves on.
+No network. Run: python tests/gates_test.py"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import gates  # noqa: E402
+
+FAILS = []
+
+
+def check(name, cond):
+    print(("PASS " if cond else "FAIL ") + name)
+    if not cond:
+        FAILS.append(name)
+
+
+SRC = ("In 1939 Montgomery Ward gave away 2.4 million copies of the booklet. Robert May wrote it in 1938. "
+       "By 1946 six million copies had gone out. Revenue was $1.2 billion in 1950. The store had 600 shops.")
+
+
+def lt_none(url, data, timeout):
+    class R:
+        status_code = 200
+
+        def json(self):
+            return {"matches": []}
+    return R()
+
+
+def good_script():
+    base = [{"narration": "In 1939 Montgomery Ward gave away 2.4 million booklets.", "emotion": "amazed"},
+            {"narration": "Robert May wrote the story in 1938.", "emotion": "thinking"},
+            {"narration": "Nobody expected a reindeer to sell anything.", "emotion": "neutral"},
+            {"narration": "By 1946 the store had handed out millions more.", "emotion": "happy"},
+            {"narration": "And it became a Christmas legend.", "emotion": "happy"}]
+    return [dict(s) for _ in range(6) for s in base]  # separate dicts (edits must not leak between scenes)
+
+
+class Log:
+    def __init__(self):
+        self.rows = []
+
+    def log(self, *a, **k):
+        self.rows.append(a)
+
+
+def ok_ask(prompt, check_fn):
+    d = {"fixes": []}
+    assert check_fn(d)
+    return d
+
+
+S = Log()
+rep = gates.run(S, good_script(), ask=ok_ask, source=SRC, context="t", brand="Montgomery Ward", post=lt_none)
+check("a clean script passes all 8 gates in order", len(rep) == 8 and all("PASS" in r for r in rep)
+      and [r.split(":")[0] for r in rep] == ["1 FACTS", "2 CLEAN", "3 GRAMMAR", "4 NATIVE", "5 PLAIN", "6 OPENING",
+                                             "7 LENGTH", "8 ACTING"])
+check("every gate is logged for the report", len([r for r in S.rows if r[0] == "gates"]) == 8)
+
+# clean language: strong words anywhere, mild words in the first seconds
+bad = good_script()
+bad[0]["narration"] = "Damn, in 1939 Montgomery Ward gave away 2.4 million booklets."
+bad[7]["narration"] = "The board said the idea was shit. It still worked."
+check("profanity is found (anywhere strong, mild only at the start)", len(gates.clean_problems(bad)) == 2)
+
+
+def clean_ask(prompt, check_fn):
+    d = {"fixes": [{"id": 0, "sentence": "In 1939 Montgomery Ward gave away 2.4 million booklets."},
+                   {"id": 1, "sentence": "The board said the idea was terrible."}]}
+    assert check_fn(d)
+    return d
+
+
+ok, note = gates.gate_clean(clean_ask, bad, "t")
+check("the standards editor repairs it and the gate passes", ok and not gates.clean_problems(bad))
+
+# a gate that cannot be passed stops the script: no shortcut
+bad = good_script()
+bad[3]["narration"] = "The board said the idea was shit."
+try:
+    gates.run(None, bad, ask=None, source=SRC, context="t", brand="Montgomery Ward", post=lt_none)
+    check("an unrepairable gate stops the script", False)
+except gates.GateFailed as e:
+    check("an unrepairable gate stops the script", "2 CLEAN" in str(e))
+check("GateFailed is a stop the fallbacks already handle", issubclass(gates.GateFailed, SystemExit))
+
+# facts
+s = good_script()
+s[3]["narration"] = "Sales hit 9 million in 1947."
+ok, note = gates.gate_facts(None, s, SRC, "t", can_drop=True)
+check("Shorts: an unverifiable middle scene is dropped, the gate passes", ok and all(
+    "9 million" not in x["narration"] for x in s) and len(s) == 29)
+s = good_script()[:5]
+s[3]["narration"] = "Sales hit 9 million in 1947."
+ok, note = gates.gate_facts(None, s, SRC, "t", can_drop=False)
+check("long videos: an unverifiable number that cannot be repaired fails the gate", not ok)
+
+# plain English
+s = good_script()
+s[2]["narration"] = ("Through aggressive vertical integration and relentless focus on economies of scale across every "
+                     "single regional market that the company could possibly reach, Ward grew and grew and grew.")
+check("jargon and a 30+ word sentence are found", len(gates.plain_problems(s)) == 1)
+
+
+def plain_ask(prompt, check_fn):
+    d = {"fixes": [{"id": 0, "sentence": "Ward grew by owning every step, from factory to shop."}]}
+    assert check_fn(d)
+    return d
+
+
+ok, _ = gates.gate_plain(plain_ask, s, "t", [])
+check("the plain-English editor repairs it", ok and not gates.plain_problems(s))
+
+# native read: guarded by code (numbers kept, no profanity)
+
+
+def native_ask(prompt, check_fn):
+    d = {"fixes": [{"scene": 2, "old": "Nobody expected a reindeer to sell anything.",
+                    "new": "Nobody expected a reindeer to sell anything at all."},
+                   {"scene": 1, "old": "Robert May wrote the story in 1938.",
+                    "new": "Robert May wrote the story in 1941."}]}
+    assert check_fn(d)
+    return d
+
+
+s = good_script()[:5]
+ok, note = gates.gate_native(native_ask, s, "t", gates.agents._numbers(SRC))
+check("native editor fixes are applied", s[2]["narration"].endswith("at all."))
+check("a native 'fix' that changes a number is refused", "1938" in s[1]["narration"])
+
+# opening promise
+s = good_script()[:5]
+s[0]["narration"] = "A store once gave away its best idea for free."
+s[1]["narration"] = "Nobody understood why."
+s[2]["narration"] = "It looked like madness."
+
+
+def open_ask(prompt, check_fn):
+    d = {"fixes": [{"id": 0, "sentence": "Montgomery Ward once gave away its best idea for free."}]}
+    assert check_fn(d)
+    return d
+
+
+ok, note = gates.gate_opening(open_ask, s, "Montgomery Ward", "t", [])
+check("the opening names the brand of the title", ok and s[0]["narration"].startswith("Montgomery Ward"))
+
+# length
+check("long videos stay over 8 minutes (mid-roll ads)", not gates.gate_length([{"narration": "word " * 900}],
+                                                                               "long")[0])
+check("a full Short passes the length gate", gates.gate_length(good_script(), "short")[0])
+
+# banked scripts get the no-AI recheck
+check("banked script with a slur is refused", gates.check_only([{"narration": "That bitch of a deal. " * 40}], SRC))
+check("banked clean script passes", not gates.check_only(good_script(), SRC))
+
+sys.exit(1 if FAILS else 0)

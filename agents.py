@@ -221,12 +221,13 @@ def scout_topic(ask, used, angle, kind="Short"):
     return c[0] if c else None
 
 
-def scout_candidates(ask, used, angle, kind="Short"):
+def scout_candidates(ask, used, angle, kind="Short", niche="business"):
     """Returns NEW candidate stories ranked best first: [{'topic', 'brand', 'hook'}]."""
     import trends
     recent = [str(u).split(" - ")[0] for u in used[-12:]]
     import comments
-    prompt = (SCOUT_RULES + trends.hint(recent) + comments.hint(recent) +
+    import strategy
+    prompt = (SCOUT_RULES + strategy.scout_hint(niche) + trends.hint(recent) + comments.hint(recent) +
               f"Format: YouTube {kind}.\nAngle: {angle}\nUsed (newest first): {used_digest(used)}\n"
               "Score each candidate 1-10 on: fame (how many people know the brand), twist (how surprising), "
               "funny (real absurd detail), facts (how well documented, be strict).\n"
@@ -627,22 +628,43 @@ def google_research(topic, brand, kind="Short"):
     return res
 
 
-def choose_story(ask, used, angle, kind="Short"):
+def wiki_of(sources):
+    """'https://en.wikipedia.org/wiki/New_Coke' -> 'New Coke' (the first Wikipedia source), or ''."""
+    for s in sources or []:
+        m = re.search(r"wikipedia\.org/wiki/([^#?\s]+)", str(s))
+        if m:
+            import urllib.parse
+            return urllib.parse.unquote(m.group(1)).replace("_", " ")
+    return ""
+
+
+def wiki_used(wiki, used):
+    """True when this Wikipedia story page was the subject of an earlier video ('[wiki:...]' in history)."""
+    w = str(wiki or "").strip().lower()
+    return bool(w) and any(f"[wiki:{w}]" in str(u).lower() for u in used)
+
+
+def choose_story(ask, used, angle, kind="Short", niche="business"):
     """Story scout + researcher: the best NEW candidate that Google Search confirms as real, with its
-    verified fact sheet. Returns a pick dict (topic, brand, hook, facts, funny, sources) or None."""
+    verified fact sheet. Returns a pick dict (topic, brand, hook, facts, funny, sources, wiki) or None.
+    niche: the shelf the channel strategist chose for today (strategy.py)."""
     # famous, documented stories first (each has its own Wikipedia article), then the AI scout's ideas
     import datetime
     import story_seeds
-    for s in story_seeds.candidates(angle, used, is_repeat, datetime.date.today().toordinal(), limit=2):
+    for s in story_seeds.candidates(angle, used, is_repeat, datetime.date.today().toordinal(), limit=2,
+                                    niche=niche):
+        if wiki_used(s["wiki"], used):
+            continue
         WIKI_HINT[s["topic"]] = s["wiki"]
         r = research_story(s["topic"], s["brand"], kind, ask)
         if r is None:
             break
         if r["real"]:
-            print(f"Agent 'story editor': a seed story - {s['brand']}: {s['topic']}")
+            print(f"Agent 'story editor': a seed story ({niche}) - {s['brand']}: {s['topic']}")
             return dict(topic=s["topic"], brand=s["brand"], facts=r["facts"], funny=r["funny"],
-                        sources=r["sources"], story=r["story"], source_text=r.get("source_text", ""), verified=True)
-    cands = scout_candidates(ask, used, angle, kind)
+                        sources=r["sources"], story=r["story"], source_text=r.get("source_text", ""), verified=True,
+                        wiki=s["wiki"], niche=niche)
+    cands = scout_candidates(ask, used, angle, kind, niche)
     betters = []
     # first the scout's own candidates (they fit the angle), then the researcher's suggested replacements -
     # never a generic 'rise of / from X to Y' history: that makes a dated list, not a story
@@ -652,8 +674,12 @@ def choose_story(ask, used, angle, kind="Short"):
             print("Agent 'researcher' unavailable:", GROUND_LOG[-1:] or "")
             return dict(c, facts=[], funny=[], sources=[], verified=False)
         if r["real"]:
+            wk = wiki_of(r["sources"])
+            if wk and wiki_used(wk, used) and not _words(wk) <= _words(c.get("brand", "")) | {"inc", "company"}:
+                print(f"Agent 'story editor': '{c['topic'][:60]}' is the same story as an earlier video ({wk})")
+                continue
             return dict(c, facts=r["facts"], funny=r["funny"], sources=r["sources"], story=r["story"],
-                        source_text=r.get("source_text", ""), verified=True)
+                        source_text=r.get("source_text", ""), verified=True, wiki=wk, niche=niche)
         b = str(r.get("better") or "").strip()
         if (b and len(b) < 120 and not _GENERIC.search(b) and not is_repeat(b, c["brand"], used, brand_window=0)):
             betters.append((c, b))
@@ -663,7 +689,8 @@ def choose_story(ask, used, angle, kind="Short"):
         r2 = research_story(b, c["brand"], kind, ask)
         if r2 and r2["real"]:
             return dict(c, topic=b, facts=r2["facts"], funny=r2["funny"], sources=r2["sources"],
-                        story=r2["story"], source_text=r2.get("source_text", ""), verified=True)
+                        story=r2["story"], source_text=r2.get("source_text", ""), verified=True,
+                        wiki=wiki_of(r2["sources"]), niche=niche)
     return None
 
 
@@ -746,8 +773,9 @@ def validate_charts(scenes, pick):
 def _nums_ok(text, known):
     """True when every number in text (other than small counts like '3 mistakes') is a known number."""
     import re
+    low = str(text).lower()
     for m in re.finditer(r"\$?(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|b\b|m\b|k\b|%)?",
-                         str(text).lower()):
+                         low):
         try:
             v = float(m.group(1).replace(",", ""))
         except ValueError:
@@ -757,6 +785,14 @@ def _nums_ok(text, known):
         scale = {"trillion": 1e12, "billion": 1e9, "bn": 1e9, "b": 1e9, "million": 1e6, "m": 1e6,
                  "thousand": 1e3, "k": 1e3}.get(m.group(2) or "", 1)
         cands = {v, v * scale}
+        if scale == 1 and v.is_integer() and 1500 <= v <= 2100 and "." not in m.group(1) and m.group(2) != "%":
+            if v % 10 == 0 and re.match(r"'?s\b", low[m.end(1):m.end(1) + 3]):
+                if any(v <= k < v + 10 for k in known):  # 'the 1930s' with 1939 in the research
+                    continue
+                return False
+            if v not in known:  # a YEAR must match exactly: 1941 is not 'about' 1946
+                return False
+            continue
         if not any(abs(c - k) <= max(0.015 * abs(k), 1e-9) for c in cands for k in known if k):
             return False
     return True
