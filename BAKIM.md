@@ -207,3 +207,10 @@ grafiklerde yakın plana kesilir.
 - **Ücretli ürün yerleştirme:** YouTube 16 Kasım 2026'dan beri boş bırakılan alanı "beyan edilmemiş" sayıyor. Her yüklemeden sonra "ücretli ürün yerleştirme yok" beyanı ayrı bir çağrıyla gönderiliyor; reddedilse bile yükleme durmuyor.
 - **Kapak yüzü:** Kapakta gözler açık. Coşkulu yüzün gözleri kapalı olduğu için artık "hayran" yüz kullanılıyor.
 - **"The X Company" markaları:** Açılış kapısı artık "the" kelimesini marka sanmıyor.
+- **Yedek depo yenilendi:** Bugünkü kurallara uymayan eski yedek senaryolar artık depodan atılıyor; depo onların yerine yenilerini yazıyor. Şu an depoda 3 senaryo var, üçü de kapılardan geçiyor: Montgomery Ward, Coca-Cola Noel Baba ve Cabbage Patch.
+- **Uydurma alıntı kilidi:** Editör yapay zekaları, araştırmada olmayan bir cümleyi yeniden tırnak içine alamıyor. Tırnak içindeki ürün adları ("Blue Coral" gibi) alıntı sayılmıyor.
+- **Para tavsiyesi yasağı:** Anlatım izleyiciye "şunu al, buraya yatır" diyemez. YouTube yapay zeka seslerinin finans tavsiyesi vermesini hassas konu sayıyor. Hikayedeki kişilerin sözleri bu yasağa girmiyor.
+- **Tık tuzağı başlık kuyrukları siliniyor:** "You Won't Believe", "Will Shock You", "Gone Wrong" gibi kuyruklar başlıktan atılıyor.
+- **Marka takma adları:** Açılış kontrolü "Coke" kelimesini Coca-Cola, "Big Mac" ifadesini McDonald's sayıyor.
+- **60 gün kuralı:** GitHub, 60 gün hareketsiz kalan herkese açık depoların zamanlanmış işlerini kapatır. Günlük sağlık kontrolü bu işleri her gün yeniden açık tutuyor.
+- **Kayıt adımı:** Durum dosyaları ayrı ayrı kaydediliyor. Biri eksik olsa da diğerleri kaybolmuyor.
