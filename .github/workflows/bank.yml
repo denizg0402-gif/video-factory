@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
-          git add bank/short_*.json 2>/dev/null || true
+          git add -A bank/ 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "script bank"
           git pull --rebase -X theirs && git push

@@ -2,3 +2,4 @@ work/
 output/
 __pycache__/
 failed_stories.json
+bank/_log/

@@ -48,6 +48,36 @@ def topics(kind="short"):
     return out
 
 
+def _problems(d, kind):
+    import gates  # noqa: PLC0415
+    pick = d.get("pick") or {}
+    source = " ".join([str(pick.get("source_text", "")), " ".join(pick.get("facts") or [])])
+    return gates.check_only(d.get("scenes") or [], source, kind)
+
+
+def prune(kind="short", used=None):
+    """Removes banked scripts that would be skipped anyway (fail today's gates, or the story was used since),
+    so they never count as stock and the bank refills with scripts that can really be used."""
+    import agents  # noqa: PLC0415
+    gone = 0
+    for p in files(kind):
+        d = load(p)
+        why = "unreadable" if not d else None
+        if d and used and agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0):
+            why = "story used meanwhile"
+        if d and not why:
+            bad = _problems(d, kind)
+            why = f"fails the quality gates {bad}" if bad else None
+        if why:
+            print("removed from the bank:", (d or {}).get("title", p), "-", why)
+            try:
+                os.remove(p)
+                gone += 1
+            except OSError:
+                pass
+    return gone
+
+
 def take(kind, used):
     """The oldest banked script whose story was not used meanwhile; it is removed from the bank."""
     import agents
@@ -62,10 +92,7 @@ def take(kind, used):
         if agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0):
             print("banked script skipped (story used meanwhile):", d.get("title"))
             continue
-        import gates  # noqa: PLC0415
-        pick = d.get("pick") or {}
-        source = " ".join([str(pick.get("source_text", "")), " ".join(pick.get("facts") or [])])
-        bad = gates.check_only(d.get("scenes") or [], source, kind)
+        bad = _problems(d, kind)
         if bad:  # banked before today's gates existed: it must pass them too, no shortcut around the gates
             print("banked script skipped (fails the quality gates):", d.get("title"), bad)
             continue
@@ -78,8 +105,9 @@ def take(kind, used):
 def fill(n=2):
     import main
     from studio import Studio
-    have = len(files("short"))
     used = json.loads(main.HIST.read_text()) if main.HIST.exists() else []
+    prune("short", used)
+    have = len(files("short"))
     made = 0
     while have + made < MAX and made < n:
         try:

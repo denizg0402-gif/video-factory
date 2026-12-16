@@ -37,5 +37,14 @@ with open(os.path.join("bank", "short_bad.json"), "w") as fh:
 check("broken file ignored", bank.take("short", []) is None)
 bank.save("short", dict(s1, scenes=[{"narration": "Too short."}]))
 check("a banked script that fails the quality gates is never used", bank.take("short", []) is None)
+bank.save("short", dict(s1, scenes=[{"narration": "Too short."}]))
+time.sleep(1.1)
+bank.save("short", s2)
+time.sleep(1.1)
+bank.save("short", s1)
+gone = bank.prune("short", ["Google - Google's name"])
+left = [bank.load(p)["title"] for p in bank.files("short")]
+check("prune drops scripts that fail the gates or whose story was used, so they never count as stock",
+      gone == 2 and left == [s1["title"]])
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)
