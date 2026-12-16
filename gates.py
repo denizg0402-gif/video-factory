@@ -55,8 +55,22 @@ def _words_before(scenes, i):
     return sum(len(str(s.get("narration", "")).split()) for s in scenes[:i])
 
 
+_QUOTED = re.compile(r"[\"“”]([^\"“”]{3,200})[\"“”]")
+
+
+def _new_quote(old, new):
+    """True when an editor's rewrite puts words in quotation marks that were not quoted before: a quote
+    claims someone said exactly this, and the standards desk already removed the ones the research lacks."""
+    norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower()).strip()  # noqa: E731
+    before = {norm(q) for q in _QUOTED.findall(old)}
+    return any(norm(q) not in before for q in _QUOTED.findall(new))
+
+
 def _replace(scenes, i, old, new):
     nar = scenes[i]["narration"]
+    if _new_quote(old, new):
+        print(f"Gate: rewrite refused (adds a quote): '{new[:60]}'")
+        return False
     if old in nar and new:
         scenes[i]["narration"] = re.sub(r"\s{2,}", " ", nar.replace(old, new, 1)).strip()
         return True

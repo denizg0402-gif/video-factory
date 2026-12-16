@@ -965,6 +965,14 @@ def language_check(scenes, protect="", post=None):
 _QUOTE = re.compile(r"[\"“”]([^\"“”]{8,200})[\"“”]")
 
 
+def _is_name(q):
+    """“Blue Coral”, “Think Different”: a short Title-Case name or slogan in quotes, not something a person
+    said (those are checked by the facts desk like any other claim)."""
+    w = q.strip(" .,!?").split()
+    return 0 < len(w) <= 4 and all(x[:1].isupper() or x[:1].isdigit() or x.lower() in ("of", "the", "and", "a")
+                                   for x in w) and not q.rstrip().endswith(("?", "!", "."))
+
+
 def drop_invented_quotes(scenes, source):
     """A quoted sentence is a claim that someone said exactly this. Quotes the research does not contain
     ('The board answered "We were just looking for a new lease."') are invented: that sentence is removed
@@ -977,7 +985,7 @@ def drop_invented_quotes(scenes, source):
         parts = re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”]))\s+", s["narration"])
         keep = []
         for sent in parts:
-            bad = [q for q in _QUOTE.findall(sent) if norm(q) and norm(q) not in src_n]
+            bad = [q for q in _QUOTE.findall(sent) if norm(q) and norm(q) not in src_n and not _is_name(q)]
             if bad:
                 n += 1
                 print(f"Agent 'standards editor': invented quote removed: {sent[:80]}")

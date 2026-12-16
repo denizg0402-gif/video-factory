@@ -97,6 +97,9 @@ def take(kind, used):
             print("banked script skipped (fails the quality gates):", d.get("title"), bad)
             continue
         d["title"] = agents._dehype(d["title"])  # rules may have improved since it was banked
+        pick = d.get("pick") or {}
+        agents.drop_invented_quotes(d.get("scenes") or [], " ".join(
+            [str(pick.get("source_text", "")), " ".join(pick.get("facts") or [])]))  # no quote the research lacks
         print("Using a banked script:", d["title"])
         return d
     return None

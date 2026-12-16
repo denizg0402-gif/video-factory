@@ -401,6 +401,8 @@ nq = agents.drop_invented_quotes(qs, "Apple's slogan: 1,000 songs in your pocket
                                      "your pocket")
 check("invented quote removed, documented quote kept", nq == 1 and "new lease" not in qs[0]["narration"]
       and "Then came Icahn." in qs[0]["narration"] and "thousand songs" in qs[1]["narration"])
+qn = sc(['Samsung released the "Blue Coral" and "Black Pearl" colors that week.'])
+check("a quoted product name is not an invented quote", agents.drop_invented_quotes(qn, "Galaxy S7 colours") == 0)
 check("a short date opening is a weak opening", bool(agents._BAD_OPENING.match("On December 27, 1996, Marvel filed.")))
 
 # 14. description sentences with a number nobody checked are dropped (a worked-out 'every 0.88 seconds')

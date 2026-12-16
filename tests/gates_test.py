@@ -180,5 +180,10 @@ s = good_script()[:5]
 s[2]["narration"] = "Madoff promised steady returns. You should invest your savings in index funds."
 check("advice to the viewer is caught; a story's own quote is not",
       [x[1] for x in gates.clean_problems(s, strong_only=True)] == ["You should invest your savings in index funds."])
+s = good_script()[:5]
+s[1]["narration"] = "Critics scoffed, Santa already wears red."
+check("an editor may not turn words back into a quote",
+      not gates._replace(s, 1, "Critics scoffed, Santa already wears red.", 'Critics scoffed, "Santa already wears red."')
+      and gates._replace(s, 1, "Critics scoffed, Santa already wears red.", "Critics laughed at the idea."))
 
 sys.exit(1 if FAILS else 0)
