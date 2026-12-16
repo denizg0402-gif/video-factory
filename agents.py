@@ -1028,12 +1028,17 @@ def _calm_caps(t):
 _HYPE_TAIL = re.compile(r"(?:\s*[:\-\u2013\u2014|,]|(?<=[?!]))\s*(?:the\s+)?(?:shocking|unbelievable|insane|crazy|untold|real|hidden|"
                         r"surprising|incredible|wild)\s+(?:truth|story|reason|secret|twist)s?\s*[!?.]*$", re.I)
 _HYPE_WORD = re.compile(r"\b(?:shocking|unbelievable|insane|mind[- ]blowing|jaw[- ]dropping)\s+", re.I)
+# baity tails that promise a feeling instead of saying what happened (the YouTube "misleading" family)
+_HYPE_PHRASE = re.compile(r"\s*[(\[]?(?:[-:\u2013\u2014|,]\s*)?(?:that\s+)?(?:(?:you|you'll|you\s+will)\s+(?:won[’']?t|will\s+not|never)\s+believe"
+                          r"(?:\s+what\s+happened(?:\s+next)?)?|(?:will|would)\s+shock\s+you|nobody\s+talks\s+about"
+                          r"|gone\s+wrong)[)\]]?\s*[!?.]*$", re.I)
 
 
 def _dehype(title):
     """'Why Samsung Recalled the Note 7: The Shocking Truth' -> 'Why Samsung Recalled the Note 7'.
     Empty hype makes a title look like clickbait; the specific claim is what earns the click."""
     t = _HYPE_TAIL.sub("", str(title)).strip()
+    t = _HYPE_PHRASE.sub("", t).strip()
     t2 = _HYPE_WORD.sub("", t).strip()
     t = t2[0].upper() + t2[1:] if len(t2) >= 15 else t
     return t if len(t) >= 15 else str(title)

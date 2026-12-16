@@ -176,6 +176,9 @@ check("hype tail removed after '?'", agents._dehype("Why Did Samsung Let 35 Phon
 check("hype word removed", agents._dehype("The Shocking Mistake That Sank Nokia") == "The Mistake That Sank Nokia")
 check("real verbs kept", agents._dehype("Coca-Cola's $1.5 Million Secret That Shocked Pepsi")
       == "Coca-Cola's $1.5 Million Secret That Shocked Pepsi")
+check("baity tails removed", agents._dehype("How Kodak Lost Everything (You Won't Believe What Happened)")
+      == "How Kodak Lost Everything" and agents._dehype("The Untold Truth About Nokia You Won't Believe")
+      == "The Untold Truth About Nokia")
 check("too short after cleaning -> unchanged", agents._dehype("Note 7: The Untold Story") == "Note 7: The Untold Story")
 
 # 9. tags people search for
