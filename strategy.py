@@ -182,7 +182,8 @@ def scout_hint(niche):
     if niche == "business" or niche not in NICHES:
         return ""
     return (f"TODAY'S NICHE: {NICHES[niche]}. Stay inside it (still a true, famous, well-documented story with a "
-            "business twist).\n")
+            "business twist). It is a STORY from the past, never tips, predictions or advice about money, health "
+            "or investing.\n")
 
 
 def main():

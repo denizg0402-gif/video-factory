@@ -33,6 +33,10 @@ STRONG = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|bastard\w*|asshole\w*|cunt\w*|
 # moderate words: fine later in a video, but in the first seconds YouTube may limit ads -> repaired there
 # (never a reason to stop a video: 'Netflix killed Blockbuster' is ordinary business English)
 MILD = re.compile(r"\b(damn\w*|hell|crap\w*|sucks?|pissed|screw(?:ed)? (?:up|over)|bloody)\b", re.I)
+# a story channel never tells the viewer what to do with money (YouTube: AI voices on finance = sensitive topic)
+ADVICE = re.compile(r"\b(?:you\s+(?:should|must|need\s+to|ought\s+to|have\s+to)\s+(?:buy|sell|invest|short|bet|put\s+your)"
+                    r"|(?:buy|sell)\s+(?:this|these|the)\s+(?:stocks?|shares?|coins?|crypto)\b|(?:not\s+)?financial\s+advice"
+                    r"|invest(?:ing)?\s+your\s+(?:money|savings))", re.I)  # second person only: a Ponzi STORY may quote promises
 JARGON = re.compile(r"\b(EBITDA|amorti[sz]ation|arbitrage|derivatives?|securiti[sz]ation|quantitative easing|"
                     r"fiduciary|market capitali[sz]ation|P/E ratio|synerg(?:y|ies)|vertical integration|"
                     r"economies of scale|leveraged buyout|liquidity|accrual|capex|opex|KPIs?|B2B|B2C|"
@@ -107,7 +111,8 @@ def gate_facts(ask, scenes, source, context, can_drop=True):
 def clean_problems(scenes, strong_only=False):
     out = []
     for i, sent in _sentences(scenes):
-        if STRONG.search(sent) or (not strong_only and MILD.search(sent) and _words_before(scenes, i) < 25):
+        if (STRONG.search(sent) or ADVICE.search(sent)
+                or (not strong_only and MILD.search(sent) and _words_before(scenes, i) < 25)):
             out.append((i, sent))
     return out
 
@@ -118,10 +123,11 @@ def gate_clean(ask, scenes, context):
         return True, "clean"
     for _ in range(2):
         fixes = _rewrite(ask, "You are the STANDARDS EDITOR of a family-friendly YouTube channel. Rewrite each "
-                              "sentence without profanity, slurs or graphic words (advertiser-friendly), same "
-                              "meaning and facts, same length.", bad, context)
+                              "sentence without profanity, slurs or graphic words (advertiser-friendly) and "
+                              "without telling the viewer what to do with money (we tell stories, never give "
+                              "financial advice), same meaning and facts, same length.", bad, context)
         for k, new in fixes.items():
-            if not (STRONG.search(new) or MILD.search(new)):
+            if not (STRONG.search(new) or MILD.search(new) or ADVICE.search(new)):
                 _replace(scenes, bad[k][0], bad[k][1], new)
         bad = clean_problems(scenes)
         if not bad:

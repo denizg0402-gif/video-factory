@@ -176,5 +176,9 @@ s = good_script()[:5]
 s[0]["narration"] = "Coca-Cola once changed its formula."
 ok, note = gates.gate_opening(None, s, "The Coca-Cola Company", "t", [])
 check("'The X Company': the brand word is found, not 'the'", ok and "brand in the opening" in note)
+s = good_script()[:5]
+s[2]["narration"] = "Madoff promised steady returns. You should invest your savings in index funds."
+check("advice to the viewer is caught; a story's own quote is not",
+      [x[1] for x in gates.clean_problems(s, strong_only=True)] == ["You should invest your savings in index funds."])
 
 sys.exit(1 if FAILS else 0)
