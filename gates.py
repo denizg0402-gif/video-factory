@@ -219,14 +219,23 @@ def gate_plain(ask, scenes, context, known):
     return not long_left, f"{len(bad)} hard sentences left"
 
 
+_DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-"})
+ALIASES = {"coca-cola": ["coke"], "pepsico": ["pepsi"], "volkswagen": ["vw"], "mcdonald": ["big mac"],
+           "international": ["ibm"], "general": ["gm", "ge"], "hewlett-packard": ["hp"], "kentucky": ["kfc"],
+           "federal": ["fedex"], "anheuser-busch": ["budweiser"], "alphabet": ["google"], "meta": ["facebook"]}
+
+
 def gate_opening(ask, scenes, brand, context, known):
     b = [w for w in re.findall(r"[A-Za-z0-9&][\w&.'’-]*", str(brand or ""))
          if w.lower() not in ("the", "a", "an", "of", "and")]
     if not b or not scenes:
         return True, "no brand to check"
-    key = re.sub(r"['’]s$", "", b[0].lower())
-    head = " ".join(str(s.get("narration", "")) for s in scenes[:3]).split()[:45]
-    if any(key in w.lower() for w in head):
+    key = re.sub(r"['’]s$", "", b[0].lower().translate(_DASHES))
+    head = " ".join(str(s.get("narration", "")) for s in scenes[:3]).translate(_DASHES).split()[:45]
+    words = [re.sub(r"[^\w-]|['’]s$", "", w.lower()) for w in head]
+    joined = " ".join(words)
+    if any(key in w for w in words) or any(re.search(rf"(?<![\w-]){re.escape(a)}(?![\w-])", joined)
+                                           for a in ALIASES.get(key, [])):
         return True, "brand in the opening"
     first = scenes[0]["narration"]
     fixes = _rewrite(ask, f"You are the OPENING EDITOR. The viewer clicked a video about {brand}. Rewrite this "

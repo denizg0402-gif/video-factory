@@ -185,5 +185,9 @@ s[1]["narration"] = "Critics scoffed, Santa already wears red."
 check("an editor may not turn words back into a quote",
       not gates._replace(s, 1, "Critics scoffed, Santa already wears red.", 'Critics scoffed, "Santa already wears red."')
       and gates._replace(s, 1, "Critics scoffed, Santa already wears red.", "Critics laughed at the idea."))
+op = lambda n, b: gates.gate_opening(None, [{"narration": n}], b, "t", [])[1]  # noqa: E731
+check("opening: 'Coke' counts for Coca-Cola, 'large' does not count for GE",
+      op("Coke painted Santa red.", "Coca-Cola") == "brand in the opening"
+      and "warning" in op("A large firm made light bulbs.", "General Electric"))
 
 sys.exit(1 if FAILS else 0)
