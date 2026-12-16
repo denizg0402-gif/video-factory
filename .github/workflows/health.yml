@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # only to keep the video schedules switched on (see the last step)
 
 jobs:
   check:
@@ -62,3 +63,13 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           NTFY_TOPIC: ${{ inputs.quiet && 'none' || secrets.NTFY_TOPIC }}
           GH_TOKEN: ${{ github.token }}
+      - name: Keep the schedules switched on
+        # GitHub switches off scheduled workflows of a public repository after 60 days without activity.
+        # The daily commits already count as activity; this is the safety net (harmless if already on).
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for w in long.yml shorts.yml bank.yml health.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$w/enable" >/dev/null && echo "on: $w" || echo "could not check $w"
+          done
