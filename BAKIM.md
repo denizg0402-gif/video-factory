@@ -7,15 +7,15 @@ Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
 
 - Günde 5 deneme saati var (04:17, 07:43, 10:37, 13:07, 16:23 Türkiye saati). GitHub zamanlanmış işleri bazen saatlerce geç başlatıyor; ilk çalışan videoyu üretir, diğerleri saniyeler içinde atlar (bir gün uzun video, ertesi gün Shorts). Uzun video 22:00'de, Shorts 21:00'de (TR) yayına girer (New York'ta 14:00 / 13:00, Londra'da 19:00 / 18:00 - 2026 zamanlama araştırmalarına göre); geç kalırsa hazır olduktan 30 dakika sonra.
 - Video kalite kontrolünden geçer, sorun varsa baştan üretilir.
-- YouTube denetimi onaylandıysa video kendiliğinden yüklenir ve uzun video 22:00'de, Shorts 21:00'de (TR) yayına girer.
-- Onaylanmadıysa zip dosyası gelir, videoyu elle yüklersin.
+- Video kendiliğinden yüklenir; uzun video 22:00'de, Shorts 21:00'de (TR) yayına girer. YouTube 2 Kasım 2026'dan beri denetimsiz API projelerinin yüklemelerini gizliye kilitlemiyor (API revision history), yani elle yüklemeye gerek yok.
+- Yine de bir gün kilitlenirse (beklenmiyor) zip dosyası gelir, videoyu elle yüklersin.
 
 ## Bildirimler ne demek
 
 | Bildirim | Anlamı | Ne yapmalısın |
 | --- | --- | --- |
 | "... uploaded to YouTube - goes public ..." | Video yüklendi | Hiçbir şey |
-| "... is ready - upload it by hand" | YouTube henüz otomatik yüklemeye izin vermiyor | Bildirime dokun, zip'i indir, videoyu YouTube'a yükle |
+| "... is ready - upload it by hand" | YouTube yüklemeyi kilitledi (2 Kasım 2026'dan beri beklenmiyor) | Bildirime dokun, zip'i indir, videoyu YouTube'a yükle |
 | "... FAILED" | O deneme başarısız oldu | Bekle, günün ilerleyen saatlerinde otomatik tekrar denenir |
 | "Boardroom Tales: bakim gerekiyor" | Bir anahtar bozuldu ya da video çıkmadı | Bildirimdeki Türkçe talimatı uygula |
 | "YouTube code: XXXX" | YouTube bağlantısı kuruluyor | google.com/device adresine kodu yaz |
@@ -199,3 +199,11 @@ grafiklerde yakın plana kesilir.
   - teknoloji iş tarihi (tech)
 - **Strateji beyni nasıl karar veriyor:** Her hafta kalan hikaye stokuna ve izlenmelere bakıyor. Konu karışımını haftada en fazla 10 puan değiştiriyor; ana niş hikayesi oldukça en az %30 kalıyor. Kararlarını gerekçesiyle strategy.json'a ve haftalık rapora yazıyor. Yapay zeka çağırmıyor, kotası yok, hata vermez.
 - **Testler:** gates_test, strategy_test, look_test (duygular).
+
+## 16 Aralık taraması (hata avı)
+- **Yedek senaryo deposu:** Testler gerçek depoya dokunup yedek senaryoları silmişti. Geri yüklendi ve depo yeni kurallarla yeniden dolduruldu. Duman testi artık geçici bir depo, geçici bir geçmiş ve geçici bir başarısız-hikaye listesi kullanıyor.
+- **Strateji ısınması:** İlk 12 video her zaman ana nişten (iş hikayeleri) geliyor; YouTube önce kanalın ne olduğunu öğreniyor. Komşu nişler ondan sonra açılıyor. Performans Shorts ve uzun videoda ayrı ayrı karşılaştırılıyor.
+- **Kapıdan dönen hikaye:** Bir kalite kapısından geçemeyen hikaye o gün için kaydediliyor (failed_stories.json). İkinci deneme ve Shorts yedeği başka bir hikaye seçiyor.
+- **Ücretli ürün yerleştirme:** YouTube 16 Kasım 2026'dan beri boş bırakılan alanı "beyan edilmemiş" sayıyor. Her yüklemeden sonra "ücretli ürün yerleştirme yok" beyanı ayrı bir çağrıyla gönderiliyor; reddedilse bile yükleme durmuyor.
+- **Kapak yüzü:** Kapakta gözler açık. Coşkulu yüzün gözleri kapalı olduğu için artık "hayran" yüz kullanılıyor.
+- **"The X Company" markaları:** Açılış kapısı artık "the" kelimesini marka sanmıyor.

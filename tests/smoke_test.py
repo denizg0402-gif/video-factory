@@ -27,6 +27,16 @@ agents._wiki = lambda params, tries=3: {"query": {"search": [], "pages": []}}  #
 import long_video as lv  # noqa: E402
 import main  # noqa: E402
 import scene as sc  # noqa: E402
+import bank as _bank  # noqa: E402
+import gates as _gates  # noqa: E402
+import tempfile as _tf  # noqa: E402
+# never touch the REAL script bank, story history or failed-story list of the repository (a test that fell
+# back to the bank once deleted the banked scripts - 15 Dec)
+_bank.BANK = _tf.mkdtemp()
+_gates.FAILED = os.path.join(_tf.mkdtemp(), "failed.json")
+_REAL_HIST = main.HIST
+main.HIST = main.pathlib.Path(_tf.mkdtemp()) / "topics.json"
+lv.HIST = main.HIST
 import visuals  # noqa: E402
 
 import tempfile  # noqa: E402

@@ -25,8 +25,11 @@ st = strategy.load(os.path.join(tempfile.mkdtemp(), "none.json"))
 check("starts on the core niche with a small neighbour share", st["weights"]["business"] >= 0.8
       and abs(sum(st["weights"].values()) - 1) < 1e-6)
 d = datetime.date(2026, 12, 20)
-check("the niche of a day is stable", strategy.pick_niche(d, st) == strategy.pick_niche(d, st))
-days = [strategy.pick_niche(d + datetime.timedelta(k), st) for k in range(200)]
+check("warm-up: the channel's first videos are all core stories",
+      all(strategy.pick_niche(d + datetime.timedelta(k), st, produced=k % strategy.WARMUP) == "business"
+          for k in range(60)))
+check("the niche of a day is stable", strategy.pick_niche(d, st, 50) == strategy.pick_niche(d, st, 50))
+days = [strategy.pick_niche(d + datetime.timedelta(k), st, 50) for k in range(200)]
 check("mostly core, sometimes the neighbour", 0.7 < days.count("business") / 200 < 0.97 and "products" in days)
 check("niches without a share are never picked", not ({"money", "tech", "marketing"} & set(days)))
 
@@ -44,6 +47,11 @@ items = ([{"kind": "short", "views": 300, "age_days": 10, "niche": "business"} f
 new2, why2 = strategy.weekly([], agents.is_repeat, items, state={"weights": dict(strategy.DEFAULT), "log": []},
                              today=d)
 check("a better-watched niche grows a step", new2["weights"]["products"] > strategy.DEFAULT["products"])
+mixed = ([{"kind": "short", "views": 1000, "age_days": 10, "niche": "business"} for _ in range(3)]
+         + [{"kind": "long", "views": 10, "age_days": 10, "niche": "products"} for _ in range(3)]
+         + [{"kind": "long", "views": 10, "age_days": 10, "niche": "business"} for _ in range(3)])
+check("Shorts and long videos are compared within their own format",
+      abs(strategy.performance(mixed).get("products", 0) - 1.0) < 1e-9)
 check("but never more than 10 points a week", new2["weights"]["products"] - strategy.DEFAULT["products"]
       <= strategy.MAX_MOVE + 1e-6)
 check("every decision is logged with its reason", new2["log"][-1]["why"] and new2["updated"] == d.isoformat())

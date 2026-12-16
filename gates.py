@@ -200,10 +200,11 @@ def gate_plain(ask, scenes, context, known):
 
 
 def gate_opening(ask, scenes, brand, context, known):
-    b = str(brand or "").split()
+    b = [w for w in re.findall(r"[A-Za-z0-9&][\w&.'’-]*", str(brand or ""))
+         if w.lower() not in ("the", "a", "an", "of", "and")]
     if not b or not scenes:
         return True, "no brand to check"
-    key = b[0].lower().strip("'’s")
+    key = re.sub(r"['’]s$", "", b[0].lower())
     head = " ".join(str(s.get("narration", "")) for s in scenes[:3]).split()[:45]
     if any(key in w.lower() for w in head):
         return True, "brand in the opening"
@@ -227,7 +228,31 @@ def gate_length(scenes, kind):
     return words >= lo, f"{words} words (minimum {lo})"
 
 
-def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None):
+FAILED = "failed_stories.json"
+
+
+def failed_today(path=None):
+    """Stories that failed a gate TODAY: the next attempt (same workflow run) must pick another story."""
+    import datetime
+    import json
+    try:
+        d = json.load(open(path or FAILED))
+        return list(d.get("stories") or []) if d.get("date") == str(datetime.date.today()) else []
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def remember_failed(story, path=None):
+    import datetime
+    import json
+    if not story:
+        return
+    d = {"date": str(datetime.date.today()), "stories": failed_today(path) + [story]}
+    with open(path or FAILED, "w") as f:
+        json.dump(d, f)
+
+
+def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None, story=""):
     """Runs all gates in order. Logs each one; raises GateFailed on the first gate that cannot be passed."""
     known = agents._numbers(source + " " + " ".join(str(s.get("narration", "")) for s in scenes))
     steps = [
@@ -248,6 +273,7 @@ def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None):
         if S is not None:
             S.log("gates", label, "ok" if ok else "fail", note)
         if not ok:
+            remember_failed(story)  # the next attempt today picks a different story
             raise GateFailed(f"quality gate {name} failed: {note}")
     return report
 

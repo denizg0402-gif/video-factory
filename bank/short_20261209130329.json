@@ -1,0 +1,286 @@
+{
+ "topic": "Samsung Galaxy Note 7: The Phone That Exploded Everywhere",
+ "title": "Why Did Samsung Let 35 Phones Fail? The Shocking Truth",
+ "hook_text": "92 REPORTS",
+ "description": "A calm narrator walks you through Samsung's biggest misfire. The story ends with a question that loops back.",
+ "tags": [
+  "Samsung",
+  "Note7",
+  "product recall",
+  "business failure",
+  "tech history"
+ ],
+ "cast": {
+  "main": {
+   "hat": "hardhat",
+   "hair": "spiky",
+   "mustache": false,
+   "beard": false,
+   "glasses": true,
+   "suit_color": "#0a3d62",
+   "hat_color": "#1e272e"
+  },
+  "rival": null
+ },
+ "scenes": [
+  {
+   "narration": "Did you know Samsung logged 92 exploding phones in the U.S., enough to make any reviewer’s hair stand?",
+   "emotion": "shocked",
+   "background": "a sleek Samsung testing lab with glowing equipment",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_in",
+   "prop": "phone",
+   "effect": "none",
+   "gag": "none",
+   "extras": 2,
+   "mood": "day",
+   "sign_text": "",
+   "search": "lab bench",
+   "chart": {
+    "type": "counter",
+    "title": "U.S. Reports",
+    "prefix": "",
+    "suffix": "",
+    "source": "",
+    "points": [
+     [
+      "Reports",
+      92.0
+     ]
+    ]
+   },
+   "image_prompt": ""
+  },
+  {
+   "narration": "By early September 35 failures—under 0.2% of sales—still sparked panic.",
+   "emotion": "thinking",
+   "background": "a bustling Samsung showroom with bright displays",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "none",
+   "effect": "none",
+   "gag": "none",
+   "extras": 3,
+   "mood": "warm",
+   "sign_text": "",
+   "search": "showroom floor",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "On 31 August shipments were delayed for extra tests.",
+   "emotion": "worried",
+   "background": "a corporate office with a large world map on the wall",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_across",
+   "prop": "briefcase",
+   "effect": "none",
+   "gag": "none",
+   "extras": 1,
+   "mood": "day",
+   "sign_text": "",
+   "search": "office desk",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "On 2 September sales stopped and a global exchange offered an S7.",
+   "emotion": "neutral",
+   "background": "a busy customer service center with phones ringing",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "phone",
+   "effect": "none",
+   "gag": "none",
+   "extras": 4,
+   "mood": "crisis",
+   "sign_text": "",
+   "search": "call center",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "The U.S. safety board recalled the Note 7 on 15 September for burns and damage.",
+   "emotion": "shocked",
+   "background": "a government office with a large notice board",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "none",
+   "effect": "smoke",
+   "gag": "fall_over",
+   "extras": 2,
+   "mood": "crisis",
+   "sign_text": "",
+   "search": "notice board",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "The FAA banned it on 14 October—the only gadget ever grounded in the sky.",
+   "emotion": "smug",
+   "background": "an airport gate with empty seats",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_across",
+   "prop": "none",
+   "effect": "none",
+   "gag": "spin",
+   "extras": 0,
+   "mood": "night",
+   "sign_text": "",
+   "search": "airport gate",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "On 11 October Samsung retired it and released “Blue Coral” and “Black Pearl” S7 Edge colors, as if paint fixes fire.",
+   "emotion": "sad",
+   "background": "a factory floor with painted phones on a conveyor",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_in",
+   "prop": "box",
+   "effect": "fire",
+   "gag": "shiver",
+   "extras": 1,
+   "mood": "cold",
+   "sign_text": "",
+   "search": "assembly line",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "So, would you trust a phone banned in the air? Comment below and watch again.",
+   "emotion": "excited",
+   "background": "a cozy studio with a single spotlight",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "none",
+   "effect": "none",
+   "gag": "jump",
+   "extras": 0,
+   "mood": "day",
+   "sign_text": "",
+   "search": "studio set",
+   "chart": null,
+   "image_prompt": ""
+  }
+ ],
+ "verify": [
+  "All scenes align with the verified fact sheet; no contradictions detected.",
+  "92 reports of batteries overheating in the United States were cited by the CPSC on 15 September 2016.",
+  "Samsung received 35 reports of battery failure on 1 September 2016, less than 0.2 percent of volume sold.",
+  "Shipments were delayed on 31 August 2016 for extra quality tests after explosion reports.",
+  "Sales were suspended and a global exchange announced on 2 September 2016.",
+  "The FAA and DOT banned the Note 7 from flights on 14 October 2016, even when turned off.",
+  "Production permanently ended on 11 October 2016.",
+  "Airlines Qantas, Virgin Australia, Singapore Airlines banned the handset effective midnight 15 October 2016."
+ ],
+ "angle": "THE COLLAPSE: how a giant fell",
+ "brand": "Samsung",
+ "research_sources": [
+  "Wikipedia: Samsung",
+  "Wikipedia: Samsung Electronics",
+  "Wikipedia: Samsung Galaxy",
+  "Wikipedia: Samsung Galaxy S series"
+ ],
+ "verified": true,
+ "pick": {
+  "topic": "Samsung Galaxy Note 7: The Phone That Exploded Everywhere",
+  "brand": "Samsung",
+  "hook": "Samsung’s 2016 flagship lit up the market—literally—when its batteries started catching fire, forcing a global recall of 2.5 million phones.",
+  "facts": [
+   "On 31 August 2016 Samsung delayed shipments of the Galaxy Note 7 in some regions to perform additional product‑quality tests after user reports of batteries exploding while charging.",
+   "On 2 September 2016 Samsung suspended sales of the Note 7 and announced a worldwide product‑exchange program offering another Note 7, a Galaxy S7, or an S7 Edge.",
+   "On 1 September 2016 Samsung said it had received 35 reports of battery failure, which accounted for less than 0.2 percent of the entire volume sold.",
+   "The U.S. Consumer Product Safety Commission issued an official recall notice on 15 September 2016 and said Samsung had received at least 92 reports of the batteries overheating in the United States, including 26 reports of burns and 55 reports of property damage.",
+   "On 11 October 2016 Samsung announced it would permanently end production of the Note 7 in the interest of customer safety.",
+   "On 14 October 2016 the U.S. Federal Aviation Administration and the Department of Transportation’s Pipeline and Hazardous Materials Safety Administration banned the Note 7 from being taken aboard any airline flight, even if powered off.",
+   "Qantas, Virgin Australia and Singapore Airlines banned the carriage of Note 7s on their aircraft effective midnight on 15 October 2016.",
+   "Mexico’s largest airlines Aeromexico, Interjet, Volaris and VivaAerobus also banned the handset.",
+   "Samsung hoped to recover lost sales from the Note 7 by introducing new colors such as Blue Coral and Black Pearl for the Galaxy S7 Edge."
+  ],
+  "funny": [
+   "The Note 7 was banned from airline cabins by the FAA and DOT even when the phone was turned off, making it the only consumer gadget ever grounded in the sky.",
+   "Despite the disaster, Samsung tried to cheer shoppers by launching new “Blue Coral” and “Black Pearl” colors for the unrelated Galaxy S7 Edge, as if a fresh paint job could fix a fire‑hazard phone."
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia: Samsung",
+    "uri": "https://en.wikipedia.org/wiki/Samsung"
+   },
+   {
+    "title": "Wikipedia: Samsung Electronics",
+    "uri": "https://en.wikipedia.org/wiki/Samsung_Electronics"
+   },
+   {
+    "title": "Wikipedia: Samsung Galaxy",
+    "uri": "https://en.wikipedia.org/wiki/Samsung_Galaxy"
+   },
+   {
+    "title": "Wikipedia: Samsung Galaxy S series",
+    "uri": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+   }
+  ],
+  "story": "Samsung Galaxy Note 7 suffered battery explosions leading to worldwide bans and a permanent production halt.",
+  "source_text": "### Wikipedia: Samsung\nSamsung Group  (Korean: 삼성; pronounced [sʰamsɔŋ]; stylised as SΛMSUNG) is a South Korean multinational manufacturing conglomerate headquartered in the Samsung Town office complex in Seoul. The group consists of numerous affiliated businesses, most of which operate under the Samsung brand, and is the largest chaebol (family-controlled conglomerates in South Korea). As of 2024, Samsung has the world's fifth-highest brand value.\nFounded in 1938 by Lee Byung-chul as a trading company, Samsung diversified into various sectors, including food processing, textiles, insurance, securities, and retail, over the next three decades. In the late 1960s, Samsung entered the electronics industry, followed by the construction and shipbuilding sectors in the mid-1970s—areas that would fuel its future growth. After Lee died in 1987, Samsung was divided into five business groups: Samsung Group, Shinsegae Group, CJ Group, Hansol Group, and JoongAng Group.\nKey affiliates of Samsung include Samsung Electronics, the world's largest information technology company, consumer electronics maker and chipmaker by 2017 revenues; Samsung Heavy Industries, the world's second-largest shipbuilder by 2010 revenues; and Samsung Engineering and Samsung C&T Corporation, ranked 13th and 36th among global construction companies, respectively. Other significant subsidiaries are Samsung Life Insurance, the 14th-largest life insurance company globally, and Cheil Worldwide, the world's 15th-largest advertising agency by 2012 revenues.\n\n\n\n[Samsung Galaxy S series] === Samsung Galaxy S4 ===\n\nThe Samsung Galaxy S4 was announced by Samsung on 14 March 2013. More than 80 million units of the Galaxy S4 were sold, making it one of the best selling S series phones. Some of the highlighted features mostly include the Air Gestures (using the device's proximity and light sensors) and an IR blaster. The Galaxy S4 is one of only two Samsung mobile phones to be equipped with thermometer and hygrometer sensors (the other being the Galaxy Note 3). Some praised the innovation inherent in all of the Galaxy S4's new features, while others criticized it as feature creep.\nOther variants of the device are the rugged and water-resistant S4 Active, the lower-priced mid-class S4 Mini, as well as the hybrid S4 Zoom, which is equipped with an optical zoom lens with 10× magnification, more powerful Xenon flash, tripod mount, and rotary knob lens ring, combining a mobile phone with a dedicated digital camera.\n\n\n\n[Samsung Galaxy S series] === Samsung Galaxy S9 ===\n\nThe Samsung Galaxy S9 series were unveiled on 25 February 2018 at the Mobile World Congress, with an improved camera, redesigned back panel and improved internals. The fingerprint scanner on the back is relocated to below the rear-facing camera, and the earpiece becomes an additional speaker for stereo sound. It is the first flagship phone by Samsung to support recording 2160p (4K) at 60 frames per second (twice as much as the preceding Galaxy S5 to S8), 1080p@240 frames per second (four times as much as the S5 to S8) and super slow motion at 960 frames per second for a limited duration. The first two frame rates are the first increase in the series since the 2014 Samsung Galaxy S5.\nIts camera has a variable aperture which can switch between f/1.5 and f/2.4, making it the first mobile phone since the 2009 Nokia N86 with a variable aperture camera (excluding hybrid camera phones such as the Samsung Galaxy S4 Zoom and K Zoom). A subsequent software update retrofitted the feature of warning the user about flaws in photographs such as blinking eyes and blur, which was first implemented on the Galaxy Note 9.\n\n\n\n[Samsung Galaxy S series] === Samsung Galaxy S21 ===\n\nSamsung announced the Galaxy S21 series on 14 January 2021. They are the first S series lineup to feature 5G models only during launch. On 4 January 2022, the Galaxy S21 FE was released, a mid-range variant of the S21 containing similar cameras and performance but with lower features.\nThese smartphones lack the microSD expandable storage previously included on nearly every Galaxy S series except the Galaxy S6 series, the Galaxy S10 5G, and the Galaxy S20 5G UW. As with their predecessor, the Galaxy S21 series also lacks a headphone jack.\nThis was the first S-series phone to get support for the \"S-Pen\" stylus on the S21 Ultra, which was an exclusive feature for the Note series, though the S21 Ultra lacks the Note's compartment to house the stylus inside the unit. The series also feature an adaptive refresh rate that could go from 10–120 Hz. The S21 series also drops MST technology previously used for Samsung Pay which gave Galaxy phones the ability to pay without needing NFC.\n\n\n\n[Samsung Electronics] ==== Galaxy Note 7 ====\n\nOn 31 August 2016, it was reported that Samsung was delaying shipments of the Galaxy Note 7 in some regions to perform \"additional tests being conducted for product quality\"; this came alongside user reports of batteries exploding while charging. On 2 September, Samsung suspended sales of the Note 7 and announced a worldwide \"product exchange program\" in which customers would be able to exchange their Note 7 for another Note 7, a Galaxy S7, or an S7 Edge (the price difference being refunded). They would also receive a gift card from a participating carrier. On 1 September, the company released a statement saying it had received 35 reports of battery failure, which, according to an unnamed Samsung official, \"account for less than 0.2 percent of the entire volume sold\". Although it has been referred to as a product recall by the media, it was not an official government-issued recall by an organization such as the U.S. Consumer Product Safety Commission (CPSC), and only a voluntary measure. The CPSC did issue an official recall notice on 15 September 2016, and stated that Samsung received at least 92 reports of the batteries overheating in the U.S., including 26 reports of burns and 55 reports of property damage.\nAfter some replacement Note 7 phones also caught fire, Samsung announced on 11 October 2016 that it would permanently end production of the Note 7 in the interest of customer safety. However, Samsung was hoping to recover from the lost sales from the Note 7 with the introduction of new colors such as the Blue Coral and Black Pearl color for the Galaxy S7 edge.\nOn 14 October 2016, the U.S. Federal Aviation Administration and the Department of Transportation's Pipeline and Hazardous Materials Safety Administration banned the Note 7 from being taken aboard any airline flight, even if powered off. Qantas, Virgin Australia and Singapore Airlines also banned the carriage of Note 7s on their aircraft with effect from midnight on 15 October. Mexico's largest airlines Aeromexico, Interjet, Volaris and VivaAerobus all banned the handset.\n\n\n\n[Samsung Galaxy S series] === Samsung Galaxy S III ===\n\nThe Samsung Galaxy S III was announced on 3 May 2012, and also became one of the most sold S series phone. Key features introduced on the device include split-screen multitasking, video player with pop-up window, \"Ambient Light\" setting that adjusts screen brightness, and a \"Smart Stay\" feature that keeps the screen on when looking at the phone. It was also the first Samsung phone with wireless charging support that can be enabled using a special back cover that connects to dedicated pins under the rear cover.\n\n\n\n[Samsung Galaxy S series] === Samsung Galaxy S5 ===\n\nThe Samsung Galaxy S5 was announced on 24 February 2014, offering improvements over its predecessor including a heart rate monitor, IP67 water resistance, a fingerprint scanner, 4K video recording, phase-detection autofocus plus enhanced low-light photography, a \"Download Booster\" feature, and USB 3.0. It lacks the thermometer (temperature) sensor, hygrometer (humidity) sensor, and \"Story Album\" features from the preceding Galaxy S4, but largely inherited Air View and gesture-related functionality. \"Quick glance\" was replaced with \"Air wake-up\", which allows waking up the smartphone from stand-by mode by hovering over the proximity sensor.\nThe Galaxy S5 is the first Samsung mobile phone where the touch key on the left side of the home button is a task key instead of an option key. It also the last mobile phone in the Galaxy S series with a micro-SIM card (later phones use a nano-SIM card) and a user-replaceable battery.\nSince the Galaxy S5, the model number (e.g. SM-G900F) is no longer displayed on the boot screen.\n\n\n\n[Samsung Galaxy S series] === Samsung Galaxy S8 ===\n\nSamsung announced the Samsung Galaxy S8 series smartphones on 27 March 2017. They feature an iris scanner, which would be the first of the two S series devices to feature this. S Voice has also been replaced by Bixby. In addition, the microUSB port has been replaced by a USB-C 3.0 port, and the physical home button and capacitive buttons have been replaced by on-screen keys. All previous Galaxy S series smartphones featured a 16:9 aspect ratio which was replaced on the Galaxy S8 (18.5:9) for the first time. A new feature called Samsung DeX was added, allowing the phone to get a desktop user interface when plugged in a monitor. Another variant under this line-up, the Galaxy S8 active, was released on 7 November 2017.\n\n\n\n[Samsung Galaxy S series] === Samsung Galaxy S II ===\n\nThe company announced the Samsung Galaxy S II on 13 February 2011. In 2013, a \"Plus\" variant was released with only 8 GB of internal storage and slightly different chipset. It also features the TouchWiz \"Nature UX\" user interface, and the brushed dark blue colour variant (\"Pebble Blue\"), both known from the Galaxy S III.\n\n\n\n[Samsung Galaxy S series] === Samsung Galaxy S25 ===\n\nSamsung announced the Galaxy S25 series on 22 January 2025. Other variants of the device include the Galaxy S25 Edge (announced on 13 May 2025), and the Galaxy S25 FE (announced on 4 September 2025).\n\n",
+  "verified": true
+ },
+ "producer": {
+  "hook": 7.0,
+  "story": 7.0,
+  "humor": 6.0,
+  "clarity": 8.0,
+  "pacing": 7.0,
+  "packaging": 7.0,
+  "overall": 7.0
+ },
+ "agent_notes": [],
+ "sources": [
+  "Wikipedia: Samsung",
+  "Wikipedia: Samsung Electronics",
+  "Wikipedia: Samsung Galaxy",
+  "Wikipedia: Samsung Galaxy S series"
+ ],
+ "alt_titles": [
+  "How Samsung Survived a 0.2% Failure Catastrophe",
+  "The Samsung Note 7 Ban: Not All Phones Are Safe",
+  "What Happened on 14 October? Samsung’s Sky‑Grounded Phone"
+ ],
+ "localizations": {
+  "es": {
+   "title": "¿Por qué Samsung dejó que 35 teléfonos fracasaran? La verdad impactante",
+   "description": "Un narrador sereno te guía a través del mayor error de Samsung. La historia culmina con una pregunta que vuelve a girar."
+  },
+  "pt": {
+   "title": "Por que a Samsung deixou 35 celulares falharem? A verdade chocante",
+   "description": "Um narrador calmo conduz você pelos maiores fracassos da Samsung. O relato termina com uma pergunta que volta a circular."
+  },
+  "fr": {
+   "title": "Pourquoi Samsung a-t-elle laissé 35 téléphones échouer ? La vérité choquante",
+   "description": "Un narrateur calme vous guide à travers la plus grande erreur de Samsung. L’histoire se termine par une question qui boucle."
+  },
+  "de": {
+   "title": "Warum ließ Samsung 35 Handys scheitern? Die schockierende Wahrheit",
+   "description": "Ein ruhiger Erzähler führt Sie durch Samsungs größte Fehlentscheidung. Die Geschichte endet mit einer Frage, die zurückkehrt."
+  },
+  "hi": {
+   "title": "सैमसंग ने 35 फ़ोन क्यों फेल होने दिए? चौंकाने वाली सच्चाई",
+   "description": "एक शांत कथावाचक आपको सैमसंग की सबसे बड़ी गलती के माध्यम से ले जाता है। कहानी एक प्रश्न के साथ समाप्त होती है जो फिर से लौटता है।"
+  },
+  "id": {
+   "title": "Mengapa Samsung Biarkan 35 Telepon Gagal? Kebenaran Mengejutkan",
+   "description": "Seorang narator tenang membimbing Anda melalui kegagalan terbesar Samsung. Cerita berakhir dengan pertanyaan yang kembali berputar."
+  },
+  "tr": {
+   "title": "Samsung 35 Telefonu Neden Başarısız Bıraktı? Şok Gerçek",
+   "description": "Sakin bir anlatıcı sizi Samsung'un en büyük hatası üzerinden geçiriyor. Hikaye döngüyle geri dönen bir soru ile sona eriyor."
+  }
+ }
+}

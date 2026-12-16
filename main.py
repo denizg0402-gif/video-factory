@@ -250,6 +250,7 @@ def build_prompt(used, angle, pick=None):
 
 
 def generate_script(used):
+    used = list(used) + gates.failed_today()  # a story that failed a quality gate today is not tried again
     angle = learn.pick_angle(ANGLES, "short")
     niche = strategy.pick_niche()
     print("Story angle:", angle, "| niche:", niche)
@@ -664,14 +665,15 @@ def recheck(S, scenes, checked, context, sheet):
     return len(notes)
 
 
-def final_desks(S, scenes, pick, web_notes, context, brand="", kind="short"):
+def final_desks(S, scenes, pick, web_notes, context, brand="", kind="short", story=""):
     """The quality gates, after every writer is done and before the voice (see gates.py): facts, clean
     language, grammar, native English, plain English, opening, length, acting - one by one. A gate that
     cannot be passed stops this script (gates.GateFailed); the normal fallback takes over."""
     pick = pick or {}
     source = "\n".join([agents.fact_sheet(pick), str(pick.get("source_text", "")), " ".join(pick.get("facts") or []),
                         " ".join(str(n) for n in (web_notes or []))])
-    return gates.run(S, scenes, ask=ask_light, source=source, context=context, brand=brand, kind=kind)
+    return gates.run(S, scenes, ask=ask_light, source=source, context=context, brand=brand, kind=kind,
+                     story=history_entry(brand, (pick or {}).get("topic", ""), pick))
 
 
 def history_entry(brand, topic, pick=None):

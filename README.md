@@ -49,7 +49,7 @@ Optional: put royalty-free `.mp3` files in a `music/` folder to replace the gene
 ## Automatic YouTube upload (off)
 `upload.py` uploads the video with title, description, tags, thumbnail and a scheduled time (long videos 19:00 UTC = 2 pm New York, Shorts 18:00 UTC = 1 pm New York).
 It only runs when the secrets `YT_AUTO_UPLOAD=on`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`
-exist. YouTube locks API uploads as private unless the Google Cloud project passed the YouTube API audit,
-so turn it on only after the audit is approved.
+exist. Until 2 Nov 2026 YouTube locked API uploads from unaudited projects as private; the API revision history
+of 2 Nov 2026 lifted that, and upload.py still checks every upload as a safety net.
 
 Competitor report and the measured targets behind the Shorts format: `docs/RAKIP_RAPORU.md`.

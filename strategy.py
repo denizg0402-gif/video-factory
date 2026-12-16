@@ -61,8 +61,20 @@ def _norm(w):
     return {k: round(max(0.0, v) / s, 4) for k, v in w.items()}
 
 
-def pick_niche(day=None, state=None):
-    """Today's niche: a weighted draw seeded by the date (the same day always gives the same answer)."""
+WARMUP = 12  # the first videos of the channel are all core stories: YouTube first learns what the channel IS
+
+
+def pick_niche(day=None, state=None, produced=None):
+    """Today's niche: a weighted draw seeded by the date (the same day always gives the same answer).
+    During the warm-up (fewer than WARMUP videos made) it is always the core niche."""
+    if produced is None:
+        try:
+            import learn  # noqa: PLC0415
+            produced = len(learn.load())
+        except Exception:  # noqa: BLE001
+            produced = 0
+    if produced < WARMUP:
+        return "business"
     state = state or load()
     w = state["weights"]
     day = day or datetime.date.today()
@@ -90,17 +102,20 @@ def _median(xs):
 
 
 def performance(items, kind=None):
-    """Median views of each niche divided by the median of all measured videos (1.0 = average).
-    Only niches with 3+ measured videos count (fewer is noise)."""
-    done = [x for x in items if isinstance(x.get("views"), (int, float)) and x.get("age_days", 0) >= MIN_AGE_DAYS
-            and (kind is None or x.get("kind") == kind)]
-    base = _median([x["views"] for x in done])
-    out = {}
-    for niche in ORDER:
-        v = [x["views"] for x in done if (x.get("niche") or "business") == niche]
-        if len(v) >= 3 and base > 0:
-            out[niche] = _median(v) / base
-    return out
+    """Median views of each niche divided by the median of all measured videos of the SAME format
+    (1.0 = average); Shorts and long videos are compared separately (a Short has far more views), then the
+    two ratios are averaged. Only niches with 3+ measured videos in a format count (fewer is noise)."""
+    kinds = [kind] if kind else ["short", "long"]
+    ratios = {}
+    for k in kinds:
+        done = [x for x in items if isinstance(x.get("views"), (int, float))
+                and x.get("age_days", 0) >= MIN_AGE_DAYS and x.get("kind") == k]
+        base = _median([x["views"] for x in done])
+        for niche in ORDER:
+            v = [x["views"] for x in done if (x.get("niche") or "business") == niche]
+            if len(v) >= 3 and base > 0:
+                ratios.setdefault(niche, []).append(_median(v) / base)
+    return {n: sum(r) / len(r) for n, r in ratios.items()}
 
 
 def weekly(used, is_repeat, items, state=None, today=None):

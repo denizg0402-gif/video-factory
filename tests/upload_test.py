@@ -83,6 +83,10 @@ class FakeYouTube:
             if self.put_fails:
                 self.resumed_from = hdr.get("Content-Range")
             return Resp(200, {"id": "VID123"})
+        if url.endswith("/videos") and "paidProductPlacementDetails" in kw.get("json", {}):
+            self.ppd = kw["json"]["paidProductPlacementDetails"]
+            assert kw.get("params", {}).get("part") == "paidProductPlacementDetails"
+            return Resp(400 if self.mode == "ppdfail" else 200, {})
         if url.endswith("/videos") and "localizations" in kw.get("json", {}):
             self.loc = kw["json"]["localizations"]
             return Resp(500 if self.mode == "locfail" else 200, {})
@@ -167,6 +171,10 @@ if __name__ == "__main__":
     f, st, msg, out = run("ok")
     check("youtube=https://youtu.be/VID123" in out and st.get("last_short") == "VID123", "normal upload is scheduled")
     check(st.get("last_upload_date") == today and st.get("playlist_short") == "PL_NEW", "state + playlist saved")
+    check(getattr(f, "ppd", None) == {"hasPaidProductPlacement": False},
+          "declares 'no paid product placement' (YouTube stopped assuming it on 16 Nov 2026)")
+    f, st, msg, out = run("ppdfail")
+    check("youtube=https://youtu.be/VID123" in out, "a refused declaration never stops the upload")
 
     f, st, msg, out = run("ok", kind="long", state={"last_short": "S1", "playlist_long": "PL9", "last_long": "L0",
                                                      "last_long_title": "The Previous Story"})

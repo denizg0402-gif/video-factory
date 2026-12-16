@@ -31,7 +31,7 @@
 ## Aşama B — ilk hafta (17-24 Aralık)
 - [ ] Her günün yönetim raporunu kontrol et, çıkan sorunları düzelt
 - [ ] 21 Aralık pazartesi: ilk haftalık rapor
-- [ ] YouTube API denetimi onaylanınca yüklemenin tam otomatik çalıştığını doğrula
+- [ ] İlk otomatik yüklemenin (17 Aralık) herkese açık planlandığını doğrula (2 Kasım 2026'dan beri kilit yok)
 
 ## Aşama C — veriye göre iyileştirme (25-31 Aralık)
 - [ ] İzlenmesi yüksek/düşük videoların başlık ve kapaklarını karşılaştır, kuralları güncelle

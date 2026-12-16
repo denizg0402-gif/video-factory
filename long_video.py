@@ -21,6 +21,7 @@ import visuals
 import rig
 import scene as scene_mod
 import agents
+import gates
 import learn
 import strategy
 from studio import Studio
@@ -83,7 +84,8 @@ def outline_prompt(used, angle, pick=None):
         "about - a woman's story gets a woman), hair one of none|spiky|side|bun|short (men) or "
         "long|bob|ponytail|bun (women), mustache true/false, beard true/false, glasses true/false, suit_color and "
         "hat_color as hex like '#2f5fb3'. Fit the era and industry.\n"
-        "- thumb_emotion: the main character's emotion on the thumbnail: shocked|excited|worried|smug|angry.\n"
+        "- thumb_emotion: the main character's emotion on the thumbnail: shocked (bad news)|amazed (good news)|"
+        "worried|smug|angry.\n"
         "pinned_comment = one engaging question for viewers.\n"
         "verify = every number and claim used in titles, description and thumbnail.\n"
         "Return ONLY JSON: {\"topic\": \"...\", \"brand\": \"brand name\", \"titles\": [\"5 titles\"], "
@@ -626,8 +628,11 @@ def thumbnails(o, plain_video, ai_bgs):
     emo_a = rig.clean_emotion(o.get("thumb_emotion") or "shocked")
     if emo_a in ("neutral", "thinking", "sad"):
         emo_a = "shocked"
-    emo_b = {"shocked": "excited", "excited": "shocked", "worried": "smug", "smug": "worried",
-             "angry": "shocked", "happy": "shocked"}.get(emo_a, "excited")
+    # open, expressive eyes sell a thumbnail: 'amazed' (wide eyes, sparkles) instead of 'excited' (eyes shut)
+    if emo_a in ("excited", "happy"):
+        emo_a = "amazed"
+    emo_b = {"shocked": "amazed", "amazed": "shocked", "worried": "smug", "smug": "worried",
+             "angry": "shocked"}.get(emo_a, "amazed")
     char_a = rig.draw_character(look, emo_a, rig.pick_pose(emo_a), mouth=2, size=900, facing=-1)
     char_b = rig.draw_character(look, emo_b, rig.pick_pose(emo_b), mouth=1, size=900, facing=-1)
     # A: big number + the story's words (or the brand), yellow;  B: brand name + second text, red arrow
@@ -670,6 +675,7 @@ def main():
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     S = Studio("long")
+    used = list(used) + gates.failed_today()  # a story that failed a quality gate today is not tried again
     angle = learn.pick_angle(ANGLES, "long")
     niche = strategy.pick_niche()
     print("Story angle:", angle, "| niche:", niche)

@@ -4,13 +4,13 @@ publish time (long videos 19:00 UTC = 2 pm New York / 22:00 Turkey, Shorts 18:00
 It runs by itself as soon as the channel is connected (workflow "YouTube connect"). Nothing to switch on.
 Set the secret YT_AUTO_UPLOAD to 'off' only if you want to stop it.
 
-YouTube's rule: videos uploaded by an API project that has NOT passed YouTube's API audit are locked as
-private (no appeal). So every upload is checked:
+Until 2 Nov 2026 YouTube locked videos uploaded by an API project without an audit as private. YouTube's API
+revision history (2 Nov 2026): uploads from unverified projects are no longer restricted to private. The check
+stays as a safety net:
   * the video is first uploaded as UNLISTED and we wait until YouTube has processed it;
-  * still unlisted  -> the project is approved: the video is scheduled to go public at 20:00 Turkey time (noon in New York);
-  * forced private  -> still locked: the locked copy is deleted, the zip is delivered as usual for a manual
-                       upload, and the next try is in 7 days (yt_state.json). When the audit is approved the
-                       uploads simply start working, with no change needed.
+  * still unlisted  -> fine: the video is scheduled to go public at the format's hour (see PUBLISH_HOURS_UTC);
+  * forced private  -> locked (should no longer happen): the copy is deleted, the zip is delivered for a manual
+                       upload, and the next try is in 7 days (yt_state.json).
 
 The connection token is stored encrypted in yt_token.enc (the key is the YT_CLIENT_SECRET secret).
 """
@@ -316,6 +316,17 @@ def set_localizations(tok, vid, loc):
     return len(loc)
 
 
+def declare_no_paid_placement(tok, vid):
+    """Since 16 Nov 2026 YouTube no longer assumes 'no paid product placement' when the field is missing: a
+    video that does not say it is undeclared. Our stories name brands but nobody pays us - so we say so.
+    A separate call (never part of the upload itself), so a refusal can never stop an upload."""
+    r = _call("PUT", f"{API}/videos", params={"part": "paidProductPlacementDetails"},
+              headers={"Authorization": f"Bearer {tok}"},
+              json={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": False}}, timeout=30)
+    r.raise_for_status()
+    return True
+
+
 def add_to_playlist(tok, vid, kind):
     """Adds the video to the channel's playlist for its kind (made once). Returns the playlist id."""
     name = PLAYLISTS.get(kind)
@@ -446,6 +457,11 @@ def finish(tok, vid, meta, body, st):
         save_state(st)
         raise Stop("YouTube locked the upload as private (API audit not approved yet) - copy deleted, "
                    "upload the zip by hand")
+    try:
+        declare_no_paid_placement(tok, vid)
+        print("declared: no paid product placement")
+    except Exception as e:  # noqa: BLE001
+        print("paid-placement declaration skipped:", str(e)[:120])
     if meta.get("thumbnail") and os.path.exists(os.path.join("output", meta["thumbnail"])):
         print("thumbnail:", set_thumbnail(tok, vid, os.path.join("output", meta["thumbnail"])))
     hold = [str(x) for x in meta.get("hold") or [] if x]

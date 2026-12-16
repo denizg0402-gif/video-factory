@@ -161,4 +161,20 @@ check("a full Short passes the length gate", gates.gate_length(good_script(), "s
 check("banked script with a slur is refused", gates.check_only([{"narration": "That bitch of a deal. " * 40}], SRC))
 check("banked clean script passes", not gates.check_only(good_script(), SRC))
 
+import tempfile  # noqa: E402
+gates.FAILED = os.path.join(tempfile.mkdtemp(), "failed.json")
+bad = good_script()
+bad[3]["narration"] = "The board said the idea was shit."
+try:
+    gates.run(None, bad, ask=None, source=SRC, context="t", brand="Montgomery Ward", post=lt_none,
+              story="Montgomery Ward - Rudolph [wiki:Rudolph the Red-Nosed Reindeer]")
+except gates.GateFailed:
+    pass
+check("a story that failed a gate is remembered for today's next attempt",
+      gates.failed_today() == ["Montgomery Ward - Rudolph [wiki:Rudolph the Red-Nosed Reindeer]"])
+s = good_script()[:5]
+s[0]["narration"] = "Coca-Cola once changed its formula."
+ok, note = gates.gate_opening(None, s, "The Coca-Cola Company", "t", [])
+check("'The X Company': the brand word is found, not 'the'", ok and "brand in the opening" in note)
+
 sys.exit(1 if FAILS else 0)
