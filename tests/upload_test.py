@@ -60,7 +60,7 @@ class FakeYouTube:
         if url.endswith("/playlists"):
             return Resp(200, {"id": "PL_NEW"})
         if url.endswith("/playlistItems"):
-            return Resp(200, {})
+            return Resp(409 if self.mode == "pl409" else 200, {})
         return Resp(404, {})
 
     def put(self, url, **kw):
@@ -173,6 +173,9 @@ if __name__ == "__main__":
     check(st.get("last_upload_date") == today and st.get("playlist_short") == "PL_NEW", "state + playlist saved")
     check(getattr(f, "ppd", None) == {"hasPaidProductPlacement": False},
           "declares 'no paid product placement' (YouTube stopped assuming it on 16 Nov 2026)")
+    f, st, msg, out = run("pl409")
+    check(st.get("playlist_short") == "PL_NEW" and "playlist skipped" not in out,
+          "a 409 from the playlist (already there / busy) is checked, not reported as a failure")
     f, st, msg, out = run("ppdfail")
     check("youtube=https://youtu.be/VID123" in out, "a refused declaration never stops the upload")
 

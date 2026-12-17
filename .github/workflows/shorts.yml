@@ -13,6 +13,11 @@ on:
     - cron: "37 7 * * *"
     - cron: "7 10 * * *"
     - cron: "23 13 * * *"
+    # Dec 2026: GitHub starts scheduled runs 5-8 hours late and sometimes drops them (GitHub community reports
+    # since Aug 2026). Three more chances spread over the day; a run that finds today's video skips in seconds.
+    - cron: "51 2 * * *"
+    - cron: "29 16 * * *"
+    - cron: "53 19 * * *"
   workflow_dispatch:
 
 permissions:

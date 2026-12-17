@@ -299,13 +299,17 @@ def gemini_models(key, preferred=()):
             m = re.search(r"(\d+(?:\.\d+)?)", n)
             return (float(m.group(1)) if m else 0, "lite" not in n, "preview" not in n)
         _GEMINI_CACHE["list"] = sorted(set(found), key=ver, reverse=True)
-    found = _GEMINI_CACHE["list"]
+    found = [f for f in _GEMINI_CACHE["list"] if not re.match(r"gemini-(?:1\.|2\.)", f)]  # retired families
     ranked = [p for p in preferred if p and (not found or p in found)]
     ranked += [f for f in found if f not in ranked]
-    return (ranked or [p for p in preferred if p])[:5]
+    return (ranked or [p for p in preferred if p] or GEMINI_FALLBACK)[:5]
 
 
-WEB_MODELS = [os.environ.get("GEMINI_SEARCH_MODEL"), "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
+# Only a model named by hand comes first; otherwise the newest 'flash' models Google lists today. (The old
+# 2.5/2.0 names are gone for new keys since 1 Dec 2026 and answered 429, which once switched Gemini off.)
+WEB_MODELS = [os.environ.get("GEMINI_SEARCH_MODEL")]
+GEMINI_FALLBACK = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-flash-latest"]  # if the model list fails
+GROUND_STATE = {"off": False}  # Google Search grounding: paid keys only for Gemini 3 (seen 17 Dec 2026)
 
 
 GROUND_LOG = []  # what the grounded (Google Search) calls answered, for the run log / probe
@@ -334,7 +338,7 @@ def grounded(prompt, temperature=0.2):
     if not key:
         GROUND_LOG.append("no GEMINI_API_KEY")
         return None, [], None
-    if GEMINI_STATE["dead"]:
+    if GEMINI_STATE["dead"] or GROUND_STATE["off"]:
         return None, [], None
     for model in gemini_models(key, WEB_MODELS):
         if model in GEMINI_STATE["models"]:
@@ -351,9 +355,13 @@ def grounded(prompt, temperature=0.2):
             except Exception as e:  # noqa: BLE001
                 GROUND_LOG.append(f"{model}: {str(e)[:120]}")
                 break
-            if gemini_quota_gone(r.status_code, r.text, model):
-                GROUND_LOG.append(f"{model}: out of quota")
-                break
+            if r.status_code == 429 and ("exceeded your current quota" in r.text or "RESOURCE_EXHAUSTED" in r.text):
+                # the SEARCH tool is refused (free keys get none on Gemini 3), not the model: plain Gemini still
+                # works, so the model is NOT marked used up; grounding is simply off for the rest of the run
+                GROUND_STATE["off"] = True
+                GROUND_LOG.append(f"{model}: Google Search grounding refused (free key) - skipped this run")
+                print("Gemini: Google Search grounding is not available on this key - the Wikipedia checks stay")
+                return None, [], None
             if r.status_code in (429, 503) and attempt == 0:
                 time.sleep(8)
                 continue

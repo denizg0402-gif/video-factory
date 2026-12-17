@@ -168,8 +168,7 @@ def call_groq(prompt):
     raise RuntimeError(f"Groq failed: {last}")
 
 
-GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-2.5-flash", "gemini-2.5-flash-lite",
-                             "gemini-2.0-flash"] if m]
+GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL")] if m]  # else the newest listed 'flash' models
 
 
 def call_gemini(prompt):
@@ -188,7 +187,7 @@ def call_gemini(prompt):
                 headers={"x-goog-api-key": key},
                 json={"contents": [{"parts": [{"text": prompt}]}],
                       "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}},
-                timeout=60)
+                timeout=150)  # Gemini 3 flash models took 27-35 s for ONE short sentence (17 Dec 2026)
             if agents.gemini_quota_gone(r.status_code, r.text, model):
                 raise RuntimeError(f"{model} is out of quota today")
             return check(r).json()["candidates"][0]["content"]["parts"][0]["text"]

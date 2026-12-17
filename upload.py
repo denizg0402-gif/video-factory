@@ -345,8 +345,20 @@ def add_to_playlist(tok, vid, kind):
             "status": {"privacyStatus": "public"}})
         r.raise_for_status()
         pid = r.json()["id"]
-    _call("POST", f"{API}/playlistItems", params={"part": "snippet"}, headers=h, timeout=30, json={
-        "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).raise_for_status()
+    for k in range(3):
+        r = _call("POST", f"{API}/playlistItems", params={"part": "snippet"}, headers=h, timeout=30, json={
+            "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+        if r.status_code != 409:
+            r.raise_for_status()
+            return pid
+        # 409 = 'already in the playlist' or 'conflict' (the video was still being updated: 17 Dec 2026, right
+        # after the thumbnail). Already there -> done; otherwise wait and try again.
+        chk = _call("GET", f"{API}/playlistItems", params={"part": "id", "playlistId": pid, "videoId": vid},
+                    headers=h, timeout=30)
+        if chk.ok and chk.json().get("items"):
+            return pid
+        time.sleep(15 * (k + 1))
+    r.raise_for_status()
     return pid
 
 

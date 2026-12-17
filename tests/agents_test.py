@@ -303,13 +303,28 @@ _post, _gm = _rq.post, agents.gemini_models
 os.environ.setdefault("GEMINI_API_KEY", "x")
 agents.gemini_models = lambda key, pref=(): ["gemini-2.5-flash", "gemini-2.0-flash"]
 agents.GEMINI_STATE.update(dead=False, models=set())
-_rq.post = lambda url, **kw: (_GR(429, {}, "RESOURCE_EXHAUSTED exceeded your current quota") if "2.5" in url else
+_rq.post = lambda url, **kw: (_GR(503, {}, "busy") if "2.5" in url else
                               _GR(200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}))
+agents.GROUND_STATE["off"] = False
 txt_, _src, mdl = agents.grounded("q")
-check("used-up Gemini model skipped, next model answers", txt_ == "ok" and mdl == "gemini-2.0-flash"
+check("a busy Gemini model is skipped, the next model answers", txt_ == "ok" and mdl == "gemini-2.0-flash"
       and not agents.GEMINI_STATE["dead"])
+# 17 Dec 2026: free keys get no Google Search on Gemini 3 (429). That once marked the models 'used up' and
+# switched off plain Gemini (the backup writer) for the whole run, though plain calls still worked.
+calls = []
+_rq.post = lambda url, **kw: (calls.append(url), _GR(429, {}, "RESOURCE_EXHAUSTED exceeded your current quota"))[1]
+txt_, _src, mdl = agents.grounded("q")
+again = agents.grounded("q2")
+check("a refused search tool switches off grounding only, never Gemini itself",
+      txt_ is None and again[0] is None and len(calls) == 1 and not agents.GEMINI_STATE["dead"]
+      and not agents.GEMINI_STATE["models"])
 _rq.post, agents.gemini_models = _post, _gm
 agents.GEMINI_STATE.update(dead=False, models=set())
+agents.GROUND_STATE["off"] = False
+check("retired Gemini 2.x names are never tried", not any(
+    m.startswith(("gemini-2", "gemini-1")) for m in (agents._GEMINI_CACHE.update(list=["gemini-3.8-flash",
+    "gemini-2.5-flash"]) or agents.gemini_models("k", []))))
+agents._GEMINI_CACHE.pop("list", None)
 
 # 13b. researcher: a generic 'rise of X' replacement is never used; the next real candidate wins
 import story_seeds  # noqa: E402
