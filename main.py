@@ -808,6 +808,7 @@ def main():
 
     W_, H_ = 1080, 1920
     VOICE_RATE["value"] = "+18%"
+    visuals.avoid(data.get("brand"))  # the image model would try to write the brand name (and misspell it)
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
     chart_kinds = []

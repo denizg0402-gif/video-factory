@@ -162,6 +162,15 @@ check("a jump keeps the head inside the frame", (wy_j - 600 + 20) >= 720 * 0.02 
 wy_t = scene.jump_headroom(spr_j, 600, 560 - 132, 560, 0, 1.0, 600, 720)
 check("in a tight shot the jump never rises above the resting head", abs(wy_t - 560) < 0.5)
 
+# 17 Dec: thumbnail B's AI picture painted 'Montgomey Ward ... SHIPPING LEST' on a crate
+import visuals  # noqa: E402
+visuals.avoid("Montgomery Ward")
+check("image prompts ask for no writing and no brand names",
+      visuals.placeless("a wooden crate labeled Montgomery Ward shipping list in a warehouse, warm light")
+      == "a wooden crate in a warehouse, warm light"
+      and "Ward" not in visuals.scene_prompt("Montgomery Ward's Chicago office"))
+visuals.avoid("")
+
 # 17 Dec: the first thumbnail read '2.4MILLION', ran off the bottom and sweated over a success story
 import long_video as lv  # noqa: E402
 check("odd spaces kept as spaces on thumbnails", lv.clean_caps("2.4\u202fmillion cost\u2011cut") == "2.4 MILLION COST-CUT")

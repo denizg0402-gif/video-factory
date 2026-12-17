@@ -830,6 +830,7 @@ def main():
     S.log("publishing", "Paketleyici", "ok" if pk else "warn", o["title"][:80])
     o["agent_notes"] = notes
 
+    visuals.avoid(o.get("brand"))  # the image model would try to write the brand name (and misspell it)
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
     voice = narrator_for(o)
     print("Voice:", voice, "| main character:", o["cast"]["main"].get("gender"))

@@ -3,6 +3,7 @@ AI images (with a daily budget), the cartoon style, camera motion on stills, ani
 import base64
 import io
 import os
+import re
 import random
 import time
 
@@ -21,12 +22,54 @@ NEGATIVE = ("empty scene, no people, no characters, no faces, no text, no letter
             "not a photo")
 
 
+# Image models cannot spell, and 'no text' alone does not stop them: a crate 'labeled Montgomery Ward' came
+# back as 'Montgomey Ward ... SHIPPING LEST'. Words that ask for writing are taken out of the place description.
+_TEXTY = re.compile(r"[\"“”][^\"“”]*[\"“”]"
+                    r"|\b(?:label(?:l)?ed|that\s+reads?|reading|saying|titled|stamped|printed|engraved|inscribed|"
+                    r"with\s+the\s+(?:words?|text|name|logo|title|headline)|branded)\b(?:(?!\b(?:in|on|at|inside|near|under|beside|behind)\b)[^,.;])*"
+                    r"|\b(?:with\s+)?(?:a\s+|the\s+)?(?:logos?|signs?|signage|labels?|captions?|headlines?|"
+                    r"banners?|billboards?|posters?|newspapers?|book\s+covers?|catalog(?:ue)?\s+covers?|"
+                    r"price\s+tags?|letters?|words?|texts?|writing)\b", re.I)
+
+
+_AVOID = {"re": None}
+
+
+def avoid(brand):
+    """Names the image model must not see (it would paint them on boxes and walls, misspelled - and a real
+    company's logo in a picture is a trademark problem). 'The Coca-Cola Company' -> Coca-Cola, Coke."""
+    words = [w for w in re.findall(r"[A-Za-z0-9&][\w&.'’-]*", str(brand or ""))
+             if w.lower() not in ("the", "a", "an", "of", "and", "company", "co", "inc", "corp", "corporation")]
+    if not words:
+        _AVOID["re"] = None
+        return
+    names = {" ".join(words)} | {w for w in words if len(w) > 3}
+    if "coca-cola" in " ".join(words).lower():
+        names.add("Coke")
+    alt = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+    _AVOID["re"] = re.compile(rf"\b(?:{alt})(?:['’]s)?\b", re.I)
+
+
+def placeless(desc):
+    """The place description without anything that asks the image model to write."""
+    d = _TEXTY.sub(" ", str(desc or ""))
+    if _AVOID["re"] is not None:
+        d = _AVOID["re"].sub(" ", d)
+    d = re.sub(r"\s+([,.;])", r"\1", re.sub(r"\s{2,}", " ", d))
+    d = re.sub(r"(?:,\s*){2,}", ", ", d).strip(" ,;.")
+    for _ in range(3):  # 'with Christmas and' -> 'with Christmas'
+        d = re.sub(r"(?:\s+|^)(?:and|or|with|of|a|an|the|on|in|at)\s*(?=[,.;]|$)", "", d, flags=re.I).strip(" ,;.")
+        d = re.sub(r"^(?:and|or|with|of|on|in|at)\s+", "", d, flags=re.I)
+    return d or "a cozy empty room"
+
+
 def scene_prompt(desc, character="", vertical=False):
     """Prompt for an EMPTY cartoon background (the puppet characters are added by code).
     `character` is accepted for backwards compatibility and ignored."""
     comp = ("vertical composition, open space in the lower middle for characters" if vertical
             else "wide composition, open floor space in the lower right for characters")
-    return ". ".join([STYLE, f"Place: {desc.strip().rstrip('.')}", comp, NEGATIVE])[:900]
+    return ". ".join([STYLE, f"Place: {placeless(desc)}", comp,
+                      "plain unmarked surfaces, blank boxes and walls", NEGATIVE])[:900]
 
 
 # ---------------------------------------------------------------- AI images with a budget
