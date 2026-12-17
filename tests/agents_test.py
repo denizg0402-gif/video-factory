@@ -326,6 +326,25 @@ check("retired Gemini 2.x names are never tried", not any(
     "gemini-2.5-flash"]) or agents.gemini_models("k", []))))
 agents._GEMINI_CACHE.pop("list", None)
 
+# 13a3. a Gemini that only times out (150 s a call) is dropped after 3 timeouts, not tried all run long
+import llm as _llm  # noqa: E402
+_p2, _gm2 = _llm.requests.post, agents.gemini_models
+agents.gemini_models = lambda key, pref=(): ["gemini-3.8-flash", "gemini-3.6-flash"]
+agents.GEMINI_STATE.update(dead=False, models=set(), slow=0)
+_n = []
+def _slow(*a, **k):  # noqa: E302
+    _n.append(1)
+    raise _rq.Timeout("read timed out")
+_llm.requests.post = _slow
+for _ in range(3):
+    try:
+        _llm.call_gemini("x")
+    except RuntimeError:
+        pass
+check("a Gemini that keeps timing out is skipped after 3 timeouts", agents.GEMINI_STATE["dead"] and len(_n) == 3)
+_llm.requests.post, agents.gemini_models = _p2, _gm2
+agents.GEMINI_STATE.update(dead=False, models=set(), slow=0)
+
 # 13b. researcher: a generic 'rise of X' replacement is never used; the next real candidate wins
 import story_seeds  # noqa: E402
 _sc, _rs, _sd = agents.scout_candidates, agents.research_story, story_seeds.candidates

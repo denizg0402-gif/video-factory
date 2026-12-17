@@ -214,3 +214,10 @@ grafiklerde yakın plana kesilir.
 - **Marka takma adları:** Açılış kontrolü "Coke" kelimesini Coca-Cola, "Big Mac" ifadesini McDonald's sayıyor.
 - **60 gün kuralı:** GitHub, 60 gün hareketsiz kalan herkese açık depoların zamanlanmış işlerini kapatır. Günlük sağlık kontrolü bu işleri her gün yeniden açık tutuyor.
 - **Kayıt adımı:** Durum dosyaları ayrı ayrı kaydediliyor. Biri eksik olsa da diğerleri kaybolmuyor.
+
+## 18 Aralık taraması
+- **Gemini internet araması kapandı:** Google, ücretsiz anahtarlarda Gemini 3 ile "Google Search" aramasına artık izin vermiyor (429 hatası). Eski kod bu reddi "kota bitti" sanıyor ve Gemini'yi o gün tamamen kapatıyordu. Oysa normal Gemini çağrıları çalışıyor. Artık yalnızca arama özelliği kapanıyor, Gemini yedek yazar olarak açık kalıyor. Doğrulama Wikipedia kaynaklarıyla sürüyor.
+- **Eski Gemini adları:** 2.x modelleri yeni anahtarlara kapandı (1 Aralık 2026). Artık Google'ın o gün listelediği en yeni "flash" modelleri kullanılıyor. Gemini 3 yavaş cevap verdiği için bekleme 150 saniyeye çıkarıldı. Üst üste 3 kez zaman aşımı olursa o çalışmada Gemini atlanıyor.
+- **GitHub gecikmeleri:** Zamanlanmış işler 5-8 saat geç başlıyor, bazen hiç başlamıyor. Uzun video ve Shorts için günlük başlama şansı 5'ten 8'e çıkarıldı. O günün videosu zaten yapılmışsa iş birkaç saniyede kapanıyor.
+- **Oynatma listesi 409 hatası:** YouTube bazen "zaten ekli" ya da "meşgul" diyor. Artık video listede mi diye bakılıyor; değilse tekrar deneniyor.
+- **Gemini probu:** Actions sekmesinde "Gemini probe" elle çalıştırılabilir; anahtarın hangi modelleri kullanabildiğini gösterir.

@@ -194,6 +194,12 @@ def call_gemini(prompt):
         except Exception as e:  # noqa: BLE001  (503 busy / 404 retired / 429 quota -> next model)
             last = e
             print(f"  gemini {model}: {str(e)[:90]}")
+            if isinstance(e, requests.Timeout):
+                # a backup that keeps the run waiting 150 s a call would eat the time the video needs
+                agents.GEMINI_STATE["slow"] = agents.GEMINI_STATE.get("slow", 0) + 1
+                if agents.GEMINI_STATE["slow"] >= 3:
+                    print("Gemini: too slow today, skipping it for the rest of this run")
+                    agents.GEMINI_STATE["dead"] = True
             if agents.GEMINI_STATE["dead"]:
                 break
     raise RuntimeError(f"all Gemini models failed: {last}")
