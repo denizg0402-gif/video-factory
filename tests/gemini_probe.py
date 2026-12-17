@@ -4,6 +4,7 @@ Run by hand from the Actions tab (Gemini probe). Prints only; changes nothing.""
 import json
 import os
 import sys
+import time
 
 import requests
 
@@ -34,6 +35,11 @@ for m in models[:4]:
         body = {"contents": [{"parts": [{"text": "In one short sentence: what year was LEGO founded?"}]}]}
         if tools:
             body["tools"] = tools
-        r = requests.post(URL.format(m), headers={"x-goog-api-key": KEY}, json=body, timeout=60)
-        msg = "ok" if r.ok else f"{r.status_code} {why(r)}"
+        t0 = time.time()
+        try:
+            r = requests.post(URL.format(m), headers={"x-goog-api-key": KEY}, json=body, timeout=150)
+            msg = "ok" if r.ok else f"{r.status_code} {why(r)}"
+        except Exception as e:  # noqa: BLE001
+            msg = "error " + str(e)[:120]
+        msg += f" ({time.time() - t0:.0f}s)"
         print(json.dumps({"model": m, "call": label, "result": msg}))
