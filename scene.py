@@ -422,8 +422,11 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                 ref_h = None
                 if gag and k == 0:
                     ref_h = spr.size[1]
+                    wy_rest = wy
                     spr, wx, wy = apply_gag(spr, gag, t - gag_t, wx, wy, size,
                                             dirn=-1 if wx > w * 0.55 else 1, max_ang=50 if vertical else 80)
+                    if wy < wy_rest:  # a jump never lifts the head out of the frame (17 Dec: hat and eyes cut off)
+                        wy = jump_headroom(spr, ref_h, wy, wy_rest, y0, z, size, h)
                 paste_world(spr, wx, wy, size, ref_h, lit=True)
             if fg is not None and framing != "close":
                 # foreground object close to the camera: blurred, moves MORE than everything else (depth)
@@ -482,6 +485,20 @@ GAGS = ("jump", "fall_over", "spin", "shiver", "shrink", "none")
 def clean_gag(g):
     g = str(g or "").lower().strip().replace(" ", "_")
     return g if g in GAGS and g != "none" else None
+
+
+def jump_headroom(spr, ref_h, wy, wy_rest, y0, z, size, h, margin=0.02):
+    """The highest the feet may go (world y) so the top of the drawing stays inside the frame: never above a
+    small margin, or above where the head already was at rest when the shot itself sits tighter than that."""
+    bb = spr.getbbox()
+    if not bb:
+        return wy
+    sc = z * size / (ref_h or spr.size[1])
+    top = lambda y: (y - y0) * z - spr.size[1] * sc + bb[1] * sc  # noqa: E731
+    limit = min(h * margin, top(wy_rest))
+    if top(wy) < limit:
+        wy += (limit - top(wy)) / z
+    return min(wy, wy_rest)
 
 
 def apply_gag(spr, gag, dt, wx, wy, size, dirn=1, max_ang=82):

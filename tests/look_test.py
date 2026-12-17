@@ -153,6 +153,15 @@ d2 = {"cast": {}, "chapters": [{"scenes": [{"narration": "He built Nokia's phone
 check("long videos (chapters) are read too", main.narrator_for(d2) == main.NARRATOR)
 check("backup voices exist for both", set(main.PIPER_URLS) == {"male", "female"})
 
+# 17 Dec: the excited jump lifted the head (hat, eyes) out of the frame for a third of a second
+from PIL import Image as _Im  # noqa: E402
+spr_j = _Im.new("RGBA", (300, 600), (0, 0, 0, 0))
+spr_j.paste((255, 0, 0, 255), (50, 20, 250, 600))
+wy_j = scene.jump_headroom(spr_j, 600, 700 - 132, 700, 0, 1.0, 600, 720)
+check("a jump keeps the head inside the frame", (wy_j - 600 + 20) >= 720 * 0.02 - 0.5 and wy_j < 700)
+wy_t = scene.jump_headroom(spr_j, 600, 560 - 132, 560, 0, 1.0, 600, 720)
+check("in a tight shot the jump never rises above the resting head", abs(wy_t - 560) < 0.5)
+
 # 17 Dec: the first thumbnail read '2.4MILLION', ran off the bottom and sweated over a success story
 import long_video as lv  # noqa: E402
 check("odd spaces kept as spaces on thumbnails", lv.clean_caps("2.4\u202fmillion cost\u2011cut") == "2.4 MILLION COST-CUT")
