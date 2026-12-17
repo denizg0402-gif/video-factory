@@ -18,9 +18,9 @@ def parse_json(text):
     a, b = text.find("{"), text.rfind("}")
     raw = text[a:b + 1]
     try:
-        return json.loads(raw)
+        return agents.plain_chars(json.loads(raw))
     except json.JSONDecodeError:
-        return json.loads(re.sub(r",\s*([}\]])", r"\1", raw))
+        return agents.plain_chars(json.loads(re.sub(r",\s*([}\]])", r"\1", raw)))
 
 
 class RateLimited(RuntimeError):

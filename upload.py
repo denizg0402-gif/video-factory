@@ -152,8 +152,10 @@ def clean_title(text, fallback="Boardroom Tales"):
 def build_body(meta, privacy, st=None):
     st = st or {}
     kind = meta.get("kind", "long")
-    title = clean_title(meta.get("title"))
-    desc = str(meta.get("description", "")).replace("<", "").replace(">", "")
+    odd = str.maketrans({"\u00a0": " ", "\u2007": " ", "\u2009": " ", "\u202f": " ", "\u2010": "-",
+                         "\u2011": "-", "\u2012": "-"})  # 'Cost\u2011Cut' breaks YouTube search for 'cost-cut'
+    title = clean_title(str(meta.get("title") or "").translate(odd))
+    desc = str(meta.get("description", "")).translate(odd).replace("<", "").replace(">", "")
     # cross-promotion: every Short points to the newest full story, every long video to the playlist
     if kind == "short" and st.get("last_long"):
         desc = f"Full story: https://youtu.be/{st['last_long']}\n\n" + desc

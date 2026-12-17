@@ -153,4 +153,21 @@ d2 = {"cast": {}, "chapters": [{"scenes": [{"narration": "He built Nokia's phone
 check("long videos (chapters) are read too", main.narrator_for(d2) == main.NARRATOR)
 check("backup voices exist for both", set(main.PIPER_URLS) == {"male", "female"})
 
+# 17 Dec: the first thumbnail read '2.4MILLION', ran off the bottom and sweated over a success story
+import long_video as lv  # noqa: E402
+check("odd spaces kept as spaces on thumbnails", lv.clean_caps("2.4\u202fmillion cost\u2011cut") == "2.4 MILLION COST-CUT")
+check("AI replies lose odd spaces and hyphens", agents.plain_chars({"a": ["Cost\u2011Cut 2.4\u202fmillion"]})
+      == {"a": ["Cost-Cut 2.4 million"]})
+good = {"angle": "THE ABSURD DETAIL: x", "title": "How the Booklet Became the Rudolph Phenomenon"}
+check("story mood: success story = good news", lv.story_mood(good) == 1
+      and lv.story_mood({"angle": "THE COLLAPSE: x"}) == -1)
+import tempfile  # noqa: E402
+from PIL import Image  # noqa: E402
+tmp = tempfile.mkdtemp()
+lv.make_thumb(Image.new("RGB", (1280, 720), (90, 60, 40)), "2.4 MILLION", "RUDOLPH BOOKLET", "TRUE STORY",
+              (255, 220, 0), False, os.path.join(tmp, "t.jpg"), rig.draw_character(rig.clean_look({}, 3), "amazed", "down", size=900))
+px = np.asarray(Image.open(os.path.join(tmp, "t.jpg")).convert("L"))
+check("thumbnail words stay inside the frame (bottom rows keep the background)",
+      px[-8:, 40:500].max() < 200)
+
 sys.exit(1 if FAILS else 0)

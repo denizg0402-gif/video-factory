@@ -96,6 +96,7 @@ def take(kind, used):
         if bad:  # banked before today's gates existed: it must pass them too, no shortcut around the gates
             print("banked script skipped (fails the quality gates):", d.get("title"), bad)
             continue
+        d = agents.plain_chars(d)
         d["title"] = agents._dehype(d["title"])  # rules may have improved since it was banked
         pick = d.get("pick") or {}
         agents.drop_invented_quotes(d.get("scenes") or [], " ".join(

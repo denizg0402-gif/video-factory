@@ -5,7 +5,7 @@ import re
 
 POS = re.compile(r"\b(record|records|success|successful|won|wins?|winning|profit|profits|profitable|boom(?:ed|ing)?|"
                  r"soar(?:ed|ing)?|skyrocket(?:ed|ing)?|loved?|bestsell(?:er|ing)|best-selling|hit|hits|saved?|"
-                 r"comeback|breakthrough|genius|legend(?:ary)?|famous|celebrated?|doubled|tripled|triumph|"
+                 r"comeback|breakthrough|genius|legend(?:ary)?|phenomenon|outlived|outlasted|classic|beloved|famous|celebrated?|doubled|tripled|triumph|"
                  r"thriv(?:e|ed|ing)|grew|growth|rich|richest|sold out|sell-out|overnight success|exploded|fortune|"
                  r"worked|paid off|cheered|crowds?|fans|biggest|icon(?:ic)?|millions of (?:fans|customers|copies)|"
                  r"brilliant|clever|smart|beloved|winner|perfect|jackpot|took off|went viral)\b", re.I)

@@ -1825,3 +1825,20 @@ def package(ask, script_text, brand_hint="", sheet="", kind="long"):
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Agent 'packager' skipped:", str(e)[:120])
         return {}
+
+
+_ODD = str.maketrans({"\u00a0": " ", "\u2007": " ", "\u2009": " ", "\u202f": " ", "\u200b": "",
+                      "\u2010": "-", "\u2011": "-", "\u2012": "-"})
+
+
+def plain_chars(x):
+    """Odd spaces and hyphens the AI likes ('2.4\u202fmillion', 'Cost\u2011Cut') become plain ones: the caption
+    and thumbnail fonts have no glyph for them (a box, or '2.4MILLION' once the thumbnail dropped it).
+    Works on strings, lists and dicts."""
+    if isinstance(x, str):
+        return x.translate(_ODD)
+    if isinstance(x, list):
+        return [plain_chars(v) for v in x]
+    if isinstance(x, dict):
+        return {k: plain_chars(v) for k, v in x.items()}
+    return x

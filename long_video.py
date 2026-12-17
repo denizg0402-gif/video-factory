@@ -20,6 +20,7 @@ import fx
 import visuals
 import rig
 import scene as scene_mod
+import acting
 import agents
 import gates
 import learn
@@ -91,7 +92,7 @@ def outline_prompt(used, angle, pick=None):
         "Return ONLY JSON: {\"topic\": \"...\", \"brand\": \"brand name\", \"titles\": [\"5 titles\"], "
         "\"best_title\": 0, \"description\": \"3 sentences, first one is a hook\", \"tags\": [\"10 tags\"], "
         "\"thumb_number\": \"...\", \"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", "
-        "\"thumb_prompt\": \"...\", \"thumb_prompt_b\": \"...\", \"thumb_query\": \"...\", \"thumb_emotion\": \"shocked\", "
+        "\"thumb_prompt\": \"...\", \"thumb_prompt_b\": \"...\", \"thumb_query\": \"...\", \"thumb_emotion\": \"amazed\", "
         "\"cast\": {\"main\": {\"hat\": \"fedora\", \"hair\": \"none\", \"mustache\": true, \"beard\": false, "
         "\"glasses\": false, \"suit_color\": \"#2f5fb3\", \"hat_color\": \"#4f6b3a\"}, \"rival\": null}, "
         "\"pinned_comment\": \"...\", \"verify\": [\"...\"], "
@@ -430,7 +431,14 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=()):
 
 # ---------------------------------------------------------------- Thumbnails
 def clean_caps(text):
-    return re.sub(r"[^A-Z0-9 $%?!'&.,+-]", "", text.upper()).strip()
+    # '2.4\u202fMILLION' (a narrow no-break space) once came out as '2.4MILLION': every odd space or dash is
+    # made plain first, then anything a thumbnail font may not have is dropped
+    t = re.sub(r"[\s\u00a0\u2007\u202f\u2009]+", " ", str(text or "")).translate(DASHES).upper()
+    return re.sub(r" {2,}", " ", re.sub(r"[^A-Z0-9 $%?!'&.,+-]", "", t)).strip()
+
+
+DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-",
+                        "\u2019": "'", "\u2018": "'"})
 
 
 def fit_font(d, text, max_w, max_h, start=260):
@@ -525,6 +533,8 @@ def make_thumb(bg, big, small, badge, accent, arrow, path, char=None, badge_fill
 
     d = ImageDraw.Draw(img)
     big, small = clean_caps(big), clean_caps(small)
+    canvas = img
+    img = Image.new("RGBA", (W, H * 2), (0, 0, 0, 0))  # the words get their own layer (see the end)
     y, right = 128, 0
     if big:
         f, _ = fit_font(d, big, 700 if head else 780, 270, start=300)
@@ -541,6 +551,17 @@ def make_thumb(bg, big, small, badge, accent, arrow, path, char=None, badge_fill
             w, h = draw_text(img, (44, y), line, f, (255, 255, 255), stroke=11, shadow=10)
             y += h - 20
             right = max(right, 44 + w)
+    box = img.getbbox()
+    if box and box[3] > H - 24:  # 'BOOKLET' once ran off the bottom: shrink the whole block until it fits
+        k = (H - 24 - box[1]) / (box[3] - box[1])
+        part = img.crop(box)
+        part = part.resize((max(1, int(part.size[0] * k)), max(1, int(part.size[1] * k))), Image.LANCZOS)
+        img = Image.new("RGBA", (W, H * 2), (0, 0, 0, 0))
+        img.paste(part, (box[0], box[1]))
+        right = box[0] + int((right - box[0]) * k)
+    canvas.alpha_composite(img.crop((0, 0, W, H)))
+    img = canvas
+    d = ImageDraw.Draw(img)
     bf = ImageFont.truetype(fx.big_font_path(), 50)
     badge = clean_caps(badge) or "TRUE STORY"
     l, t, r, b = d.textbbox((0, 0), badge, font=bf)
@@ -617,7 +638,23 @@ ANGLE_BADGE = {"THE RISE": "THE RISE", "THE COLLAPSE": "THE FALL", "THE COMEBACK
                "WENT HILARIOUSLY WRONG": "EPIC FAIL", "THE ABSURD DETAIL": "TRUE STORY"}
 
 
-def thumbnails(o, plain_video, ai_bgs):
+GOOD_ANGLES = ("THE RISE", "THE COMEBACK")
+BAD_ANGLES = ("THE COLLAPSE", "THE BIG MISTAKE", "WENT HILARIOUSLY WRONG")
+
+
+def story_mood(o, ending=""):
+    """+1 good-news story, -1 bad-news story, 0 unclear: from the angle, the titles and how the story ends."""
+    angle = str(o.get("angle", "")).split(":")[0].strip().upper()
+    if angle in GOOD_ANGLES:
+        return 1
+    if angle in BAD_ANGLES:
+        return -1
+    words = " ".join([str(o.get("title", "")), " ".join(o.get("alt_titles") or []), str(o.get("topic", ""))])
+    v = acting.valence(words) + acting.valence(ending)
+    return 1 if v >= 1 else -1 if v <= -1 else 0
+
+
+def thumbnails(o, plain_video, ai_bgs, ending=""):
     q = o.get("thumb_prompt") or o.get("thumb_query") or o["topic"]
     bg_a = thumb_background(ai_bgs[0], q, plain_video, "bg_a")
     bg_b = thumb_background(ai_bgs[1] or ai_bgs[0], q, plain_video, "bg_b")
@@ -631,8 +668,16 @@ def thumbnails(o, plain_video, ai_bgs):
     # open, expressive eyes sell a thumbnail: 'amazed' (wide eyes, sparkles) instead of 'excited' (eyes shut)
     if emo_a in ("excited", "happy"):
         emo_a = "amazed"
+    mood = story_mood(o, ending)
+    if mood > 0 and emo_a in ("shocked", "worried", "angry"):
+        emo_a = "amazed"  # Rudolph's success story once got a sweating, shocked face
+    elif mood < 0 and emo_a in ("amazed", "smug"):
+        emo_a = "shocked"
     emo_b = {"shocked": "amazed", "amazed": "shocked", "worried": "smug", "smug": "worried",
              "angry": "shocked"}.get(emo_a, "amazed")
+    if mood > 0 and emo_b in ("shocked", "worried"):
+        emo_b = "happy"
+    print(f"Thumbnail faces: {emo_a} / {emo_b} (story mood {mood:+d})")
     char_a = rig.draw_character(look, emo_a, rig.pick_pose(emo_a), mouth=2, size=900, facing=-1)
     char_b = rig.draw_character(look, emo_b, rig.pick_pose(emo_b), mouth=1, size=900, facing=-1)
     # A: big number + the story's words (or the brand), yellow;  B: brand name + second text, red arrow
@@ -919,7 +964,7 @@ def main():
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
          "-t", f"{offset:.2f}", *fx.final_encode("long"), str(final)], cwd=WORK)
 
-    thumbnails(o, WORK / "video.mp4", thumb_imgs)
+    thumbnails(o, WORK / "video.mp4", thumb_imgs, ending=" ".join(s["narration"] for s in chapters[-1][-3:]))
 
     tags = agents.smart_tags(o.get("brand"), o.get("topic"), o.get("angle"),
                              [t.strip().lstrip("#") for t in o.get("tags", [])])
