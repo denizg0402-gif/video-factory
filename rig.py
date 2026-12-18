@@ -44,7 +44,7 @@ MOTION = {
 }
 
 # canvas in character units (U): width 1.1, height 1.32; feet touch the bottom
-CW, CH = 1.1, 1.32
+CW, CH = 1.36, 1.32  # wide enough for a straight pointing arm (1.1 cut the hand off at the edge)
 CX = CW / 2
 
 
@@ -234,7 +234,7 @@ POSES = {
     "hands_on_hips": ((40, -40), (40, -40)),
     "head_scratch": ((12, 6), (115, 205)),
     "fists_up": ((70, 165), (70, 165)),
-    "presenting": ((12, 6), (75, 55)),
+    "presenting": ((12, 6), (58, 100)),  # open hand at chest height (was aimed down at the floor)
     "thumbs_up": ((12, 6), (55, 165)),
 }
 
@@ -804,8 +804,10 @@ class Puppet:
         walking=True plays a walk cycle (arms swing opposite to the legs); px = on-screen height (sharpness)."""
         facing = self.facing if facing is None else facing
         if walking:
-            sw = 30 * math.sin(2 * math.pi * t * 1.8)
-            target = (14 + sw, 10, 14 - sw, 10)
+            # seen from the front an arm swings forward and back, so on screen it barely moves sideways: a big
+            # sideways swing (old: +-30 deg) read as arms flapping out and across the belly (18 Dec 2026)
+            sw = math.sin(2 * math.pi * t * 1.8)
+            target = (12 + 4 * sw, 10 + 9 * max(0.0, sw), 12 - 4 * sw, 10 + 9 * max(0.0, -sw))
             self.arms = target if self.arms is None else tuple(a + (b - a) * 0.5 for a, b in zip(self.arms, target))
             lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
             wp = int((t * 1.8 % 1.0) * 8) % 8
@@ -823,8 +825,16 @@ class Puppet:
             g1 += math.sin(t * 2 * math.pi * 5.3) * 7 * jit
             g2 += math.sin(t * 2 * math.pi * 4.1 + 0.7) * 5 * jit
         if pose in ("down", "point", "thinking"):
-            ru, rf = ru + max(0, g1) * 1.4 + 10 * e, rf + g1 * 1.6 + 30 * e
-            lu, lf = lu + max(0, g2) * 0.6, lf + g2 * 0.8
+            # talking hands: the ELBOW bends and the hand comes up in front, the upper arm stays near the body.
+            # (Before, the whole straight arm swung out to the side and back - a stiff, flapping arm pointing at
+            # the floor; and a negative beat bent the forearm in across the body.)
+            if pose == "down":
+                ru = ru + 6 * e + max(0, g1) * 0.35
+                rf = min(115.0, rf + 45 * e + max(0, g1) * 1.3)
+                lu, lf = lu + max(0, g2) * 0.25, min(70.0, lf + 12 * e + max(0, g2) * 0.9)
+            else:
+                ru, rf = ru + max(0, g1) * 0.4, rf + max(0, g1) * 0.8
+                lu, lf = lu + max(0, g2) * 0.25, lf + max(0, g2) * 0.6
         elif pose in ("wave", "arms_up"):
             rf, lf = rf + g1, lf + g2
         else:

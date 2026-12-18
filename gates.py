@@ -166,7 +166,9 @@ def gate_grammar(scenes, source, post=None):
 NATIVE_RULE = (
     "You are a NATIVE ENGLISH COPY EDITOR (US/UK audience, many viewers speak English as a second language). "
     "Read the narration and list ONLY sentences that are ungrammatical, awkward, inverted (unnatural word "
-    "order), ambiguous, or could be misunderstood. For each, give a corrected sentence: plain, natural spoken "
+    "order), ambiguous, could be misunderstood, or do not make sense in the story (a person called a product, "
+    "a reason that does not follow, a claim that contradicts an earlier line). For each, give a corrected "
+    "sentence that makes sense: plain, natural spoken "
     "English, same facts, same numbers, same length or shorter. If everything reads well, return no fixes.\n"
     'Return ONLY JSON: {"fixes": [{"scene": 0, "old": "exact sentence", "new": "corrected sentence"}]}\n'
 )
@@ -251,6 +253,101 @@ MIN_WORDS = {"short": int(os.environ.get("GATE_MIN_WORDS_SHORT", "120")),
              "long": int(os.environ.get("GATE_MIN_WORDS_LONG", "1150"))}  # long: ~8+ min keeps mid-roll ads
 
 
+_STOP = set("a an the of to in on at by for and or but so is was were are be been it its this that with as "
+             "from into than then just also about".split())
+
+
+def _content(s):
+    return {w for w in re.findall(r"[a-z0-9%$]+", s.lower()) if w not in _STOP}
+
+
+def repeat_problems(scenes):
+    """Pairs of sentences that say the same thing twice (18 Dec 2026: the hook doctor's new opening repeated
+    the next scene word for word: 'By 1948 Coca-Cola owned 60%...'). Returns [(i, later, j, earlier)]."""
+    sents, out = list(_sentences(scenes)), []
+    for a in range(len(sents)):
+        for b in range(a + 1, len(sents)):
+            ca, cb = _content(sents[a][1]), _content(sents[b][1])
+            if min(len(ca), len(cb)) >= 4 and len(ca & cb) / len(ca | cb) >= 0.6:
+                out.append((sents[b][0], sents[b][1], sents[a][0], sents[a][1]))
+    return out
+
+
+def gate_repeat(scenes):
+    """No AI: the later copy goes; when it is all its scene says, the earlier copy goes instead."""
+    n = 0
+    for i, later, j, earlier in repeat_problems(scenes):
+        for k, s in ((i, later), (j, earlier)):
+            nar = scenes[k].get("narration", "")
+            rest = re.sub(r"\s{2,}", " ", nar.replace(s, "")).strip()
+            if s in nar and len(rest.split()) >= 3:
+                scenes[k]["narration"] = rest
+                n += 1
+                print(f"Gate REPEAT: said twice, removed: '{s[:70]}'")
+                break
+    left = repeat_problems(scenes)
+    return True, (f"{n} repeated sentences removed" + (f", {len(left)} left (warning)" if left else "")
+                  if n or left else "nothing said twice")
+
+
+# Famous business myths an AI writer repeats with confidence. Each: (pattern, what is true). A sentence that
+# states one is rewritten with the truth or removed - never published.
+MYTHS = [
+    (r"coca[- ]?cola|coke", r"(?:gave|dressed|invent\w*|creat\w*|turned)\b[^.]{0,40}\bsanta\b[^.]{0,30}\bred|"
+     r"(?:invent\w*|creat\w*)\s+(?:the\s+)?red\s+(?:suited\s+)?santa|"
+     r"santa\b[^.]{0,40}\bred\b[^.]{0,30}\b(?:because of|thanks to|invented by|created by)\b[^.]{0,20}\bco",
+     "Santa wore red long before Coca-Cola; its ads (Haddon Sundblom, from 1931) made one warm, jolly version famous"),
+    (r"pepsi", r"ancestors?\b[^.]{0,40}\bgrave", "the 'brings your ancestors back from the grave' China story "
+     "is an unconfirmed legend"),
+    (r"\bnova\b", r"no va\b", "the Chevy Nova sold fine in Latin America; the 'no va' failure is a myth"),
+    (r"gates|microsoft", r"640\s?k\b[^.]{0,40}\benough", "there is no record that Bill Gates said '640K "
+     "ought to be enough'; he denies it"),
+    (r"ford", r"faster horses", "no record shows Henry Ford said the 'faster horses' line"),
+    (r"einstein", r"compound interest", "there is no record that Einstein called compound interest a wonder"),
+    (r"ford", r"invent\w*\s+(?:the\s+)?(?:car|automobile|assembly line)",
+     "Ford did not invent the car or the assembly line; he made the MOVING assembly line work for cars (1913)"),
+]
+
+
+_DEBUNK = re.compile(r"\b(?:before|already|myth|legend|not|never|didn['’]t|did not|contrary|actually|"
+                     r"despite|popular belief|people think|many believe)\b", re.I)
+
+
+def myth_problems(scenes):
+    out = []
+    for i, s in _sentences(scenes):
+        if _DEBUNK.search(s):  # 'Santa wore red before Coke', 'a famous myth says...' are the TRUTH
+            continue
+        for brand, claim, truth in MYTHS:
+            ctx = " ".join(str(x.get("narration", "")) for x in scenes)
+            if re.search(claim, s, re.I) and re.search(brand, ctx, re.I):
+                out.append((i, s, truth))
+                break
+    return out
+
+
+def gate_myths(ask, scenes, context, known):
+    bad = myth_problems(scenes)
+    if not bad:
+        return True, "no known myths"
+    fixes = _rewrite(ask, "You are the FACT EDITOR. Each sentence repeats a famous business MYTH. Rewrite it so it "
+                          "says what is TRUE (given after 'TRUE:'), in the same plain spoken style and length.",
+                     [(i, f"{s} TRUE: {t}") for i, s, t in bad], context,
+                     set(known or ()) | agents._numbers(" ".join(t for _, _, t in bad))) if ask else {}
+    for k, (i, s, t) in enumerate(bad):
+        new = fixes.get(k, "")
+        if new and not myth_problems([{"narration": new}]) and "TRUE:" not in new:
+            _replace(scenes, i, s, new)
+            print(f"Gate MYTHS: '{s[:60]}' -> '{new[:60]}'")
+        else:
+            nar = scenes[i].get("narration", "")
+            rest = re.sub(r"\s{2,}", " ", nar.replace(s, "")).strip()
+            scenes[i]["narration"] = rest
+            print(f"Gate MYTHS: myth removed: '{s[:70]}'")
+    left = myth_problems(scenes)
+    return (not left), (f"{len(bad)} myths corrected" if not left else f"myth left: {left[0][1][:60]}")
+
+
 def gate_length(scenes, kind):
     words = sum(len(str(s.get("narration", "")).split()) for s in scenes)
     lo = MIN_WORDS["short" if kind == "short" else "long"]
@@ -291,8 +388,10 @@ def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None, s
         ("4 NATIVE", "Kapı 4 · Doğal İngilizce", lambda: gate_native(ask, scenes, context, known)),
         ("5 PLAIN", "Kapı 5 · Sade anlatım", lambda: gate_plain(ask, scenes, context, known)),
         ("6 OPENING", "Kapı 6 · Açılış vaadi", lambda: gate_opening(ask, scenes, brand, context, known)),
-        ("7 LENGTH", "Kapı 7 · Süre", lambda: gate_length(scenes, kind)),
-        ("8 ACTING", "Kapı 8 · Oyunculuk", lambda: (True, f"{acting.fit_scenes(scenes)} faces fixed")),
+        ("7 MYTHS", "Kapı 7 · Efsane avcısı", lambda: gate_myths(ask, scenes, context, known)),
+        ("8 REPEAT", "Kapı 8 · Tekrar yok", lambda: gate_repeat(scenes)),
+        ("9 LENGTH", "Kapı 9 · Süre", lambda: gate_length(scenes, kind)),
+        ("10 ACTING", "Kapı 10 · Oyunculuk", lambda: (True, f"{acting.fit_scenes(scenes)} faces fixed")),
     ]
     report = []
     for name, label, fn in steps:

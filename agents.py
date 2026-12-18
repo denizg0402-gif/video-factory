@@ -673,7 +673,7 @@ def choose_story(ask, used, angle, kind="Short", niche="business"):
             print(f"Agent 'story editor': a seed story ({niche}) - {s['brand']}: {s['topic']}")
             return dict(topic=s["topic"], brand=s["brand"], facts=r["facts"], funny=r["funny"],
                         sources=r["sources"], story=r["story"], source_text=r.get("source_text", ""), verified=True,
-                        wiki=s["wiki"], niche=niche)
+                        wiki=s["wiki"], niche=niche, angles=list(s.get("angles") or []))
     cands = scout_candidates(ask, used, angle, kind, niche)
     betters = []
     # first the scout's own candidates (they fit the angle), then the researcher's suggested replacements -

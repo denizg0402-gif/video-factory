@@ -83,6 +83,41 @@ def rescue(tok, st, today=None):
     return done
 
 
+WRITABLE_STATUS = ("privacyStatus", "embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids",
+                   "containsSyntheticMedia")
+
+
+def heal_stuck(tok, st, now=None):
+    """A video that was uploaded but whose run died before it was scheduled stays UNLISTED forever (nobody sees
+    it, and the next run will not upload another one that day). Recognised by: it is the last upload, it was
+    never recorded as finished (last_long / last_short) and the studio did not put it on hold. It is made
+    public. Videos you set to private or unlisted yourself are never touched (they were finished runs)."""
+    vid = st.get("last_video")
+    if (not vid or st.get("last_result") == "held"
+            or vid in (st.get("last_long"), st.get("last_short")) or vid in (st.get("healed") or [])):
+        return None
+    item = _get(tok, vid)
+    if not item:
+        return None
+    status = item.get("status") or {}
+    if status.get("privacyStatus") != "unlisted" or status.get("publishAt"):
+        return None
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        up = datetime.datetime.fromisoformat((item.get("snippet") or {}).get("publishedAt", "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if not datetime.timedelta(hours=2) <= now - up <= datetime.timedelta(days=4):
+        return None  # still being finished by its own run, or too old to guess about
+    body = {k: status[k] for k in WRITABLE_STATUS if k in status}
+    body["privacyStatus"] = "public"
+    r = _call("PUT", f"{API}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"},
+              json={"id": vid, "status": body}, timeout=30)
+    r.raise_for_status()
+    st["healed"] = (st.get("healed") or [])[-20:] + [vid]
+    return f"https://youtu.be/{vid} was stuck as unlisted after an interrupted run - now public"
+
+
 def main():
     cid, secret = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET")
     if not (cid and secret):
@@ -93,11 +128,16 @@ def main():
         print("no YouTube token - no rescue")
         return 0
     st = load_state()
-    if not st.get("rescue"):
-        print("nothing to check")
-        return 0
     tok = access_token(cid, secret, refresh)
-    lines = rescue(tok, st)
+    lines = []
+    try:
+        healed = heal_stuck(tok, st)
+        if healed:
+            lines.append(healed)
+    except Exception as e:  # noqa: BLE001
+        print("stuck-video check skipped:", str(e)[:120])
+    if st.get("rescue"):
+        lines += rescue(tok, st)
     save_state(st)
     for line in lines:
         print("second chance:", line)

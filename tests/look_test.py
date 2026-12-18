@@ -153,6 +153,26 @@ d2 = {"cast": {}, "chapters": [{"scenes": [{"narration": "He built Nokia's phone
 check("long videos (chapters) are read too", main.narrator_for(d2) == main.NARRATOR)
 check("backup voices exist for both", set(main.PIPER_URLS) == {"male", "female"})
 
+# 18 Dec: arms flapped out sideways while walking, talking swung a stiff arm toward the floor, and a pointing
+# hand was cut off at the edge of the drawing
+_lk = rig.clean_look({"hat": "fedora", "mustache": True, "gender": "male"}, 3)
+_cut = []
+for _pose in rig.POSES:
+    _p = rig.Puppet(_lk, 200, seed=1)
+    for _k in range(60):
+        _a = np.asarray(_p.act(_k / 30, "excited", _pose, 2 if _k % 4 < 2 else 1, False))[:, :, 3]
+        if max(_a[:, 0].max(), _a[:, -1].max(), _a[0, :].max()) > 20:
+            _cut.append(_pose)
+            break
+check("no pose is cut off at the edge of the drawing", not _cut)
+_p = rig.Puppet(_lk, 200, seed=1)
+_walk = [_p.act(_k / 30, "happy", "down", 1, False, walking=True) and _p.arms for _k in range(60)]
+check("walking arms stay close to the body", all(abs(a[0] - 12) <= 6 and abs(a[2] - 12) <= 6 for a in _walk))
+_p = rig.Puppet(_lk, 200, seed=1)
+_talk = [_p.act(_k / 30, "excited", "down", 2, False) and _p.arms for _k in range(90)]
+check("talking hands bend at the elbow, the upper arm stays low",
+      all(a[2] <= 40 and a[0] <= 30 and a[1] >= 0 and a[3] >= 0 for a in _talk))
+
 # 17 Dec: the excited jump lifted the head (hat, eyes) out of the frame for a third of a second
 from PIL import Image as _Im  # noqa: E402
 spr_j = _Im.new("RGBA", (300, 600), (0, 0, 0, 0))

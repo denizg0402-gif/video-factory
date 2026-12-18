@@ -75,4 +75,32 @@ check("deleted video and old video closed", e["gone"]["done"] == "video gone" an
 check("backup thumbnail deleted after use", not os.path.exists("rescue/slow.jpg") and e["slow"]["thumb"] == "")
 puts.clear()
 check("never twice", rescue.rescue("tok", st, datetime.date(2026, 12, 21)) == [] and not puts)
+# a run that died after the upload left the video unlisted for ever: the daily check makes it public once
+now = datetime.datetime(2026, 12, 20, 12, 0, tzinfo=datetime.timezone.utc)
+STUCK = {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+         "uploadStatus": "processed"}
+
+
+def stuck_call(method, url, **kw):
+    if method == "GET":
+        return R({"items": [{"snippet": {"publishedAt": "2026-12-20T06:00:00Z"}, "status": dict(STUCK)}]})
+    puts.append(kw["json"])
+    return R({})
+
+
+rescue._call = stuck_call
+puts.clear()
+s1 = {"last_video": "V1", "last_long": "OLD", "last_short": "OLD2", "last_result": "uploaded"}
+msg = rescue.heal_stuck("tok", s1, now)
+check("a video stuck as unlisted after a broken run goes public (AI label kept)",
+      msg and puts and puts[-1]["status"]["privacyStatus"] == "public"
+      and puts[-1]["status"]["containsSyntheticMedia"] is True and "uploadStatus" not in puts[-1]["status"])
+puts.clear()
+check("never twice", rescue.heal_stuck("tok", s1, now) is None and not puts)
+check("a finished or held video is never touched",
+      rescue.heal_stuck("tok", {"last_video": "V2", "last_short": "V2"}, now) is None
+      and rescue.heal_stuck("tok", {"last_video": "V3", "last_result": "held"}, now) is None and not puts)
+check("not while its own run may still be finishing", rescue.heal_stuck(
+    "tok", {"last_video": "V4"}, datetime.datetime(2026, 12, 20, 7, 0, tzinfo=datetime.timezone.utc)) is None)
+
 sys.exit(1 if FAILS else 0)

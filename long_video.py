@@ -24,6 +24,7 @@ import acting
 import agents
 import gates
 import learn
+import story_seeds
 import strategy
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICE_RATE, WORK,
@@ -726,6 +727,7 @@ def main():
     print("Story angle:", angle, "| niche:", niche)
     pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)",
                                niche)
+    angle = story_seeds.fit_angle(angle, pick, ANGLES)
     o = ask(outline_prompt(used, angle, pick), ok_outline)
     o["topic"] = clean_topic(o["topic"], angle, pick, o.get("brand"))
     o["_pick"] = pick

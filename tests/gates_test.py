@@ -53,10 +53,10 @@ def ok_ask(prompt, check_fn):
 
 S = Log()
 rep = gates.run(S, good_script(), ask=ok_ask, source=SRC, context="t", brand="Montgomery Ward", post=lt_none)
-check("a clean script passes all 8 gates in order", len(rep) == 8 and all("PASS" in r for r in rep)
+check("a clean script passes all 10 gates in order", len(rep) == 10 and all("PASS" in r for r in rep)
       and [r.split(":")[0] for r in rep] == ["1 FACTS", "2 CLEAN", "3 GRAMMAR", "4 NATIVE", "5 PLAIN", "6 OPENING",
-                                             "7 LENGTH", "8 ACTING"])
-check("every gate is logged for the report", len([r for r in S.rows if r[0] == "gates"]) == 8)
+                                             "7 MYTHS", "8 REPEAT", "9 LENGTH", "10 ACTING"])
+check("every gate is logged for the report", len([r for r in S.rows if r[0] == "gates"]) == 10)
 
 # clean language: strong words anywhere, mild words in the first seconds
 bad = good_script()
@@ -189,5 +189,19 @@ op = lambda n, b: gates.gate_opening(None, [{"narration": n}], b, "t", [])[1]  #
 check("opening: 'Coke' counts for Coca-Cola, 'large' does not count for GE",
       op("Coke painted Santa red.", "Coca-Cola") == "brand in the opening"
       and "warning" in op("A large firm made light bulbs.", "General Electric"))
+
+# 18 Dec 2026 Short: the hook was said twice, and 'Coca-Cola gave Santa a red suit' (a myth) went out
+rp = [{"narration": "By 1948 Coca-Cola owned 60% of the soft-drink market and redefined Santa."},
+      {"narration": "Sundblom picks up a brush. By 1948 Coca-Cola claimed about 60% of the soft-drink market and "
+                    "redefined Santa."},
+      {"narration": "Coca-Cola wanted holiday cheer tied to its brand, so it gave Santa a red suit. People loved it."}]
+gates.gate_repeat(rp)
+check("a sentence said twice is said once", "claimed about 60%" not in rp[1]["narration"]
+      and rp[0]["narration"].startswith("By 1948"))
+ok_m, _ = gates.gate_myths(None, rp, "t", set())
+check("a famous myth never goes out", ok_m and "red suit" not in rp[2]["narration"])
+check("the truth about a myth is not a myth", not gates.myth_problems(
+    [{"narration": "Many believe Coca-Cola gave Santa his red suit, but he already wore red."},
+     {"narration": "Haddon Sundblom painted a jolly Santa in a red coat for Coca-Cola ads."}]))
 
 sys.exit(1 if FAILS else 0)

@@ -426,6 +426,10 @@ def main():
     st.update(last_upload_date=str(today()), last_video=vid)
     save_state(st)  # from here on the video exists: never ask for a manual upload of it again
     try:
+        try:  # a fresh key for the next steps (a key lasts one hour; processing alone may take 20 minutes)
+            tok = access_token(cid, secret, refresh)
+        except Exception as e:  # noqa: BLE001
+            print("token refresh skipped:", str(e)[:80])
         finish(tok, vid, meta, body, st)
     except Stop:
         raise

@@ -24,6 +24,7 @@ import agents
 import bank
 import gates
 import learn
+import story_seeds
 import strategy
 import newspaper
 from llm import (GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _model_size, ask, ask_light,  # noqa: F401
@@ -255,6 +256,7 @@ def generate_script(used):
     niche = strategy.pick_niche()
     print("Story angle:", angle, "| niche:", niche)
     pick = agents.choose_story(ask, used, angle, "Short (60 seconds)", niche)
+    angle = story_seeds.fit_angle(angle, pick, ANGLES)
     for attempt in range(3):
         prompt = build_prompt(used, angle, pick)
         for fn in (call_groq, call_gemini, call_openrouter):

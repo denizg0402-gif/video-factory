@@ -221,3 +221,11 @@ grafiklerde yakın plana kesilir.
 - **GitHub gecikmeleri:** Zamanlanmış işler 5-8 saat geç başlıyor, bazen hiç başlamıyor. Uzun video ve Shorts için günlük başlama şansı 5'ten 8'e çıkarıldı. O günün videosu zaten yapılmışsa iş birkaç saniyede kapanıyor.
 - **Oynatma listesi 409 hatası:** YouTube bazen "zaten ekli" ya da "meşgul" diyor. Artık video listede mi diye bakılıyor; değilse tekrar deneniyor.
 - **Gemini probu:** Actions sekmesinde "Gemini probe" elle çalıştırılabilir; anahtarın hangi modelleri kullanabildiğini gösterir.
+
+## 18 Aralık öğleden sonra
+- **Sonda kesilen ses:** Ses seviyesini ayarlayan filtre son ~3 saniyeyi bekletiyordu, kayıt ise görüntü bitince duruyordu. Bu yüzden her videonun son 2,9 saniyesi sessiz kalıyordu ve Shorts'ların son cümlesi hiç duyulmuyordu. Düzeltildi. Son kalite kontrolü, sesi görüntüden önce biten bir videoyu artık yüklemiyor.
+- **Kollar:** Yürürken kollar yana açılıp karnın önünden geçiyordu, konuşurken kol dümdüz yere doğru sallanıyordu. Artık yürürken kollar yanda duruyor, konuşurken dirsek bükülüp el öne kalkıyor. Sunma hareketinde el göğüs hizasında. Uzanan kolun ucu artık resmin kenarından kesilmiyor.
+- **Efsane avcısı (yeni kapı):** Ünlü iş efsaneleri yayına giremiyor; cümle doğrusuyla değiştiriliyor ya da siliniyor. Örnekler: "Noel Baba'yı Coca-Cola kırmızı yaptı", Pepsi'nin Çin sloganı, Chevy Nova, "640K yeter", "daha hızlı atlar", "Ford arabayı icat etti".
+- **Tekrar yok (yeni kapı):** Aynı cümle iki kez söylenemiyor.
+- **Hikaye açısı:** Hazır listeden gelen bir hikayede günün açısı tutmuyorsa (Coca-Cola için "neredeyse batan şirket" gibi) hikayenin kendi açısı kullanılıyor.
+- **Takılı kalan video:** Yükleme bitip sonraki adımlar yarıda kalırsa video "liste dışı" kalıyordu. Günlük kontrol artık böyle bir videoyu bulup herkese açık yapıyor. Senin elle gizlediğin videolara dokunmuyor.

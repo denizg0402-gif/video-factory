@@ -352,7 +352,16 @@ def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business"):
     for _angles, brand, topic, wiki in pool:
         if is_repeat(topic, brand, used) or is_repeat(wiki, brand, used, brand_window=0):
             continue
-        out.append({"topic": topic, "brand": brand, "wiki": wiki})
+        out.append({"topic": topic, "brand": brand, "wiki": wiki, "angles": list(_angles)})
         if len(out) >= limit:
             break
     return out
+
+
+def fit_angle(angle, pick, angles):
+    """The story's own angle when the day's angle does not fit the seed (18 Dec 2026: a Christmas seed tagged
+    RISE was told as 'THE COMEBACK: a company that almost died' - Coca-Cola never almost died)."""
+    tags = [t for t in (pick or {}).get("angles") or [] if t != "XMAS"]
+    if not tags or angle_key(angle) in tags:
+        return angle
+    return next((a for a in angles if angle_key(a) == tags[0]), angle)
