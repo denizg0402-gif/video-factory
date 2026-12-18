@@ -693,6 +693,14 @@ def thumbnails(o, plain_video, ai_bgs, ending=""):
     weak = (t1 or "").upper().strip("!?. ") in HYPE
     if num and t1 and (set(t1.upper().split()) <= set(num.upper().split()) or repeats(t1)):
         weak = True  # '$30,000 CEREAL FUND' over 'CEREAL FUND' only repeats itself
+    title_words = stems(o.get("title"))
+
+    def echoes_title(text):  # the thumbnail should say what the title does not (2026 CTR studies)
+        w = stems(text)
+        return bool(w) and w <= title_words
+    if echoes_title(t1) and t2 and not echoes_title(t2) and not repeats(t2) \
+            and t2.upper().strip("!?. ") not in HYPE:
+        t1, t2 = t2, t1
     big_a, small_a = num or t1, (brand if weak and brand else t1) if num else brand
     if num and small_a and len(str(small_a).split()) > 2 and brand and len(brand.split()) <= 2:
         small_a = brand  # thumbnails with 3 words or fewer get more clicks (never cut a phrase in half)

@@ -1759,6 +1759,10 @@ def web_verify(scenes, context, ask=None, pick=None):
 GENERIC_TITLE = re.compile(r"\b(secrets?|empire|money machine|giant|everything|game[- ]?changer|revolutioni[sz]ed|"
                            r"unstoppable|redefine[sd]?|could|the real|billion[- ]dollar (?:day|brand|idea)|"
                            r"changed the world|you won'?t believe)\b", re.I)
+# office words a 13-year-old (or a tired viewer scrolling at night) has to translate: 'phenomenon', 'strategy'
+ABSTRACT_TITLE = re.compile(r"\b(phenomenon|strategy|strategic|synergy|paradigm|initiative|leverag\w*|optimi[sz]\w*|"
+                            r"cost[- ]cut(?:ting)?|consistency|methodology|framework|ecosystem|disruption|"
+                            r"monetiz\w*|stakeholders?|implementation)\b", re.I)
 STORY_FRAME = re.compile(r"\b(why|how|into|inside|nobody|no one|the day|that (?:saved|killed|broke|made)|banned|"
                          r"refused|never|worst|first|only|laughed|mistake|bet)\b", re.I)
 
@@ -1773,6 +1777,7 @@ def title_score(title, brand="", kind="long"):
     if t.endswith("?"):
         s -= 2
     s -= min(3, len(GENERIC_TITLE.findall(t)) * 2)
+    s -= min(2, len(ABSTRACT_TITLE.findall(t)))
     if STORY_FRAME.search(t):
         s += 1
     n = len(t)

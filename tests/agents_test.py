@@ -176,6 +176,9 @@ check("hype tail removed after '?'", agents._dehype("Why Did Samsung Let 35 Phon
 check("hype word removed", agents._dehype("The Shocking Mistake That Sank Nokia") == "The Mistake That Sank Nokia")
 check("real verbs kept", agents._dehype("Coca-Cola's $1.5 Million Secret That Shocked Pepsi")
       == "Coca-Cola's $1.5 Million Secret That Shocked Pepsi")
+check("plain words beat office words in a title", agents.title_score(
+    "Montgomery Ward's Free Booklet That Created Rudolph", "Montgomery Ward") > agents.title_score(
+    "How Montgomery Ward's Cost-Cut Became the Rudolph Phenomenon", "Montgomery Ward"))
 check("baity tails removed", agents._dehype("How Kodak Lost Everything (You Won't Believe What Happened)")
       == "How Kodak Lost Everything" and agents._dehype("The Untold Truth About Nokia You Won't Believe")
       == "The Untold Truth About Nokia")

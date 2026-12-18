@@ -229,3 +229,7 @@ grafiklerde yakın plana kesilir.
 - **Tekrar yok (yeni kapı):** Aynı cümle iki kez söylenemiyor.
 - **Hikaye açısı:** Hazır listeden gelen bir hikayede günün açısı tutmuyorsa (Coca-Cola için "neredeyse batan şirket" gibi) hikayenin kendi açısı kullanılıyor.
 - **Takılı kalan video:** Yükleme bitip sonraki adımlar yarıda kalırsa video "liste dışı" kalıyordu. Günlük kontrol artık böyle bir videoyu bulup herkese açık yapıyor. Senin elle gizlediğin videolara dokunmuyor.
+
+## Sonraki adım (karar: 18 Aralık)
+- **Fragman Shorts'u (sonraya bırakıldı):** Uzun video günü TR 17:00-18:00 civarında uzun videoyu tanıtan bir Shorts çıkacak ("devamı bu akşam uzun videoda"). Günde iki video daha fazla API kotası istediği için bu adım, gelir açılıp ücretli API anahtarları alınınca yapılacak.
+- **Kapak ve başlık:** Kapaktaki yazı artık başlığın tekrarı olamıyor; tekrar ederse ikinci seçenek kullanılıyor. Başlıkta "phenomenon", "strategy", "cost-cut" gibi soyut iş kelimeleri puan kaybettiriyor; sade kelimeli başlık seçiliyor.
