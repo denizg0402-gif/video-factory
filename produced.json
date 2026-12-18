@@ -12,9 +12,9 @@
   "brand": "Montgomery Ward",
   "niche": "business",
   "video_id": "NNnSHo8qo8I",
-  "views": 0,
+  "views": 2,
   "likes": 0,
-  "age_days": 0
+  "age_days": 1
  },
  {
   "date": "2026-12-18",
@@ -23,6 +23,10 @@
   "alt_titles": [],
   "angle": "THE COMEBACK: a company that almost died and came back",
   "brand": "Coca-Cola",
-  "niche": "business"
+  "niche": "business",
+  "video_id": "piKpGdapp5M",
+  "views": 2,
+  "likes": 0,
+  "age_days": 0
  }
 ]
