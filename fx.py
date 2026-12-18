@@ -667,13 +667,18 @@ def final_audio_filter(total, sfx=True, voice_lufs=-14, loop=False, reveals=(), 
     fade_in, fade_out = (0.03, 0.06) if loop else (2.0, 2.5)
     gap = music_gap if music_gap is not None else (16 if loop else 19)
     dip = dip_expr(reveals)
-    fc = (f"[1:a]{VOICE_CHAIN},loudnorm=I={voice_lufs}:TP=-1.5:LRA=11,asplit=2[vo][sc];"
+    # 18 Dec 2026: loudnorm looks 3 s ahead, so it holds back the LAST ~3 s until the voice ends - and ffmpeg
+    # stopped at the video's -t first: every Short lost its final line (52.8 s picture, 49.9 s sound) and every
+    # long video its last 2.9 s. The voice and effects get 5 s of silence after them, and the mix is trimmed
+    # back to the exact length at the end.
+    fc = (f"[1:a]apad=pad_dur=5,{VOICE_CHAIN},loudnorm=I={voice_lufs}:TP=-1.5:LRA=11,asplit=2[vo][sc];"
           f"[2:a]loudnorm=I={voice_lufs - gap}:TP=-3:LRA=7,afade=t=in:d={fade_in}{',' + dip if dip else ''}[bed];"
           "[bed][sc]sidechaincompress=threshold=0.05:ratio=3:attack=40:release=1500[duck];")
     if sfx:
-        fc += ("[3:a]volume=0.5[fx];"
+        fc += ("[3:a]apad=pad_dur=5,volume=0.5[fx];"
                "[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,")
     else:
         fc += "[vo][duck]amix=inputs=2:duration=first:normalize=0,"
-    fc += f"alimiter=limit=0.95,afade=t=out:st={max(0.0, total - fade_out):.2f}:d={fade_out}[a]"
+    fc += (f"alimiter=limit=0.95,afade=t=out:st={max(0.0, total - fade_out):.2f}:d={fade_out},"
+           f"atrim=end={total:.3f},asetpts=PTS-STARTPTS[a]")
     return fc

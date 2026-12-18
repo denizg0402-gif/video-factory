@@ -105,4 +105,28 @@ if r.returncode == 0:
     check("music is much quieter just before the reveal", rms(3.6, 3.9) < 0.45 * rms(2.6, 2.9))
     check("music comes back after the reveal", rms(4.4, 4.7) > 0.8 * rms(2.6, 2.9))
 
+# 18 Dec 2026: loudnorm held back the last ~3 s and the encode stopped at the picture's length first: every
+# Short lost its final line. The full chain (picture + -t) must keep sound to the very end.
+tone = os.path.join(tmp, "tone.wav")
+pic = os.path.join(tmp, "pic.mp4")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=f=440:r=44100", "-t", "12", "-ac", "1",
+                tone], check=True)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=160x120:r=30:d=12", pic],
+               check=True)
+for loop in (True, False):
+    outp = os.path.join(tmp, f"end_{loop}.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", pic, "-i", tone, "-stream_loop", "-1", "-i", music,
+                    "-i", sfxw, "-filter_complex", "[0:v]null[v];" + fx.final_audio_filter(12.0, loop=loop),
+                    "-map", "[v]", "-map", "[a]", "-t", "12.00", "-c:v", "libx264", "-preset", "ultrafast",
+                    "-c:a", "aac", outp], check=True)
+    pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=duration",
+                         "-of", "csv=p=0", outp], capture_output=True, text=True).stdout.strip()
+    tail = os.path.join(tmp, "tail.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "11.0", "-i", outp, "-t", "0.8", "-vn", "-ac", "1",
+                    "-ar", "8000", tail], check=True)
+    tw, _ = fx.read_wav(tail)
+    tw = tw[:, 0] if tw.ndim > 1 else tw
+    check(f"sound lasts to the last second ({'Short' if loop else 'long'})",
+          float(pr or 0) > 11.9 and float(np.sqrt(np.mean(tw ** 2))) > 0.01)
+
 sys.exit(1 if FAILS else 0)

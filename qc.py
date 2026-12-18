@@ -3,7 +3,8 @@
     python qc.py short|long      -> exit 0 = good, exit 1 = serious problem, exit 2 = only small flaws
     (the workflow remakes the video; on the last attempt small flaws are accepted so a day is never lost)
 
-Checks: file exists, right size/shape, length in range, video + audio streams, loudness, no long silence,
+Checks: file exists, right size/shape, length in range, video + audio streams (sound as long as the picture),
+loudness, no long silence,
 no long black or frozen picture, thumbnails present (long), title/description present.
 """
 import json
@@ -53,6 +54,10 @@ def check(kind):
         problems.append(f"wrong size {v.get('width')}x{v.get('height')}")
     if not a:
         problems.append("no audio stream")
+    if v and a:  # 18 Dec 2026: every video's sound stopped ~2.9 s before its picture (the last line was lost)
+        vd, ad = float(v.get("duration") or dur or 0), float(a.get("duration") or 0)
+        if ad and vd - ad > 0.5:
+            problems.append(f"sound ends {vd - ad:.1f}s before the picture")
     if not rule["min_s"] <= dur <= rule["max_s"]:
         problems.append(f"length {dur:.0f}s outside {rule['min_s']}-{rule['max_s']}s")
     if a:
