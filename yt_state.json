@@ -1,11 +1,11 @@
 {
- "last_upload_date": "2026-12-18",
- "last_video": "piKpGdapp5M",
+ "last_upload_date": "2026-12-19",
+ "last_video": "z9sDyhk604s",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
- "last_long": "NNnSHo8qo8I",
- "last_long_title": "How Montgomery Ward\u2019s Cost\u2011Cut Became the Rudolph Phenomenon",
+ "last_long": "z9sDyhk604s",
+ "last_long_title": "Inside the 1983 Cabbage Patch Kid Mania That Broke Sales Records",
  "rescue": [
   {
    "id": "NNnSHo8qo8I",
@@ -24,9 +24,21 @@
    "date": "2026-12-18",
    "alt_titles": [],
    "thumb": ""
+  },
+  {
+   "id": "z9sDyhk604s",
+   "kind": "long",
+   "date": "2026-12-19",
+   "alt_titles": [
+    "How a Tiny Doll Fueled $2 Billion in 1984 Toy Sales and Sparked Nationwide Riots",
+    "Cabbage Patch Kids Sparked 1983 Store Riots That Shook America",
+    "Why the $10,000 Cabbage Patch Cereal Failed Amid a $75 Million Gamble"
+   ],
+   "thumb": "rescue/z9sDyhk604s.jpg"
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
  "last_short": "piKpGdapp5M",
- "last_short_title": "The 33-Year Brushstroke That Turned Santa Into a Red Icon"
+ "last_short_title": "The 33-Year Brushstroke That Turned Santa Into a Red Icon",
+ "playlist_long": "PLFyK8mSKhfbs"
 }
