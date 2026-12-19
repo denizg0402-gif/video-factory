@@ -26,11 +26,15 @@ def _get(tok, vid):
     return items[0] if items else None
 
 
+_ODD = str.maketrans({"\u00a0": " ", "\u2007": " ", "\u2009": " ", "\u202f": " ", "\u2010": "-",
+                      "\u2011": "-", "\u2012": "-"})
+
+
 def set_title(tok, vid, snippet, title):
     """videos.update needs the whole snippet back: only the title changes."""
     keep = {k: snippet[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
             if k in snippet}
-    keep["title"] = title
+    keep["title"] = str(title).translate(_ODD)  # '2.4\u202fMillion' was saved before the clean-up existed
     r = _call("PUT", f"{API}/videos", params={"part": "snippet"}, headers={"Authorization": f"Bearer {tok}"},
               json={"id": vid, "snippet": keep}, timeout=30)
     r.raise_for_status()
