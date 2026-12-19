@@ -12,9 +12,9 @@
   "brand": "Montgomery Ward",
   "niche": "business",
   "video_id": "NNnSHo8qo8I",
-  "views": 2,
+  "views": 0,
   "likes": 0,
-  "age_days": 1
+  "age_days": 2
  },
  {
   "date": "2026-12-18",
@@ -25,9 +25,9 @@
   "brand": "Coca-Cola",
   "niche": "business",
   "video_id": "piKpGdapp5M",
-  "views": 2,
-  "likes": 0,
-  "age_days": 0
+  "views": 772,
+  "likes": 9,
+  "age_days": 1
  },
  {
   "date": "2026-12-19",
@@ -41,6 +41,10 @@
   ],
   "angle": "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
   "brand": "Cabbage Patch Kids",
-  "niche": "business"
+  "niche": "business",
+  "video_id": "z9sDyhk604s",
+  "views": 0,
+  "likes": 0,
+  "age_days": 0
  }
 ]
