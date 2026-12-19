@@ -64,6 +64,8 @@ jobs:
         run: python tests/studio_test.py
       - name: Repair workshop test (workers, repairs, department heads)
         run: python tests/workshop_test.py
+      - name: Packaging meeting + error analyst test
+        run: python tests/meeting_test.py
       - name: Script bank test
         run: python tests/bank_test.py
       - name: Trend scout test

@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import analyst  # noqa: E402
 import workshop  # noqa: E402
 
 FAILS = []
@@ -36,6 +37,7 @@ def make(folder, video_src, audio_s=10, meta=None):
 
 
 root = tempfile.mkdtemp()
+analyst.HISTORY = os.path.join(root, "history.json")  # never the real file
 # a picture that keeps moving (so the freeze worker stays quiet)
 MOVING = "testsrc2=s=320x568:r=30:d=12"
 

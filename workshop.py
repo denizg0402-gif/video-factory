@@ -336,6 +336,11 @@ def inspect(kind, out=None):
             S.log(HEADS[dept][0], HEADS[dept][1], h["status"], h["note"])
     except Exception as e:  # noqa: BLE001
         print("workshop: studio log not updated:", str(e)[:80])
+    try:  # the error analyst keeps a history, to see which flaws keep coming back
+        import analyst
+        analyst.remember_workshop(report, kind)
+    except Exception as e:  # noqa: BLE001
+        print("workshop: history not saved:", str(e)[:80])
     for f in findings:
         mark = {"ok": "OK  ", "minor": "NOTE", "serious": "FAIL"}[f["level"]] + (" (repaired)" if f["repaired"] else "")
         print(f"Workshop [{f['dept']}] {f['worker']}: {mark} - {f['note']}")

@@ -25,7 +25,10 @@ VIDEOS = "video_stats.json"     # views per video per day
 WATCH_SHARE = 0.35              # assumed share of a long video that viewers watch (for the estimate only)
 # YouTube Partner Program steps (as YouTube Studio shows them for the channel):
 TIER1 = {"subs": 500, "hours": 3000, "shorts": 3_000_000}      # memberships, Supers, shopping
-TIER2 = {"subs": 1000, "hours": 4000, "shorts": 10_000_000}    # ad revenue
+TIER2 = {"subs": 1000, "hours": 4000, "shorts": 10_000_000}    # ad revenue (applications until 31 Jan 2027)
+# YouTube's 10 Aug 2026 announcement: from 1 Feb 2027 NEW applicants need twice as much
+TIER2_2027 = {"subs": 1000, "hours": 8000, "shorts": 20_000_000}
+TIER2_FROM = datetime.date(2027, 2, 1)
 
 
 def get(tok, path, **params):
@@ -131,7 +134,7 @@ def report(subs, total_views, uploads, items, history, today, vids=None):
     week_ago = str(today - datetime.timedelta(days=7))
     prev = _entry_before(history, today, 7)
     prev2 = _entry_before(history, today, 14)
-    goal = TIER1 if subs < TIER1["subs"] else TIER2
+    goal = TIER1 if subs < TIER1["subs"] else (TIER2_2027 if today >= TIER2_FROM else TIER2)
     step = "1. basamak (üyelik)" if goal is TIER1 else "reklam geliri"
     lines = [f"Abone: {subs}" + (f" ({subs - prev['subs']:+d} bu hafta)" if prev else "")
              + f" | {step} için {goal['subs']} gerekiyor (%{min(100, subs * 100 / goal['subs']):.0f})"]
@@ -250,6 +253,11 @@ def main(argv):
         msg += "\n\n" + "\n".join(strategy.report_lines(state))
     except Exception as e:  # noqa: BLE001
         print("strategist skipped:", str(e)[:120])
+    try:  # the error analyst: lessons from our own numbers (for the packaging meeting) and from the workshop
+        import analyst  # noqa: PLC0415
+        msg += "\n\n" + "\n".join(analyst.weekly(items, today=today))
+    except Exception as e:  # noqa: BLE001
+        print("analyst skipped:", str(e)[:120])
     print(msg)
     topic = os.environ.get("NTFY_TOPIC")
     if topic and topic != "none":  # 'none' = quiet test run

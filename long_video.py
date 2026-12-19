@@ -22,6 +22,7 @@ import rig
 import scene as scene_mod
 import acting
 import agents
+import meeting
 import gates
 import learn
 import story_seeds
@@ -831,6 +832,11 @@ def main():
         o["titles"] = [agents.fix_brand_glue(t, o.get("brand", "")) for t in o["titles"]]
     if len(o.get("titles") or []) > 1:  # research-based guard against vague or question titles
         o["best_title"] = agents.pick_title(o["titles"], int(o.get("best_title") or 0), o.get("brand", ""), "long")
+        # the packaging meeting: 8 colleagues vote; accuracy and policy officers can veto
+        o["best_title"], mins = meeting.decide(ask, o["titles"], int(o.get("best_title") or 0), script_text,
+                                               [o.get("thumb_number", "")] + list(o.get("thumb_texts") or []),
+                                               "long")
+        S.log("publishing", "Toplantı odası", "fixed" if mins.get("changed") else "ok", meeting.summary(mins))
     if o.get("thumb_number") in bad_screen:
         o["thumb_number"] = ""
     o["thumb_texts"] = [t for t in o["thumb_texts"] if t not in bad_screen]

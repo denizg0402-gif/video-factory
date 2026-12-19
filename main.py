@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import acting
 import agents
+import meeting
 import bank
 import gates
 import learn
@@ -838,6 +839,9 @@ def write_short(used, S):
             best = 0
         titles = [agents.fix_brand_glue(t, data.get("brand", "")) for t in titles]
         best = agents.pick_title(titles, best, data.get("brand", ""), "short")
+        best, mins = meeting.decide(ask, titles, best, " ".join(s["narration"] for s in data["scenes"]),
+                                    [data.get("hook_text", "")], "short")
+        S.log("publishing", "Toplantı odası", "fixed" if mins.get("changed") else "ok", meeting.summary(mins))
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
     data["tags"] = agents.smart_tags(data.get("brand"), data.get("topic"), data.get("angle"),

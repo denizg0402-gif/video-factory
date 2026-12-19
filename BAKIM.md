@@ -251,3 +251,9 @@ Video render edildikten sonra ve müdür karar vermeden önce artık bir "şirke
 - Tamir edilemeyen ciddi bir kusur (örneğin ortada 1,5 saniyeden uzun siyah ekran) olursa video yeniden yapılıyor.
 - Atölyenin kendi hatası videoyu asla durdurmuyor.
 - **Yayın saati:** Pazar günleri uzun video TR 18:00'de çıkıyor (New York 10:00, Londra 15:00); 2026 araştırmalarına göre haftanın en güçlü uzun video saati bu. Diğer günler uzun video 22:00, Shorts 21:00.
+
+## 19 Aralık akşam: Toplantı odası ve hata analisti
+- **Toplantı odası (meeting.py):** Her videonun başlık adaylarını 8 "çalışan" oyluyor. Bunlar: ABD izleyicisi, İngiltere/AB izleyicisi, merak editörü, sadelik editörü, doğruluk sorumlusu, politika sorumlusu, kapak tasarımcısı ve arama analisti. Doğruluk ve politika sorumluları veto edebiliyor; vetolu başlık seçilmiyor. Oylar kodla sayılıyor. Bir başlığın mevcut seçimin yerine geçmesi için ortalamada en az 1 puan önde olması gerekiyor. Toplantı yapılamazsa eski seçim kalıyor.
+- **Hata analisti (analyst.py):** Her hafta kanalın kendi rakamlarına bakıp ders çıkarıyor. Örnek: "Başlığında sayı olan Shorts 2 kat fazla izlendi." Bir ders ancak her iki grupta en az 3 video varsa yazılıyor. Dersler lessons.json dosyasına yazılıyor, toplantı odası oylamadan önce bunları okuyor. Analist atölyenin geçmişine de bakıp tekrar eden kusurları haftalık rapora ekliyor.
+- **ÖNEMLİ - YouTube kuralı değişiyor:** 1 Şubat 2027'den itibaren yeni başvurularda reklam geliri için 1.000 abone + 8.000 izlenme saati (ya da 90 günde 20 milyon Shorts izlenmesi) gerekiyor. Haftalık rapor bu yeni hedefi gösteriyor.
+- **ÖNEMLİ - Yaş:** AdSense hesabı açmak için 18 yaş gerekiyor. 18 yaşından küçükler, para kazanmayı ancak ebeveyninin (anne/baba) onaylı AdSense hesabını kanala bağlayarak açabiliyor.
