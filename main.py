@@ -18,8 +18,9 @@ import time
 
 import edge_tts
 import requests
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import acting
 import agents
 import bank
 import gates
@@ -622,6 +623,66 @@ def main_look(data):
     return look
 
 
+def _fit(draw, text, path, max_w, max_h, top=240):
+    for size in range(top, 40, -6):
+        f = ImageFont.truetype(path, size)
+        box = draw.textbbox((0, 0), text, font=f, stroke_width=max(4, size // 14))
+        if box[2] - box[0] <= max_w and box[3] - box[1] <= max_h:
+            return f
+    return ImageFont.truetype(path, 40)
+
+
+def _wrap(words, n):
+    if n <= 1 or len(words) < 2:
+        return [" ".join(words)]
+    best = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
+    return [" ".join(words[:best]), " ".join(words[best:])]
+
+
+def short_thumbnail(bg, hook, brand, look, emotion, path):
+    """A vertical (9:16) cover for the Short. Since 23 Nov 2026 every channel may set one (the API too, once the
+    video is processed); without it YouTube picked a frame full of confetti. Everything that matters sits in the
+    middle 4:5 band, which is what the home page shows."""
+    W, H = 1080, 1920
+    img = bg.convert("RGB") if bg is not None else Image.new("RGB", (W, H), (40, 40, 60))
+    k = max(W / img.width, H / img.height)
+    img = img.resize((int(img.width * k) + 1, int(img.height * k) + 1), Image.LANCZOS)
+    img = img.crop(((img.width - W) // 2, (img.height - H) // 2, (img.width - W) // 2 + W,
+                    (img.height - H) // 2 + H)).filter(ImageFilter.GaussianBlur(3))
+    shade = Image.new("L", (W, H), 0)
+    sd = ImageDraw.Draw(shade)
+    for y in range(H):  # darker at the top where the words are, so they read on any picture
+        sd.line([(0, y), (W, y)], fill=int(150 * max(0.0, 1 - y / (H * 0.62)) + 40))
+    img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
+    top, bottom = (H - 1350) // 2, (H + 1350) // 2  # the 4:5 band
+    char = rig.draw_character(look, emotion, rig.pick_pose(emotion), mouth=2, size=1150, facing=1)
+    bx = char.getbbox() or (0, 0, char.width, char.height)
+    char = char.crop((bx[0], bx[1], bx[2], bx[1] + int((bx[3] - bx[1]) * 0.66)))  # head and chest: a close-up
+    s = min(1060 / char.width, 900 / char.height)
+    char = char.resize((int(char.width * s), int(char.height * s)), Image.LANCZOS)
+    img.alpha_composite(char, ((W - char.width) // 2, H - char.height))
+    d = ImageDraw.Draw(img)
+    y = top + 30
+    name = re.sub(r"^THE\s+|\s+(?:COMPANY|CORPORATION|INC\.?|CO\.?)$", "",
+                  re.sub(r"\s+", " ", str(brand or "")).strip().upper())
+    if name and len(name) <= 22:
+        bf = _fit(d, name, fx.big_font_path(), 760, 90, 84)
+        bw = d.textbbox((0, 0), name, font=bf)
+        w_, h_ = bw[2] - bw[0], bw[3] - bw[1]
+        d.rounded_rectangle([(W - w_) // 2 - 28, y, (W + w_) // 2 + 28, y + h_ + 40], 18, fill=(225, 20, 30))
+        d.text(((W - w_) // 2 - bw[0], y + 20 - bw[1]), name, font=bf, fill=(255, 255, 255))
+        y += h_ + 70
+    words = re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 $%?!'&.,+-]", "", str(hook or "").upper())).split()[:5]
+    for n, line in enumerate(_wrap(words, 2 if len(" ".join(words)) > 11 else 1)):
+        f = _fit(d, line, fx.big_font_path(), 980, 230)
+        b = d.textbbox((0, 0), line, font=f, stroke_width=max(4, f.size // 14))
+        d.text(((W - (b[2] - b[0])) // 2 - b[0], y - b[1]), line, font=f, fill=(255, 220, 0) if n == 0 else
+               (255, 255, 255), stroke_width=max(4, f.size // 14), stroke_fill=(0, 0, 0))
+        y += b[3] - b[1] + 24
+    img.convert("RGB").save(path, "JPEG", quality=90)
+    return path
+
+
 def clean_topic(topic, angle, pick=None, brand=""):
     """The story's topic, never the angle: writers copy 'THE RISE: the one move that turned a small start into a
     giant' into the topic. The label is removed; if what is left is the angle's own description, the
@@ -913,7 +974,15 @@ def main():
           f"{offset:.0f}s, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1),
           script=" ".join(s["narration"] for s in data["scenes"]))
     rest = sources_line(data.get("sources")) + "#Shorts #business #brandstory"
-    write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, None,
+    thumb = None
+    try:
+        mood = acting.valence(" ".join([data.get("title", ""), data.get("hook_text", "")]))
+        short_thumbnail(first_bg, data.get("hook_text") or "", data.get("brand", ""), main_look(data),
+                        "shocked" if mood < 0 else "amazed", OUT / "thumbnail_short.jpg")
+        thumb = "thumbnail_short.jpg"
+    except Exception as e:  # noqa: BLE001  (a cover is a bonus: never lose the video over it)
+        print("Short cover skipped:", str(e)[:120])
+    write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, thumb,
                data.get("localizations"), rest, data.get("alt_titles"))
 
     used.append(history_entry(data.get("brand"), data.get("topic") or data["title"], data.get("pick")))

@@ -173,6 +173,16 @@ _talk = [_p.act(_k / 30, "excited", "down", 2, False) and _p.arms for _k in rang
 check("talking hands bend at the elbow, the upper arm stays low",
       all(a[2] <= 40 and a[0] <= 30 and a[1] >= 0 and a[3] >= 0 for a in _talk))
 
+# 19 Dec: Shorts get their own vertical cover (YouTube opened Short covers to every channel on 23 Nov 2026)
+import main as _main  # noqa: E402
+import tempfile as _tf  # noqa: E402
+_cov = os.path.join(_tf.mkdtemp(), "c.jpg")
+_main.short_thumbnail(None, "THE $1 BILLION MISTAKE", "The Coca-Cola Company", rig.clean_look({}, 2), "shocked", _cov)
+from PIL import Image as _Im2  # noqa: E402
+_ci = np.asarray(_Im2.open(_cov).convert("L"))
+check("Short cover is vertical 1080x1920 with words in the home-page (4:5) band",
+      _ci.shape == (1920, 1080) and _ci[285:900].max() > 240 and _ci[1500:1900, 300:780].std() > 20)
+
 # 17 Dec: the excited jump lifted the head (hat, eyes) out of the frame for a third of a second
 from PIL import Image as _Im  # noqa: E402
 spr_j = _Im.new("RGBA", (300, 600), (0, 0, 0, 0))

@@ -481,7 +481,10 @@ def finish(tok, vid, meta, body, st):
     except Exception as e:  # noqa: BLE001
         print("paid-placement declaration skipped:", str(e)[:120])
     if meta.get("thumbnail") and os.path.exists(os.path.join("output", meta["thumbnail"])):
-        print("thumbnail:", set_thumbnail(tok, vid, os.path.join("output", meta["thumbnail"])))
+        try:  # a cover that fails (network, a refused Short cover) never stops the video from going out
+            print("thumbnail:", set_thumbnail(tok, vid, os.path.join("output", meta["thumbnail"])))
+        except Exception as e:  # noqa: BLE001
+            print("thumbnail skipped:", str(e)[:120])
     hold = [str(x) for x in meta.get("hold") or [] if x]
     if hold:  # the studio's CEO did not approve it: stays unlisted until you look at it
         try:

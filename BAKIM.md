@@ -233,3 +233,8 @@ grafiklerde yakın plana kesilir.
 ## Sonraki adım (karar: 18 Aralık)
 - **Fragman Shorts'u (sonraya bırakıldı):** Uzun video günü TR 17:00-18:00 civarında uzun videoyu tanıtan bir Shorts çıkacak ("devamı bu akşam uzun videoda"). Günde iki video daha fazla API kotası istediği için bu adım, gelir açılıp ücretli API anahtarları alınınca yapılacak.
 - **Kapak ve başlık:** Kapaktaki yazı artık başlığın tekrarı olamıyor; tekrar ederse ikinci seçenek kullanılıyor. Başlıkta "phenomenon", "strategy", "cost-cut" gibi soyut iş kelimeleri puan kaybettiriyor; sade kelimeli başlık seçiliyor.
+
+## 19 Aralık
+- **Shorts kapağı:** YouTube 23 Kasım 2026'dan beri her kanalın Shorts'a özel kapak koymasına izin veriyor. Kapak bu tarihten beri API ile de ayarlanabiliyor. Artık her Shorts için dikey (1080x1920) bir kapak çiziliyor: marka etiketi, 2-5 kelimelik büyük yazı, yakın plan karakter. Önemli her şey ana sayfanın gösterdiği orta 4:5 alanda. Kapak yüklenemezse video yine yayına çıkıyor.
+- **Bildirim saatleri:** Telefona gelen bildirimdeki yayın saati düzeltildi: uzun video 22:00, Shorts 21:00 (TR).
+- **Rudolph videosu:** Yedek kapak, yanlış yazılı yapay zeka resmi ("Montgomey Ward") yerine düzeltilmiş kapakla değiştirildi.
