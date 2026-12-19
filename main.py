@@ -654,7 +654,7 @@ def short_thumbnail(bg, hook, brand, look, emotion, path):
     for y in range(H):  # darker at the top where the words are, so they read on any picture
         sd.line([(0, y), (W, y)], fill=int(150 * max(0.0, 1 - y / (H * 0.62)) + 40))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
-    top, bottom = (H - 1350) // 2, (H + 1350) // 2  # the 4:5 band
+    top = (H - 1350) // 2  # top of the 4:5 band the home page shows
     char = rig.draw_character(look, emotion, rig.pick_pose(emotion), mouth=2, size=1150, facing=1)
     bx = char.getbbox() or (0, 0, char.width, char.height)
     char = char.crop((bx[0], bx[1], bx[2], bx[1] + int((bx[3] - bx[1]) * 0.66)))  # head and chest: a close-up
