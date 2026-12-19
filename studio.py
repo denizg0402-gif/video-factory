@@ -372,6 +372,14 @@ def decide(kind, out=None):
         holds.append(f"{unv} bilgi doğrulanamadı")
     if qc.get("problems"):
         warns += [f"kalite kontrol: {p}" for p in qc["problems"]]
+    try:  # the repair workshop's department heads (workshop.py) report here
+        with open(os.path.join(out, "workshop_report.json"), encoding="utf-8") as fh:
+            ws = json.load(fh)
+        holds += [f"atölye: {x}" for x in ws.get("serious") or []]
+        warns += [f"atölye: {f['note']}" for f in ws.get("findings", []) if f.get("level") == "minor"
+                  and not f.get("repaired")][:4]
+    except (OSError, ValueError):
+        pass
 
     decision = "hold" if holds else "publish"
     meta["hold"] = holds

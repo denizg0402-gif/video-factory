@@ -101,12 +101,19 @@ def today():
     return datetime.datetime.now(datetime.timezone.utc).date()
 
 
+SUNDAY_LONG_HOUR_UTC = 15
+
+
 def publish_time(now=None, kind="short"):
     """Today at the format's publish hour (long 19:00 UTC, Shorts 18:00 UTC). GitHub sometimes starts
     scheduled runs hours late: a video that is ready after that goes public 30 minutes later the same day -
     never tomorrow, where it would land on top of tomorrow's own video."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     hour = PUBLISH_HOUR_UTC or PUBLISH_HOURS_UTC.get(kind, PUBLISH_HOURS_UTC["short"])
+    if not PUBLISH_HOUR_UTC and kind == "long" and now.weekday() == 6:
+        # Sunday morning is the strongest long-video slot of the week in the 2026 studies (Buffer, 1.8M
+        # videos; vidIQ, 40M US uploads): 15:00 UTC = 10 am New York, 3 pm London, 4 pm Berlin, 18:00 Turkey
+        hour = SUNDAY_LONG_HOUR_UTC
     t = now.replace(hour=hour, minute=0, second=0, microsecond=0)
     if t - now < datetime.timedelta(minutes=30):
         t = (now + datetime.timedelta(minutes=30)).replace(second=0, microsecond=0)

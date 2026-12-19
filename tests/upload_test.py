@@ -259,6 +259,10 @@ if __name__ == "__main__":
           "a Short goes public at 18:00 UTC (1 pm New York, 6 pm London)")
     check(upload.publish_time(_dt.datetime(2026, 12, 17, 20, 7, 30, tzinfo=u)) == "2026-12-17T20:37:00Z",
           "late GitHub run: public 30 min later the same day, never on top of tomorrow's video")
+    check(upload.publish_time(_dt.datetime(2026, 12, 20, 8, 0, tzinfo=u), "long") == "2026-12-20T15:00:00Z"
+          and upload.publish_time(_dt.datetime(2026, 12, 20, 8, 0, tzinfo=u), "short") == "2026-12-20T18:00:00Z"
+          and upload.publish_time(_dt.datetime(2026, 12, 21, 8, 0, tzinfo=u), "long") == "2026-12-21T19:00:00Z",
+          "Sunday long videos go out at the Sunday-morning US peak (15:00 UTC), other days 19:00")
 
     os.environ["YT_AUTO_UPLOAD"] = "off"
     f, st, msg, out = run("ok")

@@ -199,6 +199,62 @@ def ai_image(prompt, important=False, w=1280, h=720):
     return None
 
 
+SCRUB_LOG = []  # what the 'sign painter' worker blurred, for the studio report
+
+
+def scrub_text(im):
+    """The image model paints letters it cannot spell ('Montgomey Ward', 'SHIPPING LEST', fake Chinese signs).
+    Finds them with OCR (tesseract, when the runner has it) and blurs them away - free, no new image.
+    Returns (image, words blurred)."""
+    import shutil
+    import subprocess
+    import tempfile
+    from PIL import ImageFilter
+    if not shutil.which("tesseract"):
+        return im, 0
+    W, H = im.size
+    tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False).name
+    try:
+        im.save(tmp)
+        out = subprocess.run(["tesseract", tmp, "-", "--psm", "11", "tsv"], capture_output=True, text=True,
+                             timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return im, 0
+    finally:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+    boxes = []
+    for line in out.splitlines()[1:]:
+        p = line.split("\t")
+        if len(p) < 12:
+            continue
+        try:
+            x, y, bw, bh, conf = int(p[6]), int(p[7]), int(p[8]), int(p[9]), float(p[10])
+        except ValueError:
+            continue
+        word = p[11].strip()
+        if conf >= 50 and len(re.findall(r"[A-Za-z]", word)) >= 2 and bh >= H * 0.02 and bw < W * 0.6:
+            boxes.append((x, y, bw, bh, word))
+    area = sum(b[2] * b[3] for b in boxes)
+    if not boxes or area > W * H * 0.25:  # nothing found - or so much that it is probably not text
+        return im, 0
+    for x, y, bw, bh, word in boxes:
+        px, py = int(bw * 0.3) + 6, int(bh * 0.4) + 6
+        box = (max(0, x - px), max(0, y - py), min(W, x + bw + px), min(H, y + bh + py))
+        im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(max(6, bh // 2))), box[:2])
+    SCRUB_LOG.append(", ".join(b[4] for b in boxes)[:80])
+    try:  # for the workshop's 'Tabela ustası' (it runs later, in its own process)
+        out = os.environ.get("STUDIO_OUT", "output")
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "sign_painter.txt"), "a", encoding="utf-8") as fh:
+            fh.write(SCRUB_LOG[-1] + "\n")
+    except OSError:
+        pass
+    return im, len(boxes)
+
+
 def save_image(data, path, w=1280, h=720):
     """Saves the image cropped to the video shape. Square images keep a bit more of the top,
     where heads and faces usually are."""
@@ -213,6 +269,12 @@ def save_image(data, path, w=1280, h=720):
         nh = int(iw / target)
         y0 = int((ih - nh) * 0.35)
         im = im.crop((0, y0, iw, y0 + nh))
+    try:
+        im, n = scrub_text(im)
+        if n:
+            print(f"Sign painter: blurred {n} painted words ({SCRUB_LOG[-1]})")
+    except Exception as e:  # noqa: BLE001  (a worker must never cost the picture)
+        print("text scrub skipped:", str(e)[:80])
     im.save(path, quality=93)
     return path
 

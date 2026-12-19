@@ -238,3 +238,16 @@ grafiklerde yakın plana kesilir.
 - **Shorts kapağı:** YouTube 23 Kasım 2026'dan beri her kanalın Shorts'a özel kapak koymasına izin veriyor. Kapak bu tarihten beri API ile de ayarlanabiliyor. Artık her Shorts için dikey (1080x1920) bir kapak çiziliyor: marka etiketi, 2-5 kelimelik büyük yazı, yakın plan karakter. Önemli her şey ana sayfanın gösterdiği orta 4:5 alanda. Kapak yüklenemezse video yine yayına çıkıyor.
 - **Bildirim saatleri:** Telefona gelen bildirimdeki yayın saati düzeltildi: uzun video 22:00, Shorts 21:00 (TR).
 - **Rudolph videosu:** Yedek kapak, yanlış yazılı yapay zeka resmi ("Montgomey Ward") yerine düzeltilmiş kapakla değiştirildi.
+
+## 19 Aralık öğleden sonra: Tamir atölyesi (workshop.py)
+Video render edildikten sonra ve müdür karar vermeden önce artık bir "şirket içi atölye" çalışıyor:
+- **Çalışanlar (ustalar):** Her biri tek bir şeye bakıyor; güvenli bir tamiri varsa kendisi yapıyor. Tamirlerde yalnızca ses ya da yazılar yeniden yazılıyor, görüntüye dokunulmuyor.
+  - Ses: ses ve görüntünün aynı uzunlukta olması, ses seviyesi (-14 LUFS civarı), anlatımda uzun sessizlik.
+  - Görüntü: siyah kareler, donan görüntü, hızlı yanıp sönme (ışığa duyarlı izleyiciler için güvenlik).
+  - Görseller: "Tabela ustası" yapay zekanın resimlere yanlış yazdığı yazıları (OCR ile) bulup bulanıklaştırıyor.
+  - Paket: başlık (uzunluk, garip karakterler), etiketler (YouTube'un 500 karakter sınırı), açıklama, kapak.
+- **Müdür yardımcıları:** Her bölümün sonucunu tek satırda topluyor: Ses, Görüntü, Görseller, Paket.
+- **Genel müdür (studio.py):** Bu raporları diğer kontrollerle birlikte okuyor; onaylıyor ya da bekletiyor.
+- Tamir edilemeyen ciddi bir kusur (örneğin ortada 1,5 saniyeden uzun siyah ekran) olursa video yeniden yapılıyor.
+- Atölyenin kendi hatası videoyu asla durdurmuyor.
+- **Yayın saati:** Pazar günleri uzun video TR 18:00'de çıkıyor (New York 10:00, Londra 15:00); 2026 araştırmalarına göre haftanın en güçlü uzun video saati bu. Diğer günler uzun video 22:00, Shorts 21:00.
