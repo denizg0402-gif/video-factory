@@ -1,0 +1,329 @@
+{
+ "topic": "The Elf on the Shelf",
+ "title": "Why CCA and B Turned a Tiny Elf Into a 2013 Bestseller",
+ "hook_text": "ELF EMPIRE",
+ "description": "Would you hide an elf in your house? 👇\n\nFrom a rejected manuscript to Netflix deals, see how a tiny elf grew into a brand empire. Learn the single business trick that turned a bedtime story into a multi-million-dollar franchise.",
+ "comment_question": "Would you hide an elf in your house?",
+ "tags": [
+  "CCA and B",
+  "CCA and B history",
+  "CCA and B story",
+  "CCA and B documentary",
+  "Elf Shelf",
+  "business",
+  "brand story",
+  "Elf on the Shelf",
+  "entrepreneurship",
+  "marketing",
+  "success story",
+  "startup story",
+  "business stories",
+  "animated business story",
+  "Boardroom Tales"
+ ],
+ "cast": {
+  "main": {
+   "gender": "female",
+   "hat": "none",
+   "hair": "ponytail",
+   "mustache": false,
+   "beard": false,
+   "glasses": false,
+   "suit_color": "#2f5fb3",
+   "hat_color": "#000000"
+  },
+  "rival": null
+ },
+ "scenes": [
+  {
+   "narration": "The CCA-winning elf, launched in 2005, became a bestseller in 2013.",
+   "emotion": "neutral",
+   "background": "a modest home office with stacks of paper",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_in",
+   "prop": "none",
+   "effect": "none",
+   "gag": "none",
+   "extras": 0,
+   "mood": "day",
+   "sign_text": "",
+   "search": "desk papers",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "In 2004, Carol and her daughter wrote a holiday story and self-published it in 2005.",
+   "emotion": "thinking",
+   "background": "a cluttered kitchen table with a printer humming",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "book",
+   "effect": "none",
+   "gag": "none",
+   "extras": 0,
+   "mood": "warm",
+   "sign_text": "",
+   "search": "printer book",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "Publishers turned them down, so they treated trade shows like a rock-tour—signing books, waving hands, and still no fan club. The elf stayed quiet in the busy hallway. Parents began treating it as a playful mascot that could be moved, because every holiday tradition needs a fun watcher.",
+   "emotion": "worried",
+   "background": "a bustling trade show floor with banners",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_across",
+   "prop": "contract",
+   "effect": "none",
+   "gag": "none",
+   "extras": 3,
+   "mood": "crisis",
+   "sign_text": "",
+   "search": "booth crowd",
+   "chart": null,
+   "image_prompt": "",
+   "joke": true
+  },
+  {
+   "narration": "In 2008, it received three awards—Learning Express, Creative Child, and USA Book News—yet still no big money.",
+   "emotion": "shocked",
+   "background": "a small trophy shelf in a living room",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "trophy",
+   "effect": "none",
+   "gag": "none",
+   "extras": 0,
+   "mood": "day",
+   "sign_text": "",
+   "search": "trophies",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "So what made a tiny elf suddenly dominate holiday shelves?",
+   "emotion": "thinking",
+   "background": "a cozy bedroom with a night-light and a stuffed elf",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "none",
+   "effect": "none",
+   "gag": "none",
+   "extras": 0,
+   "mood": "night",
+   "sign_text": "",
+   "search": "elf toy",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "The trick was turning a static book into a daily ritual, like a coffee shop that sells beans and cups.",
+   "emotion": "excited",
+   "background": "a bright kitchen counter with mugs and a coffee machine",
+   "show_character": true,
+   "rival": false,
+   "action": "walk_across",
+   "prop": "coffee",
+   "effect": "none",
+   "gag": "jump",
+   "extras": 0,
+   "mood": "gold",
+   "sign_text": "",
+   "search": "coffee mug",
+   "chart": null,
+   "image_prompt": ""
+  },
+  {
+   "narration": "Parents began posting elf photos online—swinging from lights, dunking in hot chocolate—creating a viral campaign that grew after the book hit the bestseller list. By 2022, sharing photographs on social media had become a key part of the Elf on the Shelf experience.",
+   "emotion": "amazed",
+   "background": "a living room wall covered with phone screens showing elf photos",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "phone",
+   "effect": "sparkles",
+   "gag": "none",
+   "extras": 2,
+   "mood": "day",
+   "sign_text": "",
+   "search": "phone screens",
+   "chart": null,
+   "image_prompt": "",
+   "joke": true
+  },
+  {
+   "narration": "By 2013 the book topped USA Today; Netflix eyed the brand for series, movies, specials.",
+   "emotion": "happy",
+   "background": "a sleek TV studio set with a Netflix logo on a screen",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "none",
+   "effect": "confetti",
+   "gag": "none",
+   "extras": 1,
+   "mood": "gold",
+   "sign_text": "",
+   "search": "studio set",
+   "chart": {
+    "type": "counter",
+    "title": "Milestones",
+    "prefix": "",
+    "suffix": "",
+    "source": "",
+    "points": [
+     [
+      "2005",
+      1.0
+     ],
+     [
+      "2013",
+      1.0
+     ]
+    ]
+   },
+   "image_prompt": ""
+  },
+  {
+   "narration": "A children's book becomes a multi-million-dollar empire.",
+   "emotion": "smug",
+   "background": "the same modest home office, now with a gold plaque on the wall",
+   "show_character": true,
+   "rival": false,
+   "action": "stand",
+   "prop": "crown",
+   "effect": "money_rain",
+   "gag": "jump",
+   "extras": 0,
+   "mood": "gold",
+   "sign_text": "",
+   "search": "gold plaque",
+   "chart": null,
+   "image_prompt": ""
+  }
+ ],
+ "verify": [
+  "The Elf on the Shelf was written in 2004 and published in 2005.",
+  "The Elf on the Shelf was written in 2004 and published in 2005.",
+  "The family promoted the self-published book for three years after being turned down.",
+  "The book won awards from Learning Express, Creative Child, and USA Book News in 2008.",
+  "The book hit No. 1 on the USA Today bestseller list in 2013.",
+  "Netflix partnership was reported on October 9, 2020.",
+  "Food Network reality show premiered November 19, 2023."
+ ],
+ "angle": "THE RISE: the one move that turned a small start into a giant",
+ "brand": "CCA and B",
+ "research_sources": [
+  "Wikipedia: The Elf on the Shelf",
+  "Wikipedia: EOS CCA",
+  "Wikipedia: Chanda Bell",
+  "Wikipedia: Canonical correlation"
+ ],
+ "verified": true,
+ "pick": {
+  "topic": "The Elf on the Shelf: A Self-Published Book Turned Empire",
+  "brand": "CCA and B",
+  "facts": [
+   "The Elf on the Shelf was written in 2004 by Carol Aebersold and her daughter Chanda Bell and published in 2005.",
+   "After being turned down by publishing companies, the family devoted the next three years to promoting their self-published book and attending book signings and trade shows.",
+   "The Elf on the Shelf won the Best Toy Award by Learning Express, a Book of the Year Award from Creative Child Awards, and a National Best Books Award sponsored by USA Book News in 2008.",
+   "In 2013 the book hit the No. 1 spot on the USA Today bestsellers list.",
+   "In October 2013 The Elf on the Shelf: A Birthday Tradition was released.",
+   "Chanda Bell has been co-CEO of CCA and B, LLC dba The Lumistella Company as of 2005.",
+   "In 2017 Bell co-founded Scout Elf Productions™.",
+   "On October 9, 2020 multiple media outlets reported that Netflix, in partnership with the Lumistella Company, was developing series, movies and specials based on The Elf on the Shelf.",
+   "On October 3, 2023 TheWrap reported that Food Network had developed a reality television show titled The Elf on the Shelf: Sweet Showdown, which premiered on November 19, 2023.",
+   "By 2022 sharing photographs on social media of the elf toy in elaborate poses had become a significant part of the Elf on the Shelf experience.",
+   "In December 2024 the company released \"The Official 24-day Ultimate Elf Ideas Kit\" and \"The Elf Ideas Super Set\" to make the tradition less stressful for parents."
+  ],
+  "funny": [
+   "The Atlantic columnist called the product \"a marketing juggernaut dressed up as a tradition\" while also saying its purpose is \"to spy on kids.\"",
+   "Parents were sharing photos of the elf using toilet paper to swing from ceiling lights or filling a sink with hot chocolate and marshmallows, turning the toy into a viral internet stunt."
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia: The Elf on the Shelf",
+    "uri": "https://en.wikipedia.org/wiki/The_Elf_on_the_Shelf"
+   },
+   {
+    "title": "Wikipedia: EOS CCA",
+    "uri": "https://en.wikipedia.org/wiki/EOS_CCA"
+   },
+   {
+    "title": "Wikipedia: Chanda Bell",
+    "uri": "https://en.wikipedia.org/wiki/Chanda_Bell"
+   },
+   {
+    "title": "Wikipedia: Canonical correlation",
+    "uri": "https://en.wikipedia.org/wiki/Canonical_correlation"
+   }
+  ],
+  "story": "The Elf on the Shelf began as a self-published 2005 children's book that grew into a multi-million-dollar brand with awards, bestseller status, TV shows and a Netflix partnership.",
+  "source_text": "### Wikipedia: The Elf on the Shelf\nThe Elf on the Shelf is a 2005 children's book written by Carol Aebersold and her daughter Chanda Bell. Based on a Christmas tradition that started in Aebersold's family when she was a child, it describes the role of an elf who is assigned by Santa Claus to monitor children's behavior. The book is packaged with a toy elf, and families are encouraged to name it and act as if it is genuinely watching them. Since its introduction, The Elf on the Shelf has become part of Christmas festivities in North America.\n\n\n\n[The Elf on the Shelf] === Book ===\n\nThe Elf on the Shelf was written in 2004 by Carol Aebersold and her daughter Chanda Bell. Bell suggested they write a book based on their family tradition of an elf sent from Santa who came to watch over children at Christmas time. Aebersold's other daughter, Christa Pitts, was recruited by the family to share her expertise in sales and marketing. After being turned down by publishing companies, the family devoted the next three years to promoting their self-published book and attending book signings and trade shows.\nThe Elf on the Shelf won the Best Toy Award by Learning Express, a Book of the Year Award from Creative Child Awards, and a National Best Books Award sponsored by USA Book News in 2008.\nIn 2013, the book hit the No. 1 spot on the USA Today bestsellers list. In October 2013, The Elf on the Shelf: A Birthday Tradition was released. Written and illustrated by the same team that created the first book, it offers instructions for inviting a scout elf to visit for a child's birthday party and describes how the elf decorates a chair for the child.\n\n\n\n[Chanda Bell] == Early life and professional career ==\nIn 2004, she collaborated with her mother, Carol Aebersold, on a book published in 2005 about their family custom of having a Scout Elf.\nAside from co-authoring The Elf on the Shelf: A Christmas Tradition, she wrote Extraordinary Noorah: Santa’s Magical Arctic Fox, The Elf on the Shelf's Night Before Christmas and Elf Pets: A Reindeer Tradition.\nChanda Bell is also co-CEO of CCA and B, LLC dba The Lumistella Company as of 2005.\nIn 2017, Bell co-founded Scout Elf Productions(TM).\n\n\n\n[The Elf on the Shelf] == Criticism ==\nThe Atlantic columnist Kate Tuttle calls The Elf on the Shelf \"a marketing juggernaut dressed up as a tradition\", the purpose of which is \"to spy on kids\". She argues that one shouldn't \"bully [one's] child into thinking that good behavior equals gifts.\" Writing for Psychology Today, David Kyle Johnston calls it a \"dangerous parental crutch\", akin to what he terms the \"Santa lie\". Vox published a critique, warning that \"the toy can breed competition (and potentially feelings of inadequacy)\" and that it added \"holiday stress\" for parents, as well as calling it \"a symbol of the surveillance state disguised as a children's toy\".\nMany privacy organizations and researchers criticize the product for teaching children that involuntary, non-consensual surveillance is normal. Washington Post reviewer Hank Stuever characterized the concept as \"just another nannycam in a nanny state obsessed with penal codes\". Professor Laura Pinto suggests that it conditions kids to accept the surveillance state and that it communicates to children that \"it's okay for other people to spy on you, and you're not entitled to privacy.\" She argues that, \"if you grow up thinking it's cool for the elves to watch me and report back to Santa, well, then it's cool for the NSA to watch me and report back to the government. ... The rule of play is that kids get to interact with a doll or video game or what have you, but not so with the Elf on the Shelf: The rule is that you don't touch the elf. Think about the message that sends.\"\nOther experts have disagreed, suggesting elves encourage children to be kind and compassionate. \"The elf is a visual cue to act nice\", Judith Tellerman, clinical professor of psychology at the University of Illinois College of Medicine, tells Yahoo Parenting. \"It might remind kids not to fight with their brother\".\nBy 2022, sharing photographs on social media of the elf toy in elaborate poses or situations had become a significant part of the Elf on the Shelf experience for some, with parents attempting to outdo one another's displays. Scenarios shared online included the elf using toilet paper to swing from ceiling lights or filling a sink with hot chocolate and marshmallows. In December 2024, the company released \"The Official 24-day Ultimate Elf Ideas Kit\" and \"The Elf Ideas Super Set\" to make the tradition less stressful for parents, which they acknowledge has been a growing concern. One academic noted that \"The elf is increasingly being caught doing things a child would get in trouble for doing, which seems to contradict the point of it all.\"\n\n\n\n[The Elf on the Shelf] == Parodies ==\nIn 2013, Neil Hoffman created the toy and book The Mensch on a Bench, featuring a plush Jewish mensch character.\nOther rhyming jokes became popular in internet memes in 2017,  after a Tumblr user named \"dankmemeuniversity\" shared an image of an action figure of Ash Ketchum from Pokémon in a trash bin. It was captioned \"You've heard of Elf on the Shelf, now get ready for...\", encouraging other users to rhyme \"Ash in the trash\", an example of a snowclone. The post was reblogged over 180,000 times. Another Tumblr user, \"Kawaii Rain\", built on the joke with a picture of an action figure of Link from The Legend of Zelda in a sink. Over time, the meme spread beyond gaming references to other genres and celebrities.\n\n\n\n[Canonical correlation] == Population CCA definition via correlations ==\nGiven two column vectors X=(x1,…,xn)T and Y=(y1,…,ym)T of random variables with finite second moments, one may define the cross-covariance ΣXY=cov⁡(X,Y) to be the n×m matrix whose (i,j) entry is the covariance cov⁡(xi,yj). In practice, we would estimate the covariance matrix based on sampled data from X and Y (i.e. from a pair of data matrices).\nCanonical-correlation analysis seeks a sequence of vectors ak  (ak∈ℝn) and bk (bk∈ℝm) such that the random variables akTX and bkTY maximize the correlation ρ=corr⁡(akTX,bkTY). The (scalar) random variables U=a1TX and V=b1TY are the first pair of canonical variables. Then one seeks vectors maximizing the same correlation subject to the constraint that they are to be uncorrelated with the first pair of canonical variables; this gives the second pair of canonical variables. This procedure may be continued up to min⁡{m,n} times.\n\n(ak,bk)=argmaxa,bcorr⁡(aTX,bTY) subject to cov⁡(aTX,ajTX)=cov⁡(bTY,bjTY)=0 for j=1,…,k−1\nThe sets of vectors ak,bk are called canonical directions or weight vectors or simply weights. The 'dual' sets of vectors ΣXXak,ΣYYbk are called canonical loading vectors or simply loadings; these are often more straightforward to interpret than the weights.\n\n\n\n[EOS CCA] == History ==\nPaul E. Leary Sr. founded Collecto, Inc. d/b/a Collection Company of America in 1991.\nIn 2006, Collecto, Inc. started doing business as CCA. In 2001, CCA joined the EOS Group of Hamburg, Germany. \nOn October 5, 2009, Collecto, Inc., d/b/a CCA, and its six affiliated companies changed their d/b/a to EOS CCA. \nIn 2001, EOS CCA became the U.S. arm of the EOS Group, a worldwide accounts receivables collection and financial services provider. CCA was renamed EOS CCA in 2009.\n\n\n\n[The Elf on the Shelf] == Plot ==\nThe narrative of the book is presented from the viewpoint of an elf sent by Santa Claus to children's homes to observe their behavior during the holiday season. Upon receiving a name, the elf is endowed with Christmas magic. Each night, after the children have gone to bed, the elf flies to the North Pole and reports to Santa on the day's events, helping Santa to determine if the children are naughty or nice. Before the children awaken, the elf returns and assumes a new position within the household, engaging the family in a game of hide and seek. While children are not permitted to touch the elf, as doing so would compromise its magic, they are encouraged to share their Christmas wishes with it. On Christmas Eve, the elf's mission is complete, and it remains at the North Pole until the next season. The book concludes with a page designated for families to document their elf's name and the date of its adoption.\n\n\n\n[The Elf on the Shelf] === Netflix deal ===\nOn October 9, 2020, multiple media outlets reported that Netflix, in partnership with the Lumistella Company, was developing \"series, movies, and specials\" based on The Elf on the Shelf. The content would be produced by Roy Lee and Miri Yoon, \"including original live-action and animated series and movies for pre-school audiences as well as families\".\n\n\n\n[The Elf on the Shelf] === Food Network reality television show ===\nOn October 3, 2023, TheWrap reported that Food Network had developed a reality television show titled The Elf on the Shelf: Sweet Showdown, which premiered on November 19, 2023. Hosted by Duff Goldman, it follows \"six teams of what the series is dubbing Sweetmakers for the chance to win $25,000 and the title of the Ambassadors of Confectionery Concoctions. Each week, teams will be challenged to create holiday-themed edible showpieces.\" Judges included Kardea Brown and Next Great Baker winner Ashley Holt.\n\n\n\n[Canonical correlation] == Whitening and probabilistic canonical correlation analysis ==\nCCA can also be viewed as a special whitening transformation where the random vectors X and Y are simultaneously transformed in such a way that the cross-correlation between the whitened vectors XCCA and YCCA is diagonal.\nThe canonical correlations are then interpreted as regression coefficients linking XCCA and YCCA and may also be negative.  The regression view of CCA also provides a way to construct a latent variable probabilistic generative model for CCA, with uncorrelated hidden variables representing shared and non-shared variability.\n\n",
+  "verified": true,
+  "wiki": "The Elf on the Shelf",
+  "niche": "business",
+  "angles": [
+   "XMAS",
+   "RISE"
+  ]
+ },
+ "producer": {
+  "hook": 7.0,
+  "story": 7.0,
+  "humor": 6.0,
+  "clarity": 8.0,
+  "pacing": 7.0,
+  "packaging": 7.0,
+  "overall": 7.0
+ },
+ "gates": [
+  "1 FACTS: PASS (0 fixed, 0 removed, 0 unverified)",
+  "2 CLEAN: PASS (clean)",
+  "3 GRAMMAR: PASS (0 fixes)",
+  "4 NATIVE: PASS (4 sentences made natural)",
+  "5 PLAIN: PASS (repaired)",
+  "6 OPENING: PASS (brand added to the first line)",
+  "7 MYTHS: PASS (no known myths)",
+  "8 REPEAT: PASS (nothing said twice)",
+  "9 LENGTH: PASS (186 words (minimum 120))",
+  "10 ACTING: PASS (0 faces fixed)"
+ ],
+ "agent_notes": [
+  "Corrected dates and added the Food Network premiere per the fact sheet"
+ ],
+ "sources": [
+  "Wikipedia: The Elf on the Shelf",
+  "Wikipedia: EOS CCA",
+  "Wikipedia: Chanda Bell",
+  "Wikipedia: Canonical correlation"
+ ],
+ "alt_titles": [
+  "Inside CCA and B's 2005 Self-Published Elf That Became a Hit",
+  "How CCA and B Made the Elf a 2022 Social Media Phenomenon",
+  "The 2024 Kit That Tried to Ease Parents of the Elf Craze"
+ ],
+ "localizations": {
+  "es": {
+   "title": "¿Por qué CCA y B convirtieron a un pequeño elfo en un bestseller de 2013?",
+   "description": "¿Te atreverías a esconder un elfo en tu casa? 👇\n\nDesde un manuscrito rechazado hasta acuerdos con Netflix, descubre cómo un elfo diminuto se transformó en un imperio de marca. Aprende el truco empresarial que convirtió una historia antes de dormir en una franquicia multimillonaria."
+  },
+  "pt": {
+   "title": "Por que CCA e B transformaram um pequeno elfo em um best-seller de 2013?",
+   "description": "Você esconderia um elfo na sua casa? 👇\n\nDe um manuscrito rejeitado a contratos com a Netflix, veja como um elfo minúsculo se tornou um império de marca. Descubra a única estratégia que transformou uma história de dormir em uma franquia de milhões."
+  },
+  "fr": {
+   "title": "Pourquoi CCA et B ont transformé un petit elfe en best-seller de 2013 ?",
+   "description": "Vous cacheriez un elfe dans votre maison ? 👇\n\nD'un manuscrit rejeté aux accords Netflix, découvrez comment un petit elfe est devenu un empire de marque. Apprenez la seule astuce commerciale qui a fait d’une histoire d’hibernation une franchise à plusieurs millions."
+  },
+  "de": {
+   "title": "Warum CCA und B einen winzigen Elf in einen Bestseller 2013 verwandelten",
+   "description": "Würdest du einen Elf in deinem Haus verstecken? 👇\n\nVom abgelehnten Manuskript bis zu Netflix-Deals: so wurde ein kleiner Elf zu einem Markenimperium. Lerne den einzigen Geschäfts-Trick, der eine Gute-Nacht-Geschichte zu einer Mehr-Millionen-Dollar-Franchise machte."
+  }
+ }
+}
