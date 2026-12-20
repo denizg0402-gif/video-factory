@@ -264,3 +264,9 @@ Video render edildikten sonra ve müdür karar vermeden önce artık bir "şirke
 - Trend bir aramaya uyan farklı bir hikaye, aynı markayı daha erken (45 yerine 10 video sonra) kullanabiliyor. Konu tekrar kontrolü aynen geçerli.
 - Efsane avcısına Netflix'in "40 dolarlık Apollo 13 gecikme ücreti" hikayesi eklendi. Bu hikaye gerçek diye anlatılamıyor; ancak "Hastings böyle anlatır" diye aktarılabiliyor.
 - Studio'da yeni trendler görürsen ekran görüntüsünü bana gönder; listeyi güncellerim.
+
+## 20 Aralık: YouTube trend izleyici (yt_trends.py)
+- Günlük sağlık kontrolü YouTube'da 3 arama yapıyor: ABD'de "business story" ve "why the company failed", İngiltere'de "brand history". Son 7 günün en çok izlenen iş hikayesi videolarında geçen ünlü markaları izlenme sayılarıyla yt_trends.json dosyasına yazıyor.
+- Hikaye avcısına "bu hafta bu markalar izleniyor" deniyor; trend olan videoların başlıkları da "kopyalama, farklı bir gerçek hikaye bul" notuyla veriliyor. Bu markalarla ilgili hazır hikayeler (konu tekrar etmiyorsa) öne alınıyor.
+- Maliyet: günlük YouTube kotasının yaklaşık %3'ü. İnternet ya da bağlantı sorunu olursa o gün trend olmadan devam ediliyor. 4 günden eski veri kullanılmıyor.
+- Studio'nun Trendler sekmesi API'de yok; oradaki aramalar story_seeds.py içindeki TRENDING listesine elle ekleniyor.

@@ -66,6 +66,8 @@ jobs:
         run: python tests/workshop_test.py
       - name: Packaging meeting + error analyst test
         run: python tests/meeting_test.py
+      - name: YouTube trend watcher test
+        run: python tests/yt_trends_test.py
       - name: Script bank test
         run: python tests/bank_test.py
       - name: Trend scout test

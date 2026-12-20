@@ -369,6 +369,13 @@ def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business"):
     if niche in (None, "", "business"):
         rnd.shuffle(pool)
     day = datetime.date.fromordinal(day_seed) if day_seed > 700000 else None
+    try:  # brands that are watched in business-story videos on YouTube this week (yt_trends.py) go first
+        import yt_trends
+        hot = {b.lower() for b in yt_trends.trending_brands(day)}
+    except Exception:  # noqa: BLE001
+        hot = set()
+    if hot:
+        pool = [s for s in pool if s[1].lower() in hot] + [s for s in pool if s[1].lower() not in hot]
     if niche in (None, "", "business") and trending_now(day):
         pool = [t for t in TRENDING if key in t[0]] + [s for s in pool if s not in TRENDING]
     if day and day.month == 12 and day.day >= 10 and niche in (None, "", "business"):

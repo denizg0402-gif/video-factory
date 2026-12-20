@@ -196,6 +196,15 @@ def is_repeat(topic, brand, used, brand_window=45):
     return False
 
 
+def _yt_hint(recent):
+    try:
+        import yt_trends  # noqa: PLC0415
+        return yt_trends.hint(recent)
+    except Exception as e:  # noqa: BLE001
+        print("YouTube trend hint skipped:", str(e)[:80])
+        return ""
+
+
 SCOUT_RULES = (
     "You are the STORY SCOUT of 'Boardroom Tales', an animated channel of true business and brand stories told "
     "with dry humor (like the top cartoon-story channels). Suggest 8 DIFFERENT candidate stories for the angle "
@@ -229,7 +238,7 @@ def scout_candidates(ask, used, angle, kind="Short", niche="business"):
     recent = [str(u).split(" - ")[0] for u in used[-12:]]
     import comments
     import strategy
-    prompt = (SCOUT_RULES + strategy.scout_hint(niche) + trends.hint(recent) + comments.hint(recent) +
+    prompt = (SCOUT_RULES + strategy.scout_hint(niche) + trends.hint(recent) + _yt_hint(recent) + comments.hint(recent) +
               f"Format: YouTube {kind}.\nAngle: {angle}\nUsed (newest first): {used_digest(used)}\n"
               "Score each candidate 1-10 on: fame (how many people know the brand), twist (how surprising), "
               "funny (real absurd detail), facts (how well documented, be strict).\n"
