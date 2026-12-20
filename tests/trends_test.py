@@ -58,6 +58,12 @@ trends.trending_brands = lambda *a, **k: [("Nvidia", 5), ("Boeing", 3)]
 h = trends.hint(["nvidia"])
 check("hint skips recently used brands", "Boeing" in h and "Nvidia" not in h)
 trends.trending_brands = lambda *a, **k: []
+import story_seeds  # noqa: E402
+_tn = story_seeds.trending_now
+story_seeds.trending_now = lambda day=None: False
 check("no trend -> empty hint", trends.hint() == "")
+story_seeds.trending_now = lambda day=None: True
+check("YouTube Studio's trend searches reach the scout", "blockbuster late fees" in trends.hint())
+story_seeds.trending_now = _tn
 trends.trending_brands = orig
 sys.exit(1 if FAILS else 0)
