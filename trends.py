@@ -122,8 +122,21 @@ def trending_brands(days=3, today=None, get=requests.get, max_check=10):
     return sorted(out, key=lambda x: -x[1])[:3]
 
 
+def studio_hint():
+    """What YouTube Studio's Trends tab showed for our audience (typed in by hand in story_seeds)."""
+    import story_seeds
+    if not story_seeds.trending_now():
+        return ""
+    return ("PEOPLE ARE SEARCHING YOUTUBE FOR: " + "; ".join(story_seeds.TRENDING_SEARCHES) + ". Prefer a "
+            "true, famous story that answers one of these searches, when one fits today's angle.\n")
+
+
 def hint(used_brands=()):
     """One line for the story scout, or '' when nothing famous is trending."""
+    return _wiki_hint(used_brands) + studio_hint()
+
+
+def _wiki_hint(used_brands=()):
     try:
         tr = [(b, v) for b, v in trending_brands() if b.lower() not in {u.lower() for u in used_brands}]
     except Exception as e:  # noqa: BLE001  (trends are a bonus, never a reason to fail)

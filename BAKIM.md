@@ -257,3 +257,10 @@ Video render edildikten sonra ve müdür karar vermeden önce artık bir "şirke
 - **Hata analisti (analyst.py):** Her hafta kanalın kendi rakamlarına bakıp ders çıkarıyor. Örnek: "Başlığında sayı olan Shorts 2 kat fazla izlendi." Bir ders ancak her iki grupta en az 3 video varsa yazılıyor. Dersler lessons.json dosyasına yazılıyor, toplantı odası oylamadan önce bunları okuyor. Analist atölyenin geçmişine de bakıp tekrar eden kusurları haftalık rapora ekliyor.
 - **ÖNEMLİ - YouTube kuralı değişiyor:** 1 Şubat 2027'den itibaren yeni başvurularda reklam geliri için 1.000 abone + 8.000 izlenme saati (ya da 90 günde 20 milyon Shorts izlenmesi) gerekiyor. Haftalık rapor bu yeni hedefi gösteriyor.
 - **ÖNEMLİ - Yaş:** AdSense hesabı açmak için 18 yaş gerekiyor. 18 yaşından küçükler, para kazanmayı ancak ebeveyninin (anne/baba) onaylı AdSense hesabını kanala bağlayarak açabiliyor.
+
+## 20 Aralık: YouTube Studio trendleri
+- Studio > Trendler sekmesindeki aramalar (API bu sekmeyi okuyamadığı için elle eklendi): "blockbuster late fees stories", "self publishing children's books", "business success stories and entrepreneurs", "millionaire stories".
+- Bu aramalara uyan hikayeler 15 Şubat 2027'ye kadar öne alınıyor (Noel hikayelerinden sonra): Blockbuster'ın gecikme ücretleri, Beatrix Potter'ın Peter Rabbit'i kendi bastırması, Spanx, Airbnb'nin mısır gevreği kutuları, Dollar Shave Club. Hikaye avcısına da bu aramalar söyleniyor.
+- Trend bir aramaya uyan farklı bir hikaye, aynı markayı daha erken (45 yerine 10 video sonra) kullanabiliyor. Konu tekrar kontrolü aynen geçerli.
+- Efsane avcısına Netflix'in "40 dolarlık Apollo 13 gecikme ücreti" hikayesi eklendi. Bu hikaye gerçek diye anlatılamıyor; ancak "Hastings böyle anlatır" diye aktarılabiliyor.
+- Studio'da yeni trendler görürsen ekran görüntüsünü bana gönder; listeyi güncellerim.

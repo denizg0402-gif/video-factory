@@ -304,13 +304,17 @@ MYTHS = [
      "ought to be enough'; he denies it"),
     (r"ford", r"faster horses", "no record shows Henry Ford said the 'faster horses' line"),
     (r"einstein", r"compound interest", "there is no record that Einstein called compound interest a wonder"),
+    (r"netflix|hastings", r"(?:\$\s?40|forty dollars?)\b[^.]{0,60}\blate fee|apollo 13[^.]{0,80}\b(?:inspir|gave|led|start)",
+     "Reed Hastings has told the $40 'Apollo 13' late-fee story, but co-founder Marc Randolph says the idea came "
+     "from months of brainstorming mail-order businesses; the late-fee story is a simplified legend"),
     (r"ford", r"invent\w*\s+(?:the\s+)?(?:car|automobile|assembly line)",
      "Ford did not invent the car or the assembly line; he made the MOVING assembly line work for cars (1913)"),
 ]
 
 
 _DEBUNK = re.compile(r"\b(?:before|already|myth|legend|not|never|didn['’]t|did not|contrary|actually|"
-                     r"despite|popular belief|people think|many believe)\b", re.I)
+                     r"despite|popular belief|people think|many believe|story goes|claims?|claimed|told the story|"
+                     r"likes to tell|according to)\b", re.I)
 
 
 def myth_problems(scenes):

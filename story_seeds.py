@@ -329,6 +329,29 @@ def angle_key(angle):
     return ""
 
 
+# What people search for right now, from YouTube Studio > Trends (the API cannot read that tab; added by hand
+# on 20 Dec 2026). These stories go first (after the Christmas ones) until TRENDING_UNTIL, then they simply
+# rejoin the normal mix.
+TRENDING_UNTIL = "2027-02-15"
+TRENDING_SEARCHES = ["blockbuster late fees stories", "self publishing children's books",
+                     "business success stories and entrepreneurs", "millionaire stories"]
+TRENDING = [
+    (("MISTAKE", "NUMBERS"), "Blockbuster", "Blockbuster's Late-Fee Money Machine and the No-More-Late-Fees Backfire",
+     "Blockbuster LLC"),
+    (("RISE", "ABSURD"), "Peter Rabbit", "Beatrix Potter Printed Peter Rabbit Herself After Publishers Said No",
+     "The Tale of Peter Rabbit"),
+    (("RISE",), "Spanx", "Spanx: $5,000 and a Pair of Cut Pantyhose", "Spanx"),
+    (("COMEBACK",), "Airbnb", "Airbnb's Cereal Boxes That Kept the Lights On", "Airbnb"),
+    (("RISE",), "Dollar Shave Club", "The $4,500 Video That Sold for $1 Billion", "Dollar Shave Club"),
+]
+
+
+def trending_now(day=None):
+    import datetime
+    day = day or datetime.date.today()
+    return str(day) <= TRENDING_UNTIL
+
+
 def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business"):
     """Unused seeds for this angle (topic and brand not used recently), a different order each day.
     Outside the core niche the angle is only a preference (a neighbour niche has fewer stories).
@@ -346,11 +369,15 @@ def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business"):
     if niche in (None, "", "business"):
         rnd.shuffle(pool)
     day = datetime.date.fromordinal(day_seed) if day_seed > 700000 else None
+    if niche in (None, "", "business") and trending_now(day):
+        pool = [t for t in TRENDING if key in t[0]] + [s for s in pool if s not in TRENDING]
     if day and day.month == 12 and day.day >= 10 and niche in (None, "", "business"):
         pool = SEASONAL + pool  # in late December the Christmas stories go first
     out = []
     for _angles, brand, topic, wiki in pool:
-        if is_repeat(topic, brand, used) or is_repeat(wiki, brand, used, brand_window=0):
+        # a trending search may reuse a brand sooner (a DIFFERENT story: the topic check still applies)
+        window = 10 if (_angles, brand, topic, wiki) in TRENDING else 45
+        if is_repeat(topic, brand, used, brand_window=window) or is_repeat(wiki, brand, used, brand_window=0):
             continue
         out.append({"topic": topic, "brand": brand, "wiki": wiki, "angles": list(_angles)})
         if len(out) >= limit:

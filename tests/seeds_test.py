@@ -33,4 +33,12 @@ xmas = story_seeds.candidates("THE COLLAPSE: x", [], agents.is_repeat, datetime.
 check("late December: a Christmas story first", xmas[0]["wiki"] in {s[3] for s in story_seeds.SEASONAL})
 jan = story_seeds.candidates("THE COLLAPSE: x", [], agents.is_repeat, datetime.date(2027, 1, 18).toordinal(), 2)
 check("January: back to the angle's stories", jan[0]["wiki"] not in {s[3] for s in story_seeds.SEASONAL})
+# 20 Dec 2026: what YouTube Studio's Trends tab showed goes first for a while (a different story may reuse a brand)
+import datetime as _d  # noqa: E402
+_used = ["Blockbuster's rejection of Netflix"] + [f"Old story {i}" for i in range(15)]
+_c = story_seeds.candidates("THE BIG MISTAKE: x", _used, agents.is_repeat, _d.date(2027, 1, 5).toordinal())
+check("a trending search's story comes first", _c and "Late-Fee" in _c[0]["topic"])
+_c2 = story_seeds.candidates("THE BIG MISTAKE: x", _used, agents.is_repeat, _d.date(2027, 3, 1).toordinal())
+check("after the trend window the normal mix is back", not any("Late-Fee" in c["topic"] for c in _c2))
+
 sys.exit(1 if FAILS else 0)

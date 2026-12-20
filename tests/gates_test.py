@@ -204,4 +204,8 @@ check("the truth about a myth is not a myth", not gates.myth_problems(
     [{"narration": "Many believe Coca-Cola gave Santa his red suit, but he already wore red."},
      {"narration": "Haddon Sundblom painted a jolly Santa in a red coat for Coca-Cola ads."}]))
 
+check("the Netflix '$40 late fee' legend is not told as fact, but may be told as Hastings' story",
+      gates.myth_problems([{"narration": "Netflix began after Reed Hastings paid a $40 late fee for Apollo 13."}])
+      and not gates.myth_problems([{"narration": "Hastings likes to tell the story of a $40 late fee."}]))
+
 sys.exit(1 if FAILS else 0)
