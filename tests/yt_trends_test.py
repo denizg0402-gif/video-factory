@@ -54,7 +54,7 @@ now = datetime.datetime(2026, 12, 21, 9, 0, tzinfo=datetime.timezone.utc)
 data = yt_trends.update("tok", today=now, get=fake_get, path=tmp)
 check("the week's watched brands are saved, small ones left out",
       [b for b, _ in data["brands"]] == ["Blockbuster", "Nokia"] and "Kodak" not in str(data["brands"]))
-check("it costs only a few API calls", len(CALLS) <= len(yt_trends.QUERIES) + 1)
+check("it costs only a few API calls", len(CALLS) <= yt_trends.PER_DAY + 1)
 h = yt_trends.hint(["nokia"], today=now.date(), path=tmp)
 check("the scout hears the brands (not the ones just used) and must not copy the videos",
       "Blockbuster" in h and "Nokia," not in h and "never copy" in h)
@@ -74,4 +74,12 @@ def down(url, **kw):
 
 check("offline -> nothing, no crash", yt_trends.update("tok", today=now, get=down, path=tmp + "x") is None)
 
+
+import datetime as _dt
+_d = _dt.date(2026, 12, 20)
+_seen = set()
+for _k in range(3):
+    _seen.update(yt_trends.queries_for(_d + _dt.timedelta(days=_k)))
+check("the searches change every day and cover the whole pool in 3 days", _seen == set(yt_trends.QUERY_POOL))
+check("each day asks only PER_DAY searches", len(yt_trends.queries_for(_d)) == yt_trends.PER_DAY)
 sys.exit(1 if FAILS else 0)

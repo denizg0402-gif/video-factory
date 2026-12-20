@@ -11,7 +11,11 @@ What the factory does with it:
   * seed stories about those brands move to the front (still only when they fit today's angle and were not
     told before).
 
-Cost: 3 searches x 100 quota units + 1 unit for the view counts, about 3% of the daily YouTube quota.
+Every day it asks a different few of the searches in QUERY_POOL (the kinds of searches Studio's Trends tab
+showed for our niche: business success stories, millionaire and entrepreneur stories, why companies fail...),
+so within a few days the whole pool is covered and nobody has to send screenshots.
+
+Cost: 4 searches x 100 quota units + 1 unit for the view counts, about 4% of the daily YouTube quota.
 Never stops anything: no token, no network, no answer -> no trends that day.
 """
 import datetime
@@ -24,7 +28,19 @@ import requests
 API = "https://www.googleapis.com/youtube/v3"
 FILE = "yt_trends.json"
 FRESH_DAYS = 4
-QUERIES = [("business story", "US"), ("why the company failed", "US"), ("brand history", "GB")]
+QUERY_POOL = [("business story", "US"), ("why the company failed", "US"), ("brand history", "GB"),
+              ("business success story", "US"), ("rise and fall of a company", "GB"), ("millionaire story", "US"),
+              ("entrepreneur story", "GB"), ("business documentary", "US"), ("company history", "GB"),
+              ("biggest business mistake", "US"), ("how this brand became famous", "US"), ("business story", "GB")]
+PER_DAY = 4
+QUERIES = QUERY_POOL[:PER_DAY]  # kept for old callers
+
+
+def queries_for(today):
+    """PER_DAY searches from the pool, a different set each day (the whole pool every few days)."""
+    n = len(QUERY_POOL)
+    start = (today.toordinal() * PER_DAY) % n
+    return [QUERY_POOL[(start + k) % n] for k in range(PER_DAY)]
 COMMON = {"apple", "amazon", "target", "shell", "gap", "meta", "visa", "dove", "subway", "mars", "puma",
           "chase", "delta", "ford", "x / twitter", "universal"}
 
@@ -70,7 +86,7 @@ def update(tok, today=None, get=requests.get, path=None):
     today = today or datetime.datetime.now(datetime.timezone.utc)
     since = (today - datetime.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = {}
-    for q, region in QUERIES:
+    for q, region in queries_for(today.date()):
         try:
             for vid, title in search(tok, q, region, since, get):
                 found.setdefault(vid, title)
