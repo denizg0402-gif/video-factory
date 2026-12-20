@@ -6,6 +6,28 @@
   "money": 0.0,
   "tech": 0.0
  },
- "log": [],
- "note": "weekly updates by stats.py report"
+ "stock": {
+  "business": 195,
+  "products": 20,
+  "marketing": 10,
+  "money": 13,
+  "tech": 12
+ },
+ "performance": {},
+ "updated": "2026-12-20",
+ "log": [
+  {
+   "day": "2026-12-20",
+   "weights": {
+    "business": 0.85,
+    "products": 0.15,
+    "marketing": 0.0,
+    "money": 0.0,
+    "tech": 0.0
+   },
+   "why": [
+    "değişiklik yok: hikaye stoku yeterli, izlenmeler henüz yön göstermiyor"
+   ]
+  }
+ ]
 }
