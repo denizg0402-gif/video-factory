@@ -80,4 +80,10 @@ check("same page = same story, whatever the words", agents.wiki_used("rudolph th
 check("a different page is a new story", not agents.wiki_used("New Coke", [h]))
 check("Wikipedia URL -> page title", agents.wiki_of(["https://en.wikipedia.org/wiki/New_Coke"]) == "New Coke")
 
+# a second report in the same week (run by hand) never moves the mix twice
+import datetime as _dt  # noqa: E402
+_s = {"weights": dict(strategy.DEFAULT), "updated": "2026-12-21", "log": [{"day": "2026-12-21"}]}
+_s2, _why = strategy.weekly([], lambda *a, **k: False, [], state=_s, today=_dt.date(2026, 12, 24))
+check("one strategy step per week", _s2 is _s and "bu hafta zaten" in _why[0])
+
 sys.exit(1 if FAILS else 0)

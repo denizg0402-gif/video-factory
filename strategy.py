@@ -121,6 +121,13 @@ def performance(items, kind=None):
 def weekly(used, is_repeat, items, state=None, today=None):
     """One careful step. Returns (new state, list of reasons in plain Turkish for the report)."""
     state = state or load()
+    t = today or datetime.date.today()
+    try:  # one step per calendar week, even when the report is run again by hand
+        last = datetime.date.fromisoformat(str(state.get("updated")))
+        if last.isocalendar()[:2] == t.isocalendar()[:2] and state.get("log"):
+            return state, ["bu hafta zaten bir adım atıldı; bir sonraki karar gelecek hafta"]
+    except ValueError:
+        pass
     old = dict(state["weights"])
     w = dict(old)
     reasons = []
