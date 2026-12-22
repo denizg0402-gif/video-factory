@@ -1,35 +1,5 @@
-Story angle: THE RIVALRY: two companies fighting for the same customers
-Agent 'researcher' (Wikipedia): SUPPORTED - Rudolph Was a Department Store Giveaway (20 facts from Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward)
-Agent 'story editor': a seed story - Montgomery Ward: Rudolph Was a Department Store Giveaway
-Topic: Rudolph Was a Department Store Giveaway | Montgomery Ward’s Free Booklet Turned a Reindeer Into a Holiday Legend | Cast: {'main': {'hat': 'fedora', 'hair': 'none', 'mustache': True, 'beard': False, 'glasses': False, 'suit_color': '#2f5fb3', 'hat_color': '#4f6b3a'}, 'rival': None}
-Agent 'comedy writer': added jokes to 6 scenes
-Agent 'retention editor': improved 16 of 16 scenes
-Agent 'retention editor': improved 16 of 16 scenes
-Agent 'fact checker': corrected 1 scenes
-Agent 'source checker': corrected 0 scenes against the research text
-Agent 'source checker': corrected 2 scenes against the research text
-Agent 'source checker': corrected 1 scenes against the research text
-Agent 'source checker': corrected 0 scenes against the research text
-Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 3 scenes | weakest: humor
-Agent 'hook doctor': rejected an opening - The facts state that Montgomery Ward distributed 2.4 million copies of the Rudolph booklet in its first year, but there 
-Agent 'hook doctor': kept the opening (6/10) - options dropped: {'weak start': 1, 'off topic': 1, 'repeats the next line': 1}
-Agent 'fact checker': corrected 0 scenes
-Agent 'headline writer': 0 newspaper front pages (rejected: ["1: 'RUDOLPH'S RED NOSTRIL BEACON STARS 2.4 M' not offered", "2: 'RUDOLPH SONG DRIVES WARD'S SALES TO 1939' not offered", "3: 'GE CAPITAL BAGS RUDOLPH, WARD'S 1999 CHA' not offered"])
-Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': titles and description are truthful
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 5 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
@@ -42,128 +12,113 @@ Agent 'standards editor': titles and description are truthful
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-Agent 'translator': titles in 4 languages (es, pt, fr, de)
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (10:31)
-SECONDS: 2764
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (07:03)
+SECONDS: 1358
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-Montgomery Ward The 2.4 Million Copy Blitz Nobody Saw Coming
+How Nintendo Accidentally Created the PlayStation
 
 OTHER TITLE OPTIONS (pick one if you like it more):
-- Montgomery Ward The Red‑Nosed Reindeer Nobody Knew Was a Hit
-- Montgomery Ward How 2.4 Million Booklets Made Rudolph a Holiday Icon
-- Montgomery Ward Inside the 1939 Booklet That Made Rudolph a Legend
-- Montgomery Ward How 2.4 Million Free Booklets Outshone Sears’ Catalogs
+- The One-Day Betrayal That Created the PlayStation
+- Nintendo Left Sony on Stage and Paid for It for Years
 
 DESCRIPTION:
-In 1939, Montgomery Ward slipped a 2.4 million‑copy free booklet into every holiday order, turning a simple reindeer story into a nationwide phenomenon. That tiny pamphlet not only birthed Rudolph the Red‑Nosed Reindeer, but also gave Ward a marketing edge that outshone Sears and even survived wartime seizures. Watch how a free gift became a cultural icon and the secret behind a catalog giant’s holiday legacy.
+Would you have signed Sony's deal, or walked away like Nintendo? 👇
+
+The first PlayStation was built with Nintendo, and the partnership ended one day after it was shown to the world. What was in the contract that scared Nintendo so much? Here is how one public "no" created the rival that beat it.
 
 CHAPTERS:
-00:00 The Night the Reindeer's Red Nose Saved Christmas
-01:14 The Birth of Rudolph – From Rollo to a Red Nose
-02:31 The Massive Distribution – 2.4 Million Booklets in One Year
-03:54 Rival Response – Sears Tries to Counter the Holiday Buzz
-05:14 The Long‑Term Legacy – From Booklet to Song and TV Special
-06:34 The Corporate Twist – Wartime Seizure and Post‑War Recovery
-07:51 Decline and Resurrection – From Bankruptcy to Modern Revival
-09:11 Why a Free Booklet Became a Timeless Marketing Play
+00:00 The Day After
+00:51 The Engineer With a Secret
+02:00 The Small Print
+02:55 Switching Partners
+03:48 Three Hundred Ghosts
+04:47 The Wider Bridge
+05:50 The Box in the Closet
 
 #business #brandstory #businesshistory
 
 TAGS:
-Montgomery Ward, Montgomery Ward history, Montgomery Ward story, Montgomery Ward documentary, Rudolph Department Store Giveaway, Rudolph the Red‑Nosed Reindeer, 1939, free booklet, holiday marketing, Sears, 1944 seizure, 2.4 million, business rivalry, brand war, business stories
+Sony, Sony history, Sony story, Sony documentary, audio history, audio history books, audio history stories, audio history documentary, Play Station, Nintendo Play Station, Sony vs Nintendo, Play Station history, Ken Kutaragi, console wars, Super Nintendo, video game history, business mistakes, worst business decisions
 
 PINNED COMMENT (post it right after upload):
-What would you do if your free booklet sold 2.4 million copies? Let us know!
+Would you have signed Sony's deal, or walked away like Nintendo?
 
 THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
 
-STORY ANGLE: THE RIVALRY: two companies fighting for the same customers
-SCENE VISUALS: {'ai background': 30, 'chart': 2}
+STORY ANGLE: THE BIG MISTAKE: a famous business blunder and what it cost
+SCENE VISUALS: {'ai background': 1, 'same place': 3, 'reused background': 29, 'chart': 1}
 
-PRODUCER SCORES (opening): {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
+PRODUCER SCORES (opening): -
 
 FACT CHECKER AGENT CORRECTED:
-- Removed unverified claim of a second 2.4 million‑copy run and the invented figure of one million copies sold each Christmas, which are not in the verified fact sheet.
-- (source) The source does not mention exclusive rights, so the wording was softened.
-- (source) The claim about an Army storming the office and a 12,000‑worker strike in April 1944 is not supported by the source and was removed.
-- (source) The text states the brand name was bought in 2004 by a direct‑marketing company in Iowa, not two years after 2000. The scene was softened to reflect the later timing.
-- (source) The claim about sales figures was tied to 1900, not 1939, so the scene was adjusted to indicate the correct timeframe.
+- nothing
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- All other scenes should be re‑checked against the fact sheet for any invented numbers, dates, or details.
-- Rudolph was created in 1939 by Robert L. May
-- Rudolph first appeared in a 1939 booklet written by May and published by Montgomery Ward
-- Montgomery Ward distributed 2.4 million copies of Rudolph’s story in its first year
-- Montgomery Ward was founded in August 1872 with a total capital of $1,600 by Aaron Montgomery Ward and two fellow employees
-- In 1900 Montgomery Ward had total sales of $8.7 million, compared to $10 million for Sears
-- By 1904 Montgomery Ward mailed three million catalogs, weighing 4 lb each, to customers
-- In 1908 the company opened a 1.25‑million‑square‑foot building along the Chicago River that served as headquarters until 1974
-- 2014 marked the 75th anniversary of the character and the 50th anniversary of the Rankin/Bass television special
-- 1939 creation year
-- 2.4 million booklets distributed in first year
-- Montgomery Ward printed free Christmas booklet
-- Giveaway sparked rivalry with Sears
-- Rudolph created 1939 by Robert L. May
-- May considered names Rollo or Reginald before choosing Rudolph
+
+
+STUDIO REPORT:
+GENEL MÜDÜR: ONAYLANDI
+İçerik: 1 iş
+Yapım: 1 iş
+Yayın: 1 iş
+Konu: How Nintendo Accidentally Created the PlayStation | süre 7:03 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.79 değişim/10 sn | 4 dilde başlık
+Uyarılar: uzun video hedefin altında (7.1 dk, hedef 9-10)
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 1 düzeltme
-Kalite: 6 iş, 4 düzeltme
+İçerik: 1 iş
 Yapım: 1 iş
-Yayın: 2 iş
-Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 10:31 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.44 değişim/10 sn | 4 dilde başlık-----
+Yayın: 1 iş
+Konu: How Nintendo Accidentally Created the PlayStation | süre 7:03 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.79 değişim/10 sn | 4 dilde başlık
+Uyarılar: uzun video hedefin altında (7.1 dk, hedef 9-10)-----
 {
  "kind": "long",
- "title": "Montgomery Ward The 2.4 Million Copy Blitz Nobody Saw Coming",
- "description": "In 1939, Montgomery Ward slipped a 2.4 million‑copy free booklet into every holiday order, turning a simple reindeer story into a nationwide phenomenon. That tiny pamphlet not only birthed Rudolph the Red‑Nosed Reindeer, but also gave Ward a marketing edge that outshone Sears and even survived wartime seizures. Watch how a free gift became a cultural icon and the secret behind a catalog giant’s holiday legacy.\n\n00:00 The Night the Reindeer's Red Nose Saved Christmas\n01:14 The Birth of Rudolph – From Rollo to a Red Nose\n02:31 The Massive Distribution – 2.4 Million Booklets in One Year\n03:54 Rival Response – Sears Tries to Counter the Holiday Buzz\n05:14 The Long‑Term Legacy – From Booklet to Song and TV Special\n06:34 The Corporate Twist – Wartime Seizure and Post‑War Recovery\n07:51 Decline and Resurrection – From Bankruptcy to Modern Revival\n09:11 Why a Free Booklet Became a Timeless Marketing Play\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
+ "title": "How Nintendo Accidentally Created the PlayStation",
+ "description": "Would you have signed Sony's deal, or walked away like Nintendo? 👇\n\nThe first PlayStation was built with Nintendo, and the partnership ended one day after it was shown to the world. What was in the contract that scared Nintendo so much? Here is how one public \"no\" created the rival that beat it.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
  "tags": [
-  "Montgomery Ward",
-  "Montgomery Ward history",
-  "Montgomery Ward story",
-  "Montgomery Ward documentary",
-  "Rudolph Department Store Giveaway",
-  "Rudolph the Red‑Nosed Reindeer",
-  "1939",
-  "free booklet",
-  "holiday marketing",
-  "Sears",
-  "1944 seizure",
-  "2.4 million",
-  "business rivalry",
-  "brand war",
-  "business stories"
+  "Sony",
+  "Sony history",
+  "Sony story",
+  "Sony documentary",
+  "audio history",
+  "audio history books",
+  "audio history stories",
+  "audio history documentary",
+  "Play Station",
+  "Nintendo Play Station",
+  "Sony vs Nintendo",
+  "Play Station history",
+  "Ken Kutaragi",
+  "console wars",
+  "Super Nintendo"
  ],
  "thumbnail": "thumbnail_a.jpg",
  "localizations": {
   "es": {
-   "title": "Montgomery Ward: El golpe de 2.4M copias que nadie vio venir",
-   "description": "En 1939, Montgomery Ward incluyó un folleto gratuito de 2.4 millones de copias en cada pedido navideño, convirtiendo una simple historia de renos en un fenómeno nacional. Ese pequeño panfleto no solo creó a Rudolph, el reno de nariz roja, sino que dio a Ward una ventaja de marketing que superó a Sears y sobrevivió a las confiscaciones de guerra. Descubre cómo un regalo gratuito se convirtió en un icono cultural y el secreto detrás del legado navideño de un gigante de los catálogos.\n\n00:00 The Night the Reindeer's Red Nose Saved Christmas\n01:14 The Birth of Rudolph – From Rollo to a Red Nose\n02:31 The Massive Distribution – 2.4 Million Booklets in One Year\n03:54 Rival Response – Sears Tries to Counter the Holiday Buzz\n05:14 The Long‑Term Legacy – From Booklet to Song and TV Special\n06:34 The Corporate Twist – Wartime Seizure and Post‑War Recovery\n07:51 Decline and Resurrection – From Bankruptcy to Modern Revival\n09:11 Why a Free Booklet Became a Timeless Marketing Play\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Cómo Nintendo creó PlayStation sin querer",
+   "description": "La primera PlayStation se construyó con Nintendo. La alianza terminó un día después de presentarla.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "pt": {
-   "title": "Montgomery Ward: O ataque de 2.4M cópias que ninguém viu",
-   "description": "Em 1939, a Montgomery Ward incluiu um livreto gratuito de 2,4 milhões de cópias em cada pedido de Natal, transformando uma simples história de renos em um fenômeno nacional. Esse pequeno panfleto não apenas deu vida a Rudolph, o Rena de Nariz Vermelho, mas também deu à Ward uma vantagem de marketing que superou a Sears e sobreviveu às apreensões da guerra. Veja como um presente gratuito se tornou um ícone cultural e o segredo por trás do legado natalino de um gigante de catálogos.\n\n00:00 The Night the Reindeer's Red Nose Saved Christmas\n01:14 The Birth of Rudolph – From Rollo to a Red Nose\n02:31 The Massive Distribution – 2.4 Million Booklets in One Year\n03:54 Rival Response – Sears Tries to Counter the Holiday Buzz\n05:14 The Long‑Term Legacy – From Booklet to Song and TV Special\n06:34 The Corporate Twist – Wartime Seizure and Post‑War Recovery\n07:51 Decline and Resurrection – From Bankruptcy to Modern Revival\n09:11 Why a Free Booklet Became a Timeless Marketing Play\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Como a Nintendo criou o PlayStation sem querer",
+   "description": "O primeiro PlayStation foi feito com a Nintendo. A parceria acabou um dia depois da apresentação.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "fr": {
-   "title": "Montgomery Ward : L'offensive de 2,4 M d'exemplaires inattendue",
-   "description": "En 1939, Montgomery Ward a glissé un livret gratuit de 2,4 millions d'exemplaires dans chaque commande de Noël, transformant une simple histoire de rennes en un phénomène national. Ce petit dépliant a non seulement créé Rudolph le Renne au Nez Rouge, mais a aussi donné à Ward un avantage marketing qui a éclipsé Sears et a survécu aux saisies de guerre. Découvrez comment un cadeau gratuit est devenu une icône culturelle et le secret derrière l'héritage de Noël d'un géant du catalogue.\n\n00:00 The Night the Reindeer's Red Nose Saved Christmas\n01:14 The Birth of Rudolph – From Rollo to a Red Nose\n02:31 The Massive Distribution – 2.4 Million Booklets in One Year\n03:54 Rival Response – Sears Tries to Counter the Holiday Buzz\n05:14 The Long‑Term Legacy – From Booklet to Song and TV Special\n06:34 The Corporate Twist – Wartime Seizure and Post‑War Recovery\n07:51 Decline and Resurrection – From Bankruptcy to Modern Revival\n09:11 Why a Free Booklet Became a Timeless Marketing Play\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Comment Nintendo a créé la PlayStation sans le vouloir",
+   "description": "La première PlayStation a été conçue avec Nintendo. L'alliance a pris fin un jour après sa présentation.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "de": {
-   "title": "Montgomery Ward: Der 2,4-Mio.-Blitz, den niemand sah",
-   "description": "1939 legte Montgomery Ward jeder Weihnachtsbestellung eine kostenlose Broschüre in einer Auflage von 2,4 Millionen bei und machte aus einer einfachen Rentergeschichte ein nationales Phänomen. Dieses kleine Heft schuf nicht nur Rudolph, das Rentier mit der roten Nase, sondern gab Ward auch einen Marketingvorteil, der Sears übertraf und selbst Beschlagnahmungen im Krieg überstand. Sieh dir an, wie ein kostenloses Geschenk zu einem Kultursymbol wurde und das Geheimnis hinter dem Weihnachts-Erbe eines Katalog-Riesen.\n\n00:00 The Night the Reindeer's Red Nose Saved Christmas\n01:14 The Birth of Rudolph – From Rollo to a Red Nose\n02:31 The Massive Distribution – 2.4 Million Booklets in One Year\n03:54 Rival Response – Sears Tries to Counter the Holiday Buzz\n05:14 The Long‑Term Legacy – From Booklet to Song and TV Special\n06:34 The Corporate Twist – Wartime Seizure and Post‑War Recovery\n07:51 Decline and Resurrection – From Bankruptcy to Modern Revival\n09:11 Why a Free Booklet Became a Timeless Marketing Play\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "title": "Wie Nintendo aus Versehen die PlayStation erschuf",
+   "description": "Die erste PlayStation entstand zusammen mit Nintendo. Einen Tag nach der Vorstellung war die Partnerschaft vorbei.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   }
  },
  "alt_titles": [
-  "Montgomery Ward The Red‑Nosed Reindeer Nobody Knew Was a Hit",
-  "Montgomery Ward How 2.4 Million Booklets Made Rudolph a Holiday Icon",
-  "Montgomery Ward Inside the 1939 Booklet That Made Rudolph a Legend"
+  "The One-Day Betrayal That Created the PlayStation",
+  "Nintendo Left Sony on Stage and Paid for It for Years"
  ],
  "video": "long.mp4",
  "hold": [],
@@ -173,12 +128,14 @@ Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 
   "thumbnail_score": 10,
   "picture_score": 10,
   "pacing": {
-   "changes": 154,
-   "per_10s": 2.44,
-   "longest_still": 6.5,
-   "longest_at": 288.0
+   "changes": 118,
+   "per_10s": 2.79,
+   "longest_still": 4.0,
+   "longest_at": 52.5
   },
-  "seconds": 631.2,
-  "warnings": []
+  "seconds": 423.5,
+  "warnings": [
+   "uzun video hedefin altında (7.1 dk, hedef 9-10)"
+  ]
  }
 }
