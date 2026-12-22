@@ -24,7 +24,7 @@ import room
 
 EVERY_DAYS, MAX_SECONDS, MOST = 28, 2400, 11
 NO = re.compile(r"image|tts|audio|live|robotics|computer|embed|veo|lyria|imagen|guard|safeguard|whisper|orpheus|compound|allam|vision|"
-                r"-vl|omni|transcribe|research|antigravity|toolcall|coder|code|banana|lite|nano|mini|-1\.\d*b|-[1-9]b|-1\db|translate|math|rerank", re.I)
+                r"-vl|omni|transcribe|research|antigravity|toolcall|coder|code|banana|lite|nano|(?<!ge)mini|-1\.\d*b|-[1-9]b|-1\db|translate|math|rerank", re.I)
 
 
 def candidates():

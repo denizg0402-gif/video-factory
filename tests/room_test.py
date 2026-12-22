@@ -102,13 +102,16 @@ def fake(mid, prompt, temperature=0.9, **kw):
             t = t.replace("Every child knows this", "In 1807, precisely 77 children subsequently utilised this")
         return "Here you go:\n" + t
     if "are two scripts" in prompt:
-        return json.dumps({"better": "A" if prompt.index("Every child") < prompt.index("SCRIPT B") else "B", "why": "clearer",
+        return json.dumps({"better": "A" if ("Play-Doh was made to clean" in prompt.split("SCRIPT B")[0]) >= ("Play-Doh was made to clean" in prompt.split("SCRIPT B")[1])
+                           and "1807" not in prompt.split("SCRIPT B")[0] else "B", "why": "clearer",
                            "weak": [{"scene": 3, "problem": "flat", "idea": "end on the dirt"}]})
     if "is a script" in prompt:
         return json.dumps({"why": "fine", "weak": [{"scene": 3, "problem": "flat", "idea": "end on the dirt"}]})
     if "table read of your script is over" in prompt:
         return ("#3 So a soap company in Cincinnati sold a soft putty. You rolled it over the wall. "
                 "The dirt came off, and stayed in your hand.\n")
+    if "You are the FACT JUDGE" in prompt:
+        return json.dumps({"wrong": [{"id": 0, "why": "test", "fix": ""}] if "FALSE CLAIM" in prompt else []})
     if "SENTENCES:" in prompt:
         return json.dumps({"wrong": []})
     if "Two parts of two different videos" in prompt:
@@ -137,7 +140,7 @@ check("the story's object goes on the cover", bool(data["cover_objects"]), data[
 w = room.read_words("Here is the script:\n\n1. First we meet a man who sells rain.\n\n**2.** Nobody buys the rain from him today.\n\n(170 words)", "short")
 check("plain narration is read without numbers and chatter", [x["narration"] for x in room.scenes_of(w)] ==
       ["First we meet a man who sells rain.", "Nobody buys the rain from him today."], w)
-w = room.read_words("== The Start | Who was he?\n\nA man sells rain in a dry town.\n\nNobody buys it from him.\n== The End\nThen it rains for a whole week.", "long")
+w = room.read_words("== The Start | Who was he?\n\nA man sells rain in a dry town.\n\nNobody buys even one bottle of it.\n== The End\nThen it rains for a whole week.", "long")
 check("chapters are read", [(c["title"], c["cliffhanger"], len(c["scenes"])) for c in w["chapters"]] == [("The Start", "Who was he?", 2), ("The End", "", 1)], w)
 room._dead.clear()
 lying = dict(pick, facts=["Play-Doh is a toy."] * 7, source_text="Play-Doh is a toy.")
@@ -165,6 +168,31 @@ import long_video as lv  # noqa: E402
 check("ready for the long pipeline", len(ch) == 7 or len(ch) == 8, len(ch))
 o["titles"] = ["Why Pepsi Bought 17 Soviet Submarines", "Pepsi"]
 check("the outline is accepted", lv.ok_outline(o) and re.search("submarine", " ".join(o["cover_objects"])), o["cover_objects"])
+
+# ---- the monthly audition
+import datetime  # noqa: E402
+import casting  # noqa: E402
+room._dead.clear()
+check("no cast yet: an audition is due", casting.due())
+json.dump({"date": "2026-12-01", "misses": 0, "ranked": ["a:b"]}, open(room.CAST_FILE, "w"))
+check("a fresh cast stays", not casting.due(today=datetime.date(2026, 12, 20)) and casting.due(today=datetime.date(2027, 1, 5)))
+for _ in range(3):
+    casting.miss()
+check("three days without a script bring the audition forward", casting.due(today=datetime.date(2026, 12, 3)))
+casting.miss(reset=True)
+check("a written script calms down", not casting.due(today=datetime.date(2026, 12, 3)))
+check("image, voice and tiny models are not invited", all(casting.NO.search(x) for x in (
+    "gemini-3.1-flash-image", "gemini-3.8-flash-tts", "liquid/lfm-3-1.7b:free", "scaledown/toolcall:free", "gemini-3.5-flash-lite"))
+      and not any(casting.NO.search(x) for x in ("gemini-3.8-flash", "z-ai/glm-5.3:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "gemini-5-flash")))
+llm.call_id = fake
+casting.candidates = lambda: ["gemini:gemini-3.8-flash", "openrouter:z-ai/glm-5.3:free", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"]
+real_files = library.files
+library.files = lambda kind=None, shelf=None: [p for p in real_files(kind, shelf) if "S02" in p or kind != "short"]
+casting.main(["now"])
+library.files = real_files
+cast = json.load(open(room.CAST_FILE))
+check("the audition ranks who can write", cast["ranked"][0] == "gemini:gemini-3.8-flash" and "points" in cast["rows"][cast["ranked"][0]], cast)
+check("the room asks the new cast", room.writers()[0] == "gemini:gemini-3.8-flash")
 
 print("\nroom:", "ALL OK" if not bad else f"{bad} FAILED")
 sys.exit(1 if bad else 0)

@@ -363,10 +363,14 @@ def read_words(text, kind):
                 out.append(lines[0])
             lines.pop(0)
         words = re.sub(r"^\s*(?:#?\d+[.):]\s+|scene\s*\d+\s*[:.-]?\s*|\[[^\]]*\]\s*|[-*]\s+)", "", " ".join(lines), flags=re.I).strip().strip('"')
+        chatter = re.match(r"(?i)^(here is|here's|here you go|sure|title:|word count|\(?\d+ (?:spoken )?words)", words) or (
+            words.endswith(":") and len(words.split()) < 14)
+        if chatter:
+            words = re.sub(r"(?i)^(here is|here's|here you go|sure)[^.:!]*[:!]\s*", "", words) if len(words.split()) > 14 else ""
         if out and words and not out[-1].startswith("==") and (words[0].islower() or len(words.split()) < 6) and len(words.split()) < 16:
             out[-1] += " " + words   # a dangling half sentence belongs to the scene before it
             continue
-        if len(words.split()) >= 4 and not re.match(r"(?i)^(here is|here's|sure|title:|word count|\(?\d+ words)", words):
+        if len(words.split()) >= 4:
             out.append("@ same; neutral\n" + words)
     if kind == "short" or not out or not out[0].startswith("=="):
         out.insert(0, "== The Story")
