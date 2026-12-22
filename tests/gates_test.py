@@ -46,18 +46,18 @@ class Log:
 
 
 def ok_ask(prompt, check_fn):
-    d = {"fixes": []}
+    d = {"wrong": []} if "SOURCE DESK" in prompt else {"fixes": []}
     assert check_fn(d)
     return d
 
 
 S = Log()
 rep = gates.run(S, good_script(), ask=ok_ask, source=SRC, context="t", brand="Montgomery Ward", post=lt_none)
-check("a clean script passes all 13 gates in order", len(rep) == 13 and all("PASS" in r for r in rep)
+check("a clean script passes all 14 gates in order", len(rep) == 14 and all("PASS" in r for r in rep)
       and [r.split(":")[0] for r in rep] == ["1 FACTS", "2 CLEAN", "3 GRAMMAR", "4 NATIVE", "5 PLAIN", "6 OPENING",
-                                             "7 MYTHS", "8 REPEAT", "9 FILLER", "10 WORN", "11 WORDS", "12 LENGTH",
-                                             "13 ACTING"])
-check("every gate is logged for the report", len([r for r in S.rows if r[0] == "gates"]) == 13)
+                                             "7 MYTHS", "8 REPEAT", "9 FILLER", "10 WORN", "11 WORDS", "12 SOURCE",
+                                             "13 LENGTH", "14 ACTING"])
+check("every gate is logged for the report", len([r for r in S.rows if r[0] == "gates"]) == 14)
 
 # clean language: strong words anywhere, mild words in the first seconds
 bad = good_script()
@@ -241,5 +241,31 @@ no = lambda prompt, c: {"supported": False, "why": "x"} if "strict FACT CHECKER"
 o = [{"narration": "A 2005 kids' book turned into an empire."}]
 gates.gate_opening(no, o, "CCA", "t", set([2005.0]), source="facts")
 check("a name is never forced into the first line when it makes the line untrue", "CCA" not in o[0]["narration"])
+
+# 12 SOURCE (rehearsal of 22 Dec 2026: 'at a regional fair', 'Coke's board frowned, investors whispered')
+FACTS = "In 1975 Pepsi started the Pepsi Challenge, a blind test in malls with two white cups. " * 12
+
+
+def desk(prompt, check_fn):
+    d = {"wrong": [{"id": 1, "why": "place not in the research", "fix": "Pepsi set up its tables in malls, with two white cups."},
+                   {"id": 3, "why": "number", "fix": "It won 999 cities."}]}
+    assert check_fn(d)
+    return d
+
+
+p_ = [{"narration": "In 1975 Pepsi started a blind test. It set up a booth at a regional fair."},
+      {"narration": "Two white cups stood on the table and nobody knew which was which. It spread to every city."},
+      {"narration": "Coke's board frowned, investors whispered. The cups looked the same to every shopper in the mall."}]
+ok, note = gates.gate_source(desk, p_, FACTS, "t", set(), "long", 0)
+joined = " ".join(x["narration"] for x in p_)
+check("what the research does not state is corrected or removed", ok and "regional fair" not in joined
+      and "in malls, with two white cups" in joined and "every city" not in joined and "999" not in joined)
+check("invented reactions are caught by the code as well", "whispered" not in joined and "frowned" not in joined
+      and "The cups looked the same" in joined)
+check("a reaction the research does report may stay", not [x for x in gates.source_problems(ok_ask, [{"narration":
+      "Investors laughed and critics sneered at it."}], "critics sneered " * 60, "t")])
+one = [{"narration": f"Investors whispered about it number {k}."} for k in range(4)]
+ok, note = gates.gate_source(ok_ask, one, FACTS, "t", set(), "short", 10 ** 6)
+check("a Short that is mostly invented does not pass", not ok)
 
 sys.exit(1 if FAILS else 0)

@@ -15,8 +15,9 @@ A script that still fails a gate never moves on: the run raises GateFailed and t
   9. FILLER     no 'you asked', 'the previous chapter', 'the chart below', 'stay tuned': one story, no scaffolding
  10. WORN       the same number or the same loud word is not hammered again and again
  11. WORDS      the dictionary desk: risky, double-meaning, old-fashioned or needlessly hard words are swapped
- 12. LENGTH     enough words for the format (long videos stay over 8 minutes: mid-roll ads)
- 13. ACTING     every face fits its words (acting director, always repairs)
+ 12. SOURCE     every sentence is held against the research: what it does not state (a reaction, a place, a cause) goes
+ 13. LENGTH     enough words for the format (long videos stay over 8 minutes: mid-roll ads)
+ 14. ACTING     every face fits its words (acting director, always repairs)
 """
 import os
 import re
@@ -435,6 +436,92 @@ def gate_words(ask, scenes, context, known):
         f", left: {', '.join(left[:4])} (warning)" if left else "")
 
 
+# ---------------------------------------------------------------- 12 SOURCE: nothing that is not in the research
+# invented reactions are the commonest lie of an AI writer: 'investors whispered', 'the board frowned'
+REACT = re.compile(r"\b(?:investors?|critics?|executives?|analysts?|(?:the |its |\w+['\u2019]s )?board(?: members)?|the press|"
+                   r"journalists?|rivals?|jewelers?|shoppers?|customers?|parents|fans|employees|managers?|retailers?|"
+                   r"engineers?|insiders|everyone|people|the public|the streets?|staff|bankers?)\b[^.!?]{0,28}?\b("
+                   r"whisper|mutter|sneer|frown|gasp|smirk|chuckl|shrug|grinn|groan|murmur|scoff|toast|"
+                   r"raised (?:an |their )?eyebrow|rolled their eyes|held their breath|stared|yawn|wink|nodd)\w*", re.I)
+SOURCE_RULE = (
+    "You are the SOURCE DESK of a channel that promises 100 % true stories. Hold every numbered sentence against the "
+    "RESEARCH below. Ignore what you remember yourself.\n"
+    "A sentence is WRONG when it states anything specific that the research does not state: an event, a place ('at a "
+    "regional fair'), a reaction ('investors whispered', 'the board frowned'), a feeling, a motive or cause, a result, "
+    "or when it puts a true number in the wrong time or on the wrong thing (a 2008 market share told as a result "
+    "from the 1970s; a buyer's offer told as the company's value).\n"
+    "A sentence is FINE when the research states it (other words are fine), or when it is only a question, a joke or an "
+    "everyday comparison that claims nothing new about the story.\n"
+    "List ONLY the wrong ones. For each write 'fix': one spoken sentence for the same spot that uses only what the "
+    "research states (simple past, plain words, about the same length, not repeating another sentence), or \"\" when "
+    "the story works without it.\n")
+
+
+def source_problems(ask, scenes, source, context, size=26):
+    """[(scene, sentence, fix, why)] - the sentences the research does not carry."""
+    src = str(source).lower()
+    rows = list(_sentences(scenes))
+    out, flagged = [], set()
+    for a in range(0, len(rows), size):
+        part = rows[a:a + size]
+        lst = "\n".join(f"{k}. {s}" for k, (_, s) in enumerate(part))
+        try:
+            data = ask(SOURCE_RULE + f"\nVIDEO: {context}\nRESEARCH:\n{source[:11000]}\n\nSENTENCES:\n{lst}\n"
+                       'Return ONLY JSON: {"wrong": [{"id": 0, "why": "...", "fix": "..."}]}',
+                       lambda d: isinstance(d, dict) and isinstance(d.get("wrong"), list))
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            print("Gate SOURCE: this part was not checked:", str(e)[:100])
+            data = {"wrong": []}
+        for w in data["wrong"]:
+            try:
+                i, sent = part[int(w.get("id"))]
+            except (TypeError, ValueError, IndexError, AttributeError):
+                continue
+            if (i, sent) not in flagged:
+                flagged.add((i, sent))
+                out.append((i, sent, re.sub(r"\s+", " ", str(w.get("fix") or "")).strip(), str(w.get("why") or "")[:80]))
+    for i, sent in rows:  # the code's own list, for what the reader missed
+        m = REACT.search(sent)
+        if m and (i, sent) not in flagged and m.group(1).lower() not in src:
+            out.append((i, sent, "", "invented reaction"))
+    return out
+
+
+def gate_source(ask, scenes, source, context, known, kind="long", floor=0):
+    if ask is None or len(str(source)) < 600:
+        return True, "no research text to compare with (skipped)"
+    bad = source_problems(ask, scenes, source, context)
+    fixed = cut = 0
+    left = []
+    total = max(1, len(list(_sentences(scenes))))
+    for i, sent, fix, why in bad:
+        ok = (fix and fix[-1] in ".!?" and len(fix.split()) >= 4 and len(fix) <= len(sent) * 1.8 + 40
+              and agents._nums_ok(fix, agents._source_numbers(source) | set(known or ())) and not META.search(fix)
+              and not REACT.search(fix) and not STRONG.search(fix)
+              and not any(len(_content(fix) & _content(s)) >= 0.7 * max(4, len(_content(fix)))
+                          for _, s in _sentences(scenes) if s != sent))
+        if ok and _replace(scenes, i, sent, fix):
+            fixed += 1
+            print(f"Gate SOURCE: '{sent[:70]}' ({why}) -> '{fix[:70]}'")
+        elif _may_cut(scenes, i, sent, floor):
+            _cut(scenes, i, sent)
+            cut += 1
+            print(f"Gate SOURCE: removed '{sent[:80]}' ({why})")
+        elif kind == "short" and 0 < i < len(scenes) - 1 and len([s for s in scenes if s.get("narration")]) > 5 \
+                and scenes[i]["narration"].strip() == sent and sum(
+                    len(str(s.get("narration", "")).split()) for s in scenes) - len(sent.split()) >= floor:
+            scenes[i]["narration"] = ""  # the whole scene was invented: it is taken out below
+            cut += 1
+            print(f"Gate SOURCE: removed the scene '{sent[:80]}' ({why})")
+        else:
+            left.append(sent)
+    if kind == "short":
+        scenes[:] = [s for s in scenes if str(s.get("narration", "")).strip()]
+    limit = 2 if kind == "short" else 6
+    note = f"{total} sentences held against the research: {fixed} corrected, {cut} removed, {len(left)} left"
+    return len(left) <= limit, note if bad else f"{total} sentences held against the research, all carried"
+
+
 MIN_WORDS = {"short": int(os.environ.get("GATE_MIN_WORDS_SHORT", "120")),
              "long": int(os.environ.get("GATE_MIN_WORDS_LONG", "1150"))}  # long: ~8+ min keeps mid-roll ads
 
@@ -568,7 +655,7 @@ def remember_failed(story, path=None):
         json.dump(d, f)
 
 
-def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None, story=""):
+def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None, story="", strong=None):
     """Runs all gates in order. Logs each one; raises GateFailed on the first gate that cannot be passed."""
     known = agents._numbers(source + " " + " ".join(str(s.get("narration", "")) for s in scenes))
     floor = MIN_WORDS.get(kind, 120) + (90 if kind == "long" else 12)  # cutting never makes a script too short
@@ -584,8 +671,10 @@ def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None, s
         ("9 FILLER", "Kapı 9 · Boş laf yok", lambda: gate_filler(ask, scenes, context, known, floor)),
         ("10 WORN", "Kapı 10 · Bıktıran tekrar", lambda: gate_worn(ask, scenes, context, known, kind, brand, floor)),
         ("11 WORDS", "Kapı 11 · Kelime masası", lambda: gate_words(ask, scenes, context, known)),
-        ("12 LENGTH", "Kapı 12 · Süre", lambda: gate_length(scenes, kind)),
-        ("13 ACTING", "Kapı 13 · Oyunculuk", lambda: (True, f"{acting.fit_scenes(scenes)} faces fixed")),
+        ("12 SOURCE", "Kapı 12 · Kaynak masası",
+         lambda: gate_source(strong or ask, scenes, source, context, known, kind, floor)),
+        ("13 LENGTH", "Kapı 13 · Süre", lambda: gate_length(scenes, kind)),
+        ("14 ACTING", "Kapı 14 · Oyunculuk", lambda: (True, f"{acting.fit_scenes(scenes)} faces fixed")),
     ]
     report = []
     for name, label, fn in steps:

@@ -14,7 +14,7 @@ NEG = re.compile(r"\b(fail(?:ed|ing|ure|s)?|bankrupt(?:cy)?|collaps(?:e|ed|ing)|
                  r"recall(?:ed)?|plung(?:e|ed)|died|death|crisis|panic(?:ked)?|rejected|refused|laughed at|mocked|"
                  r"doubt(?:ed|s)?|worr(?:y|ied)|risk(?:y)?|warning|broke|ruin(?:ed)?|flop(?:ped)?|nightmare|"
                  r"angry|furious|boycott|fine[ds]?|penalt(?:y|ies)|layoffs?|struggl(?:e|ed|ing)|desperate|"
-                 r"embarrass(?:ing|ed|ment)?|humiliat(?:ed|ing)|backlash|outrage|dropped|fell|falling)\b", re.I)
+                 r"embarrass(?:ing|ed|ment)?|axed|axing|slashed|laid off|vanish(?:ed)?|jobs? (?:cuts?|lost)|disappear(?:ed)?|humiliat(?:ed|ing)|backlash|outrage|dropped|fell|falling)\b", re.I)
 
 POSITIVE = {"happy", "excited", "amazed"}
 NEGATIVE = {"worried", "sad", "shocked", "angry"}

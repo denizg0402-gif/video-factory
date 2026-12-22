@@ -20,6 +20,7 @@ import long_video as lv  # noqa: E402
 import main  # noqa: E402
 from studio import Studio  # noqa: E402
 
+gates.MIN_WORDS["long"] = 40  # two chapters only
 gates.FAILED = os.path.join(tempfile.mkdtemp(), "failed.json")
 res = {"time": time.strftime("%Y-%m-%d %H:%M:%S")}
 
@@ -71,6 +72,9 @@ def long():
         o["chapters"][i]["cliffhanger"] = lv.clean_cliffhanger(cd.get("cliffhanger"))
         o.setdefault("_told", []).append(" ".join(s["narration"] for s in cd["scenes"])[:900])
         res["long"]["text"].append([s["narration"] for s in cd["scenes"]])
+        flat = cd["scenes"]
+        main.final_desks(Studio("long", out=tempfile.mkdtemp()), flat, pick, [], o["topic"], brand=res["long"]["name"], kind="long")
+        res["long"]["text"].append([s["narration"] for s in flat])
     return True
 
 

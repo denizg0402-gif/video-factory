@@ -759,7 +759,7 @@ def final_desks(S, scenes, pick, web_notes, context, brand="", kind="short", sto
         s["narration"] = speakable(s["narration"])
     source = "\n".join([agents.fact_sheet(pick), str(pick.get("source_text", "")), " ".join(pick.get("facts") or []),
                         " ".join(str(n) for n in (web_notes or []))])
-    report = gates.run(S, scenes, ask=ask_light, source=source, context=context, brand=brand, kind=kind,
+    report = gates.run(S, scenes, ask=ask_light, strong=ask, source=source, context=context, brand=brand, kind=kind,
                        story=history_entry(pick.get("brand") or brand, pick.get("topic", ""), pick))
     dropped = agents.check_counters(scenes)  # last, because every desk above may have changed the words
     if dropped and S is not None:
