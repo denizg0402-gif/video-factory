@@ -793,7 +793,7 @@ def choose_story(ask, used, angle, kind="Short", niche="business"):
     # famous, documented stories first (each has its own Wikipedia article), then the AI scout's ideas
     import datetime
     import story_seeds
-    for s in story_seeds.candidates(angle, used, is_repeat, datetime.date.today().toordinal(), limit=2,
+    for s in story_seeds.candidates(angle, used, is_repeat, datetime.date.today().toordinal(), limit=5,
                                     niche=niche):
         if wiki_used(s["wiki"], used):
             continue

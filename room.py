@@ -76,6 +76,15 @@ def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5):
     raise SystemExit("the writers' room is empty: " + last)
 
 
+SMALL = ["groq:openai/gpt-oss-120b", "groq:openai/gpt-oss-20b", "groq:qwen/qwen3.8-27b"]
+
+
+def small(prompt, check, temperature=0.4):
+    """Jobs with short texts (pictures, single checks) go to Groq: its own daily allowance, so the few calls of the big
+    writers are kept for writing and reading."""
+    return talk(prompt, check, order=SMALL + writers(), temperature=temperature, tries=6)
+
+
 def as_json(ok):
     def go(text):
         d = llm.parse_json(text)
@@ -158,7 +167,7 @@ For every scene write one line:
   smoke or fire (rare) | gag=jump or fall_over or spin or shiver or shrink (one scene in five) | mood=warm or gold (success) or night or crisis or cold
   (failure) | extras=1..3 (people in the background) | rival (the opponent is there too) | joke (the scene ends on a dry punchline)
 - OBJECTS: one or two things that are really named in the scene and pop up on their word, written object>word (the word exactly as in the scene), or
-  "-". Objects: {objects}
+  "-". At least two of three scenes get one: the pictures must show what the voice says. Objects: {objects}
 First line of your answer: cast: male or female, then what fits the person this story follows: fedora cap top beanie hardhat glasses mustache beard, one
 hair word (short side spiky bun long bob ponytail), suit=#hexcolour | rival: the same for the opponent (leave "| rival:" out when there is none).
 {chart}Answer with these lines only.
@@ -390,6 +399,23 @@ def usable(kind):
 
 
 # ---------------------------------------------------------------- the director: pictures for finished words
+PLACES = {"long": 24, "short": 5}
+
+
+def settle_places(chapters, cap):
+    """Every new place costs one AI picture, and the day has about forty. With too many places the story stays longer where it is."""
+    chapters = [c["scenes"] if isinstance(c, dict) else c for c in chapters]
+    seen = lambda: {s["background"] for c in chapters for s in c}  # noqa: E731
+    for step in (2, 3, 1):
+        for c in chapters:
+            for k in range(1, len(c), step):
+                if len(seen()) <= cap:
+                    return
+                old, new = c[k]["background"], c[k - 1]["background"]
+                if old != new and sum(s["background"] == old for x in chapters for s in x) == 1:
+                    c[k]["background"] = c[k]["image_prompt"] = c[k]["search"] = new
+
+
 def direct(d, kind):
     """Places, faces, props and pop-up objects for the finished words. Code takes only what is allowed; what the model leaves out is filled in
     by simple rules, so a script never fails because of its pictures."""
@@ -397,19 +423,27 @@ def direct(d, kind):
     scs = scenes_of(d)
     chart = ("When a scene compares two to five numbers that are all said in it, add one line for it (at most two in the script): chart #NUMBER | versus | Short "
              "title | prefix like $ or empty | suffix like M or % or empty | Name:12, Name:5\n" if kind == "long" else "")
-    prompt = (DIRECTOR.format(places=22 if kind == "long" else 5, props=" ".join(props.PROPS), chart=chart,
-                              objects=" ".join(sorted(set(objects.O) | set(props.PROPS)))) + spoken(d))
+    cap = PLACES[kind]
+    order = DIRECTOR.format(places=cap, props=" ".join(props.PROPS), chart=chart, objects=" ".join(sorted(set(objects.O) | set(props.PROPS))))
+    lines, got = spoken(d).split("\n"), {"rows": {}, "text": ""}
+    for a in range(0, len(lines), 13):  # a dozen scenes at a time: short enough for the small models
+        part = lines[a:a + 13]
+        used = list(dict.fromkeys(v[0] for v in got["rows"].values() if v and v[0]))
+        more = (f"(This is a later part of the same story about {d.get('name', '')}. No cast line. Places used so far - come back to them whenever it fits, word "
+                f"for word: {' / '.join(used)})\n" if used else f"(The story is about {d.get('name', '')}.)\n")
 
-    def ok(text):
-        rows = {int(m.group(1)): [x.strip() for x in m.group(2).split("|")]
-                for m in re.finditer(r"(?m)^\s*#(\d+)\s*\|(.+)$", text)}
-        good = [k for k, v in rows.items() if 1 <= k <= len(scs) and len(v) >= 2 and len(v[0]) > 5]
-        return {"rows": rows, "text": text} if len(good) >= 0.8 * len(scs) else None
-    try:
-        got, mid = talk(prompt, ok, order=[w for w in writers() if "gemini" in w] + writers(), temperature=0.5, tries=5)
-    except SystemExit as e:
-        print("  room: no director today, simple pictures:", str(e)[-80:])
-        got = {"rows": {}, "text": ""}
+        def ok(text, part=part):
+            rows = {int(m.group(1)): [x.strip() for x in m.group(2).split("|")]
+                    for m in re.finditer(r"(?m)^\s*\**#(\d+)\**\s*\|(.+)$", text)}
+            good = [k for k, v in rows.items() if a < k <= a + len(part) and len(v) >= 2 and len(v[0]) > 5]
+            return {"rows": {k: rows[k] for k in good}, "text": text} if len(good) >= 0.8 * len(part) else None
+        try:
+            new, _ = small(order + more + "\n".join(part), ok, 0.5)
+        except SystemExit as e:
+            print("  room: no director for this part, simple pictures:", str(e)[-80:])
+            continue
+        got["rows"].update(new["rows"])
+        got["text"] += "\n" + new["text"]
     m = re.search(r"(?m)^\s*cast:.*$", got["text"])
     head = m.group(0).strip() if m else "cast: male glasses"
     place = "a modern office with large windows"
@@ -435,6 +469,7 @@ def direct(d, kind):
     if "rival:" not in d["cast"]:
         for s in scs:
             s["rival"] = False
+    settle_places(d["chapters"], cap)
     known = agents._numbers(" ".join(d.get("facts") or []))
     for m in list(re.finditer(r"(?m)^\s*chart\s*#(\d+)\s*\|\s*(\w+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|(.+)$", got["text"]))[:2]:
         try:
@@ -656,8 +691,12 @@ def fact_desk(d, pick, kind, name):
         try:
             data = judge(FACTS + f"\nSTORY: {pick['topic']}\nRESEARCH\n<<<\n{src[:52000]}\n>>>\n\nSCRIPT\n{part}\n\nReturn ONLY JSON: "
                          '{"wrong": [{"id": 4, "why": "what the research says", "fix": "..."}]}', lambda x: isinstance(x.get("wrong"), list), d.get("writer", ""))
-        except SystemExit as e:
-            return False, f"no judge was free: {str(e)[:80]}", fixed + cut
+        except SystemExit:
+            try:  # no big reader free: the small ones, a part at a time with the paragraphs it is about
+                found = gates.source_problems(lambda p, c: small(p, as_json(c))[0], scs, src, pick["topic"], size=16)
+                data = {"wrong": [{"id": rows.index((i, s)), "why": w, "fix": f} for i, s, f, w in found if (i, s) in rows]}
+            except SystemExit as e:
+                return False, f"no judge was free: {str(e)[:80]}", fixed + cut
         bad = []
         for w in data["wrong"]:
             try:
@@ -838,6 +877,14 @@ def make(pick, kind, name, S=None, seed=None, want=None):
     if weak is None:
         _, weak, why = table_read([d], kind, d["writer"])
     log("Okuma provası", "ok", f"seçilen: {d['writer'].split(':')[1]} - {why}; {len(weak)} zayıf sahne")
+    if words_of(d) < SIZE[kind]["words"][0] * 0.95:  # a good story that is too short first gets the moments it skipped
+        old = json.loads(json.dumps(d["chapters"]))
+        if rewrite(d, pick, {}, kind, name, d["writer"], ["Do not touch the scenes that exist. Only ADD scenes (#12a, #12b...) where the story jumps over a moment "
+                                                          "a listener would love to hear: how something worked, what somebody did next, an odd true detail."]):
+            if words_of(d) > sum(len(s["narration"].split()) for c in old for s in c["scenes"]):
+                _, weak, why = table_read([d], kind, d["writer"])
+            else:
+                d["chapters"] = old
     for turn in range(2 if kind == "short" else 3):
         old = json.loads(json.dumps(d["chapters"]))
         changed = rewrite(d, pick, notes_for(d, pick, weak, kind), kind, name, d["writer"], ear.advice(scenes_of(d)))
@@ -851,8 +898,17 @@ def make(pick, kind, name, S=None, seed=None, want=None):
             d["chapters"] = old
         if not weak:
             break
-    ok, note, _ = fact_desk(d, pick, kind, name)
+    heard = [s["narration"] for s in scenes_of(d)]
+    ok, note, fixes = fact_desk(d, pick, kind, name)
     log("Doğruluk hakemi", "ok" if ok else "fail", note)
+    if fixes:  # corrected sentences were written by a judge, not by a storyteller: the writer makes them flow again
+        now = [s["narration"] for s in scenes_of(d)]
+        hurt = {k + 1: ["Something was corrected here because it was not true. Keep what it says now, but make the scene flow and turn again. "
+                        "Do not bring the old claim back: \"" + a[:160] + "\""]
+                for k, (a, b) in enumerate(zip(heard, now)) if a != b} if len(now) == len(heard) else {}
+        if hurt and rewrite(d, pick, hurt, kind, name, d["writer"]):
+            ok, note, _ = fact_desk(d, pick, kind, name)
+            log("Doğruluk hakemi", "ok" if ok else "fail", "düzeltilen sahneler akıcı yazıldı, tekrar kontrol: " + note)
     for _ in range(2):  # what code still hears after the last repair
         again = notes_for(d, pick, [], kind)
         if not again and SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"] and ear.score(scenes_of(d)) >= 85:
@@ -868,7 +924,7 @@ def make(pick, kind, name, S=None, seed=None, want=None):
     pts = ear.score(scenes_of(d))
     d.update(ear=round(pts), exam=None if lead is None else round(lead, 1), words=words_of(d))
     log("Bitirme sınavı", "ok", f"kulak {pts:.0f}/100, kanalın en iyi videosuna göre fark {d['exam']}, {d['words']} kelime")
-    if not ok or pts < 65 or (lead is not None and lead < -2.0) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"]:
+    if not ok or pts < 70 or (lead is not None and lead < -2.0) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"]:
         raise SystemExit(f"the script did not pass the exam (ear {pts:.0f}, lead {d['exam']}, words {d['words']}, facts ok: {ok})")
     direct(d, kind)
     refresh(scenes_of(d))

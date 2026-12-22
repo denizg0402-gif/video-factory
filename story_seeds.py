@@ -378,8 +378,10 @@ def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business"):
         pool = [s for s in pool if s[1].lower() in hot] + [s for s in pool if s[1].lower() not in hot]
     if niche in (None, "", "business") and trending_now(day):
         pool = [t for t in TRENDING if key in t[0]] + [s for s in pool if s not in TRENDING]
-    if day and day.month == 12 and day.day >= 10 and niche in (None, "", "business"):
-        pool = SEASONAL + pool  # in late December the Christmas stories go first
+    if day and day.month == 12 and 10 <= day.day <= 22 and niche in (None, "", "business"):
+        pool = [s for s in SEASONAL if "Black Friday" not in s[2]] + pool  # before Christmas the Christmas stories go first
+    if day and day.month == 11 and day.day >= 12 and niche in (None, "", "business"):
+        pool = [s for s in SEASONAL if "Black Friday" in s[2]] + pool
     out = []
     for _angles, brand, topic, wiki in pool:
         # a trending search may reuse a brand sooner (a DIFFERENT story: the topic check still applies)

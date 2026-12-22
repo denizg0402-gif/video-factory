@@ -169,6 +169,24 @@ check("ready for the long pipeline", len(ch) == 7 or len(ch) == 8, len(ch))
 o["titles"] = ["Why Pepsi Bought 17 Soviet Submarines", "Pepsi"]
 check("the outline is accepted", lv.ok_outline(o) and re.search("submarine", " ".join(o["cover_objects"])), o["cover_objects"])
 
+# ---- a banked script without pictures gets them later
+import bank  # noqa: E402
+bank.BANK = tempfile.mkdtemp()
+room._dead.clear()
+llm.call_id = fake
+bare = json.loads(json.dumps(data, default=str))
+for x in bare["scenes"]:
+    x.update(pops=None, background="a modern office with large windows")
+bare["room"] = {"writer": "x"}
+bank.save("short", bare)
+bank.touch_up()
+b = bank.load(bank.files("short")[0])
+check("missing pictures are added in the next shift", len({x["background"] for x in b["scenes"]}) > 1 and b["touched"]
+      and any(x["pops"] for x in b["scenes"]) and [x["narration"] for x in b["scenes"]] == [x["narration"] for x in bare["scenes"]], b["scenes"][0])
+ch = [{"scenes": [{"background": f"place {k}", "image_prompt": "", "search": ""} for k in range(n)]} for n in (12, 12, 12)]
+room.settle_places(ch, 24)
+check("never more places than pictures", len({x["background"] for c in ch for x in c["scenes"]}) <= 24)
+
 # ---- the monthly audition
 import datetime  # noqa: E402
 import casting  # noqa: E402

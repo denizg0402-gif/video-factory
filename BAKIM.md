@@ -305,3 +305,21 @@ Video render edildikten sonra ve müdür karar vermeden önce artık bir "şirke
 - Başarısız bir denemeden sonra konu "kullanıldı" sayılmaz (`git checkout -- topics.json produced.json`).
 - Prova: `tests/dryrun_trigger.txt` içine `long images=3` yazılırsa tam prova az görselle yapılır, yayınlanmaz.
 
+## 23 Aralık 2026: Yazar odası (`room.py`) - otomasyon artık kendi senaryosunu usta gibi yazıyor
+
+Eskiden orta güçte tek bir model bölüm bölüm yazıyor, altı ajan üstünden geçiyordu. Artık:
+
+1. **Hikâye seçici + arşivci** hikâyeyi ve makalenin TAMAMINI bulur; yazarlar makaleyi baştan sona okur.
+2. **Üç farklı yapay zekâ** (GLM, Gemini, Nemotron...) aynı anda aynı hikâyeyi baştan sona yazar. Örnek olarak kanalın en iyi senaryolarını ("bu bilgilerden bu hikâye çıktı") görürler.
+3. **Kulak (`ear.py`)** kodla ölçer: cümle uzunluğu, ağır kelime, sayı, klişe, telgraf gibi yazma. Eski senaryolar 100 üzerinden 12 alıyordu, yenileri 85+ alıyor. 60'ın altı depoya giremez.
+4. **Okuma provası:** yazmayan bir yapay zekâ sıkılmış bir izleyici gibi okur, en iyisini seçer, zayıf sahneleri söyler. Yazar yalnızca onları düzeltir. Yeni hali eskisinden iyi değilse GERİ ALINIR.
+5. **Açılış yarışması:** ilk sahne için 10 aday; iki oylamayı da kazanan kullanılır.
+6. **Doğruluk hakemi:** her cümleyi makaleyle karşılaştırır.
+7. **Bitirme sınavı:** kanalın en iyi videosuyla kör karşılaştırma. Geçemeyen senaryo çekilmez.
+8. **Yönetmen:** mekân, yüz ifadesi, nesne ve şaka anlarını seçer (kelimelere dokunamaz).
+
+- **Akşam vardiyası (`bank.yml`, her gün 2 kez):** önümüzdeki günlerin senaryolarını önceden yazar; hedef 3 uzun + 3 Short yedek. Sabah üretimi hazır senaryoyu alır. Sıra: mevsimlik raf -> akşam yazılan -> o an yazdır -> `library/` rafı -> eski yazarlar.
+- **Oyuncu seçimi (`casting.py`, ayda bir):** ücretsiz modeller sürekli değişiyor. Her ay mevcut bütün modellere aynı iş verilir, en iyi yazanlar `writers.json` dosyasına yazılır. Kimsenin elle model değiştirmesi gerekmez.
+- Prova: `tests/probe_trigger.txt` -> `write make short wiki=... brand=... name=... topic=...` (sonuç: `probe_script.txt`).
+- `NO_ROOM=1` odayı kapatır (ikinci denemede otomatik kullanılır).
+

@@ -85,7 +85,7 @@
    "background": "dark city skyline at night, all office windows glowing except one tower",
    "image_prompt": "dark city skyline at night, all office windows glowing except one tower",
    "search": "dark city skyline at night, all office windows glowing except one tower",
-   "narration": "In September 2011, millions of BlackBerrys went silent. No email. No messages. Nothing, for days. Every phone on earth used the same network, and that network had simply failed. The company owned the pipes.",
+   "narration": "In October 2011, millions of BlackBerrys went silent. No email. No messages. Nothing, for days. Every phone on earth used the same network, and that network had simply failed. The company owned the pipes.",
    "emotion": "shocked",
    "show_character": true,
    "rival": false,
@@ -108,9 +108,9 @@
    ]
   },
   {
-   "background": "city street with a small locked shop beside a huge shiny store opening",
-   "image_prompt": "city street with a small locked shop beside a huge shiny store opening",
-   "search": "city street with a small locked shop beside a huge shiny store opening",
+   "background": "dark city skyline at night, all office windows glowing except one tower",
+   "image_prompt": "dark city skyline at night, all office windows glowing except one tower",
+   "search": "dark city skyline at night, all office windows glowing except one tower",
    "narration": "The timing was cruel. That same week, Apple launched a new iPhone. Imagine you sell security, and on the day your lock breaks, your rival opens a bigger shop next door.",
    "emotion": "sad",
    "show_character": true,
@@ -153,9 +153,9 @@
    "pops": null
   },
   {
-   "background": "quiet executive boardroom with two empty chairs at the head",
-   "image_prompt": "quiet executive boardroom with two empty chairs at the head",
-   "search": "quiet executive boardroom with two empty chairs at the head",
+   "background": "gleaming corporate headquarters lobby with trophy wall",
+   "image_prompt": "gleaming corporate headquarters lobby with trophy wall",
+   "search": "gleaming corporate headquarters lobby with trophy wall",
    "narration": "The answer is not one big mistake. It is one small belief, held for too long, by the two men who ran it. You will meet them in a moment.",
    "emotion": "thinking",
    "show_character": true,
@@ -192,9 +192,9 @@
    "pops": null
   },
   {
-   "background": "busy office corridor with pagers clipped to belts",
-   "image_prompt": "busy office corridor with pagers clipped to belts",
-   "search": "busy office corridor with pagers clipped to belts",
+   "background": "small canadian garage workshop cluttered with radio parts",
+   "image_prompt": "small canadian garage workshop cluttered with radio parts",
+   "search": "small canadian garage workshop cluttered with radio parts",
    "narration": "In 1998 their two-way pager shipped. It was about the size of a bar of soap, and executives loved it. It did one thing, and it did it everywhere. You could answer a message from anywhere, with your thumbs.",
    "emotion": "happy",
    "show_character": true,
@@ -230,9 +230,9 @@
    "pops": null
   },
   {
-   "background": "businessman's pocket view, email glowing on a tiny screen",
-   "image_prompt": "businessman's pocket view, email glowing on a tiny screen",
-   "search": "businessman's pocket view, email glowing on a tiny screen",
+   "background": "german convention stage with a curtain and podium",
+   "image_prompt": "german convention stage with a curtain and podium",
+   "search": "german convention stage with a curtain and podium",
    "narration": "And the device did something nobody else could. Your work email arrived in your pocket, instantly and encrypted. Nobody could read it along the way. For a businessman in 1999, that felt like magic.",
    "emotion": "amazed",
    "show_character": true,
@@ -268,10 +268,10 @@
    "pops": null
   },
   {
-   "background": "red carpet with flashing cameras",
-   "image_prompt": "red carpet with flashing cameras",
-   "search": "red carpet with flashing cameras",
-   "narration": "Everybody included the famous. BlackBerry paid stars to be seen with it, names like Alicia Keys and Beyoncé. And, according to the company's own promotions, Indiana Jones. You may want to read that again, but it stays true.",
+   "background": "crowded commuter train with people typing on small devices",
+   "image_prompt": "crowded commuter train with people typing on small devices",
+   "search": "crowded commuter train with people typing on small devices",
+   "narration": "Everybody included the famous. BlackBerry paid stars to be seen with it, names like Alicia Keys and Beyoncé. It is a strange life for a pager. A few years earlier it had been the size of a bar of soap.",
    "emotion": "smug",
    "show_character": true,
    "rival": false,
@@ -307,9 +307,9 @@
    "pops": null
   },
   {
-   "background": "mountain summit overlooking a city at golden hour",
-   "image_prompt": "mountain summit overlooking a city at golden hour",
-   "search": "mountain summit overlooking a city at golden hour",
+   "background": "sunny café terrace with people thumb-typing over coffee",
+   "image_prompt": "sunny café terrace with people thumb-typing over coffee",
+   "search": "sunny café terrace with people thumb-typing over coffee",
    "narration": "By 2010, one in three American smartphones was a BlackBerry. Governments trusted it. Chief executives typed on nothing else. The company stood on top of the world. From up there, the view is comfortable.",
    "emotion": "smug",
    "show_character": true,
@@ -345,9 +345,9 @@
    "pops": null
   },
   {
-   "background": "sports scoreboard hall with glowing numbers",
-   "image_prompt": "sports scoreboard hall with glowing numbers",
-   "search": "sports scoreboard hall with glowing numbers",
+   "background": "boardroom with a big window and two calm chairs",
+   "image_prompt": "boardroom with a big window and two calm chairs",
+   "search": "boardroom with a big window and two calm chairs",
    "narration": "The first iPhones sold fewer units than BlackBerrys. Through 2008, RIM still led in most quarterly sales. In January 2010, BlackBerry held 43 percent of American smartphones. Android had barely 7. The scoreboard still said BlackBerry.",
    "emotion": "smug",
    "show_character": true,
@@ -415,9 +415,9 @@
    "pops": null
   },
   {
-   "background": "boardroom with a chalkboard and two chairs",
-   "image_prompt": "boardroom with a chalkboard and two chairs",
-   "search": "boardroom with a chalkboard and two chairs",
+   "background": "investor hall with a giant screen showing numbers",
+   "image_prompt": "investor hall with a giant screen showing numbers",
+   "search": "investor hall with a giant screen showing numbers",
    "narration": "So the founders drew a lesson from the scoreboard. People buy BlackBerrys for the keyboard, they decided. The touchscreen is a toy. It was a reasonable lesson, from real numbers. It was also the wrong one.",
    "emotion": "thinking",
    "show_character": true,
@@ -473,9 +473,9 @@
    "pops": null
   },
   {
-   "background": "old machine room with tangled pipes slowing to a crawl",
-   "image_prompt": "old machine room with tangled pipes slowing to a crawl",
-   "search": "old machine room with tangled pipes slowing to a crawl",
+   "background": "construction site with a half-built bridge and trucks crossing",
+   "image_prompt": "construction site with a half-built bridge and trucks crossing",
+   "search": "construction site with a half-built bridge and trucks crossing",
    "narration": "That old platform was now choking on the new world. It was slow at browsing the web, weak with apps, clumsy with touchscreens. It had been perfect in 1999, which was exactly the problem.",
    "emotion": "sad",
    "show_character": true,
@@ -511,9 +511,9 @@
    "pops": null
   },
   {
-   "background": "courtroom steps with papers flying",
-   "image_prompt": "courtroom steps with papers flying",
-   "search": "courtroom steps with papers flying",
+   "background": "electronics store shelf full of unsold tablets",
+   "image_prompt": "electronics store shelf full of unsold tablets",
+   "search": "electronics store shelf full of unsold tablets",
    "narration": "In October 2011 it announced BBX, the new platform that would save everything. Then a lawsuit over the name forced it to become BlackBerry 10. The platform could not even keep its own name. That should have been a warning.",
    "emotion": "shocked",
    "show_character": true,
@@ -569,9 +569,9 @@
    "pops": null
   },
   {
-   "background": "regulator office with stacks of files and a gavel",
-   "image_prompt": "regulator office with stacks of files and a gavel",
-   "search": "regulator office with stacks of files and a gavel",
+   "background": "split boardroom with a crack down the middle of the table",
+   "image_prompt": "split boardroom with a crack down the middle of the table",
+   "search": "split boardroom with a crack down the middle of the table",
    "narration": "That scandal was about stock options timed to a low share price. The two chief executives and a colleague paid the company back millions, and the regulators millions more. Balsillie had to leave the board, but only for a while.",
    "emotion": "sad",
    "show_character": true,
@@ -607,9 +607,9 @@
    "pops": null
   },
   {
-   "background": "mountain peak with the path behind crumbling away",
-   "image_prompt": "mountain peak with the path behind crumbling away",
-   "search": "mountain peak with the path behind crumbling away",
+   "background": "press room with a single podium under harsh lights",
+   "image_prompt": "press room with a single podium under harsh lights",
+   "search": "press room with a single podium under harsh lights",
    "narration": "The subscribers were still there. Eighty million of them, the highest number ever. But a peak is only a peak when you look back. In March 2012, the company reported its first loss in years.",
    "emotion": "worried",
    "show_character": true,
@@ -645,9 +645,9 @@
    "pops": null
   },
   {
-   "background": "corporate office with rows of empty desks and boxes",
-   "image_prompt": "corporate office with rows of empty desks and boxes",
-   "search": "corporate office with rows of empty desks and boxes",
+   "background": "stock exchange hall with a chart plunging down",
+   "image_prompt": "stock exchange hall with a chart plunging down",
+   "search": "stock exchange hall with a chart plunging down",
    "narration": "Then the fall got steep. In September 2013, the company said it would cut 4,500 jobs. That was nearly half its staff. It also announced a billion-dollar loss. The cutting board was now bigger than the company.",
    "emotion": "shocked",
    "show_character": true,
@@ -707,9 +707,9 @@
    "pops": null
   },
   {
-   "background": "super bowl stadium parking lot with a giant screen",
-   "image_prompt": "super bowl stadium parking lot with a giant screen",
-   "search": "super bowl stadium parking lot with a giant screen",
+   "background": "product launch stage with two phones on pedestals",
+   "image_prompt": "product launch stage with two phones on pedestals",
+   "search": "product launch stage with two phones on pedestals",
    "narration": "And here is the strange part. It was good. The company ran its first Super Bowl ad. The carriers backed it, because they feared a world with only Apple and Samsung. The marketing chief called it the greatest comeback in tech history.",
    "emotion": "excited",
    "show_character": true,
@@ -745,9 +745,9 @@
    "pops": null
   },
   {
-   "background": "app store aisle mostly empty except filler boxes",
-   "image_prompt": "app store aisle mostly empty except filler boxes",
-   "search": "app store aisle mostly empty except filler boxes",
+   "background": "conference stage with spotlights and a lone speaker",
+   "image_prompt": "conference stage with spotlights and a lone speaker",
+   "search": "conference stage with spotlights and a lone speaker",
    "narration": "The delays had cost more than time. Developers spent years building apps for iPhone and Android. BlackBerry 10 launched with 70,000 of them, mostly filler. The food trucks had every dish now, and this kitchen arrived late.",
    "emotion": "sad",
    "show_character": true,
@@ -783,9 +783,9 @@
    "pops": null
   },
   {
-   "background": "empty warehouse of unsold phones, dust in the light",
-   "image_prompt": "empty warehouse of unsold phones, dust in the light",
-   "search": "empty warehouse of unsold phones, dust in the light",
+   "background": "half-empty office with a new boss at the head desk",
+   "image_prompt": "half-empty office with a new boss at the head desk",
+   "search": "half-empty office with a new boss at the head desk",
    "narration": "The comeback was real. It was just three years late, for a phone nobody was waiting for anymore. If you doubt that, look at what the company did next, because the next move was the honest one.",
    "emotion": "sad",
    "show_character": true,
@@ -822,9 +822,9 @@
    "pops": null
   },
   {
-   "background": "busy indonesian street market with phone stalls",
-   "image_prompt": "busy indonesian street market with phone stalls",
-   "search": "busy indonesian street market with phone stalls",
+   "background": "factory floor with the lights turning off section by section",
+   "image_prompt": "factory floor with the lights turning off section by section",
+   "search": "factory floor with the lights turning off section by section",
    "narration": "There was one last try in Indonesia, where people still loved the brand. The new cheap model had the word Jakarta engraved on its back. But it cost more than twice the local Android phones, so even the love had a price limit.",
    "emotion": "sad",
    "show_character": true,

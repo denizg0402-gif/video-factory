@@ -144,6 +144,8 @@ def open_long(d):
     for n in d["sizes"]:
         chapters.append(d["scenes"][k:k + n])
         k += n
+    import room
+    room.settle_places([c for c in chapters if c], room.PLACES["long"])
     o = dict(d["o"], _pick=d.get("pick"))
     return o, [c for c in chapters if c]
 
@@ -157,12 +159,45 @@ def wanted(tomorrow=None):
     return sorted(order, key=lambda k: (len(files(k)) >= 1, len(files(k)), order.index(k)))
 
 
+def touch_up():
+    """A finished script whose director had no time (few objects, hardly any places) gets its pictures now."""
+    import room
+    for kind in ("long", "short"):
+        for p in files(kind):
+            d = load(p)
+            if not d or not d.get("room") or d.get("touched"):
+                continue
+            scs = d["scenes"]
+            if sum(bool(s.get("pops")) for s in scs) >= 0.4 * len(scs) and len({s["background"] for s in scs}) > 1:
+                continue
+            sizes, chapters, k = d.get("sizes") or [len(scs)], [], 0
+            for n in sizes:
+                chapters.append({"title": "x", "cliffhanger": "", "scenes": scs[k:k + n]})
+                k += n
+            x = {"chapters": chapters, "facts": (d.get("pick") or {}).get("facts") or [], "name": (d.get("o") or d).get("name", ""), "cast": "male"}
+            charts = {i: s.get("chart") for i, s in enumerate(scs)}
+            room.direct(x, kind)
+            d["scenes"] = [s for c in x["chapters"] for s in c["scenes"]]
+            for i, s in enumerate(d["scenes"]):
+                s["chart"] = s.get("chart") or charts.get(i)
+            d["touched"] = True
+            (d.get("o") or d)["cast"] = library._cast(x["cast"])
+            (d.get("o") or d)["cover_objects"] = room.cover_objects(x) or (d.get("o") or d).get("cover_objects")
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump(d, fh, indent=1, ensure_ascii=False)
+            print("bank: pictures added:", d["title"], sum(bool(s.get("pops")) for s in d["scenes"]), "scenes with objects")
+
+
 def fill(n=2):
     """The evening shift: with time and unused daily limits, the writers' room fills the reserve for the coming days."""
     import main
     used = json.loads(main.HIST.read_text()) if main.HIST.exists() else []
     for k in ("short", "long"):
         prune(k, used)
+    try:
+        touch_up()
+    except (SystemExit, Exception) as e:  # noqa: BLE001
+        print("bank: no touch-up:", str(e)[:160])
     made, misses = 0, 0
     while made < n and misses < 3:
         kind = next((k for k in wanted() if len(files(k)) < MAX), None)

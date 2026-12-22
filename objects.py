@@ -180,11 +180,36 @@ O = {
     "lock": [("A", .26, .06, .74, .70, 180, 360, "S", 6), ("R", .14, .40, .86, .94, "y", .06), ("E", .42, .56, .58, .72, "k"), ("R", .46, .66, .54, .82, "k", .01)],
     "flag_finish": [("L", [(.14, .04), (.14, .98)], "N", 5)] + [("R", .16 + .2 * i, .08 + .14 * j, .36 + .2 * i, .22 + .14 * j, "k" if (i + j) % 2 else "w", .0)
                     for i in range(4) for j in range(4)],
+    "keyboard": [("R", .02, .26, .98, .76, "S", .05)] + [("R", .07 + .098 * i, .32 + .12 * j, .145 + .098 * i, .41 + .12 * j, "w", .01) for i in range(9) for j in range(3)] +
+                [("R", .28, .665, .72, .72, "w", .01)],
+    "tablet": [("R", .14, .04, .86, .96, "k", .07), ("R", .20, .12, .80, .84, "c", .02), ("E", .46, .87, .54, .94, "s"), ("R", .28, .20, .46, .36, "y", .03),
+               ("R", .54, .20, .72, .36, "r", .03), ("R", .28, .46, .46, .62, "g", .03), ("R", .54, .46, .72, .62, "v", .03)],
+    "camera": [("R", .30, .14, .58, .32, "S", .03), ("R", .04, .26, .96, .86, "k", .07), ("E", .28, .34, .72, .78, "s"), ("E", .36, .42, .64, .70, "c"), ("E", .80, .32, .90, .42, "r")],
+    "door": [("R", .20, .04, .80, .96, "n", .02), ("R", .30, .14, .70, .44, "t", .02), ("R", .30, .54, .70, .86, "t", .02), ("E", .64, .46, .74, .56, "y")],
+    "bridge": [("A", .10, .22, .90, 1.20, 180, 360, "S", 5), ("L", [(.30, .30), (.30, .62)], "S", 2), ("L", [(.50, .24), (.50, .62)], "S", 2), ("L", [(.70, .30), (.70, .62)], "S", 2),
+               ("R", .01, .60, .99, .72, "r", .01), ("R", .12, .72, .22, .94, "S", .01), ("R", .78, .72, .88, .94, "S", .01)],
+    "shield": [("P", [(.5, .04), (.90, .16), (.86, .62), (.5, .96), (.14, .62), (.10, .16)], "b"), ("P", _star(.5, .46, .24), "y")],
+    "fire": [("P", [(.50, .02), (.66, .30), (.80, .22), (.92, .60), (.74, .94), (.26, .94), (.08, .60), (.22, .34), (.36, .44)], "r"),
+             ("P", [(.52, .42), (.68, .66), (.62, .92), (.38, .92), (.32, .68)], "y")],
+    "heart": [("E", .06, .10, .54, .58, "r"), ("E", .46, .10, .94, .58, "r"), ("P", [(.10, .46), (.90, .46), (.50, .94)], "r", 0), ("E", .18, .20, .30, .32, "w")],
+    "hourglass": [("P", [(.20, .12), (.80, .12), (.54, .50), (.80, .88), (.20, .88), (.46, .50)], "c"), ("P", [(.30, .24), (.70, .24), (.50, .48)], "y"),
+                  ("P", [(.28, .86), (.72, .86), (.50, .66)], "y"), ("R", .12, .04, .88, .14, "n", .02), ("R", .12, .86, .88, .96, "n", .02)],
+    "ladder": [("L", [(.26, .04), (.26, .96)], "n", 5), ("L", [(.74, .04), (.74, .96)], "n", 5)] + [("L", [(.26, .16 + .17 * i), (.74, .16 + .17 * i)], "n", 4) for i in range(5)],
+    "piggy_bank": [("R", .26, .74, .38, .92, "p", .02), ("R", .62, .74, .74, .92, "p", .02), ("P", [(.24, .30), (.30, .10), (.44, .26)], "p"), ("E", .10, .22, .88, .84, "p"),
+                   ("E", .02, .44, .24, .68, "p"), ("E", .26, .38, .33, .46, "k"), ("R", .46, .22, .66, .27, "k", .01), ("E", .48, .02, .64, .18, "y")],
+    "clapper": [("R", .06, .36, .94, .94, "k", .03), ("P", [(.05, .22), (.90, .04), (.94, .18), (.09, .36)], "w"), ("P", [(.24, .18), (.36, .155), (.42, .29), (.30, .315)], "k"),
+                ("P", [(.54, .12), (.66, .09), (.72, .225), (.60, .25)], "k"), ("P", [(.42, .52), (.42, .80), (.66, .66)], "w")],
+    "headphones": [("A", .14, .08, .86, .96, 180, 360, "k", 7), ("R", .04, .48, .26, .88, "r", .07), ("R", .74, .48, .96, .88, "r", .07)],
+    "candy": [("P", [(.02, .28), (.30, .50), (.02, .72)], "p"), ("P", [(.98, .28), (.70, .50), (.98, .72)], "p"), ("E", .22, .22, .78, .78, "r"), ("L", [(.36, .34), (.62, .66)], "w", 4)],
+    "mountain": [("P", [(.02, .92), (.38, .14), (.66, .92)], "S"), ("P", [(.40, .92), (.70, .36), (.98, .92)], "s"), ("P", [(.27, .38), (.38, .14), (.47, .40), (.38, .34)], "w")],
+    "robot": [("L", [(.5, .18), (.5, .04)], "k", 3), ("R", .16, .18, .84, .72, "s", .08), ("E", .28, .32, .44, .48, "c"), ("E", .56, .32, .72, .48, "c"), ("R", .34, .56, .66, .62, "k", .01),
+              ("R", .30, .74, .70, .96, "S", .04)],
+    "scissors": [("L", [(.30, .66), (.70, .06)], "s", 6), ("L", [(.70, .66), (.30, .06)], "s", 6), ("E", .12, .62, .40, .92, "r"), ("E", .60, .62, .88, .92, "r"), ("E", .47, .37, .53, .43, "k")],
     "umbrella": [("P", [(.04, .50), (.14, .24), (.5, .06), (.86, .24), (.96, .50), (.80, .44), (.66, .50), (.5, .44), (.34, .50), (.20, .44)], "r"),
                  ("L", [(.5, .44), (.5, .86), (.42, .94), (.34, .88)], "N", 4)],
 }
 
-ALIAS = {"money": "cash", "paper": "contract", "cheque": "check", "shoe": "sneaker", "building": "bank", "letter": "envelope", "cd": "disc", "dvd": "disc",
+ALIAS = {"truck": "van", "email": "envelope", "movie": "clapper", "film": "clapper", "music": "headphones", "chocolate": "candy", "smartphone": "phone", "pager": "phone", "piggybank": "piggy_bank", "flame": "fire", "money": "cash", "paper": "contract", "cheque": "check", "shoe": "sneaker", "building": "bank", "letter": "envelope", "cd": "disc", "dvd": "disc",
          "tape": "vhs", "poem": "note", "prison": "cell", "soda": "can", "rejected": "stamp_rejected", "no": "stamp_no"}
 
 # what the narrator says -> what pops up, for scripts nobody marked by hand. Only concrete, harmless things.
@@ -203,6 +228,13 @@ KEYWORDS = {
     "book": "book", "books": "book", "bird": "bird", "jet": "jet", "cheque": "check", "check": "", "tractor": "tractor", "tractors": "tractor", "ring": "ring", "diamond": "ring",
     "diamonds": "ring", "sandwich": "sandwich", "beer": "glass", "newspaper": "newspaper", "newspapers": "newspaper", "headlines": "newspaper", "rejected": "stamp_rejected",
     "refused": "stamp_no", "warning": "warning", "warned": "warning", "earthquake": "quake", "cat": "cat", "secret": "lock", "umbrella": "umbrella", "umbrellas": "umbrella",
+    "keyboard": "keyboard", "keyboards": "keyboard", "tablet": "tablet", "tablets": "tablet", "touchscreen": "tablet", "camera": "camera", "cameras": "camera", "door": "door", "doors": "door",
+    "bridge": "bridge", "burned": "fire", "burning": "fire", "ladder": "ladder", "savings": "piggy_bank", "film": "clapper", "films": "clapper", "movie": "clapper", "movies": "clapper",
+    "music": "headphones", "songs": "headphones", "candy": "candy", "chocolate": "candy", "mountain": "mountain", "robot": "robot", "robots": "robot", "scissors": "scissors", "email": "envelope",
+    "emails": "envelope", "smartphone": "phone", "smartphones": "phone", "iphone": "phone", "iphones": "phone", "pager": "phone", "app": "phone", "apps": "phone", "trucks": "van",
+    "dollars": "cash", "pounds": "coins", "boss": "briefcase", "ceo": "briefcase", "founder": "lightbulb", "invented": "lightbulb", "bankrupt": "chart_down",
+    "bankruptcy": "chart_down", "deadline": "clock", "late": "clock", "award": "trophy", "won": "trophy", "security": "lock", "software": "laptop", "website": "laptop", "internet": "globe",
+    "toys": "bear", "toy": "bear", "bread": "sandwich", "restaurant": "burger", "restaurants": "burger", "wine": "bottle", "police": "shield", "protect": "shield",
     "phone": "phone", "phones": "phone", "laptop": "laptop", "computer": "laptop", "coffee": "coffee", "contract": "contract", "trophy": "trophy", "rocket": "rocket", "idea": "lightbulb",
     "box": "box", "boxes": "box", "burger": "burger", "burgers": "burger", "sneakers": "sneaker", "shoes": "sneaker", "cars": "car", "crown": "crown", "king": "crown",
 }
