@@ -1,28 +1,49 @@
 {
- "time": "2026-12-22 22:48:58",
- "line": "write make short wiki=New Coke brand=Coca-Cola name=New Coke seed=2 topic=The New Coke Flop That Made America Beg for the Old Formula",
+ "time": "2026-12-22 23:13:25",
+ "line": "write make short wiki=New Coke brand=Coca-Cola name=New Coke seed=3 topic=The New Coke Flop That Made America Beg for the Old Formula",
  "who": {},
  "facts": [
-  "New Coke was introduced by the Coca-Cola Company in the United States in April 1985.",
-  "It was renamed Coke II in 1990 and was discontinued in July 2002.",
-  "The company received over 40,000 calls and letters expressing anger or disappointment after the change.",
-  "The Coca-Cola hotline, 1-800-GET-COKE, received over 1,500 calls per day compared to around 400 before the change.",
-  "Gay Mullins formed the Old Cola Drinkers of America on May 28 1985 to lobby for the old formula and his organization eventually received over 60,000 phone calls.",
-  "A judge quickly dismissed Mullins’s class-action lawsuit, saying he preferred the taste of Pepsi.",
-  "New Coke lasted only 77 days before Coca-Cola reintroduced Coca-Cola Classic.",
-  "Sales of New Coke were up 8 percent over the same period as the year before its launch.",
-  "Bottles and cans continued to bear the “Coca-Cola Classic” title until January 2009, when the company stopped printing the word “Classic” on 16-US-fluid-ounce (470 ml) bottles in parts of the southeastern United States.",
+  "In April 1985 the Coca-Cola Company introduced a reformulated version of its soft drink in the United States called New Coke.",
+  "The company hotline, 1-800-GET-COKE, received over 1,500 calls per day compared to around 400 before the change.",
+  "The company received over 40,000 calls and letters expressing anger or disappointment after New Coke’s launch.",
+  "Gay Mullins, a Seattle retiree, formed the Old Cola Drinkers of America on May 28 (1985) and his organization eventually received over 60,000 phone calls.",
+  "Even Fidel Castro contributed to the backlash, calling New Coke a sign of American capitalist decadence.",
+  "Within three months the Coca-Cola Company reintroduced the original formula under the name \"Coca-Cola Classic\".",
+  "New Coke lasted only 77 days before the company reintroduced Coca-Cola Classic.",
+  "New Coke’s sales dwindled to a three percent share of the market, although it sold well in Los Angeles and some other key markets.",
+  "Six months after New Coke's introduction, sales of Coca-Cola increased at twice the rate of rival Pepsi.",
+  "By the end of 1985 Coca-Cola Classic was substantially outselling both New Coke and Pepsi.",
+  "In the initial rollout, Coke’s sales were up 8 percent over the same period as the year before in cities such as New York, Miami and Detroit.",
+  "Bottles and cans continued to bear the \"Coca-Cola Classic\" title until January 2009, when the company stopped printing the word \"Classic\" on certain 16-US-fluid-ounce bottles in parts of the southeastern United States.",
   "Coca-Cola introduced the new formula with marketing pushes in New York City, where workers renovating the Statue of Liberty for its centenary in 1986 were given free cans, and Washington, D.C., where thousands of cans were given away in Lafayette Park.",
   "As soon as New Coke was introduced, the formula was already available at McDonald's and other drink fountains in the United States.",
   "Sales figures from those cities and other areas where it had been introduced, such as Miami and Detroit, showed a reaction that went as the market research had predicted.",
   "Three quarters of the respondents said they would buy New Coke again.",
+  "The company received over 40,000 calls and letters expressing anger or disappointment, including one letter, delivered to Goizueta, addressed to \"Chief Dodo, the Coca-Cola Company\".",
   "A psychiatrist whom Coke had hired to listen in on calls told executives that many people sounded as if they were discussing the death of a family member.",
   "Chicago Tribune columnist Bob Greene wrote some widely reprinted pieces ridiculing the new flavor and expressing anger at Coke's executives for having changed it.",
-  "Ads for New Coke were booed heavily when they appeared on the scoreboard at the Houston Astrodome.",
-  "Gay Mullins, a Seattle retiree looking to start a public relations firm with $120,000 of borrowed money, formed the Old Cola Drinkers of America on May 28 to lobby Coca-Cola to either reintroduce the old formula or sell it to someone else.",
-  "In two informal blind taste tests, Mullins either failed to distinguish New Coke from old or expressed a preference for New Coke.",
-  "The 20 bottlers still suing the Coca-Cola company made much of the formula change in their legal arguments.",
-  "Bottlers, especially in the South, were also tired of facing personal attacks over the change; many reported that some acquaintances and even friends and relatives had actually ostracized them or had expressed their displeasure over New Coke in other emotionally hurtful ways."
+  "Ads for New Coke were booed heavily when they appeared on the scoreboard at the Houston Astrodome."
  ],
- "research_seconds": 3
+ "research_seconds": 4,
+ "room_seconds": 740,
+ "made": {
+  "writer": "openrouter:z-ai/glm-5.3:free",
+  "words": 198,
+  "ear": 88,
+  "exam": 0.0
+ },
+ "ok": true,
+ "trouble": [
+  "gemini:gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary",
+  "gemini:gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary",
+  "gemini:gemini-3.7-flash: 429 rate limited (retry in 7200s): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan a"
+ ],
+ "usage": {
+  "openai/gpt-oss-120b": 3434,
+  "openai/gpt-oss-20b": 4381,
+  "z-ai/glm-5.3:free": 30841,
+  "nvidia/nemotron-3-ultra-550b-a55b:free": 18574,
+  "gemini-3.7-flash": 18345,
+  "gemini-3.6-flash": 33895
+ }
 }
