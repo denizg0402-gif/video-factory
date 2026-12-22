@@ -58,18 +58,20 @@ try:
                     d.update(name=opt.get("name", opt["brand"]), brand=opt["brand"], topic=opt["topic"])
                     row = {"words": room.words_of(d), "scenes": len(room.scenes_of(d)), "ear": round(ear.score(room.scenes_of(d))),
                            "advice": ear.advice(room.scenes_of(d)), "unproven": room.code_facts(d, pick)}
-                    texts.append(f"######## {mid}\n{json.dumps(d['plan'], ensure_ascii=False)}\n\n{room.body(d)}")
+                    texts.append(f"######## {mid}\n{json.dumps(d['plan'], ensure_ascii=False)}\n\n{room.plain(d)}")
             except BaseException as e:  # noqa: BLE001
                 row = {"error": str(e)[:300]}
             row["seconds"] = round(time.time() - t)
+            res["trouble"] = room.LOG
             res["who"][mid] = row
             save()
     else:
         d = room.make(pick, kind, opt.get("name", opt["brand"]), seed=int(opt.get("seed", 1)))
         res["made"] = {k: d.get(k) for k in ("writer", "words", "ear", "exam")}
-        texts.append(room.body(d))
+        texts.append(room.plain(d) + "\n\n######## WITH PICTURES\n" + room.body(d))
         res["ok"] = True
 except BaseException as e:  # noqa: BLE001
     res["error"] = str(e)[:400] + "\n" + traceback.format_exc()[-1500:]
+res["trouble"] = room.LOG
 res["usage"] = llm._MODELS.get("usage")
 save()

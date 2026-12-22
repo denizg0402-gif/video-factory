@@ -29,6 +29,9 @@ class RateLimited(RuntimeError):
 
 def _retry_after(text):
     """Seconds from 'try again in 1h2m3.5s' / '7m12s' / '450ms' (Groq style). None if not given."""
+    text = re.sub(r"[Pp]lease retry in ", "try again in ", text)   # Gemini says it like this
+    if "PerDay" in text:
+        return 7200.0
     mm = re.search(r"try again in ((?:\d+h)?(?:\d+m(?!s))?(?:[\d.]+(?:ms|s))?)", text)
     if not mm or not mm.group(1):
         return None
@@ -44,7 +47,7 @@ def check(r):
         wait = _retry_after(r.text)
         if wait is None:
             wait = 3600.0 if ("per day" in r.text or "(TPD)" in r.text or "(RPD)" in r.text) else 20.0
-        raise RateLimited(wait, r.text[:200])
+        raise RateLimited(wait, r.text[:200] + (" [daily limit]" if "PerDay" in r.text else ""))
     if not r.ok:
         raise RuntimeError(f"{r.status_code} {r.text[:200]}")
     return r

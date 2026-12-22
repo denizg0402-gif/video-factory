@@ -38,6 +38,7 @@ SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1
                  "facts": 20},
         "short": {"chapters": "1", "scenes": "8", "per": "18-26", "words": (165, 185), "lo": 138, "hi": 200, "facts": 6}}
 _dead = set()
+LOG = []   # why somebody could not write (for the rehearsal's report)
 
 
 def writers():
@@ -72,6 +73,7 @@ def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5):
             if re.search(r"\b(429|404|400|401|402|403)\b|quota|rate limited", last):
                 _dead.add(mid)   # used up or retired: not asked again in this run
         print("  room:", last)
+        LOG.append(last)
     raise SystemExit("the writers' room is empty: " + last)
 
 
@@ -83,23 +85,42 @@ def as_json(ok):
 
 
 # ---------------------------------------------------------------- what the writers are told
-VOICE = """THE VOICE OF THE CHANNEL
-- You are a clever, calm friend who tells an unbelievable true story at dinner. Dry humour, never loud, never salesy.
-- Many viewers are not native speakers. Everyday words only. Most sentences have 5 to 14 words, some have 3. Hardly any
-  has more than 20. One idea per sentence. No semicolons, no dashes, no brackets.
-- Every scene moves the story: somebody wants something, something is in the way, something happens. Its LAST sentence
-  turns: a surprise, a dry remark, a small shock or an open question. Never a summary, never a moral.
-- Show, do not label. Not "it was a huge disaster" but what exactly happened, to whom, and what they did next.
-- Explain the business trick behind the story once, with ONE everyday picture (a toll bridge, a gym, a bakery), in words
-  a twelve-year-old understands. Let that picture come back later, once or twice, when it means something new.
-- Humour comes from true facts: understatement, irony, an absurd comparison. No puns, no exclamation marks, no emojis.
-- At most one number in a sentence and two in a scene. Say what the number feels like ("a small house cost more").
+VOICE = """HOW WE TELL A STORY
+- You are a clever, calm friend who tells an unbelievable true story at dinner. Dry humour, never loud, never salesy. You like
+  the people in the story, even the foolish ones.
+- Many viewers are not native speakers. Everyday words only. The average sentence has 8 words. Every third sentence has six
+  words or fewer. Hardly any has more than 18. One idea per sentence. No semicolons, dashes or brackets.
+- A scene tells ONE thing, unfolded like a tiny story: the situation, what happens, and then a turn in the last sentence. Two
+  facts that do not cause each other do not belong in one scene. Leave half of the facts out. A story is not a report.
+- Every scene grows out of the one before: in your head it starts with but, so, or then.
+- The last sentence of a scene turns: a surprise, a dry remark, a small shock, sometimes a question. Never a summary, never a moral.
+- Show, do not label. Not "customers were furious" but the one thing a customer did.
+- Explain the business trick behind the story once, with ONE everyday picture (a toll bridge, a gym, a school lunch), step by step, so
+  that a twelve-year-old gets it. Let that picture come back once at the end, when it means something new.
+- Humour comes from true facts: understatement and irony. State the absurd thing plainly and stop. No puns, no exclamation marks.
+- At most one number in a sentence and two in a scene. Say what it feels like: "In some cities, a small house cost more than that."
 - Talk to the viewer now and then: "You see," "Imagine that..." "Think about that for a second."
-- Plain past tense. Introduce each person once with a full name and who they are. Few people, few places.
-- FORBIDDEN: little did they know, fast forward, game-changer, iconic, revolutionary, phenomenon, empire, skyrocketed,
-  the rest is history, in the world of, not just X but Y, it was not X, it was Y (more than once), "But here's the
-  thing", "And that's when everything changed", lists of three adjectives, rhetorical questions one after the other,
-  anything about "this video", chapters, charts or the screen, swear words, investment advice."""
+- Simple past tense. Introduce a person once, with the full name and who they are. Few people, few places.
+- FORBIDDEN: little did they know, fast forward, game-changer, iconic, revolutionary, phenomenon, empire, skyrocketed, exploded, masterclass,
+  the rest is history, not just X but Y, "But here's the thing", "changed everything", lists of three adjectives, two questions in a
+  row, "this video", swear words, investment advice.
+
+THE DIFFERENCE (left: a machine; right: us)
+WEAK  Hoover required several forms and strict deadlines, hoping that many customers would give up.
+OURS  First you had to send in your receipt. Then you got a form. Then you got a voucher. Then you had to suggest three dates. And then
+      Hoover could say no to all of them.
+WEAK  Instead of late fees, customers now paid the full price of the film or a restocking fee, which angered many people.
+OURS  If you kept a film too long, Blockbuster simply sold it to you. If you then brought it back, you paid a restocking fee. In other
+      words, a late fee with a new name.
+WEAK  In 1968 he invented a weak glue. In 1974 a colleague used it for bookmarks. In 1980 it was sold nationwide.
+OURS  What he got was so weak that you could pull it off with one finger. For five years he told everybody in the building about it. They were
+      very polite. Nobody wanted it. Then a colleague had a problem in church.
+WEAK  Console makers earn money through licensing fees, similar to a toll bridge.
+OURS  You see, a games console hardly makes money. The games do. It is like owning the only bridge into a city. You charge every truck.
+WEAK  The company launched the car with great confidence, but sales were disappointing.
+OURS  They built enough cars for the whole country. The country looked at them. Then it bought something else.
+WEAK  This shows that success can make companies blind.
+OURS  When the news is bad, everybody checks. When the news is too good, nobody does."""
 
 TRUTH = """THE TRUTH
 - Every fact, name, number, date, place and reaction must be on the FACT SHEET. If it is not there, it did not happen.
@@ -107,7 +128,7 @@ TRUTH = """THE TRUTH
   when it is obvious that you do ("Imagine that you are...").
 - Legends are told as legends ("so the story goes", "as he told it later")."""
 
-SHAPE_LONG = """THE SHAPE (long video, about 8 to 9 minutes)
+SHAPE_LONG = """THE SHAPE (long video, 8 to 9 minutes)
 - Chapter 1 is the cold open, 4 scenes: start inside the single most unbelievable true moment. Second scene: it gets
   stranger. Then a small comparison from daily life. Fourth scene: what the viewer will understand by the end - without
   giving the answer away.
@@ -118,30 +139,40 @@ SHAPE_LONG = """THE SHAPE (long video, about 8 to 9 minutes)
   five words, then "subscribe" with a small joke from this story."""
 
 SHAPE_SHORT = """THE SHAPE (YouTube Short, about 55 seconds, 8 scenes)
-- Scene 1, first sentence: the most unbelievable true thing, at most 14 words. No greeting, no date first.
-- Scenes 2-3: who wanted what, and why it made sense. Scenes 4-6: what went wrong or was discovered; explain the trick with
-  one everyday picture. Scene 7: the outcome with the best number. Scene 8: one short thought or question, and a last
-  half-sentence that runs straight back into the first sentence of scene 1 (the Short plays in a loop)."""
+- Use only 5 to 7 facts: the ones that make ONE story. Everything else stays on the sheet.
+- Scene 1: the most unbelievable true thing, in a first sentence of at most 13 words that anybody understands without knowing the story.
+- Scenes 2-3: who wanted what, and why it made perfect sense to them. Scenes 4-6: what happened instead, step by step; the trick with
+  its everyday picture. Scene 7: how it ended, with the best number. Scene 8: one short thought or question, and a last unfinished
+  half-sentence that runs straight into the first sentence of scene 1, because the Short plays in a loop."""
 
 
 def format_rules(kind):
-    return f"""THE FORMAT (plain text, exactly like the example; no JSON, no markdown, no comments)
-cast: male|female, then any of: fedora cap top beanie hardhat glasses mustache beard, hair: short side spiky bun long bob ponytail,
-  suit=#hex | rival: the same (only if the story has an opponent). The main character stands for the person the story follows.
-== Chapter title (2-5 words, curious) | open question for the end of the chapter (3-8 words, empty in the last one)
-@ PLACE; EMOTION; options
-narration of the scene ({SIZE[kind]['per']} words)
-- PLACE: a cartoon background in under 80 characters: only the place, no people, no brand names, no text. Write "same" when
-  the scene stays there. Come back to earlier places with exactly the same words. At most {'22' if kind == 'long' else '5'} different places.
-- EMOTION of the main character, must fit the words: happy excited amazed(good surprise) shocked(bad surprise) worried angry sad
-  smug(dry joke) thinking neutral. Change it often.
-- options, separated by ";" and only when useful: act=walk_in or walk_across; prop=(one of {' '.join(props.PROPS)});
-  fx=money_rain|confetti|sparkles|smoke|fire (rare); gag=jump|fall_over|spin|shiver|shrink (one scene in five);
-  mood=warm|gold(success)|night|crisis|cold(failure); extras=1-3 (background people); rival (the opponent stands there too);
-  joke (this scene ends on a punchline: the voice pauses){'''; chart=versus,Title,prefix,suffix: Name:12,Name:5 (once or twice
-  in the video, only with numbers from the sheet)''' if kind == 'long' else ''}
-- {{object}} directly before a word makes that object pop up when the word is spoken. One in nearly every scene, only from:
-  {' '.join(sorted(set(objects.O) | set(props.PROPS)))}"""
+    if kind == "short":
+        return ("FORMAT: plain text, exactly 8 paragraphs with an empty line between them. One paragraph is one scene (one picture on the screen) of 17 to 26 "
+                "words. No headings, no numbers in front, no stage directions, nothing else.")
+    return ("FORMAT: plain text. A chapter starts with a line '== Title | Question' (title: 2-5 plain, curious words; question: the open question at the "
+            "end of the chapter, 3-8 words; the last chapter has none). Under it the scenes: one paragraph is one scene (one picture on the screen) of 30 "
+            "to 44 words, with an empty line between the paragraphs. No stage directions, nothing else.")
+
+
+DIRECTOR = """You are the DIRECTOR of a cartoon channel. The script is finished; you decide what each scene looks like. You never change a word.
+For every scene write one line:
+#NUMBER | PLACE | EMOTION | OPTIONS | OBJECTS
+- PLACE: a cartoon background in under 75 characters, matching what is told and its time. Only the place: no people, no brand names, no words on
+  signs. Scenes that happen in the same place get exactly the same text; come back to places. At most {places} different places.
+- EMOTION of the main character while he tells it: happy excited amazed (GOOD surprise) shocked (BAD surprise) worried angry sad smug (dry joke)
+  thinking neutral. Follow the words, change often, never the same three times in a row.
+- OPTIONS, separated by commas, only when useful, or "-": walk_in | walk_across | prop=X (X one of {props}) | fx=money_rain or confetti or sparkles or
+  smoke or fire (rare) | gag=jump or fall_over or spin or shiver or shrink (one scene in five) | mood=warm or gold (success) or night or crisis or cold
+  (failure) | extras=1..3 (people in the background) | rival (the opponent is there too) | joke (the scene ends on a dry punchline)
+- OBJECTS: one or two things that are really named in the scene and pop up on their word, written object>word (the word exactly as in the scene), or
+  "-". Objects: {objects}
+First line of your answer: cast: male or female, then what fits the person this story follows: fedora cap top beanie hardhat glasses mustache beard, one
+hair word (short side spiky bun long bob ponytail), suit=#hexcolour | rival: the same for the opponent (leave "| rival:" out when there is none).
+{chart}Answer with these lines only.
+
+THE SCRIPT
+"""
 
 
 def sheet(pick):
@@ -158,6 +189,16 @@ def body(d, facts=False):
         for s in c["scenes"]:
             out.append(scene_text(s))
     return "\n".join(out)
+
+
+def plain(d, kind="long"):
+    """Only the words: chapters and paragraphs."""
+    out = []
+    for c in d["chapters"]:
+        if kind == "long":
+            out.append(f"== {c['title']}" + (f" | {c['cliffhanger']}" if c.get("cliffhanger") else ""))
+        out += [s["narration"] for s in c["scenes"]]
+    return "\n\n".join(out)
 
 
 def scene_text(s):
@@ -193,37 +234,36 @@ def example(kind, avoid="", seed=0):
         return ""
     d = pool[seed % len(pool)]
     return (f"EXAMPLE - a finished script of ours about another story ({d['topic']}). Learn its rhythm, its humour, how scenes end and "
-            "how the picture comes back. Never copy its facts, jokes or phrases.\n<<<\n" + body(d) + "\n>>>\n")
+            "how the picture comes back. Never copy its facts, jokes or phrases.\n<<<\n" + plain(d, kind) + "\n>>>\n")
 
 
 def plan_prompt(pick, kind, name):
     n = SIZE[kind]
-    return (f"You are the head writer of 'Boardroom Tales', a YouTube channel that tells true business stories as cartoons. Plan "
-            f"{'an 8-9 minute video' if kind == 'long' else 'a 55-second YouTube Short'}.\n\nSTORY: {pick['topic']}\nViewers know it as: {name}\n\n"
-            + sheet(pick) + "\n" + (SHAPE_LONG if kind == "long" else SHAPE_SHORT) + "\n\n"
-            "Before you plan, ask yourself: Who is the ONE person or side we follow? What do they want? What is the moment nobody "
-            "would believe? What did everybody in the room get wrong? Which everyday picture explains the trick? How can the last "
-            "scene give the first scene a new meaning?\n"
-            "Leave out facts that do not serve this story. No list of dates, no company history.\n"
-            f"Return ONLY JSON: {{\"follow\": \"who and what they want\", \"moment\": \"the opening moment (fact numbers)\", \"question\": \"what the viewer "
-            "wants to know until the end\", \"trick\": \"the business trick in one plain sentence\", \"picture\": \"the everyday picture for it\", "
-            "\"turn\": \"the big turn\", \"ending\": \"how the last scene returns to the first\", "
-            f"\"chapters\": [{{\"title\": \"2-5 words\", \"facts\": [1, 2], \"beats\": [\"what happens, step by step\"], \"ends_with\": \"the turn or question\"}}]}} "
-            f"with exactly {n['chapters']} chapter(s)"
-            + (", 5 to 6 beats each, and every fact number used in one chapter only." if kind == "long" else " and 8 beats, one for each scene."))
+    return (f"You are the head writer of 'Boardroom Tales', a YouTube channel that tells true business stories as cartoons. Plan an 8-9 minute video.\n\n"
+            f"STORY: {pick['topic']}\nViewers know it as: {name}\n\n" + sheet(pick) + "\n" + SHAPE_LONG + "\n\n"
+            "Before you plan, ask yourself: Who is the ONE person or side we follow? What do they want? What is the moment nobody would believe? What did "
+            "everybody in the room get wrong? Which everyday picture explains the trick to a child? How can the last scene give the first scene a new meaning?\n"
+            "Leave out facts that do not serve this story. No list of dates, no company history. Plain words, no marketing language.\n"
+            "Return ONLY JSON: {\"follow\": \"who, and what they want\", \"moment\": \"the opening moment\", \"question\": \"what the viewer wants to know until "
+            "the end\", \"trick\": \"the business trick in one plain sentence\", \"picture\": \"the everyday picture for it, step by step\", \"turn\": \"the big turn\", "
+            "\"ending\": \"how the last scene returns to the first\", \"chapters\": [{\"title\": \"2-5 words\", \"facts\": [1, 2], \"beats\": [\"what happens, step by "
+            f"step\"], \"ends_with\": \"the open question\"}}]}} with exactly {n['chapters']} chapters, 5 to 6 beats each; a fact number appears in one chapter only.")
 
 
 def write_prompt(pick, kind, name, plan, seed=0):
     n = SIZE[kind]
-    return ("You are the head writer of 'Boardroom Tales'. Write the complete script of one video. It must be so good that a viewer who "
-            "clicked by accident stays to the end.\n\n" + VOICE + "\n\n" + TRUTH + "\n\n" + (SHAPE_LONG if kind == "long" else SHAPE_SHORT) + "\n\n"
-            + format_rules(kind) + "\n\n" + example(kind, pick.get("brand", "") + " " + name, seed)
-            + (example("short", pick.get("brand", "") + " " + name, seed + 3) if kind == "short" else "")
-            + f"\nNOW YOUR STORY: {pick['topic']}\nViewers know it as: {name} (say this name in the first scene)\n\n" + sheet(pick)
-            + "\nYOUR PLAN\n" + json.dumps(plan, ensure_ascii=False, indent=1)
-            + f"\n\nLENGTH: {n['words'][0]}-{n['words'][1]} spoken words in {n['scenes']} scenes. Shorter is a failure: use the facts, not filler.\n"
-            "Write the whole script now, from 'cast:' to the last scene. Read every sentence aloud in your head: if a friend would not say it "
-            "at dinner, write it again. Output only the script.")
+    who = pick.get("brand", "") + " " + name
+    return ("You are the head writer of 'Boardroom Tales', a YouTube channel that tells true business stories as cartoons. Write the complete narration of one "
+            f"{'8-9 minute video' if kind == 'long' else 'YouTube Short'}. It must be so good that a viewer who clicked by accident stays to the end.\n\n"
+            + VOICE + "\n\n" + TRUTH + "\n\n" + (SHAPE_LONG if kind == "long" else SHAPE_SHORT) + "\n\n" + format_rules(kind) + "\n\n"
+            + example(kind, who, seed) + "".join(example("short", who, seed + k) for k in ((3, 5) if kind == "short" else ()))
+            + f"\nNOW YOUR STORY: {pick['topic']}\nViewers know it as: {name} (this name is said in the first scene)\n\n" + sheet(pick)
+            + ("\nYOUR PLAN\n" + json.dumps(plan, ensure_ascii=False, indent=1) + "\n" if plan else
+               "\nFirst decide silently: Who do we follow, and what do they want? What would nobody believe? Which everyday picture explains the trick? "
+               "Which 5 to 7 facts make one story?\n")
+            + f"\nLENGTH: {n['words'][0]}-{n['words'][1]} spoken words"
+            + (f" in {n['scenes']} scenes. Shorter is a failure: unfold what happened, never pad.\n" if kind == "long" else ".\n")
+            + "Read every sentence aloud in your head: if a friend would not say it at dinner, write it again. Then output only the narration.")
 
 
 # ---------------------------------------------------------------- reading what they wrote
@@ -311,26 +351,110 @@ def words_of(d):
     return sum(len(s["narration"].split()) for s in scenes_of(d))
 
 
+def read_words(text, kind):
+    """Plain narration (chapters and paragraphs) -> library dict without pictures yet."""
+    text = re.sub(r"```\w*", "", str(text)).replace("<<<", "").replace(">>>", "").replace("**", "").strip()
+    text = re.sub(r"(?m)^\s*#{1,3}\s+", "== ", text)
+    if "==" in text and kind == "long":
+        text = text[text.index("=="):]
+    out = []
+    for block in re.split(r"\n\s*\n|\n(?=\s*==)|(?<=\n)(?=\s*==)", text):
+        lines = [x.strip() for x in block.strip().splitlines() if x.strip()]
+        while lines and lines[0].startswith("=="):
+            if kind == "long":
+                out.append(lines[0])
+            lines.pop(0)
+        words = re.sub(r"^\s*(?:#?\d+[.):]\s+|scene\s*\d+\s*[:.-]?\s*|\[[^\]]*\]\s*|[-*]\s+)", "", " ".join(lines), flags=re.I).strip().strip('"')
+        if len(words.split()) >= 4 and not re.match(r"(?i)^(here is|here's|sure|title:|word count|\(?\d+ words)", words):
+            out.append("@ same; neutral\n" + words)
+    if kind == "short" or not out or not out[0].startswith("=="):
+        out.insert(0, "== The Story")
+    return read_script("cast: male\n" + "\n".join(out), kind)
+
+
 def usable(kind):
     def go(text):
-        d = read_script(text, kind)
+        d = read_words(text, kind)
         n, w = SIZE[kind], words_of(d)
-        if not n["lo"] * 0.8 <= w <= n["hi"] * 1.1 or len(d["chapters"]) < (5 if kind == "long" else 1):
-            print(f"  room: a draft of {w} words in {len(d['chapters'])} chapters is not usable")
+        if not n["lo"] * 0.8 <= w <= n["hi"] * 1.12 or len(d["chapters"]) < (5 if kind == "long" else 1) \
+                or not (6 if kind == "short" else 24) <= len(scenes_of(d)) <= (11 if kind == "short" else 56):
+            print(f"  room: a draft of {w} words, {len(scenes_of(d))} scenes, {len(d['chapters'])} chapters is not usable")
             return None
         return d
     return go
 
 
+# ---------------------------------------------------------------- the director: pictures for finished words
+def direct(d, kind):
+    """Places, faces, props and pop-up objects for the finished words. Code takes only what is allowed; what the model leaves out is filled in
+    by simple rules, so a script never fails because of its pictures."""
+    import acting
+    scs = scenes_of(d)
+    chart = ("When a scene compares two to five numbers that are all said in it, add one line for it (at most two in the script): chart #NUMBER | versus | Short "
+             "title | prefix like $ or empty | suffix like M or % or empty | Name:12, Name:5\n" if kind == "long" else "")
+    prompt = (DIRECTOR.format(places=22 if kind == "long" else 5, props=" ".join(props.PROPS), chart=chart,
+                              objects=" ".join(sorted(set(objects.O) | set(props.PROPS)))) + spoken(d))
+
+    def ok(text):
+        rows = {int(m.group(1)): [x.strip() for x in m.group(2).split("|")]
+                for m in re.finditer(r"(?m)^\s*#(\d+)\s*\|(.+)$", text)}
+        good = [k for k, v in rows.items() if 1 <= k <= len(scs) and len(v) >= 2 and len(v[0]) > 5]
+        return {"rows": rows, "text": text} if len(good) >= 0.8 * len(scs) else None
+    try:
+        got, mid = talk(prompt, ok, order=[w for w in writers() if "gemini" in w] + writers(), temperature=0.5, tries=5)
+    except SystemExit as e:
+        print("  room: no director today, simple pictures:", str(e)[-80:])
+        got = {"rows": {}, "text": ""}
+    m = re.search(r"(?m)^\s*cast:.*$", got["text"])
+    head = m.group(0).strip() if m else "cast: male glasses"
+    place = "a modern office with large windows"
+    for k, s in enumerate(scs, 1):
+        row = got["rows"].get(k) or []
+        row += [""] * (4 - len(row))
+        place = re.sub(r"\s+", " ", row[0])[:78] if len(row[0]) > 5 and row[0].lower() != "same" else place
+        emo = row[1] if row[1] else ("worried" if acting.valence(s["narration"]) < 0 else "happy" if acting.valence(s["narration"]) > 0 else "thinking")
+        opts = [o.strip() for o in row[2].replace(";", ",").split(",") if o.strip() not in ("", "-")]
+        opts = [f"act={o}" if o in library.ACTS else o for o in opts]
+        part = read_script(head + "\n== X\n@ " + "; ".join([place, emo] + opts) + "\n" + s["narration"], kind)
+        new = scenes_of(part)[0] if scenes_of(part) else None
+        if new:
+            marks, words = [], s["narration"].split()
+            for x in row[3].split(","):
+                obj, _, word = x.partition(">")
+                obj, word = obj.strip().lower().replace(" ", "_"), objects._norm(word.strip().split(" ")[-1] if word.strip() else "")
+                hit = next((n for n, w in enumerate(words) if word and objects._norm(w) == word), None)
+                if objects.exists(obj) and hit is not None and all(abs(hit - q[0]) > 5 for q in marks):
+                    marks.append([hit, obj, word, len(words)])
+            s.update({q: v for q, v in new.items() if q != "narration"}, pops=sorted(marks) or None)
+    d["cast"] = head.partition(":")[2].strip()
+    if "rival:" not in d["cast"]:
+        for s in scs:
+            s["rival"] = False
+    known = agents._numbers(" ".join(d.get("facts") or []))
+    for m in list(re.finditer(r"(?m)^\s*chart\s*#(\d+)\s*\|\s*(\w+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|(.+)$", got["text"]))[:2]:
+        try:
+            import visuals
+            c = library._chart(f"{m.group(2)},{m.group(3).strip()},{m.group(4).strip()},{m.group(5).strip()}: {m.group(6)}")
+            n = int(m.group(1))
+            said = agents._numbers(scs[n - 1]["narration"])
+            if visuals.clean_chart(c) and all(agents._nums_ok(f"{p['value']:g}", known) and agents._nums_ok(f"{p['value']:g}", said) for p in c["points"]):
+                scs[n - 1]["chart"] = c
+        except (ValueError, IndexError, KeyError):
+            continue
+    return d
+
+
 # ---------------------------------------------------------------- the steps
 def draft(pick, kind, name, mid, seed=0):
-    """One writer plans and writes. Returns the script dict or None."""
+    """One writer plans (long videos) and writes. Returns the script dict or None."""
     try:
-        plan, _ = talk(plan_prompt(pick, kind, name), as_json(lambda p: isinstance(p.get("chapters"), list) and p["chapters"]),
-                       order=[mid], temperature=0.8)
+        plan = None
+        if kind == "long":
+            plan, _ = talk(plan_prompt(pick, kind, name), as_json(lambda p: isinstance(p.get("chapters"), list) and len(p["chapters"]) >= 5),
+                           order=[mid], temperature=0.8)
         d, _ = talk(write_prompt(pick, kind, name, plan, seed), usable(kind), order=[mid, mid], temperature=0.95)
     except SystemExit as e:
-        print(f"  room: {mid} has no script ({str(e)[-120:]})")
+        print(f"  room: {mid} has no script ({str(e)[-160:]})")
         return None
     d.update(writer=mid, plan=plan, facts=pick["facts"])
     print(f"Room: {mid} wrote {words_of(d)} words, {len(scenes_of(d))} scenes, ear {ear.score(scenes_of(d)):.0f}")
@@ -387,16 +511,6 @@ def code_facts(d, pick):
         elif odd:
             out.append((i, s, "not in the research: " + ", ".join(odd)))
     return out
-
-
-def numbered(d):
-    out, k = [], 0
-    for c in d["chapters"]:
-        out.append(f"== {c['title']}" + (f" | {c['cliffhanger']}" if c.get("cliffhanger") else ""))
-        for s in c["scenes"]:
-            k += 1
-            out.append(f"#{k}\n{scene_text(s)}")
-    return "\n".join(out)
 
 
 def spoken(d):
@@ -468,20 +582,18 @@ def rewrite(d, pick, by, kind, name, mid, extra=()):
                "it plus a letter (#12a).\n" if w < n["words"][0] else "make scenes shorter.\n"))
     prompt = ("You are the head writer of 'Boardroom Tales'. The table read of your script is over. Rewrite the scenes below so that every note "
               "is solved and the scene is better than before: more concrete, funnier, with a turn at its end. Do not just swap words.\n\n"
-              + VOICE + "\n\n" + TRUTH + "\n\n" + format_rules(kind) + "\n\n" + sheet(pick) + f"\nTHE SCRIPT ({name})\n" + numbered(d)
-              + "\n\nNOTES\n" + notes + "\n" + size + "".join(f"- {x}\n" for x in extra)
-              + "\nReturn ONLY the scenes you change, each with its number line, its @ line and its narration, exactly in the format of the "
-              "script (#7, then @ ..., then the words). No other text.")
+              + VOICE + "\n\n" + TRUTH + "\n\n" + sheet(pick) + f"\nTHE SCRIPT ({name}), scene by scene\n" + spoken(d)
+              + "\n\nNOTES\n" + notes + "\n" + size + "".join(f"- The whole script: {x}\n" for x in extra)
+              + f"\nReturn ONLY the scenes you change, each on its own line as '#7 the new narration of scene 7' ({SIZE[kind]['per']} words each). No other text.")
 
     def ok(text):
         found = {}
-        for m in re.finditer(r"(?ms)^\s*#(\d+)([a-z]?)\s*\n(\s*@.*?)(?=^\s*#\d|\Z)", text.replace("```", "")):
+        for m in re.finditer(r"(?ms)^\s*\**#(\d+)([a-z]?)\**[ .:)]*\s*(.+?)(?=^\s*\**#\d|\Z)", text.replace("```", "")):
             try:
-                part = read_script("cast: male | rival: male\n== X\n" + re.sub(r"(?m)^\s*==.*$", "", m.group(3)), kind)
-                sc = scenes_of(part)
+                sc = scenes_of(read_words(re.sub(r"(?m)^\s*(==|@).*$", "", m.group(3)).replace("\n", " "), "short"))
             except Exception:  # noqa: BLE001
                 continue
-            if len(sc) == 1 and 1 <= int(m.group(1)) <= len(scs):
+            if len(sc) == 1 and 1 <= int(m.group(1)) <= len(scs) and 7 <= len(sc[0]["narration"].split()) <= (75 if kind == "long" else 45):
                 found[(int(m.group(1)), m.group(2))] = sc[0]
         return found or None
     try:
@@ -492,23 +604,15 @@ def rewrite(d, pick, by, kind, name, mid, extra=()):
     before = json.dumps(d["chapters"])
     bad0, ear0 = len(code_facts(d, pick)), ear.score(scs)
     k, taken = 0, 0
-    has_rival = "rival:" in d.get("cast", "")
     for c in d["chapters"]:
         out = []
         for s in c["scenes"]:
             k += 1
-            n2 = new.get((k, ""))
-            if n2 is not None:
-                if n2["background"].lower() == "same":
-                    n2["background"] = s["background"]
-                n2["rival"] = n2["rival"] and has_rival
-                s, taken = n2, taken + 1
+            if (k, "") in new:
+                s, taken = dict(s, narration=new[(k, "")]["narration"]), taken + 1
             out.append(s)
             for (num, letter), add in sorted(new.items()):
                 if num == k and letter:
-                    if add["background"].lower() == "same":
-                        add["background"] = s["background"]
-                    add["rival"] = add["rival"] and has_rival
                     out.append(add)
                     taken += 1
         c["scenes"] = out
@@ -570,7 +674,78 @@ def exam(d, kind, writer="", seed=0):
     return sum(leads) / len(leads) if leads else None
 
 
-def make(pick, kind, name, S=None, seed=None):
+def opening(d, pick, kind, name):
+    """The first scene decides who stays, so it gets its own contest: two writers offer other first scenes, code throws out what is not
+    proven, a judge who wrote none of them picks blind (the present one takes part). Returns True when a better one was found."""
+    scs = scenes_of(d)
+    now, second = scs[0]["narration"], scs[1]["narration"]
+    lo, hi = (22, 48) if kind == "long" else (13, 28)
+    prompt = ("You write openings for 'Boardroom Tales' (true business stories, told dry and calm). Below is the first scene of a script and what follows. Write 5 "
+              "other first scenes. Each starts from a DIFFERENT true moment or detail of the fact sheet. The first sentence has at most 13 words, needs no "
+              "knowledge, and is so strange, concrete and true that nobody scrolls on. The next sentences make it stranger, and the scene ends where scene 2 "
+              f"can begin. {lo}-{hi} words each. Plain words. No question as the first sentence, no date first, no hype. The name '{name}' is said.\n\n"
+              "EXAMPLES of our openings\n- This man owned ten percent of Apple. He sold it after twelve days. For 800 dollars.\n- In 1989, an American soft drink company bought "
+              "seventeen submarines. It also bought a cruiser, a frigate and a destroyer. Nobody at Pepsi knew how to sail them. Nobody needed to. They were payment.\n"
+              "- The best cooks in the world are afraid of a company that makes car tires. And that was the plan from the start.\n\n"
+              + sheet(pick) + f"\nSCENE 1 NOW: {now}\nSCENE 2: {second}\n\nAnswer with 5 lines, each starting with a dash. Nothing else.")
+
+    def ok(text):
+        found = [re.sub(r"^\s*(?:[-*\u2022]|\d+[.)])\s*", "", x).strip().strip('"') for x in text.splitlines()
+                 if re.match(r"^\s*(?:[-*\u2022]|\d+[.)])\s*\S", x)]
+        return [x for x in found if lo - 4 <= len(x.split()) <= hi + 8] or None
+    pool = [now]
+    for mid in [d["writer"]] + [m for m in writers() if family(m) != family(d["writer"])][:2]:
+        if len(pool) >= 9:
+            break
+        try:
+            new, _ = talk(prompt, ok, order=[mid], temperature=1.0)
+        except SystemExit:
+            continue
+        for x in new:
+            x = scenes_of(read_words(x, "short"))[0]["narration"]
+            trial = dict(d, chapters=[{"title": "", "cliffhanger": "", "scenes": [{"narration": x}]}])
+            if not code_facts(trial, pick) and not ear.flags([{"narration": x}]) and len(ear.SENT.split(x)[0].split()) <= 15:
+                pool.append(x)
+    if len(pool) < 2:
+        return False
+    order = list(range(len(pool)))
+    random.shuffle(order)
+    lines = "\n".join(f"{n + 1}. {pool[k]}" for n, k in enumerate(order))
+    try:
+        x = judge(READER + f"Here are {len(pool)} possible first scenes of the same {'video' if kind == 'long' else 'Short'} about {name}. After it comes: \"{second}\"\n\n" + lines
+                  + "\n\nYou scroll through your phone. Which ONE makes you stop and want the next sentence? It must be clear at the first hearing, sound like a "
+                  'human, and lead into what comes after.\nReturn ONLY JSON: {"best": 2, "why": "one sentence"}',
+                  lambda v: 1 <= int(v.get("best") or 0) <= len(pool), d["writer"])
+    except (SystemExit, TypeError, ValueError):
+        return False
+    pick_ = pool[order[int(x["best"]) - 1]]
+    if pick_ == now:
+        return False
+    print(f"Room: new opening: {pick_}")
+    scs[0]["narration"] = pick_
+    return True
+
+
+def _drafts(pick, kind, name, seed, want):
+    """Scripts by different people: first one from each model family, then other models of the same family."""
+    out, asked = [], 0
+    for same_family in (False, True):
+        for mid in writers():
+            if len(out) >= want or asked >= want + 4:
+                return out
+            if mid in _dead or any(mid == x["writer"] for x in out) or (not same_family and any(family(mid) == family(x["writer"]) for x in out)):
+                continue
+            asked += 1
+            d = draft(pick, kind, name, mid, seed + len(out))
+            if d:
+                d.update(name=name, topic=pick["topic"], brand=pick.get("brand", ""))
+                out.append(d)
+            else:
+                _dead.add(mid)
+    return out
+
+
+def make(pick, kind, name, S=None, seed=None, want=None):
     """The whole way from facts to a finished script. Raises SystemExit when the result is not good enough."""
     seed = random.randrange(1000) if seed is None else seed
     if len(pick.get("facts") or []) < SIZE[kind]["facts"]:
@@ -580,45 +755,105 @@ def make(pick, kind, name, S=None, seed=None):
         print(f"Room: {role}: {note}")
         if S is not None:
             S.log("content", role, status, note)
-    order, drafts, seen = writers(), [], set()
-    for mid in order:
-        if len(drafts) >= 2 or len(seen) >= 5:
-            break
-        if mid in _dead or any(family(mid) == family(x["writer"]) for x in drafts):
-            continue
-        seen.add(mid)
-        d = draft(pick, kind, name, mid, seed)
-        if d:
-            d.update(name=name, topic=pick["topic"], brand=pick.get("brand", ""))
-            drafts.append(d)
+    drafts = _drafts(pick, kind, name, seed, want or (3 if kind == "short" else 2))
     if not drafts:
         raise SystemExit("no writer delivered a script")
     log("Yazar odası", "ok", " | ".join(f"{x['writer'].split(':')[1]}: {words_of(x)} kelime, kulak {ear.score(scenes_of(x)):.0f}" for x in drafts))
-    # an untrue or clumsy draft does not go to the table read when the other one is clearly cleaner
-    if len(drafts) == 2:
-        pts = [ear.score(scenes_of(x)) - 6 * len(code_facts(x, pick)) for x in drafts]
-        if abs(pts[0] - pts[1]) > 45:
-            drafts = [drafts[pts.index(max(pts))]]
-    best, weak, why = table_read(drafts, kind, drafts[0]["writer"] if len(drafts) == 1 else "")
-    d = drafts[best]
+    # an untrue or clumsy draft does not go to the table read when another one is clearly cleaner
+    pts = [ear.score(scenes_of(x)) - 6 * len(code_facts(x, pick)) for x in drafts]
+    drafts = [x for x, p in zip(drafts, pts) if p >= max(pts) - 45]
+    d, weak, why = drafts[0], None, ""
+    for other in drafts[1:]:
+        best, weak, why = table_read([d, other], kind)
+        d = [d, other][best]
+    if weak is None:
+        _, weak, why = table_read([d], kind, d["writer"])
     log("Okuma provası", "ok", f"seçilen: {d['writer'].split(':')[1]} - {why}; {len(weak)} zayıf sahne")
+    rewrite(d, pick, notes_for(d, pick, weak, kind), kind, name, d["writer"], ear.advice(scenes_of(d)))
+    new_start = opening(d, pick, kind, name)
+    # a second reader hears it for the first time
+    _, weak, why = table_read([d], kind, d["writer"])
+    log("İkinci okuma", "ok", f"{why}; {len(weak)} not{'; yeni açılış' if new_start else ''}")
     rewrite(d, pick, notes_for(d, pick, weak, kind), kind, name, d["writer"], ear.advice(scenes_of(d)))
     ok, note, _ = fact_desk(d, pick, kind, name)
     log("Doğruluk hakemi", "ok" if ok else "fail", note)
-    for _ in range(2):  # what is still weak after the first repair
+    for _ in range(2):  # what code still hears after the last repair
         again = notes_for(d, pick, [], kind)
-        if not again and SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"] and ear.score(scenes_of(d)) >= 88:
+        if not again and SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"] and ear.score(scenes_of(d)) >= 85:
             break
         if not rewrite(d, pick, again, kind, name, d["writer"], ear.advice(scenes_of(d))):
             break
-    left = code_facts(d, pick)
-    for i, s, _why in left:  # nothing unproven leaves the room
+    for i, s, _why in code_facts(d, pick):  # nothing unproven leaves the room
         gates._cut(scenes_of(d), i, s)
-    refresh(scenes_of(d))
+    for c in d["chapters"]:
+        c["scenes"] = [s for s in c["scenes"] if len(s["narration"].split()) >= 4]
+    d["chapters"] = [c for c in d["chapters"] if c["scenes"]]
     lead = exam(d, kind, d["writer"], seed)
     pts = ear.score(scenes_of(d))
     d.update(ear=round(pts), exam=None if lead is None else round(lead, 1), words=words_of(d))
     log("Bitirme sınavı", "ok", f"kulak {pts:.0f}/100, kanalın en iyi videosuna göre fark {d['exam']}, {d['words']} kelime")
-    if not ok or pts < 70 or (lead is not None and lead < -2.0) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"]:
+    if not ok or pts < 65 or (lead is not None and lead < -2.0) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"]:
         raise SystemExit(f"the script did not pass the exam (ear {pts:.0f}, lead {d['exam']}, words {d['words']}, facts ok: {ok})")
+    direct(d, kind)
+    refresh(scenes_of(d))
+    log("Yönetmen", "ok", f"{len({s['background'] for s in scenes_of(d)})} mekân, {sum(len(s.get('pops') or []) for s in scenes_of(d))} nesne")
     return d
+
+
+# ---------------------------------------------------------------- the connection to the two pipelines
+def wanted():
+    """False on a second attempt after a failed video (NO_ROOM=1): then a finished script of the shelf is the safe choice."""
+    return not os.environ.get("NO_ROOM")
+
+
+def open_today():
+    """The room needs at least one of the big free writers (NO_ROOM=1 switches it off, for tests)."""
+    return not os.environ.get("NO_ROOM") and bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("OPENROUTER_API_KEY"))
+
+
+def ask(prompt, check):
+    """ask() with the room's writers first (titles, covers, votes); the normal order is the backup."""
+    try:
+        return talk(prompt, as_json(check), temperature=0.8, tries=3)[0]
+    except SystemExit:
+        return llm.ask(prompt, check)
+
+
+DULL = ("question", "warning", "stamp_no", "stamp_rejected", "star", "chart_up", "chart_down", "calendar", "clock", "contract",
+        "note", "globe", "newspaper", "envelope", "lightbulb", "magnifier")
+
+
+def cover_objects(d):
+    """The two things this story is about: the objects the writer let appear most often."""
+    count = {}
+    for s in scenes_of(d):
+        for m in s.get("pops") or []:
+            n = objects.ALIAS.get(m[1], m[1])
+            count[n] = count.get(n, 0) + (1 if n in DULL else 3)
+    return sorted(count, key=lambda n: -count[n])[:2]
+
+
+def _ready(d, pick, angle):
+    """The script with all fields a library file has; titles and covers are filled in by the packaging."""
+    d = dict(d)
+    d.update(topic=pick["topic"], brand=pick.get("brand", ""), title=pick["topic"][:95], alt=[], covers=[["", ""]], desc="", q="",
+             tags="", src=[s["title"] for s in pick.get("sources") or []], loc={}, facts=pick["facts"], wiki=pick.get("wiki", ""),
+             obj=" ".join(cover_objects(d)), file="yazar odası")
+    return d
+
+
+def as_long(d, pick, angle):
+    o, chapters = library.as_long(_ready(d, pick, angle))
+    o.update(angle=angle, covers=[], description="", pinned_comment="", _pick=pick, thumb_texts=[d.get("name", ""), d.get("name", "")],
+             localizations=None, titles=[o["title"]], best_title=0, room=_card(d))
+    return o, chapters
+
+
+def as_short(d, pick, angle):
+    data = library.as_short(_ready(d, pick, angle))
+    data.update(angle=angle, covers=[], hook_text="", description="", pick=pick, room=_card(d), research_sources=data["sources"])
+    return data
+
+
+def _card(d):
+    return {k: d.get(k) for k in ("writer", "ear", "exam", "words")}

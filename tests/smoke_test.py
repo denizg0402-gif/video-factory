@@ -37,6 +37,7 @@ import tempfile as _tf  # noqa: E402
 # never touch the REAL script bank, story history or failed-story list of the repository (a test that fell
 # back to the bank once deleted the banked scripts - 15 Dec)
 _bank.BANK = _tf.mkdtemp()
+_bank.MIN_EAR = 0  # (the tiny pretend scripts are no literature)
 _gates.FAILED = os.path.join(_tf.mkdtemp(), "failed.json")
 _REAL_HIST = main.HIST
 main.HIST = main.pathlib.Path(_tf.mkdtemp()) / "topics.json"
@@ -166,7 +167,7 @@ def fake_ask(prompt, check):
     return d
 
 
-def fake_script(used):
+def fake_script(used, chosen=None):
     scenes = [{"narration": n, "emotion": e, "background": "a busy street", "search": "coffee", "rival": k == 2,
                "action": ["walk_in", "walk_across", "stand", "stand"][k], "prop": ["coffee", "cash", "none", "trophy"][k],
                "effect": ["none", "money_rain", "smoke", "sparkles"][k], "gag": ["jump", "none", "fall_over", "shrink"][k], "extras": k % 3,
@@ -234,7 +235,7 @@ if __name__ == "__main__":
         main.HIST = main.pathlib.Path(tempfile.mkdtemp()) / "topics.json"  # a fresh channel: no story used yet
         bank.save("short", main.write_short([], studio.Studio("short", out=tempfile.mkdtemp())))
 
-        def down(used):
+        def down(used, chosen=None):
             raise SystemExit("All LLM providers failed")
         main.generate_script = down
         main.main()

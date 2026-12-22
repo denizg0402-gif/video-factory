@@ -207,23 +207,32 @@ def shelf(kind, used, day=None):
     return [d for _, _, d in sorted(out, key=lambda x: (x[0], x[1]))]
 
 
-def take(kind, used, day=None):
-    """The next hand-written script, or None (then the AI writers work). Counts the try: a script that keeps
-    failing the final checks is left out after MAX_TRIES runs instead of blocking the channel."""
+def take(kind, used, day=None, seasonal=False):
+    """The next finished script, or None. Counts the try: a script that keeps failing the final checks is left out
+    after MAX_TRIES runs instead of blocking the channel. seasonal=True: only a story whose season is now."""
     if os.environ.get("NO_LIBRARY"):
         return None
-    ready = shelf(kind, used, day)
+    ready = [d for d in shelf(kind, used, day) if not seasonal or in_season(d, day or publish_day())]
     if not ready:
         return None
-    d, t = ready[0], _tries()
-    t[d["file"]] = int(t.get(d["file"], 0)) + 1
+    d = ready[0]
+    print(f"Library script: {d['file']} (try {note_try(d['file'])}, {len(ready)} on the shelf)")
+    return d
+
+
+def tries(name):
+    return int(_tries().get(name, 0))
+
+
+def note_try(name):
+    t = _tries()
+    t[name] = int(t.get(name, 0)) + 1
     try:
         with open(TRIES, "w", encoding="utf-8") as fh:
-            json.dump(t, fh, indent=1)
+            json.dump(dict(list(t.items())[-60:]), fh, indent=1)
     except OSError as e:
         print("library: try not saved:", e)
-    print(f"Library script: {d['file']} (try {t[d['file']]}, {len(ready)} on the shelf)")
-    return d
+    return t[name]
 
 
 def sample(seed=0, avoid="", words=170):
@@ -246,6 +255,22 @@ def sample(seed=0, avoid="", words=170):
     t = t[:max(t.rfind(". "), t.rfind("? "), t.rfind("! ")) + 1] or t
     return ("A PASSAGE FROM ONE OF OUR FINISHED VIDEOS (another story: copy its voice, sentence length and dry humour, "
             "never its facts, names or phrases):\n\"" + t + "\"\n")
+
+
+def packaging_examples(avoid="", n=4, seed=0):
+    """Titles, cover words and descriptions of finished videos: what good packaging of this channel looks like."""
+    rows = []
+    for p in files():
+        try:
+            d = load(p)
+        except Exception:  # noqa: BLE001
+            continue
+        if str(avoid).lower().strip() and str(avoid).lower().split()[0] in (d.get("brand", "") + d.get("name", "")).lower():
+            continue
+        rows.append(f"- STORY {d['topic']} | TITLES {' / '.join([d['title']] + d['alt'])} | COVER WORDS "
+                    + " / ".join(f"{a} {b}".strip() for a, b in d["covers"]) + f" | DESCRIPTION {d['desc']} | QUESTION {d.get('q', '')}")
+    rows = rows[seed % max(1, len(rows)):] + rows[:seed % max(1, len(rows))]
+    return ("HOW OUR BEST VIDEOS ARE PACKAGED (other stories; learn the plainness and the pull, never copy):\n" + "\n".join(rows[:n]) + "\n") if rows else ""
 
 
 def reserved():

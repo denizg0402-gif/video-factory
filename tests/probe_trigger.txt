@@ -1,1 +1,1 @@
-write audition short wiki=New Coke brand=Coca-Cola name=New Coke topic=The New Coke Flop That Made America Beg for the Old Formula
+write audition short wiki=New Coke brand=Coca-Cola name=New Coke who=gemini:gemini-3.8-flash,gemini:gemini-3.6-flash,openrouter:nvidia/nemotron-3-ultra-550b-a55b:free,openrouter:nvidia/nemotron-3.5-super-vl:free,openrouter:prime-intellect/intellect-4:free,groq:openai/gpt-oss-120b,groq:qwen/qwen3.8-27b topic=The New Coke Flop That Made America Beg for the Old Formula

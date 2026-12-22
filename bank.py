@@ -17,6 +17,7 @@ import library
 
 BANK = "bank"
 MAX = 3
+MIN_EAR = 60   # (ear.py) scripts below this sound like a list, not like a story
 
 
 def files(kind="short"):
@@ -51,10 +52,14 @@ def topics(kind="short"):
 
 
 def _problems(d, kind):
+    import ear  # noqa: PLC0415
     import gates  # noqa: PLC0415
     pick = d.get("pick") or {}
     source = " ".join([str(pick.get("source_text", "")), " ".join(pick.get("facts") or [])])
-    return gates.check_only(d.get("scenes") or [], source, kind)
+    bad = gates.check_only(d.get("scenes") or [], source, kind)
+    if ear.score(d.get("scenes") or []) < MIN_EAR:
+        bad.append("does not sound good enough")
+    return bad
 
 
 def prune(kind="short", used=None):
@@ -65,11 +70,13 @@ def prune(kind="short", used=None):
     for p in files(kind):
         d = load(p)
         why = "unreadable" if not d else None
-        if d and used and agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0):
+        if d and used and _told(d, used, agents):
             why = "story used meanwhile"
         if d and not why:
             bad = _problems(d, kind)
             why = f"fails the quality gates {bad}" if bad else None
+        if d and not why and library.tries(os.path.basename(p)) >= 2:
+            why = "its video failed twice"
         if why:
             print("removed from the bank:", (d or {}).get("title", p), "-", why)
             try:
@@ -80,23 +87,34 @@ def prune(kind="short", used=None):
     return gone
 
 
-def take(kind, used):
-    """The oldest banked script whose story was not used meanwhile; it is removed from the bank."""
+def _told(d, used, agents):
+    return (agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0)
+            or agents.wiki_used((d.get("pick") or {}).get("wiki"), used))
+
+
+def take(kind, used, room_only=False):
+    """The oldest banked script whose story was not used meanwhile; it is removed from the bank. room_only: only scripts
+    of the writers' room (room.py), never one of the older team."""
     import agents
     for p in files(kind):
         d = load(p)
+        if d and room_only and not d.get("room"):
+            continue
         try:
             os.remove(p)
         except OSError:
             pass
         if not d:
             continue
-        if agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0):
+        if _told(d, used, agents):
             print("banked script skipped (story used meanwhile):", d.get("title"))
             continue
         bad = _problems(d, kind)
         if bad:  # banked before today's gates existed: it must pass them too, no shortcut around the gates
             print("banked script skipped (fails the quality gates):", d.get("title"), bad)
+            continue
+        if library.note_try(os.path.basename(p)) > 2:
+            print("banked script skipped (its video failed twice):", d.get("title"))
             continue
         d = agents.plain_chars(d)
         d["title"] = agents._dehype(d["title"])  # rules may have improved since it was banked
@@ -108,22 +126,65 @@ def take(kind, used):
     return None
 
 
-def fill(n=2):
-    import main
+def _write(kind, used):
+    """One finished script with titles and covers, or None."""
     from studio import Studio
+    if kind == "short":
+        import main
+        return main.write_short(used, Studio("short", out=os.path.join(BANK, "_log")))
+    import long_video
+    o, chapters = long_video.room_long(used, Studio("long", out=os.path.join(BANK, "_log")))
+    return {"title": o["title"], "topic": o["topic"], "brand": o.get("brand", ""), "room": o.get("room"), "pick": o.get("_pick"),
+            "scenes": [s for c in chapters for s in c], "sizes": [len(c) for c in chapters], "o": o}
+
+
+def open_long(d):
+    """(outline, chapters) of a banked long script."""
+    chapters, k = [], 0
+    for n in d["sizes"]:
+        chapters.append(d["scenes"][k:k + n])
+        k += n
+    o = dict(d["o"], _pick=d.get("pick"))
+    return o, [c for c in chapters if c]
+
+
+def wanted(tomorrow=None):
+    """What the evening writes, most urgent first: tomorrow's video, then the reserve (a few of each kind)."""
+    import datetime as dt
+    day = tomorrow or (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1))
+    first = "long" if (day - dt.date(1970, 1, 1)).days % 2 == 0 else "short"
+    order = [first, "short" if first == "long" else "long"]
+    return sorted(order, key=lambda k: (len(files(k)) >= 1, len(files(k)), order.index(k)))
+
+
+def fill(n=2):
+    """The evening shift: with time and unused daily limits, the writers' room fills the reserve for the coming days."""
+    import main
     used = json.loads(main.HIST.read_text()) if main.HIST.exists() else []
-    prune("short", used)
-    have = len(files("short"))
-    made = 0
-    while have + made < MAX and made < n:
-        try:
-            data = main.write_short(used + topics("short") + library.reserved(), Studio("short", out=os.path.join(BANK, "_log")))
-        except SystemExit as e:
-            print("bank fill stopped:", e)
+    for k in ("short", "long"):
+        prune(k, used)
+    made, misses = 0, 0
+    while made < n and misses < 3:
+        kind = next((k for k in wanted() if len(files(k)) < MAX), None)
+        if not kind:
             break
-        if len(json.dumps(data.get("pick") or {})) > 60000:
-            data.pop("pick", None)  # the research text is not needed to render
-        print("banked:", save("short", data), data["title"])
+        try:
+            data = _write(kind, used + topics("short") + topics("long") + library.reserved())
+        except (SystemExit, Exception) as e:  # noqa: BLE001
+            print(f"bank: no {kind} script:", str(e)[:200])
+            misses += 1
+            continue
+        pick = data.get("pick") or {}
+        if len(str(pick.get("source_text", ""))) > 30000:
+            pick["source_text"] = pick["source_text"][:30000]
+        if isinstance(data.get("o"), dict):
+            data["o"].pop("_pick", None)
+        bad = _problems(data, kind)
+        if bad:
+            print("bank: not kept:", data["title"], bad)
+            misses += 1
+            continue
+        print("banked:", save(kind, data), data["title"], data.get("room"))
         made += 1
     return made
 
@@ -132,5 +193,5 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
     if cmd == "fill":
         fill(int(sys.argv[2]) if len(sys.argv) > 2 else 2)
-    for t in topics("short"):
+    for t in topics("short") + topics("long"):
         print("in the bank:", t)

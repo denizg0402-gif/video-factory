@@ -2153,10 +2153,18 @@ def seed_title(pick, name="", kind="long"):
     return t if not name or names_it(t, name) or names_it(t, (pick or {}).get("brand")) else ""
 
 
+def _packaging_examples(name):
+    try:
+        import library
+        return library.packaging_examples(name, seed=len(str(name)))
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def package(ask, script_text, brand_hint="", sheet="", kind="long", searches=()):
     """Packager: titles/thumbnail/description written from the FINAL script. Returns dict or {}."""
     prompt = (PACKAGER_RULES + (SHORT_TITLE_RULE if kind == "short" else "")
-              + (f"Brand: {brand_hint}\n" if brand_hint else "") + search_desk.prompt_line(searches) + sheet +
+              + (f"Brand: {brand_hint}\n" if brand_hint else "") + search_desk.prompt_line(searches) + _packaging_examples(brand_hint) + sheet +
               "FINAL SCRIPT:\n" + script_text[:9000] +
               "\nReturn ONLY JSON: {\"titles\": [\"...\"], \"best_title\": 0, \"thumb_number\": \"...\", "
               "\"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", \"thumb_emotion\": \"shocked\", "

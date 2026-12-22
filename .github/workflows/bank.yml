@@ -1,10 +1,12 @@
 name: Script bank
 
-# Sunday evening (when the day's AI limits are unused) it writes up to 2 finished, fact-checked Short
-# scripts into bank/. If every AI writer is down on a production morning, the video is made from one of them.
+# The evening shift. Every day the writers' room (room.py) writes up to 2 finished, fact-checked and packaged scripts into
+# bank/ until 3 long videos and 3 Shorts are waiting. The morning run only has to take one: the writers have time, the
+# day's unused AI limits are used, and a day on which every AI is down costs nothing. Two starts, because GitHub drops some.
 on:
   schedule:
-    - cron: "17 18 * * 0"
+    - cron: "23 12 * * *"
+    - cron: "41 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +19,7 @@ concurrency:
 jobs:
   fill:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -31,12 +33,15 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python bank.py fill 2
+        run: |
+          python casting.py        # once a month: which free models write best today?
+          python bank.py fill 2
       - name: Save the bank
         run: |
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
-          git add -A bank/ 2>/dev/null || true
+          git rm -rq --cached bank/_log 2>/dev/null || true; rm -rf bank/_log
+          git add -A bank/ writers.json 2>/dev/null || git add -A bank/ 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "script bank"
           git pull --rebase -X theirs && git push

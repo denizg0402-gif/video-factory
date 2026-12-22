@@ -18,6 +18,8 @@ def check(name, cond):
 
 
 os.chdir(tempfile.mkdtemp())
+bank.library.TRIES = os.path.join(tempfile.mkdtemp(), "tries.json")
+bank.MIN_EAR = 0  # (these little texts only test the drawers; the ear has its own check below)
 check("empty bank gives nothing", bank.take("short", []) is None)
 LINE = "Nobody at the company believed the idea would work, and then it did. "  # 14 words
 s1 = {"title": "How Nokia Lost", "topic": "Nokia's smartphone miss", "brand": "Nokia",
@@ -46,5 +48,28 @@ gone = bank.prune("short", ["Google - Google's name"])
 left = [bank.load(p)["title"] for p in bank.files("short")]
 check("prune drops scripts that fail the gates or whose story was used, so they never count as stock",
       gone == 2 and left == [s1["title"]])
+# ---- 23 Dec 2026: long scripts, the ear, and what the evening writes first
+bank.MIN_EAR = 60
+for f in bank.files("short"):
+    os.remove(f)
+dull = ("The company subsequently leveraged its groundbreaking strategy in 1998, 1999 and 2001, significantly exceeding the "
+        "expectations of numerous industry analysts and demonstrating unprecedented consumer demand worldwide. ")
+bank.save("short", dict(s1, scenes=[{"narration": dull} for _ in range(6)]))
+check("a script that sounds like a report is thrown out", bank.prune("short", []) == 1)
+ref = bank.library.load(os.path.join(ROOT, "library", "L03_blockbuster.story"))
+o, ch = bank.library.as_long(ref)
+o["room"] = {"writer": "x"}
+bank.save("long", {"title": o["title"], "topic": o["topic"], "brand": o["brand"], "room": o["room"], "pick": o.pop("_pick"),
+                   "scenes": [s for c in ch for s in c], "sizes": [len(c) for c in ch], "o": o})
+check("older scripts are not taken for the room's", bank.take("short", [], room_only=True) is None)
+d = bank.take("long", [], room_only=True)
+o2, ch2 = bank.open_long(d)
+check("a long script comes back whole", [len(c) for c in ch2] == [len(c) for c in ch] and o2["covers"] == o["covers"]
+      and o2["_pick"]["facts"] and ch2[0][0]["pops"] == ch[0][0]["pops"])
+import datetime  # noqa: E402
+check("the evening writes tomorrow's kind first", bank.wanted(datetime.date(2026, 12, 23))[0] == "long"
+      and bank.wanted(datetime.date(2026, 12, 24))[0] == "short")
+bank.save("long", d)
+check("then the kind that is missing", bank.wanted(datetime.date(2026, 12, 23))[0] == "short")
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)

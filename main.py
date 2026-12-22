@@ -37,6 +37,7 @@ from llm import (call_small, GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _mod
 from studio import Studio
 import fx
 import rig
+import room
 import search_desk
 import scene as scene_mod
 import visuals
@@ -275,13 +276,19 @@ def build_prompt(used, angle, pick=None):
     )
 
 
-def generate_script(used):
+def choose_short(used):
+    """The story of the day with its research: (pick or None, angle)."""
     used = list(used) + gates.failed_today()  # a story that failed a quality gate today is not tried again
     angle = learn.pick_angle(ANGLES, "short")
     niche = strategy.pick_niche()
     print("Story angle:", angle, "| niche:", niche)
     pick = agents.choose_story(ask, used, angle, "Short (60 seconds)", niche)
-    angle = story_seeds.fit_angle(angle, pick, ANGLES)
+    return pick, story_seeds.fit_angle(angle, pick, ANGLES)
+
+
+def generate_script(used, chosen=None):
+    used = list(used) + gates.failed_today()
+    pick, angle = chosen or choose_short(used)
     for attempt in range(3):
         prompt = build_prompt(used, angle, pick)
         writers = (call_groq, call_gemini, call_openrouter)
@@ -788,9 +795,31 @@ SHORT_WORDS = 172  # Short narration target, ~62 s at the calmer voice speed; th
 
 
 def write_short(used, S):
-    """Everything with words: story, script, the agent team, titles, description, translations.
-    Returns the finished script (render-ready). Raises SystemExit when no AI writer works."""
-    data = generate_script(used)
+    """Everything with words. The writers' room (room.py) first; the older writers when it is empty or its script does
+    not pass the exam. Returns the finished script (render-ready). Raises SystemExit when no AI writer works."""
+    chosen = None
+    if room.open_today():
+        try:
+            chosen = choose_short(used)
+            pick, angle = chosen
+            if pick:
+                agents.deepen(ask_light, pick, want=22, parts=2)
+                name = agents.famous_name(pick, pick.get("brand", "")) or pick.get("brand", "")
+                S.log("content", "Hikaye avcısı + araştırmacı", "ok", pick["topic"], topic=pick["topic"], angle=angle)
+                data = room.as_short(room.make(pick, "short", name, S), pick, angle)
+                return pack_short(S, data, name, room.ask)
+        except (SystemExit, Exception) as e:  # noqa: BLE001
+            print("Writers' room:", str(e)[:200])
+            S.log("content", "Yazar odası", "warn", f"bugün senaryo çıkmadı: {str(e)[:120]}")
+            gates.remember_failed(history_entry(pick.get("brand"), pick.get("topic"), pick) if chosen and chosen[0] else "")
+            if library.shelf("short", used) or bank.files("short"):
+                raise SystemExit(f"writers' room: {str(e)[:150]}") from None
+    return old_short(used, S, chosen)
+
+
+def old_short(used, S, chosen=None):
+    """The older team: one draft, then a row of editors."""
+    data = generate_script(used, chosen)
     words0 = sum(len(s["narration"].split()) for s in data["scenes"])
     name = agents.famous_name(data.get("pick"), data.get("brand", "")) or data.get("brand", "")
     data["name"] = name
@@ -837,11 +866,16 @@ def write_short(used, S):
                                 str((data.get("pick") or {}).get("source_text", "")))
     data["gates"] = final_desks(S, data["scenes"], data.get("pick"), web_notes, context,
                                 brand=name, kind="short")
+    data["agent_notes"] = notes + web_notes
+    data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
+    return pack_short(S, data, name, ask)
+
+
+def pack_short(S, data, name, ask):  # noqa: F811  (the packaging uses the writers it is given)
+    """Front page, titles, cover, description and translations for a finished Short script."""
     n = agents.headlines(ask_light, data["scenes"], agents.fact_sheet(data.get("pick")), n=1, gap=3,
                          skip=(0, len(data["scenes"]) - 1))
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
-    data["agent_notes"] = notes + web_notes
-    data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
     data["searches"] = search_desk.suggestions(name or data.get("brand", ""))
     S.log("publishing", "Arama masası", "ok" if data["searches"] else "warn",
           "; ".join(data["searches"][:4]) or "cevap yok")
@@ -893,7 +927,7 @@ def write_short(used, S):
         data["alt_titles"] = [t for t in titles if t != data["title"]]
     data["tags"] = agents.smart_tags(name or data.get("brand"), data.get("topic"), data.get("angle"), data["searches"][:4] +
                                      [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])])
-    q = re.sub(r"\s+", " ", norm_text(data.get("comment_question") or "")).strip()
+    q = re.sub(r"\s+", " ", norm_text(data.get("comment_question") or pk.get("pinned_comment") or "")).strip()
     if 10 <= len(q) <= 110 and q.endswith("?") and agents._nums_ok(q, agents._numbers(known)):
         data["description"] = f"{q} 👇\n\n{data.get('description', '')}".strip()  # the comment prompt
     found = covers.pick(ask, name, data["title"], " ".join(s["narration"] for s in data["scenes"]),
@@ -917,9 +951,21 @@ def main():
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     S = Studio("short")
-    story = library.take("short", used)
+    story = library.take("short", used, seasonal=True)  # (only the few weeks a seasonal story has its moment)
+    data = None
     try:
-        if story:  # written by hand, every fact checked against its source: straight to voice and pictures
+        if not story and room.wanted():  # written in the evening by the room, with time and unused limits
+            data = bank.take("short", used, room_only=True)
+        if data is None and not story and room.open_today():
+            try:
+                data = write_short(used + library.reserved(), S)
+            except SystemExit as e:
+                print("No script from the writers today:", str(e)[:200])
+        if data is None:
+            story = story or library.take("short", used)
+        if data is not None:
+            pass
+        elif story:  # a finished script of the shelf: straight to voice and pictures
             data = library.as_short(story)
             data["tags"] = agents.smart_tags(data["name"], data["topic"], data["angle"],
                                              search_desk.suggestions(data["name"])[:4] + data["tags"], limit=18)

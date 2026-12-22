@@ -1,0 +1,168 @@
+"""The writers' room and the ear (offline, with pretended models).
+
+    python tests/room_test.py
+"""
+import json
+import os
+import re
+import sys
+import tempfile
+import types
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
+sys.modules.setdefault("edge_tts", types.ModuleType("edge_tts"))
+os.environ["GEMINI_API_KEY"] = "test"
+
+import ear  # noqa: E402
+import gates  # noqa: E402
+import library  # noqa: E402
+import llm  # noqa: E402
+import room  # noqa: E402
+
+gates.FAILED = os.path.join(tempfile.mkdtemp(), "failed.json")
+room.CAST_FILE = os.path.join(tempfile.mkdtemp(), "writers.json")
+bad = 0
+
+
+def check(name, ok, info=""):
+    global bad
+    print(("ok   " if ok else "FAIL ") + name + ("" if ok else f"  -> {str(info)[:400]}"))
+    bad += 0 if ok else 1
+
+
+# ---- the ear
+good = [s for c in library.load("library/L03_blockbuster.story")["chapters"] for s in c["scenes"]]
+dull = [{"narration": "The groundbreaking product launched on October 2, 1998, and approximately 1.8 million units were sold that year, "
+                      "significantly exceeding the expectations of industry analysts and demonstrating unprecedented consumer demand. "
+                      "This marked a turning point for the iconic company, which subsequently leveraged its strategic partnerships."}] * 6
+check("a good script sounds good", ear.score(good) >= 85, ear.report(good))
+check("a dull one does not", ear.score(dull) < 25, ear.score(dull))
+f = ear.flags([{"narration": "Not just a toy but a phenomenon. This showed that people like toys. He ran."}])
+check("the ear names the sentence and the reason", len(f) == 2 and "phenomenon" in f[0][2] and "summary" in f[1][2], f)
+check("advice in words", any("long" in a for a in ear.advice(dull)))
+check("an empty script is no script", ear.score([]) == 0)
+
+# ---- reading what models write
+messy = """Sure! Here is the script:
+```
+cast: male fedora mustache suit=#224466 | rival: male cap
+## The First Day | What went wrong?
+@ A busy street in the rain; Surprised; act=walk_in; prop=umbrella_stand; mood=sunny; extras=9; Joke
+He sold {Umbrella}umbrellas in the desert \u2014 and nobody laughed (at first). It was a hot day, and he had a {dragon}plan for it.
+@ same; confused; chart=versus,Sold,,: Him:3,Sun:12
+Three people came. One of them only wanted to know the time.
+== 2. The Rain
+@ a small shop; proud; rival
+Then it rained for one week. He sold everything, even the {box}box he was sitting on.
+```"""
+d = room.read_script(messy, "short")
+s = room.scenes_of(d)
+check("chatter, fences and markdown headings are ignored", len(d["chapters"]) == 2 and len(s) == 3, d)
+check("unknown words in the scene line are repaired", s[0]["emotion"] == "amazed" and s[0]["prop"] is None and s[0]["mood"] == "day"
+      and s[0]["extras"] == 3 and s[0]["joke"] and s[1]["emotion"] == "thinking", s[0])
+check("known objects stay, invented ones go", [m[1] for m in s[0]["pops"]] == ["umbrella"] and "dragon" not in s[0]["narration"], s[0])
+check("no dashes and brackets for the voice", "\u2014" not in s[0]["narration"] and "(" not in s[0]["narration"], s[0]["narration"])
+check("'same' is the last place, numbers leave the titles", s[1]["background"] == s[0]["background"] and d["chapters"][1]["title"] == "The Rain", d["chapters"][1])
+for p in library.files():
+    a = library.load(p)
+    kind = "long" if a["file"].startswith("L") else "short"
+    b = room.read_script(room.body(a), kind)
+    same = [(x["narration"], x["pops"], x["emotion"], x["prop"], x["background"]) for x in room.scenes_of(a)] == \
+           [(x["narration"], x["pops"], x["emotion"], x["prop"], x["background"]) for x in room.scenes_of(b)]
+    check(f"{a['file']} survives writing and reading", same)
+
+# ---- the whole room with pretended writers
+ref = library.load("library/S02_playdoh.story")
+pick = {"topic": ref["topic"], "brand": ref["brand"], "wiki": ref["wiki"], "facts": [x.strip() + "." for f in ref["facts"] for x in f.split(". ")], "funny": [],
+        "sources": [{"title": "Wikipedia: Play-Doh"}], "source_text": " ".join(x["narration"] for x in room.scenes_of(ref))}
+calls = []
+
+
+def fake(mid, prompt, temperature=0.9, **kw):
+    calls.append((mid, prompt[:60]))
+    if "glm" in mid:
+        raise RuntimeError("429 quota")
+    if "You are the DIRECTOR" in prompt:
+        return ("cast: female bun glasses suit=#e2b72c\n" + "\n".join(
+            f"#{k} | a bright kindergarten room {k % 3} | {'happy' if k % 2 else 'Surprised'} | {'walk_in, extras=2' if k == 1 else 'joke' if k == 4 else '-'} | "
+            + ("dough>stuff" if k == 1 else "star>animals, rocket>nothing" if k == 5 else "-") for k in range(1, 9)))
+    if "You write openings" in prompt:
+        return ("- Play-Doh was made to clean dirty walls. It is on the hands of children today. That was never the plan.\n"
+                "- In 1807 a dragon sold Play-Doh to 77 kings, and nobody knows why this happened at all.\n")
+    if "possible first scenes" in prompt:
+        return json.dumps({"best": 1 + [x[3:] for x in prompt.split("\n") if re.match(r"\d\. ", x)].index(
+            "Play-Doh was made to clean dirty walls. It is on the hands of children today. That was never the plan."), "why": "clear"})
+    if "Write the complete narration" in prompt:
+        t = room.plain(ref, "short")
+        if "nemotron" in mid:   # the second writer invents a number and writes stiffly
+            t = t.replace("Every child knows this", "In 1807, precisely 77 children subsequently utilised this")
+        return "Here you go:\n" + t
+    if "are two scripts" in prompt:
+        return json.dumps({"better": "A" if prompt.index("Every child") < prompt.index("SCRIPT B") else "B", "why": "clearer",
+                           "weak": [{"scene": 3, "problem": "flat", "idea": "end on the dirt"}]})
+    if "is a script" in prompt:
+        return json.dumps({"why": "fine", "weak": [{"scene": 3, "problem": "flat", "idea": "end on the dirt"}]})
+    if "table read of your script is over" in prompt:
+        return ("#3 So a soap company in Cincinnati sold a soft putty. You rolled it over the wall. "
+                "The dirt came off, and stayed in your hand.\n")
+    if "SENTENCES:" in prompt:
+        return json.dumps({"wrong": []})
+    if "Two parts of two different videos" in prompt:
+        return json.dumps({"text1": 7, "text2": 7, "why": "equal"})
+    raise AssertionError(prompt[:200])
+
+
+llm.call_id = fake
+llm.ask = lambda prompt, ok: (_ for _ in ()).throw(SystemExit("nobody"))
+d = room.make(pick, "short", "Play-Doh", seed=1)
+check("the room delivers a script", d["words"] >= 138 and d["ear"] >= 80, d)
+check("two writers of different families were asked, the empty one was skipped",
+      len({room.family(m) for m, p in calls if "head writer" in p}) >= 2 and "openrouter:z-ai/glm-5.3:free" in room._dead, calls)
+check("the weak scene was rewritten", "stayed in your hand" in room.scenes_of(d)[2]["narration"], room.scenes_of(d)[2])
+check("a better opening won, the invented one was thrown out", room.scenes_of(d)[0]["narration"].startswith("Play-Doh was made to clean")
+      and "dragon" not in room.spoken(d), room.scenes_of(d)[0])
+s0 = room.scenes_of(d)
+check("the director's pictures fit the words", s0[0]["action"] == "walk_in" and s0[0]["extras"] == 2 and s0[1]["emotion"] == "amazed"
+      and s0[3]["joke"] and s0[4]["pops"][0][1] == "star" and len(s0[4]["pops"]) == 1 and s0[0]["background"].startswith("a bright kinder"), s0[4])
+check("the invented number did not get through", "1807" not in room.spoken(d))
+check("the exam compares with a finished video", d["exam"] == 0, d["exam"])
+data = room.as_short(d, pick, "THE COMEBACK: x")
+check("ready for the Short pipeline", len(data["scenes"]) >= 7 and data["cast"]["main"].get("gender") and data["pick"]["wiki"] == "Play-Doh", data.keys())
+check("the story's object goes on the cover", bool(data["cover_objects"]), data["cover_objects"])
+
+w = room.read_words("Here is the script:\n\n1. First we meet a man who sells rain.\n\n**2.** Nobody buys the rain from him today.\n\n(170 words)", "short")
+check("plain narration is read without numbers and chatter", [x["narration"] for x in room.scenes_of(w)] ==
+      ["First we meet a man who sells rain.", "Nobody buys the rain from him today."], w)
+w = room.read_words("== The Start | Who was he?\n\nA man sells rain in a dry town.\n\nNobody buys it from him.\n== The End\nThen it rains for a whole week.", "long")
+check("chapters are read", [(c["title"], c["cliffhanger"], len(c["scenes"])) for c in w["chapters"]] == [("The Start", "Who was he?", 2), ("The End", "", 1)], w)
+room._dead.clear()
+lying = dict(pick, facts=["Play-Doh is a toy."] * 7, source_text="Play-Doh is a toy.")
+try:
+    room.make(lying, "short", "Play-Doh", seed=1)
+    check("a script without proof is refused", False)
+except SystemExit as e:
+    check("a script without proof is refused", True, e)
+room._dead.clear()
+llm.call_id = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("503 busy"))
+try:
+    room.make(pick, "short", "Play-Doh")
+    check("an empty room says so", False)
+except SystemExit as e:
+    check("an empty room says so", "no writer" in str(e), e)
+check("too few facts: no script", True)
+try:
+    room.make(dict(pick, facts=["a"]), "long", "x")
+    check("a thin story is refused", False)
+except SystemExit:
+    check("a thin story is refused", True)
+long_ref = library.load("library/L05_pepsi_submarines.story")
+o, ch = room.as_long(dict(long_ref, name="Pepsi"), dict(pick, facts=long_ref["facts"]), "THE GAMBLE: x")
+import long_video as lv  # noqa: E402
+check("ready for the long pipeline", len(ch) == 7 or len(ch) == 8, len(ch))
+o["titles"] = ["Why Pepsi Bought 17 Soviet Submarines", "Pepsi"]
+check("the outline is accepted", lv.ok_outline(o) and re.search("submarine", " ".join(o["cover_objects"])), o["cover_objects"])
+
+print("\nroom:", "ALL OK" if not bad else f"{bad} FAILED")
+sys.exit(1 if bad else 0)

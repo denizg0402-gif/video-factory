@@ -21,6 +21,7 @@ import fx
 import llm
 import visuals
 import rig
+import room
 import search_desk
 import scene as scene_mod
 import acting
@@ -241,7 +242,7 @@ ANGLE_LABEL = re.compile(r"^\s*(?:" + "|".join(re.escape(a.split(":")[0]) for a 
 
 def ok_outline(d):
     ch = d.get("chapters")
-    if not isinstance(ch, list) or len(ch) < 6 or not all(isinstance(c, dict) for c in ch):
+    if not isinstance(ch, list) or len(ch) < 5 or not all(isinstance(c, dict) for c in ch):
         return False
     for k in ("topic", "brand", "description", "thumb_number", "thumb_badge", "thumb_prompt",
               "thumb_prompt_b", "thumb_query", "pinned_comment", "thumb_emotion"):
@@ -793,8 +794,8 @@ def mmss(t):
     return f"{int(t // 60):02d}:{int(t % 60):02d}"
 
 
-def write_long(used, S):
-    """Everything with words, by the AI writers and their checkers. Returns (outline, chapters, verify)."""
+def choose_long(used, S):
+    """The story of the day with its research: (pick or None, angle, niche)."""
     used = list(used) + gates.failed_today()  # a story that failed a quality gate today is not tried again
     used += library.reserved()  # the hand-written stories on the shelf are not told here first
     angle = learn.pick_angle(ANGLES, "long")
@@ -814,6 +815,31 @@ def write_long(used, S):
     S.log("content", "Arşivci", "ok" if added else "warn", f"makalenin tamamından {added} ek bilgi, toplam "
           f"{len((pick or {}).get('facts') or [])}")
     angle = story_seeds.fit_angle(angle, pick, ANGLES)
+    return pick, angle, niche
+
+
+def room_long(used, S):
+    """Today's long story, written by the writers' room and packaged. Raises when no script passes the exam."""
+    pick = None
+    try:
+        pick, angle, _niche = choose_long(used, S)
+        if not pick:
+            raise SystemExit("no verified story today")
+        name = agents.famous_name(pick, pick.get("brand", "")) or pick.get("brand", "")
+        S.log("content", "Hikaye avcısı + araştırmacı", "ok", pick["topic"], topic=pick["topic"], angle=angle)
+        o, chapters = room.as_long(room.make(pick, "long", name, S), pick, angle)
+        return pack_long(S, o, chapters, name, room.ask), chapters
+    except (SystemExit, Exception) as e:
+        S.log("content", "Yazar odası", "warn", f"senaryo çıkmadı: {str(e)[:120]}")
+        if pick:
+            gates.remember_failed(history_entry(pick.get("brand"), pick.get("topic"), pick))
+        raise
+
+
+def write_long(used, S, pick, angle):
+    """The older writers (outline, then chapter by chapter), kept for days on which the writers' room is empty.
+    Returns (outline, chapters, verify)."""
+    used = list(used) + gates.failed_today() + library.reserved()
     o = ask(outline_prompt(used, angle, pick), ok_outline)
     o["topic"] = clean_topic(o["topic"], angle, pick, o.get("brand"))
     o["_pick"] = pick
@@ -890,10 +916,17 @@ def write_long(used, S):
     agents.drop_invented_quotes(flat, agents.fact_sheet(o.get("_pick")) + " " +
                                 str((o.get("_pick") or {}).get("source_text", "")))
     o["gates"] = final_desks(S, flat, o.get("_pick"), web_notes, context, brand=name, kind="long")
+    o["verify"], o["agent_notes"] = verify, notes + web_notes
+    o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
+    return pack_long(S, o, chapters, name, ask), chapters, verify
+
+
+def pack_long(S, o, chapters, name, ask):  # noqa: F811  (the packaging uses the writers it is given)
+    """Front pages, titles, covers, description for a finished script. Returns the outline with everything filled in."""
+    pick, titles = o.get("_pick"), [c["title"] for c in o["chapters"]]
+    flat = [sc for scenes in chapters for sc in scenes]
     n = agents.headlines(ask_light, flat, agents.fact_sheet(o.get("_pick")), n=3, gap=8)
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
-    notes = notes + web_notes
-    o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
     o["searches"] = search_desk.suggestions(name)
     S.log("publishing", "Arama masası", "ok" if o["searches"] else "warn", "; ".join(o["searches"][:4]) or "cevap yok")
@@ -940,8 +973,10 @@ def write_long(used, S):
     S.log("quality", "Standartlar editörü", "fixed" if len(good) < len(now) or bad_screen else "ok",
           f"{len(now) - len(good)} misleading titles removed")
     S.log("publishing", "Paketleyici", "ok" if pk else "warn", o["title"][:80])
-    o["agent_notes"] = notes
-    return o, chapters, verify
+    q = re.sub(r"\s+", " ", norm_text(o.get("pinned_comment"))).strip()
+    if 10 <= len(q) <= 110 and q.endswith("?") and agents._nums_ok(q, agents._numbers(known)) and q not in o.get("description", ""):
+        o["description"] = f"{q} \U0001F447\n\n{o.get('description', '')}".strip()  # the comment prompt
+    return o
 
 
 def main():
@@ -951,14 +986,33 @@ def main():
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     S = Studio("long")
-    story = library.take("long", used)
-    if story:  # written by hand, every fact checked against its source: straight to the voice and the pictures
+    # order of the day: a seasonal story of the shelf, the writers' room, the shelf, the older writers
+    story, o = library.take("long", used, seasonal=True), None
+    if not story and room.wanted():  # written in the evening by the room, with time and unused limits
+        ready = bank.take("long", used, room_only=True)
+        if ready:
+            o, chapters = bank.open_long(ready)
+            S.log("content", "Senaryo deposu", "ok", f"akşam yazılan senaryo: {o['title'][:70]} {ready.get('room')}",
+                  topic=o["topic"], angle=o.get("angle", ""))
+    if o is None and not story and room.open_today():
+        try:
+            o, chapters = room_long(used, S)
+        except (SystemExit, Exception) as e:  # noqa: BLE001
+            print("Writers' room:", str(e)[:300])
+            o = None
+    verify = []
+    if o is None and not story:
+        story = library.take("long", used)
+    if o is not None:
+        pass
+    elif story:  # a finished script of the shelf: straight to the voice and the pictures
         o, chapters = library.as_long(story)
         verify = []
         S.log("content", "Senaryo kütüphanesi", "ok", f"{story['file']}: {o['title'][:70]}", topic=o["topic"],
               angle=o["angle"])
     else:
-        o, chapters, verify = write_long(used, S)
+        pick, angle, _niche = choose_long(used, S)
+        o, chapters, verify = write_long(used, S, pick, angle)
     name = o.get("name") or o.get("brand", "")
     titles = [c["title"] for c in o["chapters"]]
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))

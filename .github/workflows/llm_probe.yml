@@ -25,7 +25,7 @@ jobs:
         run: |
           case "$(head -c 40 tests/probe_trigger.txt)" in
             census*) python tests/model_census.py ;;
-            write*) python tests/room_probe.py ;;
+            write*) python -u tests/room_probe.py 2>&1 | tee probe_log.txt ;;
             *) python tests/llm_probe.py ;;
           esac
         env:
@@ -38,7 +38,7 @@ jobs:
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
           git checkout -- topics.json 2>/dev/null || true
-          git add probe_result.json probe_script.txt 2>/dev/null || git add probe_result.json
+          git add probe_result.json probe_script.txt probe_log.txt 2>/dev/null || git add probe_result.json
           git commit -m "LLM probe result" || exit 0
           git pull --rebase -X ours
           git push
