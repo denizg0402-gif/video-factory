@@ -11,7 +11,7 @@ cover: BROTHERS / SPLIT A TOWN
 cover: ADIDAS OR / PUMA?
 desc: In one small German town, people looked at your shoes before they said hello. Two brothers had built one company together, then stopped talking and cut it in half. Their fight gave the world Adidas and Puma.
 q: Adidas or Puma? Look down before you answer.
-tags: Adidas, Puma, Adidas vs Puma, Dassler brothers, Adi Dassler, Rudolf Dassler, Herzogenaurach, sneaker history, Pele Puma
+tags: Adidas, Puma, Adidas vs Puma, Dassler brothers, Adi Dassler, Rudolf Dassler, Herzogenaurach, sneaker history, Pelé Puma
 obj: boot football
 src: Dassler brothers feud; Adidas; Puma (brand)
 cast: male none short glasses suit=#1a1a1a | rival: male none mustache suit=#a3262b
@@ -27,7 +27,7 @@ facts:
 - In 1948 they split: Adi kept the factory at the station and about two thirds of the staff, Rudolf the other factory and one third. Adidas from Adi Dassler, Puma was first called Ruda.
 - FC Herzogenaurach was sponsored by Puma, ASV Herzogenaurach by Adidas.
 - Rudolf fell out with the national coach Sepp Herberger. In 1954 West Germany won the World Cup against Hungary, 3 to 2, in Adidas boots with studs that could be changed. It was the first World Cup on television. Adidas became bigger than Puma.
-- Adidas had Muhammad Ali and Joe Frazier, Puma Brazilian players. Before the 1970 World Cup in Mexico they agreed that nobody would sign Pele. Puma signed him. The story goes that he stopped the referee to tie his shoe. Brazil won. That was more than 20 years after the split.
+- Adidas had Muhammad Ali and Joe Frazier, Puma Brazilian players. Before the 1970 World Cup in Mexico they agreed that nobody would sign Pelé. Puma signed him. The story goes that he stopped the referee to tie his shoe. Brazil won. That was more than 20 years after the split.
 - Rudolf died in 1974, Adi in 1978. They are buried at opposite ends of the cemetery. In September 2009 workers of both companies played football together.
 - Before the war the Dasslers sold about 200,000 pairs of shoes a year.
 - In 1943, during an air raid, Adi said something rude in the shelter; Rudolf believed it was about him.
@@ -64,7 +64,7 @@ After the war the Allies held Rudolf for a while. That gave him plenty of time t
 @ a large old family villa with a garden; smug; rival; joke
 It did not help that both families lived in the same {house}villa, and that the two wives could not stand each other. If you put two brothers, two wives and one company under one roof, sooner or later you will need a second roof.
 @ a damaged 1940s street with an American jeep and a factory gate; thinking; mood=cold
-When the American soldiers arrived in 1945, they almost destroyed the {factory}factory. Adi's wife Kaethe is said to have walked up to them and explained that these people only wanted to make sports shoes. The soldiers became customers.
+When the American soldiers arrived in 1945, they almost destroyed the {factory}factory. Adi's wife is said to have walked up to them and explained that these people only wanted to make sports shoes. The soldiers became customers.
 
 == Cutting a Company in Half | Who got the better half?
 @ a factory hall with rows of sewing machines; sad; rival; extras=2
@@ -90,15 +90,15 @@ In the final they met Hungary, the favourite. The grass was wet and heavy. But A
 @ same; happy; prop=trophy; fx=confetti; mood=gold
 A whole country celebrated. And when people looked at the pictures, they saw the shoes. From then on Adidas was bigger than Puma. The quiet brother had won the first round.
 
-== The Pele Pact | Can two enemies keep a promise?
+== The Pelé Pact | Can two enemies keep a promise?
 @ a glamorous 1960s boxing arena; excited; extras=2
-For years the two companies fought over every star. Adidas had Muhammad Ali and Joe Frazier. Puma had players from Brazil. But there was one man so good that both sides were afraid of the price. {football}Pele.
+For years the two companies fought over every star. Adidas had Muhammad Ali and Joe Frazier. Puma had players from Brazil. But there was one man so good that both sides were afraid of the price. {football}Pelé.
 @ a plain negotiation room with a long table and two water glasses; thinking; rival; prop=contract
-A fight over him could have ruined them both. So before the World Cup of 1970, the enemies did something unbelievable. They talked. They agreed that nobody would sign Pele. It may have been the first thing they had agreed on in more than twenty years.
+A fight over him could have ruined them both. So before the World Cup of 1970, the enemies did something unbelievable. They talked. They agreed that nobody would sign Pelé. It may have been the first thing they had agreed on in more than twenty years.
 @ same; smug; joke
-It did not last. Puma signed Pele.
+It did not last. Puma signed Pelé.
 @ a sunny Mexican football stadium with a green field; amazed; act=walk_in; extras=2
-What came next is told in every marketing class. Just before a match began, so the story goes, Pele asked the referee to wait. He bent down, slowly, and tied his {boot}shoe.
+What came next is told in every marketing class. Just before a match began, so the story goes, Pelé asked the referee to wait. He bent down, slowly, and tied his {boot}shoe.
 @ same; excited; gag=spin; mood=gold
 The cameras came closer. All over the world people were looking at one foot. And on that foot was a Puma. Brazil won the World Cup. And Puma had the most famous shoelace in history.
 
