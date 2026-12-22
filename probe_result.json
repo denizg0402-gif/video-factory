@@ -1,339 +1,99 @@
 {
- "time": "2026-12-22 21:46:31",
- "groq": {
-  "qwen/qwen3.8-27b": {
-   "status": 200,
-   "sec": 0.2,
-   "limits": {
-    "x-ratelimit-limit-requests": "100",
-    "x-ratelimit-limit-tokens": "8000",
-    "x-ratelimit-remaining-requests": "99",
-    "x-ratelimit-remaining-tokens": "7833",
-    "x-ratelimit-reset-requests": "14m24s",
-    "x-ratelimit-reset-tokens": "1.252s"
-   },
-   "text": "{\"line\": \"Their desert umbrella startup failed because people just bought sunglasses instead.\"}",
-   "context": 131072
+ "time": "2026-12-22 21:56:47",
+ "line": "write audition short wiki=New Coke brand=Coca-Cola name=New Coke topic=The New Coke Flop That Made America Beg for the Old Formula",
+ "who": {
+  "gemini:gemini-3.8-flash": {
+   "words": 175,
+   "scenes": 8,
+   "ear": 74,
+   "advice": [
+    "too few very short sentences (11.76 %, ours 38.66 %)",
+    "too many heavy words (2.86 in 100, ours 0.75)",
+    "every sentence has the same length: mix short and long",
+    "sentences are too long on average (10.29 words, ours have 8.43)"
+   ],
+   "unproven": [],
+   "seconds": 376
   },
-  "openai/gpt-oss-20b": {
-   "status": 200,
-   "sec": 0.5,
-   "limits": {
-    "x-ratelimit-limit-requests": "100",
-    "x-ratelimit-limit-tokens": "8000",
-    "x-ratelimit-remaining-requests": "62",
-    "x-ratelimit-remaining-tokens": "7781",
-    "x-ratelimit-reset-requests": "9h7m12s",
-    "x-ratelimit-reset-tokens": "1.642s"
-   },
-   "text": "{\"line",
-   "context": 131072
+  "gemini:gemini-3.7-flash": {
+   "words": 174,
+   "scenes": 8,
+   "ear": 61,
+   "advice": [
+    "too few very short sentences (0.0 %, ours 38.66 %)",
+    "too many heavy words (4.02 in 100, ours 0.75)",
+    "every sentence has the same length: mix short and long",
+    "sentences are too long on average (10.24 words, ours have 8.43)"
+   ],
+   "unproven": [],
+   "seconds": 107
   },
-  "openai/gpt-oss-120b": {
-   "status": 200,
-   "sec": 0.7,
-   "limits": {
-    "x-ratelimit-limit-requests": "100",
-    "x-ratelimit-limit-tokens": "8000",
-    "x-ratelimit-remaining-requests": "44",
-    "x-ratelimit-remaining-tokens": "7684",
-    "x-ratelimit-reset-requests": "13h26m24s",
-    "x-ratelimit-reset-tokens": "2.37s"
-   },
-   "text": "",
-   "context": 131072
+  "gemini:gemini-3.6-flash": {
+   "words": 187,
+   "scenes": 8,
+   "ear": 87,
+   "advice": [
+    "too many heavy words (3.19 in 100, ours 0.75)",
+    "every sentence has the same length: mix short and long",
+    "too few very short sentences (27.27 %, ours 38.66 %)"
+   ],
+   "unproven": [],
+   "seconds": 114
+  },
+  "gemini:gemini-3.5-flash": {
+   "seconds": 9
+  },
+  "gemini:gemini-4-argon": {
+   "seconds": 0
+  },
+  "gemini:gemini-4-carbon": {
+   "seconds": 0
+  },
+  "gemini:gemini-4-hydrogen": {
+   "seconds": 119
+  },
+  "gemini:gemini-4-neon": {
+   "seconds": 0
+  },
+  "gemini:gemini-4-helium": {
+   "seconds": 3
+  },
+  "openrouter:z-ai/glm-5.3:free": {
+   "seconds": 684
+  },
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "words": 183,
+   "scenes": 8,
+   "ear": 95,
+   "advice": [
+    "every sentence has the same length: mix short and long",
+    "it never talks to the viewer (you, imagine, think)"
+   ],
+   "unproven": [],
+   "seconds": 194
   }
  },
- "gemini": {
-  "gemma-4-26b-a4b-it": {
-   "status": 503,
-   "sec": 0.3,
-   "text": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-  },
-  "gemma-4-31b-it": {
-   "status": 503,
-   "sec": 0.3,
-   "text": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-  },
-  "gemini-flash-latest": {
-   "status": 0,
-   "sec": 60.1,
-   "text": "HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)"
-  },
-  "gemini-flash-lite-latest": {
-   "status": 200,
-   "sec": 1.0,
-   "text": "{\"line\": \"Business boomed until customers realized the local forecast lacked ambition.\"}"
-  },
-  "gemini-pro-latest": {
-   "status": 429,
-   "sec": 0.1,
-   "text": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http"
-  },
-  "gemini-2.5-pro": {
-   "status": 404,
-   "sec": 0.1,
-   "text": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API "
-  },
-  "gemini-2.5-flash": {
-   "status": 200,
-   "sec": 2.3,
-   "text": "{\"line\": \"Business boomed until customers realized shade was cheaper than canvas.\"}"
-  },
-  "gemini-2.5-flash-lite": {
-   "status": 404,
-   "sec": 0.1,
-   "text": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Inter"
-  },
-  "gemini-3-flash-preview": {
-   "status": 200,
-   "sec": 7.6,
-   "text": "{\"line\": \"Their inventory stayed perfectly dry, much like the company's final liquidation auction.\"}"
-  },
-  "gemini-3.1-pro-preview": {
-   "status": 429,
-   "sec": 0.1,
-   "text": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http"
-  },
-  "gemini-3.1-pro-preview-customtools": {
-   "status": 429,
-   "sec": 0.1,
-   "text": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http"
-  },
-  "gemini-3.1-flash-lite-preview": {
-   "status": 200,
-   "sec": 0.7,
-   "text": "{\"line\": \"They achieved record profits by selling shade to those seeking temporary relief.\"}"
-  },
-  "gemini-3.1-flash-lite": {
-   "status": 200,
-   "sec": 0.9,
-   "text": "{\"line\": \"Business flourished once they rebranded the umbrellas as portable, collapsible shade structures.\"}"
-  },
-  "gemini-3.5-flash": {
-   "status": 200,
-   "sec": 9.9,
-   "text": "{\"line\": \"Investors folded early, much faster than any of their pristine desert umbrellas.\"}"
-  },
-  "gemini-3.5-flash-lite": {
-   "status": 200,
-   "sec": 1.0,
-   "text": "{\"line\": \"They achieved record profits, provided nobody checked the local weather forecast.\"}"
-  },
-  "gemini-omni-flash-preview": {
-   "status": 429,
-   "sec": 0.1,
-   "text": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http"
-  }
- },
- "openrouter": {
-  "prime-intellect/intellect-4:free": {
-   "status": 429,
-   "sec": 0.1,
-   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to"
-  },
-  "~recursive/flint-latest:free": {
-   "status": 200,
-   "sec": 8.1,
-   "text": "{\"line\":\"Desert umbrella company learned rain is optional, so they sold shade instead.\"}"
-  },
-  "recursive/flint-v1.1:free": {
-   "status": 200,
-   "sec": 10.9,
-   "text": "None"
-  },
-  "scaledown/toolcall:free": {
-   "status": 400,
-   "sec": 0.1,
-   "text": "{\"error\":{\"message\":\"The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice\",\"code\":400,\"metadata\":{\"provider_name\":\"ScaleDown\"}},\"user_id\":\"user_3N6QqQrujwruLqU"
-  },
-  "liquid/lfm-3-1.7b:free": {
-   "status": 200,
-   "sec": 1.6,
-   "text": "None"
-  },
-  "particle-ai/particle-1:free": {
-   "status": 429,
-   "sec": 0.1,
-   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use "
-  },
-  "nvidia/nemotron-3.5-super-vl:free": {
-   "status": 200,
-   "sec": 10.8,
-   "text": "None"
-  },
-  "~z-ai/glm-latest:free": {
-   "status": 429,
-   "sec": 0.7,
-   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own l"
-  },
-  "z-ai/glm-5.3:free": {
-   "status": 429,
-   "sec": 0.4,
-   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own l"
-  },
-  "nvidia/nemotron-3.5-lightning:free": {
-   "status": 200,
-   "sec": 4.7,
-   "text": "None"
-  },
-  "nvidia/nemotron-3-ultra-550b-a55b:free": {
-   "status": 200,
-   "sec": 7.0,
-   "text": "None"
-  },
-  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
-   "status": 200,
-   "sec": 4.0,
-   "text": "None"
-  },
-  "google/gemma-4-26b-a4b-it:free": {
-   "status": 429,
-   "sec": 0.1,
-   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to u"
-  },
-  "google/gemma-4-31b-it:free": {
-   "status": 429,
-   "sec": 0.1,
-   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y"
-  }
- },
- "groq_all": [
-  "qwen/qwen3.8-27b",
-  "meta-llama/llama-prompt-guard-2-22m",
-  "openai/gpt-oss-safeguard-20b",
-  "canopylabs/orpheus-arabic-saudi",
-  "whisper-large-v3-turbo",
-  "openai/gpt-oss-20b",
-  "meta-llama/llama-prompt-guard-2-86m",
-  "openai/gpt-oss-120b",
-  "canopylabs/orpheus-v1-english",
-  "allam-2-7b",
-  "whisper-large-v3"
+ "facts": [
+  "New Coke was introduced by the Coca-Cola Company in the United States in April 1985.",
+  "It was renamed Coke II in 1990 and discontinued in July 2002.",
+  "Within three months the company reintroduced the original formula under the name “Coca-Cola Classic.”",
+  "Six months after New Coke’s introduction, sales of Coke increased at twice the rate of rival Pepsi.",
+  "By the end of 1985, Coca-Cola Classic was substantially outselling both New Coke and Pepsi.",
+  "New Coke’s sales dwindled to a three percent share of the market, although it sold well in Los Angeles and some other key markets.",
+  "Coca-Cola’s sales were up eight percent over the same period as the year before in cities where New Coke was introduced.",
+  "The episode lasted only 77 days before Coca-Cola reintroduced Coca-Cola Classic.",
+  "The company received over 40,000 calls and letters expressing anger or disappointment about New Coke.",
+  "The company hotline, 1-800-GET-COKE, received over 1,500 calls per day compared to around 400 before the change.",
+  "Gay Mullins formed the Old Cola Drinkers of America on May 28 1985 and his organization eventually received over 60,000 phone calls.",
+  "Coca-Cola introduced the new formula with marketing pushes in New York City, where workers renovating the Statue of Liberty for its centenary in 1986 were given free cans, and Washington, D.C., where thousands of cans were given away in Lafayette Park.",
+  "Sales figures from those cities and other areas where it had been introduced, such as Miami and Detroit, showed a reaction that went as the market research had predicted.",
+  "A psychiatrist whom Coke had hired to listen in on calls told executives that many people sounded as if they were discussing the death of a family member.",
+  "Chicago Tribune columnist Bob Greene wrote widely reprinted pieces ridiculing the new flavor and expressing anger at Coke's executives for having changed it.",
+  "Ads for New Coke were booed heavily when they appeared on the scoreboard at the Houston Astrodome.",
+  "Gay Mullins, a Seattle retiree looking to start a public relations firm with $120,000 of borrowed money, formed the Old Cola Drinkers of America on May 28 to lobby Coca-Cola to either reintroduce the old formula or sell it to someone else.",
+  "In two informal blind taste tests, Mullins either failed to distinguish New Coke from old or expressed a preference for New Coke.",
+  "By mid-June, when soft drink sales usually begin to rise, the numbers showed that New Coke was leveling among consumers.",
+  "The 20 bottlers still suing the Coca-Cola company made much of the formula change in their legal arguments."
  ],
- "gemini_all": [
-  "gemini-2.5-flash-preview-tts",
-  "gemini-2.5-pro-preview-tts",
-  "gemma-4-26b-a4b-it",
-  "gemma-4-31b-it",
-  "gemini-flash-latest",
-  "gemini-flash-lite-latest",
-  "gemini-pro-latest",
-  "gemini-2.5-pro",
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
-  "gemini-2.5-flash-image",
-  "gemini-3-flash-preview",
-  "gemini-3.1-pro-preview",
-  "gemini-3.1-pro-preview-customtools",
-  "gemini-3.1-flash-lite-preview",
-  "gemini-3.1-flash-lite",
-  "gemini-3-pro-image-preview",
-  "gemini-3-pro-image",
-  "nano-banana-pro-preview",
-  "gemini-3.1-flash-image-preview",
-  "gemini-3.1-flash-image",
-  "gemini-3.1-flash-lite-image",
-  "gemini-nano-banana-2.1",
-  "gemini-nano-banana-3",
-  "gemini-3.5-flash",
-  "gemini-3.5-flash-lite",
-  "gemini-omni-flash-preview",
-  "gemini-omni-1.1-flash",
-  "gemini-omni-1.2-flash",
-  "gemini-3.5-transcribe",
-  "gemini-3.6-flash",
-  "gemini-3.7-flash",
-  "gemini-3.8-flash",
-  "gemini-4-argon",
-  "gemini-4-carbon",
-  "gemini-4-hydrogen",
-  "gemini-4-neon",
-  "gemini-helium",
-  "gemini-4-helium",
-  "lyria-3-clip-preview",
-  "lyria-3-pro-preview",
-  "lyria-3.5",
-  "lyria-4",
-  "gemini-3.1-flash-tts-preview",
-  "gemini-3.8-flash-tts",
-  "gemini-3.8-flash-lite-tts",
-  "gemini-robotics-er-2-preview",
-  "gemini-2.5-computer-use-preview-10-2025",
-  "gemini-transcribe-1",
-  "antigravity-preview-05-2026",
-  "antigravity-preview-09-2026",
-  "antigravity-preview-latest",
-  "deep-research-max-preview-04-2026",
-  "deep-research-preview-04-2026"
- ],
- "openrouter_key": {
-  "limit": 100,
-  "limit_remaining": 100,
-  "usage_daily": 0,
-  "is_free_tier": true,
-  "rate_limit": {
-   "requests": -1,
-   "interval": "10s",
-   "note": "This field is deprecated and safe to ignore."
-  }
- },
- "openrouter_all": [
-  [
-   "prime-intellect/intellect-4:free",
-   1048576
-  ],
-  [
-   "~recursive/flint-latest:free",
-   262144
-  ],
-  [
-   "recursive/flint-v1.1:free",
-   262144
-  ],
-  [
-   "scaledown/toolcall:free",
-   1000000
-  ],
-  [
-   "liquid/lfm-3-1.7b:free",
-   262144
-  ],
-  [
-   "particle-ai/particle-1:free",
-   1048576
-  ],
-  [
-   "nvidia/nemotron-3.5-super-vl:free",
-   1000000
-  ],
-  [
-   "~z-ai/glm-latest:free",
-   1048576
-  ],
-  [
-   "z-ai/glm-5.3:free",
-   1048576
-  ],
-  [
-   "nvidia/nemotron-3.5-lightning:free",
-   1000000
-  ],
-  [
-   "nvidia/nemotron-3-ultra-550b-a55b:free",
-   1000000
-  ],
-  [
-   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-   256000
-  ],
-  [
-   "google/gemma-4-26b-a4b-it:free",
-   262144
-  ],
-  [
-   "google/gemma-4-31b-it:free",
-   262144
-  ]
- ]
+ "research_seconds": 4
 }

@@ -1,0 +1,119 @@
+FACT SHEET
+F1. New Coke was introduced by the Coca-Cola Company in the United States in April 1985.
+F2. It was renamed Coke II in 1990 and discontinued in July 2002.
+F3. Within three months the company reintroduced the original formula under the name “Coca-Cola Classic.”
+F4. Six months after New Coke’s introduction, sales of Coke increased at twice the rate of rival Pepsi.
+F5. By the end of 1985, Coca-Cola Classic was substantially outselling both New Coke and Pepsi.
+F6. New Coke’s sales dwindled to a three percent share of the market, although it sold well in Los Angeles and some other key markets.
+F7. Coca-Cola’s sales were up eight percent over the same period as the year before in cities where New Coke was introduced.
+F8. The episode lasted only 77 days before Coca-Cola reintroduced Coca-Cola Classic.
+F9. The company received over 40,000 calls and letters expressing anger or disappointment about New Coke.
+F10. The company hotline, 1-800-GET-COKE, received over 1,500 calls per day compared to around 400 before the change.
+F11. Gay Mullins formed the Old Cola Drinkers of America on May 28 1985 and his organization eventually received over 60,000 phone calls.
+F12. Coca-Cola introduced the new formula with marketing pushes in New York City, where workers renovating the Statue of Liberty for its centenary in 1986 were given free cans, and Washington, D.C., where thousands of cans were given away in Lafayette Park.
+F13. Sales figures from those cities and other areas where it had been introduced, such as Miami and Detroit, showed a reaction that went as the market research had predicted.
+F14. A psychiatrist whom Coke had hired to listen in on calls told executives that many people sounded as if they were discussing the death of a family member.
+F15. Chicago Tribune columnist Bob Greene wrote widely reprinted pieces ridiculing the new flavor and expressing anger at Coke's executives for having changed it.
+F16. Ads for New Coke were booed heavily when they appeared on the scoreboard at the Houston Astrodome.
+F17. Gay Mullins, a Seattle retiree looking to start a public relations firm with $120,000 of borrowed money, formed the Old Cola Drinkers of America on May 28 to lobby Coca-Cola to either reintroduce the old formula or sell it to someone else.
+F18. In two informal blind taste tests, Mullins either failed to distinguish New Coke from old or expressed a preference for New Coke.
+F19. By mid-June, when soft drink sales usually begin to rise, the numbers showed that New Coke was leveling among consumers.
+F20. The 20 bottlers still suing the Coca-Cola company made much of the formula change in their legal arguments.
+Small odd details (true, good for humour):
+- One angry letter was addressed to “Chief Dodo, the Coca-Cola Company.”
+- Fidel Castro, a longtime Coca-Cola drinker, called New Coke a sign of American capitalist decadence.
+- Comedians Johnny Carson and David Letterman made regular jokes mocking the switch.
+- Goizueta threw a tenth-anniversary party for New Coke in 1995 and continued to drink it until his death in 1997.
+
+
+######## gemini:gemini-3.8-flash
+{"follow": "Coca-Cola executives desperate to protect their market crown from Pepsi", "moment": "F14", "question": "Did Coca-Cola accidentally orchestrate the greatest marketing stunt in history, or was it pure panic?", "trick": "People don't drink flavor; they drink emotional identity, so taking it away turns customers into grief-stricken fanatics.", "picture": "Replacing a family's beloved heirloom painting with a slick modern print without asking.", "turn": "The anti-Coke protest leader could not even tell the new drink from the old one in blind taste tests.", "ending": "Ending on a lingering question that leads directly back into the opening sentence of scene 1.", "chapters": [{"title": "The Sweet Mistake", "facts": [1, 3, 4, 8, 9, 10, 14, 16, 18], "beats": ["Coke hired a psychiatrist because customers mourned their old soda like a dead relative.", "In the boardroom, panicked executives watched blind tests reveal drinkers preferred sweeter soda, so they decided to reinvent their legendary secret formula.", "They launched New Coke with massive fanfare, confident the science of taste buds guaranteed total victory.", "Instead, furious fans flooded phone lines with over forty thousand calls, while stadium crowds loudly booed New Coke commercials off the jumbotron.", "Coke had treated their drink like an interchangeable commodity, forgetting it was treated like an untouchable family heirloom.", "The rage was entirely emotional: even the protest leader demanding the old formula couldn't tell them apart in blind taste tests.", "After just 77 chaotic days, Coke surrendered, brought the original formula back, and watched Classic sales explode at twice the rate of rival Pepsi.", "Was New Coke corporate incompetence, or the craftiest accidental marketing heist ever pulled? Either way, the madness peaked when..."], "ends_with": "Either way, the madness peaked when..."}]}
+
+cast: male glasses suit=#bf1922 | rival: male beard suit=#1d428a
+
+== The Sweet Mistake
+@ a modern corporate office with large windows; worried; prop=phone
+New Coke made customers grieve like a family member had died. The Coca-Cola Company even hired a psychiatrist to listen to their panicked phone {phone}calls.
+@ a modern corporate office with large windows; thinking; rival
+In April 1985, the Coca-Cola Company introduced a new formula. They wanted to beat their rival, Pepsi, with a brand new {bottle}flavor.
+@ a green park with trees and statues; excited; act=walk_in; extras=2
+They gave free {can}cans to workers at the Statue of Liberty. In Washington, they gave away thousands more in Lafayette Park.
+@ a warm neighborhood bakery with wooden shelves; neutral
+Think of a beloved local {store}bakery. If they suddenly change their daily bread, you feel cheated. Soon, fifteen hundred calls arrived every day.
+@ a massive sports stadium with bright floodlights; shocked; gag=shiver; extras=3
+At the Houston Astrodome, fans heavily booed New Coke ads on the {tv}scoreboard. One angry letter was even addressed to Chief Dodo.
+@ a modern corporate office with large windows; smug; joke
+A retiree named Gay Mullins led thousands of protesting drinkers. Yet in two blind taste tests, Mullins actually picked the new {can}formula.
+@ a modern corporate office with large windows; amazed; fx=confetti; mood=gold
+After seventy-seven days, the company brought back the original formula. Within six months, Coca-Cola Classic grew at twice the {chart_up}rate of Pepsi.
+@ a warm neighborhood bakery with wooden shelves; happy
+Our local {store}bakery learned that people love old memories more than sugar. And you see, that is why
+
+######## gemini:gemini-3.7-flash
+{"follow": "Coca-Cola executives desperate to defeat Pepsi in the soda wars", "moment": "F14", "question": "Did Coca-Cola accidentally pull off the greatest marketing stunt in corporate history?", "trick": "People don't consume brands for physical taste; they consume them for personal identity and childhood comfort.", "picture": "Tossing out a child's ratty old teddy bear and expecting them to love a shiny plastic robot instead.", "turn": "The sweeter taste won every blind lab test, but triggered a nationwide emotional crisis the moment the old can disappeared.", "ending": "The boardroom never intended to create a national tragedy, which is why...", "chapters": [{"title": "The Sweet Disaster", "facts": [1, 3, 4, 8, 9, 10, 14, 16], "beats": ["Coke hired a psychiatrist because Americans mourned their old soda like a dead relative.", "Terrified boardroom bosses were losing market share to Pepsi's noticeably sweeter sip tests.", "So they redesigned their ninety-nine-year-old secret formula to be sweeter, convinced science couldn't fail them.", "Instead, forty thousand enraged letters swamped headquarters, including one addressed directly to 'Chief Dodo.'", "It was like tossing out a child's beat-up teddy bear for shiny plastic—nobody cared about the flavor upgrade.", "Houston fans booed New Coke ads off the stadium screen while hotline calls quintupled to fifteen hundred a day.", "In just seventy-seven days, terrified executives surrendered, bringing back Classic Coke to sales that grew twice as fast as Pepsi.", "Was this disaster history's dumbest blunder or an accidental masterclass in brand obsession? Either way, nobody saw it coming when..."], "ends_with": "Either way, nobody saw it coming when..."}]}
+
+cast: male short glasses suit=#c41212
+
+== The Sweet Disaster
+@ a modern corporate boardroom with leather chairs; worried; mood=crisis
+Coca-Cola once hired a psychiatrist when callers mourned New Coke like a dead relative. In April 1985, executives changed their secret {bottle}recipe.
+@ a modern corporate boardroom with leather chairs; neutral; extras=2
+Executives wanted to beat their rival, Pepsi. Market research showed that people preferred a sweeter flavor, but soda is rarely about {coins}taste.
+@ a child bedroom with toys on the floor; thinking
+Think of a child with an old {bear}teddy bear. If you swap it for a shiny toy, the child only screams.
+@ a noisy call center with desks and headsets; shocked; prop=phone
+The company hotline usually handled four hundred calls a day. Soon, fifteen hundred angry callers flooded the {phone}lines. One letter was addressed to Chief Dodo.
+@ a giant baseball stadium with an electronic screen; worried; joke
+At the Houston Astrodome, fans booed the new ads. Coke hired a psychiatrist, who said callers sounded like a relative had {newspaper}died.
+@ a noisy call center with desks and headsets; smug; joke
+Protester Gay Mullins collected sixty thousand calls fighting the change. In blind taste tests, he actually picked New {can}Coke.
+@ a modern corporate boardroom with leather chairs; amazed; prop=trophy; fx=money_rain; mood=gold
+After seventy-seven days, executives surrendered and brought back the drink as Coca-Cola Classic. Within six months, sales grew twice as fast as {chart_up}Pepsi.
+@ a child bedroom with toys on the floor; smug; joke
+They thought they sold soda, but they guarded childhood memories. If you ever try replacing an old {bear}bear, remember that
+
+######## gemini:gemini-3.6-flash
+{"follow": "Coca-Cola executives wanting to defeat Pepsi by making their soda sweeter", "moment": "Tens of thousands of angry consumers called hotlines, grieving the old soda like a family member (F9, F14)", "question": "Why did a sweeter soda that won taste tests provoke nationwide rage?", "trick": "Blind sip tests reward high sweetness, but drinking an entire can makes that same sweetness sickening.", "picture": "Loving one bite of a super-sweet birthday cake versus trying to swallow the whole cake.", "turn": "Consumers didn't view soda as a beverage choice, but as a piece of American identity that was stolen.", "ending": "Re-igniting loyalty that skyrocketed sales, all because...", "chapters": [{"title": "The New Coke Disaster", "facts": [1, 3, 4, 8, 9, 10, 11, 12, 13, 14, 16], "beats": ["Coca-Cola changed its iconic recipe, and 40,000 furious fans treated it like a murder.", "To stop Pepsi from stealing market share, Coke executives spent millions developing a sweeter formula to win taste tests.", "Free cans flooded New York and Washington, and early market research predicted a massive commercial triumph.", "Instead, hotlines exploded with 1,500 hysterical calls daily, including letters addressed directly to 'Chief Dodo.'", "Executives fell for the sip test trap: one bite of sweet cake tastes amazing, but eating the whole cake makes you sick.", "Protest groups formed, stadium crowds heavily booed the commercials, and even Fidel Castro mocked the capitalist failure.", "Just 77 days later, Coke surrendered, bringing back the original formula and doubling Pepsi's sales growth.", "It became the most profitable accident in history, proving Americans only realized how much they loved the original after..."], "ends_with": "...re-igniting loyalty that skyrocketed sales, all because Coca-Cola changed its iconic recipe..."}]}
+
+cast: male glasses mustache suit=#b22222
+
+== The Soda War
+@ an old soda fountain counter; shocked
+In April 1985, Coca-Cola changed its recipe, and customers grieved like a relative died. Executives wanted to beat Pepsi in taste tests. They made a sweeter drink called New {bottle}Coke.
+@ a green city park with bench; happy; extras=2
+In Washington, workers gave away thousands of free {can}cans in a park. Early results matched market research predictions. People loved the first sip.
+@ a busy call center office; worried; extras=2
+Then the hotline exploded with 1,500 angry {phone}calls daily. A psychiatrist said callers sounded like a family member died.
+@ an old soda fountain counter; thinking
+Executives fell for a simple trick. Imagine taking one bite of a sweet {dough}pastry. That bite tastes great. But eating the whole thing makes you sick.
+@ a massive sports stadium; angry; joke
+In Houston, stadium crowds booed the new soda. A retiree named Gay Mullins spent thousands to stop it. One customer wrote a letter to Chief {stamp_rejected}Dodo.
+@ a busy call center office; sad; mood=cold
+After 77 days, Coca-Cola surrendered. They brought back the original formula as Coca-Cola {bottle}Classic. Six months later, sales grew at twice the rate of Pepsi.
+@ a bright supermarket aisle; amazed; fx=money_rain; mood=gold
+By the end of the year, the old drink beat both New Coke and Pepsi. It became the most profitable {trophy}accident ever made.
+@ an old soda fountain counter; happy
+Think about that for a second. You only realize how much you love something when
+
+######## openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+{"follow": "Roberto Goizueta, the CEO who wants to beat Pepsi by modernizing Coke's flavor", "moment": "F1, F8", "question": "Why did America revolt against a soda that won every blind taste test?", "trick": "Blind taste tests measure a single sip, not a lifetime of emotional attachment", "picture": "A wedding ring — you don't upgrade the metal just because a shinier alloy exists", "turn": "The 77-day 'flop' doubled Coke's sales lead over Pepsi and made the brand untouchable", "ending": "The disaster wasn't a mistake — it was the most expensive loyalty campaign in history. They killed the world's most loved product on purpose", "chapters": [{"title": "The 77-Day Suicide Mission", "facts": [1, 8, 9, 10, 11, 13, 14, 18, 4, 5, 7], "beats": ["They killed the world's most loved product on purpose.", "Goizueta watches Pepsi win the 'Pepsi Challenge' blind tests and decides: the flavor must change.", "New Coke launches with fanfare at the Statue of Liberty; early sales match the research predictions perfectly.", "Then the phones explode — 1,500 calls a day, people weeping like a relative died, a psychiatrist warns executives it's grief, not anger.", "The trick: a blind taste test is a one-night stand; the real product is the wedding ring you wear for 50 years.", "Protest groups form, comedians roast the cans, the Astrodome boos the ads — and the protest leader fails his own blind taste test.", "After 77 days, Classic returns. Sales instantly surge to twice Pepsi's rate; by year-end Coke owns the market again.", "The flop wasn't a bug — it was the feature. They killed the world's most loved product on purpose"], "ends_with": "The disaster wasn't a mistake — it was the most expensive loyalty campaign in history."}]}
+
+cast: male glasses short suit=#c41e3a | rival: male none short mustache suit=#6b4a2b
+
+== The 77-Day Suicide Mission
+@ coca-cola boardroom with a large screen; smug; joke
+Roberto Goizueta killed the most loved product on purpose. New Coke arrived in 1985. {chart_up}Tests proved people preferred the new taste.
+@ coca-cola boardroom with a large screen; thinking; mood=cold
+Pepsi was winning blind taste tests across America. Goizueta watched the numbers fall. {lightbulb}He decided the flavor had to change.
+@ statue of liberty construction site with workers; excited; extras=3
+New Coke launched at the Statue of Liberty. Workers fixing the landmark got free {can}cans. Early sales matched predictions perfectly.
+@ coca-cola headquarters phone room with ringing lines; shocked; mood=crisis; extras=2
+Then the phones exploded. Fifteen hundred {phone}calls arrived daily. Before it was four hundred. A psychiatrist said they sounded like they were grieving a relative.
+@ a seattle living room with old cola posters; smug; gag=shiver; rival; joke
+Gay Mullins started Old Cola Drinkers. He borrowed money to fight. In a blind test he failed to tell apart. {stamp_no}He preferred New Coke.
+@ a seattle living room with old cola posters; thinking
+Here is the trick. A blind test is one sip. The real product is a wedding {ring}ring worn for decades. You keep the old ring.
+@ a 1985 supermarket aisle with classic red cans; amazed; fx=money_rain; mood=gold
+After seventy seven days Classic returned. Sales surged to twice Pepsi's rate. By December Coke outsold rival. The {ring}ring stayed. The flop built the lead.
+@ coca-cola boardroom with a large screen; happy
+The disaster was not a mistake. It was most expensive loyalty campaign in history. {crown}So they killed the most loved product on purpose
