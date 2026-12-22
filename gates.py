@@ -113,6 +113,9 @@ def _rewrite(ask, rule, bad, context, known=None):
 
 # ---------------------------------------------------------------- the gates
 def gate_facts(ask, scenes, source, context, can_drop=True):
+    copied = re.compile(r"\bBrandt\b|three[- ]legged chair|chair with three legs", re.I)
+    if any(copied.search(str(s.get("narration", ""))) for s in scenes) and not copied.search(source):
+        return False, "the invented example of the writing guide leaked into the script"
     fixed, removed, open_ = agents.audit_numbers(ask, scenes, source, context)
     if open_:  # a second repair round before anything harder
         f2, r2, open_ = agents.audit_numbers(ask, scenes, source, context)
@@ -276,7 +279,7 @@ META = re.compile(r"\b(?:(?:the |our )?(?:next|previous|last|coming|following|fi
                   r"this (?:chapter|section|video)|in (?:this|today['\u2019]s) video|you asked|stay tuned|"
                   r"(?:chart|graph|graphic|counter|table|numbers?) (?:below|above|on (?:the |your )?(?:screen|whiteboard))|"
                   r"on-?screen|as (?:you can see|we (?:saw|will see|mentioned))|keep watching|before we (?:start|begin)|"
-                  r"the (?:chart|graph|counter) (?:shows?|flashes|tells|contrasts))\b", re.I)
+                  r"(?:the|a|this)(?: \w+)? (?:chart|graph|counter) (?:shows?|flashes|tells|contrasts))\b", re.I)
 
 
 def _may_cut(scenes, i, sent, floor):

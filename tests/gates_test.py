@@ -209,6 +209,9 @@ check("the Netflix '$40 late fee' legend is not told as fact, but may be told as
       gates.myth_problems([{"narration": "Netflix began after Reed Hastings paid a $40 late fee for Apollo 13."}])
       and not gates.myth_problems([{"narration": "Hastings likes to tell the story of a $40 late fee."}]))
 
+ok, note = gates.gate_facts(None, [{"narration": "Aldo Brandt built a chair."}], "facts", "t")
+check("the invented example story can never be told as fact", not ok and "leaked" in note)
+
 # 9 FILLER, 10 WORN, 11 WORDS (from the real Furby script of 21 Dec 2026)
 f = [{"narration": "You asked how Furby first appeared, so here's the answer: the little owl came to New York in 1998. "
                    "The chart below shows the price. Buyers loved it."},

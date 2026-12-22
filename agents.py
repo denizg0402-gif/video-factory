@@ -49,6 +49,22 @@ TITLE_FRAMES = (
     "sound impossible, but the video must prove every word of it.\n"
 )
 
+# An invented story, only to show the rhythm: one object, one want, one obstacle, dry jokes that come out of the
+# events, a question, the everyday explanation, an ending that closes the circle. (Rehearsals of 22 Dec 2026: with
+# rules alone the writer produced lists of facts.)
+RHYTHM = (
+    "THIS IS THE RHYTHM (an INVENTED story - copy its flow, never its facts or phrases):\n"
+    "\"Nobody wanted the chair. Not the shops, not the critics, not even the man who paid for it. In 1968 a small "
+    "furniture maker named Aldo Brandt built a chair with three legs, because the fourth one cost too much. Eleven "
+    "shops sent it back. One of them added a drawing of a fourth leg. So Brandt did the only thing he could still "
+    "afford: he gave the chairs to a school, for free. That should have been the end. But a chair with three legs "
+    "does something a normal chair cannot. It never wobbles. The teachers noticed. Then a hospital asked for two "
+    "hundred. So why did every shop miss it? You see, they had judged the chair in a quiet showroom, on a perfectly "
+    "flat floor. The school had a real floor. By 1975 one school in four sat on a Brandt chair. The shops called "
+    "again. This time, Brandt sent them the drawing.\"\n"
+    "Notice: every sentence makes you want the next one, people do things, no sentence is a summary, no big words "
+    "('phenomenon', 'iconic', 'frenzy', 'status symbol').\n")
+
 PACKAGER_RULES = (
     "You are the PACKAGING EXPERT of 'Boardroom Tales' (YouTube titles and thumbnails). Based on the FINAL "
     "script below, write what makes people click, honestly (the video must deliver it):\n"
@@ -804,6 +820,10 @@ def famous_name(pick, brand=""):
     import trends
     brand = " ".join(str(brand or (pick or {}).get("brand") or "").split())
     known = {str(b).lower() for b in trends.BRANDS.values()}
+    said = str((pick or {}).get("topic") or "").lower().replace("\u2019", "'")
+    title = " ".join(_LEGAL.sub("", str((pick or {}).get("wiki") or "")).split())
+    if brand and title and said and brand.lower().split()[0] not in said and title.lower() in said:
+        return title  # 'Why Black Friday Is Called Black Friday' is not a story about Walmart
     if brand and (brand.lower() in known or rig.brand_colors(brand)):
         return brand
     wiki = " ".join(_LEGAL.sub("", str((pick or {}).get("wiki") or "")).split())

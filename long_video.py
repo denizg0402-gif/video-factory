@@ -161,6 +161,10 @@ def chapter_prompt(o, i, titles):
     if prev_q:
         pos += (f"\nThe narrator just asked: \"{prev_q}\". Answer it within the first two scenes by simply telling "
                 "what happened - never by saying 'you asked' or 'the previous chapter'.")
+    later = [f"{c.get('title', '')}: {'; '.join(map(str, c.get('key_points', [])[:2]))}" for c in o["chapters"][i + 1:]]
+    if later:
+        pos += ("\nSAVE FOR LATER CHAPTERS (do not tell, name or summarise any of this now): "
+                + " | ".join(later)[:1500])
     told = o.get("_told") or []
     if told:
         pos += ("\nALREADY TOLD (the viewer has heard this; do not tell it again, not even in other words; an old "
@@ -178,7 +182,8 @@ def chapter_prompt(o, i, titles):
         "invent weather, dialogue, quotes, feelings of real people or specific moments that are not documented; "
         "describe places only in general terms (an office, a factory). Avoid filler and clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
-        "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then. When a chapter has doubters (critics, investors, the press, rivals) let them doubt or laugh in what they REALLY said or did - the payoff lands harder. When you explain a business mechanism, start with 'You see,' or 'Here's the trick:' and compare it with something everyday the viewer knows (a lemonade stand, a gym membership, a restaurant menu).\n"
+        "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then. When the FACT SHEET has doubters (critics, investors, the press, rivals) let them doubt or laugh in what they REALLY said or did; when it has none, leave them out. When you explain a business mechanism, start with 'You see,' or 'Here's the trick:' and compare it with something everyday the viewer knows (a lemonade stand, a gym membership, a restaurant menu).\n"
+        + agents.RHYTHM +
         "Tell what happened in the simple past tense. Introduce every person with full name and role the first time. "
         "Each sentence follows from the one before ('but', 'so', 'then'): somebody wants something, something gets in "
         "the way, and it gets worse or better - never a list of figures.\n"

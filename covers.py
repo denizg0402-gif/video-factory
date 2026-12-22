@@ -69,8 +69,9 @@ def appeal(l1, l2):
     return (2.5 if odd else 0) - (3.0 if plain and not odd and not re.search(r"\$.*\$", text) else 0)
 
 
-def write(ask, name, title, script, sheet=""):
-    prompt = (WRITE + f"\nTHE STORY IS ABOUT: {name}\nTITLE OF THE VIDEO: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:5500]}\n"
+def write(ask, name, title, script, sheet="", refused=()):
+    prompt = (WRITE + (("\nTHESE WERE REFUSED AS UNTRUE OR WEAK, write clearly different and strictly literal ones: "
+                        + "; ".join(refused)[:500] + "\n") if refused else "") +f"\nTHE STORY IS ABOUT: {name}\nTITLE OF THE VIDEO: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:5500]}\n"
               'Write 8 different covers. Return ONLY JSON: {"covers": [{"line1": "...", "line2": "...", '
               '"proof": "the sentence in the script or fact sheet that proves it"}]}')
     data = ask(prompt, lambda d: isinstance(d.get("covers"), list) and len(d["covers"]) >= 3)
@@ -98,21 +99,24 @@ def judge(ask, covers, name, title, script, sheet=""):
     return out
 
 
-def pick(ask, name, title, script, sheet="", judge_ask=None):
+def pick(ask, name, title, script, sheet="", judge_ask=None, refused=()):
     """The best cover lines [(line1, line2), ...] (best first, at most 3), or []."""
     import agents
     known = agents._numbers(script + " " + sheet)
     try:
-        raw = [(clean(c.get("line1")), clean(c.get("line2"))) for c in write(ask, name, title, script, sheet)]
+        raw = [(clean(c.get("line1")), clean(c.get("line2"))) for c in write(ask, name, title, script, sheet, refused)]
         good = [c for c in dict.fromkeys(raw) if usable(*c, title, known)]
         if not good:
-            print("Cover room: no usable cover words")
-            return []
+            print("Cover room: no usable cover words", raw[:4])
+            return [] if refused else pick(ask, name, title, script, sheet, judge_ask, [" / ".join(c) for c in raw[:8]])
         scores = {i: v + appeal(*good[i]) for i, v in judge(judge_ask or ask, good, name, title, script, sheet).items()}
         order = sorted(scores, key=lambda i: -scores[i])
         print("Cover room:", "; ".join(f"{good[i][0]} / {good[i][1]} ({scores[i]:.0f})" for i in order[:4]) or
               "every cover was judged untrue")
-        return [good[i] for i in order[:3] if scores[i] >= 5]
+        best = [good[i] for i in order[:3] if scores[i] >= 5]
+        if not best and not refused:  # one more round, now knowing what did not work
+            return pick(ask, name, title, script, sheet, judge_ask, [" / ".join(c) for c in good])
+        return best
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Cover room skipped:", str(e)[:120])
         return []
