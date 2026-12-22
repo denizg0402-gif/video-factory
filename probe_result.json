@@ -1,476 +1,339 @@
 {
- "time": "2026-12-22 17:41:20",
- "short": {
-  "title": "Google Deleted Billions of Records, Skipped $5 Billion",
-  "alt_titles": [
-   "Google Settled for Delete, Not $5 Billion in Cash",
-   "How Google Erased Billions, Ignored $5 Billion Demand",
-   "Google Deleted Billions, Yet $5 Billion Claim Still Lives",
-   "Google's $5 Billion Incognito Lawsuit"
-  ],
-  "name": "Google",
-  "brand": "Google",
-  "topic": "Google's $5 Billion Incognito Lawsuit",
-  "covers": [
-   [
-    "BILLIONS DELETED",
-    "FOR $0"
-   ],
-   [
-    "$5 BILLION CLAIM",
-    "LEFT UNPAID"
-   ],
-   [
-    "INCOGNITO?",
-    "NOT PRIVATE"
-   ]
-  ],
-  "hook_text": "THE $5 BILLION MISTAKE",
-  "description": "Would you still use Incognito after hearing this? 👇\n\nGoogle said Incognito kept you hidden, but a class-action sued for $5 billion. The settlement erased data, not the bill.",
-  "tags": [
-   "Google",
-   "Google history",
-   "Google story",
-   "Google documentary",
-   "Google's Billion Incognito Lawsuit",
-   "Incognito",
-   "Lawsuit",
-   "Privacy",
-   "Business Mistake",
-   "business mistakes",
-   "worst business decisions",
-   "business stories",
-   "animated business story",
-   "Boardroom Tales"
-  ],
-  "localizations": {
-   "es": {
-    "title": "Google borró miles de millones de registros y perdió 5 mil millones",
-    "description": "¿Seguirías usando Incógnito después de esto? 👇\nGoogle afirmó que Incógnito te ocultaba, pero una demanda colectiva exigió 5 mil millones. El acuerdo borró datos, no la factura."
+ "time": "2026-12-22 21:46:31",
+ "groq": {
+  "qwen/qwen3.8-27b": {
+   "status": 200,
+   "sec": 0.2,
+   "limits": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "99",
+    "x-ratelimit-remaining-tokens": "7833",
+    "x-ratelimit-reset-requests": "14m24s",
+    "x-ratelimit-reset-tokens": "1.252s"
    },
-   "pt": {
-    "title": "Google apagou bilhões de registros e perdeu 5 bilhões",
-    "description": "Você ainda usaria o Incógnito depois de saber isso? 👇\nGoogle disse que o Incógnito te escondia, mas uma ação coletiva exigiu 5 bilhões. O acordo apagou dados, não a conta."
-   },
-   "fr": {
-    "title": "Google a effacé des milliards de données et perdu 5 milliards",
-    "description": "Vous continueriez à utiliser le mode Incognito après avoir entendu ça ? 👇\nGoogle a déclaré que le mode Incognito vous cachait, mais une action collective a demandé 5 milliards. Le règlement a effacé les données, pas la facture."
-   },
-   "de": {
-    "title": "Google hat Milliarden von Datensätzen gelöscht und 5 Milliarden verloren",
-    "description": "Würdest du Incognito noch benutzen, nachdem du das gehört hast? 👇\nGoogle behauptete, Incognito verstecke dich, aber eine Sammelklage forderte 5 Milliarden. Die Einigung löschte Daten, nicht die Rechnung."
-   }
+   "text": "{\"line\": \"Their desert umbrella startup failed because people just bought sunglasses instead.\"}",
+   "context": 131072
   },
-  "sources": [
-   "Wikipedia: Google Chrome",
-   "Wikipedia: Privacy concerns with Google",
-   "Wikipedia: Google",
-   "Wikipedia: Google Search"
-  ],
-  "scenes": [
-   {
-    "narration": "$5 billion damages were demanded from Google for secretly tracking incognito users.",
-    "emotion": "shocked",
-    "background": "a sleek Google office lobby with glowing logos",
-    "chart": null,
-    "prop": "none",
-    "extras": 2
+  "openai/gpt-oss-20b": {
+   "status": 200,
+   "sec": 0.5,
+   "limits": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "62",
+    "x-ratelimit-remaining-tokens": "7781",
+    "x-ratelimit-reset-requests": "9h7m12s",
+    "x-ratelimit-reset-tokens": "1.642s"
    },
-   {
-    "narration": "In early June 2020 a consumer class-action claimed Google Chrome still logged history even in Incognito, contradicting Google’s privacy promise and sparking legal backlash.",
-    "emotion": "neutral",
-    "background": "a conference room with a whiteboard full of scribbles",
-    "chart": null,
-    "prop": "contract",
-    "extras": 1
+   "text": "{\"line",
+   "context": 131072
+  },
+  "openai/gpt-oss-120b": {
+   "status": 200,
+   "sec": 0.7,
+   "limits": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "44",
+    "x-ratelimit-remaining-tokens": "7684",
+    "x-ratelimit-reset-requests": "13h26m24s",
+    "x-ratelimit-reset-tokens": "2.37s"
    },
-   {
-    "narration": "A judge rejected Google’s motion to dismiss in March 2021, forcing the case to stay alive.",
-    "emotion": "worried",
-    "background": "a federal courtroom with wooden benches",
-    "chart": null,
-    "prop": "none",
-    "extras": 3
-   },
-   {
-    "narration": "Incognito blocks local history, yet the internet still knows you. It’s like a library that never logs who borrows the books.",
-    "emotion": "amazed",
-    "background": "a stylized internet map with glowing data lines",
-    "chart": null,
-    "prop": "laptop",
-    "extras": 0
-   },
-   {
-    "narration": "December 2023 brought a reported settlement; on April 1, 2024 Google filed to erase billions of records as part of the agreed resolution.",
-    "emotion": "neutral",
-    "background": "a filing office with stacks of papers",
-    "chart": null,
-    "prop": "paper",
-    "extras": 1
-   },
-   {
-    "narration": "They erased billions of records, but the $5 billion claim was not settled for money—only a clean delete.",
-    "emotion": "smug",
-    "background": "a server room with blinking lights",
-    "chart": {
-     "type": "counter",
-     "title": "Damages Sought",
-     "prefix": "$",
-     "suffix": "B",
-     "source": "",
-     "points": [
-      [
-       "Sought",
-       5.0
-      ]
-     ]
-    },
-    "prop": "none",
-    "extras": 0
-   },
-   {
-    "narration": "Google promised privacy, but users still worried about data usage in Incognito, even though the browser didn’t store local history.",
-    "emotion": "thinking",
-    "background": "a coffee shop with a barista serving a tiny cup",
-    "chart": null,
-    "prop": "coffee",
-    "extras": 2
-   },
-   {
-    "narration": "Result? The browser empire survived, billions of rows disappeared, and not a single dollar of the demand was paid.",
-    "emotion": "shocked",
-    "background": "a panoramic view of a city skyline at night, Chrome logo glowing on a billboard",
-    "chart": null,
-    "prop": "none",
-    "extras": 3
-   },
-   {
-    "narration": "Google promised privacy, then got sued for a massive amount.",
-    "emotion": "neutral",
-    "background": "the same sleek Google office lobby, now empty",
-    "chart": null,
-    "prop": "none",
-    "extras": 0
-   }
-  ],
-  "words": 163
+   "text": "",
+   "context": 131072
+  }
  },
- "short_studio": [
-  "Hikaye avcısı + araştırmacı: ok - Google's $5 Billion Incognito Lawsuit",
-  "Senarist: ok - 9 scenes, 166 words",
-  "Doğruluk kontrolü: ok - 0 fixes, 1 unconfirmed",
-  "Kaynak + web kontrolü: fixed - 1 fixes, 0 sources",
-  "Grafik denetçisi: ok - 0 charts removed",
-  "Hikaye editörü: ok - 0 scenes rewritten as a story",
-  "Komedi yazarı: fixed - 2 jokes added",
-  "Yapımcı: ok - {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}",
-  "Kanca doktoru: fixed - $5 billion damages were demanded from Google for secretly tracking incognito users.",
-  "Son doğruluk kontrolü: fixed - 6 rewritten scenes checked again, 1 fixes",
-  "Kapı 1 · Doğruluk: ok - 0 fixed, 0 removed, 0 unverified",
-  "Kapı 2 · Temiz dil: ok - clean",
-  "Kapı 3 · Dil bilgisi: ok - 0 fixes",
-  "Kapı 4 · Doğal İngilizce: ok - 1 sentences made natural, 1 people introduced by full name",
-  "Kapı 5 · Sade anlatım: ok - plain",
-  "Kapı 6 · Açılış vaadi: ok - brand in the opening",
-  "Kapı 7 · Efsane avcısı: ok - no known myths",
-  "Kapı 8 · Tekrar yok: ok - nothing said twice",
-  "Kapı 9 · Boş laf yok: ok - only story, no scaffolding",
-  "Kapı 10 · Bıktıran tekrar: ok - 1 worn-out repeats found, 1 repaired, 0 left",
-  "Kapı 11 · Kelime masası: ok - every word is safe and simple",
-  "Kapı 12 · Kaynak masası: ok - 11 sentences held against the research: 1 corrected, 0 removed, 0 left",
-  "Kapı 13 · Süre: ok - 163 words (minimum 120)",
-  "Kapı 14 · Oyunculuk: ok - 0 faces fixed",
-  "Manşet yazarı: ok - 0 newspaper front pages",
-  "Standartlar editörü: fixed - 1 misleading titles removed",
-  "Paketleyici: ok - 5 titles",
-  "Toplantı odası: ok - toplantı eksik (0/8 oy) - önceki seçim kaldı",
-  "Kapak odası: ok - BILLIONS DELETED / FOR $0 | $5 BILLION CLAIM / LEFT UNPAID",
-  "Çevirmen: ok - 4 languages"
+ "gemini": {
+  "gemma-4-26b-a4b-it": {
+   "status": 503,
+   "sec": 0.3,
+   "text": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  "gemma-4-31b-it": {
+   "status": 503,
+   "sec": 0.3,
+   "text": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  "gemini-flash-latest": {
+   "status": 0,
+   "sec": 60.1,
+   "text": "HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)"
+  },
+  "gemini-flash-lite-latest": {
+   "status": 200,
+   "sec": 1.0,
+   "text": "{\"line\": \"Business boomed until customers realized the local forecast lacked ambition.\"}"
+  },
+  "gemini-pro-latest": {
+   "status": 429,
+   "sec": 0.1,
+   "text": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http"
+  },
+  "gemini-2.5-pro": {
+   "status": 404,
+   "sec": 0.1,
+   "text": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API "
+  },
+  "gemini-2.5-flash": {
+   "status": 200,
+   "sec": 2.3,
+   "text": "{\"line\": \"Business boomed until customers realized shade was cheaper than canvas.\"}"
+  },
+  "gemini-2.5-flash-lite": {
+   "status": 404,
+   "sec": 0.1,
+   "text": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Inter"
+  },
+  "gemini-3-flash-preview": {
+   "status": 200,
+   "sec": 7.6,
+   "text": "{\"line\": \"Their inventory stayed perfectly dry, much like the company's final liquidation auction.\"}"
+  },
+  "gemini-3.1-pro-preview": {
+   "status": 429,
+   "sec": 0.1,
+   "text": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http"
+  },
+  "gemini-3.1-pro-preview-customtools": {
+   "status": 429,
+   "sec": 0.1,
+   "text": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "status": 200,
+   "sec": 0.7,
+   "text": "{\"line\": \"They achieved record profits by selling shade to those seeking temporary relief.\"}"
+  },
+  "gemini-3.1-flash-lite": {
+   "status": 200,
+   "sec": 0.9,
+   "text": "{\"line\": \"Business flourished once they rebranded the umbrellas as portable, collapsible shade structures.\"}"
+  },
+  "gemini-3.5-flash": {
+   "status": 200,
+   "sec": 9.9,
+   "text": "{\"line\": \"Investors folded early, much faster than any of their pristine desert umbrellas.\"}"
+  },
+  "gemini-3.5-flash-lite": {
+   "status": 200,
+   "sec": 1.0,
+   "text": "{\"line\": \"They achieved record profits, provided nobody checked the local weather forecast.\"}"
+  },
+  "gemini-omni-flash-preview": {
+   "status": 429,
+   "sec": 0.1,
+   "text": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http"
+  }
+ },
+ "openrouter": {
+  "prime-intellect/intellect-4:free": {
+   "status": 429,
+   "sec": 0.1,
+   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to"
+  },
+  "~recursive/flint-latest:free": {
+   "status": 200,
+   "sec": 8.1,
+   "text": "{\"line\":\"Desert umbrella company learned rain is optional, so they sold shade instead.\"}"
+  },
+  "recursive/flint-v1.1:free": {
+   "status": 200,
+   "sec": 10.9,
+   "text": "None"
+  },
+  "scaledown/toolcall:free": {
+   "status": 400,
+   "sec": 0.1,
+   "text": "{\"error\":{\"message\":\"The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice\",\"code\":400,\"metadata\":{\"provider_name\":\"ScaleDown\"}},\"user_id\":\"user_3N6QqQrujwruLqU"
+  },
+  "liquid/lfm-3-1.7b:free": {
+   "status": 200,
+   "sec": 1.6,
+   "text": "None"
+  },
+  "particle-ai/particle-1:free": {
+   "status": 429,
+   "sec": 0.1,
+   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use "
+  },
+  "nvidia/nemotron-3.5-super-vl:free": {
+   "status": 200,
+   "sec": 10.8,
+   "text": "None"
+  },
+  "~z-ai/glm-latest:free": {
+   "status": 429,
+   "sec": 0.7,
+   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own l"
+  },
+  "z-ai/glm-5.3:free": {
+   "status": 429,
+   "sec": 0.4,
+   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own l"
+  },
+  "nvidia/nemotron-3.5-lightning:free": {
+   "status": 200,
+   "sec": 4.7,
+   "text": "None"
+  },
+  "nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "status": 200,
+   "sec": 7.0,
+   "text": "None"
+  },
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+   "status": 200,
+   "sec": 4.0,
+   "text": "None"
+  },
+  "google/gemma-4-26b-a4b-it:free": {
+   "status": 429,
+   "sec": 0.1,
+   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to u"
+  },
+  "google/gemma-4-31b-it:free": {
+   "status": 429,
+   "sec": 0.1,
+   "text": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y"
+  }
+ },
+ "groq_all": [
+  "qwen/qwen3.8-27b",
+  "meta-llama/llama-prompt-guard-2-22m",
+  "openai/gpt-oss-safeguard-20b",
+  "canopylabs/orpheus-arabic-saudi",
+  "whisper-large-v3-turbo",
+  "openai/gpt-oss-20b",
+  "meta-llama/llama-prompt-guard-2-86m",
+  "openai/gpt-oss-120b",
+  "canopylabs/orpheus-v1-english",
+  "allam-2-7b",
+  "whisper-large-v3"
  ],
- "short_run_ok": true,
- "short_run_seconds": 307.5,
- "short_run_log": [
-  "Story angle: THE BIG MISTAKE: a famous business blunder and what it cost | niche: business",
-  "Gemini: Google Search grounding is not available on this key - the Wikipedia checks stay",
-  "Groq model: openai/gpt-oss-120b",
-  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why Black Friday Is Called Black Friday (0 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
-  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Blockbuster's Late-Fee Money Machine and the No-More-Late-Fees Backfire (0 facts from Wikipedia: Blockbuster (retailer), Wikipedia: Blockbuster (retailer), Wikipedia: Blockbuster, Wikipedia: Last Blockbuster)",
-  "Agent 'story scout': Google - The $5 Million Typo: How a Misspelled ‘Google’ Became a Billion-Dollar Brand (40); Boeing - The $1 Billion Gaffe: Boeing’s 737 Max Software Glitch (37); PepsiCo - The $100 Million Mistake: How New Coke Tanked Pepsi’s Market Share (37); Uber - The $250 Million Error: Uber’s ‘God View’ Scandal (36)",
-  "  rate limited, waiting 13s",
-  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $5 Million Typo: How a Misspelled ‘Google’ Became a Billion-Dollar Brand (0 facts from Wikipedia: Google, Wikipedia: Google Search, Wikipedia: Google Chrome, Wikipedia: Google Maps)",
-  "  rate limited, waiting 13s",
-  "  rate limited, waiting 7s",
-  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $1 Billion Gaffe: Boeing’s 737 Max Software Glitch (0 facts from Wikipedia: Boeing 737 MAX, Wikipedia: Boeing 737, Wikipedia: Boeing, Wikipedia: Boeing 747)",
-  "  rate limited, waiting 13s",
-  "  rate limited, waiting 2s",
-  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $100 Million Mistake: How New Coke Tanked Pepsi’s Market Share (0 facts from Wikipedia: PepsiCo, Wikipedia: Pepsi, Wikipedia: Crystal Pepsi, Wikipedia: Leonard v. Pepsico, Inc.)",
-  "  rate limited, waiting 15s",
-  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $250 Million Error: Uber’s ‘God View’ Scandal (0 facts from Wikipedia: Uber, Wikipedia: Über, Wikipedia: Uber Eats)",
-  "  rate limited, waiting 22s",
-  "Agent 'researcher' (Wikipedia): SUPPORTED - Google's $5 Billion Incognito Lawsuit (10 facts from Wikipedia: Google Chrome, Wikipedia: Privacy concerns with Google, Wikipedia: Google, Wikipedia: Google Search)",
-  "  rate limited, waiting 27s",
-  "Script by call_groq: Why Google's Incognito Cost $5 Billion",
-  "The name viewers know: Google",
-  "  rate limited, waiting 17s",
-  "Agent 'retention editor': improved 7 of 9 scenes",
-  "  rate limited, waiting 7s",
-  "  rate limited, waiting 4s",
-  "  Groq openai/gpt-oss-120b hit its limit, trying the next Groq model",
-  "Groq model: openai/gpt-oss-20b",
-  "Agent 'fact checker': corrected 0 scenes",
-  "Agent 'source checker': corrected 1 scenes against the research text",
-  "Agent 'web fact checker' unavailable: ['gemini-3.8-flash: Google Search grounding refused (free key) - skipped this run']",
-  "Agent 'comedy writer': added jokes to 2 scenes",
-  "Agent 'producer': 1 rewrites ignored (too long/short or unchanged)",
-  "Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: humor",
-  "Agent 'length editor': 148 -> 166 words",
-  "  rate limited, waiting 10s",
-  "  rate limited, waiting 12s",
-  "Agent 'hook doctor': new opening (6 -> 8): $5 billion damages were demanded from Google for secretly tracking incognito users.",
-  "  rate limited, waiting 4s",
-  "Agent 'fact checker': corrected 1 scenes",
-  "Agent 'numbers desk': every number in the narration is in the research",
-  "Gate 1 FACTS: PASS - 0 fixed, 0 removed, 0 unverified",
-  "Gate 2 CLEAN: PASS - clean",
-  "Agent 'copy desk': the English is clean (2 notes, none needed a fix)",
-  "Gate 3 GRAMMAR: PASS - 0 fixes",
-  "Introduced: Google Chrome",
-  "  rate limited, waiting 6s",
-  "Gate NATIVE: 'December 2023 brought a reported settlement, on April 1 2024' -> 'December 2023 brought a reported settlement; on April 1, 202'",
-  "Gate 4 NATIVE: PASS - 1 sentences made natural, 1 people introduced by full name",
-  "Gate 5 PLAIN: PASS - plain",
-  "Gate 6 OPENING: PASS - brand in the opening",
-  "Gate 7 MYTHS: PASS - no known myths",
-  "Gate 8 REPEAT: PASS - nothing said twice",
-  "Gate 9 FILLER: PASS - only story, no scaffolding",
-  "  rate limited, waiting 2s",
-  "Gate 10 WORN: PASS - 1 worn-out repeats found, 1 repaired, 0 left",
-  "Gate 11 WORDS: PASS - every word is safe and simple",
-  "  rate limited, waiting 25s",
-  "Gate SOURCE: 'They erased billions of records, but the $5 billion claim vanished lik' (The sentence claims the $5 billion claim vanished, but the research states the s) -> 'They erased billions of records, but the $5 billion claim was not sett'",
-  "Gate 12 SOURCE: PASS - 11 sentences held against the research: 1 corrected, 0 removed, 0 left",
-  "Gate 13 LENGTH: PASS - 163 words (minimum 120)",
-  "Acting director: every face fits its scene",
-  "Gate 14 ACTING: PASS - 0 faces fixed",
-  "  rate limited, waiting 4s",
-  "Agent 'headline writer': 0 newspaper front pages (rejected: [\"3: 'GOOGLE SETTLES INCognito Lawsuit, DESTRO' not offered\"])",
-  "  rate limited, waiting 12s",
-  "Agent 'packager': new titles and thumbnail text",
-  "  rate limited, waiting 12s",
-  "  rate limited, waiting 6s",
-  "Agent 'standards editor': 1 misleading titles removed, screen texts flagged [] | Title 2 incorrectly states the number of records deleted as 3.62 billion, which is not supported by the fact sheet. All other titles accurately reflec",
-  "  rate limited, waiting 4s",
-  "  rate limited, waiting 15s",
-  "  rate limited, waiting 3s",
-  "  rate limited, waiting 2s",
-  "Cover room: BILLIONS DELETED / FOR $0 (8); $5 BILLION CLAIM / LEFT UNPAID (8); INCOGNITO? / NOT PRIVATE (8); DELETED RECORDS / SILENTLY (8)",
-  "  rate limited, waiting 5s",
-  "  rate limited, waiting 4s",
-  "  rate limited, waiting 2s",
-  "Agent 'translation proofreader': 4 languages confirmed, 1 corrected",
-  "Agent 'translator': titles in 4 languages (es, pt, fr, de)"
+ "gemini_all": [
+  "gemini-2.5-flash-preview-tts",
+  "gemini-2.5-pro-preview-tts",
+  "gemma-4-26b-a4b-it",
+  "gemma-4-31b-it",
+  "gemini-flash-latest",
+  "gemini-flash-lite-latest",
+  "gemini-pro-latest",
+  "gemini-2.5-pro",
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-2.5-flash-image",
+  "gemini-3-flash-preview",
+  "gemini-3.1-pro-preview",
+  "gemini-3.1-pro-preview-customtools",
+  "gemini-3.1-flash-lite-preview",
+  "gemini-3.1-flash-lite",
+  "gemini-3-pro-image-preview",
+  "gemini-3-pro-image",
+  "nano-banana-pro-preview",
+  "gemini-3.1-flash-image-preview",
+  "gemini-3.1-flash-image",
+  "gemini-3.1-flash-lite-image",
+  "gemini-nano-banana-2.1",
+  "gemini-nano-banana-3",
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-omni-flash-preview",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash",
+  "gemini-3.5-transcribe",
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-helium",
+  "gemini-4-helium",
+  "lyria-3-clip-preview",
+  "lyria-3-pro-preview",
+  "lyria-3.5",
+  "lyria-4",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-robotics-er-2-preview",
+  "gemini-2.5-computer-use-preview-10-2025",
+  "gemini-transcribe-1",
+  "antigravity-preview-05-2026",
+  "antigravity-preview-09-2026",
+  "antigravity-preview-latest",
+  "deep-research-max-preview-04-2026",
+  "deep-research-preview-04-2026"
  ],
- "long": {
-  "name": "Black Friday",
-  "titles": [
-   "How Walmart Turned a 1869 Crisis Into the Biggest Shopping Day",
-   "Inside Walmart’s 2025 $462B Revenue and the Rise of Black Friday",
-   "The 1869 Black Friday That Made Walmart a Household Name",
-   "Why Walmart’s 2025 Store Count Made Black Friday a Global Phenomenon",
-   "How Walmart’s 2025 $462B Revenue Made Black Friday the Busiest Day"
+ "openrouter_key": {
+  "limit": 100,
+  "limit_remaining": 100,
+  "usage_daily": 0,
+  "is_free_tier": true,
+  "rate_limit": {
+   "requests": -1,
+   "interval": "10s",
+   "note": "This field is deprecated and safe to ignore."
+  }
+ },
+ "openrouter_all": [
+  [
+   "prime-intellect/intellect-4:free",
+   1048576
   ],
-  "facts": [
-   "The Black Friday of 1869 in the United States was a financial crisis that saw a dramatic plunge in gold prices, affecting investors.",
-   "Attempts to rebrand the day to \"Big Friday\" failed, and the term \"Black Friday\" solidified by the 1980s, referring to the pivotal point where retailers purportedly shifted from loss (\"in the red\") to profit (\"in the black\").",
-   "In 2014 the \"Black Thursday\" sales were generally a failure, as overall sales for the holiday week-end fell 11% compared to the previous year despite heavy traffic at the stores on Thanksgiving night.",
-   "In 2025 shoppers began boycotting three major retailers, Target, Amazon and Home Depot, in what was known as the \"We Ain't Buying It\" campaign.",
-   "Kmart opened its stores on Thanksgiving as early as 1991, and was open on Thanksgiving Day for many years.",
-   "In 2009 Kmart opened at 7 p.m. on Thanksgiving in order to allow shoppers to avoid Black Friday traffic and return home in time for dinner with their families.",
-   "Two years later, a number of retailers began opening at 8 p.m. or 9 p.m., on what became derisively known as \"Black Thursday\".",
-   "In 2020 online shopping set a record on Thanksgiving with $5.1 billion in total spending, 21.5% higher than in 2019.",
-   "In 2021 most major retailers again closed on Thanksgiving, with Target stating that its decision would be permanent; the small minority of retail chains remaining open on the holiday that year were limited mainly to pharmacies, dollar stores and grocery stores.",
-   "In 2022 online sales reached $9 billion in 2020, 22% more than the previous year, according to Adobe Analytics.",
-   "Foot traffic to stores fell 48% in 2020 from last year, according to RetailNext, while Sensormatic Solutions reported a 52% decrease.",
-   "In 2019 Adobe shopping data showed that around 39% of the shopping was done through smartphones; in 2022 48% of online sales are made through smartphones, up from 44% in 2021.",
-   "Meanwhile, consumers spent a record $9.12 billion shopping online during Black Friday in 2022.",
-   "Americans spent a record $13.1 billion shopping online on Black Friday 2026, an 11.1% increase from the previous year.",
-   "Walmart U.S. is the company's largest division, reaching $462 billion in revenue for fiscal year 2025.",
-   "As of January 2025, there are a total of 4,605 Walmart U.S. stores.",
-   "In the United States, 90% of the population resides within 10 miles of a Walmart store.",
-   "The president and CEO of Walmart U.S. is David Guggina.",
-   "The term \"Black Friday\" has evolved in meaning and impact over the years, initially referring to calamitous days, with a notable early instance being the Black Friday of 1869 in the United States.",
-   "Black Friday is the busiest shopping day of the year in the United States and retailers prioritize it and Cyber Monday as highly profitable holiday shopping days."
+  [
+   "~recursive/flint-latest:free",
+   262144
   ],
-  "chapters": [
-   {
-    "title": "The 1869 Crash That Started It All",
-    "key_points": [
-     "The Black Friday of 1869 was a financial crisis that saw a dramatic plunge in gold prices, affecting investors."
-    ]
-   },
-   {
-    "title": "Police Chaos on Thanksgiving Night",
-    "key_points": [
-     "Philadelphia police described the shopping-induced congestion on the day after Thanksgiving, coining the term \"Black Friday.\""
-    ]
-   },
-   {
-    "title": "Retailers Claim a Profit Shift",
-    "key_points": [
-     "By the 1980s, retailers claimed that Black Friday marked the point where they moved from losses to profits."
-    ]
-   },
-   {
-    "title": "Walmart’s 2025 Revenue Milestone",
-    "key_points": [
-     "Walmart U.S. reached $462 billion in revenue for fiscal year 2025."
-    ]
-   },
-   {
-    "title": "The 2025 Store Count Advantage",
-    "key_points": [
-     "As of January 2025, there are 4,605 Walmart U.S. stores."
-    ]
-   },
-   {
-    "title": "Geographic Dominance in 2025",
-    "key_points": [
-     "In the United States, 90% of the population resides within 10 miles of a Walmart store."
-    ]
-   },
-   {
-    "title": "Leadership Behind the Giant",
-    "key_points": [
-     "The president and CEO of Walmart U.S. is David Guggina."
-    ]
-   },
-   {
-    "title": "The Future of Black Friday",
-    "key_points": [
-     "Black Friday is the busiest shopping day of the year in the United States and retailers prioritize it and Cyber Monday as highly profitable holiday shopping days."
-    ]
-   }
+  [
+   "recursive/flint-v1.1:free",
+   262144
   ],
-  "text": [
-   [
-    "On a chilly October day in 1869, investors gathered in a dimly lit trading hall. The gold market trembled as prices fell from $20 to under $10 per ounce. Panic spread like a contagion. The traders watched their fortunes evaporate, realizing the crash had just begun. The room was silent except for the clatter of paper, a stark reminder that markets can collapse in a heartbeat.",
-    "The news of the gold plunge traveled faster than a horse carriage. Newspapers printed headlines that read, \"Gold Prices Crash.\" Investors who had been riding the market’s wave now found themselves stranded in a sea of uncertainty. The financial world watched as confidence slipped away, and the term \"Black Friday\" began to whisper through the streets, hinting at a day of darkness in commerce.",
-    "In the weeks that followed, merchants tried to spin a new story. They called the day \"Big Friday\" in an attempt to rebrand the chaos. The name fizzled, and the original term stuck. The phrase grew louder as the economy struggled, turning the day into a symbol of financial ruin. The lesson was clear: branding cannot erase a market collapse.",
-    "Years later, the story of 1869 became a cautionary tale. Retailers would later claim that the day marked a turning point from red to black, from loss to profit. But the original crash was a stark reminder that even a single day can alter the course of finance. The lesson lingered, a quiet warning echoing through boardrooms.",
-    "So what happened to the term \"Black Friday\"? The next chapter will explain how police chaos on Thanksgiving night helped cement it."
-   ],
-   [
-    "On a chilly October day in 1869, investors gathered in a dimly lit trading hall. The gold market trembled as prices fell dramatically. Panic spread among investors. Traders saw their fortunes fall. The room was quiet, with papers rustling.",
-    "The news spread quickly. Newspapers printed headlines about the crash. The term \"Black Friday\" began to circulate.",
-    "Merchants tried to rebrand the day. They called the day \"Big Friday\" in an attempt to rebrand the chaos. The name fizzled, and the original term stuck. The phrase gained attention during the crisis. The lesson was that branding cannot erase a market collapse.",
-    "The story became a cautionary tale. Retailers would later claim that the day marked a turning point from red to black, from loss to profit. The crash showed how one day can change finance. The lesson lingered in boardrooms.",
-    "So what happened to the term \"Black Friday\"? Police chaos on Thanksgiving night helped cement the name."
-   ],
-   [
-    "The night after Thanksgiving, Philadelphia police officers walked the crowded streets. They watched shoppers clog the sidewalks, cars jammed on the highway, and the city breathe a heavy sigh. The chaos was so intense that officers had to pull back, letting the crowd surge forward. The situation felt like a living nightmare, yet the officers kept their calm.",
-    "One officer, Sergeant Thomas, noted how the congestion grew from a few dozen people to a tidal wave of shoppers. He reported that the streets were so packed the police had to stand in line themselves. The scene was so chaotic that it felt like a scene from a movie, but it was all real. The officer’s report made headlines the next day.",
-    "The city’s media picked up the story and the phrase “Black Friday” stuck. It was a name that captured the darkness of the day’s congestion and the financial gloom of 1869. The term spread like wildfire, becoming the label for the next day’s shopping frenzy. The city’s streets had turned into a battlefield of carts and people.",
-    "The police’s description of the chaos was the first spark that ignited the name. Their words painted a picture of a city in a state of emergency, and the term stuck. The next morning, shoppers would line up for deals, unaware of the night’s drama that gave them a name. The story ends here, but the next chapter will reveal how retailers turned that night into profit."
-   ],
-   [
-    "The night after Thanksgiving, Philadelphia police officers walked the crowded streets. They watched shoppers clog the sidewalks and cars jam on the highway. The chaos was intense, and officers had to pull back. The situation felt like a living nightmare, but officers remained calm.",
-    "An officer noted how congestion grew from a few dozen people to a tidal wave of shoppers. He reported that the streets were so packed that the police had to stand in line. The scene was so chaotic that it felt like a movie, but it was real.",
-    "It was a name that captured the darkness of the day’s congestion and the financial gloom of that era.",
-    "The next morning, shoppers would line up for deals, unaware of the night’s drama that gave them a name."
-   ]
+  [
+   "scaledown/toolcall:free",
+   1000000
+  ],
+  [
+   "liquid/lfm-3-1.7b:free",
+   262144
+  ],
+  [
+   "particle-ai/particle-1:free",
+   1048576
+  ],
+  [
+   "nvidia/nemotron-3.5-super-vl:free",
+   1000000
+  ],
+  [
+   "~z-ai/glm-latest:free",
+   1048576
+  ],
+  [
+   "z-ai/glm-5.3:free",
+   1048576
+  ],
+  [
+   "nvidia/nemotron-3.5-lightning:free",
+   1000000
+  ],
+  [
+   "nvidia/nemotron-3-ultra-550b-a55b:free",
+   1000000
+  ],
+  [
+   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   256000
+  ],
+  [
+   "google/gemma-4-26b-a4b-it:free",
+   262144
+  ],
+  [
+   "google/gemma-4-31b-it:free",
+   262144
   ]
- },
- "long_run_ok": true,
- "long_run_seconds": 234.4,
- "long_run_log": [
-  "  rate limited, waiting 21s",
-  "Agent 'researcher' (Wikipedia): SUPPORTED - Why Black Friday Is Called Black Friday (20 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
-  "Agent 'story editor': a seed story (business) - Walmart: Why Black Friday Is Called Black Friday",
-  "  rate limited, waiting 25s",
-  "  rate limited, waiting 4s",
-  "  rate limited, waiting 20s",
-  "  rate limited, waiting 19s",
-  "Agent 'numbers desk': fixed 'The gold market trembled as prices fell from $20 to under $10 per ounc' -> 'The gold market trembled as prices fell dramatically.'",
-  "Gate 1 FACTS: PASS - 1 fixed, 0 removed, 0 unverified",
-  "Gate 2 CLEAN: PASS - clean",
-  "Agent 'copy desk': the English is clean (0 notes, none needed a fix)",
-  "Gate 3 GRAMMAR: PASS - 0 fixes",
-  "  rate limited, waiting 6s",
-  "Gate NATIVE: 'The news of the gold plunge traveled faster than a horse car' -> 'The news of the gold plunge spread faster than a horse carri'",
-  "Gate NATIVE: 'The next chapter will explain how police chaos on Thanksgivi' -> 'The next chapter explains how police chaos on Thanksgiving n'",
-  "Gate 4 NATIVE: PASS - 2 sentences made natural",
-  "Gate 5 PLAIN: PASS - plain",
-  "  rate limited, waiting 3s",
-  "  rate limited, waiting 3s",
-  "  rate limited, waiting 8s",
-  "Agent 'hook doctor': rejected an opening - The verified facts state that the 1869 Black Friday was a financial crisis involving a dramatic plunge in gold prices, b",
-  "Gate 6 OPENING: PASS - brand line not used: the fact checker did not confirm it (warning)",
-  "Gate 7 MYTHS: PASS - no known myths",
-  "Gate 8 REPEAT: PASS - nothing said twice",
-  "  rate limited, waiting 6s",
-  "Gate 9 FILLER: PASS - 1 lines about the video itself cleaned",
-  "Gate 10 WORN: PASS - no number or word is worn out",
-  "Gate 11 WORDS: PASS - every word is safe and simple",
-  "  rate limited, waiting 22s",
-  "Gate SOURCE: 'Panic spread like a contagion.' (The research does not mention panic spreading like a contagion.) -> 'Panic spread among investors.'",
-  "Gate SOURCE: 'The traders watched their fortunes evaporate, realizing the crash had ' (The research does not state that traders watched their fortunes evaporate.) -> 'Traders saw their fortunes fall.'",
-  "Gate SOURCE: 'The room was silent except for the clatter of paper, a stark reminder ' (The research does not describe the room as silent or mention paper clatter.) -> 'The room was quiet, with papers rustling.'",
-  "Gate SOURCE: 'The news of the gold plunge spread faster than a horse carriage.' (The research does not say the news spread faster than a horse carriage.) -> 'The news spread quickly.'",
-  "Gate SOURCE: 'Newspapers printed headlines that read, \"Gold Prices Crash.\" Investors' (The research does not mention newspapers printing headlines or investors strande) -> 'Newspapers printed headlines about the crash.'",
-  "Gate SOURCE: 'The financial world watched as confidence slipped away, and the term \"' (The research does not state that the term \"Black Friday\" began to whisper throug) -> 'The term \"Black Friday\" began to circulate.'",
-  "Gate SOURCE: 'In the weeks that followed, merchants tried to spin a new story.' (The research does not say merchants tried to spin a new story.) -> 'Merchants tried to rebrand the day.'",
-  "Gate SOURCE: 'The phrase grew louder as the economy struggled, turning the day into ' (The research does not describe the phrase growing louder or the day becoming a s) -> 'The phrase gained attention during the crisis.'",
-  "Gate SOURCE: 'The lesson was clear: branding cannot erase a market collapse.' (The research does not state a lesson about branding erasing collapse.) -> 'The lesson was that branding cannot erase a market collapse.'",
-  "Gate SOURCE: 'Years later, the story of 1869 became a cautionary tale.' (The research does not say the story became a cautionary tale years later.) -> 'The story became a cautionary tale.'",
-  "Gate SOURCE: 'But the original crash was a stark reminder that even a single day can' (The research does not mention the original crash as a stark reminder that a sing) -> 'The crash showed how one day can change finance.'",
-  "Gate SOURCE: 'The lesson lingered, a quiet warning echoing through boardrooms.' (The research does not mention a quiet warning echoing through boardrooms.) -> 'The lesson lingered in boardrooms.'",
-  "Gate 12 SOURCE: PASS - 19 sentences held against the research: 12 corrected, 0 removed, 0 left",
-  "Gate 13 LENGTH: PASS - 156 words (minimum 40)",
-  "Acting director: every face fits its scene",
-  "Gate 14 ACTING: PASS - 0 faces fixed",
-  "Counter dropped (never said in this scene): Gold Price Drop [('Price', 10.0)]",
-  "  rate limited, waiting 24s",
-  "  rate limited, waiting 4s",
-  "Agent 'numbers desk': every number in the narration is in the research",
-  "Gate 1 FACTS: PASS - 0 fixed, 0 removed, 0 unverified",
-  "Gate 2 CLEAN: PASS - clean",
-  "Agent 'copy desk': the English is clean (0 notes, none needed a fix)",
-  "Gate 3 GRAMMAR: PASS - 0 fixes",
-  "  rate limited, waiting 4s",
-  "Gate NATIVE: 'He reported that the streets were so packed the police had t' -> 'He reported that the streets were so packed that the police '",
-  "Gate NATIVE: 'It was a name that captured the darkness of the day’s conges' -> 'It was a name that captured the darkness of the day’s conges'",
-  "Gate 4 NATIVE: PASS - 2 sentences made natural",
-  "Gate 5 PLAIN: PASS - plain",
-  "  rate limited, waiting 9s",
-  "  rate limited, waiting 6s",
-  "  rate limited, waiting 3s",
-  "Agent 'hook doctor': rejected an opening - The provided fact sheet and Wikipedia excerpt do not contain any information indicating that Philadelphia police walked ",
-  "Gate 6 OPENING: PASS - brand line not used: the fact checker did not confirm it (warning)",
-  "Gate 7 MYTHS: PASS - no known myths",
-  "Gate 8 REPEAT: PASS - nothing said twice",
-  "Gate 9 FILLER: PASS - 1 lines about the video itself cleaned",
-  "  rate limited, waiting 3s",
-  "Gate 10 WORN: PASS - 1 worn-out repeats found, 1 repaired, 0 left",
-  "Gate 11 WORDS: PASS - every word is safe and simple",
-  "  rate limited, waiting 20s",
-  "  rate limited, waiting 5s",
-  "Gate SOURCE: 'They watched shoppers clog the sidewalks, cars jammed on the highway, ' (No evidence of city breathing a sigh in the research.) -> 'They watched shoppers clog the sidewalks and cars jam on the highway.'",
-  "Gate SOURCE: 'The chaos was so intense that officers had to pull back, letting the c' (Research does not mention officers pulling back or crowd surging forward.) -> 'The chaos was intense, and officers had to pull back.'",
-  "Gate SOURCE: 'The situation felt like a living nightmare, yet the officers kept thei' (No mention of a living nightmare or officers keeping calm in the research.) -> 'The situation felt like a living nightmare, but officers remained calm'",
-  "Gate SOURCE: 'One officer, Sergeant Thomas, noted how the congestion grew from a few' (No reference to Sergeant Thomas or a tidal wave of shoppers in the research.) -> 'An officer noted how congestion grew from a few dozen people to a tida'",
-  "Gate SOURCE: 'He reported that the streets were so packed that the police had to sta' (Research does not state police had to stand in line themselves.) -> 'He reported that the streets were so packed that the police had to sta'",
-  "Gate SOURCE: 'The scene was so chaotic that it felt like a scene from a movie, but i' (Research does not describe the scene as movie-like or real.) -> 'The scene was so chaotic that it felt like a movie, but it was real.'",
-  "Gate SOURCE: removed 'The report made headlines the next day.' (No mention of the report making headlines.)",
-  "Gate SOURCE: removed 'The city’s media picked up the story and the phrase “Black Friday” stuck.' (No mention of city media picking up the story.)",
-  "Gate SOURCE: removed 'The term spread like wildfire, becoming the label for the next day’s shopping fr' (Research does not say the term spread like wildfire.)",
-  "Gate SOURCE: removed 'The city’s streets had turned into a battlefield of carts and people.' (No evidence of streets becoming a battlefield of carts and people.)",
-  "Gate SOURCE: removed 'The police’s description of the chaos was the first spark that ignited the name.' (Research does not state the police’s description was the first spark.)",
-  "Gate SOURCE: removed 'Their words painted a picture of a city in a state of emergency, and the term st' (Research does not mention a state of emergency or the term sticking because of i)",
-  "Gate SOURCE: removed 'The story ends here, but soon we will learn how retailers turned that night into' (No evidence of retailers turning the night into profit in the research.)",
-  "Gate 12 SOURCE: PASS - 16 sentences held against the research: 6 corrected, 7 removed, 1 left",
-  "Gate 13 LENGTH: PASS - 130 words (minimum 40)",
-  "Acting director: scene 2 'shocked' -> 'amazed' (An officer noted how congestion grew from a few dozen people)",
-  "Gate 14 ACTING: PASS - 1 faces fixed",
-  "Counter dropped (never said in this scene): Black Friday Adoption [('Adoption', 1.0)]"
  ]
 }
