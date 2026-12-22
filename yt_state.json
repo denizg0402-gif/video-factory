@@ -52,7 +52,8 @@
     "Why Tyco\u2019s $28.99 Plush Became a $1,500 Scalper Goldmine",
     "How Tyco\u2019s Elmo Triggered a $18,500 Radio Auction Shock"
    ],
-   "thumb": ""
+   "thumb": "",
+   "done": "fine (1171 views)"
   },
   {
    "id": "gTIyctHjk2c",
@@ -79,5 +80,8 @@
  "playlist_short": "PLZQb7nd0BxtI",
  "last_short": "_j52DEOXdFE",
  "last_short_title": "Boardroom Tales Why Netflix Chased the Elf on the Shelf in 2020",
- "playlist_long": "PLFyK8mSKhfbs"
+ "playlist_long": "PLFyK8mSKhfbs",
+ "fixed_titles": [
+  "_j52DEOXdFE"
+ ]
 }
