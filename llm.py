@@ -278,3 +278,45 @@ def ask_light(prompt, check):
         return ask(prompt, check)
     finally:
         _MODELS["tier"] = ""
+
+
+# ---------------------------------------------------------------- one named model (the writers' room picks its people)
+def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000):
+    """Text answer of ONE model: 'gemini:gemini-3.8-flash', 'openrouter:z-ai/glm-5.3:free', 'groq:openai/gpt-oss-120b'.
+    A short 'try again' is waited for; everything else raises, the room then asks somebody else."""
+    maker, _, model = mid.partition(":")
+
+    def go():
+        if maker == "gemini":
+            key = os.environ.get("GEMINI_API_KEY")
+            if not key:
+                raise RuntimeError("GEMINI_API_KEY missing")
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": key}, timeout=timeout,
+                              json={"contents": [{"parts": [{"text": prompt}]}],
+                                    "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}})
+            d = check(r).json()
+            parts = (d.get("candidates") or [{}])[0].get("content", {}).get("parts") or []
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+            used = int((d.get("usageMetadata") or {}).get("totalTokenCount") or 0)
+        else:
+            groq = maker == "groq"
+            key = os.environ.get("GROQ_API_KEY" if groq else "OPENROUTER_API_KEY")
+            if not key:
+                raise RuntimeError(f"{maker} key missing")
+            url = "https://api.groq.com/openai/v1/chat/completions" if groq else "https://openrouter.ai/api/v1/chat/completions"
+            body = {"model": model, "temperature": temperature, "messages": [{"role": "user", "content": prompt}]}
+            if not groq:
+                body["max_tokens"] = max_tokens
+            r = requests.post(url, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=timeout)
+            d = check(r).json()
+            if d.get("error") or not d.get("choices"):
+                raise RuntimeError(str(d.get("error") or d)[:200])
+            text = d["choices"][0].get("message", {}).get("content") or ""
+            used = int((d.get("usage") or {}).get("total_tokens") or 0)
+        use = _MODELS.setdefault("usage", {})
+        use[model] = use.get(model, 0) + used
+        if not text.strip():
+            raise RuntimeError("empty answer")
+        return text
+    return with_retry(go, tries=3, max_wait=70)
