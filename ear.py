@@ -97,6 +97,8 @@ def yardstick():
 def report(scenes):
     """{'mean': (value, wanted, points lost), ...} - only what costs points."""
     m, y, out = measure(scenes), yardstick(), {}
+    if m and (m["mean"] < 6.6 or m["short"] > 58):  # a telegram is no story either
+        out["choppy"] = (round(m["mean"], 1), round(y["mean"], 1), round(min(30.0, max(0, 6.6 - m["mean"]) * 18 + max(0, m["short"] - 58) * 0.9), 1))
     for k, (free, cost, sign) in WEIGHT.items():
         if k not in m:
             continue
@@ -146,5 +148,6 @@ def advice(scenes):
            "hard": "too many heavy words ({0} in 100, ours {1})", "numbers": "too many numbers ({0} in 100 words, ours {1})",
            "questions": "too many questions ({0} % of the sentences, ours {1} %)", "you": "it never talks to the viewer (you, imagine, think)",
            "end": "scenes end on long sentences: the last one should be short and turn", "same_start": "too many sentences start with the same word",
-           "hype": "worn-out phrases", "abstract": "office language instead of everyday words"}
+           "hype": "worn-out phrases", "abstract": "office language instead of everyday words",
+           "choppy": "it sounds like a telegram ({0} words a sentence): join sentences that belong together with but, so, because, until"}
     return [say[k].format(v[0], v[1]) for k, v in sorted(report(scenes).items(), key=lambda x: -x[1][2])]

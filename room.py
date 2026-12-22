@@ -86,41 +86,34 @@ def as_json(ok):
 
 # ---------------------------------------------------------------- what the writers are told
 VOICE = """HOW WE TELL A STORY
-- You are a clever, calm friend who tells an unbelievable true story at dinner. Dry humour, never loud, never salesy. You like
-  the people in the story, even the foolish ones.
-- Many viewers are not native speakers. Everyday words only. The average sentence has 8 words. Every third sentence has six
-  words or fewer. Hardly any has more than 18. One idea per sentence. No semicolons, dashes or brackets.
-- A scene tells ONE thing, unfolded like a tiny story: the situation, what happens, and then a turn in the last sentence. Two
-  facts that do not cause each other do not belong in one scene. Leave half of the facts out. A story is not a report.
-- Every scene grows out of the one before: in your head it starts with but, so, or then.
-- The last sentence of a scene turns: a surprise, a dry remark, a small shock, sometimes a question. Never a summary, never a moral.
-- Show, do not label. Not "customers were furious" but the one thing a customer did.
-- Explain the business trick behind the story once, with ONE everyday picture (a toll bridge, a gym, a school lunch), step by step, so
-  that a twelve-year-old gets it. Let that picture come back once at the end, when it means something new.
-- Humour comes from true facts: understatement and irony. State the absurd thing plainly and stop. No puns, no exclamation marks.
-- At most one number in a sentence and two in a scene. Say what it feels like: "In some cities, a small house cost more than that."
-- Talk to the viewer now and then: "You see," "Imagine that..." "Think about that for a second."
+- You are a clever, calm friend who tells an unbelievable true story at dinner. Dry humour, never loud, never salesy.
+- Everyday words, because many viewers are not native speakers. Complete sentences that hang together: but, so, because, then, until.
+  Most have 6 to 14 words, now and then one has 3. It must never sound like a telegram, a list or an article. No semicolons, dashes, brackets.
+- A scene is one small moment: the situation, what happens, and a last sentence that turns it - a surprise, a dry remark, a small shock.
+  Facts that do not cause each other do not share a scene. Leave out half of the facts. Every sentence must earn its place: if it only
+  fills the space or says again what we know, it goes.
+- The listener always knows who wants what and why the next thing happens. When something needs explaining, explain it before it matters.
+- Explain the trick behind the story once with an everyday comparison that works EXACTLY like the real thing, step by step, so that a child gets
+  it. Find your own. If no exact one exists, explain it plainly. It may come back once at the end.
+- Humour comes from true facts, said plainly, and then you stop. No puns, no exclamation marks, no explained jokes.
+- At most one number in a sentence and two in a scene.
 - Simple past tense. Introduce a person once, with the full name and who they are. Few people, few places.
 - FORBIDDEN: little did they know, fast forward, game-changer, iconic, revolutionary, phenomenon, empire, skyrocketed, exploded, masterclass,
-  the rest is history, not just X but Y, "But here's the thing", "changed everything", lists of three adjectives, two questions in a
-  row, "this video", swear words, investment advice.
+  the rest is history, not just X but Y, "But here's the thing", "changed everything", "Think about that", lists of three adjectives, two questions
+  in a row, "this video", swear words, investment advice, morals ("this shows that...").
 
-THE DIFFERENCE (left: a machine; right: us)
-WEAK  Hoover required several forms and strict deadlines, hoping that many customers would give up.
-OURS  First you had to send in your receipt. Then you got a form. Then you got a voucher. Then you had to suggest three dates. And then
-      Hoover could say no to all of them.
-WEAK  Instead of late fees, customers now paid the full price of the film or a restocking fee, which angered many people.
-OURS  If you kept a film too long, Blockbuster simply sold it to you. If you then brought it back, you paid a restocking fee. In other
-      words, a late fee with a new name.
-WEAK  In 1968 he invented a weak glue. In 1974 a colleague used it for bookmarks. In 1980 it was sold nationwide.
-OURS  What he got was so weak that you could pull it off with one finger. For five years he told everybody in the building about it. They were
-      very polite. Nobody wanted it. Then a colleague had a problem in church.
-WEAK  Console makers earn money through licensing fees, similar to a toll bridge.
-OURS  You see, a games console hardly makes money. The games do. It is like owning the only bridge into a city. You charge every truck.
-WEAK  The company launched the car with great confidence, but sales were disappointing.
-OURS  They built enough cars for the whole country. The country looked at them. Then it bought something else.
-WEAK  This shows that success can make companies blind.
-OURS  When the news is bad, everybody checks. When the news is too good, nobody does."""
+THE DIFFERENCE
+AN ARTICLE  Hoover required several forms and strict deadlines, hoping that many customers would give up.
+US          First you had to send in your receipt. Then you got a form. Then you got a voucher. Then you had to suggest three dates. And then
+            Hoover could say no to all of them.
+A TELEGRAM  He invented a weak glue. Nobody wanted it. A colleague used it for bookmarks.
+US          What he got was so weak that you could pull it off with one finger. For five years he told everybody in the building about it. They were
+            very polite. Nobody wanted it. Then a colleague had a problem in church.
+AN ARTICLE  Console makers earn money through licensing fees.
+US          You see, a games console hardly makes money. The games do, because every company that wants to sell a game has to pay the owner of the
+            console. It is like owning the only bridge into a city. You charge every truck.
+A MORAL     This shows that success can make companies blind.
+US          When the news is bad, everybody checks. When the news is too good, nobody does."""
 
 TRUTH = """THE TRUTH
 - Every fact, name, number, date, place and reaction must be on the FACT SHEET. If it is not there, it did not happen.
@@ -234,7 +227,8 @@ def example(kind, avoid="", seed=0):
         return ""
     d = pool[seed % len(pool)]
     return (f"EXAMPLE - a finished script of ours about another story ({d['topic']}). Learn its rhythm, its humour, how scenes end and "
-            "how the picture comes back. Never copy its facts, jokes or phrases.\n<<<\n" + plain(d, kind) + "\n>>>\n")
+            "which facts we left out. Never copy its facts, comparisons, jokes or phrases.\nTHE FACTS WE HAD\n" + "\n".join("- " + f for f in d["facts"])
+            + "\nTHE STORY WE MADE OF THEM\n<<<\n" + plain(d, kind) + "\n>>>\n\n")
 
 
 def plan_prompt(pick, kind, name):
@@ -253,17 +247,18 @@ def plan_prompt(pick, kind, name):
 def write_prompt(pick, kind, name, plan, seed=0):
     n = SIZE[kind]
     who = pick.get("brand", "") + " " + name
-    return ("You are the head writer of 'Boardroom Tales', a YouTube channel that tells true business stories as cartoons. Write the complete narration of one "
-            f"{'8-9 minute video' if kind == 'long' else 'YouTube Short'}. It must be so good that a viewer who clicked by accident stays to the end.\n\n"
-            + VOICE + "\n\n" + TRUTH + "\n\n" + (SHAPE_LONG if kind == "long" else SHAPE_SHORT) + "\n\n" + format_rules(kind) + "\n\n"
-            + example(kind, who, seed) + "".join(example("short", who, seed + k) for k in ((3, 5) if kind == "short" else ()))
-            + f"\nNOW YOUR STORY: {pick['topic']}\nViewers know it as: {name} (this name is said in the first scene)\n\n" + sheet(pick)
-            + ("\nYOUR PLAN\n" + json.dumps(plan, ensure_ascii=False, indent=1) + "\n" if plan else
-               "\nFirst decide silently: Who do we follow, and what do they want? What would nobody believe? Which everyday picture explains the trick? "
-               "Which 5 to 7 facts make one story?\n")
-            + f"\nLENGTH: {n['words'][0]}-{n['words'][1]} spoken words"
+    more = "".join(example("short", who, seed + k) for k in ((2, 4, 6) if kind == "short" else ()))
+    return ("You are the head writer of 'Boardroom Tales', a YouTube channel that tells true business stories as cartoons. The best way to learn our "
+            "voice is to see what we make of a pile of facts.\n\n" + example(kind, who, seed) + more + VOICE + "\n\n" + TRUTH + "\n\n"
+            + (SHAPE_LONG if kind == "long" else SHAPE_SHORT) + "\n\n" + format_rules(kind)
+            + f"\n\nNOW YOUR STORY: {pick['topic']}\nViewers know it as: {name} (this name is said in the first scene)\n\n" + sheet(pick)
+            + ("\nYOUR PLAN\n" + json.dumps(plan, ensure_ascii=False, indent=1) + "\n" if plan else "")
+            + "\nWork like this, silently: Decide whom we follow and what they want. Find the moment nobody would believe. Choose the facts that make ONE "
+            "story and drop the rest. Tell it once in your head from start to end, as if to a friend. Write it down. Then read every sentence aloud: does it "
+            "follow from the one before, would a friend say it, does the scene end with a turn? Repair what fails.\n"
+            + f"LENGTH: {n['words'][0]}-{n['words'][1]} spoken words"
             + (f" in {n['scenes']} scenes. Shorter is a failure: unfold what happened, never pad.\n" if kind == "long" else ".\n")
-            + "Read every sentence aloud in your head: if a friend would not say it at dinner, write it again. Then output only the narration.")
+            + "Output only the finished narration.")
 
 
 # ---------------------------------------------------------------- reading what they wrote
