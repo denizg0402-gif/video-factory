@@ -286,6 +286,8 @@ Video render edildikten sonra ve müdür karar vermeden önce artık bir "şirke
 - `depth3d.py`: arka planın derinliğini küçük bir yapay zeka (MiDaS, 66 MB, ücretsiz) ölçer, kamera sahnenin içinde gezer. Model `models` adlı GitHub sürümünde yedekli: O SÜRÜMÜ SİLME. OpenCV/model yoksa eski kamera çalışır.
 - `scene.safe_scene` / `safe_chart`: çizilemeyen sahne önce sade, olmazsa tek resimle yapılır; video asla kaybolmaz.
 - `covers.py` (Kapak odası): kısa, doğru ama şaşırtıcı kapak sözleri + her gün başka renk dünyası.
-- Kapılar 10'dan 13'e çıktı: 9 FILLER (video hakkında boş laf), 10 WORN (aynı sayı/kelime bıktırmasın), 11 WORDS (riskli/zor kelimeler).
+- Kapılar 10'dan 14'e çıktı: 9 FILLER (video hakkında boş laf), 10 WORN (aynı sayı/kelime bıktırmasın), 11 WORDS (riskli/zor kelimeler), 12 SOURCE (her cümle kaynakla karşılaştırılır; uydurma kişi, yer, tepki silinir).
+- Güçlü yazar model günlük hakkını doldurursa sıra: Gemini, OpenRouter, en son küçük Groq modeli. Küçük model uzun video yazmaz; onun yerine depodaki hazır Shorts kullanılır (`llm.call_small`).
+- Prova: `tests/probe_trigger.txt` değişince gerçek yapay zekalarla sadece metin provası çalışır (günlük Groq hakkının üçte birini harcar, sık yapma).
 - Atölyeye Render ustası ve Altyazı ustası eklendi. Konuşma biraz yavaşladı, uzun video altyazısı büyüdü.
 - `title_fixes.json`: elle düzeltilecek başlık/kapak/çeviri; `rescue.py` bir kez uygular.

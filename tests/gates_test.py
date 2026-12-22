@@ -247,6 +247,8 @@ FACTS = "In 1975 Pepsi started the Pepsi Challenge, a blind test in malls with t
 
 
 def desk(prompt, check_fn):
+    if "0. Pepsi set up its tables" in prompt:  # the second look at the corrections
+        return {"wrong": []}
     d = {"wrong": [{"id": 1, "why": "place not in the research", "fix": "Pepsi set up its tables in malls, with two white cups."},
                    {"id": 3, "why": "number", "fix": "It won 999 cities."}]}
     assert check_fn(d)
@@ -267,5 +269,14 @@ check("a reaction the research does report may stay", not [x for x in gates.sour
 one = [{"narration": f"Investors whispered about it number {k}."} for k in range(4)]
 ok, note = gates.gate_source(ok_ask, one, FACTS, "t", set(), "short", 10 ** 6)
 check("a Short that is mostly invented does not pass", not ok)
+
+check("people who exist only in the writer's head are found",
+      gates.unknown_names("One officer, Sergeant Thomas, wrote it down.", FACTS) == ["Sergeant", "Thomas"]
+      and not gates.unknown_names("In March the Pepsi Challenge came to malls in America.", FACTS)
+      and not gates.unknown_names("Nobody knew. Coke did.", FACTS))
+weak = lambda prompt, c: {"wrong": [{"id": 0, "why": "x", "fix": "Panic spread among the investors there."}]}  # noqa: E731
+v = [{"narration": "Panic spread like a contagion. In 1975 Pepsi started a blind test in malls with two white cups."}]
+gates.gate_source(weak, v, FACTS, "t", set(), "long", 0)
+check("a correction that is still untrue is cut, not accepted", "Panic" not in v[0]["narration"] and "1975" in v[0]["narration"])
 
 sys.exit(1 if FAILS else 0)

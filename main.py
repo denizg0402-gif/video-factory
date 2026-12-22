@@ -30,7 +30,7 @@ import learn
 import story_seeds
 import strategy
 import newspaper
-from llm import (GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _model_size, ask, ask_light,  # noqa: F401
+from llm import (call_small, GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _model_size, ask, ask_light,  # noqa: F401
                  call_gemini, call_groq, call_openrouter, check, groq_model, parse_json, with_retry)
 from studio import Studio
 import fx
@@ -281,7 +281,10 @@ def generate_script(used):
     angle = story_seeds.fit_angle(angle, pick, ANGLES)
     for attempt in range(3):
         prompt = build_prompt(used, angle, pick)
-        for fn in (call_groq, call_gemini, call_openrouter):
+        writers = (call_groq, call_gemini, call_openrouter)
+        if attempt == 2 and not bank.files("short"):
+            writers += (call_small,)  # a banked script (written by the big model) is better than a small model's
+        for fn in writers:
             try:
                 data = parse_json(fn(prompt))
                 for k in ("title", "topic", "description", "hook_text"):

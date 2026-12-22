@@ -138,11 +138,16 @@ def call_groq(prompt):
     last = None
     for _ in range(4):  # on a daily limit, move to the next Groq model (separate quota)
         model = groq_model(key)
+        if _MODELS.get("tier") != "light" and not _MODELS.get("small_ok") and 0 < _model_size(model) < 60:
+            # rehearsal of 22 Dec 2026: with the big model used up, the 20B one wrote the script and invented a
+            # 'Sergeant Thomas'. Gemini and OpenRouter get their turn before a small model writes anything.
+            raise RuntimeError(f"only small Groq models are left ({model}) - kept as the last resort")
         body = {"model": model, "temperature": 0.7,
                 "response_format": {"type": "json_object"},
                 "messages": [{"role": "user", "content": prompt}]}
         if "gpt-oss" in model:
-            body["reasoning_effort"] = "low"  # fewer hidden tokens -> fewer rate limits
+            # fewer hidden tokens -> fewer rate limits; only the desk that hunts untruths may think longer
+            body["reasoning_effort"] = "medium" if "SOURCE DESK" in prompt else "low"
 
         def go():
             r = requests.post(url, headers=headers, json=body, timeout=120)
@@ -225,10 +230,23 @@ def call_openrouter(prompt):
     raise RuntimeError(f"all OpenRouter models failed: {last}")
 
 
+def call_small(prompt):
+    """The small Groq models, for a day on which every bigger writer is used up."""
+    if _MODELS.get("tier") == "light":
+        raise RuntimeError("already tried")
+    _MODELS["small_ok"] = True
+    try:
+        text = call_groq(prompt)
+        _MODELS["small_used"] = _MODELS.get("small_used", 0) + 1
+        return text
+    finally:
+        _MODELS["small_ok"] = False
+
+
 def ask(prompt, check):
-    """Asks the LLMs (Groq -> Gemini -> OpenRouter) until one returns JSON that passes `check`."""
+    """Asks the LLMs (Groq -> Gemini -> OpenRouter -> small Groq) until one returns JSON that passes `check`."""
     for _ in range(3):
-        for fn in (call_groq, call_gemini, call_openrouter):
+        for fn in (call_groq, call_gemini, call_openrouter, call_small):
             try:
                 data = parse_json(fn(prompt))
                 if check(data):

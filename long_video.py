@@ -16,7 +16,9 @@ import time
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
+import bank
 import fx
+import llm
 import visuals
 import rig
 import scene as scene_mod
@@ -817,6 +819,10 @@ def main():
         o.setdefault("_told", []).append(" ".join(s["narration"] for s in cd["scenes"])[:520 if i else 900])
         print(f"Chapter {i + 1}/{len(o['chapters'])} written")
         time.sleep(2)
+
+    if llm._MODELS.get("small_used", 0) > 5 and bank.files("short"):
+        # nine minutes from a small model means invented people and dull repeats: a good banked Short instead
+        raise SystemExit("every strong writer is used up today - no long video from a small model")
 
     # ---- agent team: length -> story -> comedy -> retention editor -> fact checkers -> producer -> packager
     total = sum(len(sc["narration"].split()) for scenes in chapters for sc in scenes)

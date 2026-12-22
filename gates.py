@@ -487,17 +487,50 @@ def source_problems(ask, scenes, source, context, size=26):
     return out
 
 
-def gate_source(ask, scenes, source, context, known, kind="long", floor=0):
+_KNOWN_WORDS = set("january february march april may june july august september october november december monday tuesday "
+                   "wednesday thursday friday saturday sunday america american americans british britain english england "
+                   "europe european french france german germany japan japanese china chinese italian italy canada "
+                   "christmas thanksgiving internet instagram youtube facebook google tiktok hollywood wall street "
+                   "santa excel god mr mrs dr ceo ceos ipo subscribe".split())
+
+
+def unknown_names(sentence, source, name=""):
+    """Names in a sentence that the research never mentions ('Sergeant Thomas'): capitals in mid-sentence only."""
+    have = set(re.findall(r"[a-z0-9]+", (str(source) + " " + str(name)).lower().replace("\u2019", "'")))
+    have |= {w[:-1] for w in have if w.endswith("s")}
+    out = []
+    words = re.findall(r"[A-Za-z][A-Za-z'\u2019-]*[.!?:]?", str(sentence))
+    for k, w in enumerate(words):
+        core = re.sub(r"['\u2019]s$", "", w.rstrip(".!?:"))
+        if k == 0 or words[k - 1][-1] in ".!?:" or len(core) < 4 or not core[0].isupper() or core.isupper():
+            continue
+        parts = [x.lower() for x in re.split(r"[-'\u2019]", core) if x]
+        if not all(x in have or x.rstrip("s") in have or x in _KNOWN_WORDS for x in parts):
+            out.append(core)
+    return out
+
+
+def gate_source(ask, scenes, source, context, known, kind="long", floor=0, name=""):
     if ask is None or len(str(source)) < 600:
         return True, "no research text to compare with (skipped)"
     bad = source_problems(ask, scenes, source, context)
+    listed = {(i, s) for i, s, _, _ in bad}
+    for i, s in _sentences(scenes):  # people, places and firms that exist only in the writer's head
+        odd = unknown_names(s, source, name)
+        if odd and (i, s) not in listed:
+            bad.append((i, s, "", "not in the research: " + ", ".join(odd)))
+    fixes = [(i, f) for i, _, f, _ in bad if f and len(f.split()) >= 4]
+    if fixes:  # a second look at the corrections: a weak model only says the same untruth in other words
+        still = {s for _, s, _, _ in source_problems(ask, [{"narration": f} for _, f in fixes], source, context)}
+        again = {x for f in {f for _, f in fixes} for x in SENT.split(f) if x in still}
+        bad = [(i, s, "" if any(x in again for x in SENT.split(f)) else f, w) for i, s, f, w in bad]
     fixed = cut = 0
     left = []
     total = max(1, len(list(_sentences(scenes))))
     for i, sent, fix, why in bad:
         ok = (fix and fix[-1] in ".!?" and len(fix.split()) >= 4 and len(fix) <= len(sent) * 1.8 + 40
               and agents._nums_ok(fix, agents._source_numbers(source) | set(known or ())) and not META.search(fix)
-              and not REACT.search(fix) and not STRONG.search(fix)
+              and not REACT.search(fix) and not STRONG.search(fix) and not unknown_names(fix, source, name)
               and not any(len(_content(fix) & _content(s)) >= 0.7 * max(4, len(_content(fix)))
                           for _, s in _sentences(scenes) if s != sent))
         if ok and _replace(scenes, i, sent, fix):
@@ -517,7 +550,7 @@ def gate_source(ask, scenes, source, context, known, kind="long", floor=0):
             left.append(sent)
     if kind == "short":
         scenes[:] = [s for s in scenes if str(s.get("narration", "")).strip()]
-    limit = 2 if kind == "short" else 6
+    limit = 3 if kind == "short" else 14  # (of ~15 and ~95 sentences) more = the story is mostly invented
     note = f"{total} sentences held against the research: {fixed} corrected, {cut} removed, {len(left)} left"
     return len(left) <= limit, note if bad else f"{total} sentences held against the research, all carried"
 
@@ -672,7 +705,7 @@ def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None, s
         ("10 WORN", "Kapı 10 · Bıktıran tekrar", lambda: gate_worn(ask, scenes, context, known, kind, brand, floor)),
         ("11 WORDS", "Kapı 11 · Kelime masası", lambda: gate_words(ask, scenes, context, known)),
         ("12 SOURCE", "Kapı 12 · Kaynak masası",
-         lambda: gate_source(strong or ask, scenes, source, context, known, kind, floor)),
+         lambda: gate_source(strong or ask, scenes, source, context, known, kind, floor, brand)),
         ("13 LENGTH", "Kapı 13 · Süre", lambda: gate_length(scenes, kind)),
         ("14 ACTING", "Kapı 14 · Oyunculuk", lambda: (True, f"{acting.fit_scenes(scenes)} faces fixed")),
     ]

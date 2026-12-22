@@ -535,6 +535,7 @@ def wiki_text(topic, brand, limit=10000):
     # filled the list with 'Samsung', 'Samsung Electronics', 'Samsung Galaxy' and the story was 'not supported'
     core = " ".join(w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'&.-]*", str(topic))
                     if w.lower().strip("'s") not in _FILLER)
+    about_brand = not bw or any(w in _words(topic) for w in bw) or not (titles or WIKI_HINT.get(topic))
     # (query, fill the list up to, the brand must be in the TITLE): the story searches only take articles
     # named after the brand ('Google Ads'), never 'Cryptocurrency' or 'MC Hammer' that merely mention it
     plan = [(f"{brand} {core}", 2, True), (core, 2, True), (brand, 4, False)]
@@ -546,6 +547,8 @@ def wiki_text(topic, brand, limit=10000):
             continue
         if not str(q).strip():
             continue
+        if titles and not about_brand:
+            continue  # 'Why Black Friday Is Called Black Friday' (brand: Walmart) got Walmart's revenue as facts
         try:
             hits = _wiki({"action": "query", "list": "search", "srsearch": q, "srlimit": 5})
         except Exception as e:  # noqa: BLE001
@@ -714,6 +717,9 @@ def choose_story(ask, used, angle, kind="Short", niche="business"):
             break
         if r["real"]:
             print(f"Agent 'story editor': a seed story ({niche}) - {s['brand']}: {s['topic']}")
+            subject = famous_name({"brand": s["brand"], "wiki": s["wiki"], "topic": s["topic"]})
+            if s["brand"].lower().split()[0] not in s["topic"].lower() and subject.lower() in s["topic"].lower():
+                s = dict(s, brand=subject)  # the story is about Black Friday, so titles and tags are too
             return dict(topic=s["topic"], brand=s["brand"], facts=r["facts"], funny=r["funny"],
                         sources=r["sources"], story=r["story"], source_text=r.get("source_text", ""), verified=True,
                         wiki=s["wiki"], niche=niche, angles=list(s.get("angles") or []))
@@ -785,7 +791,7 @@ def introduce_people(scenes, source, name=""):
         w.lower() for w in re.findall(r"[A-Za-z]+", str(name))}
     count = {}
     for first, last in _FULLNAME.findall(str(source or "")):
-        if first.split()[0] not in _NOT_FIRST and last.lower() not in taken and last not in _NOT_FIRST:
+        if first.split()[0] not in _NOT_FIRST and first.split()[0].lower() not in taken and last.lower() not in taken and last not in _NOT_FIRST:
             count.setdefault(last, {}).setdefault(first, 0)
             count[last][first] += 1
     n = 0
