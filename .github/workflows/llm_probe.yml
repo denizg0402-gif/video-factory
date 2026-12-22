@@ -13,7 +13,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -21,7 +21,13 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Probe
-        run: python tests/llm_probe.py
+        # the first word of the trigger file picks the check: census (models, almost free) | write (the new writers' room)
+        run: |
+          case "$(head -c 40 tests/probe_trigger.txt)" in
+            census*) python tests/model_census.py ;;
+            write*) python tests/room_probe.py ;;
+            *) python tests/llm_probe.py ;;
+          esac
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -32,7 +38,7 @@ jobs:
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
           git checkout -- topics.json 2>/dev/null || true
-          git add probe_result.json
+          git add probe_result.json probe_script.txt 2>/dev/null || git add probe_result.json
           git commit -m "LLM probe result" || exit 0
           git pull --rebase -X ours
           git push
