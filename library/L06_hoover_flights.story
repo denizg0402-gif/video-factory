@@ -33,6 +33,7 @@ facts:
 - People sold unused machines through small ads.
 - Dixon kept the van for almost 2 weeks (13 days).
 - In 2004, 12 years after the offer, a BBC documentary had 1.7 million viewers (almost 2 million).
+- Maytag had bought Hoover in 1989 for about 1 billion dollars and sold the European part 6 years later for about 170 million.
 
 == Two Tickets and a Vacuum | How did it come to this?
 @ a crowded British electrical shop in 1992 with vacuum cleaners in rows; excited; extras=3; act=walk_in
@@ -73,6 +74,8 @@ And with Europe, the bet was right. Many machines were sold. Few people flew. Th
 In November 1992 the offer changed. Now the two tickets went to the United States. For many families in Britain, that was not a weekend. That was the {plane}trip of a lifetime. People saw the poster in a shop window, did the sum in their heads on the way home, and turned around at the next corner.
 @ a sober office with binders and a calculator; worried; rival; prop=contract
 At least one person had seen it coming. A risk expert who had looked at the plan told Hoover that it could not work. It is the sort of advice that people remember very clearly afterwards.
+@ a small bakery with bread and a bicycle; thinking; prop=coins
+Take one single customer. He pays 100 pounds. The shop keeps a part of it, and the machine itself costs money. And from what is left, Hoover has to buy two tickets for 600. It is like a baker who gives you a new bicycle with every {sandwich}bread. The more he sells, the faster he goes broke.
 @ a crowded British electrical shop in 1992 with vacuum cleaners in rows; shocked; extras=3; gag=jump
 Hoover had counted on perhaps 50,000 people. Six times as many wanted to fly. They walked into the shops, asked for the {tag}cheapest machine that counted, and walked out with a receipt.
 @ a bright chart studio; shocked; chart=versus,People who wanted to fly,,K: Hoover expected:50,Hoover got:300
@@ -93,16 +96,18 @@ The travel company collapsed. The offer was stopped. But a giant crowd of people
 Some of them started a club, the Hoover Holidays Pressure Group. They bought shares in Maytag, the owner of Hoover. They did not believe in the company. But whoever owns a share may speak at the yearly meeting.
 @ same; smug; prop=briefcase
 So in April 1993 they travelled to Newton, Iowa. And there, in front of everybody, they asked the boss of Maytag one question. Where are our {plane}flights?
-@ a British farmhouse yard with a parked van; angry; rival
+@ a British country yard with a parked van; angry; rival
 And then there was David Dixon. His Hoover {washer}washing machine broke down. When the repair man came, he told Dixon that only a fool would have believed in those flights. So Dixon parked his own truck in front of the gate, and kept the Hoover {van}van.
 @ same; smug; prop=trophy; joke
-The newspapers loved it. For almost two weeks, a small farmer had something that a giant company wanted back. For once, it was Hoover that had to {phone}call, and write, and wait.
+The newspapers loved it. For almost two weeks, one angry customer had something that a giant company wanted back. For once, it was Hoover that had to {phone}call, and write, and wait.
 
 == The Bill | And what did Hoover learn?
 @ a TV studio with cameras and bright lights; worried; extras=2
 The BBC investigated. The court cases went on until 1998. In the end about 220,000 people did fly. The free gift had cost about fifty million {cash}pounds.
 @ an executive floor with three empty chairs; sad; mood=cold
 Three top managers lost their jobs. In 1995 Maytag sold the whole European business to an Italian company named Candy. Later Hoover even lost the royal warrant, the little sign that says that the {crown}Queen buys here.
+@ an American company boardroom with a globe; sad; prop=money_bag; mood=cold
+For Maytag it was a painful piece of maths. In 1989 it had paid about a billion dollars to buy Hoover. Six years later it got about 170 million for the European part. A few hundred thousand cheap {ticket}tickets had turned into the most expensive trip in its history.
 @ a living room with a TV showing an old news studio; amazed; mood=night
 And the story did not go away. In 2004 the BBC made a whole film about it. That is twelve years after the offer. Almost two million people watched it. Very few advertisements for a {vacuum}vacuum cleaner have ever been that successful.
 @ a flea market with many vacuum cleaners for sale; smug; joke; extras=2
@@ -113,6 +118,8 @@ There was one group of winners. If you needed a cheap vacuum cleaner in 1993, it
 The easy lesson is this. Do not give away 600 pounds with something that costs 100. But look at the first offer again, the one to Europe. Hoover thought that it had worked, because it had sold so many machines.
 @ same; worried; mood=night
 In truth it had only worked because people gave up. An offer that is good only when the customer fails is not an offer. It is a {warning}trap with a nice picture on it.
+@ same; smug; prop=lightbulb
+There is a simple test for every offer like this. Ask what happens if everybody says {question}yes. If the answer is that the company would be ruined, then the company does not really want you to say yes. It wants you to believe that you could.
 @ same; happy; gag=jump; mood=gold
 And in the winter of 1992, a few hundred thousand people walked into that trap, took the cheese, and walked out again.
 @ a view of the New York skyline from the water; smug; act=walk_across

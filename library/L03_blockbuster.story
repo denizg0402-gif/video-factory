@@ -32,6 +32,8 @@ facts:
 - Bankruptcy on September 23, 2010 with about 900 million dollars of debt. Dish bought it in 2011 for 320 million dollars, 6 times 50 million. Dish closed the last company stores by January 12, 2014. Since 2018 only the store in Bend, Oregon is left in the US; the last one abroad, in New Zealand, closed in January 2020.
 - In 1989 Nintendo sued to stop game rentals and lost. In 1990 the first Blockbuster Bowl was played.
 - In 2008 Blockbuster offered to buy Circuit City and withdrew; Circuit City went bankrupt later in 2008. In January 2021 the old shares jumped.
+- In 1997 Warner offered Blockbuster an exclusive rental deal for DVDs; Blockbuster said no; the studio lowered its prices for shops.
+- In 2007 Reed Hastings proposed a deal to Antioco; it did not happen.
 
 == The Fee Everybody Hated | How did it get that big?
 @ a bright blue and yellow 1990s video rental store with long shelves; smug; act=walk_in; extras=2
@@ -64,6 +66,8 @@ But then something dangerous happens. The punishment begins to make money. A lot
 Think of a gym that earns the most from people who never come. It is a great business. Just do not ask the people.
 @ a city street in London with a blue and yellow shop; amazed; extras=2; act=walk_in
 In 1994 the media company Viacom bought Blockbuster for more than eight billion dollars. There were stores in Britain, in Australia, in Japan. By 2004 there were more than 9,000 of them. It looked as safe as a {bank}bank.
+@ a Hollywood film studio office with film posters; worried; prop=contract
+But the ground was already moving. In 1997 the film studio Warner made an offer. Films on the new {disc}DVD could be rented at Blockbuster first, before anybody could buy them. Blockbuster said no. So the studio sold its discs cheaply in supermarkets instead. And people began to ask a dangerous question. Why rent it, if I can own it?
 
 == Two Men and an Offer | What did Netflix have that Blockbuster did not?
 @ a tall glass office tower in Dallas; worried; act=walk_in; prop=briefcase
@@ -94,6 +98,8 @@ The company had given up its favourite income to make people happy. And it got s
 And yet the new plan began to work. There was an offer called Total Access. You rented a film online, you brought it back to a shop, and you took {disc}another one home for free. Netflix could not do that. Netflix had no shops.
 @ a sunny California office with open desks; amazed; prop=box; gag=spin
 Netflix noticed. Its boss said that Blockbuster had thrown everything at them except the kitchen sink. Soon after that a big package arrived at his office. It came from Antioco. It was a kitchen sink.
+@ same; worried; prop=contract
+Behind the joke, there was real fear. In 2007 the boss of Netflix even proposed a deal, so that the two companies would stop hurting each other. For the second time, the little company from California was asking Blockbuster to talk. And for the second time, nothing came of {handshake}it.
 @ a high boardroom above a city at night; angry; rival; mood=night
 But there was somebody else at the table. In 2005 the investor Carl Icahn had fought his way onto the board. He did not like what the new plan cost. And he did not like the pay of the boss, more than 50 million dollars in one year.
 @ same; sad; prop=briefcase

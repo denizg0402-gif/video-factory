@@ -590,7 +590,8 @@ def scene_light(bg):
     lum = float(avg @ np.array([0.299, 0.587, 0.114]))
     tint = avg / max(1.0, avg.max())                      # hue of the light, brightest channel = 1
     bright = min(1.0, max(0.8, lum / 160.0))             # dark sets (night, crisis) darken the cast
-    mult = (0.84 + 0.16 * tint) * bright                  # gentle: characters stay readable
+    bright = 0.5 + 0.5 * bright                          # the cast is the star: it never sinks into a dark set
+    mult = (0.92 + 0.08 * tint) * bright                  # gentle: characters stay readable
     if np.all(np.abs(mult - 1.0) < 0.04):
         return None
     return tuple(float(x) for x in mult)

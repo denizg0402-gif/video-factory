@@ -643,6 +643,8 @@ def main_look(data):
     seed = sum(map(ord, data.get("topic", "x")))
     look = rig.clean_look(looks.get("main"), seed)
     colors = rig.brand_colors(data.get("brand"))
+    if colors and data.get("library") and (looks.get("main") or {}).get("suit_color"):
+        colors = None  # hand-written stories chose their colours on purpose
     if colors:  # (the writers always name a suit colour, usually the same blue: the brand wins)
         suit, tie = colors
         if sum(rig._hex(tie, (0, 0, 0, 255))[:3]) > 640:  # a white tie would vanish on the white shirt
@@ -937,7 +939,7 @@ def main():
     print("Voice:", voice, "| Cast:", data.get("cast"))
 
     W_, H_ = 1080, 1920
-    VOICE_RATE["value"] = "+10%"  # ~155 words a minute: clear for viewers whose first language is not English
+    VOICE_RATE["value"] = "+2%"  # ~185 words a minute (measured 22 Dec: +5 % = 191): lively, but every word is clear
     visuals.avoid(data.get("brand"), data.get("name"))  # the image model would try to write the brand name (and misspell it)
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []

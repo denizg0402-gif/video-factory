@@ -46,9 +46,10 @@ OUT_W, OUT_H = 1920, 1080  # and delivered at this size
 N_CHAPTERS = 8
 SEG = 4.2  # seconds per shot: a new camera framing every ~4s keeps attention
 FAST_SEG, FAST_FOR = 2.7, 40.0  # most viewers decide in the first 40 seconds: quicker cuts there
+OPENER_SEC = 3.6  # the first shot stays wide while the opening words stand beside the character
 THIN_STORY = 16  # fewer verified facts than this cannot carry a long video
 CARD_SEC = 1.3  # full-screen chapter card between chapters
-TARGET_WORDS = 1430  # about 9.5 minutes of narration at the voice's speed
+TARGET_WORDS = 1430  # about 8.5 minutes of narration at ~170 words a minute
 # ---------------------------------------------------------------- LLM
 def outline_prompt(used, angle, pick=None):
     name = agents.famous_name(pick) if pick else ""
@@ -408,7 +409,8 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=()):
     number pop-up in the same place)."""
     busy = list(skip) + [(a - 1.6, b) for a, b in pops] + [(a, b) for a, b, kind, _ in extras if kind == "Question"]
     stats = [st for st in fx.find_stats(words, min_gap=7.0, start_after=4.0)
-             if not any(a - 0.5 <= st[0] <= b for a, b in busy)]  # no pop-ups on top of charts/questions
+             if not re.fullmatch(r"(?:[A-Z]+ )?(1[89]|20)\d\d", st[1])  # a year alone says nothing, and stood on faces
+             and not any(a - 0.5 <= st[0] <= b for a, b in busy)]  # no pop-ups on top of charts/questions
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\n\n"
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"
@@ -441,7 +443,7 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=()):
     # (no 'CHAPTER 3 - ...' strip any more: the full-screen card just said it, and it covered signs and chart titles)
     if opener:
         # opening title card = the thumbnail promise, so the viewer knows they clicked the right video
-        lines.append(f"Dialogue: 2,{ass_time(0.1)},{ass_time(3.3)},Open,,0,0,0,,"
+        lines.append(f"Dialogue: 2,{ass_time(0.1)},{ass_time(3.0)},Open,,0,0,0,,"
                      "{\\fad(150,350)\\fscx75\\fscy75\\t(0,220,\\fscx104\\fscy104)\\t(220,400,\\fscx100\\fscy100)}"
                      + "\\N".join(clean_tok(x) for x in opener.upper().split("\\N")))
     for t0, t1, kind, text in extras:
@@ -967,7 +969,7 @@ def main():
     print("Voice:", voice, "| main character:", o["cast"]["main"].get("gender"))
 
     cast = make_cast(o, H)
-    VOICE_RATE["value"] = "+5%"  # calm and clear (~150 words a minute)
+    VOICE_RATE["value"] = "-7%"  # ~170 words a minute (measured 22 Dec: +5 % = 191, too fast for a long story)
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
     pool, chart_times, kinds, places, chart_sfx, chart_kinds = [], [], {}, {}, [], []
     shown_facts, pop_times = [], []
@@ -1033,7 +1035,8 @@ def main():
                 # after a chart or in the same place it is a clean cut
                 whip = si > 0 and prev_bg is not None and not scene_mod.same_picture(bg, prev_bg)
                 punches, shakes = scene_mod.safe_scene(part, W, H, length, scene, words, str(wav), cast, bg,
-                                                        shot_len=FAST_SEG if offset < FAST_FOR else SEG,
+                                                        shot_len=(OPENER_SEC if n_scene == 0 else FAST_SEG)
+                                                        if offset < FAST_FOR else SEG,
                                                         seed=n_scene, flash=(si == 0), whip=whip)
                 pop_times += [(offset + pt, offset + pt + objects.POP_SEC) for pt, _ in scene.get("_pops") or []]
                 if whip:
@@ -1089,7 +1092,7 @@ def main():
 
     # the words the viewer clicked on come back in the first seconds
     opener = " ".join(o["covers"][0]).strip() if o.get("covers") else (o.get("thumb_number") or o["thumb_texts"][0])
-    opener = wrap(opener, 13)
+    opener = "\\N".join(x for x in o["covers"][0] if x) if o.get("covers") else wrap(opener, 13)  # the cover's own lines
     stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times, extras, pop_times)
     reveals = fx.reveal_times(chart_kinds, max_n=3, gap=60.0)  # the 3 biggest reveals, not every chart
     events = ([(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times]

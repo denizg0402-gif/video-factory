@@ -9,4 +9,4 @@ Yeni hikâye eklemek: mevcut bir dosyayı örnek al, `python library.py` ile den
 - `season: 12-10..12-25` yalnızca o günlerde kullanılır, ama o günlerde sıranın başına geçer.
 - `{console}console` = "console" kelimesi söylenirken ekranda konsol çizimi belirir (adlar: `objects.py`).
 - `facts:` altında olmayan hiçbir sayı metinde geçemez; test bunu denetler.
-- Uzun video 1180-1750 kelime (8 dakikadan uzun), Short 125-200 kelime.
+- Uzun video 1290-1850 kelime (8 dakikadan uzun; ses dakikada ~170 kelime okur), Short 125-200 kelime.

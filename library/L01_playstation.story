@@ -15,7 +15,7 @@ q: Would you have signed Sony's deal, or walked away like Nintendo?
 tags: PlayStation, Nintendo PlayStation, Sony vs Nintendo, PlayStation history, Ken Kutaragi, console wars, Super Nintendo, video game history
 obj: console disc
 src: Super NES CD-ROM; PlayStation (console); Nintendo 64
-cast: male fedora mustache | rival: male cap red
+cast: male fedora mustache suit=#2456b8 | rival: male cap red
 es: Cómo Nintendo creó PlayStation sin querer ;; La primera PlayStation se construyó con Nintendo. La alianza terminó un día después de presentarla.
 pt: Como a Nintendo criou o PlayStation sem querer ;; O primeiro PlayStation foi feito com a Nintendo. A parceria acabou um dia depois da apresentação.
 fr: Comment Nintendo a créé la PlayStation sans le vouloir ;; La première PlayStation a été conçue avec Nintendo. L'alliance a pris fin un jour après sa présentation.
@@ -93,6 +93,8 @@ Philips did get something out of it. It was allowed to put Nintendo's characters
 In December 1994 the new PlayStation went on sale in Japan. In September 1995 it came to America and Europe. It was grey, it was simple, and it ran on {disc}discs.
 @ a colourful game studio with drawings on the wall; amazed; extras=2
 Nintendo's next console still used cartridges. That was a problem for the people who made games. On a disc there was room for film scenes, real music and giant worlds. So studios that had grown up with Nintendo began to pack their {suitcase}bags.
+@ same; thinking; prop=box
+You see, a cartridge was a small machine. It had to be ordered months before, and if nobody bought the game, you were left with a {box}warehouse full of plastic. A disc was pressed in days. If a game was a hit, you simply made more. For a small studio, that was the difference between a risk and a chance.
 @ same; happy; prop=crown
 The most famous one was Square, the maker of Final Fantasy. For years its games had come out on Nintendo machines. Now the next one was made for the {controller}PlayStation.
 @ a tall bridge into a modern city with a second, wider bridge next to it; smug

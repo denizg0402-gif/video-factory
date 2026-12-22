@@ -334,7 +334,7 @@ def problems(d, kind):
     bad = []
     scenes = [s for c in d["chapters"] for s in c["scenes"]]
     words = sum(len(s["narration"].split()) for s in scenes)
-    lo, hi = (1180, 1750) if kind == "long" else (125, 200)
+    lo, hi = (1290, 1850) if kind == "long" else (125, 200)
     if not lo <= words <= hi:
         bad.append(f"{words} words (want {lo}-{hi})")
     if not d["facts"] or not d.get("topic") or not d.get("title") or not d.get("desc"):

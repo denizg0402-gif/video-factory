@@ -14,7 +14,7 @@ q: Adidas or Puma? Look down before you answer.
 tags: Adidas, Puma, Adidas vs Puma, Dassler brothers, Adi Dassler, Rudolf Dassler, Herzogenaurach, sneaker history, Pelé Puma
 obj: boot football
 src: Dassler brothers feud; Adidas; Puma (brand)
-cast: male none short glasses suit=#1a1a1a | rival: male none mustache suit=#a3262b
+cast: male none short glasses suit=#1f6fb5 | rival: male none mustache suit=#a3262b
 es: Dos hermanos dejaron de hablarse y crearon Adidas y Puma ;; Tenían una sola empresa. La partieron en dos y dividieron también a su pueblo.
 pt: Dois irmãos pararam de se falar e criaram Adidas e Puma ;; Eles tinham uma só empresa. Dividiram tudo ao meio, até a cidade.
 fr: Deux frères se sont brouillés et ont créé Adidas et Puma ;; Ils avaient une seule entreprise. Ils l'ont coupée en deux, et leur ville avec.
@@ -33,6 +33,9 @@ facts:
 - In 1943, during an air raid, Adi said something rude in the shelter; Rudolf believed it was about him.
 - In 1945 American soldiers almost destroyed the factory; Kaethe Dassler convinced them; soldiers later bought the shoes.
 - In 1952 Adidas bought the three stripes from the Finnish company Karhu for a small sum and 2 bottles of whisky.
+- The story goes that Adi Dassler drove to the Olympic village in 1936 with a suitcase full of shoes and persuaded Owens.
+- By 1980 Nike had passed Adidas in the United States.
+- Puma was sold in 1989 and Adidas in 1990.
 
 == The Town of Bent Necks | What had happened there?
 @ a small old German town square with half-timbered houses; thinking; act=walk_in; extras=2
@@ -49,6 +52,8 @@ Adolf Dassler, called Adi, and his older brother Rudolf started to make shoes in
 Adi wanted to know why a runner slips, and how a shoe could stop it. Rudolf wanted to know who would buy ten pairs. It is a very good way to run a company, as long as the two people like each other.
 @ a large 1930s Olympic stadium full of light; amazed; extras=3
 In 1936 the Olympic Games came to Berlin. The star was Jesse Owens, a Black American, in a country whose rulers thought that a man like him was worth less. He won four gold {medal}medals. He did it in shoes made by the Dasslers.
+@ a long empty 1930s highway with an old car; happy; act=walk_across; prop=briefcase
+How do you get your shoes onto the fastest man in the world? You drive there. The story goes that Adi packed a {suitcase}suitcase full of running shoes, drove to the Olympic village, and persuaded Owens to try a pair. No contract, no agent. Just a shoemaker with a suitcase.
 @ same; thinking; mood=cold
 Both brothers had joined the ruling party three years before. Now their shoes were on the feet of the man who had embarrassed it. It was the best advertisement they ever had, and probably the most uncomfortable one.
 @ a 1930s railway platform with stacks of wooden crates; excited; prop=box
@@ -101,10 +106,14 @@ It did not last. Puma signed Pelé.
 What came next is told in every marketing class. Just before a match began, so the story goes, Pelé asked the referee to wait. He bent down, slowly, and tied his {boot}shoe.
 @ same; excited; gag=spin; mood=gold
 The cameras came closer. All over the world people were looking at one foot. And on that foot was a Puma. Brazil won the World Cup. And Puma had the most famous shoelace in history.
+@ a sunny American running track with palm trees; worried; act=walk_in; mood=warm
+But there is a problem with watching your neighbour all day. You do not see who is coming from the other side. In America a young company named Nike was growing very fast. By 1980 it had passed Adidas in the United States. In Herzogenaurach, everybody had been looking at the {map}river.
 
 == Opposite Ends
 @ an old town cemetery with tall trees; sad; mood=cold
 Rudolf died in 1974. Adi died four years later. They are buried in the same cemetery, in the town where they were born. At opposite ends of it.
+@ a lawyer's office with a long table and a pen; thinking; prop=contract
+And the companies? They do not belong to the family anymore. By 1990 both of them had been sold. The fight that had split a whole town now belonged to {briefcase}investors. What was left for the family was the name on the shoe.
 @ a football pitch next to modern office buildings; happy; extras=3; mood=warm
 Slowly the town stopped looking down. In September 2009, workers from both companies met on one pitch and played {football}football together. It had only taken about sixty years.
 @ a small stone bridge over a narrow river in a German town; thinking; mood=gold

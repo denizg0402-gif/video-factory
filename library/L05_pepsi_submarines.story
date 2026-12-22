@@ -31,6 +31,9 @@ facts:
 - Coca-Cola came in 1992. In 2005 Coke had 19 percent and Pepsi 13 percent of the Russian market.
 - Pepsi went bankrupt in 1923 and was offered to Coca-Cola 3 times; in the 1930s it sold a 12 ounce bottle for 5 cents, twice as big as Coke's.
 - In 1988 Pepsi bought advertising time on Soviet television, with Michael Jackson.
+- Richard Nixon was president in 1972, thirteen years after 1959.
+- The vessels were hardly seaworthy.
+- In 1997 Mikhail Gorbachev, the last leader of the Soviet Union, filmed a Pizza Hut commercial in Moscow with his granddaughter.
 
 == The Strangest Receipt | Who pays for cola with warships?
 @ a cold harbour with old grey submarines and cranes; amazed; act=walk_in
@@ -55,6 +58,8 @@ The {newspaper}photo went around the world. It was the best advertisement of Ken
 == Paid in Vodka | What if people stop buying vodka?
 @ a grand Soviet meeting hall with tall red curtains; thinking; rival; prop=contract
 But a photo is not a business. It took until 1972 to make a real deal. And then there was a problem that few salesmen have ever met. The Soviet Union wanted Pepsi. It just could not pay for it.
+@ an elegant Washington office with a flag and a fireplace; smug; prop=trophy
+It helped that Kendall was a patient man with a good address book. The visitor who had brought Khrushchev to his stand in 1959 had a new job by then. Richard Nixon was the {star}president of the United States. Sometimes a favour needs thirteen years to pay off.
 @ same; worried; prop=coins
 Its money, the rouble, was worth nothing outside the country. You could not take it home, and no {bank}bank abroad would change it.
 @ a school canteen with lunch boxes on a table; happy
@@ -83,6 +88,8 @@ In the spring of 1989 they signed. Pepsi got seventeen old {submarine}submarines
 Before you imagine an admiral in a Pepsi uniform, here is the truth. The ships were out of service. They were not going to attack anybody. They were on their way to be turned into {can}scrap metal.
 @ a shipbreaking yard with sparks and huge steel plates; thinking; extras=2; mood=warm
 Pepsi never sailed them anywhere. It was the middleman. It worked with a Norwegian company, and the old fleet was sold and cut into pieces. For Pepsi it was simply a very heavy kind of {cash}money.
+@ same; worried; joke
+It was not even a good fleet. The boats were so worn out that they could hardly be trusted on the open sea. If this was a navy, it was the only one in the world that you would not want to be {warning}inside of.
 @ a map room with a big world map and small ship models; smug; prop=lightbulb
 And the sixth largest navy in the world? Somebody did the counting later. Seventeen submarines would have been about as many as India had at the time. But a pile of scrap is not a navy.
 @ an elegant Washington office with a flag and a fireplace; happy; mood=gold; joke
@@ -111,6 +118,8 @@ The new ships were being built in Ukraine. Ukraine was now a country of its own,
 The cheese for the {pizza}pizza came from Lithuania. The plastic for the bottles was supposed to come from Belarus. Everybody now wanted a new deal, with a new signature. Kendall said later that the whole thing was in pieces. Hundreds of pieces.
 @ a snowy Moscow street with new shop signs; angry; rival; act=walk_in
 And while Pepsi was picking them up, somebody else arrived. In 1992 Coca-Cola came to Russia. It had no old promises to keep. By 2005 it had about 19 percent of the market. Pepsi had 13.
+@ a pizza restaurant window with a view of a famous square in snow; amazed; mood=warm
+There is one more scene that you could not invent. In 1997 an old man sat down in a {pizza}Pizza Hut near Red Square, together with his granddaughter, and a film team was there. It was a commercial. The man was Mikhail Gorbachev. He had been the last leader of the Soviet Union.
 
 == The Bill
 @ a cold harbour with old grey submarines and cranes; thinking; mood=gold

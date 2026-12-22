@@ -30,6 +30,7 @@ facts:
 - The washing machine of 2000 with two drums was stopped in 2005. In 2002 production moved to Asia and jobs were lost in Malmesbury.
 - In September 2017 he announced an electric car, with 2 billion pounds and more than 400 people; cancelled in October 2019 because it could not make money.
 - Airblade hand dryer 2006, fan without blades 2009, hair dryer 2016.
+- When he had the idea, his partners said that Hoover would have invented a better vacuum cleaner already.
 - The Ballbarrow patent belonged to the company, which later removed him.
 - To pay for his factory he borrowed money against his house.
 - The hair dryer of 2016 took about 600 prototypes.
@@ -53,6 +54,8 @@ Everybody who made vacuum cleaners could have known that. But nobody complained 
 Then Dyson saw a sawmill. A sawmill makes a lot of dust, and no bag in the world is big enough for it. So the mill had a tall metal cone. It spun the air around like a storm, and the dust fell out at the bottom.
 @ same; thinking; prop=lightbulb
 No bag. No filter. Nothing that could get blocked. And he had one simple thought. Could you make that thing small enough to fit into a {house}living room?
+@ a colourful funfair with a spinning ride at dusk; excited; gag=spin; mood=warm
+You know the feeling from a fast ride at a fair. When it spins, you are pressed against the wall. The same thing happens to dust. The clean air can turn around and leave. The {magnifier}dust is too heavy for that. It hits the wall, and falls down. No paper needed.
 @ a dusty workshop shed full of strange plastic models; happy; prop=box
 He built the first one from cardboard and tape. It worked, a little. That is the most dangerous thing that can happen to an inventor.
 
@@ -69,6 +72,8 @@ Try to imagine that as a normal day at work. You arrive in the morning. You buil
 It took about five years. He was in debt. His wife Deirdre was an art teacher, and her work helped to pay for {coffee}breakfast. There must be easier ways to clean a carpet.
 @ a bright chart studio; amazed; chart=counter,Prototypes,,: that failed:5126
 Then one day it worked. He counted. He had failed 5,126 times. That is almost three failures a day, for five years.
+@ same; smug; prop=trophy
+It is a strange number to be proud of. But try to say it slowly. Five thousand times, he had good reasons to stop, and nobody would have laughed at him. His neighbours probably would have been relieved. The {vacuum}noise alone must have been terrible.
 @ a dusty workshop shed full of strange plastic models; excited; gag=jump; mood=gold
 But number 5,127 cleaned the floor today, and tomorrow, and next month, and it never got weaker.
 
@@ -78,7 +83,7 @@ Now came the easy part. He would show it to the big companies, they would love i
 @ a big corporate meeting room with a long shiny table; smug; rival; extras=2
 Think about what he was offering. A machine without a bag. The companies in that room sold bags. Every customer needed new {shopping_bag}bags, for years. He had walked into a bakery and offered them bread that never goes old.
 @ same; sad; mood=night
-They did not say it like that, of course. They told him that if there was a better {vacuum}vacuum cleaner, they would have invented it already. It is a wonderful sentence. If you believe it, you never have to change anything again.
+He had heard something like that before. When he first had the idea, his own partners told him that if there was a better {vacuum}vacuum cleaner, Hoover would have invented it already. It is a wonderful sentence. If you believe it, you never have to change anything again.
 @ a colourful Tokyo department store with a pink machine on a stand; amazed; extras=2; act=walk_in
 One country said yes. In 1983 his machine came out in {globe}Japan. It was called the G-Force. It was bright pink. You ordered it from a catalogue, and it cost about 2,000 dollars.
 @ same; smug; joke
@@ -97,6 +102,8 @@ And people loved it. They looked at the dirt. They called others to look at the 
 And Hoover, which had said no? One of its managers said on {tv}television that he regretted it. They should have bought the idea, he said. Not to build it. To put it on a shelf, so that nobody could use it.
 @ a solemn courtroom with wooden benches; angry; rival; extras=2
 Then Hoover brought out a machine without a bag. Dyson knew that idea quite well. In 1999 he went to {gavel}court, and the court agreed that Hoover had copied an important part of it. In the end Hoover paid four million pounds.
+@ a tidy British living room with a patterned carpet; smug; joke; mood=warm
+There is something beautiful about that. In Britain people do not say that they vacuum the carpet. They say that they hoover it. So the man who had been sent away had just beaten the company whose name is the word for {vacuum}cleaning.
 
 == The Car | So was it worth it?
 @ a laundry room with a big colourful washing machine; sad; prop=box

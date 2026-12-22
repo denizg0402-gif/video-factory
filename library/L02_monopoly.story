@@ -31,6 +31,9 @@ facts:
 - By 1937 about 6 million copies were sold and Time magazine named Darrow as inventor. Magie's patent ran out in 1941. She died in 1948.
 - Ralph Anspach, an economics professor in California, published Anti-Monopoly in 1973. Court: lost in 1977, won in 1979, lost again, won in August 1982; the Supreme Court refused the case in 1983; settled in 1985, he was paid for destroyed copies.
 - 80 million sets sold by 1974. In 2012 the official website still named only Darrow. The game was about 30 years old when Darrow saw it.
+- In 1913 a British version called Brer Fox an' Brer Rabbit was sold; in 1932 Daniel Layman sold Finance.
+- After 1977 copies of Anti-Monopoly were destroyed.
+- In 1959 copies shown at an American exhibition in Moscow were stolen. In 2013 a cat replaced the iron.
 
 == The Man on the Box | So where did the game come from?
 @ a warm living room at Christmas with a board game on the table; happy; act=walk_in; mood=warm
@@ -59,6 +62,8 @@ In 1906 Magie and two friends started a small company in New York to sell the ga
 But something odd was happening. The game was spreading without any company. A professor named Scott Nearing used it in his classes. His students drew their own boards, took them home, and taught their friends.
 @ a map room with a big wall map of the eastern United States; amazed
 It moved from university to university. To Smith, to Princeton, to MIT. It moved through groups of Quakers. Everybody who learned it made a copy {pen}by hand. And almost everybody changed a little something.
+@ a small British print shop with wooden type and paper; amazed; mood=warm
+In 1913 it even came out in Britain, under the name of two animals, Brer Fox and Brer Rabbit. In 1932 a man named Daniel Layman sold his own version and called it Finance. So the game was not waiting for an inventor. It was already on {board}kitchen tables all over the country.
 @ a student room with friends' chairs around a table and a lamp; smug; mood=warm; joke
 Today we would say that it went viral. But on the way, the lesson got lost. The serious part, about fair taxes, was dropped. What stayed was the part where you take your friends' money.
 
@@ -107,10 +112,16 @@ In 1973 the economist Ralph Anspach brought out a game called Anti-Monopoly. The
 So Anspach began to dig. He had to show that the game was older than the man on the box. And one by one he found them. The old players. The people from Atlantic City. And Charles Todd, who still remembered his guests, and that one wrong {magnifier}letter.
 @ a solemn courtroom with wooden benches; worried; extras=2
 Then came the {gavel}courts. He lost in 1977. He won in 1979. He lost again. He won again in 1982. A year later the Supreme Court refused to hear the case, and the fight was over.
+@ a rubbish dump with a pile of cardboard boxes; shocked; prop=box; mood=cold
+And while they were fighting, copies of his game were actually {box}destroyed. Think about that picture for a second. A game that makes fun of monopolies is thrown away, because the owner of Monopoly wants it gone. No professor could have explained his subject better.
 
 == Who Won
 @ a warehouse stacked to the ceiling with game boxes; amazed; prop=trophy
 So let us count the winners. By 1974 Parker Brothers had sold 80 million sets. Darrow was rich and famous. Even in 2012, the official website still named only one inventor. It was not Lizzie Magie.
+@ a 1950s exhibition hall in Moscow with American products; smug; joke; extras=2
+Even communism could not stop it. In 1959 the game was shown at an American exhibition in Moscow. When the show was over, the copies had been {lock}stolen. Somebody in the Soviet Union really wanted to own a hotel.
+@ a table with small metal game pieces under a lamp; happy
+And it still changes. In 2013 one of the old playing pieces, the little iron, had to go. A {cat}cat took its place. Nobody has asked the cat how it feels about paying rent.
 @ a small 1900s study with books, a lamp and hand-drawn plans; thinking; mood=warm
 She had built a game to warn the world about people who take everything and leave nothing for the others. And then it happened to her own game.
 @ a warm living room at Christmas with a board game on the table; smug; mood=gold
