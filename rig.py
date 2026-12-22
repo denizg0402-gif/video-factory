@@ -802,7 +802,9 @@ class Puppet:
 
     TIER = 1.12          # close-ups are drawn bigger in 12 % steps instead of being blown up (blurry)
     MAX_UP = 1.7
-    CACHE_BYTES = 1.4e9  # memory budget for drawn sprites
+    # memory budget for drawn sprites, per character. Each drawing is kept twice (for Pillow and for OpenCV); with
+    # the old 1.4 GB per character a test ran out of memory (22 Dec 2026)
+    CACHE_BYTES = 3.5e8
 
     def tier(self, px):
         """Drawing size for a sprite shown `px` pixels tall: the base size, or the next 12 % step above px so
@@ -824,7 +826,7 @@ class Puppet:
                                  facing, arms=(lu, lf, ru, rf), look_dx=eye, sway=sway,
                                  walk=None if walk < 0 else walk / 8.0, nod=nod_)
             self.cache[key] = spr
-            self._bytes = getattr(self, "_bytes", 0) + spr.size[0] * spr.size[1] * 4
+            self._bytes = getattr(self, "_bytes", 0) + spr.size[0] * spr.size[1] * 8
         return self.cache[key]
 
     def sprite(self, emotion, pose, mouth, blink, phase):
