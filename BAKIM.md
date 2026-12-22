@@ -291,3 +291,17 @@ Video render edildikten sonra ve müdür karar vermeden önce artık bir "şirke
 - Prova: `tests/probe_trigger.txt` değişince gerçek yapay zekalarla sadece metin provası çalışır (günlük Groq hakkının üçte birini harcar, sık yapma).
 - Atölyeye Render ustası ve Altyazı ustası eklendi. Konuşma biraz yavaşladı, uzun video altyazısı büyüdü.
 - `title_fixes.json`: elle düzeltilecek başlık/kapak/çeviri; `rescue.py` bir kez uygular.
+
+## 22 Aralık 2026 gece: senaryo kütüphanesi ve sözle eşleşen nesneler
+
+- **Senaryo kütüphanesi (`library/`, `library.py`):** elle yazılmış, kaynaklarından doğrulanmış hikâyeler. Otomasyon her gün önce buradan alır (uzun: `L..`, Short: `S..`), raf bitince yapay zekâ yazarları kendiliğinden devam eder. Bu videolar yazar yapay zekâların günlük hakkını hiç harcamaz. Noel hikâyesi yalnızca 10-25 Aralık arasında kullanılır. Üç kez hata veren dosya atlanır (`library_tries.json`). Yeni hikâye eklemek: `library/OKU.md`.
+- **Nesneler (`objects.py`):** anlatıcı "console" deyince ekranda konsol belirir. 75 çizim kodla yapılıyor (yapay zekâ görseli harcamaz). Yapay zekâ senaryolarında kelimeleri kod kendisi bulur; aynı nesne bir videoda en çok 3 kez çıkar, yüzün üstüne gelmez.
+- **Yüzler:** mutlu karakterlerin düz kaşları kızgın gibi duruyordu; artık kavisli kaş ve gülen ağız var.
+- **Kapaklar:** hikâyenin nesnesi karakterin önünde duruyor; yüz ifadesi o kapağın sözüne göre seçiliyor (`covers.face_for`); marka adı kapakta iki kez yazmıyor.
+- **Tempo:** uzun videonun ilk 40 saniyesinde kamera 2,7 saniyede bir değişiyor; bölüm kartı 1,3 saniye.
+- **Arşivci (`agents.deepen`):** uzun videolarda Wikipedia makalesinin tamamı okunur, 13 yerine ~30 doğrulanmış bilgi toplanır; 16'dan az bilgisi olan hikâye uzun video yapılmaz.
+- **Bağımsız hakem (`llm.ask_judge`):** kaynak kontrolünü önce Gemini yapar (yazan model kendi uydurmasını zor görür). Hakeme her cümlenin ait olduğu paragraf gösterilir (`gates.evidence`).
+- **Arama masası (`search_desk.py`):** insanların YouTube'a yazdığı aramaları etikete ve başlık yazarına verir. Cevap gelmezse hiçbir şey durmaz.
+- Başarısız bir denemeden sonra konu "kullanıldı" sayılmaz (`git checkout -- topics.json produced.json`).
+- Prova: `tests/dryrun_trigger.txt` içine `long images=3` yazılırsa tam prova az görselle yapılır, yayınlanmaz.
+

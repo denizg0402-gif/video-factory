@@ -258,6 +258,14 @@ def main(argv):
         msg += "\n\n" + "\n".join(analyst.weekly(items, today=today))
     except Exception as e:  # noqa: BLE001
         print("analyst skipped:", str(e)[:120])
+    try:  # hand-written scripts still waiting (library.py)
+        import json as _json  # noqa: PLC0415
+        import library  # noqa: PLC0415
+        used = _json.load(open("topics.json")) if os.path.exists("topics.json") else []
+        msg += (f"\n\nSenaryo rafi: {len(library.shelf('long', used))} uzun, {len(library.shelf('short', used))} Short hazir"
+                " (raf bitince yapay zeka yazarlari devam eder)")
+    except Exception as e:  # noqa: BLE001
+        print("library count skipped:", str(e)[:120])
     print(msg)
     topic = os.environ.get("NTFY_TOPIC")
     if topic and topic != "none":  # 'none' = quiet test run

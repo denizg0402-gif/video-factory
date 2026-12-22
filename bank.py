@@ -13,6 +13,8 @@ import json
 import os
 import sys
 
+import library
+
 BANK = "bank"
 MAX = 3
 
