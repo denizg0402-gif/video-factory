@@ -1080,8 +1080,8 @@ def main():
         extras.append((t_sub, t_sub + 3.0, "Sub", "SUBSCRIBE FOR A NEW STORY EVERY DAY"))
         fx_events.append((t_sub, "pop"))
 
-    for name, parts in (("video", video_parts), ("audio", audio_parts)):
-        (WORK / f"{name}.txt").write_text("".join(f"file '{p}'\n" for p in parts))
+    for track, parts in (("video", video_parts), ("audio", audio_parts)):
+        (WORK / f"{track}.txt").write_text("".join(f"file '{p}'\n" for p in parts))
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "video.txt"),
          "-c", "copy", str(WORK / "video.mp4")])
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "audio.txt"),
@@ -1112,7 +1112,7 @@ def main():
     thumbnails(o, WORK / "video.mp4", thumb_imgs, ending=" ".join(s["narration"] for s in chapters[-1][-3:]))
 
     found = o.get("searches") or (search_desk.suggestions(name) if o.get("library") else [])
-    tags = agents.smart_tags(o.get("brand"), o.get("topic"), o.get("angle"),
+    tags = agents.smart_tags(name or o.get("brand"), o.get("topic"), o.get("angle"),
                              found[:4] + [t.strip().lstrip("#") for t in o.get("tags", [])], limit=18)
     if ch_marks:  # YouTube only shows chapters when the first one starts at 0:00 and each lasts 10 s or more
         ch_marks[0] = (0.0, ch_marks[0][1])

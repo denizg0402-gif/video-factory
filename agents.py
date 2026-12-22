@@ -1682,10 +1682,12 @@ def smart_tags(brand, topic, angle, given=(), limit=15):
     and context, so precise beats many)."""
     brand = " ".join(str(brand or "").split())
     out = []
+    real = set(re.findall(r"[a-z0-9'&.-]+", f"{brand} {topic} {' '.join(str(g) for g in given or [] if ' ' in str(g))}".lower()))
 
     def add(t):
         t = str(t).replace("#", "").replace(",", " ")
-        t = re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=\d)(?=[A-Za-z])", " ", t)  # 'SecretFormula' -> 'Secret Formula'
+        if " " not in t.strip() and t.strip().lower() not in real:  # 'SecretFormula' -> 'Secret Formula', never
+            t = re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=\d)(?=[A-Za-z])", " ", t)  # 'PlayStation' -> 'Play Station'
         t = " ".join(t.split()).strip(" .-")
         if 2 <= len(t) <= 40 and t.lower() not in (x.lower() for x in out):
             out.append(t)

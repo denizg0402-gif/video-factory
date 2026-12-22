@@ -888,7 +888,7 @@ def write_short(used, S):
         S.log("publishing", "Toplantı odası", "fixed" if mins.get("changed") else "ok", meeting.summary(mins))
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
-    data["tags"] = agents.smart_tags(data.get("brand"), data.get("topic"), data.get("angle"), data["searches"][:4] +
+    data["tags"] = agents.smart_tags(name or data.get("brand"), data.get("topic"), data.get("angle"), data["searches"][:4] +
                                      [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])])
     q = re.sub(r"\s+", " ", norm_text(data.get("comment_question") or "")).strip()
     if 10 <= len(q) <= 110 and q.endswith("?") and agents._nums_ok(q, agents._numbers(known)):
@@ -918,7 +918,7 @@ def main():
     try:
         if story:  # written by hand, every fact checked against its source: straight to voice and pictures
             data = library.as_short(story)
-            data["tags"] = agents.smart_tags(data["brand"], data["topic"], data["angle"],
+            data["tags"] = agents.smart_tags(data["name"], data["topic"], data["angle"],
                                              search_desk.suggestions(data["name"])[:4] + data["tags"], limit=18)
             S.log("content", "Senaryo kütüphanesi", "ok", f"{story['file']}: {data['title'][:70]}", topic=data["topic"],
                   angle=data["angle"])
@@ -1008,8 +1008,8 @@ def main():
         offset += length
         print(f"Scene {i + 1}/{len(data['scenes'])} done ({length:.1f}s, {kind})")
 
-    for name, parts in (("video", video_parts), ("audio", audio_parts)):
-        (WORK / f"{name}.txt").write_text("".join(f"file '{p}'\n" for p in parts))
+    for track, parts in (("video", video_parts), ("audio", audio_parts)):
+        (WORK / f"{track}.txt").write_text("".join(f"file '{p}'\n" for p in parts))
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "video.txt"),
          "-c", "copy", str(WORK / "video.mp4")])
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "audio.txt"),
