@@ -1,21 +1,16 @@
 Groq model: openai/gpt-oss-120b
-Agent 'researcher' (Wikipedia): SUPPORTED - The New Coke Flop That Made America Beg for the Old Formula (10 facts from Wikipedia: New Coke)
-Agent 'archivist': 10 more facts from the whole article (33597 characters), 20 in all
+Agent 'researcher' (Wikipedia): SUPPORTED - The New Coke Flop That Made America Beg for the Old Formula (9 facts from Wikipedia: New Coke)
+Agent 'archivist': 11 more facts from the whole article (33597 characters), 20 in all
   room: gemini:gemini-3.8-flash: 503 {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
-  room: gemini:gemini-3.8-flash: 503 {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
-  room: gemini:gemini-3.8-flash has no script (i:gemini-3.8-flash: 503 {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary)
-Room: gemini:gemini-3.6-flash wrote 173 words, 8 scenes, ear 98
-Room: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free wrote 155 words, 8 scenes, ear 90
-Room: openrouter:nvidia/nemotron-3.5-super-vl:free wrote 167 words, 8 scenes, ear 90
+Room: gemini:gemini-3.8-flash wrote 170 words, 8 scenes, ear 66
+  room: openrouter:z-ai/glm-5.3:free: empty answer
+  rate limited, waiting 22s
+  room: openrouter:z-ai/glm-5.3:free: empty answer
+  room: openrouter:z-ai/glm-5.3:free has no script (the writers' room is empty: openrouter:z-ai/glm-5.3:free: empty answer)
+Room: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free wrote 172 words, 8 scenes, ear 83
   rate limited, waiting 22s
   rate limited, waiting 22s
   room: openrouter:prime-intellect/intellect-4:free: 429 rate limited (retry in 20s): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"prime-intellect/intellect-4:fre
@@ -23,15 +18,7 @@ Room: openrouter:nvidia/nemotron-3.5-super-vl:free wrote 167 words, 8 scenes, ea
   rate limited, waiting 22s
   room: openrouter:prime-intellect/intellect-4:free: 429 rate limited (retry in 20s): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"prime-intellect/intellect-4:fre
   room: openrouter:prime-intellect/intellect-4:free has no script (t/intellect-4:free: 429 rate limited (retry in 20s): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"prime-intellect/intellect-4:fre)
-  room: groq:openai/gpt-oss-120b: empty answer
-  rate limited, waiting 6s
-  room: groq:openai/gpt-oss-120b: empty answer
-  room: groq:openai/gpt-oss-120b has no script (the writers' room is empty: groq:openai/gpt-oss-120b: empty answer)
-  rate limited, waiting 22s
-  rate limited, waiting 22s
-  room: groq:qwen/qwen3.8-27b: 429 rate limited (retry in 20s): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m95sysrteq6v6yh7
-  rate limited, waiting 22s
-  rate limited, waiting 22s
-  room: groq:qwen/qwen3.8-27b: 429 rate limited (retry in 20s): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m95sysrteq6v6yh7
-  room: groq:qwen/qwen3.8-27b has no script (q:qwen/qwen3.8-27b: 429 rate limited (retry in 20s): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m95sysrteq6v6yh7)
-LLM tokens this run: gemini-3.6-flash 9462, nemotron-3-ultra-550b-a55b:free 13060, nemotron-3.5-super-vl:free 22018, gpt-oss-120b 14830, gpt-oss-20b 4400
+Room: gemini:gemini-3.7-flash wrote 179 words, 8 scenes, ear 82
+Room: Yazar odası: gemini-3.8-flash: 170 kelime, kulak 66 | nvidia/nemotron-3-ultra-550b-a55b: 172 kelime, kulak 83 | gemini-3.7-flash: 179 kelime, kulak 82
+Room: Okuma provası: seçilen: nvidia/nemotron-3-ultra-550b-a55b - Script A feels like sharp storytelling with a great counterintuitive sales twist and loop, whereas Script B sounds like a school article that ends with a preachy lecture.; 3 zayıf sahne
+Room: 8 scenes rewritten, ear 83 -> 95, unproven 0 -> 0, words 172 -> 180

@@ -1,88 +1,24 @@
 FACT SHEET
-F1. In April 1985 New Coke was introduced in the United States
-F2. It was renamed Coke II in 1990 and discontinued in July 2002
-F3. The company hotline 1-800-GET-COKE received over 1,500 calls per day compared to around 400 before the change
-F4. The Coca-Cola Company received over 40,000 calls and letters expressing anger or disappointment
-F5. Gay Mullins formed the Old Cola Drinkers of America on May 28 (1985) and his organization eventually received over 60,000 phone calls
-F6. Within three months the original formula was reintroduced as “Coca-Cola Classic”
-F7. New Coke’s sales dwindled to a three percent share of the market by the end of 1985
-F8. The New Coke episode lasted only 77 days before Coca-Cola Classic was reintroduced
-F9. Coca-Cola’s sales were up 8 percent over the same period as the year before in cities where New Coke was launched
-F10. Bottles and cans continued to bear the “Coca-Cola Classic” title until January 2009 when the word “Classic” was dropped from 16-US-fluid-ounce (470 ml) bottles in parts of the southeastern United States
-F11. Coca-Cola introduced the new formula with marketing pushes in New York City, where workers renovating the Statue of Liberty for its centenary in 1986 were given free cans, and Washington, D.C., where thousands of cans were given away in Lafayette Park.
+F1. New Coke was introduced by the Coca-Cola Company in the United States in April 1985.
+F2. It was renamed Coke II in 1990 and was discontinued in July 2002.
+F3. The company received over 40,000 calls and letters expressing anger or disappointment after the change.
+F4. The Coca-Cola hotline, 1-800-GET-COKE, received over 1,500 calls per day compared to around 400 before the change.
+F5. Gay Mullins formed the Old Cola Drinkers of America on May 28 1985 to lobby for the old formula and his organization eventually received over 60,000 phone calls.
+F6. A judge quickly dismissed Mullins’s class-action lawsuit, saying he preferred the taste of Pepsi.
+F7. New Coke lasted only 77 days before Coca-Cola reintroduced Coca-Cola Classic.
+F8. Sales of New Coke were up 8 percent over the same period as the year before its launch.
+F9. Bottles and cans continued to bear the “Coca-Cola Classic” title until January 2009, when the company stopped printing the word “Classic” on 16-US-fluid-ounce (470 ml) bottles in parts of the southeastern United States.
+F10. Coca-Cola introduced the new formula with marketing pushes in New York City, where workers renovating the Statue of Liberty for its centenary in 1986 were given free cans, and Washington, D.C., where thousands of cans were given away in Lafayette Park.
+F11. As soon as New Coke was introduced, the formula was already available at McDonald's and other drink fountains in the United States.
 F12. Sales figures from those cities and other areas where it had been introduced, such as Miami and Detroit, showed a reaction that went as the market research had predicted.
 F13. Three quarters of the respondents said they would buy New Coke again.
-F14. Gay Mullins, a Seattle retiree looking to start a public relations firm with $120,000 of borrowed money, formed the Old Cola Drinkers of America on May 28 to lobby Coca-Cola to either reintroduce the old formula or sell it to someone else.
-F15. The executives feared social peer pressure was now affecting their bottom line.
-F16. Many consumers even began trying to obtain original Coca-Cola from overseas markets, where New Coke had not yet been introduced, as domestic stocks of the old drink were exhausted.
-F17. Company chemists quietly reduced the acidity level of the new formula, allowing its sweetness to be better perceived.
-F18. The 20 bottlers still suing the Coca-Cola company made much of the formula change in their legal arguments.
-F19. Bottlers, especially in the South, were also tired of facing personal attacks over the change; many reported that some acquaintances and even friends and relatives had actually ostracized them or had expressed their displeasure over New Coke in other emotionally hurtful ways.
-F20. On June 23, several of the bottlers voiced these complaints in a private meeting with Coca-Cola executives at the company's headquarters in Atlanta.
+F14. A psychiatrist whom Coke had hired to listen in on calls told executives that many people sounded as if they were discussing the death of a family member.
+F15. Chicago Tribune columnist Bob Greene wrote some widely reprinted pieces ridiculing the new flavor and expressing anger at Coke's executives for having changed it.
+F16. Ads for New Coke were booed heavily when they appeared on the scoreboard at the Houston Astrodome.
+F17. Gay Mullins, a Seattle retiree looking to start a public relations firm with $120,000 of borrowed money, formed the Old Cola Drinkers of America on May 28 to lobby Coca-Cola to either reintroduce the old formula or sell it to someone else.
+F18. In two informal blind taste tests, Mullins either failed to distinguish New Coke from old or expressed a preference for New Coke.
+F19. The 20 bottlers still suing the Coca-Cola company made much of the formula change in their legal arguments.
+F20. Bottlers, especially in the South, were also tired of facing personal attacks over the change; many reported that some acquaintances and even friends and relatives had actually ostracized them or had expressed their displeasure over New Coke in other emotionally hurtful ways.
 Small odd details (true, good for humour):
-- A letter to CEO Roberto Goizueta was addressed to “Chief Dodo, the Coca-Cola Company”
-- Goizueta threw a tenth-anniversary party for New Coke in 1995 and kept drinking it until his death in 1997
-
-
-######## gemini:gemini-3.6-flash
-null
-
-== The Story
-
-In April 1985, a company launched New Coke, and the whole country got angry. Test drinkers liked the sweeter taste. But buyers hated the change.
-
-At first, the plan looked smart. They gave free cans to workers fixing the Statue of Liberty. Most test drinkers said yes.
-
-You see, it is like a school lunch menu. Give children a sweeter snack, and they smile. But touch their favorite meal, and they panic.
-
-Soon, the old drink vanished. The company received over forty thousand angry calls and letters. One letter was addressed to Chief Dodo.
-
-Then the phone hotline got fifteen hundred calls a day. People even bought original cans from overseas. Stocks ran out fast.
-
-Executives saw the anger. People did not buy only a drink. They were defending their favorite school lunch.
-
-After seventy-seven days, the original formula returned as Coca-Cola Classic. The big disaster was over. Sales went up eight percent.
-
-So if you ever change something people love, be careful. You never know when they might fight back. After all,
-
-######## openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
-null
-
-== The Story
-
-New Coke arrived in April 1985. The company was absolutely sure about it. Tests said people loved it.
-
-Three quarters would buy again. The market research was very clear indeed. Then the phones started ringing.
-
-Fifteen hundred calls a day. Before it was only four hundred a day. Letters called the boss Chief Dodo.
-
-Gay Mullins in Seattle started a club. He borrowed money for the project. Soon sixty thousand people called him.
-
-Bottlers in the South were ostracized. Even close friends stopped talking to them. They flew to Atlanta.
-
-Seventy seven days later the old formula returned. It was called Coca Cola Classic. Sales went up eight percent.
-
-The crisis worked just like a commercial for the old drink. The company changed it then brought it back. It worked like school lunch.
-
-The children scream at the change. You bring the old one back. They eat with clean plates now. And that is why
-
-######## openrouter:nvidia/nemotron-3.5-super-vl:free
-null
-
-== The Story
-
-The Coca-Cola Company changed its famous taste in 1985. They called the new soda New Coke in April. Nobody wanted it.
-
-Roberto Goizueta ran the very big company. He wanted far more people drinking it every single day. So he launched it.
-
-People drank that brown soda every single day. It was part of their daily routines. Suddenly, the old taste mattered.
-
-Before, four hundred calls came daily. Then fifteen hundred angry calls came daily. Like taking a school lunch away.
-
-Gay Mullins, a retiree, started a protest club. He desperately wanted the old cola formula back. The bosses finally said yes.
-
-The company tasted only small sweet sips. It did not drink a whole very big can. Like eating one bite of lunch.
-
-The famous old drink returned as Coca-Cola Classic very soon. New Coke lasted only seventy-seven sad days. Then it disappeared fast.
-
-You see, taking something away makes people miss it terribly badly. Imagine a school lunch disappearing forever tomorrow. And that is why
+- Goizueta threw a tenth-anniversary party for New Coke in 1995 and continued to drink it until his death in 1997.
+- Cosby ended his long-time advertising for Coca-Cola, claiming his commercials praising the new formula had hurt his credibility.
