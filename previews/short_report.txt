@@ -1,116 +1,93 @@
-Story angle: THE NUMBERS: one shocking number and the true story behind it
-Agent 'researcher' (Wikipedia): SUPPORTED - Rudolph Was a Department Store Giveaway (11 facts from Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward)
-Agent 'story editor': a seed story - Montgomery Ward: Rudolph Was a Department Store Giveaway
-Script by call_groq: Why Montgomery Ward Gave Away Rudolph
-Agent 'retention editor': improved 3 of 9 scenes
-Agent 'fact checker': corrected 0 scenes
-Agent 'source checker': corrected 1 scenes against the research text
-Agent 'web fact checker' unavailable: ['gemini-3.8-flash: out of quota']
-Agent 'comedy writer': added jokes to 1 scenes
-Agent 'producer': 2 rewrites ignored (too long/short or unchanged)
-Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 1 scenes | weakest: scene 3, scene 5, scene 6
-Agent 'length editor': 140 -> 151 words
-Agent 'hook doctor': new opening (6 -> 9): A department store gave away 2.4 million booklets and created a timeless Christmas legend.
-Agent 'fact checker': corrected 1 scenes
-Agent 'standards editor': invented quote removed: The board called it "innovative branding."
-Agent 'numbers desk': every number in the narration is in the research
-Agent 'copy desk': the English is clean (0 notes, none needed a fix)
-Agent 'packager': new titles and thumbnail text
-Agent 'standards editor': titles and description are truthful
-Agent 'translator': titles in 4 languages (es, pt, fr, de)
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (45.2s)
-SECONDS: 447
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 5 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 6 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (54.8s)
+SECONDS: 463
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
 TITLE:
-How Montgomery Ward Turned 2.4 M Booklets Into a Legend
+Why Millions in Japan Eat KFC at Christmas
 
 DESCRIPTION:
-Would you have given away a bestseller for free? 👇
+What do you eat on Christmas Day? 👇
 
-Discover how a cheap Christmas giveaway turned into a timeless holiday legend. The numbers behind the story will surprise you.
+In Japan, Christmas dinner often comes in a bucket, and you had better order it weeks ahead. It all started with one store manager and an idea from 1974.
 
 #Shorts #business #brandstory
 
 TAGS:
-Montgomery Ward, Montgomery Ward history, Montgomery Ward story, Montgomery Ward documentary, Rudolph Department Store Giveaway, business, brand, history, Rudolph, business facts, surprising numbers, business stories, animated business story, Boardroom Tales
+KFC, KFC history, KFC story, KFC documentary, Japan Eats KFC Christmas, kfc history logo, kfc history documentary, kfc history channel, KFC Japan, KFC Christmas, Kentucky for Christmas, Japan Christmas, Takeshi Okawara, risky business decisions, big bet, business stories, animated business story, Boardroom Tales
 
 OTHER TITLE OPTIONS:
-- Inside Montgomery Ward's 1939 Giveaway That Created Rudolph
-- Montgomery Ward's 2.4 M Booklet That Made Rudolph a Holiday Icon
-- Why Montgomery Ward Gave Away 2.4 M Booklets and Won Christmas
-- The Cheap Giveaway Nobody Saw Coming: Montgomery Ward's Rudolph
+- How KFC Became Japan's Christmas Dinner
+- Japan Orders Its Christmas Chicken Weeks Ahead
 
-STORY ANGLE: THE NUMBERS: one shocking number and the true story behind it
-FACT CHECKER AGENT CORRECTED: (source) The source says May considered the names and created the story, but the sketches were by illustrator Denver Gillen; May did not sketch the reindeer himself.; (source) The source mentions the giveaway was meant to save money and promote holiday sales, but does not specify coat sales.
-PRODUCER SCORES: {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}
-AI IMAGES USED: 7 | SCENES: {'ai background': 7, 'chart': 1, 'loop': 1}
+STORY ANGLE: THE GAMBLE: one risky decision that changed everything
+FACT CHECKER AGENT CORRECTED: nothing
+PRODUCER SCORES: -
+AI IMAGES USED: 2 | SCENES: {'ai background': 2, 'reused background': 5, 'loop': 1}
 
 CHECK BEFORE UPLOAD (verify these facts online):
-- Rudolph created in 1939 by Robert L. May for Montgomery Ward
-- First year distribution 2.4 million copies
-- May considered naming the reindeer Rollo before Rudolph
-- Red nose was a 1930s symbol of chronic alcoholism
-- USPS issued Rudolph stamps on November 6, 2014
+
 
 STUDIO REPORT:
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 2 düzeltme
-Kalite: 8 iş, 2 düzeltme
+İçerik: 1 iş
 Yapım: 1 iş
-Yayın: 2 iş
-Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 45 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.08 değişim/10 sn | 4 dilde başlık
+Konu: Why Japan Eats KFC at Christmas | süre 55 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.11 değişim/10 sn | 4 dilde başlık
 -----
 GENEL MÜDÜR: ONAYLANDI
-İçerik: 6 iş, 2 düzeltme
-Kalite: 8 iş, 2 düzeltme
+İçerik: 1 iş
 Yapım: 1 iş
-Yayın: 2 iş
-Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 45 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.08 değişim/10 sn | 4 dilde başlık-----
+Konu: Why Japan Eats KFC at Christmas | süre 55 sn | başlık/açıklama 10/10 | görüntü 10/10 | tempo 5.11 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "short",
- "title": "How Montgomery Ward Turned 2.4 M Booklets Into a Legend",
- "description": "Would you have given away a bestseller for free? 👇\n\nDiscover how a cheap Christmas giveaway turned into a timeless holiday legend. The numbers behind the story will surprise you.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
+ "title": "Why Millions in Japan Eat KFC at Christmas",
+ "description": "What do you eat on Christmas Day? 👇\n\nIn Japan, Christmas dinner often comes in a bucket, and you had better order it weeks ahead. It all started with one store manager and an idea from 1974.\n\nSources checked: Atlas Obscura, Business Insider, Time Out Tokyo\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory",
  "tags": [
-  "Montgomery Ward",
-  "Montgomery Ward history",
-  "Montgomery Ward story",
-  "Montgomery Ward documentary",
-  "Rudolph Department Store Giveaway",
-  "business",
-  "brand",
-  "history",
-  "Rudolph",
-  "business facts",
-  "surprising numbers",
-  "business stories",
-  "animated business story",
-  "Boardroom Tales"
+  "KFC",
+  "KFC history",
+  "KFC story",
+  "KFC documentary",
+  "Japan Eats KFC Christmas",
+  "kfc history logo",
+  "kfc history documentary",
+  "kfc history channel",
+  "KFC Japan",
+  "KFC Christmas",
+  "Kentucky for Christmas",
+  "Japan Christmas",
+  "Takeshi Okawara",
+  "risky business decisions",
+  "big bet"
  ],
- "thumbnail": null,
+ "thumbnail": "thumbnail_short.jpg",
  "localizations": {
   "es": {
-   "title": "Cómo Montgomery Ward convirtió 2.4 M folletos en una leyenda",
-   "description": "¿Te habría regalado un bestseller gratis? 👇 Descubre cómo un regalo navideño barato se transformó en una leyenda atemporal. Los números detrás de la historia te sorprenderán.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Por qué millones de japoneses comen KFC en Navidad",
+   "description": "Todo empezó con el encargado de una tienda y una campaña de 1974.\n\nSources checked: Atlas Obscura, Business Insider, Time Out Tokyo\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "pt": {
-   "title": "Como Montgomery Ward transformou 2,4 M de folhetos em uma lenda",
-   "description": "Você teria dado um best-seller de graça? 👇 Descubra como um presente de Natal barato se tornou uma lenda atemporal. Os números por trás da história vão te surpreender.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Por que milhões no Japão comem KFC no Natal",
+   "description": "Tudo começou com o gerente de uma loja e uma campanha de 1974.\n\nSources checked: Atlas Obscura, Business Insider, Time Out Tokyo\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "fr": {
-   "title": "Comment Montgomery Ward a transformé 2,4 M de brochures en une légende",
-   "description": "Auriez‑vous distribué un best-seller gratuitement ? 👇 Découvrez comment un cadeau de Noël bon marché est devenu une légende intemporelle. Les chiffres derrière l’histoire vous étonneront.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Pourquoi des millions de Japonais mangent KFC à Noël",
+   "description": "Tout a commencé avec un gérant de restaurant et une campagne de 1974.\n\nSources checked: Atlas Obscura, Business Insider, Time Out Tokyo\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   },
   "de": {
-   "title": "Wie Montgomery Ward 2,4 M Broschüren zu einer Legende machte",
-   "description": "Würdest du einen Bestseller kostenlos verschenken? 👇 Erfahre, wie ein günstiges Weihnachtsgeschenk zu einer zeitlosen Legende wurde. Die Zahlen dahinter werden dich überraschen.\n\nSources checked: Wikipedia: Rudolph the Red-Nosed Reindeer, Wikipedia: Montgomery Ward, Wikipedia: John Montgomery Ward, Wikipedia: Aaron Montgomery Ward\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
+   "title": "Warum Millionen Japaner an Weihnachten KFC essen",
+   "description": "Alles begann mit einem Filialleiter und einer Kampagne von 1974.\n\nSources checked: Atlas Obscura, Business Insider, Time Out Tokyo\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#Shorts #business #brandstory"
   }
  },
  "alt_titles": [
-  "Inside Montgomery Ward's 1939 Giveaway That Created Rudolph",
-  "Montgomery Ward's 2.4 M Booklet That Made Rudolph a Holiday Icon",
-  "Why Montgomery Ward Gave Away 2.4 M Booklets and Won Christmas"
+  "How KFC Became Japan's Christmas Dinner",
+  "Japan Orders Its Christmas Chicken Weeks Ahead"
  ],
  "video": "short.mp4",
  "hold": [],
@@ -120,12 +97,12 @@ Konu: Rudolph Was a Department Store Giveaway | yapımcı puanı 7.0/10 | süre 
   "thumbnail_score": null,
   "picture_score": 10,
   "pacing": {
-   "changes": 23,
-   "per_10s": 5.08,
-   "longest_still": 0.7,
-   "longest_at": 44.5
+   "changes": 28,
+   "per_10s": 5.11,
+   "longest_still": 0.5,
+   "longest_at": 54.0
   },
-  "seconds": 45.2,
+  "seconds": 54.8,
   "warnings": []
  }
 }
