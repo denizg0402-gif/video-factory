@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import acting
 import agents
+import covers
 import meeting
 import bank
 import gates
@@ -132,6 +133,19 @@ def speakable(text):
     t = re.sub(r"~\s*(?=[$\d])", "about ", t)
     t = re.sub(r"(?<=\w)\s*&\s*(?=\w)", " and ", t)
     t = re.sub(r"(?<=\d)\s*(?:x|×)(?=\s|$|[.,])", " times", t)  # '10x' -> '10 times'
+    # written shorthand a voice reads badly ('US$35' was captioned like that, '$1.5M' was read 'one point five em')
+    t = re.sub(r"\bUS\$\s*(?=\d)", "$", t)
+    for unit, word in (("M|MM|mn|mln", "million"), ("B|bn|bln", "billion"), ("T|tn", "trillion"), ("K|k", "thousand")):
+        t = re.sub(rf"(?<=\d)\s?(?:{unit})(?![\w-])", f" {word}", t)
+    t = re.sub(r"(?<![\w])(?:No\.|#)\s?(?=\d)", "number ", t)
+    for short, full in (("vs", "versus"), ("approx", "about"), ("incl", "including"), ("dept", "department"),
+                        ("govt", "government"), ("yrs", "years"), ("yr", "year")):
+        t = re.sub(rf"\b{short}\b\.?(?=\s)", full, t, flags=re.I)
+    t = re.sub(r"\s*\be\.g\.,?\s*", " for example ", t)
+    t = re.sub(r"\s*\bi\.e\.,?\s*", " that is ", t)
+    t = re.sub(r"\s*\(([^()]{1,60})\)", r", \1,", t)         # brackets have no sound
+    t = re.sub(r",\s*([.,;!?])", r"\1", t)
+    t = t.replace(";", ",").replace(" / ", " or ")
     return re.sub(r"[ \t]+", " ", t).strip()
 
 
@@ -160,7 +174,10 @@ def real_claim(x):
 
 
 def build_prompt(used, angle, pick=None):
+    name = agents.famous_name(pick) if pick else ""
     chosen = (f"Tell THIS story: {pick['topic']} (brand: {pick['brand']}). "
+              + (f"Viewers know it as '{name}': use that name in the title and say it in the first sentence.\n"
+                 if name and name != pick["brand"] else "")
               + (f"In one sentence: {pick['story']}\n" if pick.get("verified") and pick.get("story")
                  else f"Possible opening: {pick['hook']}\n")
               + agents.fact_sheet(pick) if pick else
@@ -189,11 +206,13 @@ def build_prompt(used, angle, pick=None):
         "give its best idea away?'): it keeps people watching past the first swipe point. "
         "Each scene follows from the previous one ('but', 'so', 'then'), never a list of dates. Present tense "
         "storytelling, contractions, sentences around 12 words.\n"
+        "- Tell ONE flowing story: never mention the video, a chart, a counter, the screen or 'stay tuned'. Stay in "
+        "one tense. Introduce every person with full name and role the first time.\n"
         "- Humor is observational: point out the irony or absurdity of what REALLY happened (e.g. 'They had one "
         "job.'), not random comparisons with unrelated things.\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
-        "- Total narration 185-210 words (about 60-65 seconds: the 15 most-watched Shorts in this style all run "
+        "- Total narration 165-185 words (about 60-65 seconds: the 15 most-watched Shorts in this style all run "
         "0:56-1:06), 9-11 scenes, conversational English, short punchy sentences, "
         "told like a cartoon story: a character, a goal, a problem, ONE surprising twist near the end. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
@@ -567,7 +586,8 @@ def write_ass(words, path, hook_text="", skip=()):
 def sources_line(sources):
     """'Sources: ...' for the description - shows the facts were checked (trust + original-content signal)."""
     s = [str(x).strip() for x in (sources or []) if str(x).strip()]
-    made = ("Original characters, animation and music by Boardroom Tales. Story researched and fact-checked; "
+    made = ("\U0001F514 A new true business story every day - subscribe so you don't miss the next one.\n"
+            "Original characters, animation and music by Boardroom Tales. Story researched and fact-checked; "
             "script and voice made with AI assistance.\n\n")
     return ("Sources checked: " + ", ".join(s[:6]) + "\n" + made) if s else made
 
@@ -734,10 +754,16 @@ def final_desks(S, scenes, pick, web_notes, context, brand="", kind="short", sto
     language, grammar, native English, plain English, opening, length, acting - one by one. A gate that
     cannot be passed stops this script (gates.GateFailed); the normal fallback takes over."""
     pick = pick or {}
+    for s in scenes:  # shorthand ('US$1.5M') is written out before the desks read it
+        s["narration"] = speakable(s["narration"])
     source = "\n".join([agents.fact_sheet(pick), str(pick.get("source_text", "")), " ".join(pick.get("facts") or []),
                         " ".join(str(n) for n in (web_notes or []))])
-    return gates.run(S, scenes, ask=ask_light, source=source, context=context, brand=brand, kind=kind,
-                     story=history_entry(brand, (pick or {}).get("topic", ""), pick))
+    report = gates.run(S, scenes, ask=ask_light, source=source, context=context, brand=brand, kind=kind,
+                       story=history_entry(pick.get("brand") or brand, pick.get("topic", ""), pick))
+    dropped = agents.check_counters(scenes)  # last, because every desk above may have changed the words
+    if dropped and S is not None:
+        S.log("quality", "Grafik denetçisi (son)", "fixed", f"{dropped} anlamsız sayaç kaldırıldı")
+    return report
 
 
 def history_entry(brand, topic, pick=None):
@@ -748,7 +774,7 @@ def history_entry(brand, topic, pick=None):
     return f"{base} [wiki:{wiki}]" if wiki else base
 
 
-SHORT_WORDS = 195  # Short narration target, ~60 s (dry runs: 152 words = 46 s); the top story Shorts run 0:56-1:06
+SHORT_WORDS = 172  # Short narration target, ~62 s at the calmer voice speed; the top story Shorts run 0:56-1:06
 
 
 def write_short(used, S):
@@ -756,6 +782,9 @@ def write_short(used, S):
     Returns the finished script (render-ready). Raises SystemExit when no AI writer works."""
     data = generate_script(used)
     words0 = sum(len(s["narration"].split()) for s in data["scenes"])
+    name = agents.famous_name(data.get("pick"), data.get("brand", "")) or data.get("brand", "")
+    data["name"] = name
+    print("The name viewers know:", name)
     S.log("content", "Hikaye avcısı + araştırmacı", "ok" if data.get("pick") else "warn",
           (data.get("pick") or {}).get("topic", "no verified story, free writing"), topic=data.get("topic") or data["title"])
     S.log("content", "Senarist", "ok", f"{len(data['scenes'])} scenes, {words0} words", angle=data.get("angle", ""))
@@ -789,7 +818,7 @@ def write_short(used, S):
         data["title"] = better_title
     # length: the top story Shorts run about a minute; a 38 s draft gets more true detail, a long one is cut
     agents.expand(ask, data["scenes"], SHORT_WORDS, agents.fact_sheet(data.get("pick")))
-    agents.shorten(ask, data["scenes"], 218)  # at most ~66 seconds
+    agents.shorten(ask, data["scenes"], 190)  # at most ~68 seconds
     hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short",
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")
@@ -797,13 +826,13 @@ def write_short(used, S):
     agents.drop_invented_quotes(data["scenes"], agents.fact_sheet(data.get("pick")) + " " +
                                 str((data.get("pick") or {}).get("source_text", "")))
     data["gates"] = final_desks(S, data["scenes"], data.get("pick"), web_notes, context,
-                                brand=data.get("brand", ""), kind="short")
+                                brand=name, kind="short")
     n = agents.headlines(ask_light, data["scenes"], agents.fact_sheet(data.get("pick")), n=1, gap=3,
                          skip=(0, len(data["scenes"]) - 1))
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
-    pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), data.get("brand") or data.get("topic", ""),
+    pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), name or data.get("topic", ""),
                         agents.fact_sheet(data.get("pick")), kind="short")
     known = "\n".join([" ".join(s["narration"] for s in data["scenes"]), agents.fact_sheet(data.get("pick")),
                        str((data.get("pick") or {}).get("source_text", ""))])
@@ -812,6 +841,10 @@ def write_short(used, S):
     data["title"] = own["titles"][0] if own.get("titles") else agents._calm_caps(data["title"])
     data["description"] = own.get("description", data.get("description", ""))
     # standards editor: no title / on-screen text / description may promise something untrue
+    seed = agents.seed_title(data.get("pick"), name, "short")
+    if seed and pk.get("titles"):  # the hand-written headline of a seed story competes too
+        pk["titles"] = list(dict.fromkeys(pk["titles"] + [seed]))
+    data["title"] = (agents.plain_titles([data["title"]]) or [data["title"]])[0]
     cand = list(dict.fromkeys([data["title"]] + [str(t) for t in (pk.get("titles") or [])]))
     good, data["description"], bad_screen, safe = agents.claim_check(
         ask_light, cand, data.get("description", ""), [data.get("hook_text", "")], agents.fact_sheet(data.get("pick")),
@@ -837,8 +870,8 @@ def write_short(used, S):
             best = int(pk.get("best_title", 0))
         except (TypeError, ValueError):
             best = 0
-        titles = [agents.fix_brand_glue(t, data.get("brand", "")) for t in titles]
-        best = agents.pick_title(titles, best, data.get("brand", ""), "short")
+        titles = [agents.fix_brand_glue(agents.fix_brand_glue(t, name), data.get("brand", "")) for t in titles]
+        best = agents.pick_title(titles, best, name, "short")
         best, mins = meeting.decide(ask, titles, best, " ".join(s["narration"] for s in data["scenes"]),
                                     [data.get("hook_text", "")], "short")
         S.log("publishing", "Toplantı odası", "fixed" if mins.get("changed") else "ok", meeting.summary(mins))
@@ -849,7 +882,15 @@ def write_short(used, S):
     q = re.sub(r"\s+", " ", norm_text(data.get("comment_question") or "")).strip()
     if 10 <= len(q) <= 110 and q.endswith("?") and agents._nums_ok(q, agents._numbers(known)):
         data["description"] = f"{q} 👇\n\n{data.get('description', '')}".strip()  # the comment prompt
-    data["localizations"] = agents.translate_meta(ask_light, data["title"][:95], data.get("description", ""))
+    found = covers.pick(ask, name, data["title"], " ".join(s["narration"] for s in data["scenes"]),
+                        agents.fact_sheet(data.get("pick")), ask_light)
+    data["covers"] = [list(c) for c in found]
+    if found and not data.get("hook_text"):  # the opening words were judged misleading: use the cover's
+        data["hook_text"] = " ".join(found[0]).strip()
+    S.log("publishing", "Kapak odası", "ok" if found else "warn",
+          " | ".join(" / ".join(c) for c in found[:2]) or "yeni kapak sözü çıkmadı")
+    data["localizations"] = agents.translate_meta(ask, data["title"][:95], data.get("description", ""),
+                                                  keep=(name, data.get("brand")))
     S.log("publishing", "Çevirmen", "ok" if data["localizations"] else "warn",
           f"{len(data['localizations'])} languages")
     return data
@@ -868,14 +909,17 @@ def main():
         data = bank.take("short", used)
         if not data:
             raise
+        for desk in (gates.gate_filler, gates.gate_words):  # older banked scripts pass the newer desks (no AI)
+            desk(None, data["scenes"], "", agents._numbers(" ".join(s["narration"] for s in data["scenes"])))
+        agents.check_counters(data["scenes"])
         S.log("content", "Yedek senaryo deposu", "warn", f"{e} - used a banked script: {data['title'][:60]}",
               topic=data.get("topic") or data["title"], producer_overall=(data.get("producer") or {}).get("overall"))
     voice = narrator_for(data)
     print("Voice:", voice, "| Cast:", data.get("cast"))
 
     W_, H_ = 1080, 1920
-    VOICE_RATE["value"] = "+18%"
-    visuals.avoid(data.get("brand"))  # the image model would try to write the brand name (and misspell it)
+    VOICE_RATE["value"] = "+10%"  # ~155 words a minute: clear for viewers whose first language is not English
+    visuals.avoid(data.get("brand"), data.get("name"))  # the image model would try to write the brand name (and misspell it)
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
     chart_kinds = []
@@ -894,10 +938,10 @@ def main():
         words = fx.punctuate(words, scene["narration"])  # captions end chunks at full stops
         audio_parts.append(wav)
         out = WORK / f"scene_{i}.mp4"
-        if scene.get("chart"):
-            samples = fx.read_wav(wav)[0][:, 0]
-            for et, ek in visuals.chart_segment(scene["chart"], length, out, W_, H_, cast["chart"], samples,
-                                                   narration=scene.get("narration", "")):
+        chart_ev = (scene_mod.safe_chart(scene, length, out, W_, H_, cast["chart"], fx.read_wav(wav)[0][:, 0])
+                    if scene.get("chart") else None)
+        if chart_ev is not None:
+            for et, ek in chart_ev:
                 chart_sfx.append((offset + et, ek))
             chart_times.append((offset, offset + length))
             chart_kinds.append((offset, scene["chart"].get("type")))
@@ -923,7 +967,7 @@ def main():
             # whip pan (and its whoosh) only for a change of place between two cartoon scenes;
             # after a chart or into the same room it is a clean cut
             whip = 0 < i and not last and prev_bg is not None and not scene_mod.same_picture(bg, prev_bg)
-            punches, shakes = scene_mod.build_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
+            punches, shakes = scene_mod.safe_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
                                                     shot_len=length + 1 if last else 2.6, seed=i, flash=False,
                                                     whip=whip,
                                                     first_framing="medium" if i == 0 or last else None)
@@ -981,8 +1025,19 @@ def main():
     thumb = None
     try:
         mood = acting.valence(" ".join([data.get("title", ""), data.get("hook_text", "")]))
-        short_thumbnail(first_bg, data.get("hook_text") or "", data.get("brand", ""), main_look(data),
-                        "shocked" if mood < 0 else "amazed", OUT / "thumbnail_short.jpg")
+        emo = "shocked" if mood < 0 else "amazed"
+        words = (data.get("covers") or [None])[0]
+        if words:
+            cols = rig.brand_colors(data.get("brand"))
+            covers.draw(OUT / "thumbnail_short.jpg", first_bg or Image.new("RGB", (W_, H_), (90, 80, 120)),
+                        words[0], words[1], data.get("name") or data.get("brand", ""),
+                        rig.draw_character(main_look(data), emo, rig.pick_pose(emo), mouth=2, size=1500, facing=1),
+                        covers.palette_for(), None, (W_, H_),
+                        ((rig._hex(cols[0], (225, 20, 30, 255))[:3], (255, 255, 255)) if cols and sum(
+                            rig._hex(cols[0], (0, 0, 0, 255))[:3]) < 480 else ((225, 20, 30), (255, 255, 255))))
+        else:
+            short_thumbnail(first_bg, data.get("hook_text") or data["title"], data.get("name") or data.get("brand", ""), main_look(data),
+                            emo, OUT / "thumbnail_short.jpg")
         thumb = "thumbnail_short.jpg"
     except Exception as e:  # noqa: BLE001  (a cover is a bonus: never lose the video over it)
         print("Short cover skipped:", str(e)[:120])

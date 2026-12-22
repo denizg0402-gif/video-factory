@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import acting
+import depth3d
 import rig
 
 FPS = 30
@@ -267,6 +268,55 @@ def _camera(framing, w, h, char_box, p, held=None):
     return 1.05 * drift, w * 0.5 + w * 0.02 * (p - 0.5), h * 0.5
 
 
+# ---------------------------------------------------------------- the cameraman (moves through the 3D set)
+MOVES = ("orbit", "truck", "crane", "dolly_in", "dolly_out")
+
+
+def plan_moves(shots, rnd, reveal=False):
+    """One camera move per shot, never the same twice in a row; the side it goes to alternates. reveal: the
+    first look at a new place flies in, like an establishing shot."""
+    out, last, side = [], None, rnd.choice((-1, 1))
+    for k, (_a, _b, framing) in enumerate(shots):
+        if framing == "deadpan":
+            out.append(("still", side))
+            continue
+        if k == 0 and reveal:
+            mv = "reveal"
+        else:
+            pool = [m for m in MOVES if m != last and not (framing == "close" and m in ("crane", "truck"))]
+            mv = rnd.choice(pool)
+        side = -side
+        out.append((mv, side))
+        last = mv
+    return out
+
+
+def camera_path(move, p, held, w, h):
+    """(sideways, up/down, drive-in, turn) of the camera at progress p (0..1) of a shot, `held` seconds in.
+    Moves speed up and slow down softly and never stop completely, like a hand on a real camera."""
+    kind, side = move
+    e = 0.45 * p + 0.55 * p * p * (3 - 2 * p)
+    dx = dy = push = yaw = 0.0
+    if kind == "orbit":        # walks around the subject: the room slides behind them
+        dx, yaw = side * w * 0.07 * (2 * e - 1), side * (2 * e - 1)
+    elif kind == "truck":      # walks along
+        dx, dy = side * w * 0.09 * (2 * e - 1), -h * 0.012
+    elif kind == "crane":      # rises or sinks
+        dy, dx = side * h * 0.065 * (1 - 2 * e), side * w * 0.02 * e
+    elif kind == "dolly_in":   # drives in
+        push, dx = 0.06 + 0.26 * e, side * w * 0.025 * e
+    elif kind == "dolly_out":
+        push, dx = 0.30 - 0.26 * e, -side * w * 0.025 * e
+    elif kind == "reveal":     # flies into a new place, then settles into a slow drift
+        q = 1 - (1 - min(1.0, held / 1.9)) ** 3
+        dx = side * w * (0.095 * (1 - q) - 0.035 * e)
+        dy, push, yaw = -h * 0.04 * (1 - q), -0.10 + 0.26 * q + 0.05 * e, side * (1 - q)
+    if kind != "still":        # a breath of hand-held life
+        dx += w * 0.0028 * (math.sin(held * 1.9) + 0.6 * math.sin(held * 3.3 + 1))
+        dy += h * 0.0030 * (math.sin(held * 1.5 + 2) + 0.5 * math.sin(held * 2.9))
+    return dx, dy, push, yaw
+
+
 # ---------------------------------------------------------------- rendering
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
                  punch_times=(), shake_times=(), flash_at_start=False, crf=16, flash=None, whip=False,
@@ -283,6 +333,12 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
     world = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
     world_soft = world.filter(ImageFilter.GaussianBlur(3))  # depth of field for medium / close shots
     light = scene_light(world)
+    set3d = None
+    if depth3d.available():
+        try:
+            set3d = depth3d.Set3D(world, horizon, drawn=bool(getattr(bg, "info", {}).get("horizon")))
+        except Exception as e:  # noqa: BLE001
+            print("3D camera not used for this scene:", str(e)[:100])
     mouths = rig.mouth_levels(voice, sr, FPS, frames) if voice is not None and len(voice) else [0] * frames
     walking_start = any(c.get("walk") for c in cast)
     beat = beat if (cast and 0 < beat < sec * 0.5) else 0.0
@@ -290,6 +346,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                        first=None if walking_start else first_framing, cuts=cuts)
     if beat:  # comedy timing: after the punchline, a hard cut to a deadpan close-up and a moment of silence
         shots.append((sec - beat, sec, "deadpan"))
+    moves = plan_moves(shots, random.Random(seed * 31 + 5), reveal=whip or bool(flash_at_start))
     vertical = h > w
     # character placement in world pixels
     placed = []
@@ -362,6 +419,23 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             vw, vh = w / z, h / z
             x0 = min(max(0, cx - vw / 2 + ox / z), w - vw)
             y0 = min(max(0, cy - vh / 2 + oy / z), h - vh)
+            mx = my = push = yaw = 0.0
+            if set3d is not None:
+                mx, my, push, yaw = camera_path(moves[s_idx], p, t - s0, w, h)
+                if s_idx > 0 and t - s0 < MOVE_SEC and framing != "deadpan":  # flows on from the last move
+                    qs0, qs1, _f = shots[s_idx - 1]
+                    old = camera_path(moves[s_idx - 1], 1.0, qs1 - qs0, w, h)
+                    q = 1 - (1 - (t - s0) / MOVE_SEC) ** 3
+                    mx, my, push, yaw = (a + (b - a) * q for a, b in zip(old, (mx, my, push, yaw)))
+                mx += (x0 + vw / 2 - w / 2) * 0.55
+                my += (y0 + vh / 2 - h / 2) * 0.30
+                push += (z - 1) * 0.30
+                try:
+                    frame = Image.fromarray(set3d.shot(x0, y0, z, mx, my, push, yaw,
+                                                       soft=framing in ("medium", "close", "deadpan") and bool(placed)))
+                except Exception as e:  # noqa: BLE001
+                    print("3D camera stopped, flat camera used:", str(e)[:100])
+                    set3d = None
             # parallax: the background moves a little less than the characters -> depth
             bx0 = min(max(0, w / 2 + (x0 + vw / 2 - w / 2) * 0.82 - vw / 2), w - vw)
             src = world_soft if (framing in ("medium", "close") and placed) else world
@@ -378,8 +452,9 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                 lim2 = (room_l if shear > 0 else room_r) / reach
                 shear = max(-lim2, min(lim2, shear))
             a_, e_ = vw / w, vh / h
-            frame = src.transform((w, h), Image.AFFINE,
-                                  (a_, shear * a_, bx0 - shear * a_ * hy, 0, e_, y0), Image.BILINEAR)
+            if set3d is None:
+                frame = src.transform((w, h), Image.AFFINE,
+                                      (a_, shear * a_, bx0 - shear * a_ * hy, 0, e_, y0), Image.BILINEAR)
             emph = any(0 <= t - pt < 0.7 for pt in punch_times) or any(0 <= t - st < 0.9 for st in shake_times)
 
             def paste_world(spr_, wx_, wy_, size_, ref_h=None, lit=False):
@@ -388,12 +463,18 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                 sx_, sy_ = int((wx_ - x0) * z - sw_ / 2), int((wy_ - y0) * z - sh_)
                 if sx_ > w or sy_ > h or sx_ + sw_ < 0 or sy_ + sh_ < 0:
                     return
+                if set3d is not None:
+                    depth3d.paste_sprite(frame, spr_, (wx_ - x0) * z - spr_.size[0] * scale_ / 2,
+                                         (wy_ - y0) * z - spr_.size[1] * scale_, scale_, light if lit else None)
+                    return
                 spr2_ = spr_.resize((sw_, sh_), Image.BILINEAR) if (sw_, sh_) != spr_.size else spr_
                 if lit and light is not None:
                     spr2_ = apply_light(spr2_, light)
                 frame.paste(spr2_, (sx_, sy_), spr2_)
 
-            for k, (pup, cxw, fyw, csz, emo_c) in enumerate(crowd):  # background people
+            cdx, cdy = depth3d.shift_at(0.42, mx, my) if set3d is not None else (0.0, 0.0)
+            for k, (pup, cxw, fyw, csz, emo_c) in enumerate(crowd):  # background people, glued to the 3D set
+                cxw, fyw = cxw + cdx, fyw + cdy
                 paste_world(pup.act(t + k, emo_c, "down", 0, pup.blink_at(t + k)), cxw, fyw, csz, lit=True)
             if prop_img is not None:
                 bob = math.sin(t * 2.2) * h * 0.006
@@ -431,6 +512,7 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             if fg is not None and framing != "close":
                 # foreground object close to the camera: blurred, moves MORE than everything else (depth)
                 fx_ = (w * (0.5 + fg_side * 0.5)) - (x0 + vw / 2 - w / 2) * z * 1.5 + fg_side * fg.size[0] * 0.05
+                fx_ -= mx * 0.9
                 fy_ = h - fg.size[1] + (z - 1.05) * h * 0.25
                 frame.paste(fg, (int(fx_ - fg.size[0] / 2), int(fy_)), fg)
             if dust is not None:
@@ -604,8 +686,8 @@ def apply_mood(img, mood):
     amount = {"warm": 0.16, "gold": 0.2, "night": 0.35, "crisis": 0.25, "cold": 0.25}[mood]
     out = Image.blend(img, Image.new("RGB", img.size, tint), amount)
     if mood in ("night", "crisis", "cold"):
-        out = ImageEnhance.Brightness(out).enhance(0.72 if mood == "night" else 0.85)
-        out = ImageEnhance.Color(out).enhance(0.8)
+        out = ImageEnhance.Brightness(out).enhance(0.8 if mood == "night" else 0.94)
+        out = ImageEnhance.Color(out).enhance(1.0)  # (0.8 made half the video look grey-brown)
     else:
         out = ImageEnhance.Brightness(out).enhance(1.05)
     if mood == "night":  # a pool of light behind the character, like a lamp
@@ -658,6 +740,23 @@ def same_picture(a, b):
         return False
 
 
+def dress_for(look, place, k=0):
+    """Background people belong to the place: helmets in a factory, caps behind a counter, no top hats in an
+    office. (A gentleman in a yellow top hat stood between the boxes of a 1998 toy warehouse.)"""
+    t = theme_for(place)
+    if t == "factory" and k % 3 != 2:
+        look.update(hat="hardhat", hat_color=(242, 196, 48, 255), suit=rig._hex("#d9772b" if k % 2 else "#3d5a80", None))
+        if look.get("hair") in ("long", "bob"):
+            look["hair"] = "bun"
+    elif t in ("restaurant", "store") and k == 0 and look.get("gender") != "female":
+        look.update(hat="cap", hat_color=look["suit"])
+    elif t in ("office", "court", "stage", "tech", "money") and look.get("hat") in ("top", "beanie", "cap", "hardhat"):
+        look["hat"] = "none"
+    if look.get("hat") == "top":
+        look["hat"] = "none"
+    return look
+
+
 def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, flash=False, whip=False,
                 first_framing=None):
     """scene: dict with emotion/show_character/rival; cast: {'main': Puppet, 'rival': Puppet|None};
@@ -696,7 +795,7 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     except (TypeError, ValueError):
         n_extra = 0
     for k in range(n_extra if members else 0):
-        look = rig.clean_look({}, seed * 7 + k, gender="random")  # mixed crowd: men and women
+        look = dress_for(rig.clean_look({}, seed * 7 + k, gender="random"), scene.get("background"), k)  # mixed crowd
         extras.append(rig.Puppet(look, int(h * (0.5 if not vertical else 0.34)), seed * 7 + k,
                                  facing=rnd.choice([-1, 1])))
     horizon = bg.info.get("horizon")
@@ -724,6 +823,93 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     if shot_len < 4.0:  # Shorts: a soft swish or tick on every camera cut, like the top story Shorts
         scene["_sfx"] += cut_sounds(shots or [], scene["_sfx"])
     return punches, shakes
+
+
+REPAIRS = []   # scenes that needed the backup way of drawing (read by the workshop's 'Render ustası')
+
+
+def _good_clip(path, length):
+    """The finished part really has all its pictures (a full disk or a killed encoder leaves a short file)."""
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                              "stream=duration", "-of", "default=nw=1:nk=1", str(path)], capture_output=True,
+                             text=True, timeout=60).stdout.strip().split("\n")[0]
+        return abs(float(out) - length) <= 0.12
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
+def _note_repair(seed, how, why):
+    REPAIRS.append(f"scene {seed}: {how}")
+    print(f"RENDER REPAIR scene {seed}: {how} ({str(why)[:120]})")
+    try:
+        import os
+        folder = os.environ.get("STUDIO_OUT", "output")
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "render_repairs.txt"), "a", encoding="utf-8") as fh:
+            fh.write(REPAIRS[-1] + "\n")
+    except OSError:
+        pass
+
+
+def still_scene(out, w, h, length, bg, puppet=None, emotion="neutral"):
+    """The last resort: the place with the character in it and one slow zoom, made by ffmpeg alone."""
+    img = bg.convert("RGB").resize((w, h), Image.LANCZOS)
+    if puppet is not None:
+        spr = rig.draw_character(puppet.look, emotion, "down", size=int(h * (0.6 if h > w else 0.86)))
+        img.paste(spr, (int(w * (0.5 if h > w else 0.68) - spr.width / 2), int(h * 0.98 - spr.height)), spr)
+    still = str(out) + ".png"
+    img.save(still)
+    frames = max(2, int(round(length * FPS)))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", still, "-vf",
+                    f"scale={w * 2}:{h * 2},zoompan=z='1+0.08*on/{frames}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':"
+                    f"d={frames}:s={w}x{h}:fps={FPS},format=yuv420p", "-frames:v", str(frames), "-c:v", "libx264",
+                    "-preset", "veryfast", "-crf", "17", str(out)], check=True, timeout=600)
+
+
+def safe_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, **kw):
+    """build_scene that cannot lose a video: full scene -> the same scene without extras and with the simple
+    camera -> one picture with a slow zoom. The result is measured each time. One broken scene used to stop
+    the whole run (and 40 minutes of work)."""
+    try:
+        res = build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, seed, **kw)
+        if _good_clip(out, length):
+            return res
+        raise RuntimeError("the clip came out too short")
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        _note_repair(seed, "drawn again without extras", repr(e))
+    plain = dict(scene, prop=None, effect=None, gag=None, extras=0, sign_text="", action="stand", rival=False)
+    old = depth3d.cv2
+    try:
+        depth3d.cv2 = None  # the simple camera
+        res = build_scene(out, w, h, length, plain, words, voice_wav, cast, bg, shot_len, seed, **kw)
+        scene["_sfx"] = plain.get("_sfx", [])
+        if _good_clip(out, length):
+            return res
+        raise RuntimeError("the clip came out too short")
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        _note_repair(seed, "one picture with a slow zoom", repr(e))
+    finally:
+        depth3d.cv2 = old
+    scene["_sfx"] = []
+    still_scene(out, w, h, length, bg, cast.get("main") if scene.get("show_character", True) else None)
+    return [], []
+
+
+def safe_chart(scene, length, out, w, h, puppet, samples):
+    """The chart of a scene, or None when it cannot be drawn: the scene then plays as a normal cartoon scene."""
+    import visuals
+    try:
+        ev = visuals.chart_segment(scene["chart"], length, out, w, h, puppet, samples,
+                                   narration=scene.get("narration", ""))
+        if _good_clip(out, length):
+            return ev
+        raise RuntimeError("the chart clip came out too short")
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        _note_repair(str((scene.get("chart") or {}).get("title", ""))[:30], "chart replaced by a cartoon scene",
+                     repr(e))
+        scene["chart"] = None
+        return None
 
 
 def cut_sounds(shots, taken=()):

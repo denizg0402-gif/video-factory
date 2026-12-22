@@ -509,7 +509,10 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0, phase=0.0):
         _star(pen, hx + r * 1.2, hy - r * 0.55, k * 0.8)
     if emotion in ("happy", "excited", "amazed"):
         for sx in (-1, 1):
-            pen.ell(hx + sx * r * 0.58, hy + r * 0.22, 0.13 * r, 0.07 * r, (255, 150, 150, 150), w=0)
+            # a solid mix of skin and pink: the old half-transparent colour cut two holes into the face, and the
+            # wall behind showed through the cheeks (purple cheeks on a stage, stripes in a shop)
+            blush = tuple(int(c * 0.58 + p * 0.42) for c, p in zip(skin[:3], (255, 110, 120))) + (255,)
+            pen.ell(hx + sx * r * 0.58, hy + r * 0.22, 0.13 * r, 0.07 * r, blush, w=0)
         if emotion == "excited":
             for k, (ox, oy) in enumerate(((-1.15, -0.85), (1.15, -0.95))):
                 cx, cy, rr = hx + ox * r, hy + oy * r, 0.2 * r
@@ -591,7 +594,7 @@ def _hair(pen, look, hx, hy, r, facing):
 
 
 def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, phase=0.0, size=600,
-                   facing=1, arms=None, look_dx=None, sway=0.0, walk=None):
+                   facing=1, arms=None, look_dx=None, sway=0.0, walk=None, nod=0.0):
     """Returns an RGBA sprite (feet at the bottom centre). size = total canvas height in px.
     arms = (left_upper, left_fore, right_upper, right_fore) in degrees overrides the pose;
     look_dx = -1..1 eye direction; sway = -1..1 sideways lean of the upper body;
@@ -609,7 +612,7 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
     lean = 0.018 * sway
     # posture: sad hangs the head, angry pushes it forward, amazed/excited lift it
     hy0 = {"sad": 0.014, "angry": 0.006, "amazed": -0.008, "excited": -0.006}.get(emotion, 0.0)
-    hx, hy, r = CX + lean * 1.6, 0.44 + bob + hy0, 0.235  # big head = more expressive
+    hx, hy, r = CX + lean * 1.6, 0.44 + bob + hy0 + 0.011 * nod, 0.235  # big head = more expressive
     suit, tie = look["suit"], look["tie"]
     skin = look.get("skin", SKINS[0])
     female = look.get("gender") == "female"
@@ -714,7 +717,8 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
             ln = math.hypot(nx_, ny_) or 1
             k = a["side"] * RE * 0.95 / ln
             p0 = (sx_ + (ex_ - sx_) * 0.4 + nx_ * k, sy_ + (ey_ - sy_) * 0.4 + ny_ * k)
-            pen.line([p0, (ex_ + nx_ * k, ey_ + ny_ * k)], fill=INK, w=OUT * 0.75)
+            k1 = a["side"] * (RE + OUT * 0.45) / ln  # meets the forearm's outline without a step
+            pen.line([p0, (ex_ + nx_ * k1, ey_ + ny_ * k1)], fill=INK, w=OUT * 0.8)
     # hands near the head (hands on head, thinking, scratching) go in FRONT of it, the others now
     hands = [a["hand"] for a in armg]
     late = [hd for hd in hands if math.hypot(hd[0] - hx, hd[1] - hy) < r * 1.3]
@@ -743,12 +747,30 @@ def draw_character(look, emotion="neutral", pose="down", mouth=0, blink=False, p
         _hat(pen, look, hx, hy - r - 0.02)
     for hd in late:
         _hand(pen, hd, skin)
-    return img.reduce(ss)
+    return _halve(img, ss)
+
+
+def _halve(img, ss):
+    """The 2x drawing averaged down to its real size. Everything on the canvas is either solid or pure black
+    (the floor shadow), so the pixels already are 'premultiplied' and OpenCV can average them directly: three
+    times faster than Pillow, same picture. Pillow does it when OpenCV is missing."""
+    import depth3d
+    if depth3d.cv2 is None or ss != 2:
+        return img.reduce(ss)
+    import numpy as np
+    small = depth3d.cv2.resize(np.asarray(img), (img.width // ss, img.height // ss),
+                               interpolation=depth3d.cv2.INTER_AREA)
+    out = Image.frombuffer("RGBa", (small.shape[1], small.shape[0]), small.tobytes(), "raw", "RGBa", 0, 1).convert("RGBA")
+    out._pm = small  # ready for depth3d.paste_sprite
+    return out
 
 
 # ---------------------------------------------------------------- animation helpers
 def _q(v, step):
     return int(round(v / step)) * step
+
+
+ARM_STEP = 4  # drawn arm angles in degrees (8 looked like a ticking clock hand)
 
 
 class Puppet:
@@ -765,6 +787,18 @@ class Puppet:
         self.arms = None            # current (lu, lf, ru, rf)
         self.eye, self.eye_target, self.next_eye = 0.6 * facing, 0.6 * facing, 0.0
         self.talk = 0.0             # smoothed speaking energy
+        self.arm_v = (0.0, 0.0, 0.0, 0.0)  # arm speed: limbs start and stop softly (a damped spring)
+        self.nod = self.nod_v = 0.0        # the head dips a little on stressed words
+        self.last_mouth = 0
+        self.clock = self.blink_clock = -1.0
+
+    def _new_scene(self, t):
+        """Every scene starts its clock at 0 again, and the same character plays in all of them. Until 22 Dec
+        2026 the blink and eye timers kept the OLD scene's time: 'eyes closed until second 12.4' then meant the
+        whole next scene, so the character talked with shut eyes and a frozen gaze in most of the video."""
+        if t + 0.05 < self.clock:
+            self.next_eye = 0.0
+        self.clock = t
 
     TIER = 1.12          # close-ups are drawn bigger in 12 % steps instead of being blown up (blurry)
     MAX_UP = 1.7
@@ -778,17 +812,17 @@ class Puppet:
         k = math.ceil(math.log(min(px, self.size * self.MAX_UP) / self.size) / math.log(self.TIER) - 1e-9)
         return int(self.size * self.TIER ** k)
 
-    def _draw(self, key, px=None):
+    def _draw(self, key, px=None, nod=0.0):
         size = self.tier(px)
-        key = key + (size,)
+        key = key + (nod, size)
         if key not in self.cache:
-            if getattr(self, "_bytes", 0) > self.CACHE_BYTES or len(self.cache) > 400:
+            if getattr(self, "_bytes", 0) > self.CACHE_BYTES or len(self.cache) > 700:
                 self.cache.clear()
                 self._bytes = 0
-            emotion, mouth, blink, lu, lf, ru, rf, eye, bob, sway, walk, facing, _ = key
+            emotion, mouth, blink, lu, lf, ru, rf, eye, bob, sway, walk, facing, nod_, _ = key
             spr = draw_character(self.look, emotion, "down", mouth, blink, bob / 8.0, size,
                                  facing, arms=(lu, lf, ru, rf), look_dx=eye, sway=sway,
-                                 walk=None if walk < 0 else walk / 8.0)
+                                 walk=None if walk < 0 else walk / 8.0, nod=nod_)
             self.cache[key] = spr
             self._bytes = getattr(self, "_bytes", 0) + spr.size[0] * spr.size[1] * 4
         return self.cache[key]
@@ -803,13 +837,14 @@ class Puppet:
         """Sprite for time t with natural motion. Call once per frame, in order.
         walking=True plays a walk cycle (arms swing opposite to the legs); px = on-screen height (sharpness)."""
         facing = self.facing if facing is None else facing
+        self._new_scene(t)
         if walking:
             # seen from the front an arm swings forward and back, so on screen it barely moves sideways: a big
             # sideways swing (old: +-30 deg) read as arms flapping out and across the belly (18 Dec 2026)
             sw = math.sin(2 * math.pi * t * 1.8)
             target = (12 + 4 * sw, 10 + 9 * max(0.0, sw), 12 - 4 * sw, 10 + 9 * max(0.0, -sw))
-            self.arms = target if self.arms is None else tuple(a + (b - a) * 0.5 for a, b in zip(self.arms, target))
-            lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
+            self._move_arms(target)
+            lu_, lf_, ru_, rf_ = (_q(v, ARM_STEP) for v in self.arms)
             wp = int((t * 1.8 % 1.0) * 8) % 8
             return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(0.9 * facing, 0.3), wp, 0.0, wp,
                                facing), px)
@@ -840,10 +875,13 @@ class Puppet:
         else:
             ru, lu = ru + g2 * 0.5, lu - g2 * 0.5
         target = (lu, lf, ru, rf)
-        if self.arms is None:
-            self.arms = target
-        k = 0.45  # snap quickly into the new pose (reference acting: hold, then change sharply)
-        self.arms = tuple(a + (b - a) * k for a, b in zip(self.arms, target))
+        self._move_arms(target)
+        # the head: a small dip on every stressed syllable, like people really talk
+        if mouth == 2 and self.last_mouth < 2:
+            self.nod_v += 0.42 * min(1.3, gain)
+        self.last_mouth = mouth
+        self.nod_v += (0.0 - self.nod) * 0.16 - self.nod_v * 0.34
+        self.nod = max(-0.6, min(1.4, self.nod + self.nod_v))
         # eyes look around: a new target every 0.7-2.2 s, quick 'saccade'
         if t >= self.next_eye:
             self.eye_target = self.rnd.choice([-0.9, -0.4, 0.0, 0.4, 0.9, 0.6 * self.facing])
@@ -855,11 +893,23 @@ class Puppet:
         elif emotion == "smug":
             sway = -0.6 * facing + sway * 0.5  # leans back
         bob = int(((t * (spd_talk if e > 0.15 else spd_idle)) % 1.0) * 8) % 8
-        lu_, lf_, ru_, rf_ = (_q(v, 8) for v in self.arms)
+        lu_, lf_, ru_, rf_ = (_q(v, ARM_STEP) for v in self.arms)
         return self._draw((emotion, mouth, blink, lu_, lf_, ru_, rf_, _q(self.eye, 0.3), bob, _q(sway, 0.5), -1,
-                           facing), px)
+                           facing), px, nod=_q(self.nod, 0.35))
+
+    def _move_arms(self, target):
+        """A damped spring instead of a straight snap: the arm speeds up, slows down and settles with a hair of
+        overshoot (follow-through) - about a quarter of a second for a big change."""
+        if self.arms is None:
+            self.arms = tuple(float(v) for v in target)
+        v = tuple(v0 + (b - a) * 0.17 - v0 * 0.52 for v0, a, b in zip(self.arm_v, self.arms, target))
+        self.arm_v = v
+        self.arms = tuple(a + dv for a, dv in zip(self.arms, v))
 
     def blink_at(self, t):
+        if t + 0.05 < self.blink_clock:  # a new scene: its clock starts again (see _new_scene)
+            self.next_blink, self.blink_until = t + self.rnd.uniform(0.8, 2.8), -1.0
+        self.blink_clock = t
         if t >= self.next_blink:
             self.blink_until = t + 0.12
             gap = self.rnd.uniform(2.5, 5.0)

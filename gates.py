@@ -10,8 +10,13 @@ A script that still fails a gate never moves on: the run raises GateFailed and t
   4. NATIVE     a native-speaker read: no awkward, inverted or unclear sentences (AI editor, code-guarded)
   5. PLAIN      plain English: no sentence over 30 words, jargon explained   (code check + AI rewrite)
   6. OPENING    the first seconds name the brand of the story (the promise of the title/thumbnail)
-  7. LENGTH     enough words for the format (long videos stay over 8 minutes: mid-roll ads)
-  8. ACTING     every face fits its words (acting director, always repairs)
+  7. MYTHS      famous business legends are never told as fact
+  8. REPEAT     no sentence is said twice
+  9. FILLER     no 'you asked', 'the previous chapter', 'the chart below', 'stay tuned': one story, no scaffolding
+ 10. WORN       the same number or the same loud word is not hammered again and again
+ 11. WORDS      the dictionary desk: risky, double-meaning, old-fashioned or needlessly hard words are swapped
+ 12. LENGTH     enough words for the format (long videos stay over 8 minutes: mid-roll ads)
+ 13. ACTING     every face fits its words (acting director, always repairs)
 """
 import os
 import re
@@ -167,7 +172,9 @@ NATIVE_RULE = (
     "You are a NATIVE ENGLISH COPY EDITOR (US/UK audience, many viewers speak English as a second language). "
     "Read the narration and list ONLY sentences that are ungrammatical, awkward, inverted (unnatural word "
     "order), ambiguous, could be misunderstood, or do not make sense in the story (a person called a product, "
-    "a reason that does not follow, a claim that contradicts an earlier line). For each, give a corrected "
+    "a reason that does not follow, a claim that contradicts an earlier line), that switch between past and "
+    "present tense for no reason, name a person by first name only who was never introduced, or speak of 'it', "
+    "'the book', 'the toy' before the listener knows which one. For each, give a corrected "
     "sentence that makes sense: plain, natural spoken "
     "English, same facts, same numbers, same length or shorter. If everything reads well, return no fixes.\n"
     'Return ONLY JSON: {"fixes": [{"scene": 0, "old": "exact sentence", "new": "corrected sentence"}]}\n'
@@ -227,7 +234,7 @@ ALIASES = {"coca-cola": ["coke"], "pepsico": ["pepsi"], "volkswagen": ["vw"], "m
            "federal": ["fedex"], "anheuser-busch": ["budweiser"], "alphabet": ["google"], "meta": ["facebook"]}
 
 
-def gate_opening(ask, scenes, brand, context, known):
+def gate_opening(ask, scenes, brand, context, known, source=""):
     b = [w for w in re.findall(r"[A-Za-z0-9&][\w&.'’-]*", str(brand or ""))
          if w.lower() not in ("the", "a", "an", "of", "and")]
     if not b or not scenes:
@@ -236,17 +243,187 @@ def gate_opening(ask, scenes, brand, context, known):
     head = " ".join(str(s.get("narration", "")) for s in scenes[:3]).translate(_DASHES).split()[:45]
     words = [re.sub(r"[^\w-]|['’]s$", "", w.lower()) for w in head]
     joined = " ".join(words)
-    if any(key in w for w in words) or any(re.search(rf"(?<![\w-]){re.escape(a)}(?![\w-])", joined)
+    several = len(b) > 1 and agents.names_it(joined, brand)  # 'Elf on the Shelf': 'self-published' is not 'elf'
+    if several or (len(b) == 1 or len(key) > 4) and any(key in w for w in words) or any(re.search(rf"(?<![\w-]){re.escape(a)}(?![\w-])", joined)
                                            for a in ALIASES.get(key, [])):
         return True, "brand in the opening"
     first = scenes[0]["narration"]
     fixes = _rewrite(ask, f"You are the OPENING EDITOR. The viewer clicked a video about {brand}. Rewrite this "
-                          f"first line so it names {brand} naturally, keeps its surprise and stays as short.",
+                          f"first line so it names {brand} naturally as the thing the story is about, keeps its "
+                          "surprise and stays as short. Every word must stay true.",
                      [(0, first)], context, known)
     if 0 in fixes and key in fixes[0].lower():
+        # 22 Dec 2026: 'A kids' book about CCA and B turned into...' (CCA and B is the company, not the subject)
+        if source and not agents.verify_claim(ask, fixes[0], source[:6000], " ".join(
+                str(s.get("narration", "")) for s in scenes[:6])):
+            return True, "brand line not used: the fact checker did not confirm it (warning)"
         scenes[0]["narration"] = fixes[0]
         return True, "brand added to the first line"
     return True, "brand not in the first seconds (warning)"
+
+
+# ---------------------------------------------------------------- 9 FILLER: words about the video, not the story
+_LEAD = re.compile(r"^(?:so\s+|now\s+)?(?:you asked|you may ask|you might ask|the (?:previous|last) chapter asked|"
+                   r"we asked)\b[^.?!:]{0,90}?(?:[:,]\s*(?:so|and|but)?\s*(?:here(?:'s| is|\u2019s) the answer|the answer "
+                   r"is simple|the answer)\s*[:,.]?|[:?.])\s*", re.I)
+META = re.compile(r"\b(?:(?:the |our )?(?:next|previous|last|coming|following|final) (?:chapter|section|part|video)|"
+                  r"this (?:chapter|section|video)|in (?:this|today['\u2019]s) video|you asked|stay tuned|"
+                  r"(?:chart|graph|graphic|counter|table|numbers?) (?:below|above|on (?:the |your )?(?:screen|whiteboard))|"
+                  r"on-?screen|as (?:you can see|we (?:saw|will see|mentioned))|keep watching|before we (?:start|begin)|"
+                  r"the (?:chart|graph|counter) (?:shows?|flashes|tells|contrasts))\b", re.I)
+
+
+def _may_cut(scenes, i, sent, floor):
+    """A sentence may go when its scene keeps at least 8 words and the script stays long enough."""
+    nar = str(scenes[i].get("narration", ""))
+    total = sum(len(str(s.get("narration", "")).split()) for s in scenes)
+    return sent in nar and len(nar.split()) - len(sent.split()) >= 8 and total - len(sent.split()) >= floor
+
+
+def _cut(scenes, i, sent):
+    scenes[i]["narration"] = re.sub(r"\s{2,}", " ", scenes[i]["narration"].replace(sent, "", 1)).strip()
+
+
+def gate_filler(ask, scenes, context, known, floor=0):
+    n = 0
+    for i, sent in list(_sentences(scenes)):
+        m = _LEAD.match(sent)
+        if m and len(sent[m.end():].split()) >= 4:  # 'You asked how it began, so here's the answer: the toy...'
+            rest = sent[m.end():]
+            scenes[i]["narration"] = scenes[i]["narration"].replace(sent, rest[:1].upper() + rest[1:], 1)
+            n += 1
+    bad = [(i, s) for i, s in _sentences(scenes) if META.search(s) and not re.search(r"\bsubscribe\b", s, re.I)]
+    if bad:
+        fixes = _rewrite(ask, "You are the STORY EDITOR. These sentences talk about the video itself (chapters, "
+                              "charts, 'stay tuned'). Rewrite each so that it only tells the STORY: keep its fact "
+                              "or its open question, never mention chapters, charts, screens or the video.", bad,
+                         context, known)
+        for k, new in fixes.items():
+            if not META.search(new):
+                n += bool(_replace(scenes, bad[k][0], bad[k][1], new))
+        for i, s in [(i, s) for i, s in _sentences(scenes) if META.search(s) and not re.search(r"subscribe", s, re.I)]:
+            if _may_cut(scenes, i, s, floor):
+                _cut(scenes, i, s)
+                n += 1
+    left = sum(1 for _, s in _sentences(scenes) if META.search(s) and not re.search(r"subscribe", s, re.I))
+    return True, (f"{n} lines about the video itself cleaned" + (f", {left} left (warning)" if left else "")
+                  if n or left else "only story, no scaffolding")
+
+
+# ---------------------------------------------------------------- 10 WORN: '$300' nineteen times in nine minutes
+_NUM = re.compile(r"(?:US)?\$?\d[\d,]*(?:\.\d+)?(?:\s*(?:trillion|billion|million|thousand|percent|%))?", re.I)
+_PLAINWORDS = set("company companies people years business first really about there their would could because after "
+                  "before against another market product products money world million billion thousand dollars number "
+                  "numbers stores store story started still never every everyone around while where which later "
+                  "brand customers history american america turned right small three until again through already "
+                  "nobody think making wanted small under other others things today since those these being".split())
+
+
+def worn_out(scenes, kind="long", name=""):
+    """[(scene, sentence, what)] - sentences beyond the allowed number of repeats of a number or loud word."""
+    top_n = 3 if kind == "long" else 2
+    total = sum(len(str(s.get("narration", "")).split()) for s in scenes)
+    top_w = max(4, round(total / 260))
+    names = {w.rstrip("s") for w in re.findall(r"[a-z]{4,}", str(name).lower())}
+    seen, words, out = {}, {}, []
+    for i, sent in _sentences(scenes):
+        over = []
+        for tok in {re.sub(r"\s+", " ", m.group().lower().replace("us$", "$")).strip(" ,") for m in _NUM.finditer(sent)}:
+            digits = re.sub(r"[^\d.]", "", tok)
+            if not digits or (len(digits) <= 2 and not re.search(r"[$%a-z]", tok)) or re.fullmatch(
+                    r"(?:1[89]|20)\d\d", digits):
+                continue  # small counts and years may come back
+            seen[tok] = seen.get(tok, 0) + 1
+            if seen[tok] > top_n:
+                over.append(tok)
+        for w in {x.rstrip("s") for x in re.findall(r"[a-z]{6,}", sent.lower())}:
+            if w in _PLAINWORDS or w + "s" in _PLAINWORDS or w in names or not sent.islower() and re.search(
+                    rf"(?<!^)\b{w.capitalize()}", sent):
+                continue
+            words[w] = words.get(w, 0) + 1
+            if words[w] > top_w:
+                over.append(w)
+        if over:
+            out.append((i, sent, ", ".join(over)))
+    return out
+
+
+def gate_worn(ask, scenes, context, known, kind="long", name="", floor=0):
+    n, first = 0, worn_out(scenes, kind, name)
+    if not first:
+        return True, "no number or word is worn out"
+    for _ in range(2):
+        bad = worn_out(scenes, kind, name)[:14]
+        if not bad:
+            break
+        rule = ("You are the VARIETY EDITOR. The narrator keeps repeating the same numbers and words, so viewers get "
+                "bored. Rewrite each sentence WITHOUT the words listed for it: refer to the thing differently ('that "
+                "price', 'the rush', 'sales like that') or say what it led to. No new facts or numbers, plain "
+                "spoken English.\nWORDS TO LEAVE OUT:\n" + "\n".join(f"{k}: {w}" for k, (_, _, w) in enumerate(bad)))
+        fixes = _rewrite(ask, rule, [(i, s) for i, s, _ in bad], context, known)
+        for k, new in fixes.items():
+            i, old, what = bad[k]
+            if not any(re.search(rf"(?<!\w){re.escape(w)}", new, re.I) for w in what.split(", ")):
+                n += bool(_replace(scenes, i, old, new))
+        if not fixes:
+            break
+    for i, sent, what in reversed(worn_out(scenes, kind, name)):  # still there: a number said again adds nothing
+        if re.search(r"\d", what) and _may_cut(scenes, i, sent, floor):
+            _cut(scenes, i, sent)
+            n += 1
+    left = len(worn_out(scenes, kind, name))
+    return True, f"{len(first)} worn-out repeats found, {n} repaired, {left} left"
+
+
+# ---------------------------------------------------------------- 11 WORDS: the dictionary desk
+# straight swaps that are always safe (same part of speech): words that insult somebody, mean something else in
+# Britain or America, or that most people outside an office do not know
+SWAP = {"gypped": "cheated", "execs": "executives", "snagged": "won", "utilized": "used", "utilize": "use",
+        "utilizing": "using", "commenced": "started", "commence": "start", "purchased": "bought", "endeavor": "effort",
+        "endeavour": "effort", "myriad": "many", "ubiquitous": "common", "unprecedented": "first-of-its-kind",
+        "lucrative": "profitable", "coveted": "wanted", "plethora": "lot", "burgeoning": "growing",
+        "meteoric": "very fast", "juggernaut": "giant", "behemoth": "giant", "conundrum": "problem",
+        "quintessential": "classic", "tumultuous": "wild", "precipitous": "steep", "exorbitant": "very high",
+        "lackluster": "weak", "lacklustre": "weak", "staunch": "loyal", "ameliorate": "improve", "albeit": "though",
+        "amidst": "during", "amongst": "among", "whilst": "while", "skyward": "up", "moniker": "name",
+        "eponymous": "own", "nascent": "young", "inception": "start", "subsequently": "later",
+        "cash-cow": "money maker", "frenetic": "busy", "zeitgeist": "mood of the time", "tchotchke": "trinket"}
+# only an editor can fix these: the right word depends on the sentence
+RISKY = re.compile(r"\b(spunk\w*|bugger\w*|wank\w*|tosser\w*|spaz\w*|cripple[ds]?|midgets?|tranny|orientals?|eskimos?|"
+                   r"gyps(?:y|ies)|savages?|hysterical|lame|dumb\w*|idiots?|idiotic|stupid\w*|moron\w*|psycho\w*|lunatics?|"
+                   r"fanny|knocked up|rubbers?|thongs?|shag\w*|boobs?|boner|climax\w*|orgy|orgies|ejaculat\w*|"
+                   r"killed it|killing it|bombshell|smash and grab|hung out to dry|sold like crack|on steroids|"
+                   r"slaves?|massacre\w*|bloodbath|slaughter\w*|holocaust|genocide|nazis?|terroris\w*|"
+                   r"leverag\w*|synerg\w*|stakeholders?|monetis\w*|monetiz\w*|ecosystem|value-add|low-cost, high-margin)\b", re.I)
+
+
+def gate_words(ask, scenes, context, known):
+    n, bad = 0, []
+    for s in scenes:
+        def swap(m):
+            w = SWAP[m.group().lower()]
+            return w.capitalize() if m.group()[0].isupper() else w
+        new = re.sub(r"\b(" + "|".join(sorted(SWAP, key=len, reverse=True)) + r")\b", swap,
+                     str(s.get("narration", "")), flags=re.I)
+        for v in set(SWAP.values()):  # 'an unprecedented' -> 'a first-of-its-kind'
+            right, wrong = ("an", "a") if v[0] in "aeiou" else ("a", "an")
+            new = re.sub(rf"\b({wrong}) +(?={re.escape(v)}\b)", lambda m, r_=right: (r_.capitalize() if m.group(1)[0].isupper()
+                                                                                    else r_) + " ", new, flags=re.I) if re.search(rf"\b{wrong} {re.escape(v)}\b", new, re.I) else new
+        if new != s.get("narration"):
+            s["narration"], n = new, n + 1
+    bad = [(i, x) for i, x in _sentences(scenes) if RISKY.search(x)]
+    if bad:
+        words = "; ".join(f"{k}: {', '.join(sorted({m.group() for m in RISKY.finditer(x)}))}" for k, (_, x) in enumerate(bad))
+        fixes = _rewrite(ask, "You are the DICTIONARY DESK of a family-friendly channel with viewers from many "
+                              "countries. Each sentence has a word that can insult somebody, has a second meaning, "
+                              "sounds violent or is office jargon. Rewrite the sentence with a neutral, everyday "
+                              f"word instead. Same facts. WORDS TO REPLACE: {words}", bad, context, known)
+        for k, new in fixes.items():
+            if not RISKY.search(new):
+                n += bool(_replace(scenes, bad[k][0], bad[k][1], new))
+    left = sorted({m.group().lower() for _, x in _sentences(scenes) for m in RISKY.finditer(x)})
+    return True, (f"{n} words replaced" if n else "every word is safe and simple") + (
+        f", left: {', '.join(left[:4])} (warning)" if left else "")
 
 
 MIN_WORDS = {"short": int(os.environ.get("GATE_MIN_WORDS_SHORT", "120")),
@@ -385,17 +562,21 @@ def remember_failed(story, path=None):
 def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None, story=""):
     """Runs all gates in order. Logs each one; raises GateFailed on the first gate that cannot be passed."""
     known = agents._numbers(source + " " + " ".join(str(s.get("narration", "")) for s in scenes))
+    floor = MIN_WORDS.get(kind, 120) + (90 if kind == "long" else 12)  # cutting never makes a script too short
     steps = [
         ("1 FACTS", "Kapı 1 · Doğruluk", lambda: gate_facts(ask, scenes, source, context, can_drop=kind == "short")),
         ("2 CLEAN", "Kapı 2 · Temiz dil", lambda: gate_clean(ask, scenes, context)),
         ("3 GRAMMAR", "Kapı 3 · Dil bilgisi", lambda: gate_grammar(scenes, source, post)),
         ("4 NATIVE", "Kapı 4 · Doğal İngilizce", lambda: gate_native(ask, scenes, context, known)),
         ("5 PLAIN", "Kapı 5 · Sade anlatım", lambda: gate_plain(ask, scenes, context, known)),
-        ("6 OPENING", "Kapı 6 · Açılış vaadi", lambda: gate_opening(ask, scenes, brand, context, known)),
+        ("6 OPENING", "Kapı 6 · Açılış vaadi", lambda: gate_opening(ask, scenes, brand, context, known, source)),
         ("7 MYTHS", "Kapı 7 · Efsane avcısı", lambda: gate_myths(ask, scenes, context, known)),
         ("8 REPEAT", "Kapı 8 · Tekrar yok", lambda: gate_repeat(scenes)),
-        ("9 LENGTH", "Kapı 9 · Süre", lambda: gate_length(scenes, kind)),
-        ("10 ACTING", "Kapı 10 · Oyunculuk", lambda: (True, f"{acting.fit_scenes(scenes)} faces fixed")),
+        ("9 FILLER", "Kapı 9 · Boş laf yok", lambda: gate_filler(ask, scenes, context, known, floor)),
+        ("10 WORN", "Kapı 10 · Bıktıran tekrar", lambda: gate_worn(ask, scenes, context, known, kind, brand, floor)),
+        ("11 WORDS", "Kapı 11 · Kelime masası", lambda: gate_words(ask, scenes, context, known)),
+        ("12 LENGTH", "Kapı 12 · Süre", lambda: gate_length(scenes, kind)),
+        ("13 ACTING", "Kapı 13 · Oyunculuk", lambda: (True, f"{acting.fit_scenes(scenes)} faces fixed")),
     ]
     report = []
     for name, label, fn in steps:

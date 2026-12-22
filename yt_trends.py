@@ -61,6 +61,15 @@ def brands_in(title, names=None):
     return out
 
 
+_EN = re.compile(r"\b(the|and|how|why|what|of|in|is|was|that|this|with|from|her|his|who|for|to|a|an)\b", re.I)
+
+
+def is_english(title):
+    """The API's 'English' filter lets Tamil, Hindi and Russian titles through; the scout must not read those."""
+    letters = [c for c in title if c.isalpha()]
+    return bool(letters) and sum(c.isascii() for c in letters) >= 0.95 * len(letters) and len(_EN.findall(title)) >= 2
+
+
 def search(tok, q, region, since, get=requests.get):
     r = get(f"{API}/search", headers={"Authorization": f"Bearer {tok}"}, timeout=30, params={
         "part": "snippet", "q": q, "type": "video", "order": "viewCount", "publishedAfter": since,
@@ -102,7 +111,7 @@ def update(tok, today=None, get=requests.get, path=None):
         title = re.sub(r"&#39;|&quot;|&amp;", lambda m: {"&#39;": "'", "&quot;": '"', "&amp;": "&"}[m.group()], title)
         for b in brands_in(title, names):
             score[b] = score.get(b, 0) + v
-        if v >= 20000:
+        if v >= 20000 and is_english(title):
             titles.append((v, title[:110]))
     top = sorted(score.items(), key=lambda x: -x[1])[:8]
     data = {"date": str(today.date()), "brands": [[b, v] for b, v in top if v >= 20000],

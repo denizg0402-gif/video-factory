@@ -61,7 +61,7 @@ def big_bold():
 
 
 # cinematic finish applied to the whole video (before captions): gentle contrast, vignette, film grain
-CINEMA = "eq=contrast=1.05:saturation=1.06,vignette=PI/6,noise=alls=2:allf=t"  # grain only as dither (no banding)
+CINEMA = "eq=contrast=1.05:saturation=1.14:gamma=1.04,vignette=PI/8,noise=alls=2:allf=t"  # grain only as dither (no banding)
 
 
 def final_encode(kind):

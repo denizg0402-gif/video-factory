@@ -1,0 +1,4 @@
+# The 3D camera (depth3d.py). Optional on purpose: when one of these cannot be installed one day, the videos
+# are still made with the simple camera.
+opencv-python-headless>=4.12
+onnxruntime>=1.22

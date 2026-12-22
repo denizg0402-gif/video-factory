@@ -1,0 +1,272 @@
+"""Kapak odası - the cover room: the few words and the picture that make somebody stop scrolling.
+
+The rule of this room: a cover may sound impossible, but it must be TRUE. 'LAMBORGHINI MADE TRACTORS' stops a
+thumb because it is odd AND real. 'APPLE IS DEAD' over a story about a bad year is a lie: YouTube shows
+misleading videos to fewer people (and can strike the channel), and viewers leave after ten seconds.
+
+  write()  one AI call: 8 cover lines, each with the fact that proves it
+  judge()  one AI call: a sceptic throws out what is not literally true and scores the rest
+  pick()   code: length, numbers, banned hype words, no echo of the title; keeps the best two
+  draw()   the picture: a bright colour world per video (never the same two days running), a big face with a
+           white cut-out edge, light rays, the famous name, two short lines
+Any problem -> [] and the old cover is used. Nothing here can stop a video.
+"""
+import datetime
+import math
+import re
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+
+import fx
+
+MAX_WORDS, MAX_CHARS = 5, 28
+HYPE = re.compile(r"\b(shocking|insane|crazy|unbelievable|epic|omg|wow|amazing|incredible|genius|legendary|"
+                  r"unstoppable|exposed|secrets?|truth|must watch|gone wrong|empire|frenzy|craze|boom|surge)\b", re.I)
+WRITE = (
+    "You write the words on YouTube covers for a channel of TRUE business stories. A cover has 2 short lines, "
+    "together 2 to 5 words, ALL CAPS. It must make a stranger think 'wait, WHAT?' and it must be LITERALLY TRUE "
+    "for this story.\n"
+    "What works: a true fact that sounds impossible or upside down. Examples of the style: 'LAMBORGHINI MADE / "
+    "TRACTORS', 'REJECTED / 12 TIMES', 'BANNED BY / THE NSA', 'SOLD / FOR $1', 'SAVED BY / ITS RIVAL', "
+    "'NINTENDO SOLD / PLAYING CARDS', 'THEY SAID NO / TO GOOGLE', 'IT WAS / A MISTAKE'.\n"
+    "What fails: a bare number ('75 MILLION'), a label ('FURBY SALES', 'THE RISE'), hype words, office words, "
+    "anything a 13-year-old must think about. A number is good only when the cover says what is strange about "
+    "it ('$35 TOY / SOLD FOR $300').\n"
+    "Never write a claim the script does not support, never exaggerate ('dead', 'destroyed', 'stole' only when "
+    "that really happened). Do not repeat the title's words; add a second surprise.\n")
+
+
+def clean(line):
+    t = str(line or "").translate(str.maketrans({"\u2019": "'", "\u2018": "'", "\u2013": "-", "\u2014": "-",
+                                                 "\u2011": "-", "\u202f": " ", "\u00a0": " "})).upper()
+    return re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 $%?!'&.,+-]", "", t)).strip(" .,-")
+
+
+def usable(l1, l2, title, known):
+    import agents
+    from studio import ad_words
+    text = f"{l1} {l2}".strip()
+    words = text.split()
+    if not l1 or not 2 <= len(words) <= MAX_WORDS or max(len(l1), len(l2)) > 17 or len(text) > MAX_CHARS:
+        return False
+    if HYPE.search(text) or ad_words(text) or not agents._nums_ok(text, known):
+        return False
+    if not re.search(r"[A-Z]{3,}", re.sub(r"\b(MILLION|BILLION|TRILLION|THOUSAND)\b", "", text)):
+        return False  # a bare number says nothing
+    stem = lambda s: {w.rstrip("S") for w in re.findall(r"[A-Z0-9]{3,}", s.upper())}  # noqa: E731
+    return not stem(text) <= stem(str(title))
+
+
+def write(ask, name, title, script, sheet=""):
+    prompt = (WRITE + f"\nTHE STORY IS ABOUT: {name}\nTITLE OF THE VIDEO: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:5500]}\n"
+              'Write 8 different covers. Return ONLY JSON: {"covers": [{"line1": "...", "line2": "...", '
+              '"proof": "the sentence in the script or fact sheet that proves it"}]}')
+    data = ask(prompt, lambda d: isinstance(d.get("covers"), list) and len(d["covers"]) >= 3)
+    return [c for c in data["covers"] if isinstance(c, dict)]
+
+
+def judge(ask, covers, name, title, script, sheet=""):
+    """{index: score}; a cover that is not literally true gets no score."""
+    lst = "\n".join(f"{i}: {a} / {b}" for i, (a, b) in enumerate(covers))
+    prompt = ("You are two people. First a sceptical fact checker: for each cover, would the average viewer "
+              "understand something that is NOT true according to the script and fact sheet? Then it is false. "
+              "Then a tired 30-year-old scrolling YouTube at night in the US: how much does he want to click "
+              "(1-10)? Confusing or boring = low.\n"
+              f"STORY: {name}\nTITLE SHOWN NEXT TO IT: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:5500]}\nCOVERS:\n{lst}\n"
+              'Return ONLY JSON: {"covers": [{"i": 0, "true": true, "understood_as": "...", "click": 7}]}')
+    data = ask(prompt, lambda d: isinstance(d.get("covers"), list) and len(d["covers"]) >= 1)
+    out = {}
+    for c in data["covers"]:
+        try:
+            i, sc = int(c.get("i")), float(c.get("click"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if c.get("true") is True and 0 <= i < len(covers):
+            out[i] = max(1.0, min(10.0, sc))
+    return out
+
+
+def pick(ask, name, title, script, sheet="", judge_ask=None):
+    """The best cover lines [(line1, line2), ...] (best first, at most 3), or []."""
+    import agents
+    known = agents._numbers(script + " " + sheet)
+    try:
+        raw = [(clean(c.get("line1")), clean(c.get("line2"))) for c in write(ask, name, title, script, sheet)]
+        good = [c for c in dict.fromkeys(raw) if usable(*c, title, known)]
+        if not good:
+            print("Cover room: no usable cover words")
+            return []
+        scores = judge(judge_ask or ask, good, name, title, script, sheet)
+        order = sorted(scores, key=lambda i: -scores[i])
+        print("Cover room:", "; ".join(f"{good[i][0]} / {good[i][1]} ({scores[i]:.0f})" for i in order[:4]) or
+              "every cover was judged untrue")
+        return [good[i] for i in order[:3] if scores[i] >= 5]
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Cover room skipped:", str(e)[:120])
+        return []
+
+
+# ---------------------------------------------------------------- the picture
+# (world colour, second world colour, first line, block behind the second line, words on the block)
+PALETTES = [
+    ((92, 24, 170), (255, 72, 140), (255, 226, 40), (255, 48, 72), (255, 255, 255)),     # violet - pink
+    ((0, 96, 214), (0, 214, 230), (255, 236, 60), (255, 92, 20), (255, 255, 255)),       # blue - cyan
+    ((214, 40, 24), (255, 150, 20), (255, 255, 255), (255, 224, 40), (20, 16, 24)),      # red - orange
+    ((0, 128, 92), (150, 232, 60), (255, 255, 255), (255, 60, 110), (255, 255, 255)),    # green - lime
+    ((232, 20, 120), (255, 176, 60), (255, 255, 255), (60, 30, 160), (255, 255, 255)),   # magenta - amber
+    ((16, 24, 92), (60, 130, 255), (120, 255, 150), (255, 210, 30), (20, 16, 24)),       # night - electric
+    ((250, 176, 0), (255, 236, 90), (20, 16, 24), (228, 28, 44), (255, 255, 255)),       # yellow world
+]
+
+
+def palette_for(day=None, shift=0):
+    day = day or datetime.date.today()
+    return PALETTES[(day.toordinal() * 3 + shift) % len(PALETTES)]
+
+
+def _font(size):
+    return ImageFont.truetype(fx.big_font_path(), max(12, int(size)))
+
+
+def _fit(text, max_w, max_h, start):
+    d = ImageDraw.Draw(Image.new("L", (4, 4)))
+    size = start
+    while size > 30:
+        f = _font(size)
+        x0, y0, x1, y1 = d.textbbox((0, 0), text, font=f)
+        if x1 - x0 <= max_w and y1 - y0 <= max_h:
+            break
+        size -= 4
+    return f, (x0, y0, x1, y1)
+
+
+def _world(bg, w, h, pal, face_x, face_y):
+    """The story's own place, washed in the day's two colours, with light rays behind the face."""
+    a, b = pal[0], pal[1]
+    img = ImageOps.fit(bg.convert("RGB"), (w, h), Image.LANCZOS, centering=(0.6, 0.5))
+    img = ImageEnhance.Brightness(ImageEnhance.Color(img).enhance(1.35)).enhance(1.18)
+    wash = Image.new("RGB", (w, h))
+    d = ImageDraw.Draw(wash)
+    for x in range(w):
+        q = x / (w - 1)
+        d.line([(x, 0), (x, h)], fill=tuple(int(a[i] * (1 - q) + b[i] * q) for i in range(3)))
+    keep = Image.new("L", (w, h))  # how much of the colour covers the place: strong behind the words
+    kd = ImageDraw.Draw(keep)
+    for x in range(w):
+        kd.line([(x, 0), (x, h)], fill=int(228 - 96 * min(1.0, x / (w * 0.72))))
+    if h > w:
+        for y in range(h):
+            kd.line([(0, y), (w, y)], fill=int(225 - 100 * min(1.0, y / (h * 0.6))))
+    img = Image.composite(wash, img, keep).convert("RGBA")
+    rays = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    for k in range(18):
+        t = k * 2 * math.pi / 18
+        rd.polygon([(face_x, face_y), (face_x + math.cos(t) * w * 2, face_y + math.sin(t) * w * 2),
+                    (face_x + math.cos(t + 0.17) * w * 2, face_y + math.sin(t + 0.17) * w * 2)],
+                   fill=(255, 255, 255, 38))
+    img.alpha_composite(rays)
+    glow = Image.new("L", (w // 4, h // 4), 0)
+    r = min(w, h) * 0.62 / 4
+    ImageDraw.Draw(glow).ellipse((face_x / 4 - r, face_y / 4 - r, face_x / 4 + r, face_y / 4 + r), fill=150)
+    glow = glow.filter(ImageFilter.GaussianBlur(r * 0.4)).resize((w, h))
+    img.paste((255, 255, 255, 255), (0, 0), glow)
+    return img
+
+
+def _cutout(spr, edge=9):
+    """The character with a white sticker edge and a shadow: it jumps out of any background."""
+    pad = edge * 3
+    big = Image.new("RGBA", (spr.width + 2 * pad, spr.height + 2 * pad), (0, 0, 0, 0))
+    big.paste(spr, (pad, pad), spr)
+    solid = big.split()[3].point(lambda v: 255 if v > 150 else 0)
+    ring = solid.filter(ImageFilter.MaxFilter(edge * 2 + 1)).filter(ImageFilter.GaussianBlur(1.2))
+    out = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    out.paste((0, 0, 0, 120), (edge, edge), ring.filter(ImageFilter.GaussianBlur(7)))
+    out.paste((255, 255, 255, 255), (0, 0), ring)
+    out.alpha_composite(big)
+    return out
+
+
+def _line_plain(img, x, y, text, max_w, max_h, fill, tilt):
+    f, box = _fit(text, max_w * 0.9, max_h, 340)  # (the outline needs the other 10 %)
+    st = max(8, f.size // 11)
+    tw, th = box[2] - box[0], box[3] - box[1]
+    lay = Image.new("RGBA", (tw + st * 4, th + st * 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    dark = (12, 10, 18) if sum(fill) > 200 else (255, 255, 255)
+    d.text((2 * st - box[0] + st * 0.7, 2 * st - box[1] + st * 0.7), text, font=f, fill=dark, stroke_width=st, stroke_fill=dark)
+    d.text((2 * st - box[0], 2 * st - box[1]), text, font=f, fill=fill, stroke_width=st, stroke_fill=dark)
+    lay = lay.rotate(tilt, resample=Image.BICUBIC, expand=True)
+    img.alpha_composite(lay, (max(0, int(x)), max(0, int(y))))
+    return lay.size
+
+
+def _line_block(img, x, y, text, max_w, max_h, block, fill, tilt):
+    f, box = _fit(text, max_w - 60, max_h - 30, 300)
+    tw, th = box[2] - box[0], box[3] - box[1]
+    px, py = 30, max(16, int(th * 0.2))
+    lay = Image.new("RGBA", (tw + 2 * px + 30, th + 2 * py + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    bw, bh = tw + 2 * px, th + 2 * py
+    d.polygon([(16, 12), (bw + 24, 12), (bw + 10, bh + 12), (2, bh + 12)], fill=(10, 8, 16, 220))
+    d.polygon([(10, 0), (bw + 16, 0), (bw + 2, bh), (0, bh)], fill=tuple(block) + (255,))
+    d.text((px + 6 - box[0], py - box[1]), text, font=f, fill=fill)
+    lay = lay.rotate(tilt, resample=Image.BICUBIC, expand=True)
+    img.alpha_composite(lay, (max(0, int(x)), max(0, int(y))))
+    return lay.size
+
+
+def _badge(img, x, y, name, size, colour, words=(255, 255, 255)):
+    f = _font(size)
+    d = ImageDraw.Draw(img)
+    b = d.textbbox((0, 0), name, font=f)
+    w, h = b[2] - b[0] + size * 0.9, b[3] - b[1] + size * 0.62
+    d.rounded_rectangle((x, y, x + w, y + h), radius=int(size * 0.26), fill=colour, outline=(255, 255, 255), width=4)
+    d.text((x + size * 0.45 - b[0], y + size * 0.31 - b[1]), name, font=f, fill=words)
+    return w, h
+
+
+def draw(path, bg, line1, line2, name, char, pal, prop=None, size=(1280, 720), badge=((225, 20, 30), (255, 255, 255))):
+    """Draws one cover (wide for long videos, tall for Shorts) and saves it."""
+    w, h = size
+    tall = h > w
+    face_x, face_y = (w * 0.5, h * 0.66) if tall else (w * 0.79, h * 0.46)
+    img = _world(bg, w, h, pal, face_x, face_y)
+    bb = char.getbbox() or (0, 0, char.width, char.height)
+    char = char.crop((bb[0], bb[1], bb[2], bb[1] + int((bb[3] - bb[1]) * (0.70 if tall else 0.72))))  # head and chest
+    s = min((w * 0.98) / char.width, (h * 0.50) / char.height) if tall else min(h * 0.97 / char.height, w * 0.50 / char.width)
+    char = _cutout(char.resize((max(1, int(char.width * s)), max(1, int(char.height * s))), Image.LANCZOS))
+    if prop is not None:
+        k = (h * (0.17 if tall else 0.34)) / prop.height
+        pr = _cutout(prop.resize((max(1, int(prop.width * k)), max(1, int(prop.height * k))), Image.LANCZOS), 6)
+        pr = pr.rotate(10, resample=Image.BICUBIC, expand=True)
+        pos = (int(w * 0.03), int(h * 0.60)) if tall else (int(w * 0.47), int(h * 0.64))
+        img.alpha_composite(pr, pos)
+    # the cut edge of the bust sits below the frame, never as a visible straight line
+    cx = int(face_x - char.width / 2) if tall else min(int(face_x - char.width / 2), w - int(char.width * 0.93))
+    cy = h - char.height + 40
+    img.alpha_composite(char.crop((0, 0, char.width, max(1, h - max(0, cy)))), (max(0, cx), max(0, cy)))
+    name = clean(name)
+    if tall:
+        top = (h - 1350) // 2 + 24    # the 4:5 band the home page shows
+        x, room = 40, w - 80
+        if name and len(name) <= 26:
+            f = min(96, 1500 / max(8, len(name)))
+            y = top + _badge(img, x, top, name, f, *badge)[1] + 20
+        else:
+            y = top
+        lw, lh = _line_plain(img, x, y, line1, room, 220, pal[2], 2)
+        if line2:
+            _line_block(img, x, y + lh - 14, line2, room, 230, pal[3], pal[4], 2)
+    else:
+        x, room = 34, int(w * 0.555)
+        y = 26
+        if name and len(name) <= 30 and not set(name.split()) <= set(f"{line1} {line2}".split()):
+            y += _badge(img, x, y, name, min(54, 900 / max(8, len(name))), *badge)[1] + 14
+        left = h - y - 34
+        lw, lh = _line_plain(img, x - 8, y, line1, room, left * (0.50 if line2 else 0.85), pal[2], 2.2)
+        if line2:
+            _line_block(img, x, y + lh - 8, line2, room, min(left * 0.44, h - (y + lh) - 20), pal[3], pal[4], 2.2)
+    img.convert("RGB").save(path, "JPEG", quality=92)
+    return path

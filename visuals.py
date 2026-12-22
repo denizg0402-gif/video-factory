@@ -35,17 +35,25 @@ _TEXTY = re.compile(r"[\"“”][^\"“”]*[\"“”]"
 _AVOID = {"re": None}
 
 
-def avoid(brand):
+def avoid(*brands):
     """Names the image model must not see (it would paint them on boxes and walls, misspelled - and a real
     company's logo in a picture is a trademark problem). 'The Coca-Cola Company' -> Coca-Cola, Coke."""
-    words = [w for w in re.findall(r"[A-Za-z0-9&][\w&.'’-]*", str(brand or ""))
-             if w.lower() not in ("the", "a", "an", "of", "and", "company", "co", "inc", "corp", "corporation")]
-    if not words:
+    names = set()
+    for brand in brands:
+        words = [w for w in re.findall(r"[A-Za-z0-9&][\w&.'’-]*", str(brand or ""))
+                 if w.lower() not in ("the", "a", "an", "of", "and", "company", "co", "inc", "corp", "corporation")]
+        if not words:
+            continue
+        names.add(" ".join(words))
+        if len(words) <= 2:  # ('The Elf on the Shelf' must not ban every shelf)
+            names |= {w for w in words if len(w) > 3}
+        else:
+            names.add(" ".join(str(brand).split()))
+        if "coca-cola" in " ".join(words).lower():
+            names.add("Coke")
+    if not names:
         _AVOID["re"] = None
         return
-    names = {" ".join(words)} | {w for w in words if len(w) > 3}
-    if "coca-cola" in " ".join(words).lower():
-        names.add("Coke")
     alt = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
     _AVOID["re"] = re.compile(rf"\b(?:{alt})(?:['’]s)?\b", re.I)
 
@@ -202,6 +210,27 @@ def ai_image(prompt, important=False, w=1280, h=720):
 SCRUB_LOG = []  # what the 'sign painter' worker blurred, for the studio report
 
 
+def _erase_letters(patch):
+    """Removes painted letters but keeps the sign: only the strokes (pixels far from the board's own colour)
+    are filled in from their surroundings. Without OpenCV the patch is blurred as before."""
+    from PIL import ImageFilter
+    try:
+        import cv2
+        import numpy as np
+        a = np.asarray(patch.convert("RGB"))
+        board = np.median(a.reshape(-1, 3), axis=0)
+        far = np.abs(a.astype(np.int16) - board).max(axis=2)
+        mask = (far > max(22, float(np.percentile(far, 55)))).astype(np.uint8) * 255
+        k = max(3, min(patch.size) // 12) | 1
+        mask = cv2.dilate(mask, np.ones((k, k), np.uint8))
+        if mask.mean() < 0.8 * 255:
+            b = cv2.inpaint(a, mask, 4, cv2.INPAINT_TELEA)
+            return Image.fromarray(cv2.GaussianBlur(b, (0, 0), max(1.5, min(patch.size) / 26)))
+    except Exception:  # noqa: BLE001
+        pass
+    return patch.filter(ImageFilter.GaussianBlur(max(6, patch.height // 4)))
+
+
 def scrub_text(im):
     """The image model paints letters it cannot spell ('Montgomey Ward', 'SHIPPING LEST', fake Chinese signs).
     Finds them with OCR (tesseract, when the runner has it) and blurs them away - free, no new image.
@@ -243,7 +272,11 @@ def scrub_text(im):
     for x, y, bw, bh, word in boxes:
         px, py = int(bw * 0.3) + 6, int(bh * 0.4) + 6
         box = (max(0, x - px), max(0, y - py), min(W, x + bw + px), min(H, y + bh + py))
-        im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(max(6, bh // 2))), box[:2])
+        patch = _erase_letters(im.crop(box))
+        soft = Image.new("L", patch.size, 0)  # soft edges: a hard blurred rectangle was plainly visible (21 Dec)
+        e = max(2, min(patch.size) // 7)
+        soft.paste(255, (e, e, max(e + 1, patch.width - e), max(e + 1, patch.height - e)))
+        im.paste(patch, box[:2], soft.filter(ImageFilter.GaussianBlur(e * 0.6)))
     SCRUB_LOG.append(", ".join(b[4] for b in boxes)[:80])
     try:  # for the workshop's 'Tabela ustası' (it runs later, in its own process)
         out = os.environ.get("STUDIO_OUT", "output")

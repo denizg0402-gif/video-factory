@@ -206,6 +206,51 @@ def w_signs(out, kind):
                    f"{len(lines)} resimde yanlış yazılmış yazı bulanıklaştırıldı ({lines[0][:50]})", True)
 
 
+def w_repairs(out, kind):
+    """Scenes the renderer had to draw a simpler way (scene.safe_scene). A few are fine - the viewer hardly
+    notices; many mean something is broken, then the video is made again."""
+    try:
+        with open(os.path.join(out, "render_repairs.txt"), encoding="utf-8") as fh:
+            lines = [x.strip() for x in fh if x.strip()]
+    except OSError:
+        lines = []
+    stills = sum("one picture" in x for x in lines)
+    if not lines:
+        return finding("Render ustası", "picture", "ok", "her sahne ilk denemede çizildi")
+    if stills > (4 if kind == "long" else 2):
+        return finding("Render ustası", "picture", "serious", f"{stills} sahne çizilemedi, sabit resim kaldı")
+    return finding("Render ustası", "picture", "ok", f"{len(lines)} sahne yedek yöntemle yeniden çizildi", True)
+
+
+def w_captions(out, kind, path=None):
+    """Can people read along? Words per second over the whole video, and captions that only flash by."""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(out)), "work", "captions.ass")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rows = [x.split(",", 9) for x in fh if x.startswith("Dialogue") and ",Default," in x]
+    except OSError:
+        return finding("Altyazı ustası", "packaging", "ok", "altyazı dosyası bu makinede değil, atlandı")
+
+    def sec(t):
+        h, m, s = t.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(s)
+    groups = []
+    for r in rows:
+        text = re.sub(r"\{[^}]*\}", "", r[9]).strip()
+        a, b = sec(r[1]), sec(r[2])
+        if groups and groups[-1][0] == text and a - groups[-1][2] < 0.05:
+            groups[-1][2] = b
+        else:
+            groups.append([text, a, b])
+    if not groups:
+        return finding("Altyazı ustası", "packaging", "serious", "videoda altyazı yok")
+    words = sum(len(g[0].split()) for g in groups)
+    shown = sum(g[2] - g[1] for g in groups) or 1
+    flash = sum((g[2] - g[1]) < 0.22 * len(g[0].split()) for g in groups) / len(groups)
+    note = f"saniyede {words / shown:.1f} kelime, çok hızlı geçen altyazı %{flash * 100:.0f}"
+    return finding("Altyazı ustası", "packaging", "minor" if words / shown > 3.6 or flash > 0.2 else "ok", note)
+
+
 # ------------------------------------------------------------------ Paket (packaging)
 _ODD = str.maketrans({"\u00a0": " ", "\u2007": " ", "\u2009": " ", "\u202f": " ", "\u200b": "", "\u2010": "-",
                       "\u2011": "-", "\u2012": "-"})
@@ -313,7 +358,7 @@ def inspect(kind, out=None):
                 findings.append(finding(worker.__name__, "picture", "minor", f"kontrol çalışmadı: {str(e)[:60]}"))
     else:
         findings.append(finding("Ses boyu ustası", "sound", "serious", "video dosyası yok"))
-    for worker in (w_signs,):
+    for worker in (w_signs, w_repairs, w_captions):
         try:
             findings.append(worker(out, kind))
         except Exception as e:  # noqa: BLE001

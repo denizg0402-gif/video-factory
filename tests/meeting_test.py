@@ -27,9 +27,11 @@ T = ["How Montgomery Ward's Cost-Cut Became the Rudolph Phenomenon",
 
 
 def room(scores, note="clear and true"):
-    def ask(prompt):
+    def ask(prompt, check_fn):  # the REAL signature: a one-argument fake hid a dead meeting room for three days
         room.prompt = prompt
-        return {"scores": scores, "note": note}
+        d = {"scores": scores, "note": note}
+        room.accepted = check_fn(d)
+        return d
     return ask
 
 
@@ -47,8 +49,8 @@ w, mins = meeting.decide(room({"US viewer": [1, 9, 9]}), T, 0)
 check("a half-empty room keeps the old choice", w == 0 and "eksik" in mins["note"])
 
 
-def broken(prompt):
-    raise RuntimeError("AI down")
+def broken(prompt, check_fn):
+    raise SystemExit("All LLM providers failed")
 
 
 w, mins = meeting.decide(broken, T, 2)

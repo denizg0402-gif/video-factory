@@ -69,9 +69,11 @@ def decide(ask, titles, current=0, script="", cover_words=(), kind="long", lesso
               + "TITLES:\n" + "\n".join(f"{i + 1}. {t}" for i, t in enumerate(titles))
               + "\n\nSCRIPT (what the video really says):\n" + str(script)[:5000])
     try:
-        res = ask(prompt) or {}
+        # ask() needs a check function: without it every meeting from 19 to 22 Dec 2026 failed silently and the
+        # room never voted ('toplantı yapılamadı: ask() missing 1 required positional argument')
+        res = ask(prompt, lambda d: isinstance(d.get("scores"), dict) and len(d["scores"]) >= 6) or {}
         raw = res.get("scores") or {}
-    except Exception as e:  # noqa: BLE001
+    except (Exception, SystemExit) as e:  # noqa: BLE001
         minutes["note"] = f"toplantı yapılamadı: {str(e)[:60]}"
         return current, minutes
     table = {}

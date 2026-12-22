@@ -141,6 +141,11 @@ def apply_fixes(tok, st, path=None):
                   headers={"Authorization": f"Bearer {tok}"}, timeout=30)
         r.raise_for_status()
         item = (r.json().get("items") or [None])[0]
+        if item and fix.get("thumb") and os.path.exists(fix["thumb"]):
+            set_thumbnail(tok, vid, fix["thumb"])
+        for e in st.get("rescue") or []:  # corrected by hand: the automatic second chance leaves it alone
+            if e.get("id") == vid and not e.get("done"):
+                e["done"] = "corrected"
         if item:
             sn = item.get("snippet") or {}
             keep = {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage",
@@ -149,6 +154,8 @@ def apply_fixes(tok, st, path=None):
             body, part = {"id": vid, "snippet": keep}, "snippet"
             loc = {**(item.get("localizations") or {}), **(fix.get("localizations") or {})}
             loc.pop("en", None)
+            if fix.get("title") and not fix.get("localizations"):
+                loc = {}  # the old translations belong to the old title
             if loc:
                 body["localizations"], part = loc, "snippet,localizations"
             r = _call("PUT", f"{API}/videos", params={"part": part}, headers={"Authorization": f"Bearer {tok}"},

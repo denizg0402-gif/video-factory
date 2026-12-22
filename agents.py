@@ -42,6 +42,11 @@ TITLE_FRAMES = (
     "Empire, Money Machine, Giant, Everything, Game-Changer, Redefine, Could; at most ONE number, with what it "
     "counts. Good: 'How LEGO Turned a Near-Bankruptcy Into a Toy Empire Comeback' is still too vague - better "
     "'How LEGO Was Saved by a Movie Nobody Wanted to Make'; 'Inside Nokia's Meeting That Laughed at the iPhone'.\n"
+    "The strongest titles put two TRUE things side by side that do not seem to belong together, so the reader has "
+    "to know how: 'Why Parents Paid $300 for a $35 Furby', 'The Record Label That Rejected the Beatles', 'Why "
+    "Lamborghini Started With Tractors', 'Yahoo Said No to Buying Google for $1 Million'. Words a 13-year-old "
+    "uses. Say the thing people KNOW (the toy, the app, the drink), not an unknown parent company. The title may "
+    "sound impossible, but the video must prove every word of it.\n"
 )
 
 PACKAGER_RULES = (
@@ -56,7 +61,10 @@ PACKAGER_RULES = (
     "UNSTOPPABLE, LEGENDARY, SHOCKING;\n"
     "- thumb_badge: 1-2 words ALL CAPS (THE FALL, THE RISE, TRUE STORY...);\n"
     "- thumb_emotion: shocked|excited|worried|smug|angry;\n"
-    "- description: 3 sentences, the first one is a hook; tags: 10; pinned_comment: one engaging question.\n"
+    "- description: 4 short sentences a friend would write. 1: the strangest true fact of the story, with the famous "
+    "name in it (only this line shows before 'more', so it must make people curious). 2: what was at stake. "
+    "3: what the viewer will understand at the end, without giving the ending away. 4: an easy question to answer "
+    "in the comments. Plain words, no hype, no 'in this video'; tags: 10; pinned_comment: one engaging question.\n"
     "- every number in titles and thumbnail texts must appear in the script (or the verified fact sheet); never "
     "invent or round up a number; never put the channel name in a title.\n"
 )
@@ -529,7 +537,11 @@ def wiki_text(topic, brand, limit=10000):
             return "", []
         for h in hits.get("query", {}).get("search", []):
             t = h["title"]
-            hay = (t + " " + h.get("snippet", "")).lower()
+            hay = re.sub(r"<[^>]+>", "", t + " " + h.get("snippet", "")).lower()
+            whole = re.sub(r"[^a-z0-9]+", " ", str(brand).lower()).strip()
+            if not strict and whole and whole not in re.sub(r"[^a-z0-9]+", " ", hay.replace("'", "")) \
+                    and whole not in re.sub(r"[^a-z0-9]+", " ", hay):
+                continue  # 22 Dec: 'CCA and B' brought in 'EOS CCA' and 'California College of the Arts'
             if t in titles or t.startswith("List of") or "(disambiguation)" in t:
                 continue
             if any(x in t.lower() for x in ("(film)", "movie", "(video game)", "(album)", "(song)", "season",
@@ -562,6 +574,8 @@ def wiki_text(topic, brand, limit=10000):
             score = len(_words(p[:4000]) & keys) * 3 + len(_words(head) & keys) * 5 + \
                 (4 if any(w in head.lower() for w in ("history", "crisis", "bankrupt", "decline", "financ",
                                                       "controvers", "revival", "restructur", "litigation")) else 0)
+            # the part viewers tell their friends about ('the NSA banned Furbies') used to be cut for length
+            score += min(12, 2 * len(set(m.lower() for m in _ODD_FACT.findall(p))))
             sections.append((score, f"[{title}] {p[:3500]}"))
         sources.append({"title": f"Wikipedia: {title}", "uri": "https://en.wikipedia.org/wiki/" + title.replace(" ", "_")})
     # the main article's intro first, then the sections that best match the story, from all articles
@@ -575,13 +589,17 @@ def wiki_text(topic, brand, limit=10000):
     return "\n\n".join(out)[:limit], sources
 
 
+_ODD_FACT = re.compile(r"\b(banned|rejected|refused|turned down|accident\w*|mistake\w*|by chance|rumou?r\w*|secret\w*|"
+                       r"stolen|stole|lawsuit|sued|recall\w*|riot\w*|fired|prank|joke|hoax|illegal|smuggl\w*|"
+                       r"world record|first ever|only one|nearly|almost|surpris\w*|unexpected\w*|ironic\w*)\b", re.I)
 WIKI_RULES = (
     "You are the RESEARCHER of 'Boardroom Tales'. Below is source text from Wikipedia. Using ONLY this text "
     "(not your memory), decide if the story is supported by it, and collect the facts a scriptwriter needs, "
     "each with the exact numbers and dates written in the text. Every fact must be a complete sentence that "
     "keeps its context: WHEN, WHERE and of WHAT the number is (e.g. 'In its first year in North America the "
     "Genesis sold under 500,000 units', not 'The Genesis sold under 500,000 units'). Never merge facts about "
-    "different products or years. Also pick 2-4 true details from the text that "
+    "different products or years. Put the 3-4 STRANGEST facts first (a ban, a refusal, an accident, a rumour, a "
+    "fight): they are the story, sales figures only support it. Also pick 2-4 true details from the text that "
     "are funny, ironic or surprising. If the text does not support the story, answer real=false and, if the "
     "text supports a different strong story about the same brand, put its short title (max 12 words) in "
     "better_story.\n"
@@ -713,6 +731,39 @@ def choose_story(ask, used, angle, kind="Short", niche="business"):
     return None
 
 
+_LEGAL = re.compile(r"\s*\([^)]*\)|\b(?:inc|llc|ltd|corporation|corp|company|co|limited|group)\b\.?", re.I)
+
+
+def famous_name(pick, brand=""):
+    """What the viewer calls this story. 'CCA and B', 'Tiger Electronics' and 'Tyco' mean nothing to most people;
+    'The Elf on the Shelf', 'Furby' and 'Tickle Me Elmo' do. A well-known company keeps its own name; otherwise
+    the story's Wikipedia article is the name."""
+    import rig
+    import trends
+    brand = " ".join(str(brand or (pick or {}).get("brand") or "").split())
+    known = {str(b).lower() for b in trends.BRANDS.values()}
+    if brand and (brand.lower() in known or rig.brand_colors(brand)):
+        return brand
+    wiki = " ".join(_LEGAL.sub("", str((pick or {}).get("wiki") or "")).split())
+    topic = str((pick or {}).get("topic") or "").lower()
+    big = [w for w in re.findall(r"[a-z0-9][a-z0-9'-]*", wiki.lower()) if len(w) >= 3 and w not in _STOP]
+    own = [w for w in re.findall(r"[a-z0-9][a-z0-9'-]*", brand.lower()) if len(w) >= 3 and w not in _STOP]
+    if (not wiki or len(wiki) > 32 or len(wiki.split()) > 6 or not any(w in topic for w in big)
+            or any(w in big for w in own)):
+        return brand or wiki
+    return wiki
+
+
+def names_it(text, name):
+    """True when the text really says the name (all its main words, whole words: 'self' is not 'elf')."""
+    said = {re.sub(r"['’]s$", "", w) for w in re.findall(r"[a-z0-9&][a-z0-9&.'’-]*", str(text or "").lower())}
+    said |= {w.strip(".'’") for w in said}
+    said |= {w[:-1] for w in said if len(w) > 4 and w.endswith("s")}
+    need = [w for w in re.findall(r"[a-z0-9&][a-z0-9&'-]*", str(name or "").lower())
+            if w not in ("the", "a", "an", "of", "and", "on", "in", "me")]
+    return bool(need) and all(w in said or (w.endswith("s") and w[:-1] in said) for w in need)
+
+
 def _numbers(text):
     """All numbers in a text, also scaled (2.45 billion -> 2.45 and 2.45e9), for chart checks."""
     import re
@@ -787,6 +838,32 @@ def validate_charts(scenes, pick):
             s["chart"] = None
             dropped += 1
     return dropped + repeated
+
+
+def check_counters(scenes):
+    """The last look at one-number charts, after every rewrite: the number must be big enough to be a reveal
+    and the narrator must say it in that very scene. (22 Dec 2026: a scene about a secret showed a giant '1' -
+    'USA Today #1' - rolling up from 0.45.) Returns how many were dropped."""
+    n = 0
+    mult = {"B": 1e9, "M": 1e6, "K": 1e3, "T": 1e12}
+    for s in scenes:
+        ch = s.get("chart")
+        if not ch or ch.get("type") != "counter":
+            continue
+        try:
+            v = float(ch["points"][0][1])
+        except (TypeError, ValueError, IndexError, KeyError):
+            v = 0.0
+        unit = (str(ch.get("prefix") or "") + str(ch.get("suffix") or "")).strip()
+        said = _numbers(s.get("narration", ""))
+        cands = {v, v * mult.get(str(ch.get("suffix") or "").strip().upper()[:1], 1)}
+        spoken = any(abs(c - k) <= max(0.015 * abs(k), 1e-9) for c in cands for k in said if k)
+        if (abs(v) < 20 and not unit) or not spoken:
+            print(f"Counter dropped ({'too small' if spoken else 'never said in this scene'}): {ch.get('title')} "
+                  f"{ch.get('points')}")
+            s["chart"] = None
+            n += 1
+    return n
 
 
 def _nums_ok(text, known):
@@ -1329,8 +1406,9 @@ COMEDY_RULES = (
     "- 'The board loved the plan. Mostly because nobody had read it.'\n"
     "- 'Sales grew 400 percent. From one customer to five.'\n"
     "- 'It was a bold strategy. It was also, technically, illegal.'\n"
-    "- 'He called it a minor setback. The company did not survive the minor setback.'\n"
     "No puns, no slapstick, no 'imagine if', no jokes about real people's looks, no mean jokes about victims. "
+    "NEVER invent a person, a remark, a label, a document or a rumour for a joke ('the CFO called it organic "
+    "overflow', 'the ledger labeled it inflation', 'the streets whispered' are lies, not jokes). "
     "A joke must never change or add a fact or a number. A comparison must be TRUE and make sense (1,140 a "
     "second is NOT 'more than the seconds in a lunch break'); if you are not sure, use irony instead of a "
     "comparison. No vague filler like 'you'll feel it in your bones' or 'buckle up'. Read the joke literally: "
@@ -1669,16 +1747,47 @@ def delocalize_numbers(text):
     return s
 
 
-def translate_meta(ask, title, description):
+def _proofread(ask, title, description, out):
+    """A second pair of eyes for the translations: 'Elf' became 'Elch' (a moose!) in German and Furby's owl a
+    crow ('corvo') in Portuguese on 21-22 Dec 2026. A language the proofreader does not confirm is dropped:
+    those viewers then simply see the English title."""
+    prompt = ("You are four native proofreaders (Spanish, Brazilian Portuguese, French, German). Compare each "
+              "translation with the English original. Fix wrong words (a wrong animal or object, a false friend), "
+              "wrong gender or grammar, and translated names: brand, product and film names stay in English. Give "
+              "the corrected text; ok=false only when you cannot repair it.\n"
+              f"ENGLISH TITLE: {title}\nENGLISH DESCRIPTION: {description[:900]}\nTRANSLATIONS: "
+              + json.dumps(out, ensure_ascii=False) +
+              "\nReturn ONLY JSON: {\"es\": {\"ok\": true, \"title\": \"...\", \"description\": \"...\"}, ...}")
+    try:
+        data = ask(prompt, lambda d: any(isinstance(d.get(k), dict) for k in out))
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print("Agent 'translation proofreader' skipped:", str(e)[:100])
+        return {}
+    good, fixed = {}, 0
+    for k, v in out.items():
+        r = data.get(k)
+        if not isinstance(r, dict) or r.get("ok") is not True or not str(r.get("title") or "").strip():
+            print(f"Agent 'translation proofreader': {k} not confirmed, left out")
+            continue
+        new = {"title": str(r["title"]), "description": str(r.get("description") or v["description"])}
+        fixed += new != v
+        good[k] = new
+    print(f"Agent 'translation proofreader': {len(good)} languages confirmed, {fixed} corrected")
+    return good
+
+
+def translate_meta(ask, title, description, keep=()):
     """Title + description in other languages: YouTube shows them to viewers who use those languages
     (the video stays English). Returns {lang: {"title", "description"}} or {} - never blocks a video."""
     title, description = str(title).strip(), str(description).strip()
     if not title:
         return {}
+    names = [str(n) for n in dict.fromkeys(keep) if n and str(n).lower() in title.lower()]
     prompt = ("Translate this YouTube title and description of an English animated business-story video into: "
               + ", ".join(f"{k} = {v}" for k, v in LANGS.items()) + ". Keep brand names, numbers and the curiosity "
               "of the title; natural, catchy wording as a native YouTuber would write it, not word for word. "
-              "Titles at most 90 characters.\nTITLE: " + title + "\nDESCRIPTION: " + description[:900] +
+              "Titles at most 90 characters. " + (f"Keep these names exactly as they are: {', '.join(names)}. "
+                                                  if names else "") + "\nTITLE: " + title + "\nDESCRIPTION: " + description[:900] +
               "\nReturn ONLY JSON: {\"es\": {\"title\": \"...\", \"description\": \"...\"}, ...}")
     try:
         data = ask(prompt, lambda d: sum(1 for k in LANGS if isinstance(d.get(k), dict)) >= 3)
@@ -1686,10 +1795,16 @@ def translate_meta(ask, title, description):
         print("Agent 'translator' skipped:", str(e)[:100])
         return {}
     known = _numbers(title + " " + description)
+    first = {k: {"title": str(data[k].get("title", "")), "description": str(data[k].get("description", ""))}
+             for k in LANGS if isinstance(data.get(k), dict)}
+    data = _proofread(ask, title, description, first)
     out = {}
     for k in LANGS:
         v = data.get(k)
         if not isinstance(v, dict):
+            continue
+        if any(n.lower() not in v["title"].lower() for n in names):
+            print(f"Agent 'translator': {k} title lost the name {names}, left out")
             continue
         t = " ".join(str(v.get("title", "")).replace("<", "").replace(">", "").split())
         d = str(v.get("description", "")).replace("<", "").replace(">", "").strip()
@@ -1716,7 +1831,8 @@ SOURCE_CHECK_RULES = (
     "You are the FACT CHECKER of 'Boardroom Tales'. Compare every number, date, name and claim in the scenes "
     "with the SOURCE TEXT below (ignore your memory). If a scene says something the text contradicts, rewrite "
     "that scene with the fact from the text. If a scene states a specific detail the text does not contain, "
-    "soften it ('around', 'reportedly') or remove it. Keep the jokes, tone and length. Do not touch scenes that "
+    "soften it ('around', 'reportedly') or remove it. Invented remarks or labels ('the CFO called it ...', 'the "
+    "ledger labeled it ...') are false even inside a joke: remove them. Keep the other jokes, tone and length. Do not touch scenes that "
     "are fine.\n"
 )
 
@@ -1776,6 +1892,12 @@ STORY_FRAME = re.compile(r"\b(why|how|into|inside|nobody|no one|the day|that (?:
                          r"refused|never|worst|first|only|laughed|mistake|bet)\b", re.I)
 
 
+# two things that do not belong together ('rejected ... bestseller', 'sold playing cards', '$35 toy ... $300')
+CONTRAST = re.compile(r"\b(rejected|turned down|said no|refused|laughed|banned|gave away|for free|for \$1\b|lost|"
+                      r"failed|almost|nearly|accident\w*|by mistake|wrong|worst|ugly|illegal|garage|broke|unwanted|"
+                      r"nobody wanted|before (?:it|they)|used to|instead of|from .{3,30} to)\b", re.I)
+
+
 def title_score(title, brand="", kind="long"):
     """Rough packaging score of a title (higher = better), from the 2026 title research: concrete story
     promises win, question-ending titles lose ~18 %, vague hype words and number lists read as generic."""
@@ -1783,6 +1905,10 @@ def title_score(title, brand="", kind="long"):
     if not t:
         return -99
     s = 0
+    if re.search(r"\bboardroom tales\b", t, re.I):
+        s -= 5  # the channel's own name says nothing about the story
+    if CONTRAST.search(t):
+        s += 1
     if t.endswith("?"):
         s -= 2
     s -= min(3, len(GENERIC_TITLE.findall(t)) * 2)
@@ -1794,7 +1920,8 @@ def title_score(title, brand="", kind="long"):
     s += 1 if 30 <= n <= hi else (-2 if n > hi + 8 else 0)
     if len(re.findall(r"\d[\d,.]*", t)) > 1:
         s -= 1
-    b = str(brand or "").split()[0].lower().strip("'’s") if str(brand or "").split() else ""
+    bs = [w for w in str(brand or "").split() if w.lower() not in ("the", "a", "an")]
+    b = re.sub(r"['’]s?$", "", bs[0].lower()) if bs else ""
     if b:
         pos = t.lower().find(b)
         s += 1 if 0 <= pos <= 20 else (0 if pos > 20 else -1)
@@ -1834,6 +1961,22 @@ SHORT_TITLE_RULE = (
 )
 
 
+def plain_titles(titles):
+    """Titles without the channel's own name (a writer glued 'Boardroom Tales' in front of all three titles on
+    22 Dec 2026), without doubles."""
+    from upload import strip_channel
+    return list(dict.fromkeys(t for t in (strip_channel(t) for t in titles or []) if t))
+
+
+def seed_title(pick, name="", kind="long"):
+    """The hand-written headline of a seed story ('Yahoo Said No to Buying Google for $1 Million') is a title
+    candidate too, when it is a sentence and not a label."""
+    t = " ".join(str((pick or {}).get("topic") or "").split())
+    if not 25 <= len(t) <= (70 if kind == "long" else 60) or ":" in t or len(t.split()) < 5:
+        return ""
+    return t if not name or names_it(t, name) or names_it(t, (pick or {}).get("brand")) else ""
+
+
 def package(ask, script_text, brand_hint="", sheet="", kind="long"):
     """Packager: titles/thumbnail/description written from the FINAL script. Returns dict or {}."""
     prompt = (PACKAGER_RULES + (SHORT_TITLE_RULE if kind == "short" else "")
@@ -1845,6 +1988,7 @@ def package(ask, script_text, brand_hint="", sheet="", kind="long"):
     try:
         data = ask(prompt, lambda d: isinstance(d.get("titles"), list) and len(d["titles"]) >= 2)
         print("Agent 'packager': new titles and thumbnail text")
+        data["titles"] = plain_titles(data["titles"])
         return data
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Agent 'packager' skipped:", str(e)[:120])

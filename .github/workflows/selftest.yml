@@ -47,6 +47,12 @@ jobs:
           [ -s fonts/Anton-Regular.ttf ] || curl -fsSL -o fonts/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf || rm -f fonts/Anton-Regular.ttf
       - name: Install Python packages
         run: pip install -r requirements.txt pyflakes
+      - name: Install the 3D camera (optional, the simple camera is the backup)
+        continue-on-error: true
+        timeout-minutes: 7
+        run: |
+          pip install -c requirements.txt -r requirements-3d.txt || true
+          timeout 200 python depth3d.py || true
       - name: Code check (undefined names, syntax, broken imports)
         run: |
           python -m pyflakes *.py tests/*.py > pyflakes.txt || true
@@ -64,6 +70,8 @@ jobs:
         run: python tests/studio_test.py
       - name: Repair workshop test (workers, repairs, department heads)
         run: python tests/workshop_test.py
+      - name: Picture engine, covers and render safety test
+        run: python tests/engine_test.py
       - name: Packaging meeting + error analyst test
         run: python tests/meeting_test.py
       - name: YouTube trend watcher test

@@ -73,6 +73,23 @@ async def fake_synth(text, voice, path):
 
 
 def fake_ask(prompt, check):
+    d = None
+    if "PACKAGING MEETING" in prompt:
+        n = len([x for x in prompt.split("TITLES:\n")[1].split("\n\nSCRIPT")[0].split("\n") if x.strip()])
+        import meeting
+        d = {"scores": {m: [7] * n for m in meeting.MEMBERS}, "note": "fine"}
+    elif "words on YouTube covers" in prompt:
+        d = {"covers": [{"line1": "THEY CLOSED", "line2": "600 STORES", "proof": "x"},
+                        {"line1": "SHRANK", "line2": "ON PURPOSE", "proof": "x"},
+                        {"line1": "SHOCKING", "line2": "SECRET", "proof": "x"}]}
+    elif "sceptical fact checker" in prompt:
+        d = {"covers": [{"i": 0, "true": True, "click": 8}, {"i": 1, "true": True, "click": 7}]}
+    elif "native proofreaders" in prompt:
+        tr = json.loads(prompt.split("TRANSLATIONS: ")[1].split("\nReturn ONLY")[0])
+        d = {k: dict(v, ok=True) for k, v in tr.items()}
+    if d is not None:
+        assert check(d), "fake data rejected"
+        return d
     if "strict FACT CHECKER" in prompt:  # the hook doctor's single-sentence check
         return {"supported": True, "why": "test"}
     if "COMEDY WRITER" in prompt or "STORY EDITOR" in prompt or "LENGTH EDITOR" in prompt:
@@ -166,6 +183,9 @@ def check_outputs(names):
         assert os.path.exists(p) and os.path.getsize(p) > minimum, f"missing output {n}"
     meta = json.load(open(os.path.join(ROOT, "output", "meta.json")))
     assert meta["title"], "empty title"
+    slog = json.load(open(os.path.join(ROOT, "output", "studio_log.json"), encoding="utf-8"))
+    for i in slog["items"]:  # a room that silently does nothing is a broken room (19-22 Dec 2026)
+        assert "missing 1 required" not in i["note"] and "yapılamadı" not in i["note"], i
     print("OK:", ", ".join(names))
 
 

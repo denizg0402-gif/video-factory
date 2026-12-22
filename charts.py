@@ -498,6 +498,19 @@ HOLD_CUT = 3.5      # a hold longer than this gets a cut to a closer framing of 
 
 
 def hold_camera(t, sec, area, w, h):
+    """The camera of _hold_camera, kept honest: the title at the top is never cut off and (wide charts) the
+    last bar never slides under the presenter on the right (both seen in the Furby video, 21 Dec 2026)."""
+    z, cx, cy = _hold_camera(t, sec, area, w, h)
+    if z <= 1.0005:
+        return z, cx, cy
+    vw, vh = w / z, h / z
+    cy = min(cy, h * 0.03 + vh / 2)
+    if w > h and area[2] < w * 0.8:
+        cx = max(cx, area[2] - w * 0.735 / z + vw / 2)
+    return z, cx, cy
+
+
+def _hold_camera(t, sec, area, w, h):
     """(zoom, centre_x, centre_y) for a chart that has finished animating: a slow push-in, and on long holds
     a cut to a closer framing of the chart (a still chart for 5+ seconds is where viewers swipe away)."""
     t0 = min(HOLD_START, sec * 0.5)
@@ -511,7 +524,7 @@ def hold_camera(t, sec, area, w, h):
             p = (t - t0) / (mid - t0)
             return 1.0 + 0.05 * p, w / 2 + (cx - w / 2) * p * 0.3, h / 2 + (cy - h / 2) * p * 0.3
         p = (t - mid) / max(1e-6, sec - mid)
-        return 1.16 + 0.05 * p, cx, cy
+        return (1.16 if h > w else 1.09) + 0.05 * p, cx, cy
     p = (t - t0) / max(1e-6, span)
     return 1.0 + 0.06 * p, w / 2 + (cx - w / 2) * p * 0.3, h / 2 + (cy - h / 2) * p * 0.3
 

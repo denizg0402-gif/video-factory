@@ -53,10 +53,11 @@ def ok_ask(prompt, check_fn):
 
 S = Log()
 rep = gates.run(S, good_script(), ask=ok_ask, source=SRC, context="t", brand="Montgomery Ward", post=lt_none)
-check("a clean script passes all 10 gates in order", len(rep) == 10 and all("PASS" in r for r in rep)
+check("a clean script passes all 13 gates in order", len(rep) == 13 and all("PASS" in r for r in rep)
       and [r.split(":")[0] for r in rep] == ["1 FACTS", "2 CLEAN", "3 GRAMMAR", "4 NATIVE", "5 PLAIN", "6 OPENING",
-                                             "7 MYTHS", "8 REPEAT", "9 LENGTH", "10 ACTING"])
-check("every gate is logged for the report", len([r for r in S.rows if r[0] == "gates"]) == 10)
+                                             "7 MYTHS", "8 REPEAT", "9 FILLER", "10 WORN", "11 WORDS", "12 LENGTH",
+                                             "13 ACTING"])
+check("every gate is logged for the report", len([r for r in S.rows if r[0] == "gates"]) == 13)
 
 # clean language: strong words anywhere, mild words in the first seconds
 bad = good_script()
@@ -207,5 +208,35 @@ check("the truth about a myth is not a myth", not gates.myth_problems(
 check("the Netflix '$40 late fee' legend is not told as fact, but may be told as Hastings' story",
       gates.myth_problems([{"narration": "Netflix began after Reed Hastings paid a $40 late fee for Apollo 13."}])
       and not gates.myth_problems([{"narration": "Hastings likes to tell the story of a $40 late fee."}]))
+
+# 9 FILLER, 10 WORN, 11 WORDS (from the real Furby script of 21 Dec 2026)
+f = [{"narration": "You asked how Furby first appeared, so here's the answer: the little owl came to New York in 1998. "
+                   "The chart below shows the price. Buyers loved it."},
+     {"narration": "Stores ran out within weeks and parents drove from town to town. Stay tuned for the next chapter."}]
+ok, note = gates.gate_filler(None, f, "t", set(), 0)
+joined = " ".join(x["narration"] for x in f)
+check("lines about the video itself are removed, the story stays", ok and "The little owl came" in joined
+      and "chart below" not in joined and "Stay tuned" not in joined and "Stores ran out" in joined)
+keep = [{"narration": "Would you have paid it? Subscribe for the next video about a true business story."}]
+gates.gate_filler(None, keep, "t", set(), 0)
+check("the subscribe line may stay", "Subscribe" in keep[0]["narration"])
+w = [{"narration": f"In town {k} the toy was sold for $300 again. People waited in line for hours and went home happy."}
+     for k in ("one", "two", "three", "four", "five", "six")]
+check("a number may come back three times, not six", len([x for x in gates.worn_out(w) if "$300" in x[2]]) == 3)
+ok, note = gates.gate_worn(None, w, "t", set(), "long", "Furby", 0)
+check("the extra repeats go", ok and " ".join(x["narration"] for x in w).count("$300") == 3)
+long_enough = [dict(x) for x in w]
+gates.gate_worn(None, [{"narration": "It cost $300 and people still waited in line for it."} for _ in range(6)], "t",
+                set(), "long", "", 10 ** 6)
+check("cutting stops before the script gets too short", len(long_enough) == 6)
+d = [{"narration": "It was an unprecedented deal. The execs utilized a dumb plan."}]
+ok, note = gates.gate_words(None, d, "t", set())
+check("hard words become simple, risky ones are reported", "a first-of-its-kind deal" in d[0]["narration"]
+      and "executives used" in d[0]["narration"] and "dumb" in note)
+no = lambda prompt, c: {"supported": False, "why": "x"} if "strict FACT CHECKER" in prompt else {  # noqa: E731
+    "fixes": [{"id": 0, "sentence": "A 2005 kids' book about CCA turned into an empire."}]}
+o = [{"narration": "A 2005 kids' book turned into an empire."}]
+gates.gate_opening(no, o, "CCA", "t", set([2005.0]), source="facts")
+check("a name is never forced into the first line when it makes the line untrue", "CCA" not in o[0]["narration"])
 
 sys.exit(1 if FAILS else 0)

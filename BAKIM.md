@@ -270,3 +270,22 @@ Video render edildikten sonra ve müdür karar vermeden önce artık bir "şirke
 - Hikaye avcısına "bu hafta bu markalar izleniyor" deniyor; trend olan videoların başlıkları da "kopyalama, farklı bir gerçek hikaye bul" notuyla veriliyor. Bu markalarla ilgili hazır hikayeler (konu tekrar etmiyorsa) öne alınıyor.
 - Maliyet: günlük YouTube kotasının yaklaşık %3'ü. İnternet ya da bağlantı sorunu olursa o gün trend olmadan devam ediliyor. 4 günden eski veri kullanılmıyor.
 - Studio'nun Trendler sekmesi API'de yok; oradaki aramalar story_seeds.py içindeki TRENDING listesine elle ekleniyor.
+
+## 22 Aralık 2026: büyük geliştirme
+
+**Bulunan gerçek hatalar (düzeltildi):**
+- Göz kırpma ve bakış saati sahne değişince sıfırlanmıyordu: karakter ilk sahneden sonra gözü kapalı konuşuyordu (`rig.Puppet`).
+- Toplantı odası 19 Aralık'tan beri hiç oy kullanmamış: `ask()` ikinci parametresiz çağrılıyordu (`meeting.py`). Testler artık gerçek imzayı kullanıyor.
+- Yanaklar yarı saydamdı, arkadaki duvar görünüyordu.
+- "Boardroom Tales ..." başlığın başına yapışabiliyordu: `upload.strip_channel`, `rescue.heal_titles` her gün temizler.
+- Çeviride "Elf" Almancada geyik (Elch), Furby'nin baykuşu Portekizcede karga olmuştu: `agents._proofread` ikinci kez okur, onaylamadığı dili atar.
+- "CCA and B", "Tiger Electronics" gibi kimsenin bilmediği şirket adları kapakta yazıyordu: `agents.famous_name` insanların bildiği adı seçer (Furby, The Elf on the Shelf).
+- Söylenmeyen veya anlamsız sayaç ("1", 0,45'ten sayarak) ekrana gelebiliyordu: `agents.check_counters`.
+
+**Yeni:**
+- `depth3d.py`: arka planın derinliğini küçük bir yapay zeka (MiDaS, 66 MB, ücretsiz) ölçer, kamera sahnenin içinde gezer. Model `models` adlı GitHub sürümünde yedekli: O SÜRÜMÜ SİLME. OpenCV/model yoksa eski kamera çalışır.
+- `scene.safe_scene` / `safe_chart`: çizilemeyen sahne önce sade, olmazsa tek resimle yapılır; video asla kaybolmaz.
+- `covers.py` (Kapak odası): kısa, doğru ama şaşırtıcı kapak sözleri + her gün başka renk dünyası.
+- Kapılar 10'dan 13'e çıktı: 9 FILLER (video hakkında boş laf), 10 WORN (aynı sayı/kelime bıktırmasın), 11 WORDS (riskli/zor kelimeler).
+- Atölyeye Render ustası ve Altyazı ustası eklendi. Konuşma biraz yavaşladı, uzun video altyazısı büyüdü.
+- `title_fixes.json`: elle düzeltilecek başlık/kapak/çeviri; `rescue.py` bir kez uygular.

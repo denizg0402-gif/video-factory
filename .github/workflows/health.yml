@@ -64,6 +64,18 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           NTFY_TOPIC: ${{ inputs.quiet && 'none' || secrets.NTFY_TOPIC }}
           GH_TOKEN: ${{ github.token }}
+      - name: Keep our own copy of the 3D camera's model
+        # the video runs download it from its makers first; if that page ever disappears, this copy is used
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view models -R "${{ github.repository }}" >/dev/null 2>&1; then echo "copy exists"; exit 0; fi
+          curl -fsSL -o midas_small.onnx https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx
+          echo "2d8c6cb8f415229daf1eb041024208e2608c9f98e17c81cc7c6ecb449c56fd58  midas_small.onnx" | sha256sum -c -
+          gh release create models midas_small.onnx -R "${{ github.repository }}" --latest=false \
+            --title "3D camera model (MiDaS v2.1 small)" --notes "Backup copy, MIT licence, from github.com/isl-org/MiDaS. Do not delete."
       - name: Keep the schedules switched on
         # GitHub switches off scheduled workflows of a public repository after 60 days without activity.
         # The daily commits already count as activity; this is the safety net (harmless if already on).

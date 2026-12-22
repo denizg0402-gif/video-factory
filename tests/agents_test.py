@@ -129,6 +129,9 @@ check("producer overall score", scores.get("overall") == 6.3)
 
 # 5. translator: wrong numbers and broken entries dropped, the video never waits for it
 def fake_tr(prompt, check_fn):
+    if "native proofreaders" in prompt:
+        tr = json.loads(prompt.split("TRANSLATIONS: ")[1].split("\nReturn ONLY")[0])
+        return {k: dict(v, ok=(k != "xx")) for k, v in tr.items()}
     d = {"es": {"title": "Disney y su apuesta de $3.5B", "description": "Un parque de $3.5B."},
          "pt": {"title": "A aposta de $9B da Disney", "description": "x"},
          "fr": {"title": "x"},
@@ -139,6 +142,16 @@ def fake_tr(prompt, check_fn):
 
 loc = agents.translate_meta(fake_tr, "Disney's $3.5B Park Bet", "Hong Kong Disneyland cost $3.5B.")
 check("translator keeps good titles", set(loc) == {"es", "de"})
+def moose(prompt, check_fn):  # 22 Dec 2026: 'Elf' became 'Elch' (moose)
+    if "native proofreaders" in prompt:
+        return {"de": {"ok": True, "title": "Wie The Elf on the Shelf entstand", "description": "Ein Weihnachtself."},
+                "es": {"ok": False, "title": "x"}, "pt": {"ok": True, "title": "O elfo da prateleira", "description": ""}}
+    return {k: {"title": "Der Elch im Schrank " + k, "description": "Ein Elch."} for k in ("de", "es", "pt")}
+
+
+m_ = agents.translate_meta(moose, "How The Elf on the Shelf Began", "An elf.", keep=("The Elf on the Shelf",))
+check("the proofreader repairs a wrong word; unconfirmed languages and lost names are left out",
+      set(m_) == {"de"} and "Elf on the Shelf" in m_["de"]["title"] and "Elch" not in m_["de"]["description"])
 check("translator drops a description with a new number", loc["de"]["description"] == "")
 check("no low-paying audience languages", not {"hi", "tr", "id"} & set(agents.LANGS))
 check("translator fails safe", agents.translate_meta(fake_broken, "T title", "D") == {})
@@ -453,4 +466,30 @@ check("_nums_ok allows known number", agents._nums_ok("It cost $3.5B", agents._n
 check("_nums_ok blocks new number", not agents._nums_ok("It cost $4.2B", agents._numbers(SHEET)))
 
 print(json.dumps({"failed": FAILS}))
+# the name viewers know (22 Dec 2026: covers and first lines said 'CCA and B' and 'Tiger Electronics')
+fam = lambda b, w, t: agents.famous_name({"brand": b, "wiki": w, "topic": t})  # noqa: E731
+check("an unknown company gives way to the famous product", fam("CCA and B", "The Elf on the Shelf",
+      "The Elf on the Shelf: A Self-Published Book Turned Empire") == "The Elf on the Shelf"
+      and fam("Tiger Electronics", "Furby", "The Furby Craze That Sold Millions") == "Furby"
+      and fam("Tyco", "Tickle Me Elmo", "The Tickle Me Elmo Christmas Panic") == "Tickle Me Elmo")
+check("a famous company keeps its own name", fam("Coca-Cola", "Haddon Sundblom", "How Coca-Cola Ads Shaped Santa")
+      == "Coca-Cola" and fam("Blockbuster", "Blockbuster LLC", "Why Blockbuster Laughed") == "Blockbuster"
+      and fam("Hoover", "Hoover free flights promotion", "The Hoover Free Flights Promotion") == "Hoover")
+check("'self-published' is not 'elf'", not agents.names_it("a self-published book on a shelf", "The Elf on the Shelf")
+      and agents.names_it("Why the Elf on the Shelf was rejected", "The Elf on the Shelf")
+      and agents.names_it("Furbies sold out. A Furby cost $35.", "Furby"))
+check("the channel's own name never opens a title", agents.plain_titles(
+    ["Boardroom Tales Why Netflix Said No", "Boardroom Tales: Why Netflix Said No"]) == ["Why Netflix Said No"]
+    and agents.title_score("Boardroom Tales Why Netflix Said No", "Netflix") < 0)
+check("a hand-written seed headline is a title candidate, a label is not",
+      agents.seed_title({"topic": "Yahoo Said No to Buying Google for $1 Million", "brand": "Yahoo"}, "Yahoo")
+      and not agents.seed_title({"topic": "Quibi: $1.75 Billion Gone in Six Months", "brand": "Quibi"}, "Quibi"))
+cs = [{"narration": "The secret is a ritual.", "chart": {"type": "counter", "title": "USATODAY #1", "points": [["", 1]]}},
+      {"narration": "They sold 27 million toys.", "chart": {"type": "counter", "title": "Sold", "suffix": "M",
+                                                            "points": [["toys", 27]]}},
+      {"narration": "They sold a lot.", "chart": {"type": "counter", "title": "Sold", "suffix": "M",
+                                                  "points": [["toys", 14]]}}]
+check("a counter must be big and spoken in its own scene", agents.check_counters(cs) == 2 and cs[1]["chart"]
+      and not cs[0]["chart"] and not cs[2]["chart"])
+
 sys.exit(1 if FAILS else 0)
