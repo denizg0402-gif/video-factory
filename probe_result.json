@@ -1,362 +1,355 @@
 {
- "time": "2026-12-22 17:25:26",
+ "time": "2026-12-22 17:34:53",
  "short": {
-  "title": "Inside De Beers' $200 Diamond Experiment That Failed",
-  "alt_titles": [
-   "How De Beers Turned a $200 Synthetic Into a Luxury Ban",
-   "How De Beers Protected Its Image by Killing $200 Stones"
+  "title": "Why BlackBerry Was Worth More Than Adidas in 2010",
+  "alt_titles": [],
+  "name": "BlackBerry",
+  "brand": "BlackBerry",
+  "topic": "BlackBerry: The Keyboard That Lost to a Touchscreen",
+  "covers": [
+   [
+    "4,500 JOBS",
+    "AXED"
+   ],
+   [
+    "FAIRFAX OFFERED",
+    "$4.7 BILLION"
+   ],
+   [
+    "LAST PHONE",
+    "2018"
+   ]
   ],
-  "name": "De Beers",
-  "brand": "De Beers",
-  "topic": "A Diamond Is Forever: The Slogan That Built a Market",
-  "covers": [],
-  "hook_text": "DIAMONDS FOREVER MONEY",
-  "description": "Would you buy a synthetic diamond for $200? 👇\n\nHow a 1947 tagline turned rocks into a multibillion-dollar market and still powers De Beers today. The twist? A cheap synthetic line that was killed to protect luxury.",
+  "hook_text": "4,500 JOBS AXED",
+  "description": "Would you keep a keyboard phone? 👇\n\nBlackBerry’s beloved QWERTY keyboard vanished as its own touchscreens took over. The story shows how a clever trick became a brand-killing mistake.",
   "tags": [
-   "De Beers",
-   "De Beers history",
-   "De Beers story",
-   "De Beers documentary",
-   "Diamond Forever Slogan Built",
-   "Marketing",
-   "Business History",
-   "Diamond Industry",
-   "Brand Story",
-   "how it works",
-   "business model explained",
+   "Black Berry",
+   "Black Berry history",
+   "Black Berry story",
+   "Black Berry documentary",
+   "Black Berry Keyboard Lost Touchscreen",
+   "Business",
+   "Tech History",
+   "Brand Fall",
+   "Smartphones",
+   "business failure",
+   "how a company failed",
    "business stories",
    "animated business story",
    "Boardroom Tales"
   ],
   "localizations": {
    "es": {
-    "title": "Dentro del experimento de diamante de $200 de De Beers que fracasó",
-    "description": "¿Comprarías un diamante sintético por $200? 👇\n\nCómo un eslogan de 1947 convirtió rocas en un mercado multimillonario y sigue impulsando a De Beers. ¿El giro? Una línea sintética barata que eliminaron para proteger el lujo."
+    "title": "¿Por qué BlackBerry valía más que Adidas en 2010",
+    "description": "¿Mantendrías un teléfono con teclado? 👇\n\nEl QWERTY de BlackBerry desapareció cuando sus propias pantallas táctiles lo sustituyeron. La historia muestra cómo un truco ingenioso se volvió un error fatal para la marca."
    },
    "pt": {
-    "title": "Dentro do experimento de diamante de $200 da De Beers que falhou",
-    "description": "Você compraria um diamante sintético por $200? 👇\n\nComo um slogan de 1947 transformou pedras em um mercado bilionário e ainda alimenta a De Beers. O truque? Uma linha sintética barata que foi abandonada para proteger o luxo."
+    "title": "Por que a BlackBerry valia mais que a Adidas em 2010",
+    "description": "Você ainda usaria um telefone com teclado? 👇\n\nO teclado QWERTY da BlackBerry sumiu quando suas próprias telas sensíveis ao toque tomaram o seu lugar. A história mostra como um truque esperto virou um erro que matou a marca."
    },
    "fr": {
-    "title": "Dans l'expérience du diamant à 200 $ de De Beers qui a échoué",
-    "description": "Acheteriez-vous un diamant synthétique à 200 $ ? 👇\n\nComment un slogan de 1947 a transformé des cailloux en un marché de plusieurs milliards et alimente toujours De Beers. Le twist ? Une gamme synthétique bon marché éliminée pour protéger le luxe."
+    "title": "Pourquoi BlackBerry valait plus qu'Adidas en 2010",
+    "description": "Vous garderiez un téléphone à clavier ? 👇\n\nLe clavier QWERTY tant aimé de BlackBerry a disparu au profit de ses propres écrans tactiles. L’histoire révèle comment une astuce brillante est devenue une erreur fatale pour la marque."
    },
    "de": {
-    "title": "Inside De Beers' $200 Diamant-Experiment, das scheiterte",
-    "description": "Würdest du einen synthetischen Diamanten für 200 $ kaufen? 👇\n\nWie ein Slogan von 1947 Steine in einen milliardenschweren Markt verwandelte und De Beers bis heute antreibt. Die Wendung? Eine günstige synthetische Produktlinie, die aus Luxusgründen eingestellt wurde."
+    "title": "Warum BlackBerry 2010 mehr wert war als Adidas",
+    "description": "Würdest du ein Handy mit Tastatur behalten? 👇\n\nDas geliebte QWERTY-Keyboard von BlackBerry verschwand, als die eigenen Touchscreens es ersetzten. Die Geschichte zeigt, wie ein cleverer Trick zum Marken-Desaster wurde."
    }
   },
   "sources": [
-   "Wikipedia: De Beers",
-   "Wikipedia: De Beers antitrust litigation",
-   "Wikipedia: Patiala Necklace",
-   "Wikipedia: De Beer"
+   "Wikipedia: BlackBerry Limited",
+   "Wikipedia: BlackBerry",
+   "Wikipedia: Blackberry",
+   "Wikipedia: BlackBerry 10"
   ],
   "scenes": [
    {
-    "narration": "De Beers launched a $200 synthetic diamond line, then discontinued it to protect its luxury image.",
+    "narration": "BlackBerry was worth more than Adidas, MTV, and Ben and Jerry’s, yet vanished from phones.",
     "emotion": "neutral",
-    "background": "a dimly lit 1940s ad agency office",
+    "background": "a bustling 2010 tech conference hall with glowing booths",
+    "chart": null,
+    "prop": "phone",
+    "extras": 3
+   },
+   {
+    "narration": "In 1999 the first BlackBerry 850 rolled out in Munich, surprising everyone.",
+    "emotion": "amazed",
+    "background": "a sleek 1999 Munich showroom with polished tables",
+    "chart": null,
+    "prop": "box",
+    "extras": 2
+   },
+   {
+    "narration": "Investors muttered, Phones need screens, yet BlackBerry answered with the Q10 hybrid in 2013.",
+    "emotion": "worried",
+    "background": "a modern office lab with prototype devices scattered",
+    "chart": null,
+    "prop": "laptop",
+    "extras": 4
+   },
+   {
+    "narration": "That same year it axed 4,500 jobs—roughly forty percent of its workforce. The only thing that grew was the vacancy board.",
+    "emotion": "amazed",
+    "background": "an empty cubicle floor with half-filled desks",
     "chart": null,
     "prop": "none",
     "extras": 0
    },
    {
-    "narration": "In 1947 copywriter Frances Gerety coined the line, plastered it in magazines, and made couples chase impossible rings.",
+    "narration": "Fairfax offered $4.7 billion, but the offer came after the Z10 debuted.",
     "emotion": "thinking",
-    "background": "a bustling 1940s newsroom with printing presses",
-    "chart": null,
-    "prop": "paper",
+    "background": "a polished boardroom with a long table and city view",
+    "chart": {
+     "type": "counter",
+     "title": "Acquisition Offer",
+     "prefix": "$",
+     "suffix": "B",
+     "source": "",
+     "points": [
+      [
+       "Fairfax",
+       4.7
+      ]
+     ]
+    },
+    "prop": "contract",
     "extras": 2
    },
    {
-    "narration": "The promise that love never dies made engagement rings explode, and the diamond market glittered.",
-    "emotion": "excited",
-    "background": "a sparkling jewelry showroom with display cases",
+    "narration": "So why did the touchscreen BlackBerry that was built end up eating its own lunch?",
+    "emotion": "curious",
+    "background": "a sleek product showcase with glowing screens",
     "chart": null,
-    "prop": "crown",
-    "extras": 3
-   },
-   {
-    "narration": "Investors sneered diamonds were just shiny rocks, jewelers whispered love can’t be measured in carats, yet the market hummed because rocks are easier to count than feelings.",
-    "emotion": "amazed",
-    "background": "a sleek 1990s boardroom with glass walls",
-    "chart": null,
-    "prop": "briefcase",
-    "extras": 2
-   },
-   {
-    "narration": "So why did the world start spending millions on a stone?",
-    "emotion": "thinking",
-    "background": "a quiet coffee shop with a single table",
-    "chart": null,
-    "prop": "coffee",
-    "extras": 0
-   },
-   {
-    "narration": "The slogan turned a mineral into a status token—like a fast-food chain selling a glittery soda—making diamonds the wedding insurance everyone bought, because nothing says forever like a refundable policy.",
-    "emotion": "amazed",
-    "background": "a busy 2000s restaurant kitchen",
-    "chart": null,
-    "prop": "lightbulb",
+    "prop": "phone",
     "extras": 1
    },
    {
-    "narration": "De Beers historically controlled up to 85% of rough stones, letting them set prices even in recessions.",
+    "narration": "The keyboard became a premium add-on, while touchscreens sold the whole phone.",
     "emotion": "smug",
-    "background": "a massive underground diamond sorting facility",
+    "background": "a busy retail store with customers testing phones",
+    "chart": null,
+    "prop": "phone",
+    "extras": 3
+   },
+   {
+    "narration": "The last Key2 LE shipped in 2018, and by 2022 the smartphone line vanished.",
+    "emotion": "sad",
+    "background": "a dusty warehouse with stacked boxes labeled BlackBerry",
     "chart": null,
     "prop": "box",
-    "extras": 4
+    "extras": 0
    },
    {
-    "narration": "In 2018 they launched Lightbox synthetic stones for $200 a quarter-carat—about one-tenth the cost—and axed the line in 2025 to protect their luxury image.",
-    "emotion": "shocked",
-    "background": "a modern Oregon factory floor with machines",
-    "chart": null,
-    "prop": "bomb",
-    "extras": 2
-   },
-   {
-    "narration": "By 2021 their share fell to 25%, yet the tagline still fuels a market that glitters forever.",
-    "emotion": "happy",
-    "background": "a glittering night skyline of a diamond district",
+    "narration": "The keyboard that once defined business now lives only in nostalgia.",
+    "emotion": "neutral",
+    "background": "a quiet museum exhibit with a single BlackBerry on a pedestal",
     "chart": null,
     "prop": "none",
     "extras": 0
    }
   ],
-  "words": 175
+  "words": 126
  },
  "short_studio": [
-  "Hikaye avcısı + araştırmacı: ok - A Diamond Is Forever: The Slogan That Built a Market",
-  "Senarist: ok - 9 scenes, 163 words",
+  "Hikaye avcısı + araştırmacı: ok - BlackBerry: The Keyboard That Lost to a Touchscreen",
+  "Senarist: ok - 9 scenes, 118 words",
   "Doğruluk kontrolü: ok - 0 fixes, 0 unconfirmed",
-  "Kaynak + web kontrolü: fixed - 2 fixes, 0 sources",
-  "Grafik denetçisi: fixed - 1 charts removed",
+  "Kaynak + web kontrolü: ok - 0 fixes, 0 sources",
+  "Grafik denetçisi: ok - 0 charts removed",
   "Hikaye editörü: ok - 0 scenes rewritten as a story",
-  "Komedi yazarı: fixed - 2 jokes added",
+  "Komedi yazarı: fixed - 1 jokes added",
   "Yapımcı: ok - {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}",
-  "Kanca doktoru: fixed - De Beers launched a $200 synthetic diamond line, then killed it to protect its luxury image.",
-  "Son doğruluk kontrolü: fixed - 7 rewritten scenes checked again, 1 fixes",
+  "Kanca doktoru: fixed - BlackBerry was worth more than Adidas, MTV, and Ben & Jerry’s, yet vanished from phones.",
+  "Son doğruluk kontrolü: ok - 2 rewritten scenes checked again, 0 fixes",
   "Kapı 1 · Doğruluk: ok - 0 fixed, 0 removed, 0 unverified",
   "Kapı 2 · Temiz dil: ok - clean",
   "Kapı 3 · Dil bilgisi: ok - 0 fixes",
-  "Kapı 4 · Doğal İngilizce: ok - 2 sentences made natural",
+  "Kapı 4 · Doğal İngilizce: ok - 1 sentences made natural",
   "Kapı 5 · Sade anlatım: ok - plain",
   "Kapı 6 · Açılış vaadi: ok - brand in the opening",
   "Kapı 7 · Efsane avcısı: ok - no known myths",
   "Kapı 8 · Tekrar yok: ok - nothing said twice",
   "Kapı 9 · Boş laf yok: ok - only story, no scaffolding",
-  "Kapı 10 · Bıktıran tekrar: ok - 2 worn-out repeats found, 2 repaired, 0 left",
-  "Kapı 11 · Kelime masası: ok - 1 words replaced",
-  "Kapı 12 · Süre: ok - 175 words (minimum 120)",
+  "Kapı 10 · Bıktıran tekrar: ok - no number or word is worn out",
+  "Kapı 11 · Kelime masası: ok - every word is safe and simple",
+  "Kapı 12 · Süre: ok - 126 words (minimum 120)",
   "Kapı 13 · Oyunculuk: ok - 1 faces fixed",
   "Manşet yazarı: ok - 0 newspaper front pages",
-  "Standartlar editörü: fixed - 2 misleading titles removed",
-  "Paketleyici: ok - 3 titles",
-  "Toplantı odası: fixed - 8 kişilik toplantı: 'Inside De Beers' $200 Diamond Experiment That Failed' (9.43/10), 1 başlık veto edildi - başlık değişti",
-  "Kapak odası: warn - yeni kapak sözü çıkmadı",
+  "Standartlar editörü: fixed - 5 misleading titles removed",
+  "Paketleyici: ok - 1 titles",
+  "Toplantı odası: ok - tek aday - toplantıya gerek yok",
+  "Kapak odası: ok - 4,500 JOBS / AXED | FAIRFAX OFFERED / $4.7 BILLION",
   "Çevirmen: ok - 4 languages"
  ],
  "short_run_ok": true,
- "short_run_seconds": 190.1,
+ "short_run_seconds": 164.8,
  "short_run_log": [
-  "Story angle: THE HIDDEN MACHINE: how a company really makes its money | niche: business",
+  "Story angle: THE COLLAPSE: how a giant fell | niche: business",
   "Gemini: Google Search grounding is not available on this key - the Wikipedia checks stay",
   "Groq model: openai/gpt-oss-120b",
   "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why Black Friday Is Called Black Friday (0 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
-  "Agent 'researcher' (Wikipedia): SUPPORTED - A Diamond Is Forever: The Slogan That Built a Market (10 facts from Wikipedia: De Beers, Wikipedia: De Beers antitrust litigation, Wikipedia: Patiala Necklace, Wikipedia: De Beer)",
-  "Agent 'story editor': a seed story (business) - De Beers: A Diamond Is Forever: The Slogan That Built a Market",
-  "  rate limited, waiting 2s",
-  "Script by call_groq: The Slogan That Sold Forever",
-  "The name viewers know: De Beers",
-  "  rate limited, waiting 8s",
-  "Agent 'retention editor': improved 3 of 9 scenes",
+  "Agent 'researcher' (Wikipedia): SUPPORTED - BlackBerry: The Keyboard That Lost to a Touchscreen (10 facts from Wikipedia: BlackBerry Limited, Wikipedia: BlackBerry, Wikipedia: Blackberry, Wikipedia: BlackBerry 10)",
+  "Agent 'story editor': a seed story (business) - BlackBerry: BlackBerry: The Keyboard That Lost to a Touchscreen",
+  "  rate limited, waiting 4s",
+  "Script by call_groq: Why BlackBerry's Keyboard Fell",
+  "The name viewers know: BlackBerry",
+  "  rate limited, waiting 10s",
+  "Agent 'retention editor': improved 4 of 9 scenes",
   "  rate limited, waiting 9s",
-  "  rate limited, waiting 22s",
   "Agent 'fact checker': corrected 0 scenes",
-  "  rate limited, waiting 6s",
-  "  rate limited, waiting 14s",
-  "Agent 'source checker': corrected 2 scenes against the research text",
+  "  rate limited, waiting 19s",
+  "Agent 'source checker': corrected 0 scenes against the research text",
   "Agent 'web fact checker' unavailable: ['gemini-3.8-flash: Google Search grounding refused (free key) - skipped this run']",
-  "Chart dropped (number not in the research): De Beers Market Share [('1888-2000', 82.0), ('2021', 25.0)]",
-  "Agent 'comedy writer': added jokes to 2 scenes",
-  "  rate limited, waiting 22s",
-  "Agent 'producer': 1 rewrites ignored (too long/short or unchanged)",
-  "Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: Scenes 0, 5, 7 are the weakest – the hook lacks punch, scene 5 drags without a joke, and scene 7 misses a clear, funny o",
-  "Agent 'editor': shortened 206 -> 175 words",
-  "  rate limited, waiting 22s",
-  "Agent 'hook doctor': rejected an opening - The fact sheet confirms that De Beers controlled up to 85% of the world’s rough diamonds, so that part of the sentence i",
-  "Agent 'hook doctor': new opening (6 -> 8): De Beers launched a $200 synthetic diamond line, then killed it to protect its luxury image.",
-  "  rate limited, waiting 3s",
-  "Agent 'fact checker': corrected 1 scenes",
+  "  rate limited, waiting 12s",
+  "Agent 'comedy writer': added jokes to 1 scenes",
+  "  rate limited, waiting 8s",
+  "Agent 'producer': 2 rewrites ignored (too long/short or unchanged)",
+  "Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 1 scenes | weakest: scene 0, scene 2, scene 5",
+  "  rate limited, waiting 7s",
+  "Agent 'length editor': 129 -> 129 words",
+  "  rate limited, waiting 7s",
+  "  rate limited, waiting 12s",
+  "Agent 'hook doctor': new opening (6 -> 9): BlackBerry was worth more than Adidas, MTV, and Ben & Jerry’s, yet vanished from phones.",
+  "  rate limited, waiting 5s",
+  "Agent 'fact checker': corrected 0 scenes",
+  "Agent 'standards editor': invented quote removed: Investors muttered, “Phones need screens,” yet BlackBerry answered with the Q10 ",
   "Agent 'numbers desk': every number in the narration is in the research",
   "Gate 1 FACTS: PASS - 0 fixed, 0 removed, 0 unverified",
   "Gate 2 CLEAN: PASS - clean",
-  "Agent 'copy desk': the English is clean (2 notes, none needed a fix)",
+  "Agent 'copy desk': the English is clean (0 notes, none needed a fix)",
   "Gate 3 GRAMMAR: PASS - 0 fixes",
-  "Gate NATIVE: 'The promise that love never dies made engagement rings explo' -> 'The promise that love never dies made engagement rings explo'",
-  "Gate NATIVE: 'The slogan turned a mineral into a status token—like a fast-' -> 'The slogan turned a mineral into a status token—like a fast-'",
-  "Gate 4 NATIVE: PASS - 2 sentences made natural",
+  "Gate: rewrite refused (adds a quote): 'Investors muttered, \"phones need screens,\" yet BlackBerry an'",
+  "Gate NATIVE: 'So why did the touchscreen BlackBerry built end up eating it' -> 'So why did the touchscreen BlackBerry that was built end up '",
+  "Gate 4 NATIVE: PASS - 1 sentences made natural",
   "Gate 5 PLAIN: PASS - plain",
   "Gate 6 OPENING: PASS - brand in the opening",
   "Gate 7 MYTHS: PASS - no known myths",
   "Gate 8 REPEAT: PASS - nothing said twice",
   "Gate 9 FILLER: PASS - only story, no scaffolding",
-  "Gate 10 WORN: PASS - 2 worn-out repeats found, 2 repaired, 0 left",
-  "Gate 11 WORDS: PASS - 1 words replaced",
-  "Gate 12 LENGTH: PASS - 175 words (minimum 120)",
-  "Acting director: scene 4 'shocked' -> 'amazed' (Investors sneered diamonds were just shiny rocks, jewelers w)",
+  "Gate 10 WORN: PASS - no number or word is worn out",
+  "Gate 11 WORDS: PASS - every word is safe and simple",
+  "Gate 12 LENGTH: PASS - 126 words (minimum 120)",
+  "Acting director: scene 4 'shocked' -> 'amazed' (That same year it axed 4,500 jobs—roughly forty percent of i)",
   "Gate 13 ACTING: PASS - 1 faces fixed",
-  "Agent 'headline writer': 0 newspaper front pages (rejected: [\"3: 'Advertising Age Names 'A Diamond Is Fore' not offered\"])",
-  "  rate limited, waiting 10s",
-  "Agent 'packager': new titles and thumbnail text",
-  "Agent 'standards editor': 2 misleading titles removed, screen texts flagged [] | Titles 3 and 4 claim causal effects or events not supported by the fact sheet. All other titles accurately reflect facts from the sheet. The on-screen",
-  "  rate limited, waiting 14s",
+  "Agent 'headline writer': 0 newspaper front pages (rejected: [\"3: 'FAIRFAX BID TO BUY BLACKBERRY SURPRISES' not offered\"])",
   "  rate limited, waiting 12s",
-  "  rate limited, waiting 15s",
-  "Cover room: every cover was judged untrue",
-  "  rate limited, waiting 4s",
+  "Agent 'packager': new titles and thumbnail text",
+  "Agent 'standards editor': 4 misleading titles removed, screen texts flagged ['THE QWERTY FALL'] | Titles 1,4,5 and the screen text misrepresent facts or use unsupported claims; the description is accurate.",
+  "  rate limited, waiting 8s",
+  "  rate limited, waiting 2s",
+  "Cover room: 4,500 JOBS / AXED (7); FAIRFAX OFFERED / $4.7 BILLION (7); LAST PHONE / 2018 (7); END OF PHONE / 2022 (7)",
+  "  rate limited, waiting 3s",
+  "  rate limited, waiting 20s",
   "Agent 'translation proofreader': 4 languages confirmed, 2 corrected",
   "Agent 'translator': titles in 4 languages (es, pt, fr, de)"
  ],
  "long": {
-  "name": "Walmart",
+  "name": "Pepsi",
   "titles": [
-   "How Walmart Turned a $13.1B Chaos Into a Shopping Phenomenon",
-   "Inside Walmart’s 2026 $13.1B Online Record That Shocked Retail",
-   "The $13.1B Day Walmart Outsold Its Rivals Without a Sale",
-   "Why Walmart’s $13.1B Black Friday Beat the Pandemic Panic",
-   "How Walmart’s $13.1B Online Surge Became the New Holiday Tradition"
+   "How Pepsi’s Blind Test Made Coke Lose Its Formula",
+   "Inside the Pepsi Challenge That Drove New Coke",
+   "Why Pepsi’s Sip Test Forced Coca-Cola to Change",
+   "The Pepsi Challenge Nobody Saw Coming: Coke’s 1985 Panic",
+   "How a Simple Cup Letter Sparked a Cola War Turnaround"
   ],
   "facts": [
-   "The Black Friday of 1869 in the United States was a notable early instance of the term referring to a financial crisis.",
-   "The term \"Black Friday\" was used ambiguously in the 1950s before being reinterpreted by Philadelphia police to describe shopping-induced congestion.",
-   "Attempts to rebrand the day to \"Big Friday\" failed, and the term \"Black Friday\" solidified by the 1980s.",
-   "In 1991, Kmart opened its stores on Thanksgiving as early as midnight.",
-   "In 2009, Kmart opened at 7 p.m. on Thanksgiving to allow shoppers to avoid Black Friday traffic and return home in time for dinner with their families.",
-   "In 2011, a number of retailers began opening at 8 p.m. or 9 p.m., on what became derisively known as \"Black Thursday\".",
-   "In 2014, the \"Black Thursday\" sales were generally a failure, as overall sales for the holiday week-end fell 11% compared to the previous year despite heavy traffic at the stores on Thanksgiving night.",
-   "In 2015, Walmart, although its holding firm opening on the holiday and holding its sale, also pledged to offer the same deals online for those who wished to stay home.",
-   "In 2020, online shopping set a record on Thanksgiving with $5.1 billion in total spending, 21.5% higher than in 2019.",
-   "In 2021, most major retailers again closed on Thanksgiving, with Target stating that its decision would be permanent.",
-   "In 2025, shoppers began boycotting 3 major retailers, Target, Amazon and Home Depot, in what was known as the \"We Ain't Buying It\" campaign.",
-   "In 1939, President Franklin D. Roosevelt issued a presidential proclamation proclaiming Thanksgiving to be the fourth Thursday in November rather than the last Thursday, lengthening the Christmas shopping season.",
-   "In 2015, Amazon.com was the first to offer \"Black Friday in July\" deals on what they called \"Prime Day\", promising better deals than on Black Friday.",
-   "In 2016 and 2017, Amazon repeated the practice of offering \"Black Friday in July\" deals.",
-   "In 2020, Adobe Analytics reported that online sales reached $9 billion, 22% more than the previous year.",
-   "In 2020, foot traffic to stores fell 48% from last year, according to RetailNext.",
-   "In 2020, Sensormatic Solutions reported a 52% decrease in store traffic.",
-   "In 2019, Adobe shopping data showed that around 39% of the shopping was done through smartphones.",
-   "In 2022, 48% of online sales are made through smartphones, up from 44% in 2021.",
-   "In 2022, consumers spent a record $9.12 billion shopping online during Black Friday.",
-   "In 2026, Americans spent a record $13.1 billion shopping online on Black Friday, an 11.1% increase from the previous year.",
-   "Walmart U.S. reached $462 billion in revenue for fiscal year 2025."
+   "In 1975 the Pepsi Challenge was launched as part of the ongoing Cola wars between Pepsi and The Coca-Cola Company.",
+   "In 1985 The Coca-Cola Company changed its formula, creating “New Coke”, amid much publicity, a move widely linked to the Pepsi Challenge.",
+   "In 2015 Pepsi re-launched the Pepsi Challenge on social media, signing various celebrity ambassadors to advertise under the hashtag #PepsiChallenge.",
+   "In 2025 Pepsi said they would revive the Pepsi Challenge again, starting with New Orleans for Super Bowl LIX, and in March would start a nationwide campaign in major cities like Los Angeles, Dallas and Houston.",
+   "In 2026 the Pepsi Challenge was featured in a Super Bowl LX commercial where a Coca-Cola polar bear chose Pepsi over Coca-Cola.",
+   "According to Beverage Digest's 2008 report, PepsiCo's U.S. market share was 30.8 percent while The Coca-Cola Company's was 42.7 percent.",
+   "In 1979 PepsiCo overtook The Coca-Cola Company in total corporate sales, partly driven by its wide range of non-beverage products after its merger with Frito-Lay in 1965.",
+   "As of 2024 Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second-place spot to Dr Pepper, a position it had held since 1985.",
+   "In 1989 Billy Joel mentioned the rivalry between Pepsi and Coke in the song “We Didn’t Start the Fire”.",
+   "In Malcolm Gladwell’s 2005 book *Blink* he presents evidence that the Pepsi Challenge’s “sip test” method is flawed because tasters generally prefer the sweeter beverage on a single sip.",
+   "The original Pepsi Challenge method used two white cups, one labeled with an “M” for Pepsi and the other with a “Q” for Coke, suggesting letter preference may influence results.",
+   "In Dave Barry’s book *Bad Habits* he describes the Pepsi Challenge as “Pepsi’s ongoing misguided attempt to convince the general public that Coke and Pepsi are not the same thing, which of course they are.”",
+   "In 1993 Pepsi Max (later Pepsi Zero Sugar) was officially announced on 2 March 1993.",
+   "In April 1993 Pepsi Max was launched to test markets in Great Britain and Italy, and by 1994 it was available in close to twenty countries.",
+   "In 2002 Pepsi Max became the second highest-selling soft drink in Norway.",
+   "Since 2015 Pepsi Max has been the top-selling soft drink in Norway.",
+   "As of 2025 Pepsi Max makes up 98.4 percent of all total Pepsi cola sales in Norway.",
+   "In 2025 it was reported that Pepsi Max was the best-selling carbonated soft drink in Sweden."
   ],
   "chapters": [
    {
-    "title": "The $13.1B Storm",
+    "title": "New Coke’s Panic",
     "key_points": [
-     "The name \"Black Friday\" originated from Philadelphia police describing the shopping-induced congestion after Thanksgiving",
-     "The term was solidified in the 1980s when retailers claimed the day marked the shift from loss to profit",
-     "By 2026 Americans spent a record $13.1 billion online on Black Friday",
-     "Why did a day of chaos become a $13.1 billion shopping frenzy?"
+     "In 1985 The Coca-Cola Company changed its formula, creating “New Coke”.",
+     "The move was widely linked to the Pepsi Challenge blind-taste test."
     ]
    },
    {
-    "title": "The 1869 Crash",
+    "title": "The Birth of a Challenge",
     "key_points": [
-     "The Black Friday of 1869 was a notable early instance of the term referring to a financial crisis",
-     "It showed how the phrase could mean disaster before it meant shopping",
-     "How did a financial panic seed a holiday name?"
+     "In 1975 the Pepsi Challenge was launched as part of the ongoing Cola wars between Pepsi and The Coca-Cola Company."
     ]
    },
    {
-    "title": "Philadelphia’s Police Report",
+    "title": "Letters on Cups",
     "key_points": [
-     "In the 1950s the term was used ambiguously before being reinterpreted by Philadelphia police",
-     "They described the shopping-induced congestion after Thanksgiving",
-     "Why did police language stick?"
+     "The original Pepsi Challenge method used two white cups, one labeled with an “M” for Pepsi and the other with a “Q” for Coke, suggesting letter preference may influence results."
     ]
    },
    {
-    "title": "The Failed Rebrand",
+    "title": "The Sip-Test Flaw",
     "key_points": [
-     "Attempts to rebrand the day to \"Big Friday\" failed",
-     "The term \"Black Friday\" solidified by the 1980s",
-     "What made the name stick despite a better suggestion?"
+     "In Malcolm Gladwell’s 2005 book *Blink* he presents evidence that the Pepsi Challenge’s “sip test” method is flawed because tasters generally prefer the sweeter beverage on a single sip."
     ]
    },
    {
-    "title": "Retailers Go Early",
+    "title": "Pepsi Overtakes Coke",
     "key_points": [
-     "In 1991, Kmart opened its stores on Thanksgiving as early as midnight",
-     "In 2009, Kmart opened at 7 p.m. on Thanksgiving to avoid traffic",
-     "In 2011, retailers began opening at 8 p.m. or 9 p.m., called \"Black Thursday\"",
-     "Why did stores start opening before Thanksgiving?"
+     "In 1979 PepsiCo overtook The Coca-Cola Company in total corporate sales, partly driven by its wide range of non-beverage products after its merger with Frito-Lay in 1965."
     ]
    },
    {
-    "title": "The 2014 Collapse",
+    "title": "Pop Culture Punch",
     "key_points": [
-     "In 2014, the \"Black Thursday\" sales were generally a failure",
-     "Overall sales for the holiday weekend fell 11% compared to the previous year",
-     "Despite heavy traffic at the stores on Thanksgiving night",
-     "What happened when early openings backfired?"
+     "In 1989 Billy Joel mentioned the rivalry between Pepsi and Coke in the song “We Didn’t Start the Fire”."
     ]
    },
    {
-    "title": "Walmart’s 2015 Pivot",
+    "title": "Hashtag Revival",
     "key_points": [
-     "In 2015, Walmart opened on the holiday and held its sale",
-     "It pledged to offer the same deals online for those who wished to stay home",
-     "How did Walmart adapt to changing shopper habits?"
+     "In 2015 Pepsi re-launched the Pepsi Challenge on social media, signing various celebrity ambassadors to advertise under the hashtag #PepsiChallenge."
     ]
    },
    {
-    "title": "The 2020 Pandemic Shift",
+    "title": "Polar Bear Chooses Pepsi",
     "key_points": [
-     "In 2020, online shopping set a record on Thanksgiving with $5.1 billion in total spending",
-     "Foot traffic to stores fell 48% from last year, according to RetailNext",
-     "Sensormatic Solutions reported a 52% decrease in store traffic",
-     "Why did shoppers move online?"
-    ]
-   },
-   {
-    "title": "The 2026 Record",
-    "key_points": [
-     "In 2026, Americans spent a record $13.1 billion shopping online on Black Friday",
-     "An 11.1% increase from the previous year",
-     "Walmart U.S. reached $462 billion in revenue for fiscal year 2025",
-     "How did Walmart capitalize on this surge?"
+     "In 2026 the Pepsi Challenge was featured in a Super Bowl LX commercial where a Coca-Cola polar bear chose Pepsi over Coca-Cola."
     ]
    }
   ],
   "text": [
    [
-    "The first time the word \"Black Friday\" hit the headlines, it was not about shopping. In 1869, a financial panic rattled the nation, and newspapers dubbed the day \"Black Friday\" to describe the crash. The term stuck, but it was still a bad word for a few decades. You see, a crisis can become a label for chaos, and that label later found a new home.",
-    "Fast forward to the 1950s: Philadelphia police began using \"Black Friday\" to describe the traffic jam of shoppers after Thanksgiving. The police were tired of the congestion, and the name was a blunt way to say, \"This is a mess.\" By the 1980s, retailers seized the term, claiming the day marked the shift from loss to profit. The story turns from traffic to profit, and the word sticks.",
-    "In 2026, Americans spent a record $13.1 billion online on Black Friday, an 11.1% jump from 2025. That figure shows how a day of chaos turned into a shopping frenzy. The shift is simple: retailers opened early, offered online deals, and people stayed home. The result? A record-breaking digital shopping spree that dwarfs the old brick-and-mortar rush."
+    "1985 arrived like a surprise party that no one wanted. The Coca-Cola Company swapped its classic formula for a sweeter version called “New Coke”. Executives rolled out the new taste with glossy ads and a big splash event. But the public remembered the Pepsi Challenge from a decade earlier, and they whispered that the change was a reaction to that blind-taste test. By the end you’ll see why the gamble backfired.",
+    "You see, the trick was simple: make the soda sweeter and hope people would forget the old taste. Coke’s market share in 2008 was still 42.7 percent, while Pepsi lingered at 30.8 percent, according to Beverage Digest. The numbers showed Coke still led, but the gap felt smaller after the taste test buzz. The board thought a new formula would close that gap, not widen it.",
+    "Investors stared at the sales reports, eyebrows raised. The new taste sold well at first, like a novelty candy, but repeat purchases fell. Critics called the move a panic-driven stunt, and the press ran headlines about a beloved brand losing its identity. The board’s confidence turned to worry as shelves filled with the unfamiliar bottle, and the old formula became a nostalgic whisper among loyal fans.",
+    "By the end of the year, the backlash was louder than any commercial jingle. Coke announced a return to the original formula, dubbing it “Coca-Cola Classic”. The public cheered, and the company learned that a blind-taste test can reshape an entire brand’s destiny. You’ll now understand how that 1975 Pepsi Challenge set the stage for this dramatic reversal."
    ],
    [
-    "In 1869, a sudden panic hit the New York Stock Exchange. Brokers scrambled, and the market fell sharply. Newspapers coined the day \"Black Friday\" to describe the financial crash. It was a warning, not a shopping spree. The term stuck as a label for disaster, showing how a crisis could become a name for chaos.",
-    "Fast forward to the 1950s. Retailers began opening early, but traffic jammed the streets after Thanksgiving. The police in Philadelphia noticed the chaos and started calling the day \"Black Friday\" to describe the congestion. The name was blunt, a way to say, \"This is a mess.\" It was an early re-interpretation of the term before it became a shopping legend.",
-    "In 1980s, retailers seized the term, claiming the day marked a shift from loss to profit. They painted a bright picture of sales turning the books black. The phrase evolved from a warning to a marketing slogan. Here, a bar chart shows the jump from a 2009 $5.1 billion Thanksgiving online spend to a 2026 $13.1 billion record, illustrating the shift.",
-    "The term \"Black Friday\" survived a failed rebrand to \"Big Friday\". By the 1990s, Kmart opened its first stores on Thanksgiving midnight, and by 2011, retailers opened at 8 p.m., creating a \"Black Thursday\" derision. The day had become a daily grind for shoppers and a profit engine for stores. It was a chaotic, profitable paradox that set the stage for the next twist."
+    "In 1975 Pepsi decided to turn the Cola wars into a blind-taste experiment. The idea was simple: let shoppers sip two sodas without seeing the logos and see which one won. Executives believed a sweet sip could tip the balance, so they set up a modest booth at a regional fair. You see, the trick was to let taste speak louder than branding, hoping the results would spill over into the market.",
+    "When the first results rolled in, Pepsi saw a clear edge. A bar chart showed Coke at 42.7 % of the U.S. market in 2008, while Pepsi lingered at 30.8 %. The numbers weren’t huge, but they proved a sweeter sip could steal votes. Coke’s board frowned, investors whispered, and Pepsi’s marketing team celebrated with a modest toast. Here’s the trick: a single sip can outweigh years of brand loyalty.",
+    "The success of the test spread like gossip in a small town. Retailers began placing the two white cups on checkout counters, hoping the mystery would boost sales. Shoppers, unaware of the letters on the cups, chose the sweeter sip and walked away with a Pepsi. The ripple effect was subtle but steady, turning a single experiment into a nationwide talking point that even the press could not ignore.",
+    "By the late 1970s the challenge had become a staple of Pepsi’s strategy. The company rolled out the test in malls, fairs, and even on TV, each time letting the sip decide. Yet behind the smiles, a subtle question lingered: did the letters on the cups influence the outcome? The answer would shape the next step of the Cola wars, and it wasn’t as straightforward as the taste alone."
    ]
   ]
  },
  "long_run_ok": true,
- "long_run_seconds": 61.4,
+ "long_run_seconds": 114.1,
  "long_run_log": [
-  "  rate limited, waiting 11s",
-  "  rate limited, waiting 6s",
-  "  Groq openai/gpt-oss-120b hit its limit, trying the next Groq model",
-  "Groq model: openai/gpt-oss-20b",
-  "Agent 'researcher' (Wikipedia): SUPPORTED - Why Black Friday Is Called Black Friday (22 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
-  "Agent 'story editor': a seed story (business) - Walmart: Why Black Friday Is Called Black Friday",
-  "  rate limited, waiting 17s",
-  "  rate limited, waiting 22s"
+  "  rate limited, waiting 12s",
+  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why Black Friday Is Called Black Friday (0 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
+  "  rate limited, waiting 15s",
+  "Agent 'researcher' (Wikipedia): SUPPORTED - The Pepsi Challenge: The Blind Test Coke Lost (18 facts from Wikipedia: Pepsi Challenge, Wikipedia: Pepsi, Wikipedia: PepsiCo, Wikipedia: Pepsi Zero Sugar)",
+  "Agent 'story editor': a seed story (business) - Pepsi: The Pepsi Challenge: The Blind Test Coke Lost",
+  "  rate limited, waiting 9s",
+  "  rate limited, waiting 25s",
+  "  rate limited, waiting 3s",
+  "  rate limited, waiting 29s",
+  "  rate limited, waiting 10s"
  ]
 }
