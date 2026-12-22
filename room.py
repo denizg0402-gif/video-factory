@@ -790,7 +790,7 @@ def opening(d, pick, kind, name):
             names = set(re.findall(r"[a-z0-9]{3,}", (name + " " + pick.get("brand", "")).lower()))
             if names and not names & set(re.findall(r"[a-z0-9]{3,}", (x + " " + second).lower())):
                 continue
-            if not code_facts(trial, pick) and not ear.flags([{"narration": x}]) and len(ear.SENT.split(x)[0].split()) <= 15:
+            if x not in pool and not code_facts(trial, pick) and not ear.flags([{"narration": x}]) and len(ear.SENT.split(x)[0].split()) <= 15:
                 pool.append(x)
     if len(pool) < 2:
         return False
