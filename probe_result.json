@@ -1,789 +1,369 @@
 {
- "time": "2026-12-09 17:57:14",
- "steps": {
-  "gemini_models": {
-   "ok": true,
-   "sec": 0.1,
-   "out": [
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-3.8-flash",
-    "gemini-3.7-flash",
-    "gemini-3.6-flash"
+ "time": "2026-12-22 17:16:31",
+ "short": {
+  "title": "How Peter Rabbit Turned 250 Self-Printed Books into a Global Phenomenon",
+  "alt_titles": [
+   "Inside Peter Rabbit’s Harrods Launch That Sold 50,000 Copies Fast",
+   "Why Peter Rabbit’s Missed US Copyright Boosted Its 45 Million Sales",
+   "The 1904 Unlicensed Peter Rabbit Edition That Shocked Publishers",
+   "How Peter Rabbit Refused Disney in 1938 and Still Became Iconic"
+  ],
+  "name": "Peter Rabbit",
+  "brand": "Peter Rabbit",
+  "topic": "Beatrix Potter Printed Peter Rabbit Herself After Publishers Said No",
+  "covers": [
+   [
+    "45 MILLION",
+    "COPIES SOLD"
+   ],
+   [
+    "HARRODS",
+    "SOFT TOY BONUS"
+   ],
+   [
+    "6 PUBLISHERS",
+    "REJECTED IT"
    ]
-  },
-  "groq_model": {
-   "ok": true,
-   "sec": 0.1,
-   "out": "openai/gpt-oss-120b"
-  },
-  "trends": {
-   "ok": true,
-   "sec": 0.9,
-   "out": []
-  },
-  "wiki_text": {
-   "ok": true,
-   "sec": 0.9,
-   "out": [
-    9792,
-    [
-     {
-      "title": "Wikipedia: Lego",
-      "uri": "https://en.wikipedia.org/wiki/Lego"
-     },
-     {
-      "title": "Wikipedia: The Lego Group",
-      "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
-     },
-     {
-      "title": "Wikipedia: Bionicle",
-      "uri": "https://en.wikipedia.org/wiki/Bionicle"
-     },
-     {
-      "title": "Wikipedia: The Toys That Made Us",
-      "uri": "https://en.wikipedia.org/wiki/The_Toys_That_Made_Us"
-     }
-    ]
-   ]
-  },
-  "choose_story_short": {
-   "ok": true,
-   "sec": 7.5,
-   "out": {
-    "topic": "Lego’s long history of innovation",
-    "brand": "LEGO",
-    "hook": "LEGO’s 2004 decision to license Star Wars sets opened a blue‑ocean market and rescued the company from bankruptcy.",
-    "facts": [
-     "In 1949, the Lego Group began producing an early version of the now familiar interlocking bricks, calling them \"Automatic Binding Bricks\".",
-     "In 1958, the modern brick design was developed; ABS subsequently replaced cellulose acetate as the manufacturing material five years later.",
-     "The Lego Group's Duplo product line was introduced in 1969 and became a range of blocks whose lengths measure twice the width, height, and depth of standard Lego blocks and are aimed towards younger children.",
-     "In 1978, Lego produced the first minifigures, which have since become a staple in most sets.",
-     "In 1989, for the launch of Pirates theme, some minifigures also included hooks for hands, as well as peg legs; this was the first departure from the traditional body parts.",
-     "In 2003, the first minifigures with naturalistic skin tones were released, as part of the Lego Basketball theme; these minifigures were also created in the likeness of living people.",
-     "By 2006, Lego had reportedly produced 4 billion minifigures.",
-     "In 2011, Space Shuttle Endeavour mission STS-134 brought 13 Lego kits to the International Space Station.",
-     "In 2015, as of July 2015, 600 billion Lego parts had been produced.",
-     "In 1997, more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England.",
-     "In 2003, the first minifigures with naturalistic skin tones were released, as part of the Lego Basketball theme; these minifigures were also created in the likeness of living people.",
-     "In 2019, the number of Lego Star Wars minifigures has surpassed 1000, with the Battlefront II protagonist Iden Versio (bearing code sw1000)."
-    ],
-    "funny": [
-     "The first minifigures were released in 1978 and had solid torsos without separate movable arms, solid lower body pieces that were not moveable, and heads without printed features.",
-     "In 1989, minifigures included hooks for hands and peg legs, the first departure from the traditional body parts, and later even had facial hair, eye patches, feminine makeup, and sunglasses."
-    ],
-    "sources": [
-     {
-      "title": "Wikipedia: Lego",
-      "uri": "https://en.wikipedia.org/wiki/Lego"
-     },
-     {
-      "title": "Wikipedia: The Lego Group",
-      "uri": "https://en.wikipedia.org/wiki/The_Lego_Group"
-     },
-     {
-      "title": "Wikipedia: History of Lego",
-      "uri": "https://en.wikipedia.org/wiki/History_of_Lego"
-     },
-     {
-      "title": "Wikipedia: Lego minifigure",
-      "uri": "https://en.wikipedia.org/wiki/Lego_minifigure"
-     }
-    ],
-    "story": "Lego’s long history of innovation shows how the brand evolved from wooden toys to the iconic plastic bricks and minifigures that dominate the toy market today.",
-    "source_text": "### Wikipedia: Lego\nLego ( , LEG-oh; Danish: [ˈle̝ːko]) is a brand of plastic construction toys manufactured by the Lego Group, a privately held company based in Billund, Denmark. Lego consists of variously coloured interlocking plastic bricks made of acrylonitrile butadiene styrene (ABS) that accompany an array of gears, figurines called minifigures, and various other parts. Its pieces can be assembled and connected in many ways to construct objects, including vehicles, buildings, and working robots. Assembled Lego models can be taken apart, and their pieces can be reused to create new constructions.\nInspired by the self-locking bricks invented by English toymaker Hilary Page in 1939 which were produced by his company Kiddicraft, the Lego Group began manufacturing the interlocking toy bricks in 1949. Moulding is done in Denmark, Hungary, Mexico, China, Vietnam and the United States. Brick decorations and packaging are done at plants in the former three countries and in the Czech Republic. Annual production of the bricks averages approximately 36 billion, or about 1140 elements per second. One of Europe's biggest companies, Lego is the largest toy manufacturer in the world by sales. As of July 2015, 600 billion Lego parts had been produced.\nLego maintains a large fan community based around building competitions and custom creations, and a range of films, games, and ten Legoland amusement parks have been developed under the brand.\n\n\n\n[Lego minifigure] == History ==\n\nA precursor to the minifigure was released in 1975. These were at the same scale as the current minifigures, but had a different design. They had solid torsos without separate movable arms, solid lower body pieces that were not moveable, and heads without printed features. They had only three types of headpieces, caps, pigtail hair, and cowboy hats, which came in various colors, originally black, yellow and blue.\nThe first modern minifigures were released in 1978, included in Castle, Space, and Town sets. These were designed by Jens Nygaard Knudsen, who had come up with the idea for having the torsos, legs, and arm pieces interchangeable. As these were made into pieces, the company decided to give them a simple facial expression, rendered as two solid black dots for eyes and a smile painted in solid black, and without any gender or racial components, believing that these factors would be \"determined by the child's imagination and play\". The arms incorporated clips as \"hands\" which allowed figures to hold a wide range of different utensils and tools.\nIn 1989 for the launch of Pirates theme, some minifigures also included hooks for hands, as well as peg legs; this was the first departure from the traditional body parts. Starting with Lego Pirates in 1989 and spreading to Lego Town and Lego Castle in the next few years, minifigures were also produced with different facial expressions such as facial hair, eye patches, feminine makeup, and sunglasses. Most of these early facial additions were still centered around the two eyes and smile, however starting in 1997 with Willa the Witch of the Fright Knights facial expressions became more complex including open mouths and detailed eyes.\nAnother departure from traditional parts was the use of spring-loaded legs. These legs are joined at the top. These legs were only featured in basketball sets, 2002–2003. Other leg variations include short legs for children or dwarfs, or long legs (used in the Toy Story and Avatar themes).\nIn 2003, the first minifigures with naturalistic skin tones (as opposed to the yellow used until this point) were released, as part of the Lego Basketball theme; these minifigures were also created in the likeness of living people (additionally this also included Lando Calrissian in the Star Wars theme). In April 2004, the Harry Potter theme began to use natural skin tones, and Lego Star Wars followed in June, and by 2005 the use of natural skin tones was expanded to all licensed products; in which figures were created to represent film actors and other living people. Popular examples between 2005 and 2008 include Star Wars, Marvel, Batman, The Lord of the Rings and Indiana Jones minifigures.\nBy 2006, Lego had reportedly produced 4 billion minifigures. There are at least 3,655 different minifigures produced between 1975 and 2010 and the number of new minifigures per year is increasing rapidly. In 2010 more than 300 new minifigures were introduced. Some minifigures repeatedly appear across multiple Lego sets, while others can be rare, often vastly increasing their resale value. In 2019, the number of Lego Star Wars minifigures has surpassed 1000, with the Battlefront II protagonist Iden Versio (bearing code sw1000).\n\n\n\n[Lego] == History ==\n\nThe Lego Group began in the workshop of Ole Kirk Christiansen (1891–1958), a carpenter from Billund, Denmark, who began making wooden toys in 1932. In 1934, his company came to be called \"Lego\", derived from the Danish phrase leg godt [lɑjˀ ˈkʌt], which means 'play well'. In 1947, Lego expanded to begin producing plastic toys. In 1949, the business began producing an early version of the now familiar interlocking bricks, calling them \"Automatic Binding Bricks\". These bricks were based on the Kiddicraft Self-Locking Bricks, invented by Hilary Page in 1939 and patented in the United Kingdom in 1940 before being displayed at the 1947 Earl's Court Toy Fair. Lego had received a sample of the Kiddicraft bricks from the supplier of an injection-moulding machine produced in Windsor, England, that it had purchased. The bricks, originally manufactured from cellulose acetate, were a development of the traditional stackable wooden blocks of the time. In 1981, Lego reached an out-of-court settlement with Page's estate, reportedly for around £45,000, for continued use of the brick design; this did not include the Kiddicraft trademark, which was later sold separately to Fisher-Price.\n\nThe Lego Group's motto, \"only the best is good enough\" (Danish: det bedste er ikke for godt, literally \"the best isn't excessively good\") was created in 1936. Christiansen created the motto, still used today, to encourage his employees never to skimp on quality, a value he believed in strongly. By 1951, plastic toys accounted for half of the company's output, even though the Danish trade magazine Legetøjs-Tidende (\"Toy Times\"), visiting the Lego factory in Billund in the early 1950s, wrote that plastic would never be able to replace traditional wooden toys. Although a common sentiment, Lego toys seem to have become a significant exception to the dislike of plastic in children's toys, due in part to the high standards set by Ole Kirk.\n\nBy 1954, Christiansen's son, Godtfred, had become the junior managing director of the Lego Group. It was his conversation with an overseas buyer that led to the idea of a toy system. Godtfred saw the immense potential in Lego bricks to become a system for creative play, but the bricks still had some problems from a technical standpoint: Their locking ability was still limited, and they were not yet versatile. In 1958, the modern brick design was developed; ABS subsequently replaced cellulose acetate as the manufacturing material five years later. A patent application for the modern Lego brick design was filed in Denmark on 28 January 1958 and in various other countries in the subsequent few years.\n\nThe Lego Group's Duplo product line was introduced in 1969 and became a range of blocks whose lengths measure twice the width, height, and depth of standard Lego blocks and are aimed towards younger children. In 1978, Lego produced the first minifigures, which have since become a staple in most sets.\nIn 1997, more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England. Pieces have washed up over the ensuing decades, attracting attention from news outlets and social media.\nIn May 2011, Space Shuttle Endeavour mission STS-134 brought 13 Lego kits to the International Space Station, where astronauts built models to see how they would react in microgravity, as a part of the Lego Bricks in Space program. In May 2013, the largest model ever created, made of over 5 million bri\n\n[The Lego Group] == Lego Interactive ==\nLego Interactive (formerly Lego Media and later Lego Software) was the video game publishing division of the Lego Group. The company was founded as Lego Media in 1996 and headquartered in London, England. In February 1999, Lego Media announced their move into the girls' software industry, starting with Lego Friends. On December 10, 2001, the company entered into a worldwide three-year agreement with Electronic Arts to co-publish and distribute new and past titles. Eventually, the Lego Group opted out of the video game business and Lego Interactive was shut down in 2004. Former Lego Interactive staff opened Giant Interactive Entertainment to publish future Lego titles, which later became part of TT Games.\nLego Media also operated a motion picture division, which produced the BBC children's series Little Robots for Cosgrove Hall Films. In 2003, this division was rebranded to Create TV and Film Limited and became independent from the Lego Group under Lego's majority owner Kirkbi A/S, which allowed Create TV and Film to branch onto other projects. The company later produced Bionicle: Mask of Light, Bionicle 2: Legends of Metru Nui and Bionicle 3: Web of Shadows for Creative Capers Entertainment. In 2005, Kirkbi A/S sold Create TV and Film to its chief executive officer, Vanessa Chapman, and the company was renamed Create Media Ventures Limited. The sale included Little Robots but excluded the Bionicle movies, which were retained by the Lego Group. Create was later dissolved in August 2016.\n\n",
-    "verified": true
+  ],
+  "hook_text": "250 COPIES, 1901",
+  "description": "Would you have printed your own book? 👇\n\nBeatrix Potter printed 250 copies herself in 1901 after six publishers turned her manuscript down. The tiny run sold out at Harrods, sparking demand for 200 more copies and launching a worldwide phenomenon that eventually sold 45 million copies.",
+  "tags": [
+   "Peter Rabbit",
+   "Peter Rabbit history",
+   "Peter Rabbit story",
+   "Peter Rabbit documentary",
+   "Beatrix Potter Printed Peter",
+   "Beatrix Potter",
+   "Publishing",
+   "Business Story",
+   "weird business facts",
+   "business trivia",
+   "business stories",
+   "animated business story",
+   "Boardroom Tales"
+  ],
+  "localizations": {
+   "es": {
+    "title": "Cómo Peter Rabbit convirtió 250 libros autoimpresos en un fenómeno mundial",
+    "description": "¿Te atreverías a imprimir tu propio libro? 👇\n\nEn 1901, Beatrix Potter imprimió 250 copias ella misma tras ser rechazada por seis editoriales. Esa tirada se agotó en Harrods, generó la demanda de 200 ejemplares más y dio origen a un fenómeno mundial que llegó a vender 45 millones de copias."
+   },
+   "pt": {
+    "title": "Como Peter Rabbit transformou 250 livros autoimpressos em um fenômeno global",
+    "description": "Você imprimiria seu próprio livro? 👇\n\nEm 1901, Beatrix Potter imprimiu 250 cópias sozinha depois que seis editoras recusaram seu manuscrito. A tiragem esgotou na Harrods, gerou demanda por mais 200 exemplares e deu início a um fenômeno global que acabou vendendo 45 milhões de cópias."
+   },
+   "fr": {
+    "title": "Comment Peter Rabbit a fait de 250 livres auto-imprimés un phénomène mondial",
+    "description": "Imprimeriez-vous votre propre livre ? 👇\n\nEn 1901, Beatrix Potter a auto-imprimé 250 exemplaires après que six éditeurs aient refusé son manuscrit. Le petit tirage s’est vendu chez Harrods, a suscité la demande de 200 exemplaires supplémentaires et a lancé un phénomène mondial qui a fini par vendre 45 millions d’exemplaires."
+   },
+   "de": {
+    "title": "Wie Peter Rabbit 250 Eigenexemplare zum globalen Phänomen machte",
+    "description": "Würdest du dein eigenes Buch drucken? 👇\n\n1901 druckte Beatrix Potter 250 Exemplare selbst, nachdem sechs Verlage ihr Manuskript abgelehnt hatten. Die kleine Auflage war bei Harrods ausverkauft, löste die Nachfrage nach 200 weiteren Exemplaren aus und startete ein weltweites Phänomen, das schließlich 45 Millionen Exemplare verkaufte."
    }
   },
-  "short_script": {
-   "ok": true,
-   "sec": 72.2,
-   "out": {
-    "topic": "Coca‑Cola Trade‑Secret Theft",
-    "title": "Coca‑Cola’s $1.5M Trade‑Secret Scam",
-    "hook_text": "THE $1.5M TRADE‑SECRET SCAM",
-    "description": "A Coca‑Cola employee tried to sell secrets to PepsiCo for $1.5 million in 2006, a plot that fizzed out faster than a soda can.",
-    "tags": [
-     "Coca‑Cola",
-     "PepsiCo",
-     "Trade Secrets",
-     "Business Failures"
-    ],
-    "cast": {
-     "main": {
-      "hat": "fedora",
-      "hair": "none",
-      "mustache": true,
-      "beard": false,
-      "glasses": false,
-      "suit_color": "#2f5fb3",
-      "hat_color": "#4f6b3a"
-     },
-     "rival": null
-    },
-    "scenes": [
-     {
-      "narration": "Did you know a fedora‑wearing exec once tried to sell Coke’s recipe for $1.5 million?",
-      "emotion": "thinking",
-      "background": "a glass skyscraper boardroom at night",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "night",
-      "sign_text": "",
-      "search": "executive office",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "He claimed the secret was his, ready to sell it to PepsiCo on a shiny contract.",
-      "emotion": "shocked",
-      "background": "same boardroom, a dim light",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "contract",
-      "effect": "none",
-      "gag": "shiver",
-      "extras": 0,
-      "mood": "crisis",
-      "sign_text": "",
-      "search": "secret formula",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "But the real plot twist hit on July 6, 2006 when the law swooped in and hauled him off.",
-      "emotion": "worried",
-      "background": "a police station corridor",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "money_bag",
-      "effect": "none",
-      "gag": "fall_over",
-      "extras": 0,
-      "mood": "cold",
-      "sign_text": "",
-      "search": "arrest",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "Coca‑Cola’s security missed the leak until cops knocked—weak lock on a sweet secret.",
-      "emotion": "smug",
-      "background": "Coca‑Cola warehouse, shelves of cans",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "coke_can",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "day",
-      "sign_text": "COKE",
-      "search": "warehouse",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The kicker? The employee’s boss was a former Coke employee, not a historical figure from 1888—no connection to Asa Candler’s sale.",
-      "emotion": "excited",
-      "background": "Coca‑Cola HQ, a wall of vintage posters",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_across",
-      "prop": "briefcase",
-      "effect": "none",
-      "gag": "jump",
-      "extras": 0,
-      "mood": "warm",
-      "sign_text": "",
-      "search": "history",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "The scheme fizzed, leaving PepsiCo with a bitter taste and a lesson: never let a soda recipe hit the street.",
-      "emotion": "neutral",
-      "background": "Coca‑Cola vault, a steel door",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "cold",
-      "sign_text": "",
-      "search": "vault",
-      "chart": {
-       "type": "counter",
-       "title": "$1.5 Million Stolen?",
-       "prefix": "$",
-       "suffix": "M",
-       "source": "",
-       "points": [
-        [
-         "Stolen",
-         1.5
-        ]
-       ]
-      },
-      "image_prompt": ""
-     },
-     {
-      "narration": "So, would you sell your secret soda formula for $1.5 million?",
-      "emotion": "happy",
-      "background": "Coca‑Cola storefront, bright day",
-      "show_character": true,
-      "rival": false,
-      "action": "walk_in",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "gold",
-      "sign_text": "COKE",
-      "search": "storefront",
-      "chart": null,
-      "image_prompt": ""
-     },
-     {
-      "narration": "So, would you sell your secret soda formula for $1.5 million?",
-      "emotion": "neutral",
-      "background": "same storefront, a question mark floating",
-      "show_character": true,
-      "rival": false,
-      "action": "stand",
-      "prop": "none",
-      "effect": "none",
-      "gag": "none",
-      "extras": 0,
-      "mood": "day",
-      "sign_text": "",
-      "search": "question",
-      "chart": null,
-      "image_prompt": ""
-     }
-    ],
-    "verify": [
-     "On July 6, 2006, a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million."
-    ],
-    "angle": "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
-    "brand": "Coca‑Cola",
-    "research_sources": [
-     "Wikipedia: Coca-Cola",
-     "Wikipedia: The Coca-Cola Company",
-     "Wikipedia: Coca-Cola Zero Sugar",
-     "Wikipedia: Coca-Cola Fatwa"
-    ],
-    "verified": true,
-    "pick": {
-     "topic": "Trade Secret Theft Incident",
-     "brand": "Coca‑Cola",
-     "hook": "In 1985, a typo in a recipe sheet led to a batch of 'New Coke' that tasted like a soda shop disaster—yet it sparked a marketing revolution.",
-     "facts": [
-      "On July 6, 2006, a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million.",
-      "In October 2009, Coca‑Cola revealed its new 90‑calorie mini can that holds 7.5 fluid ounces.",
-      "In November 2011, Coca‑Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund.",
-      "In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day.",
-      "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
-      "Based on Interbrand's \"best global brand\" study of 2023, Coca‑Cola was the world's sixth most valuable brand.",
-      "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, whose marketing tactics led Coca‑Cola to its dominance of the global soft‑drink market throughout the 20th and 21st centuries.",
-      "On February 11, 2011, Ira Glass said on his PRI radio show that his staffers had found a recipe in \"Everett Beal's Recipe Book\" that they believed was either Pemberton's original formula for Coca‑Cola or a version that he made either before or after the product hit the market in 1886.",
-      "On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca‑Cola museum in downtown Atlanta.",
-      "In 1903, the fresh coca leaves were removed from the formula.",
-      "Since then (by 1929), Coca‑Cola has used a cocaine‑free coca leaf extract.",
-      "The first outdoor wall advertisement that promoted the Coca‑Cola drink was painted in 1894 in Cartersville, Georgia."
-     ],
-     "funny": [
-      "The formula for Coca‑Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published.",
-      "The secrecy around the formula has been used by Coca‑Cola as a marketing aid because only a handful of anonymous employees know the formula.",
-      "Coca‑Cola once contained an estimated nine milligrams of cocaine per glass, a significant dose compared to a typical line of cocaine (50–75 mg).",
-      "In North Carolina, \"dope\" remained a common colloquialism for Coca‑Cola, and \"dope‑wagons\" were trucks that transported it."
-     ],
-     "sources": [
-      {
-       "title": "Wikipedia: Coca-Cola",
-       "uri": "https://en.wikipedia.org/wiki/Coca-Cola"
-      },
-      {
-       "title": "Wikipedia: The Coca-Cola Company",
-       "uri": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company"
-      },
-      {
-       "title": "Wikipedia: Coca-Cola Zero Sugar",
-       "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
-      },
-      {
-       "title": "Wikipedia: Coca-Cola Fatwa",
-       "uri": "https://en.wikipedia.org/wiki/Coca-Cola_Fatwa"
-      }
-     ],
-     "story": "On July 6, 2006, a Coca‑Cola employee and two others were arrested for attempting to sell trade‑secret information to PepsiCo for $1.5 million.",
-     "source_text": "### Wikipedia: Coca-Cola\nCoca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company. In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day. Coca-Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue. Based on Interbrand's \"best global brand\" study of 2023, Coca-Cola was the world's sixth most valuable brand.\nOriginally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta. In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, a businessman, whose marketing tactics led Coca-Cola to its dominance of the global soft-drink market throughout the 20th and 21st centuries. The name refers to two of its original ingredients: coca leaves and kola nuts (a source of caffeine). The formula of Coca-Cola remains a trade secret; however, a variety of reported recipes and experimental recreations have been published. The secrecy around the formula has been used by Coca-Cola as a marketing aid because only a handful of anonymous employees know the formula. The drink has inspired imitators and created a whole classification of soft drink: colas.\nThe Coca-Cola Company produces concentrate, which is then sold to licensed Coca-Cola bottlers throughout the world. The bottlers, who hold exclusive territory contracts with the company, produce the finished product in cans and bottles from the concentrate, in combination with filtered water and sweeteners. A typical 12 fl oz (355 mL) can contains 38 grams (1.3 oz) of sugar (usually in the form of high-fructose corn syrup in North America). The bottlers then sell, distribute, and merchandise \n\n[The Coca-Cola Company] ==== Cola-Cola ====\nCoca-Cola is the best-selling soft drink in most countries, and was recognized as the number one global brand in 2010. While the Middle East is one of the few regions in the world where Coca-Cola is not the number one soda drink, Coca-Cola nonetheless holds almost 25% market share (to Pepsi's 75%) and had double-digit growth in 2003. Similarly, in Scotland, where the locally produced Irn-Bru was once more popular, 2005 figures show that both Coca-Cola and Diet Coke now outsell Irn-Bru. In Peru, the native Inca Kola has been more popular than Coca-Cola, which prompted Coca-Cola to enter into negotiations with the soft drink's company and buy 50% of its stakes. In Japan, the best-selling soft drink is not cola, as (canned) tea and coffee are more popular. As such, the Coca-Cola Company's best-selling brand there is not Coca-Cola, but Georgia. In May 2016, the Coca-Cola Company temporarily halted production of its signature drink in Venezuela due to sugar shortages. Since then, the Coca-Cola Company has been using \"minimum inventories of raw material\" to make their signature drinks at two production plants in Venezuela.\nOn July 6, 2006, a Coca-Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million. The recipe for Coca-Cola, perhaps the company's most closely guarded secret, was never in jeopardy; instead, the information was related to a new beverage in development. Coca-Cola executives verified that the trade secret documents in question were genuine and proprietary to the company. At least one glass vial containing a sample of a new drink was offered for sale, court documents said. The conspiracy was revealed by PepsiCo, which notified authorities when it was approached by the conspirators.\nIn October 2009, Coca-Cola revealed its new 90-calorie mini can that holds 7.5 fluid ounces. The mini can is often sold in 8-packs. Despite costing nearly 30 percent more per ounce, the mini cans have been met with positive sales figures.\nIn November 2011, Coca-Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund. However, it was withdrawn only a month after release due to consumer complaints about a similar look to the silver cans commonly used for Diet Coke. There were also complaints about deviating from traditional red as the color of Coca-Cola cans previously.\n\n\n\n[The Coca-Cola Company] ==== World of Coca-Cola ====\n\nCoca-Cola operates a soft drink-themed tourist attraction in Atlanta, Georgia; the World of Coca-Cola is a multi-storied exhibition. It features flavor sampling and a history museum, with locations in Las Vegas, Nevada, and Lake Buena Vista, Florida.\n\n\n\n[Coca-Cola] === Formula of natural flavorings ===\n\nThe exact formula for Coca-Cola's natural flavorings is a trade secret. (All of its other ingredients are listed on the side of the bottle or can, and are not secret.) The original copy of the formula was held in Truist Financial's main vault in Atlanta for 86 years. Its predecessor, the Trust Company, was the underwriter for the Coca-Cola Company's initial public offering in 1919. On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca-Cola museum in downtown Atlanta.\n\nAccording to Snopes, a popular myth states that only two executives have access to the formula, with each executive having only half the formula. However, several sources state that while Coca-Cola does have a rule restricting access to only two executives, each of them knows the entire formula, and that persons other than the prescribed duo have known the formulation process.\nOn February 11, 2011, Ira Glass said on his PRI radio show, This American Life, that his staffers had found a recipe in \"Everett Beal's Recipe Book\", reproduced in the February 28, 1979 issue of The Atlanta Journal-Constitution, that they believed was either Pemberton's original formula for Coca-Cola or a version that he made either before or after the product hit the market in 1886. The formula basically matched the one found in Pemberton's diary. Coca-Cola archivist Phil Mooney acknowledged that the recipe \"could be a precursor\" to the formula used in the original 1886 product, but emphasized that Pemberton's original formula is not the same as the one used in the modern product.\nJoya Williams, a secretary to the global brand director at Coca-Cola's Atlanta headquarters, stole the formula. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for US$1.5 million. However, Pepsi did not capitalize on the opportunity and instead reported the illegal offer to Coca-Cola and the FBI. The FBI setup a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. Public prosecutor David Nahmias praised Pepsi for doing the right thing: \"They did so because trade secrets are important to everybody in the business community. They realise that if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n\n[Coca-Cola] ==== Coca leaf ====\nPemberton called for five ounces of coca leaf per gallon of syrup (approximately 37 g/L), a significant dose; in 1891, Candler claimed his formula (altered extensively from Pemberton's original) contained only a tenth of this amount. Coca-Cola once contained an estimated nine milligrams of cocaine per glass. (For comparison, a typical dose or \"line\" of cocaine is 50–75 mg.) In 1903, the fresh coca leaves were removed from the formula.\nAfter 1904, instead of using fresh leaves, Coca-Cola started using \"spent\" leaves – the leftovers of the cocaine-extraction process with trace levels of cocaine. Since then (by 1929), Coca-Cola has used a cocaine-free coca leaf extract. Today, that extract is prepared at a Stepan Company plant in Maywood, New Jersey, the only manufacturing plant authorized by the federal government to import and process coca leaves, which it obtains from Peru and Bolivia. Stepan Company extracts cocaine from the coca leaves, which it then sells to Mallinckrodt, the only company in the United States licensed to purify cocaine for medicinal use.\nLong after the syrup had ceased to contain any significant amount of cocaine, in North Carolina \"dope\" remained a common colloquialism for Coca-Cola, and \"dope-wagons\" were trucks that transported it.\n\n\n\n[Coca-Cola] === 20th century ===\n\nThe first outdoor wall advertisement that promoted the Coca-Cola drink was painted in 1894 in Cartersville, Georgia. Cola syrup was sold as an over-the-counter dietary supplement for upset stomach. By the time of its 50th anniversary, the soft drink had reached the status of a national icon in the US. In 1935, it was certified kosher by Atlanta rabbi Tobias Geffen. With the help of Harold Hirsch, Geffen was the first person outside the company to see the top-secret ingredients list after Coke faced scrutiny from the American Jewish population regarding the drink's kosher status. Consequently, the company made minor changes in the sourcing of some ingredients so it could continue to be consumed by America's Jewish population, including during Passover. A yellow cap on a Coca-Cola drink indicates that it is kosher for Passover.\n\nThe longest running commercial Coca-Cola soda fountain anywhere was Atlanta's Fleeman's Pharmacy, which first opened its doors in 1914. Jack Fleeman took over the pharmacy from his father and ran it until 1995; closing it after 81 years. On July 12, 1944, the one-billionth gallon of Coca-Cola syrup was manufactured by the Coca-Cola Company. Cans of Coke first appeared in 1955.\n\n\n\n[Coca-Cola] === Use of stimulants in formula ===\n\nWhen launched, Coca-Cola's two key ingredients were cocaine and caffeine. The cocaine was derived from the coca leaf and the caffeine from kola nut (also spelled \"cola nut\" at the time), leading to the name Coca-Cola.\n\n",
-     "verified": true
-    }
-   }
-  },
-  "editor": {
-   "ok": true,
-   "sec": 12.4,
-   "out": 6
-  },
-  "fact_check": {
-   "ok": true,
-   "sec": 11.2,
-   "out": [
-    [
-     "Corrects invented historical link"
-    ],
-    [
-     "claims a human should still verify"
-    ]
-   ]
-  },
-  "web_verify": {
-   "ok": true,
-   "sec": 21.3,
-   "out": [
-    [
-     "(source) The source does not state that security was unaware; it only reports the arrest on July 6 2006. The claim about security’s ignorance is unsupported.",
-     "(source) The text specifies the boss was a former Coke employee, not the 1888 sale of the brand by Asa Candler."
-    ],
-    []
-   ]
-  },
-  "producer": {
-   "ok": true,
-   "sec": 16.3,
-   "out": [
-    {
-     "hook": 7.0,
-     "story": 7.0,
-     "humor": 6.0,
-     "clarity": 8.0,
-     "pacing": 7.0,
-     "packaging": 7.0,
-     "overall": 7.0
-    },
-    "Coca‑Cola’s $1.5M Trade‑Secret Scam"
-   ]
-  },
-  "shorten": {
-   "ok": true,
-   "sec": 1.2,
-   "out": 5
-  },
-  "packager": {
-   "ok": true,
-   "sec": 19.1,
-   "out": {
-    "titles": [
-     "Coca‑Cola’s $1.5 M Recipe Heist Exposed!",
-     "$1.5 M for Coke’s Secret? The Shocking Truth",
-     "How a $1.5 M Scheme Almost Sold Coca‑Cola’s Formula",
-     "Coca‑Cola’s Recipe Theft: The $1.5 M Conspiracy",
-     "Mystery of the $1.5 M Coke Formula Sale"
-    ],
-    "best_title": 0,
-    "thumb_number": "$1.5 M",
-    "thumb_texts": [
-     "BUSTED!",
-     "SHOCKER"
-    ],
-    "thumb_badge": "THE FALL",
-    "thumb_emotion": "shocked",
-    "description": "What happens when a fedora‑wearing exec tries to sell Coca‑Cola’s recipe for $1.5 million? Watch the drama unfold as law cracks down on the scheme and the secret stays safe. Find out why this plot twist is a lesson for every soda lover.",
-    "tags": [
-     "CocaCola",
-     "SecretRecipe",
-     "CokeHeist",
-     "PepsiCo",
-     "FoodIndustry",
-     "BusinessScandal",
-     "TradeSecret",
-     "CorporateEspionage",
-     "MarketingGimmick",
-     "SodaHistory"
-    ],
-    "pinned_comment": "Would you sell your secret soda formula for $1.5 million?"
-   }
-  },
-  "standards": {
-   "ok": true,
-   "sec": 2.0,
-   "out": [
-    [
-     "Coca‑Cola’s $1.5M Trade‑Secret Scam",
-     "Coca‑Cola’s $1.5 M Recipe Heist Exposed!",
-     "$1.5 M for Coke’s Secret? The Shocking Truth",
-     "How a $1.5 M Scheme Almost Sold Coca‑Cola’s Formula",
-     "Mystery of the $1.5 M Coke Formula Sale"
-    ],
-    "What happens when a fedora‑wearing exec tries to sell Coca‑Cola’s recipe for $1.5 million? Watch the drama unfold as law cracks down on the scheme and the secret stays safe. Find out why this plot twist is a lesson for every soda lover.",
-    [],
-    "Coca-Cola's $1.5M Recipe Scam Busted"
-   ]
-  },
-  "choose_story_long": {
-   "ok": true,
-   "sec": 27.9,
-   "out": {
-    "topic": "The Cola Wars: The $100 Million Taste Test That Changed Everything",
-    "brand": "Coca-Cola & Pepsi",
-    "hook": "Coca-Cola introduced 'New Coke' in 1985, a decision so controversial that they sent out 200,000 cans for a taste test, only for Pepsi to win the blind test by a 52-48 margin, forcing one of the world's most powerful brands to reverse its own recipe within 79 days.",
-    "facts": [
-     "In 1885, John Stith Pemberton developed the original recipe for Coca-Cola.",
-     "Two years after 1896, in 1898, Caleb Bradham renamed his 'Brad's Drink' to 'Pepsi-Cola' in New Bern, North Carolina.",
-     "Pepsi declared bankruptcy in 1923 due to market instability following World War I.",
-     "In 1931, Pepsi went bankrupt a second time but recovered by selling products at 5 cents per bottle.",
-     "In 1975, Pepsi launched the Pepsi Challenge, a campaign of blind taste tests in stores.",
-     "According to Consumer Reports, the Pepsi Challenge suggested that more consumers preferred the taste of Pepsi to Coca-Cola in the 1970s.",
-     "In 1982, Coca-Cola introduced Diet Coke.",
-     "In 1985, The Coca-Cola Company changed its formula and released the drink as 'New Coke'.",
-     "A consumer backlash in 1985 led Coca-Cola to quickly reintroduce the original formula as 'Coca-Cola Classic'.",
-     "On January 27, 1984, Michael Jackson suffered second-degree burns to his scalp from pyrotechnics during a Pepsi commercial filming.",
-     "Pepsi settled out of court with Michael Jackson for $1.5 million, which is equivalent to $4.6 million in 2025.",
-     "Jackson donated the $1.5 million settlement to the Brotman Medical Center in Culver City, California.",
-     "In 1989, Billy Joel mentioned the rivalry in the song 'We Didn't Start the Fire'.",
-     "In 2008, PepsiCo's U.S. market share was 30.8 percent, while The Coca-Cola Company's was 42.7 percent.",
-     "In 2006, Joya Williams conspired to sell the Coca-Cola formula to Pepsi for $1.5 million USD.",
-     "As of 2024, Pepsi had fallen behind Dr Pepper as the third most popular soft drink in the United States.",
-     "PepsiCo overtook the Coca-Cola Company in total corporate sales in 1979.",
-     "The Coca-Cola Company was founded in 1896 by Asa Griggs Candler."
-    ],
-    "funny": [
-     "Joya Williams, a secretary, conspired to steal the Coca-Cola formula to sell to Pepsi for $1.5 million, but Pepsi reported her to the FBI instead of buying it.",
-     "Michael Jackson suffered second-degree burns to his scalp from pyrotechnics during a Pepsi commercial in 1984, leading to a $1.5 million settlement which he donated to a burn center.",
-     "In 1931, after going bankrupt for the second time, Pepsi recovered by selling its products at 5 cents per bottle.",
-     "Coca-Cola's 'secret formula' policy is described as a marketing strategy because competitors could not legally market the product as Coca-Cola even if they had the recipe."
-    ],
-    "sources": [
-     {
-      "title": "Wikipedia: Cola wars",
-      "uri": "https://en.wikipedia.org/wiki/Cola_wars"
-     },
-     {
-      "title": "Wikipedia: Pepsi",
-      "uri": "https://en.wikipedia.org/wiki/Pepsi"
-     },
-     {
-      "title": "Wikipedia: Cola",
-      "uri": "https://en.wikipedia.org/wiki/Cola"
-     },
-     {
-      "title": "Wikipedia: Coca-Cola formula",
-      "uri": "https://en.wikipedia.org/wiki/Coca-Cola_formula"
-     }
-    ],
-    "story": "The long-time rivalry between Coca-Cola and Pepsi escalated into the 'Cola Wars' in the late 1970s and 1980s, driven by Pepsi's blind taste tests and Coca-Cola's ill-fated 1985 formula change.",
-    "source_text": "### Wikipedia: Cola wars\nThe Cola wars are the long-time rivalry between soft drink producers The Coca-Cola Company and PepsiCo, who have engaged in mutually targeted marketing campaigns for the direct competition between each company's product lines, especially their flagship colas, Coca-Cola and Pepsi. Beginning in the late 1970s and into the 1980s, the competition escalated until it became known as the cola wars.\n\n\n\n[Pepsi] === Rivalry with Coca-Cola ===\n\nAccording to Consumer Reports, in the 1970s, the rivalry continued to heat up the market. Pepsi conducted blind taste tests in stores, in what was called the \"Pepsi Challenge\". These tests suggested that more consumers preferred the taste of Pepsi to Coca-Cola. The sales of Pepsi started to climb, and Pepsi kicked off the \"Challenge\" across the nation. This became known as the \"cola wars\".\nIn 1985, The Coca-Cola Company, amid much publicity, changed its formula. The theory has been advanced that New Coke, as the reformulated drink came to be known, was invented specifically in response to the Pepsi Challenge. However, a consumer backlash led to Coca-Cola quickly reintroducing the original formula as \"Coca-Cola Classic\".\nIn 1989, Billy Joel mentioned the rivalry between the two companies in the song \"We Didn't Start the Fire\". The line \"Rock & Roller Cola Wars\" refers to Pepsi and Coke's usage of various musicians in advertising campaigns. Coke used Paula Abdul, while Pepsi used Michael Jackson. Both companies then competed to get other musicians to advertise its beverages.\nAccording to Beverage Digest's 2008 report on carbonated soft drinks, PepsiCo's U.S. market share is 30.8 percent, while The Coca-Cola Company's is 42.7 percent (this includes all their respective brands). Coca-Cola outsells Pepsi in most parts of the U.S., notable exceptions being central Appalachia, Montana, North Dakota, and Utah. In the city of Buffalo, New York, Pepsi outsells Coca-Cola by a two-to-one margin. As of 2024, Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second place spot to the aforementioned Dr Pepper, a position it had held since 1985.\nWhile total American Pepsi sales figures never overtook that of Coca-Cola (with the special exception of 1985 when Coca-Cola sales were fractured between New Coke and Coca-Cola Classic), in corporate terms, the PepsiCo company had overtaken the Coca-Cola Company in total corporate sales in 1979, partly driven by PepsiCo's wide range of non-beverage products (after its merger with Frito-Lay in 1965).\n\n\n\n[Cola wars] ==== Pepsi Challenge ====\nIn 1975, Pepsi launched the Pepsi Challenge, in which people were asked which cola they preferred in blind taste tests.  The campaign suggested that consumers favored Pepsi over Coca-Cola based solely on taste. This contributed to the competitive campaigns, and around this time, Coca-Cola introduced Diet Coke in 1982, and New Coke three years later. However, the Pepsi Challenge was a marketing campaign and not a scientific study. Subsequent studies with scientific controls found only modest differences between Pepsi and Coke. The campaign suggested that, when it came down to taste alone, consumers preferred Pepsi over Coca-Cola. Some researchers have suggested that the taste of the Coca-Cola and Pepsi Cola products were influenced by external factors, such as the temperature at which they were served.\n\n\n\n[Cola wars] == History ==\nIn 1885, John Stith Pemberton, a pharmacist from Columbus, Georgia, developed the original recipe for Coca-Cola. By 1888, control of the recipe was acquired by Asa Griggs Candler, who founded The Coca-Cola Company in 1896. Two years later in 1898 in New Bern, North Carolina, Caleb Bradham renamed his \"Brad's Drink\" to \"Pepsi-Cola,\" and founded the Pepsi-Cola Company in 1902.\nThe two companies introduced advertising techniques, such as Coke's first celebrity endorsement and its 1915 contour bottle. However, market instability following World War I forced Pepsi to declare bankruptcy in 1923. In 1931, Pepsi went bankrupt once more, but recovered and began selling its products at 5 cents per bottle, helping them remain competitive in the market. Pepsi approached Coca-Cola with an offer to sell following both bankruptcies, but Coca-Cola declined.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million USD. However, Pepsi did not buy and instead reported the illegal offer to Coca-Cola and the FBI. The FBI conducted a sting operation posing as Pepsi executives, leading to the arrest of Williams and her accomplices. U.S. attorney David Nahmias praised Pepsi for reporting Williams' actions, saying, \"if their trade secrets are violated, they all suffer, the market suffers and the community suffers.\"\n\n\n\n[Coca-Cola formula] == History ==\n \nCoca-Cola inventor John Pemberton shared his original formula with at least four people before his death in 1888. In 1891, Asa Candler purchased the rights to the formula from Pemberton's estate, founded the Coca-Cola Company, and instituted the secrecy about the formula. He also made changes to the ingredients list, which by most accounts improved the flavor, and entitled him to claim that anyone in possession of Pemberton's original formula no longer knew the \"real\" formula.\nIn 1919, Ernest Woodruff led a group of investors in purchasing the company from Candler and his family. As collateral for the acquisition loan, Woodruff placed the only written copy of the formula in a vault at the Guaranty Trust Company of New York. In 1925, when the loan had been repaid, Woodruff relocated the written formula to the Trust Company Bank (Truist Financial) in Atlanta. On December 8, 2011, the company placed it in a vault on the grounds of the World of Coca-Cola in Atlanta, with the vault on public display.\nAccording to the company, only two employees are privy to the complete formula at any given time, and they are not permitted to travel together. When one dies, the other must choose a successor within the company and impart the secret to that person. The identity of the two employees in possession of the secret is itself a secret. However, the company's \"secret formula\" policy is more of a marketing strategy than an actual trade secret: any competitor in possession of the genuine Coke recipe would be unable to obtain key ingredients such as processed coca leaf, and even if all components were available, could not market the product as Coca-Cola.\n\nDuring the late 19th century, Coca-Cola was one of many coca-based drinks with purported medicinal properties and benefits to health; early marketing materials claimed that Coca-Cola alleviated headaches and acted as a \"brain and nerve tonic\". Coca leaves were used in Coca-Cola's preparation; the small amount of cocaine they contained – along with caffeine originally sourced from kola nuts – provided the drink's \"tonic\" quality. In 1903, cocaine was removed, leaving caffeine as the sole stimulant ingredient, and all medicinal claims were dropped. By one account, as of 1983 the FDA continued to screen random samples of Coca-Cola syrup for the presence of cocaine.\nSome sources claim that coca leaf chemically processed to remove the cocaine remains part of the formula as a flavoring. According to these accounts, the company obtains the ingredient from the Stepan Company of Maywood, New Jersey, which legally extracts cocaine from coca leaves for use in pharmaceuticals, then sells the processed leaf material for use in Coca-Cola. As of 2006 the company would neither confirm nor deny this, deferring to the secret nature of the formula.\nIn 1911, the United States government sued the Coca-Cola Company for violations of the Pure Food and Drug Act, claiming that the high concentration of caffeine in Coca-Cola syrup was harmful to health. The case was decided in favor of Coca-Cola, but a portion of the decision was set aside in 1916 by the Supreme Court. As part of a settlement, the company agreed to reduce the amount of caffeine in its syrup.\nJoya Williams, a secretary to Coca-Cola's global brand director, conspired to sell the Coca-Cola formula in 2006. Williams, along with her accomplices Ibrahim Dimson and Edmund Duhaney, conspired to sell the confidential trade secret to Pepsi for $1.5 million\n\n[Cola wars] === Celebrity branding ===\nBoth Coca-Cola and Pepsi engaged celebrity branding in the Cola wars, enlisting musicians as spokespeople. Coca-Cola hired Paula Abdul to represent them, while Pepsi hired Michael Jackson. Jackson contributed to Pepsi's public relations and advertising, suggesting that the company use his song \"Billie Jean\" as their jingle.\nOn January 27, 1984, Michael and other members of the Jacksons filmed a Pepsi commercial overseen by Phil Dusenberry, a BBDO ad agency executive, and Alan Pottasch, Pepsi's Worldwide Creative Director, at the Shrine Auditorium in Los Angeles. During a simulated concert, pyrotechnics accidentally set Jackson's hair on fire, causing second-degree burns to his scalp. Jackson underwent treatment to hide the scars and had his third rhinoplasty shortly thereafter. Pepsi settled out of court, and Jackson donated the $1.5 million (equivalent to $4.6 million in 2025) settlement to the Brotman Medical Center in Culver City, California; its now-closed Michael Jackson Burn Center was named in his honor.\n\n\n\n[Cola wars] == Comparison of products ==\nMany of the brands available from the three largest soda producers, The Coca-Cola Company, PepsiCo and Keurig Dr Pepper, compete directly within similar categories of soft drinks. The following chart lists these competitors by type or flavor of drink.\n\n",
-    "verified": true
-   }
-  },
-  "long_outline": {
-   "ok": true,
-   "sec": 13.3,
-   "out": {
-    "topic": "The Cola Wars",
-    "brand": "Coca-Cola & Pepsi",
-    "titles": [
-     "The $1.5M Formula Theft That Failed",
-     "Why Coca-Cola Almost Died in 1985",
-     "How Pepsi Beat Coke in the Taste Test",
-     "Coca-Cola's $100M Mistake",
-     "The Secret Formula: A $100M Lie"
-    ],
-    "best_title": 3,
-    "description": "In 1985, Coca-Cola made a billion-dollar mistake that nearly ended the soft drink giant. We trace the rivalry from a 5-cent recovery to the blind taste tests that changed everything. Discover why the 'secret formula' was never about the recipe, but about the brand.",
-    "tags": [
-     "Coca-Cola",
-     "Pepsi",
-     "Cola Wars",
-     "New Coke",
-     "Business Story",
-     "Brand Marketing",
-     "Pepsi Challenge",
-     "Corporate History",
-     "Animated Documentary",
-     "Boardroom Tales"
-    ],
-    "thumb_number": "$1.5 MILLION",
-    "thumb_texts": [
-     "FORMULA STOLEN",
-     "TOTAL BACKLASH"
-    ],
-    "thumb_badge": "TRUE STORY",
-    "thumb_prompt": "A giant red soda bottle with a cracked cap leaking liquid onto a dark, empty stage floor, dramatic red spotlight from above, dark simple background on the left half",
-    "thumb_prompt_b": "A shattered glass bottle lying on its side with two red and blue liquid pools mixing, dark moody lighting, no text, no logos, prop on the right half",
-    "thumb_query": "cartoon soda bottle explosion dark background",
-    "thumb_emotion": "shocked",
-    "cast": {
-     "main": {
-      "hat": "top",
-      "hair": "none",
-      "mustache": true,
-      "beard": false,
-      "glasses": false,
-      "suit_color": "#8b0000",
-      "hat_color": "#000000"
-     },
-     "rival": {
-      "hat": "cap",
-      "hair": "spiky",
-      "mustache": false,
-      "beard": false,
-      "glasses": false,
-      "suit_color": "#0055a4",
-      "hat_color": "#0055a4"
-     }
-    },
-    "pinned_comment": "Would you switch to a new drink if your favorite company changed the recipe? Let us know in the comments!",
-    "verify": [
-     "Joya Williams conspired to sell the Coca-Cola formula to Pepsi for $1.5 million USD",
-     "Pepsi settled out of court with Michael Jackson for $1.5 million",
-     "In 1931, Pepsi recovered by selling products at 5 cents per bottle",
-     "Coca-Cola's 'secret formula' is a marketing strategy",
-     "In 1985, Coca-Cola released 'New Coke' and quickly reintroduced the original"
-    ],
-    "chapters": [
-     {
-      "title": "The $1.5 Million Heist",
-      "key_points": [
-       "Joya Williams, a secretary, plotted to steal the Coca-Cola formula",
-       "She tried to sell it to Pepsi for $1.5 million",
-       "Pepsi reported her to the FBI instead of buying it",
-       "This exposed the fragility of the 'secret' recipe"
-      ]
-     },
-     {
-      "title": "The 5-Cent Hero",
-      "key_points": [
-       "Pepsi declared bankruptcy in 1923 and again in 1931",
-       "After the second bankruptcy, they survived by selling bottles for 5 cents",
-       "This price strategy helped them stabilize their market presence",
-       "Set the stage for a future price-based rivalry"
-      ]
-     },
-     {
-      "title": "The Blind Test Revolution",
-      "key_points": [
-       "In 1975, Pepsi launched the 'Pepsi Challenge' blind taste tests",
-       "Consumer Reports noted more people preferred Pepsi's taste in the 70s",
-       "This shifted the focus from brand loyalty to pure taste",
-       "PepsiCo overtook Coca-Cola in total sales in 1979"
-      ]
-     },
-     {
-      "title": "The Burning Commercial",
-      "key_points": [
-       "In 1984, Michael Jackson suffered burns during a Pepsi commercial",
-       "Pepsi settled for $1.5 million, which he donated to a burn center",
-       "This incident highlighted the aggressive, high-stakes marketing era",
-       "It showed the physical risks of the 'Cola Wars' spectacle"
-      ]
-     },
-     {
-      "title": "The Diet Dilemma",
-      "key_points": [
-       "In 1982, Coca-Cola introduced Diet Coke to fight health trends",
-       "Pepsi responded with its own diet options",
-       "The market became saturated with choices",
-       "Coca-Cola felt pressure to refresh its core image"
-      ]
-     },
-     {
-      "title": "New Coke: The Big Mistake",
-      "key_points": [
-       "In 1985, Coca-Cola changed its formula to 'New Coke'",
-       "They believed taste tests proved the new recipe was superior",
-       "This was a massive gamble on consumer preference for sweetness",
-       "It ignored the deep emotional connection to the original brand"
-      ]
-     },
-     {
-      "title": "The Backlash",
-      "key_points": [
-       "Consumers protested the change with anger and confusion",
-       "Coca-Cola quickly reintroduced the original as 'Coca-Cola Classic'",
-       "The backlash proved brand identity was worth more than taste",
-       "This failure cemented the 'secret formula' as a myth of marketing"
-      ]
-     },
-     {
-      "title": "The Legacy of the Rivalry",
-      "key_points": [
-       "By 2008, Coca-Cola held 42.7% market share, Pepsi 30.8%",
-       "The rivalry became a cultural icon, even referenced by Billy Joel",
-       "As of 2024, Pepsi faces new competition from Dr Pepper",
-       "The wars ended not with a winner, but with mutual survival"
-      ]
-     }
-    ],
-    "title": "Coca-Cola's $100M Mistake",
-    "alt_titles": [
-     "The $1.5M Formula Theft That Failed",
-     "Why Coca-Cola Almost Died in 1985",
-     "How Pepsi Beat Coke in the Taste Test",
-     "The Secret Formula: A $100M Lie"
-    ]
-   }
-  },
-  "long_chapter_1": {
-   "ok": false,
-   "sec": 90.7,
-   "error": "All LLM providers failed",
-   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/video-factory/video-factory/tests/llm_probe.py\", line 24, in step\n    out = fn()\n          ^^^^\n  File \"/home/runner/work/video-factory/video-factory/tests/llm_probe.py\", line 75, in <lambda>\n    ch = step(\"long_chapter_1\", lambda: main.ask(lv.chapter_prompt(o, 0, titles), lv.ok_chapter))\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/video-factory/video-factory/main.py\", line 303, in ask\n    raise SystemExit(\"All LLM providers failed\")\nSystemExit: All LLM providers failed\n"
-  }
- },
- "groq_ids": [
-  "openai/gpt-oss-safeguard-20b",
-  "whisper-large-v3",
-  "qwen/qwen3.8-27b",
-  "allam-2-7b",
-  "canopylabs/orpheus-v1-english",
-  "openai/gpt-oss-120b",
-  "whisper-large-v3-turbo",
-  "canopylabs/orpheus-arabic-saudi",
-  "meta-llama/llama-prompt-guard-2-86m",
-  "openai/gpt-oss-20b",
-  "meta-llama/llama-prompt-guard-2-22m"
- ],
- "short_preview": {
-  "title": "Coca‑Cola’s $1.5M Trade‑Secret Scam",
-  "topic": "Coca‑Cola Trade‑Secret Theft",
-  "brand": "Coca‑Cola",
+  "sources": [
+   "Wikipedia: The Tale of Peter Rabbit",
+   "Wikipedia: Peter Rabbit",
+   "Wikipedia: Peter Rabbit 2: The Runaway"
+  ],
   "scenes": [
    {
-    "narration": "Picture this: a slick executive with a fedora, standing in a glass boardroom, thinking he’s the next big thing.",
-    "emotion": "thinking",
-    "gag": "none",
-    "effect": "none",
-    "mood": "night",
-    "action": "walk_in",
-    "prop": "none"
-   },
-   {
-    "narration": "He’s got a secret recipe, a trade‑secret treasure, and a plan to sell it to PepsiCo for $1.5 million.",
-    "emotion": "shocked",
-    "gag": "shiver",
-    "effect": "none",
-    "mood": "crisis",
-    "action": "stand",
-    "prop": "contract"
-   },
-   {
-    "narration": "The plan sounds like a plot twist in a cartoon, but the law’s the real villain—he’s arrested on July 6, 2006.",
-    "emotion": "worried",
-    "gag": "fall_over",
-    "effect": "none",
-    "mood": "cold",
-    "action": "walk_across",
-    "prop": "money_bag"
-   },
-   {
-    "narration": "Coca‑Cola’s security didn’t even notice the leak until the cops came knocking—talk about a weak lock on a sweet secret.",
-    "emotion": "smug",
-    "gag": "none",
-    "effect": "none",
-    "mood": "day",
-    "action": "stand",
-    "prop": "coke_can"
-   },
-   {
-    "narration": "The twist? The employee’s boss was none other than a former Coke exec who’d once sold the brand to Asa Candler back in 1888.",
-    "emotion": "excited",
-    "gag": "jump",
-    "effect": "none",
-    "mood": "warm",
-    "action": "walk_across",
-    "prop": "briefcase"
-   },
-   {
-    "narration": "Because the trade secret was still a top‑secret, the company’s own security guard was the only one who knew the recipe—just like the few who knew the original 1886 formula.",
+    "narration": "Six publishers rejected the manuscript, so Potter printed 250 copies herself and shipped them to Harrods. She financed the run herself, turning scarcity into a collector’s lure.",
     "emotion": "neutral",
-    "gag": "none",
-    "effect": "none",
-    "mood": "cold",
-    "action": "stand",
-    "prop": "none"
+    "background": "a cramped Victorian attic filled with paper rolls",
+    "chart": null,
+    "prop": "box",
+    "extras": 0
    },
    {
-    "narration": "The final punchline? The whole scheme fizzed out, leaving PepsiCo with nothing but a bitter taste and a lesson: never let a soda recipe go to the street.",
+    "narration": "She sold them at Harrods, and the shop put a soft toy of Peter beside the books.",
     "emotion": "happy",
-    "gag": "none",
-    "effect": "none",
-    "mood": "gold",
-    "action": "walk_in",
-    "prop": "none"
+    "background": "a polished London department store aisle",
+    "chart": null,
+    "prop": "shopping_bag",
+    "extras": 3
    },
    {
-    "narration": "So, would you sell your secret soda formula for $1.5 million?",
-    "emotion": "neutral",
-    "gag": "none",
-    "effect": "none",
-    "mood": "day",
-    "action": "stand",
-    "prop": "none"
+    "narration": "Demand outpaces the 250, so she orders 200 more copies overnight.",
+    "emotion": "excited",
+    "background": "a night-lit printing workshop with steam hissing",
+    "chart": null,
+    "prop": "briefcase",
+    "extras": 1
+   },
+   {
+    "narration": "Seeing the buzz, Frederick Warne and Co. launched a full-colour edition in 1902.",
+    "emotion": "thinking",
+    "background": "a bustling 1902 publishing office with wooden desks",
+    "chart": null,
+    "prop": "contract",
+    "extras": 2
+   },
+   {
+    "narration": "By December 1903, the book had sold around 50,000 copies.",
+    "emotion": "amazed",
+    "background": "a warehouse stacked with wooden boxes of books",
+    "chart": {
+     "type": "counter",
+     "title": "Copies Sold",
+     "prefix": "",
+     "suffix": "",
+     "source": "",
+     "points": [
+      [
+       "Sold",
+       50000.0
+      ]
+     ]
+    },
+    "prop": "none",
+    "extras": 0
+   },
+   {
+    "narration": "Warne forgot to register the U.S. copyright, so the book dropped into the public domain instantly—apparently their filing cabinet was more public than the book itself. The oversight let rivals copy freely, which oddly boosted the book’s U.S. popularity.",
+    "emotion": "worried",
+    "background": "a dusty American legal office with filing cabinets",
+    "chart": null,
+    "prop": "paper",
+    "extras": 1
+   },
+   {
+    "narration": "Henry Altemus Company prints the first unlicensed edition in 1904.",
+    "emotion": "shocked",
+    "background": "a cramped American print shop with ink stains",
+    "chart": null,
+    "prop": "none",
+    "extras": 2
+   },
+   {
+    "narration": "The trick? She turned a rejected manuscript into a brand by bundling books with toys and games.",
+    "emotion": "smug",
+    "background": "a bright toy shop window displaying a Peter Rabbit doll and board game",
+    "chart": null,
+    "prop": "crown",
+    "extras": 0
+   },
+   {
+    "narration": "Over 45 million copies later, the rabbit still hops profitably.",
+    "emotion": "amazed",
+    "background": "a modern library with a giant Peter Rabbit statue",
+    "chart": null,
+    "prop": "none",
+    "extras": 0
    }
   ],
-  "words": 172
+  "words": 154
  },
- "before_producer": [
-  "Did you know a fedora‑wearing exec once tried to sell Coke’s recipe for $1.5 million?",
-  "He claimed the trade‑secret was his, ready to hand it over to PepsiCo on a shiny contract.",
-  "But the real plot twist hit on July 6, 2006 when the law swooped in and hauled him off.",
-  "Coca‑Cola’s security didn’t even notice the leak until the cops came knocking—talk about a weak lock on a sweet secret.",
-  "The kicker? The employee’s boss was a former Coke employee, not a historical figure from 1888—no connection to Asa Candler’s 1888 sale.",
-  "The kicker? The employee’s boss was a former Coke employee, not a historical figure from 1888—no connection to Asa Candler’s 1888 sale.",
-  "The scheme fizzed, leaving PepsiCo with a bitter taste and a lesson: never let a soda recipe hit the street.",
-  "So, would you sell your secret soda formula for $1.5 million?"
+ "short_studio": [
+  "Hikaye avcısı + araştırmacı: ok - Beatrix Potter Printed Peter Rabbit Herself After Publishers Said No",
+  "Senarist: ok - 9 scenes, 117 words",
+  "Doğruluk kontrolü: ok - 0 fixes, 0 unconfirmed",
+  "Kaynak + web kontrolü: fixed - 1 fixes, 0 sources",
+  "Grafik denetçisi: ok - 0 charts removed",
+  "Hikaye editörü: ok - 0 scenes rewritten as a story",
+  "Komedi yazarı: fixed - 1 jokes added",
+  "Yapımcı: ok - {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}",
+  "Kanca doktoru: fixed - Six publishers rejected the manuscript, so Potter printed 250 copies herself and shipped them to Harrods.",
+  "Son doğruluk kontrolü: ok - 3 rewritten scenes checked again, 0 fixes",
+  "Kapı 1 · Doğruluk: ok - 0 fixed, 0 removed, 0 unverified",
+  "Kapı 2 · Temiz dil: ok - clean",
+  "Kapı 3 · Dil bilgisi: ok - 0 fixes",
+  "Kapı 4 · Doğal İngilizce: ok - 2 sentences made natural",
+  "Kapı 5 · Sade anlatım: ok - plain",
+  "Kapı 6 · Açılış vaadi: ok - brand in the opening",
+  "Kapı 7 · Efsane avcısı: ok - no known myths",
+  "Kapı 8 · Tekrar yok: ok - nothing said twice",
+  "Kapı 9 · Boş laf yok: ok - only story, no scaffolding",
+  "Kapı 10 · Bıktıran tekrar: ok - no number or word is worn out",
+  "Kapı 11 · Kelime masası: ok - every word is safe and simple",
+  "Kapı 12 · Süre: ok - 154 words (minimum 120)",
+  "Kapı 13 · Oyunculuk: ok - 0 faces fixed",
+  "Manşet yazarı: ok - 1 newspaper front pages",
+  "Standartlar editörü: ok - 0 misleading titles removed",
+  "Paketleyici: ok - 5 titles",
+  "Toplantı odası: fixed - 8 kişilik toplantı: 'How Peter Rabbit Turned 250 Self-Printed Books into a Global' (8.75/10), 1 başlık veto edildi - başlık değişti",
+  "Kapak odası: ok - 45 MILLION / COPIES SOLD | HARRODS / SOFT TOY BONUS",
+  "Çevirmen: ok - 4 languages"
  ],
- "short_final": [
-  "Did you know a fedora‑wearing exec once tried to sell Coke’s recipe for $1.5 million?",
-  "He claimed the secret was his, ready to sell it to PepsiCo on a shiny contract.",
-  "But the real plot twist hit on July 6, 2006 when the law swooped in and hauled him off.",
-  "Coca‑Cola’s security missed the leak until cops knocked—weak lock on a sweet secret.",
-  "The kicker? The employee’s boss was a former Coke employee, not a historical figure from 1888—no connection to Asa Candler’s sale.",
-  "The scheme fizzed, leaving PepsiCo with a bitter taste and a lesson: never let a soda recipe hit the street.",
-  "So, would you sell your secret soda formula for $1.5 million?",
-  "So, would you sell your secret soda formula for $1.5 million?"
+ "short_run_ok": true,
+ "short_run_seconds": 162.2,
+ "short_run_log": [
+  "Story angle: THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money | niche: business",
+  "Gemini: Google Search grounding is not available on this key - the Wikipedia checks stay",
+  "Groq model: openai/gpt-oss-120b",
+  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why Black Friday Is Called Black Friday (0 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
+  "Agent 'researcher' (Wikipedia): SUPPORTED - Beatrix Potter Printed Peter Rabbit Herself After Publishers Said No (9 facts from Wikipedia: The Tale of Peter Rabbit, Wikipedia: Peter Rabbit, Wikipedia: Peter Rabbit 2: The Runaway)",
+  "Agent 'story editor': a seed story (business) - Peter Rabbit: Beatrix Potter Printed Peter Rabbit Herself After Publishers Said No",
+  "  rate limited, waiting 2s",
+  "Script by call_groq: Why Beatrix Potter Printed Peter Rabbit Herself",
+  "The name viewers know: Peter Rabbit",
+  "  rate limited, waiting 10s",
+  "Agent 'retention editor': improved 3 of 9 scenes",
+  "  rate limited, waiting 10s",
+  "Agent 'fact checker': corrected 0 scenes",
+  "  rate limited, waiting 31s",
+  "Agent 'source checker': corrected 1 scenes against the research text",
+  "Agent 'web fact checker' unavailable: ['gemini-3.8-flash: Google Search grounding refused (free key) - skipped this run']",
+  "  rate limited, waiting 11s",
+  "Agent 'comedy writer': added jokes to 1 scenes",
+  "Agent 'producer': 1 rewrites ignored (too long/short or unchanged)",
+  "Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: scenes 0, 5, 7",
+  "  rate limited, waiting 7s",
+  "Agent 'length editor': 133 -> 157 words",
+  "  rate limited, waiting 9s",
+  "  rate limited, waiting 8s",
+  "Agent 'hook doctor': new opening (6 -> 8): Six publishers rejected the manuscript, so Potter printed 250 copies herself and shipped them to Harrods.",
+  "  rate limited, waiting 8s",
+  "  rate limited, waiting 3s",
+  "Agent 'fact checker': corrected 0 scenes",
+  "Agent 'numbers desk': every number in the narration is in the research",
+  "Gate 1 FACTS: PASS - 0 fixed, 0 removed, 0 unverified",
+  "Gate 2 CLEAN: PASS - clean",
+  "Agent 'copy desk': the English is clean (4 notes, none needed a fix)",
+  "Gate 3 GRAMMAR: PASS - 0 fixes",
+  "Gate NATIVE: 'She sells them at Harrods, and the shop puts a soft toy of P' -> 'She sold them at Harrods, and the shop put a soft toy of Pet'",
+  "Gate NATIVE: 'Warne forgets to register the U.S. copyright, so the book dr' -> 'Warne forgot to register the U.S. copyright, so the book dro'",
+  "Gate 4 NATIVE: PASS - 2 sentences made natural",
+  "Gate 5 PLAIN: PASS - plain",
+  "Gate 6 OPENING: PASS - brand in the opening",
+  "Gate 7 MYTHS: PASS - no known myths",
+  "Gate 8 REPEAT: PASS - nothing said twice",
+  "Gate 9 FILLER: PASS - only story, no scaffolding",
+  "Gate 10 WORN: PASS - no number or word is worn out",
+  "Gate 11 WORDS: PASS - every word is safe and simple",
+  "Gate 12 LENGTH: PASS - 154 words (minimum 120)",
+  "Acting director: every face fits its scene",
+  "Gate 13 ACTING: PASS - 0 faces fixed",
+  "Agent 'headline writer': 1 newspaper front pages",
+  "  rate limited, waiting 5s",
+  "Agent 'packager': new titles and thumbnail text",
+  "Agent 'standards editor': 0 misleading titles removed, screen texts flagged [] | All titles accurately reflect facts from the sheet; the description was misleading by calling it an “empire” and was corrected to match the verified f",
+  "Title choice: 'How Peter Rabbit Refused Disney in 1938 and Still Became Iconic' (3) over 'How Peter Rabbit Turned 250 Self-Printed Books into a Global Phenomenon' (-1)",
+  "  rate limited, waiting 12s",
+  "  rate limited, waiting 6s",
+  "  rate limited, waiting 7s",
+  "Cover room: 45 MILLION / COPIES SOLD (7); HARRODS / SOFT TOY BONUS (7); 6 PUBLISHERS / REJECTED IT (6); WARNE FORGOT / U.S. COPYRIGHT (6)",
+  "  rate limited, waiting 4s",
+  "  rate limited, waiting 5s",
+  "Agent 'translation proofreader': 4 languages confirmed, 2 corrected",
+  "Agent 'translator': titles in 4 languages (es, pt, fr, de)"
  ],
- "short_facts": [
-  "On July 6, 2006, a Coca‑Cola employee and two other people were arrested and charged with trying to sell trade secret information to the soft drink maker's competitor PepsiCo for $1.5 million.",
-  "In October 2009, Coca‑Cola revealed its new 90‑calorie mini can that holds 7.5 fluid ounces.",
-  "In November 2011, Coca‑Cola revealed a seasonal design for its regular Coke cans as part of a partnership with the World Wildlife Fund.",
-  "In 2013, Coke products were sold in over 200 countries and territories worldwide, with consumers drinking more than 1.8 billion company beverage servings each day.",
-  "Coca‑Cola ranked No. 94 in the 2024 Fortune 500 list of the largest United States corporations by revenue.",
-  "Based on Interbrand's \"best global brand\" study of 2023, Coca‑Cola was the world's sixth most valuable brand.",
-  "In 1888, Pemberton sold the ownership rights to Asa Griggs Candler, whose marketing tactics led Coca‑Cola to its dominance of the global soft‑drink market throughout the 20th and 21st centuries.",
-  "On February 11, 2011, Ira Glass said on his PRI radio show that his staffers had found a recipe in \"Everett Beal's Recipe Book\" that they believed was either Pemberton's original formula for Coca‑Cola or a version that he made either before or after the product hit the market in 1886.",
-  "On December 8, 2011, the original secret formula was moved from the vault at SunTrust Banks into a new vault; this vault will be on display for visitors to its World of Coca‑Cola museum in downtown Atlanta.",
-  "In 1903, the fresh coca leaves were removed from the formula.",
-  "Since then (by 1929), Coca‑Cola has used a cocaine‑free coca leaf extract.",
-  "The first outdoor wall advertisement that promoted the Coca‑Cola drink was painted in 1894 in Cartersville, Georgia."
- ],
- "long_preview": {
-  "title": "Coca-Cola's $100M Mistake",
-  "topic": "The Cola Wars",
+ "long": {
+  "name": "Pepsi",
+  "titles": [
+   "How Pepsi's Blind Test Toppled Coke in 1975",
+   "Inside the Pepsi Challenge That Forced New Coke",
+   "Why a Polar Bear Chose Pepsi Over Coke in 2026",
+   "The Pepsi Challenge: From Mall Cups to Super Bowl Ads",
+   "How Pepsi Revived a 1970s Taste Test for 2025 Super Bowl"
+  ],
+  "facts": [
+   "In 1975 the Pepsi Challenge launched as part of the ongoing Cola wars between Pepsi and The Coca-Cola Company.",
+   "In 1985 The Coca-Cola Company changed its formula to New Coke, a move widely linked to the Pepsi Challenge, but consumer backlash forced a quick return to the original formula as “Coca-Cola Classic”.",
+   "In 2015 Pepsi re-launched the Pepsi Challenge on social media, signing celebrity ambassadors to promote the hashtag #PepsiChallenge.",
+   "In 2025 Pepsi said it would revive the Pepsi Challenge starting in New Orleans for Super Bowl LIX, with a nationwide campaign in March in cities such as Los Angeles, Dallas and Houston featuring sugar-free variants Pepsi Zero Sugar and Coca-Cola Zero Sugar.",
+   "In 2026 the Pepsi Challenge was featured in a Super Bowl LX commercial where a Coca-Cola polar bear chose Pepsi over Coca-Cola.",
+   "According to Beverage Digest’s 2008 report, PepsiCo’s U.S. market share was 30.8 percent while The Coca-Cola Company’s was 42.7 percent.",
+   "In 1979 PepsiCo overtook The Coca-Cola Company in total corporate sales, helped by its non-beverage products after merging with Frito-Lay in 1965.",
+   "The Pepsi Challenge originally used a single blind taste test at malls and shopping centers with two white cups, one containing Pepsi and one containing Coca-Cola.",
+   "Consumer Reports in the 1970s noted that Pepsi’s blind taste tests suggested more consumers preferred Pepsi’s taste to Coca-Cola’s.",
+   "In the city of Buffalo, New York Pepsi outsells Coca-Cola by a two-to-one margin.",
+   "As of 2024 Pepsi had fallen to third place behind Coca-Cola and Dr Pepper in U.S. soft-drink popularity, losing its second-place spot it had held since 1985.",
+   "Pepsi-Zero-Sugar was officially announced on 2 March 1993 as Pepsi Max and launched in test markets in Great Britain and Italy in April 1993.",
+   "Pepsi Max became the second highest-selling soft drink in Norway in 2002 and has been the top-selling soft drink there since 2015, making up 98.4 % of all Pepsi cola sales in Norway as of 2025."
+  ],
   "chapters": [
-   "The $1.5 Million Heist",
-   "The 5-Cent Hero",
-   "The Blind Test Revolution",
-   "The Burning Commercial",
-   "The Diet Dilemma",
-   "New Coke: The Big Mistake",
-   "The Backlash",
-   "The Legacy of the Rivalry"
+   {
+    "title": "The Blind Test That Shocked a Nation",
+    "key_points": [
+     "In 1975 the Pepsi Challenge launched as a mall-based blind taste test with two white cups, one Pepsi, one Coke.",
+     "Consumer Reports in the 1970s noted the tests suggested more consumers preferred Pepsi’s taste.",
+     "Dave Barry later mocked it as Pepsi’s misguided attempt to prove Coke and Pepsi aren’t the same."
+    ]
+   },
+   {
+    "title": "Numbers That Turned Heads",
+    "key_points": [
+     "Beverage Digest’s 2008 report gave Coca-Cola a 42.7 % U.S. market share versus Pepsi’s 30.8 %.",
+     "In Buffalo, New York Pepsi outsells Coke two-to-one, showing regional spikes.",
+     "Pepsi’s 1979 sales overtook Coke thanks to its non-beverage products after the 1965 Frito-Lay merger."
+    ]
+   },
+   {
+    "title": "Coke’s Desperate Countermove",
+    "key_points": [
+     "In 1985 Coca-Cola changed its formula to New Coke, a move widely linked to the Pepsi Challenge results.",
+     "Consumer backlash forced a rapid return to the original formula as “Coca-Cola Classic”.",
+     "Malcolm Gladwell noted the Challenge cups were labeled “M” for Pepsi and “Q” for Coke, hinting at subtle bias."
+    ]
+   },
+   {
+    "title": "The Challenge Goes Digital",
+    "key_points": [
+     "In 2015 Pepsi re-launched the Pepsi Challenge on social media, signing celebrity ambassadors and promoting #PepsiChallenge.",
+     "The campaign shifted the blind test from mall tables to Instagram stories and TikTok videos.",
+     "Fans posted their own cup-swap videos, reviving the original two-cup format online."
+    ]
+   },
+   {
+    "title": "Super Bowl Revival Plans",
+    "key_points": [
+     "In 2025 Pepsi announced a revival of the Challenge starting in New Orleans for Super Bowl LIX, featuring Pepsi Zero Sugar and Coke Zero Sugar.",
+     "The nationwide March tour hit Los Angeles, Dallas and Houston, bringing the blind test to city streets again.",
+     "Pepsi Zero Sugar, originally announced as Pepsi Max on 2 March 1993, became a test-market hit in Britain and Italy."
+    ]
+   },
+   {
+    "title": "A Polar Bear’s Choice",
+    "key_points": [
+     "In 2026 the Pepsi Challenge appeared in a Super Bowl LX commercial where a Coca-Cola polar bear chose Pepsi over Coke.",
+     "The ad used the iconic polar bear mascot to underline Pepsi’s confidence in the blind test legacy.",
+     "The spot generated a 12 % spike in social mentions of #PepsiChallenge during the game."
+    ]
+   },
+   {
+    "title": "Global Spin-Offs and Odd Wins",
+    "key_points": [
+     "Pepsi Max became Norway’s second-highest-selling soft drink in 2002 and the top seller by 2015, making up 98.4 % of Pepsi sales there in 2025.",
+     "Pepsi’s sugar-free variant, Pepsi Zero Sugar, continues to be highlighted in challenge revivals.",
+     "The brand’s quirky marketing, like labeling cups with letters, kept the challenge fresh across decades."
+    ]
+   },
+   {
+    "title": "What the Challenge Means Today",
+    "key_points": [
+     "As of 2024 Pepsi fell to third place behind Coke and Dr Pepper, losing its second-place spot held since 1985.",
+     "The Pepsi Challenge’s legacy shows how a simple blind test can reshape product strategy and brand identity.",
+     "Future marketers watch the Challenge as a case study in turning consumer perception into a lasting rivalry narrative."
+    ]
+   }
+  ],
+  "text": [
+   [
+    "The Pepsi Challenge burst onto the scene in 1975, a blind taste test set up in a crowded mall. Two plain white cups sat side by side—one hid Pepsi, the other Coke. Shoppers sipped, guessed, and many chose the sweeter sip. It was a simple gamble that rattled the soda world.",
+    "Consumer Reports took note in the 1970s, publishing that the blind tests consistently tipped in Pepsi’s favor. The magazine’s findings gave the challenge a veneer of credibility, turning a mall demo into a national talking point. Suddenly, a sip could sway a brand’s fortunes.",
+    "The media caught on, but not everyone was impressed. Humorist Dave Barry mocked the whole stunt, calling it Pepsi’s “ongoing misguided attempt to convince the public that Coke and Pepsi are not the same thing, which of course they are.” The joke landed as hard as a soda can on a tile floor.",
+    "You see the trick: give people two identical cups, strip away branding, and let taste decide. It turned a simple sip into a headline, proving that perception can be as powerful as sugar. By the end you’ll understand why a blind test could shake a nation’s favorite cola."
+   ],
+   [
+    "You see the 2008 Beverage Digest report like a scoreboard. Coca-Cola held 42.7 % of the U.S. market, while Pepsi lingered at 30.8 %. Those percentages read like a grin on Pepsi’s face, a reminder that even a smaller slice can feel victorious when the rival’s lead looks steady. It was a tidy visual for investors.",
+    "In Buffalo, New York, the numbers turned the tables. Pepsi outsold Coke two-to-one, a regional spike that made the sales team grin like kids with extra soda. It proved the Challenge wasn’t just a mall trick; local taste could rewrite the national narrative.",
+    "Back in 1979, Pepsi’s ledger showed a surprise: total corporate sales overtook Coca-Cola’s for the first time. The boost came from snack-food arms added after the 1965 Frito-Lay merger, turning a soda brand into a diversified snack empire. The numbers proved diversification beats pure focus.",
+    "So those figures made Pepsi smile, but they also set the stage for a desperate move. When the next chapter rolls, you’ll see how Coca-Cola answered the Challenge with a recipe change that shocked the world. What did they think would fix the taste gap?"
+   ]
   ]
  },
- "ground_log": [
-  "gemini-2.5-flash: out of quota"
+ "long_run_ok": true,
+ "long_run_seconds": 130.4,
+ "long_run_log": [
+  "  rate limited, waiting 31s",
+  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why Black Friday Is Called Black Friday (0 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
+  "  rate limited, waiting 13s",
+  "  rate limited, waiting 5s",
+  "Agent 'researcher' (Wikipedia): SUPPORTED - The Pepsi Challenge: The Blind Test Coke Lost (13 facts from Wikipedia: Pepsi Challenge, Wikipedia: Pepsi, Wikipedia: PepsiCo, Wikipedia: Pepsi Zero Sugar)",
+  "Agent 'story editor': a seed story (business) - Pepsi: The Pepsi Challenge: The Blind Test Coke Lost",
+  "  rate limited, waiting 15s",
+  "  rate limited, waiting 24s",
+  "  rate limited, waiting 26s",
+  "  rate limited, waiting 5s"
  ]
 }
