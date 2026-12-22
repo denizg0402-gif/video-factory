@@ -18,6 +18,7 @@ import base64
 import datetime
 import hashlib
 import json
+import re
 import os
 import sys
 import time
@@ -151,8 +152,22 @@ def clip_bytes(text, limit):
     return cut
 
 
+_CHANNEL = re.compile(r"^\s*[\"'\[(]*boardroom tales[\"'\])]*\s*[:|\-\u2013\u2014.,]*\s*|"
+                      r"\s*[:|\-\u2013\u2014(\[]+\s*boardroom tales[)\]]*\s*$", re.I)
+
+
+def strip_channel(text):
+    """'Boardroom Tales Why Netflix...' -> 'Why Netflix...': the channel name is shown under every video anyway,
+    in the title it only pushes the interesting words out of sight."""
+    t = " ".join(str(text or "").split())
+    short = _CHANNEL.sub("", t).strip()
+    if len(short) < 8:
+        return t  # nothing useful would be left
+    return short[0].upper() + short[1:] if short != t else t
+
+
 def clean_title(text, fallback="Boardroom Tales"):
-    t = " ".join(str(text or "").replace("<", "").replace(">", "").split())
+    t = strip_channel(str(text or "").replace("<", "").replace(">", ""))
     return (t or fallback)[:100]
 
 

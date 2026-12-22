@@ -1,5 +1,6 @@
 """Second chance for slow videos, with a fake YouTube (no network). Run: python tests/rescue_test.py"""
 import datetime
+import json
 import os
 import sys
 import tempfile
@@ -102,5 +103,32 @@ check("a finished or held video is never touched",
       and rescue.heal_stuck("tok", {"last_video": "V3", "last_result": "held"}, now) is None and not puts)
 check("not while its own run may still be finishing", rescue.heal_stuck(
     "tok", {"last_video": "V4"}, datetime.datetime(2026, 12, 20, 7, 0, tzinfo=datetime.timezone.utc)) is None)
+
+# the channel's own name in front of a title (22 Dec 2026)
+def title_call(method, url, **kw):
+    if method == "GET":
+        return R({"items": [{"snippet": {"title": TITLES[kw["params"]["id"]], "description": "d", "tags": ["a"],
+                                         "categoryId": "27", "publishedAt": "x"},
+                             "localizations": {"de": {"title": TITLES[kw["params"]["id"]], "description": "x"}}}]})
+    puts.append(kw["json"])
+    return R({})
+
+
+TITLES = {"A": "Boardroom Tales Why Netflix Chased the Elf in 2020", "B": "Why Nokia Fell"}
+rescue._call = title_call
+puts.clear()
+got = rescue.heal_titles("tok", {"last_video": "A", "rescue": [{"id": "B"}, {"id": "A"}]})
+check("channel name removed from the title and the translations, other videos untouched",
+      len(got) == 1 and len(puts) == 1 and puts[0]["snippet"]["title"] == "Why Netflix Chased the Elf in 2020"
+      and puts[0]["localizations"]["de"]["title"] == "Why Netflix Chased the Elf in 2020"
+      and puts[0]["snippet"]["tags"] == ["a"] and "publishedAt" not in puts[0]["snippet"])
+
+with open("fx.json", "w") as fh:
+    json.dump({"B": {"title": "New Title", "localizations": {"de": {"title": "Neu", "description": "n"}}}}, fh)
+puts.clear()
+sf = {}
+got = rescue.apply_fixes("tok", sf, "fx.json")
+check("a hand-written correction is applied once", len(got) == 1 and puts[0]["snippet"]["title"] == "New Title"
+      and puts[0]["localizations"]["de"]["title"] == "Neu" and rescue.apply_fixes("tok", sf, "fx.json") == [])
 
 sys.exit(1 if FAILS else 0)
