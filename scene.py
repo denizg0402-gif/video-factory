@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import acting
 import depth3d
+import objects
 import rig
 
 FPS = 30
@@ -321,8 +322,9 @@ def camera_path(move, p, held, w, h):
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
                  punch_times=(), shake_times=(), flash_at_start=False, crf=16, flash=None, whip=False,
                  prop=None, effect=None, extras=(), first_framing=None, gag=None, gag_at=None,
-                 foreground=None, beat=0.0, cuts=()):
-    """bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
+                 foreground=None, beat=0.0, cuts=(), pops=()):
+    """pops: [(seconds, object name)] things that appear on screen when the narrator names them (objects.py).
+    bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
     walk=(x_from, x_to, t_from, t_to) optional}. voice: mono samples of the narration (drives the mouth).
     prop: name from props.PROPS shown next to the main character; effect: money_rain/confetti/sparkles;
     extras: list of small background Puppets (a crowd/staff) that idle behind the main characters."""
@@ -384,6 +386,8 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
             shot_poses.append([c["pose"] if k == 0 else rig.pick_pose(c["emotion"], rnd) for c in cast])
     char_box = ((main[1], main[2] - main[3] * 0.667, main[2] - main[3] * 0.45) if main else (None, None, None))
     char_box_live = {}
+    pop_h = h * (0.195 if vertical else 0.40)
+    pop_xy, pop_side = {}, {}
     gag_t = gag_at if gag_at is not None else sec * 0.45
     fg = foreground_sprite(foreground, w, h, seed) if foreground else None
     fg_side = (1 if (not main or main[1] < w * 0.5) else -1) if fg is not None else 0
@@ -519,6 +523,20 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                 dust.draw(frame, t)
             if parts_fx is not None:
                 parts_fx.draw(frame, t)
+            for k, (pt, pname) in enumerate(pops):  # the thing the narrator names, exactly when it is named
+                stay = min(objects.POP_SEC, (pops[k + 1][0] - pt) if k + 1 < len(pops) else 9)
+                sc_ = objects.scale_at(t - pt, stay)
+                if sc_ <= 0.02:
+                    continue
+                art = objects.draw(pname, int(pop_h))
+                want, pop_side[k] = _pop_spot(w, h, pop_h, placed, char_box_live, x0, y0, z, pop_side.get(k))
+                old_xy = pop_xy.get(k, want)
+                pop_xy[k] = (old_xy[0] + (want[0] - old_xy[0]) * 0.2, old_xy[1] + (want[1] - old_xy[1]) * 0.2)
+                art = art.resize((max(2, int(art.width * sc_)), max(2, int(art.height * sc_))), Image.BILINEAR)
+                if t - pt < 0.4:
+                    art = art.rotate(9 * math.sin((t - pt) * 22) * (1 - (t - pt) / 0.4), resample=Image.BILINEAR)
+                bob = math.sin((t - pt) * 3.1) * h * 0.004
+                frame.paste(art, (int(pop_xy[k][0] - art.width / 2), int(pop_xy[k][1] - art.height / 2 + bob)), art)
             if whip and fi < 6:
                 # whip-pan transition: the new scene slides in with motion blur
                 k = 1 - fi / 6
@@ -537,6 +555,30 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
         if proc.wait() != 0:
             raise SystemExit("scene render failed")
     return shots
+
+
+def _pop_spot(w, h, size, placed, live, x0, y0, z, side=None):
+    """Where an object appears: beside the speaker's head, between two speakers, above the head in a vertical
+    video. Always inside the picture and never on a face. Returns ((x, y), side); the side chosen when the object
+    appears is kept, so it never slides across the face when the camera moves."""
+    if not placed:
+        return (w * 0.5, h * 0.38), 0
+    heads = sorted(((live.get(k, wx) - x0) * z for k, (_c, wx, _wy, _s) in enumerate(placed)))
+    _c, _wx, wy, csz = placed[0]
+    if h > w:
+        top = (wy - csz * 0.97 - y0) * z                  # top of the hair in this shot
+        if side is None:
+            side = 0 if top > size * 0.95 or len(heads) > 1 else (-1 if heads[0] >= w * 0.5 else 1)
+        if side == 0:
+            return (w * 0.5, min(h * 0.19, max(h * 0.12, top - size * 0.55))), 0
+        return (w * (0.21 if side < 0 else 0.79), h * 0.15), side
+    if len(heads) > 1 and heads[-1] - heads[0] > size * 1.5:
+        return (min(w - size * 0.6, max(size * 0.6, (heads[0] + heads[-1]) / 2)), h * 0.27), side or 0
+    half = csz * z * 0.27                                 # half the width of the head
+    if side is None or side == 0:
+        side = -1 if heads[0] - half > size * 0.8 or heads[0] >= w * 0.5 else 1
+    x = heads[0] - half - size * 0.56 if side < 0 else heads[-1] + half + size * 0.56
+    return (min(w - size * 0.52, max(size * 0.52, x)), h * 0.34), side
 
 
 # ---------------------------------------------------------------- characters lit by the scene
@@ -669,6 +711,18 @@ def scene_effect_times(words):
             shakes.append(s)
             last = s
     return punches[:3], shakes[:2]
+
+
+def scene_pops(scene, words, length):
+    """The objects of a scene and their moments. '_pop_from'/'_pop_to' keep the picture free for the opening
+    words, a newspaper page or the closing question."""
+    try:
+        end = length - float(scene.get("_beat") or 0) - float(scene.get("_pop_to") or 0)
+        return objects.pops(words, end, scene.get("pops"), start=float(scene.get("_pop_from") or 0.15),
+                            memory=objects.MEMORY)
+    except Exception as e:  # noqa: BLE001  (a bonus: never lose the scene over it)
+        print("objects skipped:", str(e)[:100])
+        return []
 
 
 MOODS = ("day", "warm", "gold", "night", "crisis", "cold")
@@ -810,6 +864,8 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
         data, sr = fx.read_wav(voice_wav)
         samples = data[:, 0]
     punches, shakes = scene_effect_times(words)
+    pops = scene_pops(scene, words, length)
+    scene["_pops"] = pops
     gag = clean_gag(scene.get("gag")) if members else None
     gag_at = (shakes[0] if shakes else (punches[0] if punches else length * 0.45)) if gag else None
     if gag_at is not None:
@@ -818,8 +874,9 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     shots = render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
                          punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
                          prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
-                         foreground=foreground, beat=float(scene.get("_beat") or 0), cuts=cut_points(words, length))
-    scene["_sfx"] = scene_sounds(members, length, gag, gag_at, effect, len(extras))
+                         foreground=foreground, beat=float(scene.get("_beat") or 0), cuts=cut_points(words, length),
+                         pops=pops)
+    scene["_sfx"] = scene_sounds(members, length, gag, gag_at, effect, len(extras)) + [(t, "pop") for t, _ in pops]
     if shot_len < 4.0:  # Shorts: a soft swish or tick on every camera cut, like the top story Shorts
         scene["_sfx"] += cut_sounds(shots or [], scene["_sfx"])
     return punches, shakes
@@ -878,7 +935,8 @@ def safe_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, s
         raise RuntimeError("the clip came out too short")
     except (Exception, SystemExit) as e:  # noqa: BLE001
         _note_repair(seed, "drawn again without extras", repr(e))
-    plain = dict(scene, prop=None, effect=None, gag=None, extras=0, sign_text="", action="stand", rival=False)
+    scene["_pops"] = []
+    plain = dict(scene, pops=[], prop=None, effect=None, gag=None, extras=0, sign_text="", action="stand", rival=False)
     old = depth3d.cv2
     try:
         depth3d.cv2 = None  # the simple camera

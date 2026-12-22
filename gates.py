@@ -457,6 +457,26 @@ SOURCE_RULE = (
     "the story works without it.\n")
 
 
+def evidence(source, sentences, limit=13000, head=5600):
+    """The parts of a long research text that these sentences are about (in their original order), so the judge
+    really sees the paragraph a claim comes from. The fact list at the top always stays."""
+    source = str(source)
+    if len(source) <= limit:
+        return source
+    top = source[:head]
+    want = set()
+    for s in sentences:
+        want |= _content(s)
+    paras = [p for p in source[head:].split("\n") if len(p.split()) > 6]
+    score = {k: len(_content(p) & want) / (8 + len(_content(p))) ** 0.5 for k, p in enumerate(paras)}
+    keep, room = [], limit - len(top)
+    for k in sorted(score, key=score.get, reverse=True):
+        if len(paras[k]) < room:
+            keep.append(k)
+            room -= len(paras[k]) + 1
+    return top + "\n" + "\n".join(paras[k] for k in sorted(keep))
+
+
 def source_problems(ask, scenes, source, context, size=26):
     """[(scene, sentence, fix, why)] - the sentences the research does not carry."""
     src = str(source).lower()
@@ -466,7 +486,7 @@ def source_problems(ask, scenes, source, context, size=26):
         part = rows[a:a + size]
         lst = "\n".join(f"{k}. {s}" for k, (_, s) in enumerate(part))
         try:
-            data = ask(SOURCE_RULE + f"\nVIDEO: {context}\nRESEARCH:\n{source[:11000]}\n\nSENTENCES:\n{lst}\n"
+            data = ask(SOURCE_RULE + f"\nVIDEO: {context}\nRESEARCH:\n{evidence(source, [s for _, s in part])}\n\nSENTENCES:\n{lst}\n"
                        'Return ONLY JSON: {"wrong": [{"id": 0, "why": "...", "fix": "..."}]}',
                        lambda d: isinstance(d, dict) and isinstance(d.get("wrong"), list))
         except (Exception, SystemExit) as e:  # noqa: BLE001

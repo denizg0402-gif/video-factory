@@ -279,4 +279,8 @@ v = [{"narration": "Panic spread like a contagion. In 1975 Pepsi started a blind
 gates.gate_source(weak, v, FACTS, "t", set(), "long", 0)
 check("a correction that is still untrue is cut, not accepted", "Panic" not in v[0]["narration"] and "1975" in v[0]["narration"])
 
+_src = "- fact\n" * 20 + "\n".join(f"Paragraph {i} tells of zebra{i} and lion{i} in the long grass near the river." for i in range(600))
+_e = gates.evidence(_src, ["The zebra455 met lion455 in the grass."])
+check("the judge gets the paragraph a sentence comes from", "zebra455 " in _e and len(_e) < 13500)
+
 sys.exit(1 if FAILS else 0)

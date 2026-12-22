@@ -447,6 +447,10 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0, phase=0.0):
     inner, outer = brows.get(emotion, (0.0, 0.0))
     for sx in (-1, 1):
         o_lift = (-0.09 * r if (emotion in ("thinking", "smug") and sx == 1) else 0)
+        if emotion in ("happy", "excited", "amazed"):  # arched: straight brows made happy people look cross
+            lift = {"happy": 0.0, "excited": 0.05, "amazed": 0.12}[emotion] * r
+            pen.arc(hx + sx * ex, by + 0.05 * r - lift, 0.15 * r, 0.10 * r, 205, 335, w=0.017)
+            continue
         pen.line([(hx + sx * (ex - 0.13 * r), by + inner * r),
                   (hx + sx * (ex + 0.13 * r), by + outer * r + o_lift)], w=0.017)
     if look["glasses"]:
@@ -466,8 +470,16 @@ def _face(pen, look, emotion, hx, hy, r, mouth, blink, look_dx=0.0, phase=0.0):
         h_ = (0.1 if mouth == 1 else 0.2) * r
         if emotion == "shocked":
             w_, h_ = w_ * 0.9, h_ * 1.4
-        pen.ell(hx, my, w_, h_, MOUTH, w=0.011)
-        if mouth == 2:
+        glad = emotion in ("happy", "excited", "amazed")
+        if glad:  # an open smile (flat on top, round below) instead of a round 'oh'
+            w_, h_, top = w_ * 1.18, h_ * 1.55, my - 0.09 * r
+            pen.d.chord(tuple(v * pen.s for v in (hx - w_, top - h_, hx + w_, top + h_)), 0, 180, fill=MOUTH,
+                        outline=INK, width=max(1, int(0.011 * pen.s)))
+            if mouth == 2:
+                pen.ell(hx, top + h_ * 0.70, w_ * 0.45, h_ * 0.20, TONGUE, w=0)
+        else:
+            pen.ell(hx, my, w_, h_, MOUTH, w=0.011)
+        if mouth == 2 and not glad:
             pen.ell(hx, my + h_ * 0.45, w_ * 0.55, h_ * 0.35, TONGUE, w=0)
     elif emotion in ("happy", "excited", "amazed"):
         k = 1.25 if emotion == "amazed" else 1.0

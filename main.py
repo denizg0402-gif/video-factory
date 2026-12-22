@@ -27,14 +27,17 @@ import meeting
 import bank
 import gates
 import learn
+import library
+import objects
 import story_seeds
 import strategy
 import newspaper
-from llm import (call_small, GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _model_size, ask, ask_light,  # noqa: F401
+from llm import (call_small, GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _model_size, ask, ask_judge, ask_light,  # noqa: F401
                  call_gemini, call_groq, call_openrouter, check, groq_model, parse_json, with_retry)
 from studio import Studio
 import fx
 import rig
+import search_desk
 import scene as scene_mod
 import visuals
 
@@ -762,7 +765,7 @@ def final_desks(S, scenes, pick, web_notes, context, brand="", kind="short", sto
         s["narration"] = speakable(s["narration"])
     source = "\n".join([agents.fact_sheet(pick), str(pick.get("source_text", "")), " ".join(pick.get("facts") or []),
                         " ".join(str(n) for n in (web_notes or []))])
-    report = gates.run(S, scenes, ask=ask_light, strong=ask, source=source, context=context, brand=brand, kind=kind,
+    report = gates.run(S, scenes, ask=ask_light, strong=lambda p, c: ask_judge(p, c, ask), source=source, context=context, brand=brand, kind=kind,
                        story=history_entry(pick.get("brand") or brand, pick.get("topic", ""), pick))
     dropped = agents.check_counters(scenes)  # last, because every desk above may have changed the words
     if dropped and S is not None:
@@ -836,8 +839,11 @@ def write_short(used, S):
     S.log("content", "Manşet yazarı", "ok", f"{n} newspaper front pages")
     data["agent_notes"] = notes + web_notes
     data["sources"] = list(dict.fromkeys((data.get("research_sources") or []) + sources))
+    data["searches"] = search_desk.suggestions(name or data.get("brand", ""))
+    S.log("publishing", "Arama masası", "ok" if data["searches"] else "warn",
+          "; ".join(data["searches"][:4]) or "cevap yok")
     pk = agents.package(ask, " ".join(s["narration"] for s in data["scenes"]), name or data.get("topic", ""),
-                        agents.fact_sheet(data.get("pick")), kind="short")
+                        agents.fact_sheet(data.get("pick")), kind="short", searches=data["searches"])
     known = "\n".join([" ".join(s["narration"] for s in data["scenes"]), agents.fact_sheet(data.get("pick")),
                        str((data.get("pick") or {}).get("source_text", ""))])
     agents.clean_package(pk, known)
@@ -882,7 +888,7 @@ def write_short(used, S):
         S.log("publishing", "Toplantı odası", "fixed" if mins.get("changed") else "ok", meeting.summary(mins))
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
-    data["tags"] = agents.smart_tags(data.get("brand"), data.get("topic"), data.get("angle"),
+    data["tags"] = agents.smart_tags(data.get("brand"), data.get("topic"), data.get("angle"), data["searches"][:4] +
                                      [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])])
     q = re.sub(r"\s+", " ", norm_text(data.get("comment_question") or "")).strip()
     if 10 <= len(q) <= 110 and q.endswith("?") and agents._nums_ok(q, agents._numbers(known)):
@@ -908,8 +914,16 @@ def main():
 
     used = json.loads(HIST.read_text()) if HIST.exists() else []
     S = Studio("short")
+    story = library.take("short", used)
     try:
-        data = write_short(used, S)
+        if story:  # written by hand, every fact checked against its source: straight to voice and pictures
+            data = library.as_short(story)
+            data["tags"] = agents.smart_tags(data["brand"], data["topic"], data["angle"],
+                                             search_desk.suggestions(data["name"])[:4] + data["tags"], limit=18)
+            S.log("content", "Senaryo kütüphanesi", "ok", f"{story['file']}: {data['title'][:70]}", topic=data["topic"],
+                  angle=data["angle"])
+        else:
+            data = write_short(used + library.reserved(), S)
     except SystemExit as e:  # every AI writer is down (daily limits): use a ready script from the bank
         data = bank.take("short", used)
         if not data:
@@ -927,7 +941,7 @@ def main():
     visuals.avoid(data.get("brand"), data.get("name"))  # the image model would try to write the brand name (and misspell it)
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
-    chart_kinds = []
+    chart_kinds, pop_times = [], []
     offset = 0.0
     first_bg = None
     for s in data["scenes"]:
@@ -943,6 +957,10 @@ def main():
         words = fx.punctuate(words, scene["narration"])  # captions end chunks at full stops
         audio_parts.append(wav)
         out = WORK / f"scene_{i}.mp4"
+        if i == 0 and data.get("hook_text"):
+            scene["_pop_from"] = 3.0  # the opening words come first
+        if scene.get("headline"):
+            scene["_pop_from"] = 2.6
         chart_ev = (scene_mod.safe_chart(scene, length, out, W_, H_, cast["chart"], fx.read_wav(wav)[0][:, 0])
                     if scene.get("chart") else None)
         if chart_ev is not None:
@@ -980,6 +998,7 @@ def main():
                 chart_sfx.append((offset, "whoosh"))
             chart_sfx.extend((offset + st, "boom") for st in shakes)
             chart_sfx.extend((offset + st, k) for st, k in scene.get("_sfx", []))
+            pop_times += [(offset + pt, offset + pt + objects.POP_SEC) for pt, _ in scene.get("_pops") or []]
             out, news_sfx = add_headline(out, scene, length, bg, cast, W_, H_, data.get("brand", ""))
             chart_sfx.extend((offset + st, k) for st, k in news_sfx)
             prev_bg = bg
@@ -996,7 +1015,8 @@ def main():
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "audio.txt"),
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
-    stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""), chart_times)
+    stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""),
+                      chart_times + [(a - 1.6, b) for a, b in pop_times])
     reveals = fx.reveal_times(chart_kinds, max_n=1)  # one big reveal per Short
     events = ([(a, "whoosh") for a, _ in chart_times] + [(r, "sting") for r in reveals]
               + chart_sfx  # (no whoosh at 0: it would mark the loop)
@@ -1033,11 +1053,13 @@ def main():
         emo = "shocked" if mood < 0 else "amazed"
         words = (data.get("covers") or [None])[0]
         if words:
+            emo = covers.face_for(words[0], words[1], emo)
             cols = rig.brand_colors(data.get("brand"))
             covers.draw(OUT / "thumbnail_short.jpg", first_bg or Image.new("RGB", (W_, H_), (90, 80, 120)),
                         words[0], words[1], data.get("name") or data.get("brand", ""),
-                        rig.draw_character(main_look(data), emo, rig.pick_pose(emo), mouth=2, size=1500, facing=1),
-                        covers.palette_for(), None, (W_, H_),
+                        rig.draw_character(main_look(data), emo, covers.pose_for(emo), mouth=2, size=1500, facing=1),
+                        covers.palette_for(), next((objects.plain(n, 420) for n in data.get("cover_objects") or []
+                                                    if objects.exists(n)), None), (W_, H_),
                         ((rig._hex(cols[0], (225, 20, 30, 255))[:3], (255, 255, 255)) if cols and sum(
                             rig._hex(cols[0], (0, 0, 0, 255))[:3]) < 480 else ((225, 20, 30), (255, 255, 255))))
         else:

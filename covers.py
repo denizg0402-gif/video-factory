@@ -39,7 +39,7 @@ WRITE = (
 def clean(line):
     t = str(line or "").translate(str.maketrans({"\u2019": "'", "\u2018": "'", "\u2013": "-", "\u2014": "-",
                                                  "\u2011": "-", "\u202f": " ", "\u00a0": " "})).upper()
-    return re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 $%?!'&.,+-]", "", t)).strip(" .,-")
+    return re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 $\u00a3\u20ac%?!'&.,+-]", "", t)).strip(" .,-")
 
 
 def usable(l1, l2, title, known):
@@ -55,6 +55,23 @@ def usable(l1, l2, title, known):
         return False  # a bare number says nothing
     stem = lambda s: {w.rstrip("S") for w in re.findall(r"[A-Z0-9]{3,}", s.upper())}  # noqa: E731
     return not stem(text) <= stem(str(title))
+
+
+_SAD = re.compile(r"\b(NO|NOBODY|NEVER|REJECT\w*|REGRET\w*|BETRAY\w*|FAIL\w*|WRONG|LOST|LOSE|BROKE\w*|FEES?|LAUGHED|"
+                  r"INSULT\w*|DESTROY\w*|COLLAPS\w*|CRASH\w*|FIRED|QUIT|SUED|BANNED|STOLEN|STOLE|DIED|DYING|JOKE|"
+                  r"BANKRUPT\w*|BLUNDER|MISTAKE|MISTAKES|CLOSED|SPLIT|ACCOUNT)\b")
+
+
+def face_for(l1, l2, emotion, second=False):
+    """The face fits the words of ITS cover: nobody beams over 'REJECTED 3 TIMES'."""
+    if _SAD.search(f"{l1} {l2}".upper()):
+        return "worried" if second else "shocked"
+    return "amazed" if emotion in ("happy", "excited", "amazed", "neutral") else emotion
+
+
+def pose_for(emotion):
+    """Poses with the arms close to the body: spread arms make the whole figure small on a wide cover."""
+    return {"shocked": "hands_on_head", "amazed": "arms_up", "worried": "hands_on_head"}.get(emotion, "down")
 
 
 def appeal(l1, l2):
@@ -247,23 +264,29 @@ def draw(path, bg, line1, line2, name, char, pal, prop=None, size=(1280, 720), b
     """Draws one cover (wide for long videos, tall for Shorts) and saves it."""
     w, h = size
     tall = h > w
-    face_x, face_y = (w * 0.5, h * 0.66) if tall else (w * 0.79, h * 0.46)
+    face_x, face_y = (w * (0.5 if prop is None else 0.40), h * 0.66) if tall else (w * 0.79, h * 0.46)
     img = _world(bg, w, h, pal, face_x, face_y)
     bb = char.getbbox() or (0, 0, char.width, char.height)
     char = char.crop((bb[0], bb[1], bb[2], bb[1] + int((bb[3] - bb[1]) * (0.70 if tall else 0.72))))  # head and chest
     s = min((w * 0.98) / char.width, (h * 0.50) / char.height) if tall else min(h * 0.97 / char.height, w * 0.50 / char.width)
     char = _cutout(char.resize((max(1, int(char.width * s)), max(1, int(char.height * s))), Image.LANCZOS))
+    thing = None
     if prop is not None:
-        k = (h * (0.17 if tall else 0.34)) / prop.height
+        prop = prop.crop(prop.getbbox() or (0, 0, prop.width, prop.height))
+        k = min((h * (0.20 if tall else 0.31)) / prop.height, (w * (0.42 if tall else 0.24)) / prop.width)
         pr = _cutout(prop.resize((max(1, int(prop.width * k)), max(1, int(prop.height * k))), Image.LANCZOS), 6)
         pr = pr.rotate(10, resample=Image.BICUBIC, expand=True)
-        pos = (int(w * 0.03), int(h * 0.60)) if tall else (int(w * 0.47), int(h * 0.64))
-        img.alpha_composite(pr, pos)
+        thing = (pr, (w - pr.width - int(w * 0.02), int(h * 0.845) - pr.height) if tall else
+                 (int(w * 0.775 - pr.width / 2), h - pr.height - int(h * 0.015)))
     # the cut edge of the bust sits below the frame, never as a visible straight line
     cx = int(face_x - char.width / 2) if tall else min(int(face_x - char.width / 2), w - int(char.width * 0.93))
     cy = h - char.height + 40
     img.alpha_composite(char.crop((0, 0, char.width, max(1, h - max(0, cy)))), (max(0, cx), max(0, cy)))
+    if thing is not None:  # in front of the character: the viewer sees at once what the story is about
+        img.alpha_composite(*thing)
     name = clean(name)
+    if set(name.split()) <= set(f"{line1} {line2}".split()):
+        name = ""  # never the same word twice on a cover
     if tall:
         top = (h - 1350) // 2 + 24    # the 4:5 band the home page shows
         x, room = 40, w - 80
@@ -278,7 +301,7 @@ def draw(path, bg, line1, line2, name, char, pal, prop=None, size=(1280, 720), b
     else:
         x, room = 34, int(w * 0.555)
         y = 26
-        if name and len(name) <= 30 and not set(name.split()) <= set(f"{line1} {line2}".split()):
+        if name and len(name) <= 30:
             y += _badge(img, x, y, name, min(54, 900 / max(8, len(name))), *badge)[1] + 14
         left = h - y - 34
         lw, lh = _line_plain(img, x - 8, y, line1, room, left * (0.50 if line2 else 0.85), pal[2], 2.2)

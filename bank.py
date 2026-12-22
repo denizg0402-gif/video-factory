@@ -115,7 +115,7 @@ def fill(n=2):
     made = 0
     while have + made < MAX and made < n:
         try:
-            data = main.write_short(used + topics("short"), Studio("short", out=os.path.join(BANK, "_log")))
+            data = main.write_short(used + topics("short") + library.reserved(), Studio("short", out=os.path.join(BANK, "_log")))
         except SystemExit as e:
             print("bank fill stopped:", e)
             break

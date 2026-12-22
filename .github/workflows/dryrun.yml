@@ -18,7 +18,7 @@ concurrency:
 jobs:
   dry:
     runs-on: ubuntu-24.04
-    timeout-minutes: 80   # a 1080p long video takes ~48 min
+    timeout-minutes: 100   # a 1080p long video takes ~48 min
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -36,6 +36,13 @@ jobs:
           done
           exit 1
       - run: pip install -r requirements.txt
+      - name: Install the 3D camera
+        continue-on-error: true
+        timeout-minutes: 7
+        run: |
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng >/dev/null 2>&1 || true
+          pip install -c requirements.txt -r requirements-3d.txt || true
+          timeout 200 python depth3d.py || true
       - name: Make the video (not published)
         id: make
         env:
@@ -49,6 +56,8 @@ jobs:
         run: |
           KIND=$(grep -o 'long\|short' tests/dryrun_trigger.txt | head -1); KIND=${KIND:-short}
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          # "images=3" in the trigger file keeps the daily picture allowance for the real video
+          IMG=$(grep -o "images=[0-9]*" tests/dryrun_trigger.txt | head -1 | cut -d= -f2); if [ -n "$IMG" ]; then export AI_IMAGE_BUDGET=$IMG; fi
           START=$(date +%s)
           if [ "$KIND" = "long" ]; then python long_video.py > run.log 2>&1 || echo "RUN FAILED" >> run.log
           else python main.py > run.log 2>&1 || echo "RUN FAILED" >> run.log; fi
@@ -67,6 +76,7 @@ jobs:
             STEP=$(python3 -c "print(max(1.0, $D/16))")
             if [ "$KIND" = "long" ]; then SC="scale=480:-1"; TILE=4x4; else SC="scale=216:-1"; TILE=8x2; fi
             ffmpeg -loglevel error -y -i "$V" -vf "fps=1/$STEP,$SC,tile=$TILE" -frames:v 1 previews/${KIND}_frames.jpg || true
+            ffmpeg -loglevel error -y -i "$V" -vf "fps=1/$(python3 -c "print(max(1.0, $D/64))"),$SC,tile=8x8" -frames:v 1 previews/${KIND}_all.jpg || true
             # the opening decides who stays: one frame every 2 seconds of the first 32 seconds
             ffmpeg -loglevel error -y -t 32 -i "$V" -vf "fps=1/2,$SC,tile=$TILE" -frames:v 1 previews/${KIND}_opening.jpg || true
             # the longest stretch where the picture does not change (studio pacing inspector): 8 frames of it
@@ -90,6 +100,8 @@ jobs:
           PY
           fi
           [ -f output/thumbnail_a.jpg ] && [ "$KIND" = "long" ] && cp output/thumbnail_a.jpg previews/long_thumb.jpg || true
+          [ -f output/thumbnail_b.jpg ] && [ "$KIND" = "long" ] && cp output/thumbnail_b.jpg previews/long_thumb_b.jpg || true
+          [ -f output/thumbnail_short.jpg ] && cp output/thumbnail_short.jpg previews/short_thumb.jpg || true
           { grep -E "Agent|Topic|Script by|Story angle|DONE|QUALITY|SECONDS|QC_RC|RUN FAILED|Error|error|Traceback|failed" run.log | tail -80
             echo "-----"; [ -f output/upload_info.txt ] && head -60 output/upload_info.txt
             echo "-----"; [ -f output/studio_summary.txt ] && cat output/studio_summary.txt

@@ -9,6 +9,8 @@ import re
 import time
 import os
 
+import search_desk
+
 EDITOR_RULES = (
     "You are the RETENTION EDITOR of 'Boardroom Tales', an animated business-story channel. Your only goal is "
     "that viewers keep watching. Improve the narration of each scene:\n"
@@ -646,6 +648,90 @@ def wiki_research(ask, topic, brand, kind="Short"):
             "funny": [str(x).strip() for x in (data.get("funny") or []) if str(x).strip()][:5],
             "sources": sources, "source_text": text, "better": str(data.get("better_story") or ""),
             "model": "wikipedia"}
+
+
+DIG_RULES = (
+    "You are the ARCHIVIST of 'Boardroom Tales'. A scriptwriter needs MANY true details for a 9-minute story, or the "
+    "story becomes thin and repeats itself. From the text below (one part of the article) copy out up to 12 facts that "
+    "belong to this story: who did what, when, where, why, what it cost, what people said or feared, what went wrong, "
+    "small odd details a viewer would retell. Each fact is one complete sentence that makes sense on its own, with "
+    "the names, numbers and dates exactly as in the text. Nothing from memory, nothing about other subjects. "
+    "Skip lists of products, awards and share-price trivia.\n")
+
+
+def article_text(pick, limit=60000):
+    """The whole Wikipedia article of the story (without references and link lists), paragraph by paragraph."""
+    title = str((pick or {}).get("wiki") or "").strip()
+    if not title:
+        for s in (pick or {}).get("sources") or []:
+            m = re.match(r"Wikipedia: (.+)", str(s.get("title") if isinstance(s, dict) else s))
+            if m:
+                title = m.group(1)
+                break
+    if not title:
+        return ""
+    pages = _wiki({"action": "query", "prop": "extracts", "explaintext": 1, "titles": title,
+                   "redirects": 1}).get("query", {}).get("pages", [])
+    txt = (pages[0].get("extract") if pages else "") or ""
+    out, skip = [], False
+    for p in re.split(r"\n(?==+ )|\n{2,}", txt):
+        m = re.match(r"=+ *(.*?) *=+", p.strip())
+        if m:
+            skip = m.group(1).startswith(("See also", "References", "External links", "Further reading", "Notes",
+                                          "Bibliography", "Gallery", "Awards", "Filmography"))
+        if not skip and len(p.strip()) > 60:
+            out.append(re.sub(r"[ \t]+", " ", p.strip()))
+    return "\n".join(out)[:limit]
+
+
+def deepen(ask, pick, want=34, parts=4, size=8000):
+    """Second research round for long videos: the whole article is read in parts, and every fact taken from it is
+    checked by code against its part (numbers and most words must be there). 13 facts for 1,400 words made the
+    writers pad and invent; with 30 the story carries itself. Returns the number of facts added."""
+    if not pick:
+        return 0
+    try:
+        text = article_text(pick)
+    except Exception as e:  # noqa: BLE001
+        print("Agent 'archivist': article not available:", str(e)[:80])
+        return 0
+    if len(text) < 2500:
+        return 0
+    keys = _words(pick.get("topic")) | _words(pick.get("brand")) | _words(" ".join(pick.get("facts") or []))
+    chunks, cur = [], ""
+    for p in text.split("\n"):
+        if len(cur) + len(p) > size and cur:
+            chunks.append(cur)
+            cur = ""
+        cur += p + "\n"
+    chunks.append(cur)
+    best = sorted(range(len(chunks)), key=lambda k: -len(_words(chunks[k]) & keys))[:parts]
+    have = [_words(f) for f in pick.get("facts") or []]
+    new = []
+    for k in sorted(best):  # in the order of the article, so the facts stay in the order of the story
+        try:
+            data = ask(DIG_RULES + f"STORY: {pick.get('topic')} ({pick.get('brand')})\n\nTEXT:\n{chunks[k]}\n\n"
+                       'Return ONLY JSON: {"facts": ["...", "..."]}', lambda d: isinstance(d.get("facts"), list))
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            print("Agent 'archivist': one part skipped:", str(e)[:80])
+            continue
+        nums, words = _numbers(chunks[k]), _words(chunks[k])
+        for f in data["facts"]:
+            f = " ".join(str(f).split())
+            w = _words(f)
+            if not 6 <= len(f.split()) <= 45 or not _nums_ok(f, nums) or len(w & words) < 0.72 * len(w):
+                continue
+            if any(len(w & h) >= 0.7 * min(len(w), len(h)) for h in have if h):
+                continue
+            have.append(w)
+            new.append(f)
+    new = new[:max(0, want - len(pick.get("facts") or []))]
+    pick["facts"] = list(pick.get("facts") or []) + new
+    old = str(pick.get("source_text") or "")
+    pick["source_text"] = old + "\n\n" + "\n".join(chunks[k] for k in sorted(best) if chunks[k][:200] not in old)
+    print(f"Agent 'archivist': {len(new)} more facts from the whole article ({len(text)} characters), "
+          f"{len(pick['facts'])} in all")
+    return len(new)
 
 
 def research_story(topic, brand, kind="Short", ask=None):
@@ -1609,7 +1695,7 @@ def smart_tags(brand, topic, angle, given=(), limit=15):
     words = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9'&.-]+", str(topic or "")) if w.lower() not in _STOP]
     if len(words) >= 2:
         add(" ".join(words[:4]))
-    for t in list(given or [])[:8]:
+    for t in list(given or [])[:12]:
         add(t)
     key = str(angle or "").split(":")[0].strip().upper()
     for t in ANGLE_TAGS.get(key, []):
@@ -2065,10 +2151,10 @@ def seed_title(pick, name="", kind="long"):
     return t if not name or names_it(t, name) or names_it(t, (pick or {}).get("brand")) else ""
 
 
-def package(ask, script_text, brand_hint="", sheet="", kind="long"):
+def package(ask, script_text, brand_hint="", sheet="", kind="long", searches=()):
     """Packager: titles/thumbnail/description written from the FINAL script. Returns dict or {}."""
     prompt = (PACKAGER_RULES + (SHORT_TITLE_RULE if kind == "short" else "")
-              + (f"Brand: {brand_hint}\n" if brand_hint else "") + sheet +
+              + (f"Brand: {brand_hint}\n" if brand_hint else "") + search_desk.prompt_line(searches) + sheet +
               "FINAL SCRIPT:\n" + script_text[:9000] +
               "\nReturn ONLY JSON: {\"titles\": [\"...\"], \"best_title\": 0, \"thumb_number\": \"...\", "
               "\"thumb_texts\": [\"...\", \"...\"], \"thumb_badge\": \"...\", \"thumb_emotion\": \"shocked\", "

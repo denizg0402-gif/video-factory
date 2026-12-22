@@ -258,6 +258,19 @@ def ask(prompt, check):
     raise SystemExit("All LLM providers failed")
 
 
+def ask_judge(prompt, check, fallback=None):
+    """For inspections: another model family than the writer's (Gemini) looks first, because a model rarely sees its
+    own inventions. The normal order is the backup."""
+    if os.environ.get("GEMINI_API_KEY"):
+        try:
+            data = parse_json(call_gemini(prompt))
+            if check(data):
+                return data
+        except Exception as e:  # noqa: BLE001
+            print("independent judge not available:", str(e)[:100])
+    return (fallback or ask)(prompt, check)
+
+
 def ask_light(prompt, check):
     """ask() for simple jobs: a smaller model first (see GROQ_LIGHT), the big ones as backup."""
     _MODELS["tier"] = "light"

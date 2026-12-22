@@ -502,4 +502,36 @@ n = agents.clean_key_points(ch, {"facts": ["1975, 1985, 2015, 30.8 percent, 42.7
 check("invented numbers never enter the plan", n == 2 and ch[0]["key_points"] == ["In 1975 the test began."]
       and "77" not in ch[1]["key_points"][0])
 
+# ---- 22 Dec 2026: the archivist reads the whole article; nothing that is not in it gets through
+import random as _r  # noqa: E402
+_rnd = _r.Random(1)
+_W = ("harbor captain lemon bridge winter letter engine violin market tunnel garden copper island ladder pirate soldier candle "
+      "river kitchen museum ticket cousin thunder blanket orchard factory widow lawyer painter horse").split()
+
+
+def _sent(i):
+    a = _rnd.sample(_W, 7)
+    return f"In {1900 + i}, the {a[0]} {a[1]} sold the {a[2]} {a[3]} to a {a[4]} from the {a[5]} {a[6]} for {i} dollars."
+
+
+_ART = ("The company Acme has a long story in the small town of Springfield, and everybody there knows it.\n== Origins ==\n"
+        + "\n".join(_sent(i) for i in range(1, 99)) + "\n== References ==\nJunk reference line that must never appear in the research text.")
+_old_wiki = agents._wiki
+agents._wiki = lambda p, tries=3: {"query": {"pages": [{"title": "Acme", "extract": _ART}]}}
+
+
+def _dig(prompt, check_fn):
+    ls = [x for x in prompt.split("TEXT:\n")[1].split("\n") if x.startswith("In 19")][:9]
+    d = {"facts": ls + ["In 2099 the company Acme opened a shop on Mars and sold 5 rockets to Joe.",
+                        "Elvis Presley once loved the purple dinosaur of the king in the opera house of Vienna."]}
+    assert check_fn(d)
+    return d
+
+
+_p = {"wiki": "Acme", "topic": "How Acme refused bread", "brand": "Acme", "facts": ["Acme began with bread."], "source_text": "x"}
+_n = agents.deepen(_dig, _p)
+check("the archivist adds facts from the whole article and invents nothing",
+      _n >= 15 and not any("Mars" in f or "Elvis" in f for f in _p["facts"]) and "Junk" not in _p["source_text"])
+agents._wiki = _old_wiki
+
 sys.exit(1 if FAILS else 0)

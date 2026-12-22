@@ -21,6 +21,7 @@ import fx
 import llm
 import visuals
 import rig
+import search_desk
 import scene as scene_mod
 import acting
 import agents
@@ -29,6 +30,8 @@ import meeting
 import props
 import gates
 import learn
+import library
+import objects
 import story_seeds
 import strategy
 from studio import Studio
@@ -41,8 +44,10 @@ from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST,
 W, H = 1280, 720          # the picture is drawn at this size
 OUT_W, OUT_H = 1920, 1080  # and delivered at this size
 N_CHAPTERS = 8
-SEG = 4.5  # seconds per shot: a new camera framing every ~4.5s keeps attention
-CARD_SEC = 1.7  # full-screen chapter card between chapters
+SEG = 4.2  # seconds per shot: a new camera framing every ~4s keeps attention
+FAST_SEG, FAST_FOR = 2.7, 40.0  # most viewers decide in the first 40 seconds: quicker cuts there
+THIN_STORY = 16  # fewer verified facts than this cannot carry a long video
+CARD_SEC = 1.3  # full-screen chapter card between chapters
 TARGET_WORDS = 1430  # about 9.5 minutes of narration at the voice's speed
 # ---------------------------------------------------------------- LLM
 def outline_prompt(used, angle, pick=None):
@@ -112,7 +117,7 @@ def outline_prompt(used, angle, pick=None):
         "\"cast\": {\"main\": {\"hat\": \"fedora\", \"hair\": \"none\", \"mustache\": true, \"beard\": false, "
         "\"glasses\": false, \"suit_color\": \"#2f5fb3\", \"hat_color\": \"#4f6b3a\"}, \"rival\": null}, "
         "\"pinned_comment\": \"...\", \"verify\": [\"...\"], "
-        "\"chapters\": [{\"title\": \"...\", \"key_points\": [\"3-4 short facts\"]}]}"
+        "\"chapters\": [{\"title\": \"...\", \"key_points\": [\"4-5 short facts\"]}]}"
     )
 
 
@@ -185,7 +190,7 @@ def chapter_prompt(o, i, titles):
         "describe places only in general terms (an office, a factory). Avoid filler and clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
         "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then. When the FACT SHEET has doubters (critics, investors, the press, rivals) let them doubt or laugh in what they REALLY said or did; when it has none, leave them out. When you explain a business mechanism, start with 'You see,' or 'Here's the trick:' and compare it with something everyday the viewer knows (a lemonade stand, a gym membership, a restaurant menu).\n"
-        + agents.RHYTHM +
+        + agents.RHYTHM + library.sample(i, o.get("brand", "")) +
         "Tell what happened in the simple past tense. Introduce every person with full name and role the first time. "
         "Each sentence follows from the one before ('but', 'so', 'then'): somebody wants something, something gets in "
         "the way, and it gets worse or better - never a list of figures.\n"
@@ -398,9 +403,10 @@ def wrap(text, width):
     return "\\N".join(out)
 
 
-def write_ass(words, chapters, path, opener="", skip=(), extras=()):
-    """extras: [(start, end, 'Fact'|'Question', text)] on-screen boxes."""
-    busy = list(skip) + [(a, b) for a, b, kind, _ in extras if kind == "Question"]
+def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=()):
+    """extras: [(start, end, 'Fact'|'Question', text)] on-screen boxes. pops: when objects are on screen (no
+    number pop-up in the same place)."""
+    busy = list(skip) + [(a - 1.6, b) for a, b in pops] + [(a, b) for a, b, kind, _ in extras if kind == "Question"]
     stats = [st for st in fx.find_stats(words, min_gap=7.0, start_after=4.0)
              if not any(a - 0.5 <= st[0] <= b for a, b in busy)]  # no pop-ups on top of charts/questions
     header = (
@@ -699,12 +705,17 @@ def cover_pair(o, bg_a, bg_b, look, emo_a, emo_b):
     second = words[1] if len(words) > 1 else words[0]
     cols = rig.brand_colors(o.get("brand"))
     badge = badge_colors(cols[0]) if cols else ((225, 20, 30), (255, 255, 255))
+    art = [objects.plain(n, 420) for n in o.get("cover_objects") or [] if objects.exists(n)]
     obj = story_prop(o.get("_scenes"))
-    for (l1, l2), bg, emo, shift, prop, path in ((words[0], bg_a, emo_a, 0, obj, "thumbnail_a.jpg"),
-                                                 (second, bg_b, emo_b, 2, None, "thumbnail_b.jpg")):
-        char = rig.draw_character(look, emo, rig.pick_pose(emo), mouth=2, size=1500, facing=-1)
+    if not art and obj:
+        art = [props.draw_prop(obj, 420)]
+    for (l1, l2), bg, emo, shift, prop, path in (
+            (words[0], bg_a, emo_a, 0, art[0] if art else None, "thumbnail_a.jpg"),
+            (second, bg_b, emo_b, 2, art[1] if len(art) > 1 else None, "thumbnail_b.jpg")):
+        emo = covers.face_for(l1, l2, emo, second=path.endswith("_b.jpg"))
+        char = rig.draw_character(look, emo, covers.pose_for(emo), mouth=2, size=1500, facing=-1)
         covers.draw(OUT / path, bg, l1, l2, name, char, covers.palette_for(shift=shift),
-                    props.draw_prop(prop, 420) if prop else None, (W, H), badge)
+                    prop, (W, H), badge)
     print("Covers:", " / ".join(words[0]), "|", " / ".join(second))
 
 
@@ -780,19 +791,26 @@ def mmss(t):
     return f"{int(t // 60):02d}:{int(t % 60):02d}"
 
 
-def main():
-    shutil.rmtree(WORK, ignore_errors=True)
-    WORK.mkdir()
-    OUT.mkdir(exist_ok=True)
-
-    used = json.loads(HIST.read_text()) if HIST.exists() else []
-    S = Studio("long")
+def write_long(used, S):
+    """Everything with words, by the AI writers and their checkers. Returns (outline, chapters, verify)."""
     used = list(used) + gates.failed_today()  # a story that failed a quality gate today is not tried again
+    used += library.reserved()  # the hand-written stories on the shelf are not told here first
     angle = learn.pick_angle(ANGLES, "long")
     niche = strategy.pick_niche()
     print("Story angle:", angle, "| niche:", niche)
     pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)",
                                niche)
+    added = agents.deepen(ask_light, pick)
+    if pick and len(pick.get("facts") or []) < THIN_STORY:  # not enough material for nine minutes: another story
+        print(f"Story too thin for a long video ({len(pick['facts'])} facts): {pick.get('topic')}")
+        other = agents.choose_story(ask, used + [history_entry(pick.get("brand"), pick.get("topic"), pick)], angle,
+                                    "long video (9-10 minutes, needs enough story for 8 chapters)", niche)
+        if other:
+            added = agents.deepen(ask_light, other)
+            if len(other.get("facts") or []) > len(pick["facts"]):
+                pick = other
+    S.log("content", "Arşivci", "ok" if added else "warn", f"makalenin tamamından {added} ek bilgi, toplam "
+          f"{len((pick or {}).get('facts') or [])}")
     angle = story_seeds.fit_angle(angle, pick, ANGLES)
     o = ask(outline_prompt(used, angle, pick), ok_outline)
     o["topic"] = clean_topic(o["topic"], angle, pick, o.get("brand"))
@@ -875,7 +893,9 @@ def main():
     notes = notes + web_notes
     o["sources"] = list(dict.fromkeys([s["title"] for s in (o.get("_pick") or {}).get("sources") or []] + sources))
     script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
-    pk = agents.package(ask, script_text, name, agents.fact_sheet(o.get("_pick")))
+    o["searches"] = search_desk.suggestions(name)
+    S.log("publishing", "Arama masası", "ok" if o["searches"] else "warn", "; ".join(o["searches"][:4]) or "cevap yok")
+    pk = agents.package(ask, script_text, name, agents.fact_sheet(o.get("_pick")), searches=o["searches"])
     known = "\n".join([script_text, agents.fact_sheet(o.get("_pick")), str((o.get("_pick") or {}).get("source_text", ""))])
     if pk:
         agents.clean_package(pk, known)
@@ -919,6 +939,27 @@ def main():
           f"{len(now) - len(good)} misleading titles removed")
     S.log("publishing", "Paketleyici", "ok" if pk else "warn", o["title"][:80])
     o["agent_notes"] = notes
+    return o, chapters, verify
+
+
+def main():
+    shutil.rmtree(WORK, ignore_errors=True)
+    WORK.mkdir()
+    OUT.mkdir(exist_ok=True)
+
+    used = json.loads(HIST.read_text()) if HIST.exists() else []
+    S = Studio("long")
+    story = library.take("long", used)
+    if story:  # written by hand, every fact checked against its source: straight to the voice and the pictures
+        o, chapters = library.as_long(story)
+        verify = []
+        S.log("content", "Senaryo kütüphanesi", "ok", f"{story['file']}: {o['title'][:70]}", topic=o["topic"],
+              angle=o["angle"])
+    else:
+        o, chapters, verify = write_long(used, S)
+    name = o.get("name") or o.get("brand", "")
+    titles = [c["title"] for c in o["chapters"]]
+    script_text = "\n".join(f"[{titles[i]}] " + " ".join(s["narration"] for s in sc) for i, sc in enumerate(chapters))
 
     visuals.avoid(o.get("brand"), name)  # the image model would try to write the brand name (and misspell it)
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
@@ -929,11 +970,18 @@ def main():
     VOICE_RATE["value"] = "+5%"  # calm and clear (~150 words a minute)
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
     pool, chart_times, kinds, places, chart_sfx, chart_kinds = [], [], {}, {}, [], []
-    shown_facts = []
+    shown_facts, pop_times = [], []
     for scenes in chapters:
         for sc in scenes:
             sc["narration"] = speakable(sc["narration"])
     chapters[0][0].update(extras=0, sign_text="", rival=False)  # the opening words stand on a clean picture
+    chapters[0][0]["_pop_from"] = 3.4
+    for sc in (x for scenes in chapters for x in scenes):
+        if sc.get("headline"):  # a newspaper page opens this scene
+            sc["_pop_from"] = 2.6
+    for i, scenes in enumerate(chapters[:-1]):  # room for the closing question of the chapter
+        if o["chapters"][i].get("cliffhanger"):
+            scenes[-1]["_pop_to"] = 3.3
     voiced = voice_all([sc["narration"] for scenes in chapters for sc in scenes], voice, "voice_", tail=0.12)
     for k, sc in enumerate(sc for scenes in chapters for sc in scenes):
         if sc.get("joke"):
@@ -985,7 +1033,9 @@ def main():
                 # after a chart or in the same place it is a clean cut
                 whip = si > 0 and prev_bg is not None and not scene_mod.same_picture(bg, prev_bg)
                 punches, shakes = scene_mod.safe_scene(part, W, H, length, scene, words, str(wav), cast, bg,
-                                                        shot_len=SEG, seed=n_scene, flash=(si == 0), whip=whip)
+                                                        shot_len=FAST_SEG if offset < FAST_FOR else SEG,
+                                                        seed=n_scene, flash=(si == 0), whip=whip)
+                pop_times += [(offset + pt, offset + pt + objects.POP_SEC) for pt, _ in scene.get("_pops") or []]
                 if whip:
                     fx_events.append((offset, "whoosh"))
                 prev_bg = bg
@@ -1007,7 +1057,7 @@ def main():
         said = [x for sc in scenes for x in re.split(r"(?<=[.!?])\s+", sc["narration"]) if x.strip()]
         if fact and any(same_fact(fact, x) for x in said):
             fact = ""  # 'did you know' must add something: never what the narrator says in this chapter
-        t0 = fact_box_time(ch_start, offset, chart_times) if fact else None
+        t0 = fact_box_time(ch_start, offset, chart_times + pop_times) if fact else None
         if fact and t0 is not None:
             shown_facts.append(fact)
             extras.append((t0, t0 + FACT_SEC, "Fact", fact))
@@ -1020,7 +1070,7 @@ def main():
         print(f"Chapter {ci + 1} rendered ({mmss(offset)} so far)")
     print("Scene visuals:", kinds)
     # one short subscribe reminder at ~20% of the video (after the viewer got value), away from charts/boxes
-    busy = chart_times + [(a, b) for a, b, _, _ in extras]
+    busy = chart_times + pop_times + [(a, b) for a, b, _, _ in extras]
     t_sub = offset * 0.2
     for _ in range(40):
         if not any(a - 1 <= t_sub <= b + 1 or a - 1 <= t_sub + 3 <= b + 1 for a, b in busy):
@@ -1040,7 +1090,7 @@ def main():
     # the words the viewer clicked on come back in the first seconds
     opener = " ".join(o["covers"][0]).strip() if o.get("covers") else (o.get("thumb_number") or o["thumb_texts"][0])
     opener = wrap(opener, 13)
-    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times, extras)
+    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times, extras, pop_times)
     reveals = fx.reveal_times(chart_kinds, max_n=3, gap=60.0)  # the 3 biggest reveals, not every chart
     events = ([(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times]
               + [(r, "sting") for r in reveals]
@@ -1061,8 +1111,9 @@ def main():
     o["_scenes"] = [s for scenes in chapters for s in scenes]
     thumbnails(o, WORK / "video.mp4", thumb_imgs, ending=" ".join(s["narration"] for s in chapters[-1][-3:]))
 
+    found = o.get("searches") or (search_desk.suggestions(name) if o.get("library") else [])
     tags = agents.smart_tags(o.get("brand"), o.get("topic"), o.get("angle"),
-                             [t.strip().lstrip("#") for t in o.get("tags", [])])
+                             found[:4] + [t.strip().lstrip("#") for t in o.get("tags", [])], limit=18)
     if ch_marks:  # YouTube only shows chapters when the first one starts at 0:00 and each lasts 10 s or more
         ch_marks[0] = (0.0, ch_marks[0][1])
         ch_marks = [m for k, m in enumerate(ch_marks) if k == 0 or m[0] - ch_marks[k - 1][0] >= 10]
@@ -1089,7 +1140,8 @@ def main():
           f"{mmss(offset)}, {visuals._state['used']} AI images, scenes {kinds}", seconds=round(offset, 1),
           script=script_text)
     rest = f"{chapter_lines}\n\n" + sources_line(o.get("sources")) + "#business #brandstory #businesshistory"
-    loc = agents.translate_meta(ask, o["title"], o.get("description", ""), keep=(name, o.get("brand")))
+    loc = o.get("localizations") or agents.translate_meta(ask, o["title"], o.get("description", ""),
+                                                          keep=(name, o.get("brand")))
     S.log("publishing", "Çevirmen", "ok" if loc else "warn", f"{len(loc)} languages")
     write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg", loc, rest,
                o.get("alt_titles"))

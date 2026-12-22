@@ -1,7 +1,7 @@
 """Offline smoke test: builds a short Short and a short long video with ALL network calls faked
 (no API keys needed). Catches code errors before the daily scheduled run does.
 
-    python tests/smoke_test.py short|long|all
+    python tests/smoke_test.py short|long|library|all
 """
 import io
 import json
@@ -18,11 +18,15 @@ os.environ.update(CLOUDFLARE_ACCOUNT_ID="test", CLOUDFLARE_API_TOKEN="test", AI_
 # the fake writers make tiny scripts: the length gate is tested in gates_test, not here
 os.environ.update(GATE_MIN_WORDS_SHORT="20", GATE_MIN_WORDS_LONG="20")
 
+os.environ["NO_LIBRARY"] = "1"   # the hand-written shelf has its own part below
+
 import learn  # noqa: E402
 import llm  # noqa: E402
 import trends  # noqa: E402
 trends.trending_brands = lambda *a, **k: [("Starbucks", 1000)]  # no network in the smoke test
 import agents  # noqa: E402
+import search_desk  # noqa: E402
+search_desk._ask = lambda q, country="US": [q + " history", "why " + q + " failed", q + " porn"]
 agents._wiki = lambda params, tries=3: {"query": {"search": [], "pages": []}}  # no Wikipedia either
 import long_video as lv  # noqa: E402
 import main  # noqa: E402
@@ -245,4 +249,37 @@ if __name__ == "__main__":
         visuals._state.update(used=0, fails=0)
         lv.main()
         check_outputs(["long.mp4", "thumbnail_a.jpg", "thumbnail_b.jpg", "upload_info.txt", "meta.json"])
+    if what in ("library", "all"):  # a hand-written story goes straight to the voice: no AI writer may be asked
+        import library
+        del os.environ["NO_LIBRARY"]
+        library.TRIES = os.path.join(tempfile.mkdtemp(), "tries.json")
+        real_load, hist = library.load, main.HIST
+
+        def short_load(path):  # three chapters, two scenes each: enough to see every part work
+            d = real_load(path)
+            if d["file"].startswith("L"):
+                d["chapters"] = [dict(c, scenes=c["scenes"][:2]) for c in d["chapters"][:2] + d["chapters"][-1:]]
+            return d
+
+        def nobody(prompt, check=None, **kw):
+            raise AssertionError("a library story must not need an AI writer: " + str(prompt)[:80])
+        library.load = short_load
+        for mod in (main, lv, llm):
+            mod.ask = nobody
+        main.ask_light = lv.ask_light = nobody
+        main.HIST = lv.HIST = main.pathlib.Path(tempfile.mkdtemp()) / "topics.json"
+        for run, kind, name in ((main.main, "short", "short.mp4"), (lv.main, "long", "long.mp4")):
+            if not library.shelf(kind, []):
+                print("shelf empty:", kind)
+                continue
+            first = library.shelf(kind, [])[0]
+            visuals._state.update(used=0, fails=0)
+            run()
+            check_outputs([name, "upload_info.txt", "meta.json"])
+            meta = json.load(open(os.path.join(ROOT, "output", "meta.json")))
+            assert meta["title"] == first["title"], meta["title"]
+            assert len(meta["localizations"]) == 4, meta["localizations"]
+            assert first["file"] not in [d["file"] for d in library.shelf(kind, json.loads(main.HIST.read_text()))]
+        main.HIST = lv.HIST = hist
+        print("LIBRARY OK")
     print("SMOKE TEST PASSED")
