@@ -734,6 +734,68 @@ def choose_story(ask, used, angle, kind="Short", niche="business"):
 _LEGAL = re.compile(r"\s*\([^)]*\)|\b(?:inc|llc|ltd|corporation|corp|company|co|limited|group)\b\.?", re.I)
 
 
+def clean_key_points(chapters, pick):
+    """The plan of a long video may only hold numbers from the research (22 Dec rehearsal: 'a 12 % spike in social
+    mentions' was invented in the plan, before a single line was written). Returns how many points were dropped."""
+    facts = " ".join((pick or {}).get("facts") or []) + " " + str((pick or {}).get("source_text", ""))
+    known = _source_numbers(facts)
+    if len(known) < 6:
+        return 0
+    n = 0
+    for c in chapters:
+        keep = [k for k in c.get("key_points") or [] if _nums_ok(k, known)]
+        n += len(c.get("key_points") or []) - len(keep)
+        if keep:
+            c["key_points"] = keep
+        elif c.get("key_points"):  # keep the subject, lose the number
+            c["key_points"] = [re.sub(r"\$?\d[\d,.]*\s*(?:%|percent|million|billion|thousand)?", "", k).strip()
+                               for k in c["key_points"][:1]]
+    if n:
+        print(f"Agent 'plan checker': {n} points with numbers that are not in the research were dropped")
+    return n
+
+
+_FULLNAME = re.compile(r"\b([A-Z][a-z]{2,}(?: [A-Z]\.)?) ([A-Z][a-z]{3,})\b")
+_NOT_FIRST = set("The This That When After Before Under During While With From And But For New Los San Las Saint Super "
+                 "North South East West Great United Royal First Second World General National International American "
+                 "British European Black White Red Blue Green Big Old Good Best In On At By As".split())
+
+
+def introduce_people(scenes, source, name=""):
+    """'Six publishers said no, so Potter printed it herself' - who is Potter? The first time a person comes up the
+    narrator says the full name the research gives. Returns how many people were introduced."""
+    import trends
+    taken = {w.lower() for b in trends.BRANDS.values() for w in str(b).split()} | {
+        w.lower() for w in re.findall(r"[A-Za-z]+", str(name))}
+    count = {}
+    for first, last in _FULLNAME.findall(str(source or "")):
+        if first.split()[0] not in _NOT_FIRST and last.lower() not in taken and last not in _NOT_FIRST:
+            count.setdefault(last, {}).setdefault(first, 0)
+            count[last][first] += 1
+    n = 0
+    for last, firsts in count.items():
+        if len(firsts) != 1:  # two people with this surname: do not guess
+            continue
+        first, times = next(iter(firsts.items()))
+        if times < 2:
+            continue
+        for s in scenes:
+            nar = str(s.get("narration", ""))
+            m = re.search(rf"\b{last}\b", nar)
+            if not m:
+                continue
+            before = nar[:m.start()].rstrip().split()
+            after = nar[m.end():].lstrip().split()
+            alone = not before or not before[-1][:1].isupper() or before[-1][-1:] in ".!?,;:" or len(before) == 1 \
+                and before[-1].lower() in ("so", "but", "then", "and", "when", "in")
+            if alone and not (after and re.match(r"(?:Company|Co|Inc|Corp|and Co|Street|Avenue)\b", after[0])):
+                s["narration"] = nar[:m.start()] + f"{first} {last}" + nar[m.end():]
+                n += 1
+                print(f"Introduced: {first} {last}")
+            break
+    return n
+
+
 def famous_name(pick, brand=""):
     """What the viewer calls this story. 'CCA and B', 'Tiger Electronics' and 'Tyco' mean nothing to most people;
     'The Elf on the Shelf', 'Furby' and 'Tickle Me Elmo' do. A well-known company keeps its own name; otherwise
@@ -1972,7 +2034,7 @@ def seed_title(pick, name="", kind="long"):
     """The hand-written headline of a seed story ('Yahoo Said No to Buying Google for $1 Million') is a title
     candidate too, when it is a sentence and not a label."""
     t = " ".join(str((pick or {}).get("topic") or "").split())
-    if not 25 <= len(t) <= (70 if kind == "long" else 60) or ":" in t or len(t.split()) < 5:
+    if not 25 <= len(t) <= 70 or ":" in t or len(t.split()) < 5:
         return ""
     return t if not name or names_it(t, name) or names_it(t, (pick or {}).get("brand")) else ""
 

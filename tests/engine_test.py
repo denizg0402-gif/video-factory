@@ -140,7 +140,8 @@ def fake(prompt, chk):
 
 
 got = covers.pick(fake, "Furby", "Why Stores Ran Out", "It cost $35 and sold for $300.", "")
-check("an untrue cover is thrown out however clickable it is", got == [("$35 TOY", "SOLD FOR $300"), ("BANNED BY", "THE NSA")])
+check("an untrue cover is thrown out however clickable it is", set(got) == {("$35 TOY", "SOLD FOR $300"), ("BANNED BY", "THE NSA")})
+check("an odd fact beats a bare figure", covers.appeal("6 PUBLISHERS", "REJECTED IT") > covers.appeal("45 MILLION", "COPIES SOLD") + 4)
 check("no AI, no problem", covers.pick(lambda p, c: (_ for _ in ()).throw(SystemExit("down")), "x", "y", "z") == [])
 import datetime  # noqa: E402
 days = [covers.palette_for(datetime.date(2026, 12, 20) + datetime.timedelta(days=k)) for k in range(7)]

@@ -68,7 +68,11 @@ def outline_prompt(used, angle, pick=None):
         "Key points must be facts you are confident about. Tell stories; never give investment advice.\n"
         "Each chapter gets its OWN facts: no fact or number belongs to two chapters. Give the strangest facts "
         "(a ban, a refusal, an accident, a fight, a rumour) their own chapter; sales figures are background, never "
-        "the subject of more than one chapter. Chapter titles are short and curious (max 6 words).\n"
+        "the subject of more than one chapter, and no chapter is only about market shares or sales. After the cold "
+        "open the chapters run in the order things happened, and each one is about something somebody DOES (a dare, a "
+        "refusal, a panic, a U-turn), never about a theme like 'What it means today' or 'Numbers that turned heads'. "
+        "Key points come ONLY from the fact sheet: no number, reaction or result that is not on it. Chapter titles "
+        "are short and curious (max 6 words).\n"
         "Chapter 1 is a COLD OPEN: start at the most dramatic moment OF THIS STORY (the topic above, never a "
         "side fact from the sheet), then promise the payoff. "
         "Every chapter ends with an open question that the next chapter answers (a re-hook every ~70 seconds). "
@@ -175,6 +179,9 @@ def chapter_prompt(o, i, titles):
         "describe places only in general terms (an office, a factory). Avoid filler and clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'in today's video', 'game-changer'.\n"
         "Voice of the channel (like the top cartoon-story channels): a calm, dry, witty narrator telling a crazy TRUE story to a friend. Every 2-3 sentences land a small joke that comes from a REAL fact: irony, an absurd contrast, understatement (e.g. \"This went about as well as you would expect.\"). Never bend a fact for a joke. Explain WHY things happened in simple words (the business trick behind it), so the viewer learns something and feels smart. Talk to the viewer as 'you' now and then. When a chapter has doubters (critics, investors, the press, rivals) let them doubt or laugh in what they REALLY said or did - the payoff lands harder. When you explain a business mechanism, start with 'You see,' or 'Here's the trick:' and compare it with something everyday the viewer knows (a lemonade stand, a gym membership, a restaurant menu).\n"
+        "Tell what happened in the simple past tense. Introduce every person with full name and role the first time. "
+        "Each sentence follows from the one before ('but', 'so', 'then'): somebody wants something, something gets in "
+        "the way, and it gets worse or better - never a list of figures.\n"
         "Write the narration as exactly 4 scenes. Each scene narration is 60-76 words, conversational "
         "English meant to be spoken aloud, short punchy sentences, no stage directions. Use only the key "
         "points and other facts you are certain about. Never invent numbers or quotes.\n"
@@ -787,6 +794,9 @@ def main():
     name = agents.famous_name(pick, o.get("brand", "")) or o.get("brand", "")
     print("The name viewers know:", name)
     o["chapters"] = o["chapters"][:N_CHAPTERS]
+    dropped = agents.clean_key_points(o["chapters"], pick)
+    if dropped:
+        S.log("quality", "Plan denetçisi", "fixed", f"kaynakta olmayan {dropped} madde plandan çıkarıldı")
     titles = [c["title"] for c in o["chapters"]]
     print("Topic:", o["topic"], "|", o["title"], "| Cast:", o.get("cast"))
     S.log("content", "Hikaye avcısı + araştırmacı", "ok" if pick else "warn",
@@ -884,7 +894,7 @@ def main():
         # the packaging meeting: 8 colleagues vote; accuracy and policy officers can veto
         o["best_title"], mins = meeting.decide(ask, o["titles"], int(o.get("best_title") or 0), script_text,
                                                [o.get("thumb_number", "")] + list(o.get("thumb_texts") or []),
-                                               "long")
+                                               "long", craft=[agents.title_score(t, name) for t in o["titles"]])
         S.log("publishing", "Toplantı odası", "fixed" if mins.get("changed") else "ok", meeting.summary(mins))
     if o.get("thumb_number") in bad_screen:
         o["thumb_number"] = ""

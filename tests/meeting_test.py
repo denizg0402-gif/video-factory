@@ -55,6 +55,9 @@ def broken(prompt, check_fn):
 
 w, mins = meeting.decide(broken, T, 2)
 check("the meeting never breaks a video when the AI fails", w == 2)
+flat = {m: [8, 8, 8] for m in meeting.MEMBERS}
+w, _ = meeting.decide(room(flat), T, 0, craft=[-3, 3, 0])
+check("the craft score settles a polite draw", w == 1)
 check("one title = no meeting", meeting.decide(room(all8), T[:1], 0)[0] == 0)
 
 # the error analyst: Shorts with a number did far better -> the lesson reaches the meeting

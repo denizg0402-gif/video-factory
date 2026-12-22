@@ -57,6 +57,18 @@ def usable(l1, l2, title, known):
     return not stem(text) <= stem(str(title))
 
 
+def appeal(l1, l2):
+    """What code knows about a cover: an odd fact beats a figure. 22 Dec rehearsal: '45 MILLION / COPIES SOLD' won
+    over '6 PUBLISHERS / REJECTED IT'."""
+    from agents import CONTRAST
+    text = f"{l1} {l2}"
+    odd = bool(CONTRAST.search(text) or re.search(r"\b(made him up|made it up|no one|nobody|never|only|on purpose|ran out|"
+                                                  r"riots?|sued|fired|stole|copied|forgot|by accident)\b", text, re.I))
+    big = bool(re.search(r"\d|\b(MILLION|BILLION)\b", text))
+    plain = big and bool(re.search(r"\b(sold|copies|sales|units|stores|users|customers|revenue|years?|fans)\b", text, re.I))
+    return (2.5 if odd else 0) - (3.0 if plain and not odd and not re.search(r"\$.*\$", text) else 0)
+
+
 def write(ask, name, title, script, sheet=""):
     prompt = (WRITE + f"\nTHE STORY IS ABOUT: {name}\nTITLE OF THE VIDEO: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:5500]}\n"
               'Write 8 different covers. Return ONLY JSON: {"covers": [{"line1": "...", "line2": "...", '
@@ -96,7 +108,7 @@ def pick(ask, name, title, script, sheet="", judge_ask=None):
         if not good:
             print("Cover room: no usable cover words")
             return []
-        scores = judge(judge_ask or ask, good, name, title, script, sheet)
+        scores = {i: v + appeal(*good[i]) for i, v in judge(judge_ask or ask, good, name, title, script, sheet).items()}
         order = sorted(scores, key=lambda i: -scores[i])
         print("Cover room:", "; ".join(f"{good[i][0]} / {good[i][1]} ({scores[i]:.0f})" for i in order[:4]) or
               "every cover was judged untrue")

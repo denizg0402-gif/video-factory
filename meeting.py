@@ -54,8 +54,10 @@ def _lessons(path=None):
         return []
 
 
-def decide(ask, titles, current=0, script="", cover_words=(), kind="long", lessons_path=None):
-    """(winner index, minutes dict). Never raises."""
+def decide(ask, titles, current=0, script="", cover_words=(), kind="long", lessons_path=None, craft=None):
+    """craft: what the code thinks of each title (agents.title_score); it counts a little, so eight polite
+    colleagues cannot vote '... into a Global Phenomenon' past a concrete title.
+    (winner index, minutes dict). Never raises."""
     titles = [str(t) for t in titles if str(t).strip()]
     current = current if 0 <= current < len(titles) else 0
     minutes = {"members": MEMBERS, "titles": titles, "winner": current, "changed": False, "note": ""}
@@ -88,6 +90,8 @@ def decide(ask, titles, current=0, script="", cover_words=(), kind="long", lesso
         minutes["note"] = f"toplantı eksik ({len(table)}/8 oy) - önceki seçim kaldı"
         return current, minutes
     avg = [sum(table[m][i] for m in table) / len(table) for i in range(len(titles))]
+    if craft and len(craft) == len(titles):
+        avg = [a + 0.35 * max(-3.0, min(3.0, float(c))) for a, c in zip(avg, craft)]
     vetoed = {i for i in range(len(titles)) for m in VETO if m in table and table[m][i] <= 2}
     minutes.update(scores=table, average=[round(a, 2) for a in avg], vetoed=sorted(vetoed),
                    note=re.sub(r"\s+", " ", str(res.get("note") or ""))[:200])

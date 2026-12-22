@@ -492,4 +492,14 @@ cs = [{"narration": "The secret is a ritual.", "chart": {"type": "counter", "tit
 check("a counter must be big and spoken in its own scene", agents.check_counters(cs) == 2 and cs[1]["chart"]
       and not cs[0]["chart"] and not cs[2]["chart"])
 
+s = [{"narration": "Six publishers said no, so Potter printed it herself."}, {"narration": "Potter sold out. Disney asked."}]
+agents.introduce_people(s, "Beatrix Potter wrote. Beatrix Potter printed. Walt Disney asked. Walt Disney called.", "Peter Rabbit")
+check("a person is introduced by full name once, a famous company name is left alone",
+      s[0]["narration"] == "Six publishers said no, so Beatrix Potter printed it herself."
+      and s[1]["narration"] == "Potter sold out. Disney asked.")
+ch = [{"key_points": ["The ad made a 12 % spike in mentions.", "In 1975 the test began."]}, {"key_points": ["Sales rose 77 %."]}]
+n = agents.clean_key_points(ch, {"facts": ["1975, 1985, 2015, 30.8 percent, 42.7 percent, 98.4 percent, 2008"]})
+check("invented numbers never enter the plan", n == 2 and ch[0]["key_points"] == ["In 1975 the test began."]
+      and "77" not in ch[1]["key_points"][0])
+
 sys.exit(1 if FAILS else 0)

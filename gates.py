@@ -173,7 +173,7 @@ NATIVE_RULE = (
     "Read the narration and list ONLY sentences that are ungrammatical, awkward, inverted (unnatural word "
     "order), ambiguous, could be misunderstood, or do not make sense in the story (a person called a product, "
     "a reason that does not follow, a claim that contradicts an earlier line), that switch between past and "
-    "present tense for no reason, name a person by first name only who was never introduced, or speak of 'it', "
+    "present tense for no reason (the story is told in the simple past), name a person by first name only who was never introduced, or speak of 'it', "
     "'the book', 'the toy' before the listener knows which one. For each, give a corrected "
     "sentence that makes sense: plain, natural spoken "
     "English, same facts, same numbers, same length or shorter. If everything reads well, return no fixes.\n"
@@ -181,7 +181,13 @@ NATIVE_RULE = (
 )
 
 
-def gate_native(ask, scenes, context, known):
+def gate_native(ask, scenes, context, known, source="", name=""):
+    met = agents.introduce_people(scenes, source, name)
+    ok, note = _native_read(ask, scenes, context, known)
+    return ok, note + (f", {met} people introduced by full name" if met else "")
+
+
+def _native_read(ask, scenes, context, known):
     if ask is None:
         return True, "skipped (no editor)"
     text = "\n".join(f"[{i}] {s.get('narration', '')}" for i, s in enumerate(scenes))
@@ -236,15 +242,15 @@ ALIASES = {"coca-cola": ["coke"], "pepsico": ["pepsi"], "volkswagen": ["vw"], "m
 
 def gate_opening(ask, scenes, brand, context, known, source=""):
     b = [w for w in re.findall(r"[A-Za-z0-9&][\w&.'’-]*", str(brand or ""))
-         if w.lower() not in ("the", "a", "an", "of", "and")]
+         if w.lower() not in ("the", "a", "an", "of", "and", "company", "co", "inc", "corp", "corporation", "group")]
     if not b or not scenes:
         return True, "no brand to check"
     key = re.sub(r"['’]s$", "", b[0].lower().translate(_DASHES))
-    head = " ".join(str(s.get("narration", "")) for s in scenes[:3]).translate(_DASHES).split()[:45]
+    head = " ".join(str(s.get("narration", "")) for s in scenes[:3]).translate(_DASHES).split()[:32]
     words = [re.sub(r"[^\w-]|['’]s$", "", w.lower()) for w in head]
     joined = " ".join(words)
     several = len(b) > 1 and agents.names_it(joined, brand)  # 'Elf on the Shelf': 'self-published' is not 'elf'
-    if several or (len(b) == 1 or len(key) > 4) and any(key in w for w in words) or any(re.search(rf"(?<![\w-]){re.escape(a)}(?![\w-])", joined)
+    if several or len(b) == 1 and any(key in w for w in words) or any(re.search(rf"(?<![\w-]){re.escape(a)}(?![\w-])", joined)
                                            for a in ALIASES.get(key, [])):
         return True, "brand in the opening"
     first = scenes[0]["narration"]
@@ -567,7 +573,7 @@ def run(S, scenes, *, ask, source, context, brand="", kind="short", post=None, s
         ("1 FACTS", "Kapı 1 · Doğruluk", lambda: gate_facts(ask, scenes, source, context, can_drop=kind == "short")),
         ("2 CLEAN", "Kapı 2 · Temiz dil", lambda: gate_clean(ask, scenes, context)),
         ("3 GRAMMAR", "Kapı 3 · Dil bilgisi", lambda: gate_grammar(scenes, source, post)),
-        ("4 NATIVE", "Kapı 4 · Doğal İngilizce", lambda: gate_native(ask, scenes, context, known)),
+        ("4 NATIVE", "Kapı 4 · Doğal İngilizce", lambda: gate_native(ask, scenes, context, known, source, brand)),
         ("5 PLAIN", "Kapı 5 · Sade anlatım", lambda: gate_plain(ask, scenes, context, known)),
         ("6 OPENING", "Kapı 6 · Açılış vaadi", lambda: gate_opening(ask, scenes, brand, context, known, source)),
         ("7 MYTHS", "Kapı 7 · Efsane avcısı", lambda: gate_myths(ask, scenes, context, known)),

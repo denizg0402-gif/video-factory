@@ -194,7 +194,7 @@ def build_prompt(used, angle, pick=None):
         "- Do NOT list events like a timeline. Pick the single most surprising thread of the story and leave out facts "
         "that do not serve it. A Short is one punchline, not a summary. The beats (the formula of the most-watched "
         "cartoon-story Shorts): 1 = HOOK, a paradox stated as a plain fact, no setup, 10-16 words ('A company sold "
-        "the ugliest shoe in America and made a billion dollars.'); 2 = SETTING in 1-2 lines, present tense, one exact "
+        "the ugliest shoe in America and made a billion dollars.'); 2 = SETTING in 1-2 lines, past tense, one exact "
         "number or year; 3-5 = ESCALATION, each beat bigger: people who doubt or mock the hero (critics, investors, "
         "the press - what they REALLY did, e.g. 'Seven investors passed.'; never put invented words in their "
         "mouths), the stakes climbing; 6 = a MYSTERY beat ('So why did it work?' or "
@@ -204,8 +204,8 @@ def build_prompt(used, angle, pick=None):
         "no moral, no lesson, no question (the most-watched story Shorts end on the reveal and loop back to the hook). "
         "Around second 15 (scene 3 or 4) put ONE short open question the story answers later ('So why would a store "
         "give its best idea away?'): it keeps people watching past the first swipe point. "
-        "Each scene follows from the previous one ('but', 'so', 'then'), never a list of dates. Present tense "
-        "storytelling, contractions, sentences around 12 words.\n"
+        "Each scene follows from the previous one ('but', 'so', 'then'), never a list of dates. Simple past "
+        "tense from the first line to the last, contractions, sentences around 12 words.\n"
         "- Tell ONE flowing story: never mention the video, a chart, a counter, the screen or 'stay tuned'. Stay in "
         "one tense. Introduce every person with full name and role the first time.\n"
         "- Humor is observational: point out the irony or absurdity of what REALLY happened (e.g. 'They had one "
@@ -873,7 +873,8 @@ def write_short(used, S):
         titles = [agents.fix_brand_glue(agents.fix_brand_glue(t, name), data.get("brand", "")) for t in titles]
         best = agents.pick_title(titles, best, name, "short")
         best, mins = meeting.decide(ask, titles, best, " ".join(s["narration"] for s in data["scenes"]),
-                                    [data.get("hook_text", "")], "short")
+                                    [data.get("hook_text", "")], "short",
+                                    craft=[agents.title_score(t, name, "short") for t in titles])
         S.log("publishing", "Toplantı odası", "fixed" if mins.get("changed") else "ok", meeting.summary(mins))
         data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
         data["alt_titles"] = [t for t in titles if t != data["title"]]
