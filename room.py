@@ -29,10 +29,9 @@ import objects
 import props
 
 # best first; casting.py replaces this list from its monthly audition (writers.json)
-DEFAULT_WRITERS = ["gemini:gemini-3.8-flash", "openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.7-flash",
-                   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "gemini:gemini-3.6-flash",
-                   "openrouter:prime-intellect/intellect-4:free", "gemini:gemini-3.5-flash",
-                   "gemini:gemini-flash-latest"]
+DEFAULT_WRITERS = ["openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.8-flash", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+                   "gemini:gemini-3.6-flash", "gemini:gemini-3.7-flash", "openrouter:prime-intellect/intellect-4:free",
+                   "openrouter:nvidia/nemotron-3.5-super-vl:free", "gemini:gemini-3.5-flash", "gemini:gemini-flash-latest"]
 CAST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "writers.json")
 SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1380, 1560), "lo": 1250, "hi": 1850,
                  "facts": 20},
@@ -364,6 +363,9 @@ def read_words(text, kind):
                 out.append(lines[0])
             lines.pop(0)
         words = re.sub(r"^\s*(?:#?\d+[.):]\s+|scene\s*\d+\s*[:.-]?\s*|\[[^\]]*\]\s*|[-*]\s+)", "", " ".join(lines), flags=re.I).strip().strip('"')
+        if out and words and not out[-1].startswith("==") and (words[0].islower() or len(words.split()) < 6) and len(words.split()) < 16:
+            out[-1] += " " + words   # a dangling half sentence belongs to the scene before it
+            continue
         if len(words.split()) >= 4 and not re.match(r"(?i)^(here is|here's|sure|title:|word count|\(?\d+ words)", words):
             out.append("@ same; neutral\n" + words)
     if kind == "short" or not out or not out[0].startswith("=="):
@@ -528,6 +530,8 @@ READER = ("You are the TEST AUDIENCE of a YouTube channel with cartoon business 
 
 def table_read(ds, kind, writer=""):
     """Reads one or two drafts. Returns (index of the better one, [(scene number, problem, idea)], reason)."""
+    flip = len(ds) == 2 and random.random() < 0.5   # the first text read has an advantage: chance decides who that is
+    ds = ds[::-1] if flip else ds
     texts = "\n\n".join(f"SCRIPT {'AB'[i]}\n{spoken(d)}" for i, d in enumerate(ds))
     pick_one = ('"better": "A or B: the one you would watch to the end", ' if len(ds) > 1 else "")
     prompt = (READER + f"Below {'are two scripts' if len(ds) > 1 else 'is a script'} for the same "
@@ -549,7 +553,7 @@ def table_read(ds, kind, writer=""):
             continue
         if 1 <= n <= len(scenes_of(ds[best])):
             weak.append((n, str(w.get("problem") or "")[:200], str(w.get("idea") or "")[:220]))
-    return best, weak, str(data.get("why") or "")[:200]
+    return (1 - best if flip else best), weak, str(data.get("why") or "")[:200]
 
 
 def notes_for(d, pick, weak, kind):
@@ -625,17 +629,54 @@ def rewrite(d, pick, by, kind, name, mid, extra=()):
     return True
 
 
+FACTS = """You are the FACT JUDGE of a channel for TRUE stories. Below are the research and the script, sentence by sentence.
+Report only sentences that are UNTRUE or INVENTED: a wrong or unproven event, number, date, name, place, quote, cause or reaction of real people; two facts
+mixed up; a legend told as a fact; something that contradicts the research.
+Leave alone: comparisons from daily life, "imagine...", the narrator's dry remarks and obvious jokes, simplifications that stay true, conclusions that clearly
+follow from the research, questions to the viewer.
+For each reported sentence give a corrected sentence with the same tone and about the same length that fits between its neighbours (or "" when the
+whole sentence has to go).
+"""
+
+
 def fact_desk(d, pick, kind, name):
-    """The judge holds every sentence against the research; wrong ones are corrected or cut (gates.gate_source)."""
-    scs = scenes_of(d)
-    old = [s["narration"] for s in scs]
-    ask = lambda p, c: judge(p, c, d.get("writer", ""))  # noqa: E731
-    ok, note = gates.gate_source(ask, scs, source_of(pick), pick["topic"], known_numbers(pick), "long", SIZE[kind]["lo"], name)
-    for c in d["chapters"]:
-        c["scenes"] = [s for s in c["scenes"] if str(s.get("narration", "")).strip()]
-    changed = sum(a != s["narration"] for a, s in zip(old, scs))
-    print(f"Room: fact judge - {note}")
-    return ok, note, changed
+    """A model that did not write the text holds every sentence against the research. Wrong ones are corrected or cut.
+    Returns (ok, note, changed)."""
+    src, known = source_of(pick), known_numbers(pick)
+    fixed = cut = left = 0
+    total = len(ear.sentences(scenes_of(d)))
+    for turn in range(2):  # the corrections are read again
+        scs = scenes_of(d)
+        rows = ear.sentences(scs)
+        part = "\n".join(f"{k}. {s}" for k, (_, s) in enumerate(rows))
+        try:
+            data = judge(FACTS + f"\nSTORY: {pick['topic']}\nRESEARCH\n<<<\n{src[:52000]}\n>>>\n\nSCRIPT\n{part}\n\nReturn ONLY JSON: "
+                         '{"wrong": [{"id": 4, "why": "what the research says", "fix": "..."}]}', lambda x: isinstance(x.get("wrong"), list), d.get("writer", ""))
+        except SystemExit as e:
+            return False, f"no judge was free: {str(e)[:80]}", fixed + cut
+        bad = []
+        for w in data["wrong"]:
+            try:
+                bad.append((*rows[int(w.get("id"))], re.sub(r"\s+", " ", str(w.get("fix") or "")).strip(), str(w.get("why") or "")[:110]))
+            except (TypeError, ValueError, IndexError, AttributeError):
+                continue
+        left = 0
+        for i, sent, fix, why in bad:
+            fits = (fix and fix != sent and 3 <= len(fix.split()) <= len(sent.split()) * 1.8 + 6 and agents._nums_ok(fix, known) and not ear.HYPE.search(fix))
+            if fits and gates._replace(scs, i, sent, fix):
+                fixed += 1
+                print(f"Room: fact judge: '{sent[:80]}' ({why}) -> '{fix[:80]}'")
+            elif sent in scs[i]["narration"] and len(scs[i]["narration"].split()) - len(sent.split()) >= 8:
+                gates._cut(scs, i, sent)
+                cut += 1
+                print(f"Room: fact judge cut: '{sent[:90]}' ({why})")
+            else:
+                left += 1
+        if not bad:
+            break
+    note = f"{total} sentences held against the research: {fixed} corrected, {cut} cut, {left} open"
+    print("Room: fact judge -", note)
+    return left <= (1 if kind == "short" else 4), note, fixed + cut
 
 
 def exam(d, kind, writer="", seed=0):
@@ -703,25 +744,33 @@ def opening(d, pick, kind, name):
         for x in new:
             x = scenes_of(read_words(x, "short"))[0]["narration"]
             trial = dict(d, chapters=[{"title": "", "cliffhanger": "", "scenes": [{"narration": x}]}])
+            names = set(re.findall(r"[a-z0-9]{3,}", (name + " " + pick.get("brand", "")).lower()))
+            if names and not names & set(re.findall(r"[a-z0-9]{3,}", (x + " " + second).lower())):
+                continue
             if not code_facts(trial, pick) and not ear.flags([{"narration": x}]) and len(ear.SENT.split(x)[0].split()) <= 15:
                 pool.append(x)
     if len(pool) < 2:
         return False
-    order = list(range(len(pool)))
-    random.shuffle(order)
-    lines = "\n".join(f"{n + 1}. {pool[k]}" for n, k in enumerate(order))
-    try:
-        x = judge(READER + f"Here are {len(pool)} possible first scenes of the same {'video' if kind == 'long' else 'Short'} about {name}. After it comes: \"{second}\"\n\n" + lines
-                  + "\n\nYou scroll through your phone. Which ONE makes you stop and want the next sentence? It must be clear at the first hearing, sound like a "
-                  'human, and lead into what comes after.\nReturn ONLY JSON: {"best": 2, "why": "one sentence"}',
-                  lambda v: 1 <= int(v.get("best") or 0) <= len(pool), d["writer"])
-    except (SystemExit, TypeError, ValueError):
+    rest = " ".join(s["narration"] for s in scs[1:4])
+    votes = []
+    for _ in range(2):  # the same question twice, in another order: only a clear winner replaces the writer's own opening
+        order = list(range(len(pool)))
+        random.shuffle(order)
+        lines = "\n".join(f"{n + 1}. {pool[k]}" for n, k in enumerate(order))
+        try:
+            x = judge(READER + f"Here are {len(pool)} possible first scenes of the same {'video' if kind == 'long' else 'Short'} about {name}. This follows after it: "
+                      f"\"{rest}\"\n\n" + lines + "\n\nWhich ONE makes you stop scrolling AND leads straight into what follows, so that it all sounds like one "
+                      "story told by one person? It must be clear at the first hearing to somebody who knows nothing.\n"
+                      'Return ONLY JSON: {"best": 2, "why": "one sentence"}', lambda v: 1 <= int(v.get("best") or 0) <= len(pool), d["writer"])
+            votes.append(order[int(x["best"]) - 1])
+        except (SystemExit, TypeError, ValueError):
+            return False
+        if votes[-1] == 0:
+            return False
+    if len(set(votes)) != 1:
         return False
-    pick_ = pool[order[int(x["best"]) - 1]]
-    if pick_ == now:
-        return False
-    print(f"Room: new opening: {pick_}")
-    scs[0]["narration"] = pick_
+    print(f"Room: new opening: {pool[votes[0]]}")
+    scs[0]["narration"] = pool[votes[0]]
     return True
 
 
@@ -785,12 +834,19 @@ def make(pick, kind, name, S=None, seed=None, want=None):
     if weak is None:
         _, weak, why = table_read([d], kind, d["writer"])
     log("Okuma provası", "ok", f"seçilen: {d['writer'].split(':')[1]} - {why}; {len(weak)} zayıf sahne")
-    rewrite(d, pick, notes_for(d, pick, weak, kind), kind, name, d["writer"], ear.advice(scenes_of(d)))
-    new_start = opening(d, pick, kind, name)
-    # a second reader hears it for the first time
-    _, weak, why = table_read([d], kind, d["writer"])
-    log("İkinci okuma", "ok", f"{why}; {len(weak)} not{'; yeni açılış' if new_start else ''}")
-    rewrite(d, pick, notes_for(d, pick, weak, kind), kind, name, d["writer"], ear.advice(scenes_of(d)))
+    for turn in range(2 if kind == "short" else 3):
+        old = json.loads(json.dumps(d["chapters"]))
+        changed = rewrite(d, pick, notes_for(d, pick, weak, kind), kind, name, d["writer"], ear.advice(scenes_of(d)))
+        started = opening(d, pick, kind, name) if turn == 0 else False
+        if not changed and not started:
+            break
+        # a reader compares both versions without knowing which is new; no better, no change
+        best, weak, why = table_read([dict(d, chapters=old), d], kind, d["writer"])
+        log("Okuma provası", "ok", f"{turn + 1}. tur: {'yeni hali daha iyi' if best else 'eski hali daha iyi, geri alındı'} - {why}")
+        if not best:
+            d["chapters"] = old
+        if not weak:
+            break
     ok, note, _ = fact_desk(d, pick, kind, name)
     log("Doğruluk hakemi", "ok" if ok else "fail", note)
     for _ in range(2):  # what code still hears after the last repair
