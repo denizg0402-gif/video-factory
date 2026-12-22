@@ -1,355 +1,476 @@
 {
- "time": "2026-12-22 17:34:53",
+ "time": "2026-12-22 17:41:20",
  "short": {
-  "title": "Why BlackBerry Was Worth More Than Adidas in 2010",
-  "alt_titles": [],
-  "name": "BlackBerry",
-  "brand": "BlackBerry",
-  "topic": "BlackBerry: The Keyboard That Lost to a Touchscreen",
+  "title": "Google Deleted Billions of Records, Skipped $5 Billion",
+  "alt_titles": [
+   "Google Settled for Delete, Not $5 Billion in Cash",
+   "How Google Erased Billions, Ignored $5 Billion Demand",
+   "Google Deleted Billions, Yet $5 Billion Claim Still Lives",
+   "Google's $5 Billion Incognito Lawsuit"
+  ],
+  "name": "Google",
+  "brand": "Google",
+  "topic": "Google's $5 Billion Incognito Lawsuit",
   "covers": [
    [
-    "4,500 JOBS",
-    "AXED"
+    "BILLIONS DELETED",
+    "FOR $0"
    ],
    [
-    "FAIRFAX OFFERED",
-    "$4.7 BILLION"
+    "$5 BILLION CLAIM",
+    "LEFT UNPAID"
    ],
    [
-    "LAST PHONE",
-    "2018"
+    "INCOGNITO?",
+    "NOT PRIVATE"
    ]
   ],
-  "hook_text": "4,500 JOBS AXED",
-  "description": "Would you keep a keyboard phone? 👇\n\nBlackBerry’s beloved QWERTY keyboard vanished as its own touchscreens took over. The story shows how a clever trick became a brand-killing mistake.",
+  "hook_text": "THE $5 BILLION MISTAKE",
+  "description": "Would you still use Incognito after hearing this? 👇\n\nGoogle said Incognito kept you hidden, but a class-action sued for $5 billion. The settlement erased data, not the bill.",
   "tags": [
-   "Black Berry",
-   "Black Berry history",
-   "Black Berry story",
-   "Black Berry documentary",
-   "Black Berry Keyboard Lost Touchscreen",
-   "Business",
-   "Tech History",
-   "Brand Fall",
-   "Smartphones",
-   "business failure",
-   "how a company failed",
+   "Google",
+   "Google history",
+   "Google story",
+   "Google documentary",
+   "Google's Billion Incognito Lawsuit",
+   "Incognito",
+   "Lawsuit",
+   "Privacy",
+   "Business Mistake",
+   "business mistakes",
+   "worst business decisions",
    "business stories",
    "animated business story",
    "Boardroom Tales"
   ],
   "localizations": {
    "es": {
-    "title": "¿Por qué BlackBerry valía más que Adidas en 2010",
-    "description": "¿Mantendrías un teléfono con teclado? 👇\n\nEl QWERTY de BlackBerry desapareció cuando sus propias pantallas táctiles lo sustituyeron. La historia muestra cómo un truco ingenioso se volvió un error fatal para la marca."
+    "title": "Google borró miles de millones de registros y perdió 5 mil millones",
+    "description": "¿Seguirías usando Incógnito después de esto? 👇\nGoogle afirmó que Incógnito te ocultaba, pero una demanda colectiva exigió 5 mil millones. El acuerdo borró datos, no la factura."
    },
    "pt": {
-    "title": "Por que a BlackBerry valia mais que a Adidas em 2010",
-    "description": "Você ainda usaria um telefone com teclado? 👇\n\nO teclado QWERTY da BlackBerry sumiu quando suas próprias telas sensíveis ao toque tomaram o seu lugar. A história mostra como um truque esperto virou um erro que matou a marca."
+    "title": "Google apagou bilhões de registros e perdeu 5 bilhões",
+    "description": "Você ainda usaria o Incógnito depois de saber isso? 👇\nGoogle disse que o Incógnito te escondia, mas uma ação coletiva exigiu 5 bilhões. O acordo apagou dados, não a conta."
    },
    "fr": {
-    "title": "Pourquoi BlackBerry valait plus qu'Adidas en 2010",
-    "description": "Vous garderiez un téléphone à clavier ? 👇\n\nLe clavier QWERTY tant aimé de BlackBerry a disparu au profit de ses propres écrans tactiles. L’histoire révèle comment une astuce brillante est devenue une erreur fatale pour la marque."
+    "title": "Google a effacé des milliards de données et perdu 5 milliards",
+    "description": "Vous continueriez à utiliser le mode Incognito après avoir entendu ça ? 👇\nGoogle a déclaré que le mode Incognito vous cachait, mais une action collective a demandé 5 milliards. Le règlement a effacé les données, pas la facture."
    },
    "de": {
-    "title": "Warum BlackBerry 2010 mehr wert war als Adidas",
-    "description": "Würdest du ein Handy mit Tastatur behalten? 👇\n\nDas geliebte QWERTY-Keyboard von BlackBerry verschwand, als die eigenen Touchscreens es ersetzten. Die Geschichte zeigt, wie ein cleverer Trick zum Marken-Desaster wurde."
+    "title": "Google hat Milliarden von Datensätzen gelöscht und 5 Milliarden verloren",
+    "description": "Würdest du Incognito noch benutzen, nachdem du das gehört hast? 👇\nGoogle behauptete, Incognito verstecke dich, aber eine Sammelklage forderte 5 Milliarden. Die Einigung löschte Daten, nicht die Rechnung."
    }
   },
   "sources": [
-   "Wikipedia: BlackBerry Limited",
-   "Wikipedia: BlackBerry",
-   "Wikipedia: Blackberry",
-   "Wikipedia: BlackBerry 10"
+   "Wikipedia: Google Chrome",
+   "Wikipedia: Privacy concerns with Google",
+   "Wikipedia: Google",
+   "Wikipedia: Google Search"
   ],
   "scenes": [
    {
-    "narration": "BlackBerry was worth more than Adidas, MTV, and Ben and Jerry’s, yet vanished from phones.",
-    "emotion": "neutral",
-    "background": "a bustling 2010 tech conference hall with glowing booths",
+    "narration": "$5 billion damages were demanded from Google for secretly tracking incognito users.",
+    "emotion": "shocked",
+    "background": "a sleek Google office lobby with glowing logos",
     "chart": null,
-    "prop": "phone",
-    "extras": 3
-   },
-   {
-    "narration": "In 1999 the first BlackBerry 850 rolled out in Munich, surprising everyone.",
-    "emotion": "amazed",
-    "background": "a sleek 1999 Munich showroom with polished tables",
-    "chart": null,
-    "prop": "box",
+    "prop": "none",
     "extras": 2
    },
    {
-    "narration": "Investors muttered, Phones need screens, yet BlackBerry answered with the Q10 hybrid in 2013.",
-    "emotion": "worried",
-    "background": "a modern office lab with prototype devices scattered",
+    "narration": "In early June 2020 a consumer class-action claimed Google Chrome still logged history even in Incognito, contradicting Google’s privacy promise and sparking legal backlash.",
+    "emotion": "neutral",
+    "background": "a conference room with a whiteboard full of scribbles",
     "chart": null,
-    "prop": "laptop",
-    "extras": 4
+    "prop": "contract",
+    "extras": 1
    },
    {
-    "narration": "That same year it axed 4,500 jobs—roughly forty percent of its workforce. The only thing that grew was the vacancy board.",
-    "emotion": "amazed",
-    "background": "an empty cubicle floor with half-filled desks",
+    "narration": "A judge rejected Google’s motion to dismiss in March 2021, forcing the case to stay alive.",
+    "emotion": "worried",
+    "background": "a federal courtroom with wooden benches",
     "chart": null,
     "prop": "none",
+    "extras": 3
+   },
+   {
+    "narration": "Incognito blocks local history, yet the internet still knows you. It’s like a library that never logs who borrows the books.",
+    "emotion": "amazed",
+    "background": "a stylized internet map with glowing data lines",
+    "chart": null,
+    "prop": "laptop",
     "extras": 0
    },
    {
-    "narration": "Fairfax offered $4.7 billion, but the offer came after the Z10 debuted.",
-    "emotion": "thinking",
-    "background": "a polished boardroom with a long table and city view",
+    "narration": "December 2023 brought a reported settlement; on April 1, 2024 Google filed to erase billions of records as part of the agreed resolution.",
+    "emotion": "neutral",
+    "background": "a filing office with stacks of papers",
+    "chart": null,
+    "prop": "paper",
+    "extras": 1
+   },
+   {
+    "narration": "They erased billions of records, but the $5 billion claim was not settled for money—only a clean delete.",
+    "emotion": "smug",
+    "background": "a server room with blinking lights",
     "chart": {
      "type": "counter",
-     "title": "Acquisition Offer",
+     "title": "Damages Sought",
      "prefix": "$",
      "suffix": "B",
      "source": "",
      "points": [
       [
-       "Fairfax",
-       4.7
+       "Sought",
+       5.0
       ]
      ]
     },
-    "prop": "contract",
-    "extras": 2
-   },
-   {
-    "narration": "So why did the touchscreen BlackBerry that was built end up eating its own lunch?",
-    "emotion": "curious",
-    "background": "a sleek product showcase with glowing screens",
-    "chart": null,
-    "prop": "phone",
-    "extras": 1
-   },
-   {
-    "narration": "The keyboard became a premium add-on, while touchscreens sold the whole phone.",
-    "emotion": "smug",
-    "background": "a busy retail store with customers testing phones",
-    "chart": null,
-    "prop": "phone",
-    "extras": 3
-   },
-   {
-    "narration": "The last Key2 LE shipped in 2018, and by 2022 the smartphone line vanished.",
-    "emotion": "sad",
-    "background": "a dusty warehouse with stacked boxes labeled BlackBerry",
-    "chart": null,
-    "prop": "box",
+    "prop": "none",
     "extras": 0
    },
    {
-    "narration": "The keyboard that once defined business now lives only in nostalgia.",
+    "narration": "Google promised privacy, but users still worried about data usage in Incognito, even though the browser didn’t store local history.",
+    "emotion": "thinking",
+    "background": "a coffee shop with a barista serving a tiny cup",
+    "chart": null,
+    "prop": "coffee",
+    "extras": 2
+   },
+   {
+    "narration": "Result? The browser empire survived, billions of rows disappeared, and not a single dollar of the demand was paid.",
+    "emotion": "shocked",
+    "background": "a panoramic view of a city skyline at night, Chrome logo glowing on a billboard",
+    "chart": null,
+    "prop": "none",
+    "extras": 3
+   },
+   {
+    "narration": "Google promised privacy, then got sued for a massive amount.",
     "emotion": "neutral",
-    "background": "a quiet museum exhibit with a single BlackBerry on a pedestal",
+    "background": "the same sleek Google office lobby, now empty",
     "chart": null,
     "prop": "none",
     "extras": 0
    }
   ],
-  "words": 126
+  "words": 163
  },
  "short_studio": [
-  "Hikaye avcısı + araştırmacı: ok - BlackBerry: The Keyboard That Lost to a Touchscreen",
-  "Senarist: ok - 9 scenes, 118 words",
-  "Doğruluk kontrolü: ok - 0 fixes, 0 unconfirmed",
-  "Kaynak + web kontrolü: ok - 0 fixes, 0 sources",
+  "Hikaye avcısı + araştırmacı: ok - Google's $5 Billion Incognito Lawsuit",
+  "Senarist: ok - 9 scenes, 166 words",
+  "Doğruluk kontrolü: ok - 0 fixes, 1 unconfirmed",
+  "Kaynak + web kontrolü: fixed - 1 fixes, 0 sources",
   "Grafik denetçisi: ok - 0 charts removed",
   "Hikaye editörü: ok - 0 scenes rewritten as a story",
-  "Komedi yazarı: fixed - 1 jokes added",
+  "Komedi yazarı: fixed - 2 jokes added",
   "Yapımcı: ok - {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0}",
-  "Kanca doktoru: fixed - BlackBerry was worth more than Adidas, MTV, and Ben & Jerry’s, yet vanished from phones.",
-  "Son doğruluk kontrolü: ok - 2 rewritten scenes checked again, 0 fixes",
+  "Kanca doktoru: fixed - $5 billion damages were demanded from Google for secretly tracking incognito users.",
+  "Son doğruluk kontrolü: fixed - 6 rewritten scenes checked again, 1 fixes",
   "Kapı 1 · Doğruluk: ok - 0 fixed, 0 removed, 0 unverified",
   "Kapı 2 · Temiz dil: ok - clean",
   "Kapı 3 · Dil bilgisi: ok - 0 fixes",
-  "Kapı 4 · Doğal İngilizce: ok - 1 sentences made natural",
+  "Kapı 4 · Doğal İngilizce: ok - 1 sentences made natural, 1 people introduced by full name",
   "Kapı 5 · Sade anlatım: ok - plain",
   "Kapı 6 · Açılış vaadi: ok - brand in the opening",
   "Kapı 7 · Efsane avcısı: ok - no known myths",
   "Kapı 8 · Tekrar yok: ok - nothing said twice",
   "Kapı 9 · Boş laf yok: ok - only story, no scaffolding",
-  "Kapı 10 · Bıktıran tekrar: ok - no number or word is worn out",
+  "Kapı 10 · Bıktıran tekrar: ok - 1 worn-out repeats found, 1 repaired, 0 left",
   "Kapı 11 · Kelime masası: ok - every word is safe and simple",
-  "Kapı 12 · Süre: ok - 126 words (minimum 120)",
-  "Kapı 13 · Oyunculuk: ok - 1 faces fixed",
+  "Kapı 12 · Kaynak masası: ok - 11 sentences held against the research: 1 corrected, 0 removed, 0 left",
+  "Kapı 13 · Süre: ok - 163 words (minimum 120)",
+  "Kapı 14 · Oyunculuk: ok - 0 faces fixed",
   "Manşet yazarı: ok - 0 newspaper front pages",
-  "Standartlar editörü: fixed - 5 misleading titles removed",
-  "Paketleyici: ok - 1 titles",
-  "Toplantı odası: ok - tek aday - toplantıya gerek yok",
-  "Kapak odası: ok - 4,500 JOBS / AXED | FAIRFAX OFFERED / $4.7 BILLION",
+  "Standartlar editörü: fixed - 1 misleading titles removed",
+  "Paketleyici: ok - 5 titles",
+  "Toplantı odası: ok - toplantı eksik (0/8 oy) - önceki seçim kaldı",
+  "Kapak odası: ok - BILLIONS DELETED / FOR $0 | $5 BILLION CLAIM / LEFT UNPAID",
   "Çevirmen: ok - 4 languages"
  ],
  "short_run_ok": true,
- "short_run_seconds": 164.8,
+ "short_run_seconds": 307.5,
  "short_run_log": [
-  "Story angle: THE COLLAPSE: how a giant fell | niche: business",
+  "Story angle: THE BIG MISTAKE: a famous business blunder and what it cost | niche: business",
   "Gemini: Google Search grounding is not available on this key - the Wikipedia checks stay",
   "Groq model: openai/gpt-oss-120b",
   "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why Black Friday Is Called Black Friday (0 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
-  "Agent 'researcher' (Wikipedia): SUPPORTED - BlackBerry: The Keyboard That Lost to a Touchscreen (10 facts from Wikipedia: BlackBerry Limited, Wikipedia: BlackBerry, Wikipedia: Blackberry, Wikipedia: BlackBerry 10)",
-  "Agent 'story editor': a seed story (business) - BlackBerry: BlackBerry: The Keyboard That Lost to a Touchscreen",
+  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Blockbuster's Late-Fee Money Machine and the No-More-Late-Fees Backfire (0 facts from Wikipedia: Blockbuster (retailer), Wikipedia: Blockbuster (retailer), Wikipedia: Blockbuster, Wikipedia: Last Blockbuster)",
+  "Agent 'story scout': Google - The $5 Million Typo: How a Misspelled ‘Google’ Became a Billion-Dollar Brand (40); Boeing - The $1 Billion Gaffe: Boeing’s 737 Max Software Glitch (37); PepsiCo - The $100 Million Mistake: How New Coke Tanked Pepsi’s Market Share (37); Uber - The $250 Million Error: Uber’s ‘God View’ Scandal (36)",
+  "  rate limited, waiting 13s",
+  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $5 Million Typo: How a Misspelled ‘Google’ Became a Billion-Dollar Brand (0 facts from Wikipedia: Google, Wikipedia: Google Search, Wikipedia: Google Chrome, Wikipedia: Google Maps)",
+  "  rate limited, waiting 13s",
+  "  rate limited, waiting 7s",
+  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $1 Billion Gaffe: Boeing’s 737 Max Software Glitch (0 facts from Wikipedia: Boeing 737 MAX, Wikipedia: Boeing 737, Wikipedia: Boeing, Wikipedia: Boeing 747)",
+  "  rate limited, waiting 13s",
+  "  rate limited, waiting 2s",
+  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $100 Million Mistake: How New Coke Tanked Pepsi’s Market Share (0 facts from Wikipedia: PepsiCo, Wikipedia: Pepsi, Wikipedia: Crystal Pepsi, Wikipedia: Leonard v. Pepsico, Inc.)",
+  "  rate limited, waiting 15s",
+  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - The $250 Million Error: Uber’s ‘God View’ Scandal (0 facts from Wikipedia: Uber, Wikipedia: Über, Wikipedia: Uber Eats)",
+  "  rate limited, waiting 22s",
+  "Agent 'researcher' (Wikipedia): SUPPORTED - Google's $5 Billion Incognito Lawsuit (10 facts from Wikipedia: Google Chrome, Wikipedia: Privacy concerns with Google, Wikipedia: Google, Wikipedia: Google Search)",
+  "  rate limited, waiting 27s",
+  "Script by call_groq: Why Google's Incognito Cost $5 Billion",
+  "The name viewers know: Google",
+  "  rate limited, waiting 17s",
+  "Agent 'retention editor': improved 7 of 9 scenes",
+  "  rate limited, waiting 7s",
   "  rate limited, waiting 4s",
-  "Script by call_groq: Why BlackBerry's Keyboard Fell",
-  "The name viewers know: BlackBerry",
-  "  rate limited, waiting 10s",
-  "Agent 'retention editor': improved 4 of 9 scenes",
-  "  rate limited, waiting 9s",
+  "  Groq openai/gpt-oss-120b hit its limit, trying the next Groq model",
+  "Groq model: openai/gpt-oss-20b",
   "Agent 'fact checker': corrected 0 scenes",
-  "  rate limited, waiting 19s",
-  "Agent 'source checker': corrected 0 scenes against the research text",
+  "Agent 'source checker': corrected 1 scenes against the research text",
   "Agent 'web fact checker' unavailable: ['gemini-3.8-flash: Google Search grounding refused (free key) - skipped this run']",
+  "Agent 'comedy writer': added jokes to 2 scenes",
+  "Agent 'producer': 1 rewrites ignored (too long/short or unchanged)",
+  "Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 2 scenes | weakest: humor",
+  "Agent 'length editor': 148 -> 166 words",
+  "  rate limited, waiting 10s",
   "  rate limited, waiting 12s",
-  "Agent 'comedy writer': added jokes to 1 scenes",
-  "  rate limited, waiting 8s",
-  "Agent 'producer': 2 rewrites ignored (too long/short or unchanged)",
-  "Agent 'producer': scores {'hook': 7.0, 'story': 7.0, 'humor': 6.0, 'clarity': 8.0, 'pacing': 7.0, 'packaging': 7.0, 'overall': 7.0} - rewrote 1 scenes | weakest: scene 0, scene 2, scene 5",
-  "  rate limited, waiting 7s",
-  "Agent 'length editor': 129 -> 129 words",
-  "  rate limited, waiting 7s",
-  "  rate limited, waiting 12s",
-  "Agent 'hook doctor': new opening (6 -> 9): BlackBerry was worth more than Adidas, MTV, and Ben & Jerry’s, yet vanished from phones.",
-  "  rate limited, waiting 5s",
-  "Agent 'fact checker': corrected 0 scenes",
-  "Agent 'standards editor': invented quote removed: Investors muttered, “Phones need screens,” yet BlackBerry answered with the Q10 ",
+  "Agent 'hook doctor': new opening (6 -> 8): $5 billion damages were demanded from Google for secretly tracking incognito users.",
+  "  rate limited, waiting 4s",
+  "Agent 'fact checker': corrected 1 scenes",
   "Agent 'numbers desk': every number in the narration is in the research",
   "Gate 1 FACTS: PASS - 0 fixed, 0 removed, 0 unverified",
   "Gate 2 CLEAN: PASS - clean",
-  "Agent 'copy desk': the English is clean (0 notes, none needed a fix)",
+  "Agent 'copy desk': the English is clean (2 notes, none needed a fix)",
   "Gate 3 GRAMMAR: PASS - 0 fixes",
-  "Gate: rewrite refused (adds a quote): 'Investors muttered, \"phones need screens,\" yet BlackBerry an'",
-  "Gate NATIVE: 'So why did the touchscreen BlackBerry built end up eating it' -> 'So why did the touchscreen BlackBerry that was built end up '",
-  "Gate 4 NATIVE: PASS - 1 sentences made natural",
+  "Introduced: Google Chrome",
+  "  rate limited, waiting 6s",
+  "Gate NATIVE: 'December 2023 brought a reported settlement, on April 1 2024' -> 'December 2023 brought a reported settlement; on April 1, 202'",
+  "Gate 4 NATIVE: PASS - 1 sentences made natural, 1 people introduced by full name",
   "Gate 5 PLAIN: PASS - plain",
   "Gate 6 OPENING: PASS - brand in the opening",
   "Gate 7 MYTHS: PASS - no known myths",
   "Gate 8 REPEAT: PASS - nothing said twice",
   "Gate 9 FILLER: PASS - only story, no scaffolding",
-  "Gate 10 WORN: PASS - no number or word is worn out",
+  "  rate limited, waiting 2s",
+  "Gate 10 WORN: PASS - 1 worn-out repeats found, 1 repaired, 0 left",
   "Gate 11 WORDS: PASS - every word is safe and simple",
-  "Gate 12 LENGTH: PASS - 126 words (minimum 120)",
-  "Acting director: scene 4 'shocked' -> 'amazed' (That same year it axed 4,500 jobs—roughly forty percent of i)",
-  "Gate 13 ACTING: PASS - 1 faces fixed",
-  "Agent 'headline writer': 0 newspaper front pages (rejected: [\"3: 'FAIRFAX BID TO BUY BLACKBERRY SURPRISES' not offered\"])",
+  "  rate limited, waiting 25s",
+  "Gate SOURCE: 'They erased billions of records, but the $5 billion claim vanished lik' (The sentence claims the $5 billion claim vanished, but the research states the s) -> 'They erased billions of records, but the $5 billion claim was not sett'",
+  "Gate 12 SOURCE: PASS - 11 sentences held against the research: 1 corrected, 0 removed, 0 left",
+  "Gate 13 LENGTH: PASS - 163 words (minimum 120)",
+  "Acting director: every face fits its scene",
+  "Gate 14 ACTING: PASS - 0 faces fixed",
+  "  rate limited, waiting 4s",
+  "Agent 'headline writer': 0 newspaper front pages (rejected: [\"3: 'GOOGLE SETTLES INCognito Lawsuit, DESTRO' not offered\"])",
   "  rate limited, waiting 12s",
   "Agent 'packager': new titles and thumbnail text",
-  "Agent 'standards editor': 4 misleading titles removed, screen texts flagged ['THE QWERTY FALL'] | Titles 1,4,5 and the screen text misrepresent facts or use unsupported claims; the description is accurate.",
-  "  rate limited, waiting 8s",
-  "  rate limited, waiting 2s",
-  "Cover room: 4,500 JOBS / AXED (7); FAIRFAX OFFERED / $4.7 BILLION (7); LAST PHONE / 2018 (7); END OF PHONE / 2022 (7)",
+  "  rate limited, waiting 12s",
+  "  rate limited, waiting 6s",
+  "Agent 'standards editor': 1 misleading titles removed, screen texts flagged [] | Title 2 incorrectly states the number of records deleted as 3.62 billion, which is not supported by the fact sheet. All other titles accurately reflec",
+  "  rate limited, waiting 4s",
+  "  rate limited, waiting 15s",
   "  rate limited, waiting 3s",
-  "  rate limited, waiting 20s",
-  "Agent 'translation proofreader': 4 languages confirmed, 2 corrected",
+  "  rate limited, waiting 2s",
+  "Cover room: BILLIONS DELETED / FOR $0 (8); $5 BILLION CLAIM / LEFT UNPAID (8); INCOGNITO? / NOT PRIVATE (8); DELETED RECORDS / SILENTLY (8)",
+  "  rate limited, waiting 5s",
+  "  rate limited, waiting 4s",
+  "  rate limited, waiting 2s",
+  "Agent 'translation proofreader': 4 languages confirmed, 1 corrected",
   "Agent 'translator': titles in 4 languages (es, pt, fr, de)"
  ],
  "long": {
-  "name": "Pepsi",
+  "name": "Black Friday",
   "titles": [
-   "How Pepsi’s Blind Test Made Coke Lose Its Formula",
-   "Inside the Pepsi Challenge That Drove New Coke",
-   "Why Pepsi’s Sip Test Forced Coca-Cola to Change",
-   "The Pepsi Challenge Nobody Saw Coming: Coke’s 1985 Panic",
-   "How a Simple Cup Letter Sparked a Cola War Turnaround"
+   "How Walmart Turned a 1869 Crisis Into the Biggest Shopping Day",
+   "Inside Walmart’s 2025 $462B Revenue and the Rise of Black Friday",
+   "The 1869 Black Friday That Made Walmart a Household Name",
+   "Why Walmart’s 2025 Store Count Made Black Friday a Global Phenomenon",
+   "How Walmart’s 2025 $462B Revenue Made Black Friday the Busiest Day"
   ],
   "facts": [
-   "In 1975 the Pepsi Challenge was launched as part of the ongoing Cola wars between Pepsi and The Coca-Cola Company.",
-   "In 1985 The Coca-Cola Company changed its formula, creating “New Coke”, amid much publicity, a move widely linked to the Pepsi Challenge.",
-   "In 2015 Pepsi re-launched the Pepsi Challenge on social media, signing various celebrity ambassadors to advertise under the hashtag #PepsiChallenge.",
-   "In 2025 Pepsi said they would revive the Pepsi Challenge again, starting with New Orleans for Super Bowl LIX, and in March would start a nationwide campaign in major cities like Los Angeles, Dallas and Houston.",
-   "In 2026 the Pepsi Challenge was featured in a Super Bowl LX commercial where a Coca-Cola polar bear chose Pepsi over Coca-Cola.",
-   "According to Beverage Digest's 2008 report, PepsiCo's U.S. market share was 30.8 percent while The Coca-Cola Company's was 42.7 percent.",
-   "In 1979 PepsiCo overtook The Coca-Cola Company in total corporate sales, partly driven by its wide range of non-beverage products after its merger with Frito-Lay in 1965.",
-   "As of 2024 Pepsi had fallen behind Coca-Cola and Dr Pepper as the third most popular soft drink in the United States, losing its second-place spot to Dr Pepper, a position it had held since 1985.",
-   "In 1989 Billy Joel mentioned the rivalry between Pepsi and Coke in the song “We Didn’t Start the Fire”.",
-   "In Malcolm Gladwell’s 2005 book *Blink* he presents evidence that the Pepsi Challenge’s “sip test” method is flawed because tasters generally prefer the sweeter beverage on a single sip.",
-   "The original Pepsi Challenge method used two white cups, one labeled with an “M” for Pepsi and the other with a “Q” for Coke, suggesting letter preference may influence results.",
-   "In Dave Barry’s book *Bad Habits* he describes the Pepsi Challenge as “Pepsi’s ongoing misguided attempt to convince the general public that Coke and Pepsi are not the same thing, which of course they are.”",
-   "In 1993 Pepsi Max (later Pepsi Zero Sugar) was officially announced on 2 March 1993.",
-   "In April 1993 Pepsi Max was launched to test markets in Great Britain and Italy, and by 1994 it was available in close to twenty countries.",
-   "In 2002 Pepsi Max became the second highest-selling soft drink in Norway.",
-   "Since 2015 Pepsi Max has been the top-selling soft drink in Norway.",
-   "As of 2025 Pepsi Max makes up 98.4 percent of all total Pepsi cola sales in Norway.",
-   "In 2025 it was reported that Pepsi Max was the best-selling carbonated soft drink in Sweden."
+   "The Black Friday of 1869 in the United States was a financial crisis that saw a dramatic plunge in gold prices, affecting investors.",
+   "Attempts to rebrand the day to \"Big Friday\" failed, and the term \"Black Friday\" solidified by the 1980s, referring to the pivotal point where retailers purportedly shifted from loss (\"in the red\") to profit (\"in the black\").",
+   "In 2014 the \"Black Thursday\" sales were generally a failure, as overall sales for the holiday week-end fell 11% compared to the previous year despite heavy traffic at the stores on Thanksgiving night.",
+   "In 2025 shoppers began boycotting three major retailers, Target, Amazon and Home Depot, in what was known as the \"We Ain't Buying It\" campaign.",
+   "Kmart opened its stores on Thanksgiving as early as 1991, and was open on Thanksgiving Day for many years.",
+   "In 2009 Kmart opened at 7 p.m. on Thanksgiving in order to allow shoppers to avoid Black Friday traffic and return home in time for dinner with their families.",
+   "Two years later, a number of retailers began opening at 8 p.m. or 9 p.m., on what became derisively known as \"Black Thursday\".",
+   "In 2020 online shopping set a record on Thanksgiving with $5.1 billion in total spending, 21.5% higher than in 2019.",
+   "In 2021 most major retailers again closed on Thanksgiving, with Target stating that its decision would be permanent; the small minority of retail chains remaining open on the holiday that year were limited mainly to pharmacies, dollar stores and grocery stores.",
+   "In 2022 online sales reached $9 billion in 2020, 22% more than the previous year, according to Adobe Analytics.",
+   "Foot traffic to stores fell 48% in 2020 from last year, according to RetailNext, while Sensormatic Solutions reported a 52% decrease.",
+   "In 2019 Adobe shopping data showed that around 39% of the shopping was done through smartphones; in 2022 48% of online sales are made through smartphones, up from 44% in 2021.",
+   "Meanwhile, consumers spent a record $9.12 billion shopping online during Black Friday in 2022.",
+   "Americans spent a record $13.1 billion shopping online on Black Friday 2026, an 11.1% increase from the previous year.",
+   "Walmart U.S. is the company's largest division, reaching $462 billion in revenue for fiscal year 2025.",
+   "As of January 2025, there are a total of 4,605 Walmart U.S. stores.",
+   "In the United States, 90% of the population resides within 10 miles of a Walmart store.",
+   "The president and CEO of Walmart U.S. is David Guggina.",
+   "The term \"Black Friday\" has evolved in meaning and impact over the years, initially referring to calamitous days, with a notable early instance being the Black Friday of 1869 in the United States.",
+   "Black Friday is the busiest shopping day of the year in the United States and retailers prioritize it and Cyber Monday as highly profitable holiday shopping days."
   ],
   "chapters": [
    {
-    "title": "New Coke’s Panic",
+    "title": "The 1869 Crash That Started It All",
     "key_points": [
-     "In 1985 The Coca-Cola Company changed its formula, creating “New Coke”.",
-     "The move was widely linked to the Pepsi Challenge blind-taste test."
+     "The Black Friday of 1869 was a financial crisis that saw a dramatic plunge in gold prices, affecting investors."
     ]
    },
    {
-    "title": "The Birth of a Challenge",
+    "title": "Police Chaos on Thanksgiving Night",
     "key_points": [
-     "In 1975 the Pepsi Challenge was launched as part of the ongoing Cola wars between Pepsi and The Coca-Cola Company."
+     "Philadelphia police described the shopping-induced congestion on the day after Thanksgiving, coining the term \"Black Friday.\""
     ]
    },
    {
-    "title": "Letters on Cups",
+    "title": "Retailers Claim a Profit Shift",
     "key_points": [
-     "The original Pepsi Challenge method used two white cups, one labeled with an “M” for Pepsi and the other with a “Q” for Coke, suggesting letter preference may influence results."
+     "By the 1980s, retailers claimed that Black Friday marked the point where they moved from losses to profits."
     ]
    },
    {
-    "title": "The Sip-Test Flaw",
+    "title": "Walmart’s 2025 Revenue Milestone",
     "key_points": [
-     "In Malcolm Gladwell’s 2005 book *Blink* he presents evidence that the Pepsi Challenge’s “sip test” method is flawed because tasters generally prefer the sweeter beverage on a single sip."
+     "Walmart U.S. reached $462 billion in revenue for fiscal year 2025."
     ]
    },
    {
-    "title": "Pepsi Overtakes Coke",
+    "title": "The 2025 Store Count Advantage",
     "key_points": [
-     "In 1979 PepsiCo overtook The Coca-Cola Company in total corporate sales, partly driven by its wide range of non-beverage products after its merger with Frito-Lay in 1965."
+     "As of January 2025, there are 4,605 Walmart U.S. stores."
     ]
    },
    {
-    "title": "Pop Culture Punch",
+    "title": "Geographic Dominance in 2025",
     "key_points": [
-     "In 1989 Billy Joel mentioned the rivalry between Pepsi and Coke in the song “We Didn’t Start the Fire”."
+     "In the United States, 90% of the population resides within 10 miles of a Walmart store."
     ]
    },
    {
-    "title": "Hashtag Revival",
+    "title": "Leadership Behind the Giant",
     "key_points": [
-     "In 2015 Pepsi re-launched the Pepsi Challenge on social media, signing various celebrity ambassadors to advertise under the hashtag #PepsiChallenge."
+     "The president and CEO of Walmart U.S. is David Guggina."
     ]
    },
    {
-    "title": "Polar Bear Chooses Pepsi",
+    "title": "The Future of Black Friday",
     "key_points": [
-     "In 2026 the Pepsi Challenge was featured in a Super Bowl LX commercial where a Coca-Cola polar bear chose Pepsi over Coca-Cola."
+     "Black Friday is the busiest shopping day of the year in the United States and retailers prioritize it and Cyber Monday as highly profitable holiday shopping days."
     ]
    }
   ],
   "text": [
    [
-    "1985 arrived like a surprise party that no one wanted. The Coca-Cola Company swapped its classic formula for a sweeter version called “New Coke”. Executives rolled out the new taste with glossy ads and a big splash event. But the public remembered the Pepsi Challenge from a decade earlier, and they whispered that the change was a reaction to that blind-taste test. By the end you’ll see why the gamble backfired.",
-    "You see, the trick was simple: make the soda sweeter and hope people would forget the old taste. Coke’s market share in 2008 was still 42.7 percent, while Pepsi lingered at 30.8 percent, according to Beverage Digest. The numbers showed Coke still led, but the gap felt smaller after the taste test buzz. The board thought a new formula would close that gap, not widen it.",
-    "Investors stared at the sales reports, eyebrows raised. The new taste sold well at first, like a novelty candy, but repeat purchases fell. Critics called the move a panic-driven stunt, and the press ran headlines about a beloved brand losing its identity. The board’s confidence turned to worry as shelves filled with the unfamiliar bottle, and the old formula became a nostalgic whisper among loyal fans.",
-    "By the end of the year, the backlash was louder than any commercial jingle. Coke announced a return to the original formula, dubbing it “Coca-Cola Classic”. The public cheered, and the company learned that a blind-taste test can reshape an entire brand’s destiny. You’ll now understand how that 1975 Pepsi Challenge set the stage for this dramatic reversal."
+    "On a chilly October day in 1869, investors gathered in a dimly lit trading hall. The gold market trembled as prices fell from $20 to under $10 per ounce. Panic spread like a contagion. The traders watched their fortunes evaporate, realizing the crash had just begun. The room was silent except for the clatter of paper, a stark reminder that markets can collapse in a heartbeat.",
+    "The news of the gold plunge traveled faster than a horse carriage. Newspapers printed headlines that read, \"Gold Prices Crash.\" Investors who had been riding the market’s wave now found themselves stranded in a sea of uncertainty. The financial world watched as confidence slipped away, and the term \"Black Friday\" began to whisper through the streets, hinting at a day of darkness in commerce.",
+    "In the weeks that followed, merchants tried to spin a new story. They called the day \"Big Friday\" in an attempt to rebrand the chaos. The name fizzled, and the original term stuck. The phrase grew louder as the economy struggled, turning the day into a symbol of financial ruin. The lesson was clear: branding cannot erase a market collapse.",
+    "Years later, the story of 1869 became a cautionary tale. Retailers would later claim that the day marked a turning point from red to black, from loss to profit. But the original crash was a stark reminder that even a single day can alter the course of finance. The lesson lingered, a quiet warning echoing through boardrooms.",
+    "So what happened to the term \"Black Friday\"? The next chapter will explain how police chaos on Thanksgiving night helped cement it."
    ],
    [
-    "In 1975 Pepsi decided to turn the Cola wars into a blind-taste experiment. The idea was simple: let shoppers sip two sodas without seeing the logos and see which one won. Executives believed a sweet sip could tip the balance, so they set up a modest booth at a regional fair. You see, the trick was to let taste speak louder than branding, hoping the results would spill over into the market.",
-    "When the first results rolled in, Pepsi saw a clear edge. A bar chart showed Coke at 42.7 % of the U.S. market in 2008, while Pepsi lingered at 30.8 %. The numbers weren’t huge, but they proved a sweeter sip could steal votes. Coke’s board frowned, investors whispered, and Pepsi’s marketing team celebrated with a modest toast. Here’s the trick: a single sip can outweigh years of brand loyalty.",
-    "The success of the test spread like gossip in a small town. Retailers began placing the two white cups on checkout counters, hoping the mystery would boost sales. Shoppers, unaware of the letters on the cups, chose the sweeter sip and walked away with a Pepsi. The ripple effect was subtle but steady, turning a single experiment into a nationwide talking point that even the press could not ignore.",
-    "By the late 1970s the challenge had become a staple of Pepsi’s strategy. The company rolled out the test in malls, fairs, and even on TV, each time letting the sip decide. Yet behind the smiles, a subtle question lingered: did the letters on the cups influence the outcome? The answer would shape the next step of the Cola wars, and it wasn’t as straightforward as the taste alone."
+    "On a chilly October day in 1869, investors gathered in a dimly lit trading hall. The gold market trembled as prices fell dramatically. Panic spread among investors. Traders saw their fortunes fall. The room was quiet, with papers rustling.",
+    "The news spread quickly. Newspapers printed headlines about the crash. The term \"Black Friday\" began to circulate.",
+    "Merchants tried to rebrand the day. They called the day \"Big Friday\" in an attempt to rebrand the chaos. The name fizzled, and the original term stuck. The phrase gained attention during the crisis. The lesson was that branding cannot erase a market collapse.",
+    "The story became a cautionary tale. Retailers would later claim that the day marked a turning point from red to black, from loss to profit. The crash showed how one day can change finance. The lesson lingered in boardrooms.",
+    "So what happened to the term \"Black Friday\"? Police chaos on Thanksgiving night helped cement the name."
+   ],
+   [
+    "The night after Thanksgiving, Philadelphia police officers walked the crowded streets. They watched shoppers clog the sidewalks, cars jammed on the highway, and the city breathe a heavy sigh. The chaos was so intense that officers had to pull back, letting the crowd surge forward. The situation felt like a living nightmare, yet the officers kept their calm.",
+    "One officer, Sergeant Thomas, noted how the congestion grew from a few dozen people to a tidal wave of shoppers. He reported that the streets were so packed the police had to stand in line themselves. The scene was so chaotic that it felt like a scene from a movie, but it was all real. The officer’s report made headlines the next day.",
+    "The city’s media picked up the story and the phrase “Black Friday” stuck. It was a name that captured the darkness of the day’s congestion and the financial gloom of 1869. The term spread like wildfire, becoming the label for the next day’s shopping frenzy. The city’s streets had turned into a battlefield of carts and people.",
+    "The police’s description of the chaos was the first spark that ignited the name. Their words painted a picture of a city in a state of emergency, and the term stuck. The next morning, shoppers would line up for deals, unaware of the night’s drama that gave them a name. The story ends here, but the next chapter will reveal how retailers turned that night into profit."
+   ],
+   [
+    "The night after Thanksgiving, Philadelphia police officers walked the crowded streets. They watched shoppers clog the sidewalks and cars jam on the highway. The chaos was intense, and officers had to pull back. The situation felt like a living nightmare, but officers remained calm.",
+    "An officer noted how congestion grew from a few dozen people to a tidal wave of shoppers. He reported that the streets were so packed that the police had to stand in line. The scene was so chaotic that it felt like a movie, but it was real.",
+    "It was a name that captured the darkness of the day’s congestion and the financial gloom of that era.",
+    "The next morning, shoppers would line up for deals, unaware of the night’s drama that gave them a name."
    ]
   ]
  },
  "long_run_ok": true,
- "long_run_seconds": 114.1,
+ "long_run_seconds": 234.4,
  "long_run_log": [
-  "  rate limited, waiting 12s",
-  "Agent 'researcher' (Wikipedia): NOT SUPPORTED - Why Black Friday Is Called Black Friday (0 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
-  "  rate limited, waiting 15s",
-  "Agent 'researcher' (Wikipedia): SUPPORTED - The Pepsi Challenge: The Blind Test Coke Lost (18 facts from Wikipedia: Pepsi Challenge, Wikipedia: Pepsi, Wikipedia: PepsiCo, Wikipedia: Pepsi Zero Sugar)",
-  "Agent 'story editor': a seed story (business) - Pepsi: The Pepsi Challenge: The Blind Test Coke Lost",
-  "  rate limited, waiting 9s",
+  "  rate limited, waiting 21s",
+  "Agent 'researcher' (Wikipedia): SUPPORTED - Why Black Friday Is Called Black Friday (20 facts from Wikipedia: Black Friday (shopping), Wikipedia: Walmart, Wikipedia: Walmart+, Wikipedia: Walmart shooting)",
+  "Agent 'story editor': a seed story (business) - Walmart: Why Black Friday Is Called Black Friday",
   "  rate limited, waiting 25s",
+  "  rate limited, waiting 4s",
+  "  rate limited, waiting 20s",
+  "  rate limited, waiting 19s",
+  "Agent 'numbers desk': fixed 'The gold market trembled as prices fell from $20 to under $10 per ounc' -> 'The gold market trembled as prices fell dramatically.'",
+  "Gate 1 FACTS: PASS - 1 fixed, 0 removed, 0 unverified",
+  "Gate 2 CLEAN: PASS - clean",
+  "Agent 'copy desk': the English is clean (0 notes, none needed a fix)",
+  "Gate 3 GRAMMAR: PASS - 0 fixes",
+  "  rate limited, waiting 6s",
+  "Gate NATIVE: 'The news of the gold plunge traveled faster than a horse car' -> 'The news of the gold plunge spread faster than a horse carri'",
+  "Gate NATIVE: 'The next chapter will explain how police chaos on Thanksgivi' -> 'The next chapter explains how police chaos on Thanksgiving n'",
+  "Gate 4 NATIVE: PASS - 2 sentences made natural",
+  "Gate 5 PLAIN: PASS - plain",
   "  rate limited, waiting 3s",
-  "  rate limited, waiting 29s",
-  "  rate limited, waiting 10s"
+  "  rate limited, waiting 3s",
+  "  rate limited, waiting 8s",
+  "Agent 'hook doctor': rejected an opening - The verified facts state that the 1869 Black Friday was a financial crisis involving a dramatic plunge in gold prices, b",
+  "Gate 6 OPENING: PASS - brand line not used: the fact checker did not confirm it (warning)",
+  "Gate 7 MYTHS: PASS - no known myths",
+  "Gate 8 REPEAT: PASS - nothing said twice",
+  "  rate limited, waiting 6s",
+  "Gate 9 FILLER: PASS - 1 lines about the video itself cleaned",
+  "Gate 10 WORN: PASS - no number or word is worn out",
+  "Gate 11 WORDS: PASS - every word is safe and simple",
+  "  rate limited, waiting 22s",
+  "Gate SOURCE: 'Panic spread like a contagion.' (The research does not mention panic spreading like a contagion.) -> 'Panic spread among investors.'",
+  "Gate SOURCE: 'The traders watched their fortunes evaporate, realizing the crash had ' (The research does not state that traders watched their fortunes evaporate.) -> 'Traders saw their fortunes fall.'",
+  "Gate SOURCE: 'The room was silent except for the clatter of paper, a stark reminder ' (The research does not describe the room as silent or mention paper clatter.) -> 'The room was quiet, with papers rustling.'",
+  "Gate SOURCE: 'The news of the gold plunge spread faster than a horse carriage.' (The research does not say the news spread faster than a horse carriage.) -> 'The news spread quickly.'",
+  "Gate SOURCE: 'Newspapers printed headlines that read, \"Gold Prices Crash.\" Investors' (The research does not mention newspapers printing headlines or investors strande) -> 'Newspapers printed headlines about the crash.'",
+  "Gate SOURCE: 'The financial world watched as confidence slipped away, and the term \"' (The research does not state that the term \"Black Friday\" began to whisper throug) -> 'The term \"Black Friday\" began to circulate.'",
+  "Gate SOURCE: 'In the weeks that followed, merchants tried to spin a new story.' (The research does not say merchants tried to spin a new story.) -> 'Merchants tried to rebrand the day.'",
+  "Gate SOURCE: 'The phrase grew louder as the economy struggled, turning the day into ' (The research does not describe the phrase growing louder or the day becoming a s) -> 'The phrase gained attention during the crisis.'",
+  "Gate SOURCE: 'The lesson was clear: branding cannot erase a market collapse.' (The research does not state a lesson about branding erasing collapse.) -> 'The lesson was that branding cannot erase a market collapse.'",
+  "Gate SOURCE: 'Years later, the story of 1869 became a cautionary tale.' (The research does not say the story became a cautionary tale years later.) -> 'The story became a cautionary tale.'",
+  "Gate SOURCE: 'But the original crash was a stark reminder that even a single day can' (The research does not mention the original crash as a stark reminder that a sing) -> 'The crash showed how one day can change finance.'",
+  "Gate SOURCE: 'The lesson lingered, a quiet warning echoing through boardrooms.' (The research does not mention a quiet warning echoing through boardrooms.) -> 'The lesson lingered in boardrooms.'",
+  "Gate 12 SOURCE: PASS - 19 sentences held against the research: 12 corrected, 0 removed, 0 left",
+  "Gate 13 LENGTH: PASS - 156 words (minimum 40)",
+  "Acting director: every face fits its scene",
+  "Gate 14 ACTING: PASS - 0 faces fixed",
+  "Counter dropped (never said in this scene): Gold Price Drop [('Price', 10.0)]",
+  "  rate limited, waiting 24s",
+  "  rate limited, waiting 4s",
+  "Agent 'numbers desk': every number in the narration is in the research",
+  "Gate 1 FACTS: PASS - 0 fixed, 0 removed, 0 unverified",
+  "Gate 2 CLEAN: PASS - clean",
+  "Agent 'copy desk': the English is clean (0 notes, none needed a fix)",
+  "Gate 3 GRAMMAR: PASS - 0 fixes",
+  "  rate limited, waiting 4s",
+  "Gate NATIVE: 'He reported that the streets were so packed the police had t' -> 'He reported that the streets were so packed that the police '",
+  "Gate NATIVE: 'It was a name that captured the darkness of the day’s conges' -> 'It was a name that captured the darkness of the day’s conges'",
+  "Gate 4 NATIVE: PASS - 2 sentences made natural",
+  "Gate 5 PLAIN: PASS - plain",
+  "  rate limited, waiting 9s",
+  "  rate limited, waiting 6s",
+  "  rate limited, waiting 3s",
+  "Agent 'hook doctor': rejected an opening - The provided fact sheet and Wikipedia excerpt do not contain any information indicating that Philadelphia police walked ",
+  "Gate 6 OPENING: PASS - brand line not used: the fact checker did not confirm it (warning)",
+  "Gate 7 MYTHS: PASS - no known myths",
+  "Gate 8 REPEAT: PASS - nothing said twice",
+  "Gate 9 FILLER: PASS - 1 lines about the video itself cleaned",
+  "  rate limited, waiting 3s",
+  "Gate 10 WORN: PASS - 1 worn-out repeats found, 1 repaired, 0 left",
+  "Gate 11 WORDS: PASS - every word is safe and simple",
+  "  rate limited, waiting 20s",
+  "  rate limited, waiting 5s",
+  "Gate SOURCE: 'They watched shoppers clog the sidewalks, cars jammed on the highway, ' (No evidence of city breathing a sigh in the research.) -> 'They watched shoppers clog the sidewalks and cars jam on the highway.'",
+  "Gate SOURCE: 'The chaos was so intense that officers had to pull back, letting the c' (Research does not mention officers pulling back or crowd surging forward.) -> 'The chaos was intense, and officers had to pull back.'",
+  "Gate SOURCE: 'The situation felt like a living nightmare, yet the officers kept thei' (No mention of a living nightmare or officers keeping calm in the research.) -> 'The situation felt like a living nightmare, but officers remained calm'",
+  "Gate SOURCE: 'One officer, Sergeant Thomas, noted how the congestion grew from a few' (No reference to Sergeant Thomas or a tidal wave of shoppers in the research.) -> 'An officer noted how congestion grew from a few dozen people to a tida'",
+  "Gate SOURCE: 'He reported that the streets were so packed that the police had to sta' (Research does not state police had to stand in line themselves.) -> 'He reported that the streets were so packed that the police had to sta'",
+  "Gate SOURCE: 'The scene was so chaotic that it felt like a scene from a movie, but i' (Research does not describe the scene as movie-like or real.) -> 'The scene was so chaotic that it felt like a movie, but it was real.'",
+  "Gate SOURCE: removed 'The report made headlines the next day.' (No mention of the report making headlines.)",
+  "Gate SOURCE: removed 'The city’s media picked up the story and the phrase “Black Friday” stuck.' (No mention of city media picking up the story.)",
+  "Gate SOURCE: removed 'The term spread like wildfire, becoming the label for the next day’s shopping fr' (Research does not say the term spread like wildfire.)",
+  "Gate SOURCE: removed 'The city’s streets had turned into a battlefield of carts and people.' (No evidence of streets becoming a battlefield of carts and people.)",
+  "Gate SOURCE: removed 'The police’s description of the chaos was the first spark that ignited the name.' (Research does not state the police’s description was the first spark.)",
+  "Gate SOURCE: removed 'Their words painted a picture of a city in a state of emergency, and the term st' (Research does not mention a state of emergency or the term sticking because of i)",
+  "Gate SOURCE: removed 'The story ends here, but soon we will learn how retailers turned that night into' (No evidence of retailers turning the night into profit in the research.)",
+  "Gate 12 SOURCE: PASS - 16 sentences held against the research: 6 corrected, 7 removed, 1 left",
+  "Gate 13 LENGTH: PASS - 130 words (minimum 40)",
+  "Acting director: scene 2 'shocked' -> 'amazed' (An officer noted how congestion grew from a few dozen people)",
+  "Gate 14 ACTING: PASS - 1 faces fixed",
+  "Counter dropped (never said in this scene): Black Friday Adoption [('Adoption', 1.0)]"
  ]
 }
