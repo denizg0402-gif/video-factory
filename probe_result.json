@@ -1,99 +1,90 @@
 {
- "time": "2026-12-22 21:56:47",
- "line": "write audition short wiki=New Coke brand=Coca-Cola name=New Coke topic=The New Coke Flop That Made America Beg for the Old Formula",
+ "time": "2026-12-22 22:35:01",
+ "line": "write audition short wiki=New Coke brand=Coca-Cola name=New Coke who=gemini:gemini-3.8-flash,gemini:gemini-3.6-flash,openrouter:nvidia/nemotron-3-ultra-550b-a55b:free,openrouter:nvidia/nemotron-3.5-super-vl:free,openrouter:prime-intellect/intellect-4:free,groq:openai/gpt-oss-120b,groq:qwen/qwen3.8-27b topic=The New Coke Flop That Made America Beg for the Old Formula",
  "who": {
   "gemini:gemini-3.8-flash": {
-   "words": 175,
-   "scenes": 8,
-   "ear": 74,
-   "advice": [
-    "too few very short sentences (11.76 %, ours 38.66 %)",
-    "too many heavy words (2.86 in 100, ours 0.75)",
-    "every sentence has the same length: mix short and long",
-    "sentences are too long on average (10.29 words, ours have 8.43)"
-   ],
-   "unproven": [],
-   "seconds": 376
-  },
-  "gemini:gemini-3.7-flash": {
-   "words": 174,
-   "scenes": 8,
-   "ear": 61,
-   "advice": [
-    "too few very short sentences (0.0 %, ours 38.66 %)",
-    "too many heavy words (4.02 in 100, ours 0.75)",
-    "every sentence has the same length: mix short and long",
-    "sentences are too long on average (10.24 words, ours have 8.43)"
-   ],
-   "unproven": [],
-   "seconds": 107
+   "seconds": 106
   },
   "gemini:gemini-3.6-flash": {
-   "words": 187,
+   "words": 173,
    "scenes": 8,
-   "ear": 87,
+   "ear": 98,
    "advice": [
-    "too many heavy words (3.19 in 100, ours 0.75)",
-    "every sentence has the same length: mix short and long",
-    "too few very short sentences (27.27 %, ours 38.66 %)"
+    "every sentence has the same length: mix short and long"
    ],
    "unproven": [],
-   "seconds": 114
-  },
-  "gemini:gemini-3.5-flash": {
-   "seconds": 9
-  },
-  "gemini:gemini-4-argon": {
-   "seconds": 0
-  },
-  "gemini:gemini-4-carbon": {
-   "seconds": 0
-  },
-  "gemini:gemini-4-hydrogen": {
-   "seconds": 119
-  },
-  "gemini:gemini-4-neon": {
-   "seconds": 0
-  },
-  "gemini:gemini-4-helium": {
-   "seconds": 3
-  },
-  "openrouter:z-ai/glm-5.3:free": {
-   "seconds": 684
+   "seconds": 32
   },
   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-   "words": 183,
+   "words": 155,
    "scenes": 8,
-   "ear": 95,
+   "ear": 90,
    "advice": [
     "every sentence has the same length: mix short and long",
-    "it never talks to the viewer (you, imagine, think)"
+    "too many heavy words (1.94 in 100, ours 0.75)"
    ],
    "unproven": [],
-   "seconds": 194
+   "seconds": 155
+  },
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+   "words": 167,
+   "scenes": 8,
+   "ear": 90,
+   "advice": [
+    "too many heavy words (2.4 in 100, ours 0.75)",
+    "every sentence has the same length: mix short and long"
+   ],
+   "unproven": [],
+   "seconds": 257
+  },
+  "openrouter:prime-intellect/intellect-4:free": {
+   "seconds": 88
+  },
+  "groq:openai/gpt-oss-120b": {
+   "seconds": 16
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "seconds": 87
   }
  },
  "facts": [
-  "New Coke was introduced by the Coca-Cola Company in the United States in April 1985.",
-  "It was renamed Coke II in 1990 and discontinued in July 2002.",
-  "Within three months the company reintroduced the original formula under the name “Coca-Cola Classic.”",
-  "Six months after New Coke’s introduction, sales of Coke increased at twice the rate of rival Pepsi.",
-  "By the end of 1985, Coca-Cola Classic was substantially outselling both New Coke and Pepsi.",
-  "New Coke’s sales dwindled to a three percent share of the market, although it sold well in Los Angeles and some other key markets.",
-  "Coca-Cola’s sales were up eight percent over the same period as the year before in cities where New Coke was introduced.",
-  "The episode lasted only 77 days before Coca-Cola reintroduced Coca-Cola Classic.",
-  "The company received over 40,000 calls and letters expressing anger or disappointment about New Coke.",
-  "The company hotline, 1-800-GET-COKE, received over 1,500 calls per day compared to around 400 before the change.",
-  "Gay Mullins formed the Old Cola Drinkers of America on May 28 1985 and his organization eventually received over 60,000 phone calls.",
+  "In April 1985 New Coke was introduced in the United States",
+  "It was renamed Coke II in 1990 and discontinued in July 2002",
+  "The company hotline 1-800-GET-COKE received over 1,500 calls per day compared to around 400 before the change",
+  "The Coca-Cola Company received over 40,000 calls and letters expressing anger or disappointment",
+  "Gay Mullins formed the Old Cola Drinkers of America on May 28 (1985) and his organization eventually received over 60,000 phone calls",
+  "Within three months the original formula was reintroduced as “Coca-Cola Classic”",
+  "New Coke’s sales dwindled to a three percent share of the market by the end of 1985",
+  "The New Coke episode lasted only 77 days before Coca-Cola Classic was reintroduced",
+  "Coca-Cola’s sales were up 8 percent over the same period as the year before in cities where New Coke was launched",
+  "Bottles and cans continued to bear the “Coca-Cola Classic” title until January 2009 when the word “Classic” was dropped from 16-US-fluid-ounce (470 ml) bottles in parts of the southeastern United States",
   "Coca-Cola introduced the new formula with marketing pushes in New York City, where workers renovating the Statue of Liberty for its centenary in 1986 were given free cans, and Washington, D.C., where thousands of cans were given away in Lafayette Park.",
   "Sales figures from those cities and other areas where it had been introduced, such as Miami and Detroit, showed a reaction that went as the market research had predicted.",
-  "A psychiatrist whom Coke had hired to listen in on calls told executives that many people sounded as if they were discussing the death of a family member.",
-  "Chicago Tribune columnist Bob Greene wrote widely reprinted pieces ridiculing the new flavor and expressing anger at Coke's executives for having changed it.",
-  "Ads for New Coke were booed heavily when they appeared on the scoreboard at the Houston Astrodome.",
+  "Three quarters of the respondents said they would buy New Coke again.",
   "Gay Mullins, a Seattle retiree looking to start a public relations firm with $120,000 of borrowed money, formed the Old Cola Drinkers of America on May 28 to lobby Coca-Cola to either reintroduce the old formula or sell it to someone else.",
-  "In two informal blind taste tests, Mullins either failed to distinguish New Coke from old or expressed a preference for New Coke.",
-  "By mid-June, when soft drink sales usually begin to rise, the numbers showed that New Coke was leveling among consumers.",
-  "The 20 bottlers still suing the Coca-Cola company made much of the formula change in their legal arguments."
+  "The executives feared social peer pressure was now affecting their bottom line.",
+  "Many consumers even began trying to obtain original Coca-Cola from overseas markets, where New Coke had not yet been introduced, as domestic stocks of the old drink were exhausted.",
+  "Company chemists quietly reduced the acidity level of the new formula, allowing its sweetness to be better perceived.",
+  "The 20 bottlers still suing the Coca-Cola company made much of the formula change in their legal arguments.",
+  "Bottlers, especially in the South, were also tired of facing personal attacks over the change; many reported that some acquaintances and even friends and relatives had actually ostracized them or had expressed their displeasure over New Coke in other emotionally hurtful ways.",
+  "On June 23, several of the bottlers voiced these complaints in a private meeting with Coca-Cola executives at the company's headquarters in Atlanta."
  ],
- "research_seconds": 4
+ "research_seconds": 3,
+ "trouble": [
+  "gemini:gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary",
+  "gemini:gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary",
+  "openrouter:prime-intellect/intellect-4:free: 429 rate limited (retry in 20s): {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"prime-intellect/intellect-4:fre",
+  "openrouter:prime-intellect/intellect-4:free: 429 rate limited (retry in 20s): {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"prime-intellect/intellect-4:fre",
+  "groq:openai/gpt-oss-120b: empty answer",
+  "groq:openai/gpt-oss-120b: empty answer",
+  "groq:qwen/qwen3.8-27b: 429 rate limited (retry in 20s): {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m95sysrteq6v6yh7",
+  "groq:qwen/qwen3.8-27b: 429 rate limited (retry in 20s): {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m95sysrteq6v6yh7"
+ ],
+ "usage": {
+  "openai/gpt-oss-120b": 14830,
+  "openai/gpt-oss-20b": 4400,
+  "gemini-3.6-flash": 9462,
+  "nvidia/nemotron-3-ultra-550b-a55b:free": 13060,
+  "nvidia/nemotron-3.5-super-vl:free": 22018
+ }
 }
