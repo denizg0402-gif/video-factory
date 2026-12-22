@@ -856,7 +856,11 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     horizon = bg.info.get("horizon")
     bg = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
     bg = apply_mood(bg, scene.get("mood"))
-    if scene.get("sign_text"):
+    pops = scene_pops(scene, words, length)
+    scene["_pops"] = pops
+    if prop and prop in {objects.ALIAS.get(n, n) for _, n in pops}:
+        prop = None  # one light bulb is enough: the one that pops up on its word
+    if scene.get("sign_text") and not (vertical and pops):  # (in a Short both would hang above the head)
         bg = add_sign(bg, scene["sign_text"], seed)
     if horizon is not None:
         bg.info["horizon"] = horizon
@@ -865,8 +869,6 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
         data, sr = fx.read_wav(voice_wav)
         samples = data[:, 0]
     punches, shakes = scene_effect_times(words)
-    pops = scene_pops(scene, words, length)
-    scene["_pops"] = pops
     gag = clean_gag(scene.get("gag")) if members else None
     gag_at = (shakes[0] if shakes else (punches[0] if punches else length * 0.45)) if gag else None
     if gag_at is not None:

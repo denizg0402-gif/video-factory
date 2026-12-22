@@ -14,7 +14,7 @@ URL = "https://suggestqueries.google.com/complete/search"
 BAD = re.compile(r"\b(porn|sex\w*|nude|naked|kill\w*|murder|suicide|drug\w*|weapon|gun|scam|torrent|crack|hack|free download|"
                  r"mod|apk|cheat\w*|asmr|unboxing|gameplay|remix|lyrics|song|roblox|fortnite|minecraft|for kids|"
                  r"cartoon|reddit|near me|jobs?|careers|login|customer service|phone number|stock price|"
-                 r"buy|sell|coupon|election|trump|biden|war)\b", re.I)
+                 r"logo|channel|wikipedia|wiki|slogan|theme|intro|shirt|toys?|review|menu|recipe|price|buy|sell|coupon|election|trump|biden|war)\b", re.I)
 GOOD = re.compile(r"\b(history|story|stories|documentary|rise|fall|fail\w*|collapse|bankrupt\w*|invent\w*|founder|"
                   r"founded|started|origin|explained|why|how|who|what|happened|scandal|mistake|secret|true)\b", re.I)
 

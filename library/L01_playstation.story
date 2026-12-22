@@ -89,7 +89,7 @@ And Nintendo's new love story? The disc player with Philips was planned. It was 
 Philips did get something out of it. It was allowed to put Nintendo's characters into games for its own machine. Those games still exist. People show them to each other today, mostly as a {warning}warning.
 
 == The Wider Bridge | What did Nintendo do?
-@ a busy Tokyo electronics street at night with glowing shop fronts; excited; mood=night; extras=3; act=walk_in
+@ a busy city street at night with colourful glowing windows; excited; mood=night; extras=3; act=walk_in
 In December 1994 the new PlayStation went on sale in Japan. In September 1995 it came to America and Europe. It was grey, it was simple, and it ran on {disc}discs.
 @ a colourful game studio with drawings on the wall; amazed; extras=2
 Nintendo's next console still used cartridges. That was a problem for the people who made games. On a disc there was room for film scenes, real music and giant worlds. So studios that had grown up with Nintendo began to pack their {suitcase}bags.

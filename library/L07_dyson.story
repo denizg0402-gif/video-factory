@@ -84,7 +84,7 @@ Now came the easy part. He would show it to the big companies, they would love i
 Think about what he was offering. A machine without a bag. The companies in that room sold bags. Every customer needed new {shopping_bag}bags, for years. He had walked into a bakery and offered them bread that never goes old.
 @ same; sad; mood=night
 He had heard something like that before. When he first had the idea, his own partners told him that if there was a better {vacuum}vacuum cleaner, Hoover would have invented it already. It is a wonderful sentence. If you believe it, you never have to change anything again.
-@ a colourful Tokyo department store with a pink machine on a stand; amazed; extras=2; act=walk_in
+@ a colourful modern department store with a pink machine on a stand; amazed; extras=2; act=walk_in
 One country said yes. In 1983 his machine came out in {globe}Japan. It was called the G-Force. It was bright pink. You ordered it from a catalogue, and it cost about 2,000 dollars.
 @ same; smug; joke
 For that money you could hire somebody to clean the house. But then you would not have a pink vacuum cleaner to show your guests.

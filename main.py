@@ -553,7 +553,8 @@ def ass_time(t):
 
 def write_ass(words, path, hook_text="", skip=()):
     stats = [st for st in fx.find_stats(words, min_gap=5.0, start_after=3.2)
-             if not any(a - 0.5 <= st[0] <= b for a, b in skip)]  # no pop-ups on top of charts
+             if not re.fullmatch(r"(?:[A-Z]+ )?(1[89]|20)\d\d", st[1])  # a year alone says nothing
+             and not any(a - 0.5 <= st[0] <= b for a, b in skip)]  # no pop-ups on top of charts
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n"
         "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,"

@@ -28,9 +28,9 @@ facts:
 - Christmas is not a public holiday in Japan; only about 1 percent of people are Christian.
 
 == One
-@ a snowy Tokyo shopping street at night with warm lights; amazed; mood=warm
+@ a snowy narrow street at night with red paper lanterns and warm windows; amazed; mood=warm
 In Japan, Christmas dinner often looks like this. A {bucket}bucket of fried chicken. And if you did not order it weeks ago, you may be out of luck.
-@ a long queue in front of a bright red fast food shop in the snow; excited; extras=3
+@ a bright red diner with a plain awning in the snow at night; excited; extras=3
 About 3.6 million families do it every year. Some shops sell ten times more than on a normal day.
 @ a small Japanese living room with a low table; thinking; joke
 It is a strange tradition. Very few people in Japan are Christian. Christmas is not even a day off.
@@ -38,7 +38,7 @@ It is a strange tradition. Very few people in Japan are Christian. Christmas is 
 It goes back to one man. Takeshi Okawara ran the first KFC in the country. It opened in 1970.
 @ same; excited; prop=lightbulb
 Then he had an idea. In one version of the story, he heard foreigners say that they missed their turkey. So he offered them the next best {bird}bird.
-@ a 1970s Tokyo street with colourful posters; happy; extras=2; sign=1974
+@ a 1970s city street with colourful shop windows; happy; extras=2; mood=gold
 In 1974 the whole country heard the message: Kentucky for Christmas. There was no old tradition in the way. So KFC simply {tree}made one.
 @ same; amazed; prop=crown
 And the store manager? He later became the {crown}boss of KFC in Japan.
