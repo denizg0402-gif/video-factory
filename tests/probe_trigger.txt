@@ -1,1 +1,1 @@
-write make short wiki=New Coke brand=Coca-Cola name=New Coke seed=2 topic=The New Coke Flop That Made America Beg for the Old Formula
+write make short wiki=New Coke brand=Coca-Cola name=New Coke seed=3 topic=The New Coke Flop That Made America Beg for the Old Formula

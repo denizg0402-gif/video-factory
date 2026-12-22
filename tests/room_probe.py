@@ -45,6 +45,7 @@ try:
     pick = {"topic": opt["topic"], "brand": opt["brand"], "wiki": opt["wiki"], "facts": w["facts"], "funny": w["funny"],
             "sources": w["sources"], "source_text": w["source_text"]}
     agents.deepen(llm.ask_light, pick, want=34 if kind == "long" else 20, parts=4 if kind == "long" else 2)
+    room._with_article(pick)
     res["facts"], res["research_seconds"] = pick["facts"], round(time.time() - t)
     texts.append(room.sheet(pick))
     save()
@@ -66,7 +67,18 @@ try:
             res["who"][mid] = row
             save()
     else:
+        old_draft = room.draft
+
+        def keep(*a, **k):  # every draft is kept for reading, not only the winner
+            x = old_draft(*a, **k)
+            if x:
+                texts.append(f"######## DRAFT {x['writer']} ear {ear.score(room.scenes_of(x)):.0f}\n{room.plain(x)}")
+                save()
+            return x
+        room.draft = keep
+        t = time.time()
         d = room.make(pick, kind, opt.get("name", opt["brand"]), seed=int(opt.get("seed", 1)))
+        res["room_seconds"] = round(time.time() - t)
         res["made"] = {k: d.get(k) for k in ("writer", "words", "ear", "exam")}
         texts.append(room.plain(d) + "\n\n######## WITH PICTURES\n" + room.body(d))
         res["ok"] = True

@@ -15,7 +15,9 @@ os.chdir(ROOT)
 sys.modules.setdefault("edge_tts", types.ModuleType("edge_tts"))
 os.environ["GEMINI_API_KEY"] = "test"
 
+import agents  # noqa: E402
 import ear  # noqa: E402
+agents.article_text = lambda pick, limit=60000: ""   # no network in this test
 import gates  # noqa: E402
 import library  # noqa: E402
 import llm  # noqa: E402
@@ -94,7 +96,7 @@ def fake(mid, prompt, temperature=0.9, **kw):
     if "possible first scenes" in prompt:
         return json.dumps({"best": 1 + [x[3:] for x in prompt.split("\n") if re.match(r"\d\. ", x)].index(
             "Play-Doh was made to clean dirty walls. It is on the hands of children today. That was never the plan."), "why": "clear"})
-    if "Write the complete narration" in prompt:
+    if "Output only the finished narration" in prompt:
         t = room.plain(ref, "short")
         if "nemotron" in mid:   # the second writer invents a number and writes stiffly
             t = t.replace("Every child knows this", "In 1807, precisely 77 children subsequently utilised this")

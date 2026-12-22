@@ -55,7 +55,7 @@ def _problems(d, kind):
     import ear  # noqa: PLC0415
     import gates  # noqa: PLC0415
     pick = d.get("pick") or {}
-    source = " ".join([str(pick.get("source_text", "")), " ".join(pick.get("facts") or [])])
+    source = " ".join([str(pick.get("source_text", "")), str(pick.get("article", "")), " ".join(pick.get("facts") or [])])
     bad = gates.check_only(d.get("scenes") or [], source, kind)
     if ear.score(d.get("scenes") or []) < MIN_EAR:
         bad.append("does not sound good enough")
@@ -175,8 +175,8 @@ def fill(n=2):
             misses += 1
             continue
         pick = data.get("pick") or {}
-        if len(str(pick.get("source_text", ""))) > 30000:
-            pick["source_text"] = pick["source_text"][:30000]
+        for k in ("source_text", "article"):  # enough to check the script against, not a whole library in every file
+            pick[k] = str(pick.get(k) or "")[:45000]
         if isinstance(data.get("o"), dict):
             data["o"].pop("_pick", None)
         bad = _problems(data, kind)

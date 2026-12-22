@@ -63,7 +63,7 @@ def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5):
     todo = [m for m in (order or writers()) if m not in _dead and family(m) not in avoid]
     for mid in todo[:tries]:
         try:
-            text = llm.call_id(mid, prompt, temperature=temperature)
+            text = llm.call_id(mid, prompt, temperature=temperature, timeout=200)
             val = check(text)
             if val:
                 return val, mid
@@ -116,7 +116,7 @@ A MORAL     This shows that success can make companies blind.
 US          When the news is bad, everybody checks. When the news is too good, nobody does."""
 
 TRUTH = """THE TRUTH
-- Every fact, name, number, date, place and reaction must be on the FACT SHEET. If it is not there, it did not happen.
+- Every fact, name, number, date, place and reaction must be in the ARTICLE or on the FACT SHEET. If it is not there, it did not happen.
 - Never invent feelings, dialogue, weather, laughing people, expert opinions or "critics said". You may imagine things only
   when it is obvious that you do ("Imagine that you are...").
 - Legends are told as legends ("so the story goes", "as he told it later")."""
@@ -168,8 +168,12 @@ THE SCRIPT
 """
 
 
-def sheet(pick):
-    return "FACT SHEET\n" + "\n".join(f"F{i + 1}. {f}" for i, f in enumerate(pick["facts"])) + "\n" + (
+def sheet(pick, full=True):
+    """What the writers may know: the checked facts and, for the people who write, the whole article they come from - a good
+    writer finds the telling detail and the reason behind it himself."""
+    art = str(pick.get("article") or "")[:42000] if full else ""
+    return ("THE ARTICLE (everything true is in here or in the facts below; read it like a detective: who wanted what, why did it seem clever, what did "
+            "they overlook, which small detail would you tell a friend?)\n<<<\n" + art + "\n>>>\n\n" if art else "") + "FACT SHEET\n" + "\n".join(f"F{i + 1}. {f}" for i, f in enumerate(pick["facts"])) + "\n" + (
         "Small odd details (true, good for humour):\n" + "\n".join("- " + str(f) for f in pick.get("funny") or []) + "\n"
         if pick.get("funny") else "")
 
@@ -458,7 +462,7 @@ def draft(pick, kind, name, mid, seed=0):
 
 def source_of(pick):
     return "\n".join(["- " + str(f) for f in pick["facts"]] + ["- " + str(f) for f in pick.get("funny") or []]
-                     + [str(pick.get("source_text") or "")])
+                     + [str(pick.get("article") or pick.get("source_text") or "")])
 
 
 def known_numbers(pick):
@@ -682,7 +686,7 @@ def opening(d, pick, kind, name):
               "EXAMPLES of our openings\n- This man owned ten percent of Apple. He sold it after twelve days. For 800 dollars.\n- In 1989, an American soft drink company bought "
               "seventeen submarines. It also bought a cruiser, a frigate and a destroyer. Nobody at Pepsi knew how to sail them. Nobody needed to. They were payment.\n"
               "- The best cooks in the world are afraid of a company that makes car tires. And that was the plan from the start.\n\n"
-              + sheet(pick) + f"\nSCENE 1 NOW: {now}\nSCENE 2: {second}\n\nAnswer with 5 lines, each starting with a dash. Nothing else.")
+              + sheet(pick, full=False) + f"\nSCENE 1 NOW: {now}\nSCENE 2: {second}\n\nAnswer with 5 lines, each starting with a dash. Nothing else.")
 
     def ok(text):
         found = [re.sub(r"^\s*(?:[-*\u2022]|\d+[.)])\s*", "", x).strip().strip('"') for x in text.splitlines()
@@ -722,16 +726,23 @@ def opening(d, pick, kind, name):
 
 
 def _drafts(pick, kind, name, seed, want):
-    """Scripts by different people: first one from each model family, then other models of the same family."""
-    out, asked = [], 0
-    for same_family in (False, True):
-        for mid in writers():
-            if len(out) >= want or asked >= want + 4:
-                return out
-            if mid in _dead or any(mid == x["writer"] for x in out) or (not same_family and any(family(mid) == family(x["writer"]) for x in out)):
-                continue
-            asked += 1
-            d = draft(pick, kind, name, mid, seed + len(out))
+    """Scripts by different people, written at the same time: first one from each model family, then other models of a family."""
+    from concurrent.futures import ThreadPoolExecutor
+    out, asked = [], set()
+    while len(out) < want and len(asked) < want + 5:
+        free = [m for m in writers() if m not in asked]
+        fams = {family(x["writer"]) for x in out}
+        team = []
+        for mid in free:  # one from each family that has not delivered yet
+            if family(mid) not in fams | {family(m) for m in team}:
+                team.append(mid)
+        team = (team + [m for m in free if m not in team])[:want - len(out)]
+        if not team:
+            break
+        asked |= set(team)
+        with ThreadPoolExecutor(max_workers=len(team)) as pool:
+            done = list(pool.map(lambda x: draft(pick, kind, name, x[1], seed + x[0]), enumerate(team, len(out))))
+        for mid, d in zip(team, done):
             if d:
                 d.update(name=name, topic=pick["topic"], brand=pick.get("brand", ""))
                 out.append(d)
@@ -740,9 +751,19 @@ def _drafts(pick, kind, name, seed, want):
     return out
 
 
+def _with_article(pick):
+    if not pick.get("article"):
+        try:
+            pick["article"] = agents.article_text(pick, 60000)
+        except Exception as e:  # noqa: BLE001
+            print("Room: the article is not available, facts only:", str(e)[:80])
+            pick["article"] = ""
+
+
 def make(pick, kind, name, S=None, seed=None, want=None):
     """The whole way from facts to a finished script. Raises SystemExit when the result is not good enough."""
     seed = random.randrange(1000) if seed is None else seed
+    _with_article(pick)
     if len(pick.get("facts") or []) < SIZE[kind]["facts"]:
         raise SystemExit(f"only {len(pick.get('facts') or [])} facts: too thin for the writers' room")
 
