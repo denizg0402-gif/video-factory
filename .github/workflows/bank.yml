@@ -37,6 +37,7 @@ jobs:
           python -u casting.py        # once a month: which free models write best today?
           python -u bank.py fill 2
       - name: Save the bank
+        if: always()   # what is finished is kept even when the shift is stopped
         run: |
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
