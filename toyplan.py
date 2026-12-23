@@ -18,6 +18,7 @@ import objects
 import props
 import rig
 import scene as scene_mod
+import storyboard
 
 FPS = 24
 SHOT_MAX, SHOT_MIN, IDEAL = 3.1, 1.25, 2.3
@@ -138,6 +139,19 @@ def says(words, a, b, emo):
     return out[:3]
 
 
+def _said(sc, words, a, b, emo):
+    """The gestures of a shot: first what the storyboard wants, then what the words suggest."""
+    out = []
+    for idx, key, n, play, detail, _feel in sc.get("plays") or []:
+        s = objects._moment(words, max(0, idx), key, n)
+        if play == "say" and a - 0.05 <= s < b - 0.4:
+            out.append([round(max(0.0, s - a), 3), detail])
+    for x in says(words, a, b, emo):
+        if all(abs(x[0] - y[0]) >= 0.9 for y in out) and x[1] not in [y[1] for y in out]:
+            out.append(x)
+    return sorted(out)[:3]
+
+
 def place_for(desc, seed=0):
     """The toy place (toy/sets.py) that fits the description of a scene."""
     t = f" {str(desc or '').lower()} "
@@ -217,10 +231,16 @@ def _moments(sc, words, sec, state, first, vertical=True):
     out, taken = [], []
     most = 1 if vertical else 3
     offers = cutaway.candidates(words, sec, pops, {m[1] for m in marks})
+    if sc.get("plays"):                     # the storyboard has read the whole story: its choice comes first, the rules fill the holes
+        for idx, key, n, play, detail, feel in sc["plays"]:
+            if play == "say" or idx < 0:
+                continue
+            s = objects._moment(words, idx, key, n)
+            offers.append((5.75 + 0.01 * (play in ("stamp", "give", "get", "make")), s - 0.1, s + 1.5, dict(show="board", play=play, detail=detail, feel=feel, t=s)))
     offers += [(pts - 0.7 * state["plays"].get(it["show"], 0), s - 0.1, s + 1.5, it) for pts, s, it in meanings(words, sec)]
     for pts, t0, t1, item in sorted(offers, key=lambda c: (-c[0], c[1])):
         show = item["show"]
-        if show == "hero" and item["name"].startswith("stamp_"):        # (the 2D sticker is a real stamp here)
+        if show == "hero" and item["name"].startswith("stamp_") and not sc.get("plays"):        # (the 2D sticker is a real stamp here)
             item = dict(show="stamp", word=item["name"][6:].upper().replace("_", " "), good=False)
             t0, show = item.setdefault("t", t0 + 0.08), "stamp"
         if show in PLAYS and state["plays"].get(show, 0) + sum(1 for o in out if o[2]["show"] == show) >= (most + 1 if show == "stamp" else most):
@@ -230,7 +250,9 @@ def _moments(sc, words, sec, state, first, vertical=True):
         key = {"hero": lambda: item["pop"][0] + 0.05, "words": lambda: t0 + 0.12, "year": lambda: t0 + 0.35}.get(show, lambda: item["t"])()
         if first and key < 2.6:
             continue
-        if key > sec - 0.75 or any(abs(key - x) < 2.0 for x in taken):
+        if key > sec - 0.75 or any(abs(key - x) < (1.7 if sc.get("plays") else 2.0) for x in taken):
+            continue
+        if show == "hero" and item["name"].startswith("stamp_"):
             continue
         if show == "hero":
             name = objects.ALIAS.get(item["name"], item["name"])
@@ -263,6 +285,8 @@ def _act_for(item, sc, emo, rnd, state):
     """The play for one moment: its fields for toy/acts.py."""
     show = item["show"]
     bad = item.get("low") or emo in ("sad", "worried", "shocked", "angry")
+    if show == "board":
+        return storyboard.act(item["play"], item["detail"], item["feel"])
     if show == "stamp":
         return dict(act="stamp", word=item["word"], good=item["good"], emo2="excited" if item["good"] else emo if bad else "shocked")
     if show == "trend":
@@ -324,6 +348,9 @@ def _filler(sc, words, a, b, k, emo, rnd, state):
     said = [cutaway._bare(w) for w, s, _e in words if a - 0.2 <= s < b]
     low = {w for w in said}
     d = dict(emo2=emo)
+    for idx, key, n, play, _detail, feel in sc.get("plays") or []:      # he only speaks here: the feeling of this sentence
+        if play == "say" and feel and a - 0.05 <= objects._moment(words, max(0, idx), key, n) < b:
+            d["emo2"] = emo = feel
     gag = sc.get("gag") if sc.get("gag") in ("jump", "fall_over", "spin") and not sc.get("_gag_done") else None
     extras = max(0, min(3, int(sc.get("extras") or 0)))
     if gag:
@@ -333,7 +360,7 @@ def _filler(sc, words, a, b, k, emo, rnd, state):
     if k == 0 and sc.get("action") in ("walk_in", "walk_across") and state["last"] != "walk":
         return dict(d, act="walk")
     if (any(GROUP.match(w) for w in low) or extras >= 2) and state["last"] != "group" and rnd.random() < 0.75:
-        return dict(d, act="group", crowd_emo=emo if emo in ("angry", "sad", "worried", "shocked") else "excited", says=says(words, a, b, emo))
+        return dict(d, act="group", crowd_emo=emo if emo in ("angry", "sad", "worried", "shocked") else "excited", says=_said(sc, words, a, b, emo))
     if any(DEAL.match(w) for w in low) and state["last"] != "two" and state["deals"] < 2:
         state["deals"] += 1
         return dict(d, act="two", how="deal")
@@ -346,13 +373,14 @@ def _filler(sc, words, a, b, k, emo, rnd, state):
     d.update(act="talk", frame=frame, move=rnd.choice(MOVES), extras=extras if frame in ("wide", "medium", "high") else 0)
     if sc.get("effect") == "confetti":
         d["effect"] = "confetti"
-    d["says"] = says(words, a, b, emo)
+    d["says"] = _said(sc, words, a, b, emo)
     return d
 
 
 SOUND = {"thing": [(-0.27, "swish"), (0.0, "pop")], "hero": [(-0.26, "swish"), (0.0, "boom")], "number": [(-0.2, "pop"), (0.42, "ding")], "share": [(-0.25, "pop"), (0.7, "ding")],
          "money": [(-0.2, "whoosh"), (0.45, "kaching")], "year": [(0.05 + 0.13 * k, "tick") for k in range(7)] + [(0.98, "pop")], "news": [(0.0, "whoosh"), (0.5, "pop")],
-         "bars": [(0.0, "swish"), (0.3, "pop"), (0.6, "pop")], "stamp": [(-0.24, "whoosh"), (0.0, "boom")], "trend": [(-0.2, "zip"), (0.9, "ding")], "queue": [(0.0, "murmur")],
+         "bars": [(0.0, "swish"), (0.3, "pop"), (0.6, "pop")], "stamp": [(-0.24, "whoosh"), (0.0, "boom")], "give": [(-0.2, "swish"), (0.22, "pop")], "giant": [(0.0, "boom"), (0.15, "boing")], "travel": [(0.0, "zip")], "think": [(-0.4, "tick"), (-0.3, "tick"), (-0.2, "pop"), (0.0, "sparkle")],
+         "smash": [(0.0, "boom"), (0.05, "crackle")], "eat": [(0.42 * k, "tick") for k in range(3)], "versus": [(0.0, "boom"), (0.25, "ding"), (0.48, "boom")], "trash": [(-0.05, "swish"), (0.4, "pop")], "trend": [(-0.2, "zip"), (0.9, "ding")], "queue": [(0.0, "murmur")],
          "clock": [(0.12 * k, "tick") for k in range(14)], "make": [], "run": [], "rain": [(0.0, "kaching"), (0.5, "sparkle")], "two": [], "desk": [(-0.05, "tick")], "group": [(0.0, "murmur")], "walk": [], "talk": [], "words": [], "loop": []}
 
 
@@ -368,6 +396,8 @@ def sounds(shot):
         ev.append((t + at + 0.8, "deflate"))
     if act == "trend" and not shot.get("up"):
         ev = [(t + at - 0.1, "slide_down"), (t + at + 0.85, "boom")]
+    if act == "give" and shot.get("refuse"):
+        ev = [(t + at - 0.2, "swish"), (t + at + 0.4, "deflate")]
     if act == "make":
         gap = 0.42 if shot["sec"] > 1.9 else 0.32
         ev = [(t + at + gap * k, "tick" if k < 2 else "pop") for k in range(3)] + [(t + at + gap * k, "step") for k in range(3)] + [(t + at + 2 * gap + 0.3, "sparkle")]
@@ -448,6 +478,9 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
             if head and sc.get("pops"):     # the director's marks count words from the start of the scene
                 gone = sum(1 for x in words if x[1] < head - 0.05)
                 sub["pops"] = [[m[0] - gone, m[1], m[2], max(1, m[3] - gone)] for m in sc["pops"] if m[0] >= gone]
+            if head and sc.get("plays"):
+                gone = sum(1 for x in words if x[1] < head - 0.05)
+                sub["plays"] = [[m[0] - gone, m[1], max(1, m[2] - gone)] + m[3:] for m in sc["plays"] if m[0] >= gone]
             length = end - head
             for k, (a, b, m) in enumerate(_starts(rest, length, _moments(sub, rest, length, state, i == 0 and head == 0))):
                 if m:
@@ -470,7 +503,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                 d = dict(shots[0], ending=True) if shots and shots[0]["act"] == "loop" else dict(act="talk", emo2=emo, at=0.4, **base)
             else:
                 d = dict(base, **d)
-                if d["act"] in ("hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend"):
+                if d["act"] in ("hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend", "versus"):
                     state["stage"] += 1
                     c = STAGES[state["stage"] % len(STAGES)]
                     if d.get("low"):
@@ -504,7 +537,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         if d["act"] not in ("money", "news") and all(abs(d["t0"] - x[0]) > 0.22 for x in ev):
             ev.append((d["t0"], "swish" if k % 2 == 0 else "tick"))
     mute = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] == "words"]
-    free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue")]
+    free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue", "give", "travel")]
     return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free}
 
 
@@ -533,7 +566,7 @@ def describe(plan):
     """One line per shot, for people."""
     out = []
     for d in plan["shots"]:
-        more = d.get("name") or d.get("headline") or d.get("word") or (("up" if d["up"] else "down") if "up" in d else "") or " ".join(f"{q}@{x}" for x, q in d.get("says") or []) or " ".join(w for w, _ in d.get("words", [])) or (
+        more = " ".join(x for x in (d.get("name"), d.get("name2")) if x) or d.get("headline") or d.get("word") or (("up" if d["up"] else "down") if "up" in d else "") or " ".join(f"{q}@{x}" for x, q in d.get("says") or []) or " ".join(w for w, _ in d.get("words", [])) or (
             f"{d.get('prefix', '')}{d['value']}{d.get('suffix', '')} {d.get('label', '')}" if "value" in d else "")
         out.append(f"{d['t0']:6.2f} {d['sec']:4.1f}s {d['act']:7s} {d.get('way') or d.get('how') or d.get('frame') or '':7s} {d['place']:10s} {d['emo']:>8s}->{d.get('emo2', ''):8s} {more}")
     return "\n".join(out)

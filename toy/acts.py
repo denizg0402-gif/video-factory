@@ -1124,7 +1124,12 @@ def travel(s):
             clouds.append(c)
     else:
         clouds = []
-    puffs = [] if fly else [(dust((-way * half + 2 * way * half * (k + 0.2) / 6 - way * 0.5, 0.05, 0), n=5, r=0.3, seed=k), (k + 0.2) / 6) for k in range(6)]
+    if name in ("ship", "submarine"):           # the street becomes the sea
+        blue, foam = T.mat("#3f8fd6", 0.25, coat=0.6), T.mat("#eef8ff", 0.8)
+        T.block((18, 5.0, 0.10), blue, loc=(0, 0.6, 0.05), bevel=0.02)
+        for k in range(34):
+            T.ball((0.34, 0.22, 0.13), blue if k % 3 else foam, loc=(-5.1 + 0.62 * (k % 17), -0.62 - 0.55 * (k // 17), 0.09), n=20)
+    puffs = [] if fly or name in ("ship", "submarine") else [(dust((-way * half + 2 * way * half * (k + 0.2) / 6 - way * 0.5, 0.05, 0), n=5, r=0.3, seed=k), (k + 0.2) / 6) for k in range(6)]
     cam = camera(s, "wide", z=1.30, up=1.35, d=5.9, move="still")
 
     def update(t):

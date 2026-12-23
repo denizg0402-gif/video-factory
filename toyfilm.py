@@ -22,6 +22,7 @@ import badge
 import covers
 import fx
 import rig
+import storyboard
 import toyplan
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -58,6 +59,7 @@ def prepare(kind, scenes, voiced, cast, data, all_words, total, voice_wav, music
     DIR.mkdir()
     frames = round(total * toyplan.FPS)
     levels = loudness(voice_wav, frames)
+    storyboard.board(scenes, data["title"], vertical=kind == "short")
     r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=kind == "short")
     plate = toyplan.plate_time(r["free"], total)
     write_ass(all_words, DIR / "captions.ass", data.get("hook_text", ""), [(0.0, 1e9)], r["mute"])

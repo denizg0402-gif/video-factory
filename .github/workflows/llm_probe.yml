@@ -26,6 +26,7 @@ jobs:
           case "$(head -c 40 tests/probe_trigger.txt)" in
             idle*) echo "nothing to test"; exit 0 ;;
             census*) python tests/model_census.py ;;
+            board*) python -u tests/board_probe.py 2>&1 | tee probe_log.txt ;;
             write*) python -u tests/room_probe.py 2>&1 | tee probe_log.txt ;;
             *) python tests/llm_probe.py ;;
           esac
