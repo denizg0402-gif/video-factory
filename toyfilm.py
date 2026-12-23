@@ -99,7 +99,7 @@ def parts(n=18):
 
 def found(folder, frames):
     """Path per picture; short holes are bridged. None when too much is missing."""
-    have = {int(pathlib.Path(p).stem): p for p in glob.glob(os.path.join(folder, "**", "*.png"), recursive=True) if pathlib.Path(p).stem.isdigit() and os.path.getsize(p) > 5000}
+    have = {int(pathlib.Path(p).stem): p for p in glob.glob(os.path.join(folder, "**", "*.*"), recursive=True) if p.endswith((".png", ".jpg")) and pathlib.Path(p).stem.isdigit() and os.path.getsize(p) > 5000}
     out, holes = [], 0
     for k in range(frames):
         if k in have:

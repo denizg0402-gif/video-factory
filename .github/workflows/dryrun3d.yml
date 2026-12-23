@@ -2,7 +2,7 @@ name: Dry run 3D
 
 # The whole way of a 3D Short with the real voice, WITHOUT publishing anything: script of the shelf -> 2D video and shooting
 # plan -> pictures drawn by many machines at once -> film, inspection. Runs when tests/dryrun3d_trigger.txt changes
-# ("images=0" keeps the daily picture allowance, "story=S03" picks a script).
+# ("images=0" keeps the daily picture allowance, "story=S03" picks a script, "kind=long story=L01" makes a long video).
 on:
   push:
     paths: ["tests/dryrun3d_trigger.txt"]
@@ -21,7 +21,7 @@ env:
 jobs:
   make:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     outputs:
       parts: ${{ steps.parts.outputs.parts }}
     steps:
@@ -42,7 +42,8 @@ jobs:
         run: |
           IMG=$(grep -o "images=[0-9]*" tests/dryrun3d_trigger.txt | cut -d= -f2); export AI_IMAGE_BUDGET=${IMG:-0}
           ST=$(grep -o "story=[A-Z0-9]*" tests/dryrun3d_trigger.txt | cut -d= -f2); if [ -n "$ST" ]; then export SHELF_ONLY=$ST; fi
-          python main.py > run.log 2>&1 || { tail -40 run.log; exit 1; }
+          P=main.py; if grep -q "kind=long" tests/dryrun3d_trigger.txt; then P=long_video.py; fi
+          python $P > run.log 2>&1 || { tail -40 run.log; exit 1; }
           grep -A60 "3D plan" run.log | head -70
       - id: parts
         run: python toyfilm.py parts 18
@@ -54,7 +55,7 @@ jobs:
     needs: make
     if: needs.make.outputs.parts != '' && needs.make.outputs.parts != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
@@ -75,7 +76,7 @@ jobs:
     needs: [make, draw]
     if: always() && needs.make.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -90,7 +91,7 @@ jobs:
       - name: Film and inspection
         run: |
           python toyfilm.py assemble frames | tee work3d/assemble.txt; echo "assemble: ${PIPESTATUS[0]}" >> work3d/assemble.txt
-          rc=0; python qc.py short >> work3d/assemble.txt 2>&1 || rc=$?; echo "QC $rc" >> work3d/assemble.txt; python studio.py decide short >> work3d/assemble.txt 2>&1 || true; tail -20 work3d/assemble.txt
+          rc=0; K=$([ -f output/long.mp4 ] && echo long || echo short); python qc.py $K >> work3d/assemble.txt 2>&1 || rc=$?; echo "QC $rc" >> work3d/assemble.txt; python studio.py decide $K >> work3d/assemble.txt 2>&1 || true; tail -20 work3d/assemble.txt
       - uses: actions/upload-artifact@v4
         with: {name: toy-film, path: output, retention-days: 5}
       - name: Previews
