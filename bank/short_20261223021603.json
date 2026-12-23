@@ -1,0 +1,365 @@
+{
+ "title": "How Airbnb Sold $30K Cereal to Pay Rent",
+ "alt_titles": [
+  "Why Airbnb Started on an Air Mattress",
+  "Inside Airbnb's $30K Cereal Sale",
+  "How a Design Conference Created Airbnb",
+  "What Airbnb Really Sold Before Homes",
+  "Airbnb's Cereal Boxes That Kept the Lights On"
+ ],
+ "topic": "Airbnb's Cereal Boxes That Kept the Lights On",
+ "brand": "Airbnb",
+ "name": "Airbnb",
+ "angle": "THE COMEBACK: a company that almost died and came back",
+ "hook_text": "BROKE ROOMMATES MADE $30K",
+ "covers": [
+  [
+   "BROKE ROOMMATES",
+   "MADE $30K"
+  ],
+  [
+   "SOLD POLITICAL",
+   "CEREAL"
+  ],
+  [
+   "NAMED AFTER",
+   "OBAMA MCCAIN"
+  ]
+ ],
+ "description": "Would you buy a cereal box named after a politician to save your business? 👇",
+ "scenes": [
+  {
+   "background": "a messy apartment living room with an air mattress on the floor",
+   "image_prompt": "a messy apartment living room with an air mattress on the floor",
+   "search": "a messy apartment living room with an air mattress on the floor",
+   "narration": "Brian Chesky and Joe Gebbia were roommates with rent due and no money. They hosted travelers on an air mattress. Breakfast was included.",
+   "emotion": "worried",
+   "show_character": true,
+   "rival": false,
+   "extras": 1,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     12,
+     "cash",
+     "money",
+     23
+    ]
+   ]
+  },
+  {
+   "background": "a messy apartment living room with an air mattress on the floor",
+   "image_prompt": "a messy apartment living room with an air mattress on the floor",
+   "search": "a messy apartment living room with an air mattress on the floor",
+   "narration": "They put an air mattress in the living room. A conference brought travelers who needed sleep. You thought you would never sleep on a stranger's floor.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "walk_in",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     12,
+     "van",
+     "travelers",
+     26
+    ]
+   ]
+  },
+  {
+   "background": "a messy apartment living room with an air mattress on the floor",
+   "image_prompt": "a messy apartment living room with an air mattress on the floor",
+   "search": "a messy apartment living room with an air mattress on the floor",
+   "narration": "The website launched. Almost no guests came. Rent was due again. They were out of money. You knew what happened when bills arrived with no cash.",
+   "emotion": "worried",
+   "show_character": true,
+   "rival": false,
+   "extras": 1,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "crisis",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     21,
+     "envelope",
+     "bills",
+     26
+    ]
+   ]
+  },
+  {
+   "background": "a busy convention hall with political banners and cereal boxes",
+   "image_prompt": "a busy convention hall with political banners and cereal boxes",
+   "search": "a busy convention hall with political banners and cereal boxes",
+   "narration": "They sold cereal named after the 2008 presidential candidates, Barack Obama and John McCain, at the Democratic National Convention. It was not beds. You asked why anyone would eat a politician's breakfast.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 3,
+   "action": "stand",
+   "prop": "box",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     2,
+     "box",
+     "cereal",
+     32
+    ]
+   ]
+  },
+  {
+   "background": "a busy convention hall with political banners and cereal boxes",
+   "image_prompt": "a busy convention hall with political banners and cereal boxes",
+   "search": "a busy convention hall with political banners and cereal boxes",
+   "narration": "People bought the cereal at the Democratic National Convention. They raised thirty thousand dollars in cash. You would sell anything to keep a company alive.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 3,
+   "action": "stand",
+   "prop": null,
+   "effect": "money_rain",
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     13,
+     "money_bag",
+     "dollars",
+     25
+    ]
+   ]
+  },
+  {
+   "background": "a modern startup incubator office with mentors at tables",
+   "image_prompt": "a modern startup incubator office with mentors at tables",
+   "search": "a modern startup incubator office with mentors at tables",
+   "narration": "Computer programmer Paul Graham invited them to Y Combinator. The incubator gave them money and training. You wondered if a little cash could save the company.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "stand",
+   "prop": "contract",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     1,
+     "laptop",
+     "programmer",
+     26
+    ]
+   ]
+  },
+  {
+   "background": "a laptop screen showing the new Airbnb.com homepage",
+   "image_prompt": "a laptop screen showing the new Airbnb.com homepage",
+   "search": "a laptop screen showing the new Airbnb.com homepage",
+   "narration": "They shortened the name to Airbnb.com. People stopped thinking about air mattresses. You thought a name could not matter until it did.",
+   "emotion": "amazed",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "laptop",
+   "effect": "sparkles",
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     3,
+     "laptop",
+     "name",
+     22
+    ]
+   ]
+  },
+  {
+   "background": "a messy apartment living room with an air mattress on the floor",
+   "image_prompt": "a messy apartment living room with an air mattress on the floor",
+   "search": "a messy apartment living room with an air mattress on the floor",
+   "narration": "So would you sell cereal to keep the lights on? Because one night in 2007, two friends needed rent money.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": true,
+   "chart": null,
+   "pops": [
+    [
+     8,
+     "lightbulb",
+     "lights",
+     20
+    ]
+   ]
+  }
+ ],
+ "cast": {
+  "main": {
+   "mustache": false,
+   "beard": false,
+   "glasses": true,
+   "hat": "none",
+   "gender": "male",
+   "gender_checked": true,
+   "hair": "short",
+   "suit_color": "#2C3E50"
+  },
+  "rival": null
+ },
+ "tags": [
+  "Airbnb",
+  "Airbnb history",
+  "Airbnb story",
+  "Airbnb documentary",
+  "Airbnb's Cereal Boxes Kept",
+  "airbnb youtube history",
+  "delete airbnb history",
+  "how airbnb works",
+  "comeback story",
+  "business turnaround",
+  "business stories",
+  "animated business story",
+  "Boardroom Tales"
+ ],
+ "localizations": {
+  "es": {
+   "title": "Cómo Airbnb vendió cereal de $30K para pagar la renta",
+   "description": "¿Comprarías una caja de cereal con el nombre de un político para salvar tu negocio? 👇"
+  },
+  "pt": {
+   "title": "Como o Airbnb vendeu cereal de $30K para pagar o aluguel",
+   "description": "Você compraria uma caixa de cereal com o nome de um político para salvar seu negócio? 👇"
+  },
+  "fr": {
+   "title": "Comment Airbnb a vendu des céréales à 30K$ pour payer le loyer",
+   "description": "Achèteriez-vous une boîte de céréales au nom d'un politicien pour sauver votre entreprise ? 👇"
+  },
+  "de": {
+   "title": "Wie Airbnb 30.000-$-Cereal verkaufte, um Miete zu zahlen",
+   "description": "Würdest du eine Cereal-Box mit dem Namen eines Politikers kaufen, um dein Geschäft zu retten? 👇"
+  }
+ },
+ "sources": [
+  "Wikipedia: Airbnb"
+ ],
+ "pick": {
+  "topic": "Airbnb's Cereal Boxes That Kept the Lights On",
+  "brand": "Airbnb",
+  "facts": [
+   "In August 2017, Airbnb cancelled numerous bookings and closed accounts belonging to attendees of the white supremacist Unite the Right rally organized by Jason Kessler in Charlottesville, Virginia, citing its terms of service.",
+   "In July 2016, former attorney general Eric Holder was hired to help craft an anti-discrimination policy for Airbnb after reports showed hosts were refusing to accept lodging requests from guests whose names suggested that they were black.",
+   "In 2025, a lawsuit was filed against Airbnb alleging that it was complicit in price gouging by hosts after the California wildfires.",
+   "In 2021, the company paid $7 million to an Australian guest who was raped at knifepoint in New York City on New Year's Eve 2015 at a property rented via the platform.",
+   "In March 2020, a subdistrict court ruling in the Netherlands found that Airbnb charging service fees to both the host and the guest was illegal and that the 30,000 people who had rented as guests have a right for reimbursement if they file claims.",
+   "In 2014, linguist Mark Liberman criticized the extreme length of the legal agreements that Airbnb members are required to accept, with the site's terms of service, privacy policy, and other policies amounting to 55,081 words, or about the size of a short novel.",
+   "In October 2007, in San Francisco, California, roommates Brian Chesky and Joe Gebbia put an air mattress in their living room and turned it into a bed and breakfast during a conference held by the Industrial Designers Society of America.",
+   "In February 2008, Nathan Blecharczyk joined as chief technology officer and the third co-founder of the new venture, which they named \"AirBed & Breakfast\".",
+   "In March 2011, at the South by Southwest conference, Airbnb won the \"app\" award.",
+   "In April 2022, Airbnb instituted a policy of unlimited remote working for almost all its employees.",
+   "In November 2016, Airbnb launched \"experiences\", whereby users can use the platform to book activities.",
+   "In January 2017, along with serial entrepreneurs Gary Vaynerchuk, Ben Leventhal and Mike Montero, Airbnb led a $13 million investment in Resy, a restaurant reservation-booking app.",
+   "In May 2017, the company launched Airbnbmag, a magazine co-published with Hearst Communications.",
+   "The site Airbedandbreakfast.com was launched on August 11, 2008.",
+   "By March 2009, the site had 10,000 users and 2,500 listings.",
+   "In March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses.",
+   "In July 2014, Airbnb revealed design revisions to the site and mobile app and introduced a new logo.",
+   "In April 2015, following the easing of restrictions on U.S. businesses to operate in Cuba, Airbnb expanded to Cuba, making it one of the first U.S. companies to do so.",
+   "During the COVID-19 pandemic, bookings dropped as much as 96% in some cities, and the company pledged $250 million in payouts to hosts to compensate them for guest cancellations due to the pandemic.",
+   "In May 2024, a former Airbnb contractor alleged in a whistleblower complaint that the company had weakened its policies against extremists and dissolved its team that handled removing them from the platform.",
+   "In November 2018, Airbnb announced it would remove approximately 200 listings in Israeli settlements in the occupied West Bank, but reversed its plans in April 2019 and promised to donate any profits from those listings to non-profit organizations.",
+   "On February 12, 2020, Airbnb was listed by the United Nations Human Rights Council as a company operating in West Bank settlements involved in activities that raised particular human rights concerns."
+  ],
+  "funny": [
+   "In October 2007, roommates Brian Chesky and Joe Gebbia turned an air mattress into a bed and breakfast during a conference to help pay rent.",
+   "In February 2008, the founders launched the website Airbedandbreakfast.com on August 11, 2008, offering short-term living quarters and breakfast.",
+   "In March 2011, Airbnb won the \"app\" award at the South by Southwest conference.",
+   "In April 2022, Airbnb announced unlimited remote working for almost all employees."
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia: Airbnb",
+    "uri": "https://en.wikipedia.org/wiki/Airbnb"
+   }
+  ],
+  "story": "After raising $30,000 by selling cereal boxes named after Barack Obama and John McCain, Airbnb used the funds to launch its platform.",
+  "source_text": "### Wikipedia: Airbnb\nAirbnb, Inc. ( AIR-bee-en-BEE, an abbreviation of its original name, \"Airbed and Breakfast\") is an American company operating an online marketplace for short-and-long-term homestays, experiences and services in various countries and regions. It acts as a broker and charges a commission from each booking. Airbnb was founded in 2008 by Brian Chesky, Nathan Blecharczyk, and Joe Gebbia.\n\n\n\n[Airbnb] == History ==\nIn October 2007, in San Francisco, California, to help fund their rent payments, roommates and former schoolmates Brian Chesky and Joe Gebbia came up with an idea of putting an air mattress in their living room and turning it into a bed and breakfast during a conference held by the Industrial Designers Society of America, when travelers had a hard time finding lodging in the city. After the idea was very successful, the pair realized that they had a possible business idea. In February 2008, Nathan Blecharczyk, Chesky's former roommate, joined as the chief technology officer and the third co-founder of the new venture, which they named \"AirBed & Breakfast\". They put together a website that offered short-term living quarters and breakfast for those who were unable to book a hotel in the saturated market. The site Airbedandbreakfast.com was launched on August 11, 2008.\nAfter the founders raised $30,000 by selling cereal named after the two candidates of the 2008 United States presidential election, Barack Obama and John McCain, mostly at the 2008 Democratic National Convention, computer programmer Paul Graham invited the founders to the January 2009 winter training session of his startup incubator, Y Combinator, which provided them with training and $20,000 in funding in exchange for a 6% interest in the company. With the website already built, they used the Y Combinator investment to fly to New York to meet users and promote the site. They returned to San Francisco with a profitable business model to present to West Coast investors. By March 2009, the site had 10,000 users and 2,500 listings.\nIn March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses. At the March 2011 South by Southwest conference, Airbnb won the \"app\" award. In July 2014, Airbnb revealed design revisions to the site and mobile app and introduced a new logo. It also announced a partnership with Concur, an expense reporting service for businesses.\n\nIn 2014, linguist Mark Liberman criticized the extreme length of the legal agreements that Airbnb members are required to accept, with the site's terms of service, privacy policy, and other policies amounting to \"55081 words, or about the size of a short novel, though much less readable\". \nIn April 2015, following the easing of restrictions on U.S. businesses to operate in Cuba, Airbnb expanded to Cuba, making it one of the first U.S. companies to do so. In July 2016, former attorney general Eric Holder was hired to help craft an anti-discrimination policy for Airbnb after reports showed that hosts were refusing to accept lodging requests from guests whose names suggested that they were black. As part of the reform, photos of prospective guests are hidden from hosts until requests for lodging are accepted.\nIn November 2016, Airbnb launched \"experiences\", whereby users can use the platform to book activities. In January 2017, along with serial entrepreneurs Gary Vaynerchuk, Ben Leventhal and Mike Montero, Airbnb led a $13 million investment in Resy, a restaurant reservation-booking app. In May 2017, the company launched Airbnbmag, a magazine co-published with Hearst Communications.\nIn August 2017, Airbnb cancelled numerous bookings, and closed accounts belonging to attendees of the white supremacist Unite the Right rally organized by Jason Kessler in Charlottesville, Virginia, citing its terms of service in which members must \"accept people regardless of their race\n\n[Airbnb] === Corporate office history ===\nIn October 2011, Airbnb established an office in London, its first international office. In early 2012, Airbnb opened offices in Paris, Milan, Barcelona, Copenhagen, Moscow, and São Paulo. These openings were in addition to existing offices in San Francisco, London, Hamburg, and Berlin. In September 2013, the company announced that it would establish its European headquarters in Dublin.\nIn November 2012, Airbnb opened an office in Sydney, its 11th office location, and announced plans to launch the service in Thailand and Indonesia. In December 2012, Airbnb opened an office in Singapore. In April 2022, Airbnb instituted a policy of unlimited remote working for almost all its employees.\n\n\n\n[Airbnb] === Share sales, corporate borrowing and valuation history ===\nIn April 2009, the company received $600,000 in seed money from Sequoia Capital, with Youniversity Ventures partners Jawed Karim, Keith Rabois, and Kevin Hartz participating. Shares were sold for $0.01 each. In November 2010, Greylock Partners and Sequoia Capital invested $7.2 million in a Series A round. Shares were sold for $0.21 each (split adjusted). In July 2011, Andreessen Horowitz, Digital Sky Technologies, General Catalyst, and A Grade Investments partners Ashton Kutcher and Guy Oseary invested $112 million in the company. Shares were sold for $3.21 each (split adjusted). In April 2014, TPG Capital invested $450 million in the company at a valuation of $10 billion. Additional funding was provided by Andreessen Horowitz, Sequoia Capital, Dragoneer Investment Group, T. Rowe Price, and Sherpa Capital. Shares in this round were sold for $20.36 each (split adjusted).\nIn June 2015, General Atlantic, Hillhouse Capital Group, Tiger Management, Kleiner Perkins Caufield & Byers, GGV Capital, China Broadband Capital, and Horizons Ventures invested $1.5 billion in the company. Shares in this round were sold for $46.55 each (split adjusted).\nIn September 2016, Google Capital and Technology Crossover Ventures invested $555.5 million in the company at a valuation of $30 billion. Shares in this round were sold for $52.50 each (split adjusted). In March 2017, Airbnb raised $1 billion in funding, bringing total funding raised to more than $3 billion and valuing the company at $31 billion. Shares in this round were sold for $52.50 each (split adjusted). In April 2020, Silver Lake and Sixth Street Partners acquired $1 billion in shares in the company at an $18 billion valuation and $1 billion in debt at interest rates of 9%–11.5%.\n\n\n\n[Airbnb] === Failure to provide required information to governments ===\nAirbnb has been sued by governments for failure to turn over required information for enforcement of laws related to illegal rentals and collection of hotel tax. These include disputes with New York City, Boston, Miami, and Belgium.\n\n\n\n[Airbnb] === Lawsuits after incidents at properties ===\nIn very rare cases, Airbnb has been sued for safety issues that have occurred at properties rented via the platform including murder, sexual assault, drowning, and extortion by hosts. Airbnb argues it is merely an intermediary; however, victims have successfully sued for negligence when the company was aware of dangerous conditions and failed to act, or due to host liability. Airbnb has noted that its background checks should not be relied on to identify \"all past criminal convictions or sex offender registrations ... or other red flags\" and that convictions for \"murder, terrorism, rape or child molestation\" are not automatic disqualifiers for a host.\nIn 2021, the company paid $7 million to an Australian guest who was raped at knifepoint in New York City on New Year's Eve 2015 at a property rented via the platform.\nWhile all indoor cameras are prohibited on properties listed on Airbnb, even if disclosed, a report by CNN noted that the company \"consistently fails to protect its guests despite knowing hidden cameras are a persistent concern within its industry\" and Airbnb has been sued several times after guests found hidden cameras in properties rented via the platform.\n\n\n\n[Airbnb] === Complicity with price gouging ===\nA lawsuit was filed in July 2025 against Airbnb alleging that it was complicit in price gouging by hosts after the 2025 California wildfires. The lawsuit is still in its early stages.\n\n\n\n[Airbnb] === Legality of service fees in the Netherlands ===\nIn March 2020, a subdistrict court ruling in the Netherlands found that Airbnb charging service fees to both the host and the guest was illegal and that the 30,000 people who had rented as guests have a right for reimbursement if they file claims. Airbnb filed countersuits in an attempt to gain clarity on the ruling.\n\n\n\n[Airbnb] ==== Asia ====\nJapan: Licenses are required; a home can be rented for a maximum of 180 days per year.\nSingapore: Short-term home rentals of less than three months for private properties or less than six months for Housing and Development Board flats are illegal.\nTaiwan: Short-term rentals require approval, a hotel business license, and must pass safety inspections and provide public accident insurance; many short-term rentals are illegal.\n\n\n\n[Airbnb] === Board of Directors ===\nFrom Airbnb's governance section, the following individuals serve on the Board of Directors in 2025:\n\nBrian Chesky, Co‑founder, CEO & Chairman of the Board\nAngela Ahrendts, Independent director and former head of Apple's retail division\nAmrita Ahuja, Chief Financial Officer and Chief Operating Officer of Block\nNathan Blecharczyk, Co‑founder & Chief Strategy Officer\nKenneth Chenault, Independent director and former CEO of American Express.\nEllie Mertz, Independent director and Airbnb's CFO.\nJoe Gebbia, Co‑founder\nJeff (Jeffrey) Jordan, Independent director and former CEO of OpenTable\nAlfred Lin, Independent director and former COO of Zappos\nJames Manyika, Independent director and Senior Partner at McKinsey.\n\n\n\nWashington, D.C.: Licenses are required. If the host does not live on the property, rentals are limited to 90 days each year.\nWeehawken, New Jersey: Short-term rentals under 30 days are banned.\nWest New York, New Jersey: Short-term rentals under 30 days are banned.\n==== Canada ====\nMontreal: Short-term rentals must be in a host's primary residence. Only allowed between June 10 and September 10. Prohibited in certain districts.\nToronto: Licenses are required. Short-term rentals must be in a host's primary residence. Taxes are required.\nVancouver: Licenses are required; cost C$1,108/year. Short-term rentals must be in a host's primary residence.\n==== Asia ====\nJapan: Licenses are required; a home can be rented for a maximum of 180 days per year.\nSingapore: Short-term home rentals of less than three months for private properties or less than six months for Housing and Development Board flats are illegal.\nTaiwan: Short-term rentals require approval, a hotel business license, and must pass safety inspections and provide public accident insurance; many short-term rentals are illegal.\n==== South America ====\nBrazil: Under the Brazilian Tenancy Law, a residential property may be rented for temporary purposes for a period not exceeding 90 days, whether or not it is furnished. In May 2026, the Superior Court of Justice ruled that the use of units in residential condominiums for short stays offered through digital platforms requires a change in the designated use of the property approved by at least two-thirds of the condominium owners. Short- and medium-term furnished rentals are also offered by Brazilian services such as Shortstay, which provides furnished apartments with flexible rental periods and digital contracts.\n=== Finances ===\nThe key trends for Airbnb are (as at the financial year ending December 31):\n=== Board of Directors ===\nFrom Airbnb's governance section, the following individuals serve on the Board of Directors in 2025:\nBrian Chesky, Co‑founder, CEO & Chairman of the Board\nAngela Ahrendts, Independent director and former head of Apple's retail division\nAmrita Ahuja, Chief Financial Officer and Chief Operating Officer of Block\nNathan Blecharczyk, Co‑founder & Chief Strategy Officer\nKenneth Chenault, Independent director and former CEO of American Express.\nEllie Mertz, Independent director and Airbnb's CFO.\nJoe Gebbia, Co‑founder\nJeff (Jeffrey) Jordan, Independent director and former CEO of OpenTable\nAlfred Lin, Independent director and former COO of Zappos\nJames Manyika, Independent director and Senior Partner at McKinsey.\n== Other notable attributes ==\nAirbnb does not have a loyalty program, in part attributed to its lack of business customers.\nAirbnb features a review system in which guests and hosts can rate and review each other after a stay; reviews are not visible until both host and guest have submitted reviews or until the time period to review has closed, a system that aims to improve accuracy and objectivity by removing fears that users will receive a negative review in retaliation if they write one. However, the truthfulness and impartiality of reviews may be adversely affected by concerns that the reviews are not anonymous and prospective hosts may refuse to host a user who generally leaves negative reviews.\n=== Philanthropy ===\nThrough Airbnb.org, the company facilitates and provides free and discounted stays to people impacted by emergencies such as natural disasters, the COVID-19 pandemic, and the Russo-Ukrainian war in partnership with the International Organization for Migration. It was founded in 2012 with $6 million and 400,000 shares of Airbnb stock from the co-founders of Airbnb.\n=== Lawsuits after incidents at properties ===\nIn very rare cases, Airbnb has been sued for safety issues that have occurred at properties rented via the platform including murder, sexual assault, drowning, and extortion by hosts. Airbnb argues it is merely an intermediary; however, victims have successfully sued for negligence when the company was aware of dangerous conditions and failed to act, or due to host liability. Airbnb has noted that its background checks should not be relied on to identify \"all past criminal convictions or sex offender registrations ... or other red flags\" and that convictions for \"murder, terrorism, rape or child molestation\" are not automatic disqualifiers for a host.\nIn 2021, the company paid $7 million to an Australian guest who was raped at knifepoint in New York City on New Year's Eve 2015 at a property rented via the platform.\nWhile all indoor cameras are prohibited on properties listed on Airbnb, even if disclosed, a report by CNN noted that the company \"consistently fails to protect its guests despite knowing hidden cameras are a persistent concern within its industry\" and Airbnb has been sued several times after guests found hidden cameras in properties rented via the platform.\n=== Complicity with price gouging ===\nA lawsuit was filed in July 2025 against Airbnb alleging that it was complicit in price gouging by hosts after the 2025 California wildfires. The lawsuit is still in its early stages.\n=== Failure to provide required information to governments ===\nAirbnb has been sued by governments for failure to turn over required information for enforcement of laws related to illegal rentals and collection of hotel tax. These include disputes with New York City, Boston, Miami, and Belgium.\n=== Legality of service fees in the Netherlands ===\nIn March 2020, a subdistrict court ruling in the Netherlands found that Airbnb charging service fees to both the host and the guest was illegal and that the 30,000 people who had rented as guests have a right for reimbursement if they file claims. Airbnb filed countersuits in an attempt to gain clarity on the ruling.\n=== Weak policy against hate groups ===\nIn May 2024, a former Airbnb contractor alleged in a whistleblower complaint filed with the US Securities and Exchange Commission and Federal Trade Commission that the company had weakened its policies against extremists and members of hate groups and dissolved its team that handled removing them from the platform. Airbnb denied the allegations. Examples include the reversal of the decision to remove the parents of Canadian far-right activist Lauren Southern from its platform after complaints by conservative media outlets.\nIn November 2018, Airbnb announced that it would remove the approximately 200 \"listings in Israeli settlements in the occupied West Bank that are at the core of the dispute between Israelis and Palestinians\". However, after affected property owners filed lawsuits against Airbnb in both Israel and the United States alleging discrimination based on place of residence, in April 2019, the company reversed its plans to remove listings in the West Bank and instead promised to donate any profits from these listings to non-profit organizations dedicated to humanitarian aid.\nOn February 12, 2020, Airbnb was included on a list of companies operating in West Bank settlements involved in activities that \"raised particular human rights concerns\" published by the United Nations Human Rights Council. The company was categorized under \"the provision of services and utilities supporting the maintenance and existence of settlements\".\n=== Attempts to appropriate \"bnb\" as a brand ===\nAirbnb has engaged in legal actions against small bed and breakfast businesses for their use of the term \"bnb\", on grounds of brand infringement.\n=== Squatters ===\nAirbnb hosts have had significant problems with renters refusing to leave, then establishing squatter's rights. Cases in California, North Carolina, New York, Pennsylvania, Washington DC, and Toronto, Ontario, Canada have involved guest overstays where Airbnb has not supported owners who have lost income and the use of their property.\n",
+  "verified": true,
+  "wiki": "Airbnb",
+  "niche": "business",
+  "angles": [
+   "COMEBACK"
+  ],
+  "article": "Airbnb, Inc. ( AIR-bee-en-BEE, an abbreviation of its original name, \"Airbed and Breakfast\") is an American company operating an online marketplace for short-and-long-term homestays, experiences and services in various countries and regions. It acts as a broker and charges a commission from each booking. Airbnb was founded in 2008 by Brian Chesky, Nathan Blecharczyk, and Joe Gebbia.\n== History ==\nIn October 2007, in San Francisco, California, to help fund their rent payments, roommates and former schoolmates Brian Chesky and Joe Gebbia came up with an idea of putting an air mattress in their living room and turning it into a bed and breakfast during a conference held by the Industrial Designers Society of America, when travelers had a hard time finding lodging in the city. After the idea was very successful, the pair realized that they had a possible business idea. In February 2008, Nathan Blecharczyk, Chesky's former roommate, joined as the chief technology officer and the third co-founder of the new venture, which they named \"AirBed & Breakfast\". They put together a website that offered short-term living quarters and breakfast for those who were unable to book a hotel in the saturated market. The site Airbedandbreakfast.com was launched on August 11, 2008.\nAfter the founders raised $30,000 by selling cereal named after the two candidates of the 2008 United States presidential election, Barack Obama and John McCain, mostly at the 2008 Democratic National Convention, computer programmer Paul Graham invited the founders to the January 2009 winter training session of his startup incubator, Y Combinator, which provided them with training and $20,000 in funding in exchange for a 6% interest in the company. With the website already built, they used the Y Combinator investment to fly to New York to meet users and promote the site. They returned to San Francisco with a profitable business model to present to West Coast investors. By March 2009, the site had 10,000 users and 2,500 listings.\nIn March 2009, the name of the company was shortened to Airbnb.com to eliminate confusion over air mattresses. At the March 2011 South by Southwest conference, Airbnb won the \"app\" award. In July 2014, Airbnb revealed design revisions to the site and mobile app and introduced a new logo. It also announced a partnership with Concur, an expense reporting service for businesses.\nIn 2014, linguist Mark Liberman criticized the extreme length of the legal agreements that Airbnb members are required to accept, with the site's terms of service, privacy policy, and other policies amounting to \"55081 words, or about the size of a short novel, though much less readable\". \nIn April 2015, following the easing of restrictions on U.S. businesses to operate in Cuba, Airbnb expanded to Cuba, making it one of the first U.S. companies to do so. In July 2016, former attorney general Eric Holder was hired to help craft an anti-discrimination policy for Airbnb after reports showed that hosts were refusing to accept lodging requests from guests whose names suggested that they were black. As part of the reform, photos of prospective guests are hidden from hosts until requests for lodging are accepted.\nIn November 2016, Airbnb launched \"experiences\", whereby users can use the platform to book activities. In January 2017, along with serial entrepreneurs Gary Vaynerchuk, Ben Leventhal and Mike Montero, Airbnb led a $13 million investment in Resy, a restaurant reservation-booking app. In May 2017, the company launched Airbnbmag, a magazine co-published with Hearst Communications.\nIn August 2017, Airbnb cancelled numerous bookings, and closed accounts belonging to attendees of the white supremacist Unite the Right rally organized by Jason Kessler in Charlottesville, Virginia, citing its terms of service in which members must \"accept people regardless of their race, religion, national origin, ethnicity, disability, sex, gender identity, sexual orientation, or age.\"\nIn February 2018, the company announced Airbnb Plus, a collection of homes vetted for quality of services, comfort and design, as well as Beyond by Airbnb, which offers luxury vacation rentals. By October 2019, two million people were staying with Airbnb each night. In April 2019, Airbnb produced and financed Gay Chorus Deep South, a documentary launched by its Rausch Street Films division. The rights were sold to MTV, which aired the program on its network.\nDuring the COVID-19 pandemic, bookings dropped as much as 96% in some cities. However, bookings rose in many rural areas. The company pledged $250 million in payouts to hosts to compensate them for guest cancellations due to the pandemic. The company also laid off approximately 1,900 employees, or about 25% of its workforce in the Americas, Europe, and Asia due to the pandemic. On December 10, 2020, Airbnb became a public company via an initial public offering, raising $3.5 billion on Nasdaq. Shares valued at $238 million were offered to hosts on the platform at the price of $68 per share.\nAirbnb was one of the 15 leading sponsors of the 2022 Winter Olympics, held in Beijing, and was asked by human rights activists and groups to drop its sponsorship in March 2021 as part of diplomatic and activist boycotts over alleged human rights violations by the Chinese Communist Party, in particular the persecution of Uyghurs in China. These requests were ignored by the company.\nIn March 2022, Airbnb suspended business in Russia and Belarus due to international sanctions during the Russian invasion of Ukraine.\nIn May 2022, Airbnb ceased operations in China because of complicated and expensive laws and regulations that required Airbnb to send detailed information on guests to the government of China, which can be used to track people, as well as a decline in business due to COVID-19 lockdowns; China represented less than 1% of revenue for Airbnb. Airbnb was accused of being too willing to provide information to Chinese authorities, which led to the resignation of an Airbnb executive, who was also a former deputy director of the Federal Bureau of Investigation, in 2019 after 6 months of working. Airbnb had also been accused of allowing listings on land owned by the Xinjiang Production and Construction Corps, a Chinese state-owned paramilitary entity sanctioned under the Magnitsky Act for involvement in the persecution of Uyghurs in China. In 2019, critics accused some hosts in China of discrimination over their refusal to rent to Uyghurs.\nAfter temporarily banning parties in homes rented on the platform in August 2020 due to the COVID-19 pandemic, in June 2022, Airbnb announced that it would permanently ban parties and events in homes on its platform, a position supported by hosts and their neighbors who complained of nuisances at Airbnb properties. In August 2022, Airbnb rolled out technology to enforce this ban.\nIn January 2021, Airbnb allowed participants in the January 6 United States Capitol attack to book units on the platform in the Washington metropolitan area, despite most hotels in the vicinity of Capitol Hill banning far-right extremists. After the possibility of further violence during the Inauguration of Joe Biden, Airbnb announced the day after the January 6 United States Capitol attack that it was banning all bookings in the region prior to the inauguration.\nIn February 2025, Airbnb cofounder and board member Joe Gebbia joined the Department of Government Efficiency (DOGE). Concern that Gebbia's work for DOGE undermines U.S. democracy resulted in calls to boycott Airbnb.\nIn May 2025, Airbnb expanded beyond home rentals by launching Airbnb Services and a redesigned Airbnb Experiences platform. The new services allowed users to book offerings such as chefs, massages, personal training, hair and makeup, and photography through Airbnb. In October 2026, Airbnb introduced rules preventing hosts from requiring time-consuming chores, such as stripping beds or doing laundry, before checkout. Guests can still be asked to put dishes in the sink or sort recycling. The rules apply to bookings made from November 20, 2026, and repeated violations could affect a host's listing.\nIn June 2025, Airbnb became a sponsor of the FIFA Club World Cup in a three-year partnership to offer \"official fan accommodation\" at the 2026 FIFA World Cup, which the US is co-hosting with Canada and Mexico, and the 2027 FIFA Women's World Cup in Brazil.\n=== Corporate office history ===\nIn October 2011, Airbnb established an office in London, its first international office. In early 2012, Airbnb opened offices in Paris, Milan, Barcelona, Copenhagen, Moscow, and São Paulo. These openings were in addition to existing offices in San Francisco, London, Hamburg, and Berlin. In September 2013, the company announced that it would establish its European headquarters in Dublin.\nIn November 2012, Airbnb opened an office in Sydney, its 11th office location, and announced plans to launch the service in Thailand and Indonesia. In December 2012, Airbnb opened an office in Singapore. In April 2022, Airbnb instituted a policy of unlimited remote working for almost all its employees.\n=== Share sales, corporate borrowing and valuation history ===\nIn April 2009, the company received $600,000 in seed money from Sequoia Capital, with Youniversity Ventures partners Jawed Karim, Keith Rabois, and Kevin Hartz participating. Shares were sold for $0.01 each. In November 2010, Greylock Partners and Sequoia Capital invested $7.2 million in a Series A round. Shares were sold for $0.21 each (split adjusted). In July 2011, Andreessen Horowitz, Digital Sky Technologies, General Catalyst, and A Grade Investments partners Ashton Kutcher and Guy Oseary invested $112 million in the company. Shares were sold for $3.21 each (split adjusted). In April 2014, TPG Capital invested $450 million in the company at a valuation of $10 billion. Additional funding was provided by Andreessen Horowitz, Sequoia Capital, Dragoneer Investment Group, T. Rowe Price, and Sherpa Capital. Shares in this round were sold for $20.36 each (split adjusted).\nIn June 2015, General Atlantic, Hillhouse Capital Group, Tiger Management, Kleiner Perkins Caufield & Byers, GGV Capital, China Broadband Capital, and Horizons Ventures invested $1.5 billion in the company. Shares in this round were sold for $46.55 each (split adjusted).\nIn September 2016, Google Capital and Technology Crossover Ventures invested $555.5 million in the company at a valuation of $30 billion. Shares in this round were sold for $52.50 each (split adjusted). In March 2017, Airbnb raised $1 billion in funding, bringing total funding raised to more than $3 billion and valuing the company at $31 billion. Shares in this round were sold for $52.50 each (split adjusted). In April 2020, Silver Lake and Sixth Street Partners acquired $1 billion in shares in the company at an $18 billion valuation and $1 billion in debt at interest rates of 9%–11.5%.\nRegulations have been imposed on short-term rental platforms after proponents argued that short-term rental has reduced affordable housing and contributed to the increase of long-term rental prices due to changes in housing supply and demand; short-term rentals can be more lucrative than long-term rentals for landlords and also attract investors who bid up housing prices. Supporters of short-term rentals argue that the impact on housing prices has been minimal and that the way to increase affordable housing is to increase the housing supply. Examples include Lisbon, where a moratorium on short-term rentals did not reduce housing costs; it only increased hotel prices.\nIn rare cases, landlords have been accused of illegally evicting tenants to convert properties into short-term rentals to obtain higher rents.\nThe hotel industry has lobbied for additional regulations on short-term rentals, which compete with hotels. Short-term rental platforms also use lobbying to promote their interests.\nIn addition to government-imposed restrictions, many homeowner associations also limit short-term rentals. Neighborhood community groups have voiced concern that short-term residents can cause issues with congestion, noise, and safety.\nRegulation of short-term rentals can include requirements for hosts to have business licenses, payment of hotel taxes, limitations on the number of days that a space is rented, requirements for hosts to occupy the space, and compliance with building, city and zoning standards.\n==== Europe ====\nAmsterdam: Hosts can rent their properties for up to 30 nights per year to a group of no more than four at a time. Short-term rentals are banned in certain areas.\nBarcelona: Licenses and higher property taxes are required. All short-term rentals will be banned in November 2028.\nBerlin: Licenses are required. Hosts must live in most of the property.\nBudapest: Licenses and taxation are required; short-term rentals are banned in certain areas.\nIreland: Licenses are required. Short-term rentals are restricted to a maximum of 90 days per year for primary residences.\nLisbon: Licenses are required. Short-term rentals are limited to 10% of the housing stock.\nLondon: Short-term rentals are limited to 90 days per year.\nLucerne: Short-term rentals are limited to 90 days per year.\nMadrid: Listings without private entrances are banned.\nPalma de Mallorca: Short-term rentals are banned.\nParis: Hosts can rent their homes for no more than 120 days per year. Licenses are required.\nRome: Short-term rental sites are required to withhold a 21% rental income tax.\nVenice: Hosts must collect and remit tourist taxes.\nVienna: Short-term rentals are banned in specific \"residential zones\" within the city, with the exemption of apartments occupied by the host.\n==== United States ====\nBoston, Massachusetts: Short-term rentals are only allowed in owner-occupied condominiums, single-family, two-family, and three-family buildings. Registration is required.\nChicago, Illinois: Licenses are required. Single-night stays are prohibited.\nJersey City, New Jersey: Hosts are only allowed to rent for 60 days per year.\nLas Vegas, Nevada: Owners must occupy the property; must be away from casinos, licenses are required, limited to 1% of housing stock.\nLos Angeles, California: Hosts must register with the city planning department and pay an $89 fee and cannot home-share for more than 120 days in a calendar year.\nMiami, Florida: Short-term rentals are banned in most neighborhoods, in part due to lobbying efforts of the hotel industry.\nNew York City, New York: Licenses are required. Rentals under 30 days are prohibited unless the host is present on the property.\nPhoenix, Arizona: Most regulations are not allowed since municipalities are prohibited from interfering in property rights.\nPortland, Oregon: The number of bedrooms in a single unit that may be listed is limited.\nSan Diego, California: Units for short-term rental are limited to 1% of the housing stock and licenses are required.\nSan Francisco, California: Registration by hosts is required.\nSanta Cruz, California: Local Board of supervisors discussed parking restrictions in the areas where there are many short-term rentals, in order to discourage people from staying there, and prioritize the local residents' ability to park.\nSanta Monica, California: Licenses are required. Hosts are prohibited from listing multiple properties.\nSeattle, Washington: Licenses are required. Hosts cannot rent more than two units.\nWashington, D.C.: Licenses are required. If the host does not live on the property, rentals are limited to 90 days each year.\nWeehawken, New Jersey: Short-term rentals under 30 days are banned.\nWest New York, New Jersey: Short-term rentals under 30 days are banned.\n==== Canada ====\nMontreal: Short-term rentals must be in a host's primary residence. Only allowed between June 10 and September 10. Prohibited in certain districts.\nToronto: Licenses are required. Short-term rentals must be in a host's primary residence. Taxes are required.\nVancouver: Licenses are required; cost C$1,108/year. Short-term rentals must be in a host's primary residence.\n==== Asia ====\nJapan: Licenses are required; a home can be rented for a maximum of 180 days per year.\nSingapore: Short-term home rentals of less than three months for private properties or less than six months for Housing and Development Board flats are illegal.\nTaiwan: Short-term rentals require approval, a hotel business license, and must pass safety inspections and provide public accident insurance; many short-term rentals are illegal.\n==== South America ====\nBrazil: Under the Brazilian Tenancy Law, a residential property may be rented for temporary purposes for a period not exceeding 90 days, whether or not it is furnished. In May 2026, the Superior Court of Justice ruled that the use of units in residential condominiums for short stays offered through digital platforms requires a change in the designated use of the property approved by at least two-thirds of the condominium owners. Short- and medium-term furnished rentals are also offered by Brazilian services such as Shortstay, which provides furnished apartments with flexible rental periods and digital contracts.\n=== Finances ===\nThe key trends for Airbnb are (as at the financial year ending December 31):\n=== Board of Directors ===\nFrom Airbnb's governance section, the following individuals serve on the Board of Directors in 2025:\nBrian Chesky, Co‑founder, CEO & Chairman of the Board\nAngela Ahrendts, Independent director and former head of Apple's retail division\nAmrita Ahuja, Chief Financial Officer and Chief Operating Officer of Block\nNathan Blecharczyk, Co‑founder & Chief Strategy Officer\nKenneth Chenault, Independent director and former CEO of American Express.\nEllie Mertz, Independent director and Airbnb's CFO.\nJoe Gebbia, Co‑founder\nJeff (Jeffrey) Jordan, Independent director and former CEO of OpenTable\nAlfred Lin, Independent director and former COO of Zappos\nJames Manyika, Independent director and Senior Partner at McKinsey.\n== Other notable attributes ==\nAirbnb does not have a loyalty program, in part attributed to its lack of business customers.\nAirbnb features a review system in which guests and hosts can rate and review each other after a stay; reviews are not visible until both host and guest have submitted reviews or until the time period to review has closed, a system that aims to improve accuracy and objectivity by removing fears that users will receive a negative review in retaliation if they write one. However, the truthfulness and impartiality of reviews may be adversely affected by concerns that the reviews are not anonymous and prospective hosts may refuse to host a user who generally leaves negative reviews.\n=== Philanthropy ===\nThrough Airbnb.org, the company facilitates and provides free and discounted stays to people impacted by emergencies such as natural disasters, the COVID-19 pandemic, and the Russo-Ukrainian war in partnership with the International Organization for Migration. It was founded in 2012 with $6 million and 400,000 shares of Airbnb stock from the co-founders of Airbnb.\n=== Lawsuits after incidents at properties ===\nIn very rare cases, Airbnb has been sued for safety issues that have occurred at properties rented via the platform including murder, sexual assault, drowning, and extortion by hosts. Airbnb argues it is merely an intermediary; however, victims have successfully sued for negligence when the company was aware of dangerous conditions and failed to act, or due to host liability. Airbnb has noted that its background checks should not be relied on to identify \"all past criminal convictions or sex offender registrations ... or other red flags\" and that convictions for \"murder, terrorism, rape or child molestation\" are not automatic disqualifiers for a host.\nIn 2021, the company paid $7 million to an Australian guest who was raped at knifepoint in New York City on New Year's Eve 2015 at a property rented via the platform.\nWhile all indoor cameras are prohibited on properties listed on Airbnb, even if disclosed, a report by CNN noted that the company \"consistently fails to protect its guests despite knowing hidden cameras are a persistent concern within its industry\" and Airbnb has been sued several times after guests found hidden cameras in properties rented via the platform.\n=== Complicity with price gouging ===\nA lawsuit was filed in July 2025 against Airbnb alleging that it was complicit in price gouging by hosts after the 2025 California wildfires. The lawsuit is still in its early stages.\n=== Failure to provide required information to governments ===\nAirbnb has been sued by governments for failure to turn over required information for enforcement of laws related to illegal rentals and collection of hotel tax. These include disputes with New York City, Boston, Miami, and Belgium.\n=== Legality of service fees in the Netherlands ===\nIn March 2020, a subdistrict court ruling in the Netherlands found that Airbnb charging service fees to both the host and the guest was illegal and that the 30,000 people who had rented as guests have a right for reimbursement if they file claims. Airbnb filed countersuits in an attempt to gain clarity on the ruling.\n=== Weak policy against hate groups ===\nIn May 2024, a former Airbnb contractor alleged in a whistleblower complaint filed with the US Securities and Exchange Commission and Federal Trade Commission that the company had weakened its policies against extremists and members of hate groups and dissolved its team that handled removing them from the platform. Airbnb denied the allegations. Examples include the reversal of the decision to remove the parents of Canadian far-right activist Lauren Southern from its platform after complaints by conservative media outlets.\nIn November 2018, Airbnb announced that it would remove the approximately 200 \"listings in Israeli settlements in the occupied West Bank that are at the core of the dispute between Israelis and Palestinians\". However, after affected property owners filed lawsuits against Airbnb in both Israel and the United States alleging discrimination based on place of residence, in April 2019, the company reversed its plans to remove listings in the West Bank and instead promised to donate any profits from these listings to non-profit organizations dedicated to humanitarian aid.\nOn February 12, 2020, Airbnb was included on a list of companies operating in West Bank settlements involved in activities that \"raised particular human rights concerns\" published by the United Nations Human Rights Council. The company was categorized under \"the provision of services and utilities supporting the maintenance and existence of settlements\".\n=== Attempts to appropriate \"bnb\" as a brand ===\nAirbnb has engaged in legal actions against small bed and breakfast businesses for their use of the term \"bnb\", on grounds of brand infringement.\n=== Squatters ===\nAirbnb hosts have had significant problems with renters refusing to leave, then establishing squatter's rights. Cases in California, North Carolina, New York, Pennsylvania, Washington DC, and Toronto, Ontario, Canada have involved guest overstays where Airbnb has not supported owners who have lost income and the use of their property."
+ },
+ "verify": [],
+ "agent_notes": [],
+ "producer": {},
+ "library": "yazar odası",
+ "cover_objects": [
+  "laptop",
+  "cash"
+ ],
+ "room": {
+  "writer": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+  "ear": 84,
+  "exam": -0.8,
+  "words": 200
+ },
+ "research_sources": [
+  "Wikipedia: Airbnb"
+ ],
+ "searches": [
+  "airbnb history",
+  "airbnb youtube history",
+  "delete airbnb history",
+  "how airbnb works",
+  "how airbnb started",
+  "how airbnb works for host",
+  "how airbnb designs for trust",
+  "how airbnb works for guests"
+ ]
+}
