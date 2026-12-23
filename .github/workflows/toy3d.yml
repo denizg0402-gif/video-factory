@@ -18,55 +18,37 @@ env:
   BLENDER: "4.5.3"
 
 jobs:
-  bench:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/cache@v4
-        with: {path: ~/blender.tar.xz, key: "blender-${{ env.BLENDER }}"}
-      - run: bash toy/get_blender.sh
-      - name: How long does one picture take?
-        run: |
-          for a in "1080 1920 8 24,104 out/"; do
-            ~/blender/blender -b --python-exit-code 1 --python toy/scene_test.py -- still CYCLES $a 2>&1 | grep -E "TIME|rror|line " | tee -a toy_log.txt
-          done
-          mkdir -p jpg; for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -q:v 3 "jpg/toy_$(basename "${f%.png}").jpg"; done; cp toy_log.txt jpg/
-      - uses: actions/upload-artifact@v4
-        with: {name: toy-bench, path: jpg, retention-days: 3}
-
-  film:
+  catalog:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+      matrix: {what: [things, people, poses, sets]}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/cache@v4
         with: {path: ~/blender.tar.xz, key: "blender-${{ env.BLENDER }}"}
       - run: bash toy/get_blender.sh
-      - run: |
-          A=$(( ${{ matrix.part }} * 12 + 1 )); B=$(( A + 11 ))
-          ~/blender/blender -b --python-exit-code 1 --python toy/scene_test.py -- film CYCLES 1080 1920 8 $A,$B out/ 2>&1 | grep -E "TIME|rror|line "
+      - name: Pictures
+        run: |
+          if ! grep -q "all\|${{ matrix.what }}" tests/toy_trigger.txt; then echo "not asked"; mkdir -p jpg; echo skip > jpg/skip.txt; exit 0; fi
+          ~/blender/blender -b --python-exit-code 1 --python toy/catalog.py -- ${{ matrix.what }} out/ 2>&1 | grep -vE "^(Fra|Info|Saved|Blender|$)" | cut -c1-400 | tail -60 | tee toy_log.txt
+          mkdir -p jpg; for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -q:v 3 "jpg/toy_$(basename "${f%.png}").jpg"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt
       - uses: actions/upload-artifact@v4
-        with: {name: "toy-part-${{ matrix.part }}", path: out, retention-days: 3}
+        if: always()
+        with: {name: "toy-cat-${{ matrix.what }}", path: jpg, retention-days: 3}
 
-  cut:
-    needs: [bench, film]
+  save:
+    needs: catalog
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
-        with: {path: parts}
+        with: {path: parts, merge-multiple: true}
       - run: |
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          mkdir -p out previews; cp parts/toy-part-*/*.png out/ 2>/dev/null || true; ls out | wc -l
-          rm -f previews/toy_*
-          ffmpeg -loglevel error -y -framerate 24 -pattern_type glob -i 'out/*.png' -vf eq=saturation=1.2:contrast=1.05 -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p previews/toy_film.mp4 || true
-          cp parts/toy-bench/* previews/ 2>/dev/null || true
+          rm -f previews/toy_*; mkdir -p previews; cp parts/toy_* previews/ 2>/dev/null || true
           git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
           git add -A previews && git commit -qm "Toy studio pictures" || exit 0
           git pull --rebase -X theirs && git push

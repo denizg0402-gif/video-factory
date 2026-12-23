@@ -195,56 +195,82 @@ def patch(rows, off, material, parent, name="patch", cols=8):
     return ob
 
 
-class Person:
-    """look: suit, tie, skin, hair_color, hat ('none'|'fedora'), hair, mustache, glasses (the same words as the 2D characters)."""
+def shade(c, k):
+    """A darker (k < 1) or lighter (k > 1) tone of a colour, as 0..255 numbers."""
+    if isinstance(c, str):
+        c = tuple(int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    return tuple(int(max(0, min(255, v * k if k <= 1 else v + (255 - v) * (k - 1)))) for v in c[:3])
 
-    def __init__(self, look, loc=(0, 0, 0), name="p"):
-        self.look, self.name = look, name
-        suit, dark = mat(look.get("suit", "#23407a"), 0.62), mat(look.get("trousers", "#1d2740"), 0.65)
-        white, skin = mat("#f7f4ee", 0.6), mat(look.get("skin", "#eab894"), 0.42, soft=0.12)
+
+class Person:
+    """look: the same words as the 2D characters (rig.clean_look): gender, hat, hair, mustache, beard, glasses, suit, tie, hat_color, skin,
+    hair_color, skirt, lips, blouse."""
+
+    def __init__(self, look, loc=(0, 0, 0), name="p", simple=False):
+        self.look, self.name, self.simple = look, name, simple
+        self.female = look.get("gender") == "female"
+        base = look.get("suit", "#23407a")
+        suit = mat(base, 0.62)
+        dark = mat(look.get("trousers") or shade(base, 0.42), 0.65)
+        white, skin = mat(look.get("blouse") if self.female and look.get("blouse") else "#f7f4ee", 0.6), mat(look.get("skin", "#eab894"), 0.42, soft=0.12)
         ink = mat("#221d24", 0.35)
         self.root = joint(name + "_root", loc)
         self.hips = joint(name + "_hips", (0, 0, 0), self.root)
         self.chest = joint(name + "_chest", (0, 0, 0.55), self.hips)
         b = joint(name + "_b", (0, 0, -0.55), self.chest)
-        lathe(smooth_profile(BODY), suit, b, flat=DEEP, name="body")
+        body = lathe(smooth_profile(BODY), suit, b, flat=DEEP, name="body")
+        if self.female:
+            body.scale = (0.93, 0.95, 1.0)
         zs = [0.72 + 0.40 * k / 12 for k in range(13)]
         half = lambda z: 0.02 + 0.62 * ((z - 0.72) / 0.40) ** 0.9  # noqa: E731
-        patch([(z, -half(z), half(z)) for z in zs], 0.004, white, b, "shirt")
-        lap = mat(look.get("lapel", "#1b3364"), 0.6)
+        front = joint(name + "_front", (0, 0, 0), b)
+        front.scale = body.scale
+        patch([(z, -half(z), half(z)) for z in zs], 0.004, white, front, "shirt")
+        lap = mat(look.get("lapel") or shade(base, 0.72), 0.6)
         for s in (-1, 1):
             rows = []
             for z in zs:
                 a, w = half(z), 0.10 + 0.13 * math.sin(math.pi * min(1, (z - 0.72) / 0.34)) ** 0.8
                 rows.append((z, *sorted((s * a, s * (a + w)))))
-            patch(rows, 0.012, lap, b, "lapel", 5)
-        tie = mat(look.get("tie", "#e8b23a"), 0.5)
-        knot = [(0.745, 0.0, 0.0), (0.775, -0.115, 0.115), (0.90, -0.10, 0.10), (1.00, -0.085, 0.085), (1.035, -0.10, 0.10)]
-        patch([(z, a0 - 0.001, a1 + 0.001) for z, a0, a1 in knot], 0.022, tie, b, "tie", 6)
-        ball((0.047, 0.035, 0.04), tie, b, (0, -(_radius(1.055) + 0.018) * DEEP, 1.055), name="knot")
+            patch(rows, 0.012, lap, front, "lapel", 5)
+        if not self.female:
+            tie = mat(look.get("tie", "#e8b23a"), 0.5)
+            knot = [(0.745, 0.0, 0.0), (0.775, -0.115, 0.115), (0.90, -0.10, 0.10), (1.00, -0.085, 0.085), (1.035, -0.10, 0.10)]
+            patch([(z, a0 - 0.001, a1 + 0.001) for z, a0, a1 in knot], 0.022, tie, front, "tie", 6)
+            ball((0.047, 0.035, 0.04), tie, front, (0, -(_radius(1.055) + 0.018) * DEEP, 1.055), name="knot")
+        else:
+            pearl = mat("#fff4e6", 0.2, coat=0.9)
+            for k in range(-3, 4):
+                a = k * 0.16
+                z = 1.045 - 0.055 * math.cos(k * 0.5)
+                ball(0.017, pearl, front, (math.sin(a) * (_radius(z) + 0.015), -math.cos(a) * (_radius(z) + 0.015) * DEEP, z), n=14, name="pearl")
         for z in (0.68, 0.60):
-            ball((0.016, 0.01, 0.016), ink, b, (0, -(_radius(z) + 0.004) * DEEP, z), name="button")
+            ball((0.016, 0.01, 0.016), ink, front, (0, -(_radius(z) + 0.004) * DEEP, z), n=16, name="button")
         lathe([(0.085, 1.06), (0.08, 1.12), (0.08, 1.2)], skin, b, name="neck")
+        skirt = self.female and look.get("skirt")
+        if skirt:
+            lathe(smooth_profile([(0.33, 0.30), (0.315, 0.40), (0.275, 0.56), (0.26, 0.62)]), dark, b, flat=0.86, name="skirt")
         # legs
         self.legs = []
         for s in (-1, 1):
             hip = joint(name + "_hip%d" % s, (s * 0.125, 0, 0.50), self.hips)
-            capsule(0.36, 0.115, 0.095, dark, hip, name="leg")
-            shoe = mat(look.get("shoes", "#5a3522"), 0.3, coat=0.4)
-            ball((0.105, 0.175, 0.085), shoe, hip, (0, -0.055, -0.425), name="shoe")
-            block((0.20, 0.34, 0.035), mat("#2a1c16", 0.6), hip, (0, -0.055, -0.483), bevel=0.016, name="sole")
+            capsule(0.36, 0.075 if skirt else 0.115, 0.06 if skirt else 0.095, skin if skirt else dark, hip, name="leg")
+            shoe = mat(look.get("shoes") or (shade(base, 0.5) if self.female else "#5a3522"), 0.3, coat=0.4)
+            ball((0.09 if self.female else 0.105, 0.155 if self.female else 0.175, 0.075 if self.female else 0.085), shoe, hip, (0, -0.055, -0.425), name="shoe")
+            block((0.17 if self.female else 0.20, 0.30 if self.female else 0.34, 0.035), mat("#2a1c16", 0.6), hip, (0, -0.055, -0.483), bevel=0.016, name="sole")
             self.legs.append(hip)
         # arms: [shoulder, elbow] per side
         self.arms = []
         for s in (-1, 1):
-            sh = joint(name + "_sh%d" % s, (s * 0.235, 0, 0.985 - 0.55), self.chest)
+            sh = joint(name + "_sh%d" % s, (s * (0.215 if self.female else 0.235), 0, 0.985 - 0.55), self.chest)
             capsule(0.23, 0.088, 0.075, suit, sh, name="upper")
             el = joint(name + "_el%d" % s, (0, 0, -0.23), sh)
             capsule(0.18, 0.076, 0.068, suit, el, name="fore")
             lathe([(0.066, -0.255), (0.073, -0.252), (0.073, -0.205), (0.05, -0.20)], white, el, n=32, name="cuff")
-            ball((0.066, 0.058, 0.074), skin, el, (0, 0, -0.305), name="hand")
-            ball((0.026, 0.026, 0.045), skin, el, (-s * 0.055, -0.03, -0.288), (0.3, s * 0.6, 0), name="thumb")
-            self.arms.append((sh, el))
+            hand = joint(name + "_hand%d" % s, (0, 0, -0.305), el)
+            ball((0.066, 0.058, 0.074), skin, hand, name="palm")
+            ball((0.026, 0.026, 0.045), skin, hand, (-s * 0.055, -0.03, 0.017), (0.3, s * 0.6, 0), n=18, name="thumb")
+            self.arms.append((sh, el, hand))
         self._head(b, skin, ink, white)
 
     def _on(self, yaw, pitch, out=0.0):
@@ -260,42 +286,51 @@ class Person:
         prof = smooth_profile([(0.02, -0.425), (0.20, -0.395), (0.345, -0.27), (0.42, -0.07), (0.425, 0.10), (0.36, 0.28), (0.20, 0.395), (0.02, 0.425)])
         lathe(prof, skin, h, flat=HEAD[1] / HEAD[0], name="skull")
         for s in (-1, 1):
-            ball((0.045, 0.075, 0.095), skin, h, (s * 0.425, 0.02, -0.03), (0, s * 0.15, 0), name="ear")
-        ball((0.052, 0.05, 0.045), skin, h, self._on(0, -0.10, 0.012), name="nose")
+            ball((0.045, 0.075, 0.095), skin, h, (s * 0.425, 0.02, -0.03), (0, s * 0.15, 0), n=24, name="ear")
+        ball((0.052, 0.05, 0.045) if not self.female else (0.040, 0.040, 0.036), skin, h, self._on(0, -0.10, 0.012), n=26, name="nose")
         cheek = mat("#e8877a", 0.6, soft=0.1)
+        hair = mat(look.get("hair_color", "#4a2c1a"), 0.42)
         self.eyes, self.brows = [], []
         for s in (-1, 1):
             e = joint(self.name + "_eye%d" % s, self._on(s * 0.38, 0.10, -0.012), h)
             e.rotation_euler = (-0.10, 0, s * 0.38)
-            ball((0.075, 0.03, 0.098), white, e, name="eye")
+            ball((0.075, 0.03, 0.098), white if not self.female else mat("#f7f4ee", 0.6), e, n=30, name="eye")
             pup = joint(self.name + "_pup%d" % s, (0, -0.020, 0), e)
-            ball((0.047, 0.018, 0.062), mat("#3a2418", 0.25), pup, name="iris")
-            ball((0.030, 0.012, 0.042), mat("#120d10", 0.12, coat=1.0), pup, (0, -0.011, 0), name="pupil")
-            ball((0.014, 0.006, 0.016), mat("#ffffff", 0.2, glow=1.2), pup, (0.016, -0.023, 0.026), name="spark")
-            lid = ball((0.082, 0.038, 0.105), skin, e, (0, 0, 0), name="lid")
+            ball((0.047, 0.018, 0.062), mat("#3a2418", 0.25), pup, n=24, name="iris")
+            ball((0.030, 0.012, 0.042), mat("#120d10", 0.12, coat=1.0), pup, (0, -0.011, 0), n=20, name="pupil")
+            ball((0.014, 0.006, 0.016), mat("#ffffff", 0.2, glow=1.2), pup, (0.016, -0.023, 0.026), n=12, name="spark")
+            lid = ball((0.082, 0.038, 0.105), skin, e, (0, 0, 0), n=30, name="lid")
             lid.scale = (0.082, 0.038, 0.0001)
+            if self.female:
+                for k in range(3):
+                    tube([(s * (0.045 + 0.016 * k), -0.018, 0.075 - 0.030 * k), (s * (0.075 + 0.020 * k), -0.030, 0.105 - 0.038 * k)], 0.0065, ink, e, name="lash")
             self.eyes.append((e, pup, lid))
             br = joint(self.name + "_brow%d" % s, self._on(s * 0.38, 0.40, 0.012), h)
             br.rotation_euler = (0, 0, s * 0.38)
-            hair = mat(look.get("hair_color", "#4a2c1a"), 0.5)
-            tube([(-0.075, 0.006, -0.012), (-0.03, -0.004, 0.012), (0.03, -0.004, 0.012), (0.075, 0.006, -0.012)], 0.0165, hair, br, name="brow")
+            thick = 0.0165 if not self.female else 0.011
+            tube([(-0.075, 0.006, -0.012), (-0.03, -0.004, 0.012), (0.03, -0.004, 0.012), (0.075, 0.006, -0.012)], thick, hair, br, name="brow")
             self.brows.append(br)
-            ck = ball((0.055, 0.008, 0.032), cheek, h, self._on(s * 0.62, -0.16, -0.003), (0.1, 0, s * 0.62), name="cheek")
-            del ck
-        # mouth: a smile line and an open mouth, one of them visible
+            ball((0.055, 0.008, 0.032), cheek, h, self._on(s * 0.62, -0.16, -0.003), (0.1, 0, s * 0.62), n=22, name="cheek")
+        # mouth: a closed line that bends to a smile or a frown, and an open mouth; one of them visible
+        lips = mat(look.get("lips") if self.female and look.get("lips") else "#7a2f2a", 0.45)
         self.smile = joint(self.name + "_smile", self._on(0, -0.42, 0.004), h)
         self.smile.rotation_euler = (0.42, 0, 0)
-        tube([(-0.085, 0.012, 0.028), (-0.045, -0.002, -0.012), (0.045, -0.002, -0.012), (0.085, 0.012, 0.028)], 0.011, mat("#7a2f2a", 0.5), self.smile, name="smile")
+        tube([(-0.085, 0.012, 0.028), (-0.045, -0.002, -0.012), (0.045, -0.002, -0.012), (0.085, 0.012, 0.028)], 0.011 if not self.female else 0.015, lips, self.smile, name="smile")
         self.mouth = joint(self.name + "_mouth", self._on(0, -0.42, -0.012), h)
         self.mouth.rotation_euler = (0.42, 0, 0)
-        ball((0.085, 0.022, 0.062), mat("#5c1a1e", 0.6), self.mouth, name="open")
-        ball((0.05, 0.016, 0.026), mat("#e0605c", 0.4), self.mouth, (0, -0.011, -0.030), name="tongue")
-        block((0.092, 0.012, 0.020), white, self.mouth, (0, -0.017, 0.037), bevel=0.006, name="teeth")
-        self.mouth.scale = (1, 1, 0.001)
-        hair = mat(look.get("hair_color", "#4a2c1a"), 0.42)
+        if self.female:
+            ball((0.096, 0.020, 0.072), lips, self.mouth, (0, 0.004, 0), n=26, name="lips")
+        ball((0.085, 0.022, 0.062), mat("#5c1a1e", 0.6), self.mouth, n=26, name="open")
+        ball((0.05, 0.016, 0.026), mat("#e0605c", 0.4), self.mouth, (0, -0.011, -0.030), n=20, name="tongue")
+        block((0.092, 0.012, 0.020), mat("#f7f4ee", 0.6), self.mouth, (0, -0.017, 0.037), bevel=0.006, name="teeth")
+        self.mouth.scale = (0.001, 0.001, 0.001)
         if look.get("mustache"):
             for s in (-1, 1):
-                ball((0.078, 0.032, 0.030), hair, h, self._on(s * 0.16, -0.235, 0.016), (0.1, s * 0.28, s * 0.16), name="mustache")
+                ball((0.078, 0.032, 0.030), hair, h, self._on(s * 0.16, -0.235, 0.016), (0.1, s * 0.28, s * 0.16), n=26, name="mustache")
+        if look.get("beard"):
+            for k in range(-5, 6):
+                a = k * 0.215
+                ball((0.085, 0.045, 0.10), hair, h, self._on(a, -0.72 + 0.10 * abs(k) ** 1.15 * 0.5, 0.006), (0.5, 0, a), n=20, name="beard")
         if look.get("glasses"):
             rim = mat("#26222a", 0.25, coat=0.6)
             for s in (-1, 1):
@@ -306,89 +341,115 @@ class Person:
                 tube([(c[0] + s * 0.105, c[1] + 0.05, 0.05), (s * 0.40, -0.10, 0.05), (s * 0.43, 0.02, 0.03)], 0.009, rim, h, name="temple")
             y = self._on(0, 0.1, 0.05)[1]
             tube([(-0.05, y, 0.05), (0, y - 0.01, 0.066), (0.05, y, 0.05)], 0.010, rim, h, name="bridge")
-        if look.get("hat") == "fedora":
-            felt, band = mat(look.get("hat_color", "#3d5a3a"), 0.75), mat("#1f1a1c", 0.6)
-            t = joint(self.name + "_hat", (0, 0.02, 0.20), h)
-            t.rotation_euler = (-0.10, 0, 0)
-            lathe(smooth_profile([(0.40, 0.0), (0.62, 0.03), (0.645, 0.055), (0.60, 0.05), (0.42, 0.035)]), felt, t, flat=0.95, name="brim")
-            lathe(smooth_profile([(0.425, 0.0), (0.43, 0.10), (0.405, 0.24), (0.33, 0.33), (0.16, 0.345), (0.02, 0.315)]), felt, t, flat=0.95, name="crown")
-            lathe([(0.41, 0.03), (0.438, 0.03), (0.436, 0.11), (0.41, 0.11)], band, t, flat=0.95, name="band")
-        else:
-            self._hair(h, hair)
+        self._top(h, hair)
 
-    def _hair(self, h, hair):
-        """A cap of hair on the back and top, and a wave of thick locks above the forehead."""
-        cap = ball((HEAD[0] * 1.07, HEAD[1] * 1.10, HEAD[2] * 1.05), hair, h, (0, 0.045, 0.045), n=56, name="hair")
-        me = cap.data   # cut away what would cover the face
+    def _cap(self, h, hair, low=-0.62, line=0.36, grow=1.0):
+        """Hair as a shell around the head: open in front below the hairline."""
         import bmesh
+        cap = ball((HEAD[0] * 1.07 * grow, HEAD[1] * 1.10 * grow, HEAD[2] * 1.05 * grow), hair, h, (0, 0.045, 0.045), n=56, name="hair")
         bm = bmesh.new()
-        bm.from_mesh(me)
-        gone = [f for f in bm.faces if (lambda c: c.z < 0.42 + 0.95 * -c.y - 0.75 if c.y < 0 else c.z < -0.62)(f.calc_center_median())
-                or (f.calc_center_median().y < -0.05 and f.calc_center_median().z < 0.36)]
+        bm.from_mesh(cap.data)
+        gone = []
+        for f in bm.faces:
+            c = f.calc_center_median()
+            if (c.y < 0 and c.z < 0.42 - 0.95 * c.y - 0.75) or (c.y >= 0 and c.z < low) or (c.y < -0.05 and c.z < line):
+                gone.append(f)
         bmesh.ops.delete(bm, geom=gone, context="FACES")
-        bm.to_mesh(me)
+        bm.to_mesh(cap.data)
         bm.free()
         m = cap.modifiers.new("s", "SOLIDIFY")
         m.thickness, m.offset = 0.05, -1
-        rnd = random.Random(4)
-        for k in range(9):
-            q = k / 8
-            x = -0.30 + 0.60 * q
-            lift = math.sin(math.pi * (0.15 + 0.75 * q))
-            ball((0.075, 0.20, 0.085 + 0.045 * lift), hair, h, (x, -0.20 - 0.10 * math.sin(math.pi * q), 0.335 + 0.085 * lift),
-                 (0.55 + rnd.uniform(-0.08, 0.08), 0.25 - 0.5 * q, 0.5 - 0.9 * q), name="lock")
+        return cap
 
-    # ------------------------------------------------------------ acting
-    def key(self, f, **kw):
-        """Sets joints at frame f. l/r = (raise sideways, swing forward, bend elbow) in degrees for the left/right arm of the PICTURE;
-        head = (nod, turn, tilt); eyes = (x, y) -1..1; brow = angle, lift; mouth 0..1; lid 0..1 (closed); z, x, y = place; lean."""
-        d = math.radians
-        for i, side in enumerate(("l", "r")):
-            if side in kw:
-                up, fwd, bend, inward = (*kw[side], 0.35)[:4]   # inward: how much of the bend goes to the body, not to the viewer
-                sh, el = self.arms[i]
-                s = -1 if i == 0 else 1
-                sh.rotation_euler = (d(-fwd), d(-s * up), 0)
-                el.rotation_euler = (d(-bend) * (1 - inward), d(-s * bend) * inward, 0)
-                sh.keyframe_insert("rotation_euler", frame=f)
-                el.keyframe_insert("rotation_euler", frame=f)
-        if "head" in kw:
-            nod, turn, tilt = kw["head"]
-            self.head.rotation_euler = (d(nod), d(tilt), d(turn))
-            self.head.keyframe_insert("rotation_euler", frame=f)
-        if "lean" in kw:
-            self.chest.rotation_euler = (d(kw["lean"][0]), d(kw["lean"][1]), 0)
-            self.chest.keyframe_insert("rotation_euler", frame=f)
-        if "eyes" in kw:
-            for _e, p, _l in self.eyes:
-                p.location = (kw["eyes"][0] * 0.026, -0.020, kw["eyes"][1] * 0.032)
-                p.keyframe_insert("location", frame=f)
-        if "wide" in kw:
-            for e, _p, _l in self.eyes:
-                e.scale = (kw["wide"], 1, kw["wide"])
-                e.keyframe_insert("scale", frame=f)
-        if "lid" in kw:
-            for _e, _p, l in self.eyes:
-                l.scale = (0.082, 0.038, max(0.0001, 0.105 * kw["lid"]))
-                l.keyframe_insert("scale", frame=f)
-        if "brow" in kw:
-            ang, lift = kw["brow"]
-            for s, br in zip((-1, 1), self.brows):
-                x, y, z = self._on(s * 0.38, 0.40, 0.012)
-                br.location = (x, y, z + lift * 0.05)
-                br.rotation_euler = (0, d(s * ang), s * 0.38)
-                br.keyframe_insert("location", frame=f)
-                br.keyframe_insert("rotation_euler", frame=f)
-        if "mouth" in kw:
-            m = kw["mouth"]
-            w = kw.get("mouth_w", 1.0)
-            self.mouth.scale = (w if m > 0.04 else 0.001, 1, max(0.001, m))
-            self.smile.scale = (0.001, 0.001, 0.001) if m > 0.04 else (1, 1, kw.get("smile", 1.0))
-            self.mouth.keyframe_insert("scale", frame=f)
-            self.smile.keyframe_insert("scale", frame=f)
-        if any(k in kw for k in "xyz"):
-            self.root.location = (kw.get("x", self.root.location.x), kw.get("y", self.root.location.y), kw.get("z", self.root.location.z))
-            self.root.keyframe_insert("location", frame=f)
+    def _locks(self, h, hair, lift=1.0, n=9):
+        rnd = random.Random(4)
+        for k in range(n):
+            q = k / (n - 1)
+            x = -0.30 + 0.60 * q
+            up = math.sin(math.pi * (0.15 + 0.75 * q)) * lift
+            ball((0.075, 0.20, 0.070 + 0.055 * up), hair, h, (x, -0.20 - 0.10 * math.sin(math.pi * q), 0.32 + 0.095 * up),
+                 (0.55 + rnd.uniform(-0.08, 0.08), 0.25 - 0.5 * q, 0.5 - 0.9 * q), n=24, name="lock")
+
+    def _top(self, h, hair):
+        """Hat and hair."""
+        look = self.look
+        hat, style = look.get("hat", "none"), look.get("hair", "side")
+        if hat not in ("none", None):
+            if style != "none" or self.female:
+                self._cap(h, hair, low=-0.55 if not self.female else -0.75, line=0.62)
+            if self.female and style in ("long", "bob"):
+                ball((0.44, 0.24, 0.46), hair, h, (0, 0.20, -0.22), n=36, name="back")
+            c = look.get("hat_color", "#3d5a3a")
+            felt, band = mat(c, 0.75), mat(shade(c, 0.45), 0.6)
+            t = joint(self.name + "_hat", (0, 0.02, 0.20), h)
+            t.rotation_euler = (-0.10, 0, 0)
+            if hat == "fedora":
+                lathe(smooth_profile([(0.40, 0.0), (0.62, 0.03), (0.645, 0.055), (0.60, 0.05), (0.42, 0.035)]), felt, t, flat=0.95, name="brim")
+                lathe(smooth_profile([(0.425, 0.0), (0.43, 0.10), (0.405, 0.24), (0.33, 0.33), (0.16, 0.345), (0.02, 0.315)]), felt, t, flat=0.95, name="crown")
+                lathe([(0.41, 0.03), (0.438, 0.03), (0.436, 0.11), (0.41, 0.11)], band, t, flat=0.95, name="band")
+            elif hat == "top":
+                lathe(smooth_profile([(0.40, 0.0), (0.58, 0.02), (0.60, 0.045), (0.42, 0.045)]), felt, t, flat=0.95, name="brim")
+                lathe(smooth_profile([(0.405, 0.0), (0.40, 0.20), (0.41, 0.50), (0.44, 0.60)], 6) + [(0.40, 0.625), (0.02, 0.63)], felt, t, flat=0.95, name="crown")
+                lathe([(0.39, 0.03), (0.418, 0.03), (0.415, 0.15), (0.39, 0.15)], mat("#b8322c", 0.5), t, flat=0.95, name="band")
+            elif hat == "beanie":
+                lathe(smooth_profile([(0.44, 0.02), (0.435, 0.12), (0.37, 0.27), (0.20, 0.36), (0.02, 0.375)]), felt, t, flat=0.96, name="knit")
+                lathe(smooth_profile([(0.43, -0.03), (0.475, 0.0), (0.475, 0.08), (0.44, 0.11)]), band, t, flat=0.96, name="fold")
+                ball(0.085, band, t, (0, 0, 0.42), n=24, name="pom")
+            elif hat == "santa_hat":
+                red = mat("#d62f2a", 0.7)
+                lathe(smooth_profile([(0.44, 0.02), (0.42, 0.14), (0.30, 0.34), (0.15, 0.50), (0.05, 0.60)]), red, t, flat=0.96, name="cone")
+                lathe(smooth_profile([(0.42, -0.04), (0.49, -0.01), (0.49, 0.08), (0.44, 0.11)]), mat("#fffaf2", 0.9), t, flat=0.96, name="fur")
+                ball(0.095, mat("#fffaf2", 0.9), t, (0.03, 0, 0.64), n=24, name="pom")
+            else:   # cap, hardhat
+                lathe(smooth_profile([(0.445, 0.0), (0.44, 0.10), (0.375, 0.26), (0.20, 0.35), (0.02, 0.365)]), felt, t, flat=0.96, name="dome")
+                if hat == "hardhat":
+                    lathe(smooth_profile([(0.43, -0.02), (0.52, 0.0), (0.53, 0.03), (0.44, 0.045)]), felt, t, flat=1.06, name="rim")
+                    for x in (-0.09, 0.09):
+                        tube([(x, -0.40, 0.10), (x, -0.27, 0.31), (x, 0.0, 0.385), (x, 0.27, 0.31), (x, 0.40, 0.10)], 0.022, felt, t, name="ridge")
+                else:
+                    ball((0.30, 0.30, 0.028), band, t, (0, -0.42, 0.03), (0.12, 0, 0), n=36, name="visor")
+                    ball(0.035, band, t, (0, 0, 0.37), n=16, name="button")
+            return
+        if self.female:
+            self._cap(h, hair, low=-0.55, line=0.33, grow=1.02)
+            for k in range(6):
+                q = k / 5
+                ball((0.10, 0.10, 0.075), hair, h, (-0.27 + 0.54 * q, -0.265 - 0.075 * math.sin(math.pi * q), 0.275 + 0.03 * math.sin(math.pi * q)),
+                     (0.3, 0.35 - 0.7 * q, 0), n=22, name="fringe")
+            if style == "long":
+                ball((0.46, 0.25, 0.62), hair, h, (0, 0.20, -0.30), n=40, name="back")
+                for s in (-1, 1):
+                    capsule(0.62, 0.085, 0.045, hair, h, (s * 0.395, -0.06, 0.12), name="side").rotation_euler = (0.05, s * 0.06, 0)
+            elif style == "bob":
+                ball((0.485, 0.33, 0.44), hair, h, (0, 0.17, -0.10), n=40, name="back")
+                for s in (-1, 1):
+                    ball((0.085, 0.16, 0.24), hair, h, (s * 0.415, -0.06, -0.08), (0, s * 0.1, 0), n=24, name="side")
+            elif style == "ponytail":
+                ball((0.10, 0.10, 0.08), mat(look.get("tie", "#e8b23a"), 0.5), h, (0, 0.44, 0.22), n=22, name="band")
+                ball((0.13, 0.13, 0.34), hair, h, (0, 0.60, -0.02), (-0.35, 0, 0), n=28, name="tail")
+            else:
+                ball(0.19, hair, h, (0, 0.16, 0.52), n=32, name="bun")
+            return
+        if style == "none":
+            for s in (-1, 1):   # a bald man keeps a little hair around the ears
+                ball((0.05, 0.19, 0.12), hair, h, (s * 0.405, 0.16, 0.02), (0, 0, s * 0.35), n=24, name="rest")
+            ball((0.36, 0.08, 0.12), hair, h, (0, 0.375, 0.0), n=30, name="rest")
+            return
+        self._cap(h, hair)
+        if style == "spiky":
+            rnd = random.Random(6)
+            for k in range(13):
+                a = -1.15 + 2.3 * (k % 7) / 6
+                row = k // 7
+                lathe([(0.085, 0), (0.055, 0.12), (0.006, 0.26)], hair, h, (0.30 * math.sin(a), -0.20 + 0.20 * row + 0.05 * math.cos(a), 0.31 + 0.06 * math.cos(a)), n=16,
+                      name="spike").rotation_euler = (0.55 - 0.45 * row + rnd.uniform(-0.1, 0.1), a * 0.75, 0)
+        elif style == "bun":
+            self._locks(h, hair, 0.25, 8)
+            ball(0.13, hair, h, (0, 0.10, 0.53), n=28, name="bun")
+        elif style == "short":
+            self._locks(h, hair, 0.12, 8)
+        else:
+            self._locks(h, hair)
 
 
 # ---------------------------------------------------------------- places and things

@@ -1,0 +1,86 @@
+"""Test pictures of the toy studio: blender -b --python toy/catalog.py -- things|people|sets|poses out/"""
+import json
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import bpy  # noqa: E402
+import actor as A  # noqa: E402
+import sets as S  # noqa: E402
+import things as O  # noqa: E402
+import toy as T  # noqa: E402
+
+what, out = sys.argv[sys.argv.index("--") + 1:][:2]
+os.makedirs(out, exist_ok=True)
+O.load(json.load(open(os.path.join(HERE, "vocab.json"), encoding="utf-8")))
+LOOKS = [dict(gender="male", hat="fedora", hair="short", mustache=True, suit="#2f5fb3", tie="#e9b44c", hat_color="#4f6b3a", skin="#f6d0b2", hair_color="#34261e"),
+         dict(gender="male", hat="none", hair="spiky", beard=True, suit="#3b3b48", tie="#d64045", skin="#e2b088", hair_color="#6e4628"),
+         dict(gender="male", hat="none", hair="none", glasses=True, suit="#7a2e3a", tie="#ffffff", skin="#b07a56", hair_color="#1c181a"),
+         dict(gender="male", hat="top", hair="short", mustache=True, suit="#1f4e5f", tie="#e9b44c", hat_color="#2b2b2b", skin="#ffe4ce", hair_color="#96969b"),
+         dict(gender="male", hat="cap", hair="short", suit="#2d6a4f", tie="#ffffff", hat_color="#8c2f2f", skin="#785038", hair_color="#1c181a"),
+         dict(gender="male", hat="hardhat", hair="short", suit="#b5651d", tie="#ffffff", hat_color="#f2c430", skin="#e2b088", hair_color="#34261e"),
+         dict(gender="male", hat="beanie", hair="short", beard=True, suit="#5b3f8c", tie="#e9b44c", hat_color="#3d5a80", skin="#f6d0b2", hair_color="#c49650"),
+         dict(gender="female", hat="none", hair="long", suit="#b5304a", skin="#f6d0b2", hair_color="#6e4628", lips="#c43c50", blouse="#faf4ec", skirt=True),
+         dict(gender="female", hat="none", hair="bob", glasses=True, suit="#2f5fb3", skin="#e2b088", hair_color="#1c181a", lips="#aa4646", blouse="#f6d6d0"),
+         dict(gender="female", hat="none", hair="bun", suit="#2d6a4f", skin="#785038", hair_color="#1c181a", lips="#c43c50", blouse="#f3e3b0", skirt=True),
+         dict(gender="female", hat="none", hair="ponytail", suit="#5b3f8c", skin="#ffe4ce", hair_color="#c49650", lips="#d6606e", tie="#f2b134", blouse="#d8e6f5"),
+         dict(gender="male", hat="none", hair="side", glasses=True, mustache=True, suit="#2f5aa8", tie="#e9b23c", skin="#e9b591", hair_color="#5a3520")]
+
+
+def shoot(name, w, h, s=8):
+    T.engine("CYCLES", w, h, s)
+    t = time.time()
+    bpy.context.scene.render.filepath = os.path.join(os.path.abspath(out), name + ".png")
+    bpy.ops.render.render(write_still=True)
+    print(f"TIME {name} {time.time() - t:.1f}s", flush=True)
+
+
+if what == "things":
+    names = sorted(set(list(O.SHAPES) + list(O.MODELS)))
+    print("NAMES", " ".join(names), flush=True)
+    for part in range(0, len(names), 40):
+        T.fresh()
+        S.build("studio", "day", 1, ("#bfe0f5", "#ffffff"))
+        for k, n in enumerate(names[part:part + 40]):
+            O.thing(n, 0.8, loc=(-4.05 + (k % 10) * 0.9, -0.6, 3.15 - (k // 10) * 1.02))
+        T.camera((0.6, -13, 2.2), (0, -0.6, 2.0), 50, vertical=False)
+        bpy.context.scene.camera.data.dof.use_dof = False
+        bpy.context.scene.camera.data.lens = 47
+        shoot(f"things_{part // 40}", 1700, 800)
+elif what == "people":
+    T.fresh()
+    S.build("studio", "day", 1, ("#ffd9a8", "#ffffff"))
+    emos = list(A.MOODS)
+    for k, l in enumerate(LOOKS):
+        a = A.Actor(l, f"p{k}", k, voice=[0.7 if k % 3 == 0 else 0.0] * 48)
+        a.mark(0, pose="down", emo=emos[k % len(emos)], x=-3.3 + (k % 6) * 1.32, y=-0.6 + 1.5 * (k // 6), z=1.55 * (k // 6))
+        a.update(1.0)
+    T.block((9, 1.6, 1.55), T.mat("#f2b98a", 0.8), loc=(0, 1.3, 0.775), bevel=0.03)
+    T.camera((0, -12, 2.5), (0, 0, 1.75), 50, vertical=False)
+    bpy.context.scene.camera.data.dof.use_dof = False
+    shoot("people", 1700, 960)
+elif what == "poses":
+    T.fresh()
+    S.build("studio", "day", 1, ("#c9e8c4", "#ffffff"))
+    for k, n in enumerate(A.POSES):
+        a = A.Actor(LOOKS[(k * 5) % 12], f"p{k}", k)
+        a.mark(-5, pose=n, emo=list(A.MOODS)[k % 10], x=-4.6 + (k % 7) * 1.53, y=-0.6 + 1.2 * (k // 7), z=1.9 * (2 - k // 7) if k // 7 < 3 else 0)
+        a.update(1.0)
+        T.block((1.2, 0.8, 0.05), T.mat("#8fbf8a", 0.8), loc=(-4.6 + (k % 7) * 1.53, -0.6 + 1.2 * (k // 7), 1.9 * (2 - k // 7) - 0.02), bevel=0.01)
+    T.camera((0, -19, 3.4), (0, 0, 2.75), 50, vertical=False)
+    bpy.context.scene.camera.data.dof.use_dof = False
+    shoot("poses", 1700, 960)
+else:
+    moods = list(S.MOODS)
+    for k, n in enumerate(S.PLACES):
+        T.fresh()
+        up = S.build(n, moods[k % len(moods)] if n not in ("studio", "store") else "day", k + 3, (S.PASTEL[k % 8], S.PASTEL[(k + 3) % 8]), festive=n in ("home",))
+        a = A.Actor(LOOKS[k % 12], "p", k, voice=[0.6] * 48)
+        a.mark(-3, pose=list(A.POSES)[(k * 3) % 17], emo=list(A.MOODS)[k % 10], turn=(8, 0, 0))
+        a.update(1.0)
+        if up:
+            up(1.0)
+        T.camera((0.25, -5.6, 1.55), (0, 0, 1.45), 50)
+        shoot(f"set_{k:02d}_{n}", 540, 960, 8)
