@@ -172,14 +172,39 @@ For every scene write one line:
 - OPTIONS, separated by commas, only when useful, or "-": walk_in | walk_across | prop=X (X one of {props}) | fx=money_rain or confetti or sparkles or
   smoke or fire (rare) | gag=jump or fall_over or spin or shiver or shrink (one scene in five) | mood=warm or gold (success) or night or crisis or cold
   (failure) | extras=1..3 (people in the background) | rival (the opponent is there too) | joke (the scene ends on a dry punchline)
-- OBJECTS: one or two things that are really named in the scene and pop up on their word, written object>word (the word exactly as in the scene), or
-  "-". At least two of three scenes get one: the pictures must show what the voice says. Objects: {objects}
+- OBJECTS: one or two things that pop up on the screen when their word is spoken, written NAME>WORD. NAME comes from the list below, WORD is one word
+  copied from that scene (phone>pager means: when the voice says "pager", a phone appears). At least two of three scenes get one: the pictures must
+  show what the voice says. If nothing from the list fits, write "-". The list: {objects}
 First line of your answer: cast: male or female, then what fits the person this story follows: fedora cap top beanie hardhat glasses mustache beard, one
 hair word (short side spiky bun long bob ponytail), suit=#hexcolour | rival: the same for the opponent (leave "| rival:" out when there is none).
 {chart}Answer with these lines only.
 
+{sample}
 THE SCRIPT
 """
+
+
+def director_sample(avoid=""):
+    """A few scenes of a finished video with the lines its director wrote."""
+    for p in library.files("long"):
+        try:
+            d = library.load(p)
+        except Exception:  # noqa: BLE001
+            continue
+        if agents._words(d.get("brand", "") + " " + d.get("name", "")) & agents._words(avoid):
+            continue
+        said, lines = [], []
+        for k, s in enumerate(scenes_of(d)[3:10], 1):
+            opts = [s["action"]] if s["action"] != "stand" else []
+            opts += [f"{b}={s[a]}" for a, b in (("prop", "prop"), ("effect", "fx"), ("gag", "gag")) if s.get(a)]
+            opts += [f"mood={s['mood']}"] if s["mood"] != "day" else []
+            opts += [f"extras={s['extras']}"] if s["extras"] else []
+            opts += [x for x in ("rival", "joke") if s.get(x)]
+            said.append(f"#{k} {s['narration']}")
+            lines.append(f"#{k} | {s['background']} | {s['emotion']} | {', '.join(opts) or '-'} | "
+                         + (", ".join(f"{m[1]}>{m[2]}" for m in s.get("pops") or []) or "-"))
+        return "EXAMPLE (another story)\n" + "\n".join(said) + "\nits lines:\n" + "\n".join(lines) + "\n"
+    return ""
 
 
 def sheet(pick, full=True):
@@ -430,8 +455,20 @@ def direct(d, kind):
     chart = ("When a scene compares two to five numbers that are all said in it, add one line for it (at most two in the script): chart #NUMBER | versus | Short "
              "title | prefix like $ or empty | suffix like M or % or empty | Name:12, Name:5\n" if kind == "long" else "")
     cap = PLACES[kind]
-    order = DIRECTOR.format(places=cap, props=" ".join(props.PROPS), chart=chart, objects=" ".join(sorted(set(objects.O) | set(props.PROPS))))
+    order = DIRECTOR.format(places=cap, props=" ".join(props.PROPS), chart=chart, objects=" ".join(sorted(set(objects.O) | set(props.PROPS))),
+                            sample=director_sample(d.get("name", "")))
     lines, got = spoken(d).split("\n"), {"rows": {}, "text": ""}
+
+    def whole(text):
+        rows = {int(m.group(1)): [x.strip() for x in m.group(2).split("|")]
+                for m in re.finditer(r"(?m)^\s*\**#(\d+)\**\s*\|(.+)$", text)}
+        good = [k for k, v in rows.items() if 1 <= k <= len(scs) and len(v) >= 3 and len(v[0]) > 5]
+        return {"rows": {k: rows[k] for k in good}, "text": text} if len(good) >= 0.9 * len(scs) else None
+    try:  # a good director sees the whole film at once
+        got, _ = talk(order + "\n".join(lines), whole, order=sorted(writers(), key=lambda m: "gemini" not in m), temperature=0.6, tries=4)
+        lines = []
+    except SystemExit as e:
+        print("  room: no big director free, the small ones share the work:", str(e)[-80:])
     for a in range(0, len(lines), 13):  # a dozen scenes at a time: short enough for the small models
         part = lines[a:a + 13]
         used = list(dict.fromkeys(v[0] for v in got["rows"].values() if v and v[0]))
@@ -471,6 +508,9 @@ def direct(d, kind):
                 if objects.exists(obj) and hit is not None and all(abs(hit - q[0]) > 5 for q in marks):
                     marks.append([hit, obj, word, len(words)])
             s.update({q: v for q, v in new.items() if q != "narration"}, pops=sorted(marks) or None)
+            if s["effect"] in ("confetti", "money_rain", "sparkles") and (s["emotion"] in ("sad", "worried", "angry", "shocked")
+                                                                          or acting.valence(s["narration"]) < 0):
+                s["effect"] = None   # no confetti over a bankruptcy
     d["cast"] = head.partition(":")[2].strip()
     if "rival:" not in d["cast"]:
         for s in scs:

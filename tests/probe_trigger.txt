@@ -1,1 +1,1 @@
-write direct long
+write direct long 2

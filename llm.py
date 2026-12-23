@@ -310,7 +310,7 @@ def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000):
             url = "https://api.groq.com/openai/v1/chat/completions" if groq else "https://openrouter.ai/api/v1/chat/completions"
             body = {"model": model, "temperature": temperature, "messages": [{"role": "user", "content": prompt}]}
             if groq and "gpt-oss" in model:
-                body["reasoning_effort"] = "low"
+                body["reasoning_effort"] = "medium"
             if not groq:
                 body.update(max_tokens=max_tokens, reasoning={"effort": "medium"})  # (thinking without end left an empty answer)
             r = requests.post(url, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=timeout)
