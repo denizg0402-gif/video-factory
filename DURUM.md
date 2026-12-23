@@ -2,7 +2,7 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 23 Aralık Çarşamba, 23:04 (Türkiye saati)
+Son güncelleme: 23 Aralık Çarşamba, 23:38 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
@@ -22,7 +22,7 @@ Son güncelleme: 23 Aralık Çarşamba, 23:04 (Türkiye saati)
 | Video | Tür | İzlenme | Beğeni |
 |---|---|---:|---:|
 | [How BlackBerry Went From 43 Percent of America to Less Than 1](https://youtu.be/gV4IMbVYvgM) | Uzun | **0** | 0 |
-| [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **423** | 5 |
+| [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **425** | 4 |
 | [Why Stores Ran Out of Furbies in 1998](https://youtu.be/gTIyctHjk2c) | Uzun | **1** | 0 |
 | [How Tyco’s Elmo Sold for $18,500 at a Charity Auction](https://youtu.be/QlxFYLFMzmI) | Short | **1.177** | 15 |
 | [How Cabbage Patch Kids Took Over Christmas 1983](https://youtu.be/z9sDyhk604s) | Uzun | **1** | 0 |
@@ -40,4 +40,4 @@ Son güncelleme: 23 Aralık Çarşamba, 23:04 (Türkiye saati)
 | [The company that invented the digital camera and went bankrupt #Shorts #business #brandstory](https://youtu.be/Jpg98Ke9gwY) | Short | **1.197** | 3 |
 | [How Tyco’s Elmo Sold for $18,500 at a Charity Auction](https://youtu.be/QlxFYLFMzmI) | Short | **1.177** | 15 |
 | [The 33-Year Brushstroke That Turned Santa Into a Red Icon](https://youtu.be/piKpGdapp5M) | Short | **771** | 9 |
-| [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **423** | 5 |
+| [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **425** | 4 |
