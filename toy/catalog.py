@@ -72,6 +72,30 @@ elif what == "poses":
     T.camera((0, -19, 3.4), (0, 0, 2.75), 50, vertical=False)
     bpy.context.scene.camera.data.dof.use_dof = False
     shoot("poses", 1700, 960)
+elif what == "bench":           # where do the seconds go?
+    import acts
+    plan = json.load(open(os.path.join(os.path.dirname(HERE), "tests", "toy_peek_1.json"), encoding="utf-8"))
+    d = dict(plan["shots"][0], fps=24, main=plan["main"], rival=plan["rival"], crowd=plan["crowd"], act="group", place="store", crowd_emo="excited", n=48)
+    T.fresh()
+    move = acts.build(d, True)
+    sc = bpy.context.scene
+    tests = [("full", {}), ("4 samples", {"samples": 4}), ("6 samples", {"samples": 6}), ("1 sample, no denoiser", {"samples": 1, "use_denoising": False}), ("8 samples, no denoiser", {"use_denoising": False}),
+             ("denoiser fast", {"denoising_quality": "FAST"}), ("denoiser balanced", {"denoising_quality": "BALANCED"}), ("no adaptive", {"use_adaptive_sampling": False}),
+             ("1 glossy", {"glossy_bounces": 1, "max_bounces": 2}), ("light tree", {"use_light_tree": True}), ("spatial splits off, compact", {"debug_use_compact_bvh": True})]
+    k = 0
+    for name, over in tests:
+        T.engine("CYCLES", 864, 1536, 8)
+        for a, b in over.items():
+            setattr(sc.cycles, a, b)
+        times = []
+        for q in range(4):
+            k += 1
+            move(0.02 * k)
+            t0 = time.time()
+            sc.render.filepath = os.path.join(os.path.abspath(out), f"bench_{tests.index((name, over)):02d}.png")
+            bpy.ops.render.render(write_still=True)
+            times.append(time.time() - t0)
+        print(f"BENCH {name}: first {times[0]:.1f}s, then {sum(times[1:]) / 3:.1f}s", flush=True)
 else:
     moods = list(S.MOODS)
     for k, n in enumerate(S.PLACES):
