@@ -322,6 +322,17 @@ def draw_still(path, still, line1, line2, name, pal, badge=((225, 20, 30), (255,
     name = clean(name)
     if set(name.split()) <= set(f"{line1} {line2}".split()):
         name = ""
+    if w > h:                              # wide: the words on the left half, the face on the right
+        img = img.resize((1280, 720), Image.LANCZOS)
+        w, h, x, room, y = 1280, 720, 34, 690, 26
+        if name and len(name) <= 30:
+            y += _badge(img, x, y, name, min(54, 900 / max(8, len(name))), *badge)[1] + 14
+        left = h - y - 34
+        _lw, lh = _line_plain(img, x - 8, y, line1, room, left * (0.50 if line2 else 0.85), pal[2], 2.2)
+        if line2:
+            _line_block(img, x, y + lh - 8, line2, room, min(left * 0.44, h - (y + lh) - 20), pal[3], pal[4], 2.2)
+        img.convert("RGB").save(path, "JPEG", quality=92)
+        return path
     top, x, room = (h - 1350) // 2 + 24, 40, w - 80
     y = top
     if name and len(name) <= 26:

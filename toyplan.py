@@ -381,7 +381,7 @@ def _filler(sc, words, a, b, k, emo, rnd, state):
 
 SOUND = {"thing": [(-0.27, "swish"), (0.0, "pop")], "hero": [(-0.26, "swish"), (0.0, "boom")], "number": [(-0.2, "pop"), (0.42, "ding")], "share": [(-0.25, "pop"), (0.7, "ding")],
          "money": [(-0.2, "whoosh"), (0.45, "kaching")], "year": [(0.05 + 0.13 * k, "tick") for k in range(7)] + [(0.98, "pop")], "news": [(0.0, "whoosh"), (0.5, "pop")],
-         "bars": [(0.0, "swish"), (0.3, "pop"), (0.6, "pop")], "stamp": [(-0.24, "whoosh"), (0.0, "boom")], "give": [(-0.2, "swish"), (0.22, "pop")], "giant": [(0.0, "boom"), (0.15, "boing")], "travel": [(0.0, "zip")], "think": [(-0.4, "tick"), (-0.3, "tick"), (-0.2, "pop"), (0.0, "sparkle")],
+         "bars": [(0.0, "swish"), (0.3, "pop"), (0.6, "pop")], "stamp": [(-0.24, "whoosh"), (0.0, "boom")], "give": [(-0.2, "swish"), (0.22, "pop")], "giant": [(0.0, "boom"), (0.15, "boing")], "card": [(0.0, "whoosh"), (0.2, "boom"), (0.4, "pop")], "ask": [(0.0, "pop"), (0.15, "pop"), (0.3, "ding")], "open": [(0.0, "whoosh"), (0.3, "boing")], "travel": [(0.0, "zip")], "think": [(-0.4, "tick"), (-0.3, "tick"), (-0.2, "pop"), (0.0, "sparkle")],
          "smash": [(0.0, "boom"), (0.05, "crackle")], "eat": [(0.42 * k, "tick") for k in range(3)], "versus": [(0.0, "boom"), (0.25, "ding"), (0.48, "boom")], "trash": [(-0.05, "swish"), (0.4, "pop")], "trend": [(-0.2, "zip"), (0.9, "ding")], "queue": [(0.0, "murmur")],
          "clock": [(0.12 * k, "tick") for k in range(14)], "make": [], "run": [], "rain": [(0.0, "kaching"), (0.5, "sparkle")], "two": [], "desk": [(-0.05, "tick")], "group": [(0.0, "murmur")], "walk": [], "talk": [], "words": [], "loop": []}
 
@@ -389,7 +389,7 @@ SOUND = {"thing": [(-0.27, "swish"), (0.0, "pop")], "hero": [(-0.26, "swish"), (
 def sounds(shot):
     """[(second in the video, kind)] of one shot."""
     t, at, act = shot["t0"], shot.get("at", 0.3), shot["act"]
-    ev = [(t + (at if act not in ("year", "news", "group") else 0) + dt, k) for dt, k in SOUND.get(act, [])]
+    ev = [(t + (at if act not in ("year", "news", "group", "card") else 0) + dt, k) for dt, k in SOUND.get(act, [])]
     if act == "thing" and shot.get("way") == "hold":
         ev = [(t + at, "boing")]
     if act == "money" and shot.get("low"):
@@ -424,14 +424,15 @@ def sounds(shot):
     return [(round(max(0.0, x), 3), k) for x, k in ev]
 
 
-def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True, gaps=(), crowd=()):
-    """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture (24 a second).
+def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True, fps=FPS, scale=SCALE):
+    """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture (fps a second).
+    A scene {'card': title, 'number': n} without words is the card of a new chapter.
     Returns {'plan', 'sfx', 'mute', 'free'}: the plan for toy/film.py, the sounds, the seconds without captions, the shots in which
     the channel's plate may appear."""
     seed = zlib.crc32(title.encode()) % 9973
     rnd = random.Random(seed)
     colors = _hexes(brand, seed)
-    text = " ".join(s["narration"] for s in scenes).lower()
+    text = " ".join(s.get("narration") or "" for s in scenes).lower()
     festive = "christmas" in text or "santa" in text
     state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}}
     total = sum(v[1] for v in voiced)
@@ -441,6 +442,14 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     if thing is None:
         thing = next((objects.ALIAS.get(m[1], m[1]) for s in scenes for m in s.get("pops") or [] if objects.exists(m[1])), None)
     for i, (sc, (words, sec, _wav)) in enumerate(zip(scenes, voiced)):
+        if sc.get("card"):
+            state["stage"] += 1
+            c = STAGES[state["stage"] % len(STAGES)]
+            shots.append(dict(act="card", title=str(sc["card"]), number=sc.get("number", 2), place="studio", mood="day", set_seed=1, colors=[c[0], colors[1]], accent=c[1], festive=False,
+                              emo="happy", emo2="excited", at=0.2, seed=seed + 13 * len(shots), t0=round(offset, 3), sec=round(sec, 3), id=len(shots)))
+            state.update(last="card", frame="")
+            offset += sec
+            continue
         emo = rig.clean_emotion(sc.get("emotion"))
         place = place_for(sc.get("background"), seed + i)
         mood = sc.get("mood") if sc.get("mood") in ("day", "warm", "gold", "night", "crisis", "cold") else "day"
@@ -453,7 +462,12 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         pieces = []
         chart = sc.get("chart")
         if isinstance(chart, dict) and chart.get("points"):
-            pts = [[str(p[0]), float(p[1])] for p in chart["points"]][:4]
+            pts = [[str(p[0]), float(p[1])] for p in chart["points"]]
+            if len(pts) > 4:                # four towers tell the story: the first, the highest, the last and one between
+                top = max(range(len(pts)), key=lambda k: pts[k][1])
+                keep = {0, top, len(pts) - 1}
+                keep |= {next(k for k in sorted(range(len(pts)), key=lambda k: abs(k - len(pts) / 2)) if k not in keep)}
+                pts = [pts[k] for k in sorted(keep)]
             split = next((c for c in scene_mod.cut_points(words, sec) if 2.6 <= c <= 4.2 and end - c >= SHOT_MIN), min(end, 3.6))
             if end - split < SHOT_MIN:
                 split = end
@@ -472,8 +486,16 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
             cuts = [c for c in scene_mod.cut_points(words, sec) if 1.3 <= c <= 2.6]
             head = cuts[0] if cuts else min(end, 1.9)
             pieces.append((0.0, head, dict(act="loop", name=thing, emo2="shocked" if acting.valence(sc["narration"]) < 0 else "amazed", at=round(head * 0.5, 2))))
+        elif i == 0:                        # long: the promise of the cover stands on the left for three seconds
+            cuts = [c for c in scene_mod.cut_points(words, sec) if 2.8 <= c <= 4.0]
+            head = cuts[0] if cuts else min(end, 3.1)
+            pieces.append((0.0, head, dict(act="open", name=thing, emo2="shocked" if acting.valence(sc["narration"]) < 0 else "amazed", at=round(head * 0.45, 2))))
         else:
             head = 0.0
+        asks = str(sc.get("ask") or "").strip()
+        if asks and end - head > 5.0:       # the open question at the end of a chapter
+            cuts = [c for c in scene_mod.cut_points(words, sec) if sec - 3.9 <= c <= sec - 2.6]
+            end = cuts[0] if cuts else sec - 3.1
         if end - head > 0.05:
             rest = [(x[0], x[1] - head, x[2] - head) for x in words if x[1] >= head - 0.05 and x[1] < end]
             sub = dict(sc, pops=[m for m in sc.get("pops") or []]) if head == 0 else dict(sc, pops=None)
@@ -502,12 +524,15 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                 pieces.append((head + a, head + b, d))
         if last_scene and vertical:
             pieces.append((end, sec, None))
+        elif asks and end < sec:
+            pieces.append((end, sec, dict(act="ask", text=asks, emo2="thinking", at=0.3)))
+            state["last"] = "ask"
         for a, b, d in pieces:
             if d is None:                   # exactly the first shot again
                 d = dict(shots[0], ending=True) if shots and shots[0]["act"] == "loop" else dict(act="talk", emo2=emo, at=0.4, **base)
             else:
                 d = dict(base, **d)
-                if d["act"] in ("hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend", "versus"):
+                if d["act"] in ("hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend", "versus", "ask"):
                     state["stage"] += 1
                     c = STAGES[state["stage"] % len(STAGES)]
                     if d.get("low"):
@@ -522,18 +547,23 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
             if cutaway._is_year(x[0]):
                 state["year"] = int(cutaway._bare(x[0]))
         offset += sec
-    n_all = round(total * FPS)
+    n_all = round(total * fps)
     for k, d in enumerate(shots):           # whole pictures, no gap and no overlap
-        d["f0"] = round(d["t0"] * FPS)
-        nxt = round(shots[k + 1]["t0"] * FPS) if k + 1 < len(shots) else n_all
+        d["f0"] = round(d["t0"] * fps)
+        nxt = round(shots[k + 1]["t0"] * fps) if k + 1 < len(shots) else n_all
         d["n"] = max(1, nxt - d["f0"])
         d["voice"] = [round(float(x), 2) for x in (levels or [])[d["f0"]:d["f0"] + d["n"]]] or None
-        d["peek"] = max(0, min(d["n"] - 1, round((d.get("at", 0.3) + 0.6) * FPS)))
-    cover = dict(act="cover", peek=0, place="studio", mood="day", colors=[STAGES[seed % len(STAGES)][0], colors[1]], accent=STAGES[seed % len(STAGES)][1], festive=False, emo="shocked" if acting.valence(title) < 0
+        d["peek"] = max(0, min(d["n"] - 1, round((d.get("at", 0.3) + 0.6) * fps)))
+    cover = dict(act="cover", peek=0, title="", place="studio", mood="day", colors=[STAGES[seed % len(STAGES)][0], colors[1]], accent=STAGES[seed % len(STAGES)][1], festive=False, emo="shocked" if acting.valence(title) < 0
                  else "amazed", name=thing, seed=seed, f0=n_all, n=1, t0=total, sec=1.0, id=len(shots), at=0.0, voice=None)
+    covers = [cover]
+    if not vertical:                        # the second cover (rescue.py uses it after slow days): other colours, other face, other thing
+        c = STAGES[(seed + 3) % len(STAGES)]
+        other = [objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n) and objects.ALIAS.get(n, n) != thing]
+        covers.append(dict(cover, colors=[c[0], colors[1]], accent=c[1], emo="amazed" if cover["emo"] == "shocked" else "shocked", name=(other or [thing])[0], f0=n_all + 1, id=len(shots) + 1, seed=seed + 1))
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
-    plan = {"fps": FPS, "w": w, "h": h, "frames": n_all, "title": title, "samples": 8, "scale": SCALE, "main": look3d(cast["main"].look),
-            "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "shots": shots + [cover]}
+    plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": 8, "scale": scale, "main": look3d(cast["main"].look),
+            "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "shots": shots + covers, "covers": len(covers)}
     if festive:
         plan["crowd"][0]["hat"] = plan["crowd"][3]["hat"] = "santa_hat"
     ev = [x for d in shots for x in sounds(d)]
@@ -545,7 +575,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free}
 
 
-def plate_time(free, total, lo=0.45, hi=0.86, need=3.05):
+def plate_time(free, total, lo=0.45, hi=0.86, need=3.05, busy=()):
     """When the channel's plate slides in: over shots of the speaker, after the middle of the video. None: no place."""
     spans = []
     for a, b in sorted(free):
@@ -553,7 +583,7 @@ def plate_time(free, total, lo=0.45, hi=0.86, need=3.05):
             spans[-1][1] = b
         else:
             spans.append([a, b])
-    good = [(a, b) for a, b in spans if b - a >= need and a + need <= total * hi and b >= total * lo + need]
+    good = [(a, b) for a, b in spans if b - a >= need and a + need <= total * hi and b >= total * lo + need and not any(x < b and y > a for x, y in busy)]
     return round(max(good[0][0] + 0.05, total * lo if good[0][0] < total * lo else 0), 3) if good else None
 
 
@@ -570,7 +600,7 @@ def describe(plan):
     """One line per shot, for people."""
     out = []
     for d in plan["shots"]:
-        more = " ".join(x for x in (d.get("name"), d.get("name2")) if x) or d.get("headline") or d.get("word") or (("up" if d["up"] else "down") if "up" in d else "") or " ".join(f"{q}@{x}" for x, q in d.get("says") or []) or " ".join(w for w, _ in d.get("words", [])) or (
+        more = (d.get("title") if d["act"] == "card" else "") or " ".join(x for x in (d.get("name"), d.get("name2")) if x) or d.get("headline") or d.get("word") or (("up" if d["up"] else "down") if "up" in d else "") or " ".join(f"{q}@{x}" for x, q in d.get("says") or []) or " ".join(w for w, _ in d.get("words", [])) or (
             f"{d.get('prefix', '')}{d['value']}{d.get('suffix', '')} {d.get('label', '')}" if "value" in d else "")
         out.append(f"{d['t0']:6.2f} {d['sec']:4.1f}s {d['act']:7s} {d.get('way') or d.get('how') or d.get('frame') or '':7s} {d['place']:10s} {d['emo']:>8s}->{d.get('emo2', ''):8s} {more}")
     return "\n".join(out)

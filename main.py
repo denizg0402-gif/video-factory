@@ -1146,7 +1146,8 @@ def main():
     print(f"DONE: {final} ({offset:.1f}s)")
     if toyfilm.on("short"):   # the toy studio gets its own plan of the same story; without it this 2D video goes out
         try:
-            toyfilm.prepare("short", data["scenes"], voiced, cast, data, all_words, offset, WORK / "voice.wav", music, write_ass)
+            toyfilm.prepare("short", data["scenes"], voiced, cast, data, offset, WORK / "voice.wav", music,
+                            lambda path, mute, _plates: write_ass(all_words, path, data.get("hook_text", ""), [(0.0, 1e9)], mute))
         except Exception as e:  # noqa: BLE001
             print("3D plan skipped:", repr(e)[:300])
             shutil.rmtree(toyfilm.DIR, ignore_errors=True)

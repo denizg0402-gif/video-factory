@@ -119,7 +119,7 @@ class Actor:
         if not self.voice:
             return 0.0
         k = int(t * self.fps)
-        near = self.voice[max(0, k - 1):k + 2]
+        near = self.voice[max(0, k - 1):k + 2] if self.fps > 16 else self.voice[k:k + 1]
         return sum(near) / len(near) if near else 0.0
 
     def _at(self, t):

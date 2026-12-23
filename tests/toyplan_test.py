@@ -73,6 +73,30 @@ check("places are understood", [toyplan.place_for(x) for x in ("a crowded harbou
                                                               "a big toy factory", "the trading floor with many screens")] == ["harbor", "lab", "home", "court", "factory", "tech"])
 check("the plate comes once the story has given something", toyplan.plate_time([(0, 9), (24, 27.6), (30, 31)], 50) == 24.05 and toyplan.plate_time([(0, 9)], 50) is None)
 
+# long videos: chapter cards, open questions, two covers, 12 pictures a second
+for path in library.files("long")[:4]:
+    o, chapters = library.as_long(library.load(path))
+    flat, said = [], []
+    for ci, scenes in enumerate(chapters):
+        if ci:
+            flat.append({"card": o["chapters"][ci]["title"], "number": ci + 1})
+            said.append(([], 1.3, None))
+        for si, sc in enumerate(scenes):
+            flat.append(dict(sc, narration=main.speakable(sc["narration"]), ask=o["chapters"][ci].get("cliffhanger") if si == len(scenes) - 1 and ci < len(chapters) - 1 else ""))
+            said.append((*spoken(flat[-1]["narration"], 2.8), None))
+    total = sum(v[1] for v in said)
+    r = toyplan.build(flat, said, main.make_cast(o, 720), o["title"], o.get("brand", ""), o.get("cover_objects") or (), [0.5] * (round(total * 12) + 3), vertical=False, fps=12, scale=0.67)
+    plan, name = r["plan"], os.path.basename(path)
+    film = plan["shots"][:-2]
+    check(f"{name}: no gap, no overlap, two covers", film[0]["f0"] == 0 and all(a["f0"] + a["n"] == b["f0"] for a, b in zip(film, film[1:])) and film[-1]["f0"] + film[-1]["n"] == plan["frames"]
+          and [s["f0"] for s in plan["shots"][-2:]] == [plan["frames"], plan["frames"] + 1])
+    check(f"{name}: known plays, places and things", all(s["act"] in acts and s["place"] in places and (not s.get("name") or s["name"] in drawable) for s in plan["shots"]))
+    check(f"{name}: a card for every chapter, a question before it", sum(s["act"] == "card" for s in film) == len(chapters) - 1 and sum(s["act"] == "ask" for s in film) >= len(chapters) - 3)
+    check(f"{name}: no shot is long", max(s["sec"] for s in film) <= 4.2, [(s["act"], s["sec"]) for s in film if s["sec"] > 4.2])
+    talk = sum(s["act"] == "talk" for s in film) / len(film)
+    check(f"{name}: not a talking head", talk < 0.5, round(talk, 2))
+    print(f"   {name}: {len(film)} shots in {total:.0f} s, {plan['frames']} pictures, talk {talk:.0%}")
+
 # the bridge: ranges, holes, the way back
 os.chdir(tempfile.mkdtemp())
 toyfilm.DIR.mkdir()

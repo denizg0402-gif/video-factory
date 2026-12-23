@@ -36,6 +36,7 @@ import learn
 import library
 import objects
 import story_seeds
+import toyfilm
 import strategy
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICE_RATE, WORK,
@@ -1239,6 +1240,23 @@ def main():
     learn.log_produced("long", o["title"], o.get("alt_titles"), o.get("angle", ""), o.get("brand", ""),
                        niche=(o.get("_pick") or {}).get("niche", "business"))
     print(f"DONE: {final} ({mmss(offset)})")
+    if toyfilm.on("long"):   # the toy studio gets its own plan of the same story; without it this 2D video goes out
+        try:
+            flat, said, k = [], [], 0
+            for ci, scenes in enumerate(chapters):
+                if ci:
+                    flat.append({"card": titles[ci], "number": ci + 1})
+                    said.append(([], CARD_SEC, None))
+                cliff = norm_text(o["chapters"][ci].get("cliffhanger")).strip()
+                for si, sc in enumerate(scenes):
+                    flat.append(dict(sc, ask=cliff if cliff and si == len(scenes) - 1 and ci < len(chapters) - 1 else ""))
+                    said.append(voiced[k])
+                    k += 1
+            toyfilm.prepare("long", flat, said, cast, o, offset, WORK / "voice.wav", music,
+                            lambda path, mute, _plates: write_ass(all_words, ch_marks, path, opener, (), (), [(0.0, 1e9)], mute))
+        except Exception as e:  # noqa: BLE001
+            print("3D plan skipped:", repr(e)[:300])
+            shutil.rmtree(toyfilm.DIR, ignore_errors=True)
 
 
 if __name__ == "__main__":

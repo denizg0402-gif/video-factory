@@ -37,7 +37,7 @@ def sentences(scenes):
     """[(scene, first word, [words])] of the whole script."""
     out = []
     for i, s in enumerate(scenes):
-        ws, a = str(s["narration"]).split(), 0
+        ws, a = str(s.get("narration") or "").split(), 0
         for k, w in enumerate(ws):
             if re.search(r"[.!?][\"')\u201d\u2019]*$", w) or k == len(ws) - 1:
                 out.append((i, a, ws[a:k + 1]))
@@ -152,8 +152,20 @@ def act(play, detail, emo):
     return dict(d, emo2=emo or "happy")
 
 
-def board(scenes, title, vertical=True, wait=2):
-    """Puts scene['plays'] into the script. Returns how many sentences have a play of their own."""
+def board(scenes, title, vertical=True, wait=2, most=48):
+    """Puts scene['plays'] into the script. Returns how many sentences have a play of their own. A long script is read in parts."""
+    parts, cur, n = [], [], 0
+    for s in scenes:
+        k = len(sentences([s]))
+        if cur and n + k > most:
+            parts.append(cur)
+            cur, n = [], 0
+        cur.append(s)
+        n += k
+    return sum(_board(p, title + (f" (part {k} of {len(parts) + 1})" if parts else ""), vertical, wait if k == 1 else 1) for k, p in enumerate(parts + [cur], 1) if p)
+
+
+def _board(scenes, title, vertical, wait):
     import room
     n = len(sentences(scenes))
 

@@ -27,7 +27,8 @@ import toyplan
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = pathlib.Path("work3d")
-GRADE = "eq=saturation=1.28:contrast=1.06:gamma=1.02,vignette=PI/10"
+GRADE = "unsharp=5:5:0.35:5:5:0,eq=saturation=1.28:contrast=1.06:gamma=1.02,vignette=PI/10"
+LONG = (12, 0.6667)     # long videos: 12 pictures a second like stop-motion toys, drawn at 720p: the free machines stay fair-sized
 HOLES = 0.02          # share of missing pictures that may be bridged by the picture before
 
 
@@ -53,28 +54,34 @@ def loudness(wav, frames, fps=toyplan.FPS):
     return [round(float(v), 2) for v in lv]
 
 
-def prepare(kind, scenes, voiced, cast, data, all_words, total, voice_wav, music, write_ass):
-    """Writes work3d/. write_ass(words, path, hook, skip, mute) is the caption writer of the 2D pipeline."""
+def prepare(kind, scenes, voiced, cast, data, total, voice_wav, music, captions, sfx=(), busy=()):
+    """Writes work3d/. captions(path, mute, plates) is the caption writer of the 2D pipeline; sfx: sounds of boxes that both looks share;
+    busy: seconds in which a box stands on the picture (no name plate there)."""
     shutil.rmtree(DIR, ignore_errors=True)
     DIR.mkdir()
-    frames = round(total * toyplan.FPS)
-    levels = loudness(voice_wav, frames)
-    storyboard.board(scenes, data["title"], vertical=kind == "short")
-    r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=kind == "short")
-    plate = toyplan.plate_time(r["free"], total)
-    write_ass(all_words, DIR / "captions.ass", data.get("hook_text", ""), [(0.0, 1e9)], r["mute"])
-    fx.sfx_track(r["sfx"] + (badge.sounds(plate) if plate is not None else []), total, DIR / "sfx.wav")
+    short = kind == "short"
+    fps, scale = (toyplan.FPS, toyplan.SCALE) if short else LONG
+    levels = loudness(voice_wav, round(total * fps), fps)
+    storyboard.board(scenes, data["title"], vertical=short)
+    r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=short, fps=fps, scale=scale)
+    if short:
+        plates = [toyplan.plate_time(r["free"], total)]
+    else:                                            # after the first fifth, and once more near the end
+        plates = [toyplan.plate_time(r["free"], total, 0.17, 0.45, busy=busy), toyplan.plate_time(r["free"], total, 0.72, 0.95, busy=busy)]
+    plates = [p for p in plates if p is not None]
+    captions(DIR / "captions.ass", r["mute"], plates)
+    fx.sfx_track(r["sfx"] + list(sfx) + [x for p in plates for x in badge.sounds(p)], total, DIR / "sfx.wav")
     shutil.copy(voice_wav, DIR / "voice.wav")
     shutil.copy(music, DIR / "bed.wav")
     cols = rig.brand_colors(data.get("brand"))
     dark = cols and sum(rig._hex(cols[0], (0, 0, 0, 255))[:3]) < 480
-    finish = {"kind": kind, "total": total, "plate": plate, "cover": (data.get("covers") or [None])[0], "name": data.get("name") or data.get("brand", ""),
+    finish = {"kind": kind, "total": total, "plates": plates, "covers": [list(c) for c in (data.get("covers") or [])[:2]], "name": data.get("name") or data.get("brand", ""),
               "badge": [list(rig._hex(cols[0], (225, 20, 30, 255))[:3]) if dark else [225, 20, 30], [255, 255, 255]], "title": data["title"]}
     (DIR / "finish.json").write_text(json.dumps(finish, ensure_ascii=False), encoding="utf-8")
     (DIR / "plan.json").write_text(json.dumps(r["plan"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     text = toyplan.describe(r["plan"])
     (DIR / "plan.txt").write_text(text + "\n", encoding="utf-8")
-    print(f"3D plan: {len(r['plan']['shots']) - 1} shots, {frames} pictures, plate at {plate}\n{text}")
+    print(f"3D plan: {len(r['plan']['shots']) - 1} shots, {r['plan']['frames']} pictures, plates at {plates}\n{text}")
     return r["plan"]
 
 
@@ -84,7 +91,7 @@ def parts(n=18):
         plan = json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    total = plan["frames"] + 1                       # the last one is the cover
+    total = plan["frames"] + plan.get("covers", 1)   # the last ones are the covers
     n = max(1, min(n, total // 20 or 1))
     edges = [round(total * k / n) for k in range(n + 1)]
     return [[a, b - 1] for a, b in zip(edges, edges[1:]) if b > a]
@@ -116,7 +123,7 @@ def missing(folder):
     """[(from, to), ...] of the pictures nobody delivered (a machine died): the last job draws a few of them itself."""
     plan = json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
     _files, have = found(folder, plan["frames"])
-    gone = [k for k in range(plan["frames"] + 1) if k not in have]
+    gone = [k for k in range(plan["frames"] + plan.get("covers", 1)) if k not in have]
     out = []
     for k in gone:
         if out and k == out[-1][1] + 1:
@@ -135,19 +142,21 @@ def assemble(folder):
     w, h, fps, total = plan["w"], plan["h"], plan["fps"], fin["total"]
     name = "short.mp4" if fin["kind"] == "short" else "long.mp4"
     out = DIR / name
-    fc = (f"[0:v]{GRADE},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(total, voice_lufs=-14, loop=fin["kind"] == "short"))
+    smooth = "" if fps >= 24 else "fps=24,"
+    fc = (f"[0:v]{smooth}{GRADE},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(total, voice_lufs=-14, loop=fin["kind"] == "short"))
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-i", "voice.wav",
            "-stream_loop", "-1", "-i", "bed.wav", "-i", "sfx.wav", "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
-           *fx.final_encode("short"), name]
+           *fx.final_encode(fin["kind"]), name]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=DIR)
-    plate = fin.get("plate")
+    plates = fin.get("plates") or []
     try:
         for k, p in enumerate(files):
             img = Image.open(p).convert("RGB")
             if img.size != (w, h):
                 img = img.resize((w, h), Image.LANCZOS)
-            if plate is not None and 0 <= k / fps - plate < badge.SEC:
-                img = badge.draw(img, k / fps - plate)
+            for plate in plates:
+                if 0 <= k / fps - plate < badge.SEC:
+                    img = badge.draw(img, k / fps - plate)
             proc.stdin.write(img.tobytes())
     finally:
         proc.stdin.close()
@@ -163,13 +172,15 @@ def assemble(folder):
     if target.exists():
         shutil.move(str(target), str(DIR / ("flat_" + name)))   # the 2D version, in case the 3D one fails the inspection
     shutil.move(str(out), str(target))
-    still = have.get(plan["frames"])
-    if still and fin.get("cover"):
+    for n, name in enumerate(["thumbnail_short.jpg"] if fin["kind"] == "short" else ["thumbnail_a.jpg", "thumbnail_b.jpg"]):
+        still, words = have.get(plan["frames"] + n), (fin.get("covers") or [])[n:n + 1] or (fin.get("covers") or [])[:1]
+        if not still or not words:
+            continue
         try:
-            flat = pathlib.Path("output/thumbnail_short.jpg")
+            flat = pathlib.Path("output") / name
             if flat.exists():
-                shutil.copy(flat, DIR / "flat_thumbnail_short.jpg")
-            covers.draw_still(flat, Image.open(still).convert("RGB"), fin["cover"][0], fin["cover"][1], fin["name"], covers.palette_for(),
+                shutil.copy(flat, DIR / ("flat_" + name))
+            covers.draw_still(flat, Image.open(still).convert("RGB"), words[0][0], words[0][1], fin["name"], covers.palette_for(shift=2 * n),
                               (tuple(fin["badge"][0]), tuple(fin["badge"][1])))
         except Exception as e:  # noqa: BLE001  (the 2D cover stays)
             print("3D cover skipped:", str(e)[:160])
@@ -180,7 +191,7 @@ def assemble(folder):
 
 def undo():
     """The 3D film did not pass the inspection: the 2D one comes back."""
-    for name in ("short.mp4", "long.mp4", "thumbnail_short.jpg"):
+    for name in ("short.mp4", "long.mp4", "thumbnail_short.jpg", "thumbnail_a.jpg", "thumbnail_b.jpg"):
         flat = DIR / ("flat_" + name)
         if flat.exists():
             shutil.move(str(flat), os.path.join("output", name))
