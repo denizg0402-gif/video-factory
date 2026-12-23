@@ -164,6 +164,42 @@ def text3d(s, size, material, parent=None, loc=(0, 0, 0), rot=(math.pi / 2, 0, 0
     return ob
 
 
+def fuse(j, keep=()):
+    """All fixed parts that hang on one joint become a single mesh: a crowd has hundreds of parts, and moving each of them costs
+    more time than drawing the picture."""
+    import bmesh
+    parts = [o for o in j.children if o.type in ("MESH", "CURVE") and o not in keep and not o.children]
+    if len(parts) < 2:
+        return
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    bm, mats = bmesh.new(), []
+    for o in parts:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg)
+        me.transform(o.matrix_basis)
+        if o.matrix_basis.determinant() < 0:
+            me.flip_normals()
+        m = o.data.materials[0] if o.data.materials else None
+        if m not in mats:
+            mats.append(m)
+        slot, before = mats.index(m), len(bm.faces)
+        bm.from_mesh(me)
+        bm.faces.ensure_lookup_table()
+        for f in bm.faces[before:]:
+            f.material_index, f.smooth = slot, True
+        bpy.data.meshes.remove(me)
+    out = bpy.data.meshes.new("fused")
+    bm.to_mesh(out)
+    bm.free()
+    for m in mats:
+        out.materials.append(m)
+    ob = bpy.data.objects.new("fused", out)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent = j
+    for o in parts:
+        bpy.data.objects.remove(o, do_unlink=True)
+
+
 # ---------------------------------------------------------------- the person
 BODY = [(0.10, 0.47), (0.235, 0.50), (0.285, 0.60), (0.292, 0.74), (0.272, 0.90), (0.225, 1.02), (0.13, 1.10), (0.06, 1.13)]
 DEEP = 0.80
@@ -282,6 +318,9 @@ class Person:
             ball((0.026, 0.026, 0.045), skin, hand, (-s * 0.055, -0.03, 0.017), (0.3, s * 0.6, 0), n=18, name="thumb")
             self.arms.append((sh, el, hand))
         self._head(b, skin, ink, white)
+        lids = [x[2] for x in self.eyes]
+        for j in [self.root] + [o for o in self.root.children_recursive if o.type == "EMPTY"]:
+            fuse(j, lids)
 
     def _on(self, yaw, pitch, out=0.0):
         """A point on the front of the head."""

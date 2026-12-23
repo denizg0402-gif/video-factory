@@ -1,0 +1,35 @@
+name: Show a 3D film again
+
+# Puts the pictures, the cover and a small copy of a finished rehearsal (tests/toyshow_trigger.txt = its run number) into previews/.
+on:
+  push:
+    paths: ["tests/toyshow_trigger.txt"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  show:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: echo "run=$(head -c 20 tests/toyshow_trigger.txt | tr -dc 0-9)" >> "$GITHUB_OUTPUT"
+        id: r
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - uses: actions/download-artifact@v4
+        with: {name: toy-film, path: output, run-id: "${{ steps.r.outputs.run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: toy-make, path: made, run-id: "${{ steps.r.outputs.run }}", github-token: "${{ github.token }}"}
+      - run: mv made/work3d work3d; echo "shown again" > work3d/assemble.txt
+      - name: Previews
+        run: |
+          rm -f previews/toy_*; V=output/short.mp4
+          ffmpeg -loglevel error -y -i $V -vf "fps=2,scale=200:-1,tile=15x8" -frames:v 1 previews/toy_all.jpg || true
+          ffmpeg -loglevel error -y -i $V -vf "fps=6,scale=200:-1,tile=15x4" -frames:v 1 previews/toy_start.jpg || true
+          cp output/thumbnail_short.jpg previews/toy_cover.jpg || true; cp work3d/plan.txt previews/toy_plan.txt; cp work3d/assemble.txt previews/toy_log.txt
+          ffmpeg -loglevel error -y -i $V -vf scale=540:-2 -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 96k previews/toy_film.mp4 || true
+          git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
+          git add -A previews && git commit -qm "Dry run 3D" || exit 0
+          git checkout -q -- . ; git pull --rebase -X theirs && git push

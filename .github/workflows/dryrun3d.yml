@@ -102,4 +102,4 @@ jobs:
           ffmpeg -loglevel error -y -i $V -vf scale=540:-2 -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 96k previews/toy_film.mp4 || true
           git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
           git add -A previews && git commit -qm "Dry run 3D" || exit 0
-          git pull --rebase -X theirs && git push
+          git checkout -q -- . ; git pull --rebase -X theirs && git push
