@@ -324,4 +324,4 @@ def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000):
         if not text.strip():
             raise RuntimeError("empty answer")
         return text
-    return with_retry(go, tries=3, max_wait=70)
+    return with_retry(go, tries=2, max_wait=45)

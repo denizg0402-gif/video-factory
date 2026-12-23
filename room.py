@@ -19,6 +19,7 @@ import json
 import os
 import random
 import re
+import time
 
 import agents
 import ear
@@ -36,7 +37,9 @@ CAST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "writers.js
 SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1380, 1560), "lo": 1250, "hi": 1850,
                  "facts": 20},
         "short": {"chapters": "1", "scenes": "8", "per": "18-26", "words": (165, 185), "lo": 138, "hi": 200, "facts": 6}}
-_dead = set()
+_dead = set()    # used up for today or retired
+_busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
+MINUTES = {"long": 32, "short": 20}   # a script takes this long at most; then the best version so far goes to the exam
 LOG = []   # why somebody could not write (for the rehearsal's report)
 
 
@@ -59,7 +62,8 @@ def family(mid):
 def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5):
     """(answer, model id): the first model in `order` whose answer passes `check` (which may return a cleaned value)."""
     last = "nobody was free"
-    todo = [m for m in (order or writers()) if m not in _dead and family(m) not in avoid]
+    todo = list(dict.fromkeys(m for m in (order or writers()) if m not in _dead and family(m) not in avoid))
+    todo.sort(key=lambda m: _busy.get(m, 0) > time.time())   # busy ones only when nobody else is free
     for mid in todo[:tries]:
         try:
             text = llm.call_id(mid, prompt, temperature=temperature, timeout=200)
@@ -69,7 +73,9 @@ def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5):
             last = f"{mid}: unusable answer"
         except Exception as e:  # noqa: BLE001
             last = f"{mid}: {str(e)[:140]}"
-            if re.search(r"\b(429|404|400|401|402|403)\b|quota|rate limited", last):
+            if re.search(r"temporar|high demand|\b(503|502|500|504)\b|timed out|overloaded", last) and "per-day" not in last and "daily" not in last:
+                _busy[mid] = time.time() + 420
+            elif re.search(r"\b(429|404|400|401|402|403)\b|quota|rate limited", last):
                 _dead.add(mid)   # used up or retired: not asked again in this run
         print("  room:", last)
         LOG.append(last)
@@ -823,6 +829,7 @@ def _drafts(pick, kind, name, seed, want):
     out, asked = [], set()
     while len(out) < want and len(asked) < want + 5:
         free = [m for m in writers() if m not in asked]
+        free.sort(key=lambda m: _busy.get(m, 0) > time.time())
         fams = {family(x["writer"]) for x in out}
         team = []
         for mid in free:  # one from each family that has not delivered yet
@@ -839,7 +846,7 @@ def _drafts(pick, kind, name, seed, want):
                 d.update(name=name, topic=pick["topic"], brand=pick.get("brand", ""))
                 out.append(d)
             else:
-                _dead.add(mid)
+                _busy[mid] = time.time() + 600
     return out
 
 
@@ -855,6 +862,7 @@ def _with_article(pick):
 def make(pick, kind, name, S=None, seed=None, want=None):
     """The whole way from facts to a finished script. Raises SystemExit when the result is not good enough."""
     seed = random.randrange(1000) if seed is None else seed
+    start, late = time.time(), lambda: time.time() - start > 60 * MINUTES[kind]
     _with_article(pick)
     if len(pick.get("facts") or []) < SIZE[kind]["facts"]:
         raise SystemExit(f"only {len(pick.get('facts') or [])} facts: too thin for the writers' room")
@@ -886,6 +894,9 @@ def make(pick, kind, name, S=None, seed=None, want=None):
             else:
                 d["chapters"] = old
     for turn in range(2 if kind == "short" else 3):
+        if late():
+            log("Okuma provası", "warn", "süre doldu, en iyi hali sınava gidiyor")
+            break
         old = json.loads(json.dumps(d["chapters"]))
         changed = rewrite(d, pick, notes_for(d, pick, weak, kind), kind, name, d["writer"], ear.advice(scenes_of(d)))
         started = opening(d, pick, kind, name) if turn == 0 else False
@@ -909,7 +920,7 @@ def make(pick, kind, name, S=None, seed=None, want=None):
         if hurt and rewrite(d, pick, hurt, kind, name, d["writer"]):
             ok, note, _ = fact_desk(d, pick, kind, name)
             log("Doğruluk hakemi", "ok" if ok else "fail", "düzeltilen sahneler akıcı yazıldı, tekrar kontrol: " + note)
-    for _ in range(2):  # what code still hears after the last repair
+    for _ in range(0 if late() else 2):  # what code still hears after the last repair
         again = notes_for(d, pick, [], kind)
         if not again and SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"] and ear.score(scenes_of(d)) >= 85:
             break
