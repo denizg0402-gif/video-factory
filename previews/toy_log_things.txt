@@ -1,7 +1,0 @@
-NAMES apple bank bear bird board bomb book boot bottle box bridge briefcase bubble bucket burger calendar camera can candy car cartridge cash cat cell chart_down chart_up check chip clapper clock coffee coins console contract controller crown dice disc door dough envelope factory fire flag_finish football gavel glass globe handshake headphones heart hotel hourglass house jet key keyboard ladder la
-Time: 00:05.88 (Saving: 00:00.23)
-TIME things_0 5.9s
-Time: 00:06.64 (Saving: 00:00.14)
-TIME things_1 6.7s
-Time: 00:05.37 (Saving: 00:00.14)
-TIME things_2 5.4s

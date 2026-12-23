@@ -1,2 +1,0 @@
-Time: 00:10.83 (Saving: 00:00.26)
-TIME poses 10.9s

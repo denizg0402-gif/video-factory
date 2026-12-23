@@ -1,2 +1,0 @@
-Time: 00:12.86 (Saving: 00:00.34)
-TIME people 12.9s
