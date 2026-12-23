@@ -152,10 +152,10 @@ def tube(points, r, material, parent=None, loc=(0, 0, 0), name="tube"):
 def text3d(s, size, material, parent=None, loc=(0, 0, 0), rot=(math.pi / 2, 0, 0), deep=0.02, name="text", fat=0.0):
     """fat: how much the letters are blown up (the dark copy behind a sign)."""
     cu = bpy.data.curves.new(name, "FONT")
-    cu.body, cu.size, cu.extrude, cu.bevel_depth = s, size, deep, min(0.008, size * 0.03)
+    cu.body, cu.size, cu.extrude, cu.bevel_depth = s, size, deep, min(0.0035, size * 0.007)     # (a bigger edge breaks the sharp corners of 4, M and N)
     cu.align_x, cu.align_y = "CENTER", "CENTER"
     if os.path.exists(FONT):
-        cu.offset = fat - cu.bevel_depth * 0.9   # the rounded edge must not fill the holes of the letters
+        cu.offset = fat - cu.bevel_depth * 0.5   # the rounded edge must not fill the holes of the letters
         cu.font = bpy.data.fonts.load(FONT, check_existing=True)
     ob = bpy.data.objects.new(name, cu)
     bpy.context.scene.collection.objects.link(ob)

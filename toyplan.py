@@ -562,7 +562,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         other = [objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n) and objects.ALIAS.get(n, n) != thing]
         covers.append(dict(cover, colors=[c[0], colors[1]], accent=c[1], emo="amazed" if cover["emo"] == "shocked" else "shocked", name=(other or [thing])[0], f0=n_all + 1, id=len(shots) + 1, seed=seed + 1))
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
-    plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": 8, "scale": scale, "format": "JPEG", "main": look3d(cast["main"].look),
+    plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": 5 if vertical else 4, "scale": scale, "format": "JPEG", "main": look3d(cast["main"].look),
             "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "shots": shots + covers, "covers": len(covers)}
     if festive:
         plan["crowd"][0]["hat"] = plan["crowd"][3]["hat"] = "santa_hat"

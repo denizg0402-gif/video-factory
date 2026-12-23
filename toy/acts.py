@@ -372,7 +372,7 @@ def number(s):
         looks = s.d.get("crowd") or [s.d["main"]]
         for k, (x, y) in enumerate(spots):
             m = A.Actor(looks[k % len(looks)], f"n{k}", 30 + k, simple=True)
-            m.mark(-1, pose=s.rnd.choice(LIVELY[s.emo2]), emo=s.emo2, x=x * 1.02, y=y, size=0.60 if s.v else 0.62)
+            m.mark(-1, pose=s.rnd.choice(LIVELY[s.emo2]), emo=s.emo2, x=x * 1.02, y=y, size=0.60 if s.v else 0.56)
             m.hop(s.at + 0.5 + 0.13 * k, 0.09)
             men.append((m, k))
     elif name:
@@ -463,7 +463,7 @@ def share(s):
     state = {"ob": None, "at": -1}
     txt = _count(s.d["value"], 1, s.d) + "%"
     num = sign(txt, fit(txt, 0.70, 0.96), "#ffffff", j, (0, -0.16, 0))
-    lab = [sign(r, fit(r, 0.42, 2.1), "#ffffff", loc=(0, 0.3, 0.80 - 0.40 * k) if s.v else (-0.95, 0.5, 2.16 - 0.40 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
+    lab = [sign(r, fit(r, 0.42, 2.1), "#ffffff", loc=(0, 0.3, 0.80 - 0.40 * k) if s.v else (-0.95, 0.5, 2.05 - 0.40 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
     a = s.man()
     a.mark(-1, pose="down", emo=s.emo, x=-0.72 if s.v else -0.95, y=-0.7 if s.v else -0.2, size=0.55 if s.v else 0.80).mark(s.at, pose="point_up", emo=s.emo2, turn=(18, -14, 0), gaze=(0.6, 0.9))
     a.hop(s.at + 0.2, 0.1)
@@ -841,7 +841,7 @@ def trend(s):
     if not up:
         pts = [(x, 3.10 - z) for x, z in pts]
     if not s.v:
-        pts = [(x * 1.65, 0.16 + z * 0.45) for x, z in pts]
+        pts = [(x * 1.65, 0.16 + z * 0.41) for x, z in pts]
     hue = "#22b45f" if up else "#e23b32"
     m, grid = T.mat(hue, 0.35, coat=0.5), T.mat(T.shade(s.colors[0], 0.72), 0.7)
     gw, gh = (1.0, 1.0) if s.v else (1.65, 0.78)
@@ -1395,7 +1395,7 @@ def cover(s):
     a.mark(-9, pose="hands_on_head" if s.emo == "shocked" else "present_both", emo=s.emo, x=-0.27 if s.d.get("name") else 0.0, turn=(8, 2, -3), gaze=(0.35, 0.25))
     a.voice, a.blinks = [0.9] * 50, []
     if s.d.get("name"):
-        j = O.thing(s.d["name"], 0.74, loc=(0.47, -0.50, 0.44)) if s.v else O.thing(s.d["name"], 0.56, loc=(0.15, -0.62, 0.66))
+        j = O.thing(s.d["name"], 0.74, loc=(0.47, -0.50, 0.44)) if s.v else O.thing(s.d["name"], 0.54, loc=(0.06, -0.62, 0.76))
         j.rotation_euler = (0, D(9), D(-16))
     if s.v:
         T.camera((0.02, -5.0, 1.62), (0.02, 0, 2.08), 50)
