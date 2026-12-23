@@ -26,6 +26,15 @@ def main():
               st.get("rejectionReason", ""), "| AI", st.get("containsSyntheticMedia"), "| embed", st.get("embeddable"), "| rating",
               cd.get("contentRating"), "| region", cd.get("regionRestriction"), "| def", cd.get("definition"), "| lang",
               v["snippet"].get("defaultAudioLanguage"), "| topics", [x.split("/")[-1] for x in v.get("topicDetails", {}).get("topicCategories", [])])
+    one = d["items"][0]
+    print("RAW views", json.dumps(one.get("status")))
+    # does YouTube keep our 'made with AI' label? The same status is sent again with the label and the answer is printed
+    st = {k: one["status"][k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids")
+          if k in one["status"]}
+    r = requests.put(f"{stats.API}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"},
+                     json={"id": one["id"], "status": dict(st, containsSyntheticMedia=True)}, timeout=30)
+    print("LABEL views", r.status_code, json.dumps(r.json().get("status") or r.json())[:600])
+    print("AFTER views", json.dumps(stats.get(tok, "videos", part="status", id=one["id"])["items"][0]["status"]))
     end = datetime.date.today()
     base = {"ids": "channel==MINE", "startDate": str(end - datetime.timedelta(days=28)), "endDate": str(end)}
     for name, q in (("per video", {"metrics": "views,averageViewDuration,averageViewPercentage,subscribersGained,likes", "dimensions": "video",
