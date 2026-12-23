@@ -12,7 +12,12 @@ Q = 'Answer with JSON only: {"line": "<one dry, witty sentence of 12 words about
 try:
     r = requests.get("https://models.github.ai/catalog/models", headers=H, timeout=30)
     out["catalog_status"] = r.status_code
-    cat = r.json() if r.ok else []
+    out["catalog_text"] = [r.url, r.headers.get("content-type"), r.text[:400]]
+    try:
+        cat = r.json()
+    except ValueError:
+        cat = [{"id": i} for i in ("openai/gpt-4.1", "openai/gpt-5", "openai/gpt-5-mini", "deepseek/deepseek-v3-0324", "deepseek/deepseek-r1-0528",
+                                   "meta/llama-3.3-70b-instruct", "mistral-ai/mistral-medium-2505", "xai/grok-3")]
     out["catalog"] = [(m.get("id"), m.get("rate_limit_tier"), (m.get("limits") or {})) for m in cat] or r.text[:300]
     for m in cat:
         i = m.get("id", "")
