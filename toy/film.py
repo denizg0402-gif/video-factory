@@ -18,7 +18,7 @@ import toy as T  # noqa: E402
 args = sys.argv[sys.argv.index("--") + 1:]
 plan = json.load(open(args[0], encoding="utf-8"))
 out, first, last = os.path.abspath(args[1]), int(args[2]), int(args[3])
-scale = float(args[4]) if len(args) > 4 else 1.0
+scale = float(args[4]) if len(args) > 4 else float(plan.get("scale", 1.0))
 every = 0 if len(args) > 5 else 1      # peek: one picture per shot
 os.makedirs(out, exist_ok=True)
 things.load(json.load(open(os.path.join(HERE, "vocab.json"), encoding="utf-8")))

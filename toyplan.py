@@ -22,6 +22,7 @@ import storyboard
 
 FPS = 24
 SHOT_MAX, SHOT_MIN, IDEAL = 3.1, 1.25, 2.3
+SCALE = 0.8          # drawn a little smaller and enlarged: a third less work for the free machines, no visible difference on a phone
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASTEL = ["#e4572e", "#f2b134", "#3f8efc", "#4bb36b", "#9b5de5", "#f15bb5", "#17a2a2", "#ff8c61"]
 STAGES = [("#2f6fd0", "#ffd23e"), ("#d8452e", "#ffe27a"), ("#1f8f86", "#ffd23e"), ("#7a45c4", "#ffd95c"), ("#e08a1e", "#fff1b0"), ("#2a8f4f", "#ffe27a"),
@@ -531,7 +532,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     cover = dict(act="cover", peek=0, place="studio", mood="day", colors=[STAGES[seed % len(STAGES)][0], colors[1]], accent=STAGES[seed % len(STAGES)][1], festive=False, emo="shocked" if acting.valence(title) < 0
                  else "amazed", name=thing, seed=seed, f0=n_all, n=1, t0=total, sec=1.0, id=len(shots), at=0.0, voice=None)
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
-    plan = {"fps": FPS, "w": w, "h": h, "frames": n_all, "title": title, "samples": 8, "main": look3d(cast["main"].look),
+    plan = {"fps": FPS, "w": w, "h": h, "frames": n_all, "title": title, "samples": 8, "scale": SCALE, "main": look3d(cast["main"].look),
             "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "shots": shots + [cover]}
     if festive:
         plan["crowd"][0]["hat"] = plan["crowd"][3]["hat"] = "santa_hat"
