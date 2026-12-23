@@ -1,9 +1,10 @@
-SHOT 0 stamp: 1 pictures, 3.0s each
-SHOT 1 stamp: 1 pictures, 3.0s each
-SHOT 2 stamp: 1 pictures, 3.4s each
-SHOT 3 stamp: 1 pictures, 3.7s each
-SHOT 4 trend: 1 pictures, 3.0s each
-SHOT 5 trend: 1 pictures, 2.9s each
-SHOT 6 trend: 1 pictures, 2.8s each
-SHOT 7 trend: 1 pictures, 2.9s each
-DRAWN 8 pictures in 26s
+SHOT 0 stamp: 1 pictures, 2.1s each
+SHOT 1 stamp: 1 pictures, 2.3s each
+SHOT 2 stamp: 1 pictures, 2.4s each
+SHOT 3 trend: 1 pictures, 2.4s each
+SHOT 4 queue: 1 pictures, 2.7s each
+SHOT 5 rain: 1 pictures, 2.4s each
+SHOT 6 rain: 1 pictures, 2.4s each
+SHOT 7 two: 1 pictures, 2.3s each
+SHOT 8 two: 1 pictures, 2.2s each
+DRAWN 9 pictures in 25s
