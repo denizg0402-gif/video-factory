@@ -139,8 +139,10 @@ def speakable(text):
     t = re.sub(r"(?<=\d)\s*(?:x|×)(?=\s|$|[.,])", " times", t)  # '10x' -> '10 times'
     # written shorthand a voice reads badly ('US$35' was captioned like that, '$1.5M' was read 'one point five em')
     t = re.sub(r"\bUS\$\s*(?=\d)", "$", t)
+    t = re.sub(r"(?<![\d.,$\u00a3\u20ac])3M(?![\w-])", "3\u2060M", t)      # the company, not '3 million' (found 23 Dec)
     for unit, word in (("M|MM|mn|mln", "million"), ("B|bn|bln", "billion"), ("T|tn", "trillion"), ("K|k", "thousand")):
         t = re.sub(rf"(?<=\d)\s?(?:{unit})(?![\w-])", f" {word}", t)
+    t = t.replace("\u2060", "")
     t = re.sub(r"(?<![\w])(?:No\.|#)\s?(?=\d)", "number ", t)
     for short, full in (("vs", "versus"), ("approx", "about"), ("incl", "including"), ("dept", "department"),
                         ("govt", "government"), ("yrs", "years"), ("yr", "year")):
@@ -558,7 +560,7 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def write_ass(words, path, hook_text="", skip=()):
+def write_ass(words, path, hook_text="", skip=(), mute=()):
     stats = [st for st in fx.find_stats(words, min_gap=5.0, start_after=3.2)
              if not re.fullmatch(r"(?:[A-Z]+ )?(1[89]|20)\d\d", st[1])  # a year alone says nothing
              and not any(a - 0.5 <= st[0] <= b for a, b in skip)]  # no pop-ups on top of charts
@@ -581,6 +583,8 @@ def write_ass(words, path, hook_text="", skip=()):
             end = ch[k + 1][1] if k + 1 < len(ch) else chunk_end
             if end <= start:
                 end = start + 0.05
+            if any(a - 0.05 <= start < b for a, b in mute):
+                continue
             parts = []
             for j, t in enumerate(ch):
                 tok = fx.ass_safe(str(t[0]).rstrip(".,;:—")).upper()  # captions show no full stops
@@ -992,7 +996,7 @@ def main():
     visuals.avoid(data.get("brand"), data.get("name"))  # the image model would try to write the brand name (and misspell it)
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
-    chart_kinds, pop_times = [], []
+    chart_kinds, pop_times, mute = [], [], []
     offset = 0.0
     first_bg = None
     for s in data["scenes"]:
@@ -1028,6 +1032,7 @@ def main():
                 # so when the Short replays, the cut back to the start is invisible
                 bg, kind = first_bg, "loop"
                 scene["action"], scene["sign_text"] = "stand", ""
+                scene["_loop_end"] = 1.6  # the last picture is the first one: no insert there
                 for key in ("mood", "prop", "effect", "rival", "extras"):  # same light, props and people
                     scene[key] = data["scenes"][0].get(key)
                 scene["show_character"] = True  # the narrator stands where the first frame begins
@@ -1050,6 +1055,8 @@ def main():
             chart_sfx.extend((offset + st, "boom") for st in shakes)
             chart_sfx.extend((offset + st, k) for st, k in scene.get("_sfx", []))
             pop_times += [(offset + pt, offset + pt + objects.POP_SEC) for pt, _ in scene.get("_pops") or []]
+            pop_times += [(offset + a, offset + b) for a, b in scene.get("_inserts") or []]
+            mute += [(offset + a, offset + b) for a, b in scene.get("_mute") or []]
             out, news_sfx = add_headline(out, scene, length, bg, cast, W_, H_, data.get("brand", ""))
             chart_sfx.extend((offset + st, k) for st, k in news_sfx)
             prev_bg = bg
@@ -1067,7 +1074,7 @@ def main():
          "-c:a", "pcm_s16le", str(WORK / "voice.wav")])
 
     stats = write_ass(all_words, WORK / "captions.ass", data.get("hook_text", ""),
-                      chart_times + [(a - 1.6, b) for a, b in pop_times])
+                      chart_times + [(a - 1.6, b) for a, b in pop_times], mute)
     reveals = fx.reveal_times(chart_kinds, max_n=1)  # one big reveal per Short
     events = ([(a, "whoosh") for a, _ in chart_times] + [(r, "sting") for r in reveals]
               + chart_sfx  # (no whoosh at 0: it would mark the loop)

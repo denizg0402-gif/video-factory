@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import acting
+import cutaway
 import depth3d
 import objects
 import rig
@@ -322,8 +323,9 @@ def camera_path(move, p, held, w, h):
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
                  punch_times=(), shake_times=(), flash_at_start=False, crf=16, flash=None, whip=False,
                  prop=None, effect=None, extras=(), first_framing=None, gag=None, gag_at=None,
-                 foreground=None, beat=0.0, cuts=(), pops=()):
+                 foreground=None, beat=0.0, cuts=(), pops=(), inserts=()):
     """pops: [(seconds, object name)] things that appear on screen when the narrator names them (objects.py).
+    inserts: [(from, to, item)] full-screen inserts (cutaway.py).
     bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
     walk=(x_from, x_to, t_from, t_to) optional}. voice: mono samples of the narration (drives the mouth).
     prop: name from props.PROPS shown next to the main character; effect: money_rain/confetti/sparkles;
@@ -346,6 +348,8 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
     beat = beat if (cast and 0 < beat < sec * 0.5) else 0.0
     shots = plan_shots(sec - beat, shot_len, bool(cast), rnd, first_wide=flash_at_start or walking_start,
                        first=None if walking_start else first_framing, cuts=cuts)
+    if gag == "fall_over" and gag_at is not None:  # who falls down is on the floor: only a wide shot shows it (23 Dec)
+        shots = [(a, b, "wide" if a < gag_at + 2.0 and b > gag_at - 0.05 else f) for a, b, f in shots]
     if beat:  # comedy timing: after the punchline, a hard cut to a deadpan close-up and a moment of silence
         shots.append((sec - beat, sec, "deadpan"))
     moves = plan_moves(shots, random.Random(seed * 31 + 5), reveal=whip or bool(flash_at_start))
@@ -398,6 +402,15 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
     try:
         for fi in range(frames):
             t = fi / FPS
+            ins = cutaway.at(inserts, t) if inserts else None
+            if ins:  # the number / the thing / the year fills the screen; the speaker looks in from the corner
+                c0 = cast[0] if cast else None
+                frame = cutaway.frame(w, h, ins[2], t - ins[0], ins[1] - ins[0], c0["puppet"] if c0 else None,
+                                      c0["emotion"] if c0 else "neutral", mouths[fi] if c0 and c0.get("talks", True) else 0,
+                                      clock=t)
+                sw = cutaway.swipe_at(inserts, t, sec)
+                proc.stdin.write((cutaway.wipe(frame, *sw) if sw else frame).tobytes())
+                continue
             s_idx = next((k for k, s in enumerate(shots) if s[0] <= t < s[1]), len(shots) - 1)
             s0, s1, framing = shots[s_idx]
             p = (t - s0) / max(0.01, s1 - s0)
@@ -489,6 +502,8 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                 talking = c.get("talks", k == 0)
                 m = mouths[fi] if talking else 0
                 emo = c["emotion"]
+                if emo == "excited" and (t + k) % 4.4 > 1.5:
+                    emo = "happy"   # laughing with shut eyes comes in bursts; a whole scene of it looked asleep (23 Dec)
                 if emph and k == 0 and emo not in ("shocked", "excited"):
                     emo = "shocked" if any(0 <= t - st < 0.9 for st in shake_times) else "excited"
                 walk = c.get("walk")
@@ -549,6 +564,9 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                 frame = moved
             if (flash_at_start if flash is None else flash) and fi < 2:
                 frame = Image.blend(frame, Image.new("RGB", (w, h), (255, 255, 255)), 0.7 if fi == 0 else 0.35)
+            sw = cutaway.swipe_at(inserts, t, sec) if inserts else None
+            if sw:
+                frame = cutaway.wipe(frame, *sw)
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close()
@@ -726,6 +744,20 @@ def scene_pops(scene, words, length):
         return []
 
 
+def scene_inserts(scene, words, length, pops, vertical, avoid=(), first=0.0):
+    """The full-screen inserts of a scene (cutaway.py). They keep away from the opening words, a newspaper page, the
+    joke's silence, the closing question and the end of a Short (which must flow into its beginning)."""
+    if scene.get("_plain"):
+        return []
+    try:
+        end = length - float(scene.get("_beat") or 0) - float(scene.get("_pop_to") or 0) - float(scene.get("_loop_end") or 0)
+        return cutaway.plan(words, length, pops, scene.get("pops") or (), start=max(first, float(scene.get("_pop_from") or 0)),
+                            end=end, vertical=vertical, avoid=avoid, people=scene.get("show_character", True))
+    except Exception as e:  # noqa: BLE001  (a bonus: never lose the scene over it)
+        print("inserts skipped:", str(e)[:120])
+        return []
+
+
 MOODS = ("day", "warm", "gold", "night", "crisis", "cold")
 
 
@@ -857,7 +889,6 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     bg = bg.convert("RGB").resize((w, h), Image.LANCZOS) if bg.size != (w, h) else bg.convert("RGB")
     bg = apply_mood(bg, scene.get("mood"))
     pops = scene_pops(scene, words, length)
-    scene["_pops"] = pops
     if prop and prop in {objects.ALIAS.get(n, n) for _, n in pops}:
         prop = None  # one light bulb is enough: the one that pops up on its word
     if scene.get("sign_text") and not (vertical and pops):  # (in a Short both would hang above the head)
@@ -873,15 +904,23 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     gag_at = (shakes[0] if shakes else (punches[0] if punches else length * 0.45)) if gag else None
     if gag_at is not None:
         gag_at = min(gag_at, max(0.0, length - 1.0))
+    inserts = scene_inserts(scene, words, length, pops, vertical, [gag_at] if gag_at is not None else [],
+                            first=2.4 if flash else 0.0)   # (a chapter card was just on screen)
+    hidden = {it["pop"] for _a, _b, it in inserts if it.get("pop")}   # shown big: not small as well
+    pops = [p for p in pops if tuple(p) not in hidden and not any(a - 0.6 < p[0] < b for a, b, _ in inserts)]
+    scene["_pops"], scene["_inserts"], scene["_mute"] = pops, cutaway.windows(inserts), cutaway.windows(inserts, "words")
+    punches = [p for p in punches if not any(a <= p <= b for a, b, _ in inserts)]
     foreground = rnd.choice(FOREGROUNDS) if (members and rnd.random() < 0.45) else None
     shots = render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
                          punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
                          prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
                          foreground=foreground, beat=float(scene.get("_beat") or 0), cuts=cut_points(words, length),
-                         pops=pops)
+                         pops=pops, inserts=inserts)
     scene["_sfx"] = scene_sounds(members, length, gag, gag_at, effect, len(extras)) + [(t, "pop") for t, _ in pops]
+    scene["_sfx"] += cutaway.sounds(inserts, length)
     if shot_len < 4.0:  # Shorts: a soft swish or tick on every camera cut, like the top story Shorts
-        scene["_sfx"] += cut_sounds(shots or [], scene["_sfx"])
+        seen = [s for s in shots or [] if not any(a - 0.3 < s[0] < b + 0.3 for a, b, _ in inserts)]
+        scene["_sfx"] += cut_sounds(seen, scene["_sfx"])
     return punches, shakes
 
 
@@ -938,8 +977,8 @@ def safe_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, s
         raise RuntimeError("the clip came out too short")
     except (Exception, SystemExit) as e:  # noqa: BLE001
         _note_repair(seed, "drawn again without extras", repr(e))
-    scene["_pops"] = []
-    plain = dict(scene, pops=[], prop=None, effect=None, gag=None, extras=0, sign_text="", action="stand", rival=False)
+    scene["_pops"], scene["_inserts"], scene["_mute"] = [], [], []
+    plain = dict(scene, _plain=True, pops=[], prop=None, effect=None, gag=None, extras=0, sign_text="", action="stand", rival=False)
     old = depth3d.cv2
     try:
         depth3d.cv2 = None  # the simple camera

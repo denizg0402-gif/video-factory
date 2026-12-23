@@ -58,6 +58,8 @@ jobs:
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"
           # "images=3" in the trigger file keeps the daily picture allowance for the real video
           IMG=$(grep -o "images=[0-9]*" tests/dryrun_trigger.txt | head -1 | cut -d= -f2); if [ -n "$IMG" ]; then export AI_IMAGE_BUDGET=$IMG; fi
+          # "shelf" = a script of library/, no AI writer (keeps the daily limits of the writers)
+          if grep -q shelf tests/dryrun_trigger.txt; then export NO_ROOM=1; fi
           START=$(date +%s)
           if [ "$KIND" = "long" ]; then python long_video.py > run.log 2>&1 || echo "RUN FAILED" >> run.log
           else python main.py > run.log 2>&1 || echo "RUN FAILED" >> run.log; fi

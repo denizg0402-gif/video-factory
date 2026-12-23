@@ -405,9 +405,9 @@ def wrap(text, width):
     return "\\N".join(out)
 
 
-def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=()):
+def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=(), mute=()):
     """extras: [(start, end, 'Fact'|'Question', text)] on-screen boxes. pops: when objects are on screen (no
-    number pop-up in the same place)."""
+    number pop-up in the same place). mute: the sentence itself fills the screen (no second copy of it)."""
     busy = list(skip) + [(a - 1.6, b) for a, b in pops] + [(a, b) for a, b, kind, _ in extras if kind == "Question"]
     stats = [st for st in fx.find_stats(words, min_gap=7.0, start_after=4.0)
              if not re.fullmatch(r"(?:[A-Z]+ )?(1[89]|20)\d\d", st[1])  # a year alone says nothing, and stood on faces
@@ -436,6 +436,8 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=()):
             end = ch[k + 1][1] if k + 1 < len(ch) else chunk_end
             if end <= start:
                 end = start + 0.05
+            if any(a - 0.05 <= start < b for a, b in mute):
+                continue
             parts = []
             for j, t in enumerate(ch):
                 tok = clean_tok(str(t[0]).rstrip("—–"))  # a dash only marks the pause
@@ -1026,7 +1028,7 @@ def main():
     VOICE_RATE["value"] = "-7%"  # ~170 words a minute (measured 22 Dec: +5 % = 191, too fast for a long story)
     all_words, video_parts, audio_parts, ch_marks = [], [], [], []
     pool, chart_times, kinds, places, chart_sfx, chart_kinds = [], [], {}, {}, [], []
-    shown_facts, pop_times = [], []
+    shown_facts, pop_times, mute = [], [], []
     for scenes in chapters:
         for sc in scenes:
             sc["narration"] = speakable(sc["narration"])
@@ -1094,6 +1096,8 @@ def main():
                                                         if offset < FAST_FOR else SEG,
                                                         seed=n_scene, flash=(si == 0), whip=whip)
                 pop_times += [(offset + pt, offset + pt + objects.POP_SEC) for pt, _ in scene.get("_pops") or []]
+                pop_times += [(offset + a, offset + b) for a, b in scene.get("_inserts") or []]
+                mute += [(offset + a, offset + b) for a, b in scene.get("_mute") or []]
                 if whip:
                     fx_events.append((offset, "whoosh"))
                 prev_bg = bg
@@ -1148,7 +1152,7 @@ def main():
     # the words the viewer clicked on come back in the first seconds
     opener = " ".join(o["covers"][0]).strip() if o.get("covers") else (o.get("thumb_number") or o["thumb_texts"][0])
     opener = "\\N".join(x for x in o["covers"][0] if x) if o.get("covers") else wrap(opener, 13)  # the cover's own lines
-    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times, extras, pop_times)
+    stats = write_ass(all_words, ch_marks, WORK / "captions.ass", opener, chart_times, extras, pop_times, mute)
     reveals = fx.reveal_times(chart_kinds, max_n=3, gap=60.0)  # the 3 biggest reveals, not every chart
     events = ([(0.0, "whoosh")] + [(a, "whoosh") for a, _ in chart_times]
               + [(r, "sting") for r in reveals]
