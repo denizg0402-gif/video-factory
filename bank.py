@@ -131,7 +131,7 @@ def _write(kind, used):
     from studio import Studio
     if kind == "short":
         import main
-        return main.write_short(used, Studio("short", out=os.path.join(BANK, "_log")))
+        return main.write_short(used, Studio("short", out=os.path.join(BANK, "_log")), strict=True)
     import long_video
     o, chapters = long_video.room_long(used, Studio("long", out=os.path.join(BANK, "_log")))
     return {"title": o["title"], "topic": o["topic"], "brand": o.get("brand", ""), "room": o.get("room"), "pick": o.get("_pick"),
@@ -148,6 +148,27 @@ def open_long(d):
     room.settle_places([c for c in chapters if c], room.PLACES["long"])
     o = dict(d["o"], _pick=d.get("pick"))
     return o, [c for c in chapters if c]
+
+
+def best_writer_free(waits=(0, 240, 300, 420, 600), sleep=None):
+    """The best free writer is often busy for some minutes. The evening has time: it knocks a few times before it starts, because
+    a script by the second best mostly fails the exam."""
+    import time
+    import llm
+    import room
+    top = (room.writers() or [""])[0]
+    for w in waits:
+        if w:
+            print(f"bank: {top} is busy, next try in {w // 60} minutes")
+            (sleep or time.sleep)(w)
+        try:
+            llm.call_id(top, "Answer with the single word: ready", temperature=0, timeout=90, max_tokens=3000)
+            return True
+        except Exception as e:  # noqa: BLE001
+            if "per-day" in str(e) or "daily" in str(e) or " 404" in str(e):
+                print("bank:", top, "is used up for today:", str(e)[:90])
+                return False
+    return False
 
 
 def wanted(tomorrow=None):
@@ -199,7 +220,13 @@ def fill(n=2):
     except (SystemExit, Exception) as e:  # noqa: BLE001
         print("bank: no touch-up:", str(e)[:160])
     made, misses = 0, 0
-    while made < n and misses < 3:
+    if all(len(files(k)) >= MAX for k in ("short", "long")):
+        print("bank: the reserve is full")
+        return 0
+    if not best_writer_free() and files(wanted()[0]) and files(wanted()[1]):
+        print("bank: the best writer is not free and nothing is urgent: the next shift goes on")
+        return 0
+    while made < n and misses < 2:
         kind = next((k for k in wanted() if len(files(k)) < MAX), None)
         if not kind:
             break

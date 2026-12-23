@@ -38,6 +38,26 @@ def save():
     open("probe_script.txt", "w", encoding="utf-8").write("\n\n".join(texts))
 
 
+if " direct" in line:  # what does the director answer for the scripts in the bank?
+    import bank
+    old = llm.call_id
+
+    def loud(mid, prompt, **kw):
+        a = old(mid, prompt, **kw)
+        texts.append(f"#### {mid}\n{a}")
+        return a
+    llm.call_id = loud
+    d = bank.load(bank.files("long")[0])
+    k, ch = 0, []
+    for n in d["sizes"]:
+        ch.append({"title": "x", "cliffhanger": "", "scenes": d["scenes"][k:k + n]})
+        k += n
+    x = {"chapters": ch, "facts": d["pick"]["facts"], "name": d["o"]["name"], "cast": "male"}
+    room.direct(x, "long")
+    res["trouble"] = room.LOG
+    texts.append(room.body(x))
+    save()
+    sys.exit(0)
 try:
     agents.WIKI_HINT[opt["topic"]] = opt["wiki"]
     t = time.time()

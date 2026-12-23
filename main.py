@@ -794,8 +794,8 @@ def history_entry(brand, topic, pick=None):
 SHORT_WORDS = 172  # Short narration target, ~62 s at the calmer voice speed; the top story Shorts run 0:56-1:06
 
 
-def write_short(used, S):
-    """Everything with words. The writers' room (room.py) first; the older writers when it is empty or its script does
+def write_short(used, S, strict=False):
+    """strict=True: only a script of the writers' room, never one of the older team. Everything with words. The writers' room (room.py) first; the older writers when it is empty or its script does
     not pass the exam. Returns the finished script (render-ready). Raises SystemExit when no AI writer works."""
     chosen = None
     if room.open_today():
@@ -812,8 +812,10 @@ def write_short(used, S):
             print("Writers' room:", str(e)[:200])
             S.log("content", "Yazar odası", "warn", f"bugün senaryo çıkmadı: {str(e)[:120]}")
             gates.remember_failed(history_entry(pick.get("brand"), pick.get("topic"), pick) if chosen and chosen[0] else "")
-            if library.shelf("short", used) or bank.files("short"):
+            if strict or library.shelf("short", used) or bank.files("short"):
                 raise SystemExit(f"writers' room: {str(e)[:150]}") from None
+    if strict:
+        raise SystemExit("the writers' room is closed or has no story")
     return old_short(used, S, chosen)
 
 

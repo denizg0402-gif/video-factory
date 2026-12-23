@@ -71,5 +71,21 @@ check("the evening writes tomorrow's kind first", bank.wanted(datetime.date(2026
       and bank.wanted(datetime.date(2026, 12, 24))[0] == "short")
 bank.save("long", d)
 check("then the kind that is missing", bank.wanted(datetime.date(2026, 12, 23))[0] == "short")
+import llm  # noqa: E402
+tries, naps = [], []
+
+
+def knock(mid, prompt, **kw):
+    tries.append(mid)
+    if len(tries) < 3:
+        raise RuntimeError("429 temporarily rate-limited upstream")
+    return "ready"
+
+
+llm.call_id = knock
+check("the shift waits for the best writer", bank.best_writer_free(sleep=naps.append) and len(naps) == 2)
+llm.call_id = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("429 free-models-per-day"))
+naps.clear()
+check("used up for today: no waiting", not bank.best_writer_free(sleep=naps.append) and not naps)
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)
