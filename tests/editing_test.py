@@ -133,4 +133,18 @@ check("teaser points at the real next chapter", "The NEXT chapter is 'The end'" 
 p2 = long_video.chapter_prompt(o, 2, ["Cereal", "Y Combinator", "The end"])
 check("last chapter gets no next-chapter teaser", "The NEXT chapter" not in p2)
 
+check("the company 3M is not three million", sp("a company named 3M. It made $3M.") == "a company named 3M. It made $3 million.")
+
+# captions, chapter cards and question boxes never stand on each other or on a face
+import pathlib  # noqa: E402
+import tempfile  # noqa: E402
+ass = pathlib.Path(tempfile.mkdtemp()) / "x.ass"
+w = [("Hello", 0.1, 0.5), ("there.", 0.5, 1.0), ("Nobody", 4.0, 4.4), ("laughed.", 4.4, 4.9)]
+long_video.write_ass(w, [(0, "a"), (1.2 + long_video.CARD_SEC, "b")], ass, "", (),
+                     [(0.2, 1.2, "Question^", "Why did they shrink on purpose?"), (3, 4, "Question", "Why?")], mute=[(3.9, 5.2)])
+rows = [x for x in ass.read_text().splitlines() if x.startswith("Dialogue")]
+check("the last caption ends where the chapter card begins", "0:00:01.20,Default" in rows[1] and len([x for x in rows if ",Default," in x]) == 2)
+check("no caption while the sentence itself fills the screen", not any("laughed" in x for x in rows))
+check("two people in the picture: the question goes above their heads", any("Question," in x and "pos(640,26)" in x and "\\N" not in x for x in rows))
+
 sys.exit(1 if FAILS else 0)

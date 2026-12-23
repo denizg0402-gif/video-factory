@@ -410,7 +410,8 @@ def wrap(text, width):
 def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=(), mute=()):
     """extras: [(start, end, 'Fact'|'Question', text)] on-screen boxes. pops: when objects are on screen (no
     number pop-up in the same place). mute: the sentence itself fills the screen (no second copy of it)."""
-    busy = list(skip) + [(a - 1.6, b) for a, b in pops] + [(a, b) for a, b, kind, _ in extras if kind == "Question"]
+    busy = list(skip) + [(a - 1.6, b) for a, b in pops] + [(a, b) for a, b, kind, _ in extras if kind.startswith("Question")]
+    cards = [a - CARD_SEC for a, _ in chapters[1:]]   # the chapter cards: no caption of the last words on them
     stats = [st for st in fx.find_stats(words, min_gap=7.0, start_after=4.0)
              if not re.fullmatch(r"(?:[A-Z]+ )?(1[89]|20)\d\d", st[1])  # a year alone says nothing, and stood on faces
              and not any(a - 0.5 <= st[0] <= b for a, b in busy)]  # no pop-ups on top of charts/questions
@@ -440,6 +441,7 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=(), mut
                 end = start + 0.05
             if any(a - 0.05 <= start < b for a, b in mute):
                 continue
+            end = min([end] + [c for c in cards if start < c < end])
             parts = []
             for j, t in enumerate(ch):
                 tok = clean_tok(str(t[0]).rstrip("—–"))  # a dash only marks the pause
@@ -460,10 +462,11 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=(), mut
         else:
             on_chart = any(a - 0.2 <= t0 <= b for a, b in skip)
             # over a chart the question becomes a centred card (looks intended, never half-covers the bars)
-            pos = "\\an5\\pos(450,566)\\fs46" if on_chart else ""  # between the chart and the caption
+            top = kind == "Question^"   # somebody stands where the box usually is: one line above the heads
+            pos = "\\an5\\pos(450,566)\\fs46" if on_chart else ("\\an8\\pos(640,26)\\fs46" if top else "")
             body = ("{" + pos + "\\fad(150,200)\\fscx70\\fscy70\\t(0,200,\\fscx105\\fscy105)\\t(200,350,\\fscx100\\fscy100)}"
-                    + wrap(clean_tok(text.upper()), 18 if not on_chart else 60))
-        lines.append(f"Dialogue: 3,{ass_time(t0)},{ass_time(t1)},{kind},,0,0,0,,{body}")
+                    + wrap(clean_tok(text.upper()), 18 if not on_chart and not top else 60))
+        lines.append(f"Dialogue: 3,{ass_time(t0)},{ass_time(t1)},{kind.rstrip('^')},,0,0,0,,{body}")
     for t0, t1, text in fx.stat_events(stats, dur=2.0):
         lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Stat,,0,0,0,,{text}")
     path.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
@@ -1048,6 +1051,16 @@ def main():
         if sc.get("joke"):
             voiced[k] = add_beat(voiced[k])
             sc["_beat"] = BEAT_SEC
+    k = 0
+    for i, scenes in enumerate(chapters):   # the question box needs its 3.3 seconds even when the last scene is shorter
+        k += len(scenes)
+        if i < len(chapters) - 1 and o["chapters"][i].get("cliffhanger"):
+            rest = 3.3
+            for back, sc in enumerate(reversed(scenes), 1):
+                sc["_pop_to"] = round(min(rest, voiced[k - back][1]), 2)
+                rest -= voiced[k - back][1]
+                if rest <= 0:
+                    break
     offset, n_scene, badges = 0.0, 0, []
     look = zlib.crc32(o["title"].encode()) % 997   # every video has its own colours, poses, camera moves and patterns
     scene_mod.cutaway.STATE["count"] = look
@@ -1139,7 +1152,8 @@ def main():
         cliff = norm_text(o["chapters"][ci].get("cliffhanger")).strip()
         if cliff and ci < len(chapters) - 1:
             t0 = max(ch_start, offset - 3.2)
-            extras.append((t0, offset, "Question", cliff))
+            crowd = bool(scenes[-1].get("rival") or scenes[-1].get("extras"))
+            extras.append((t0, offset, "Question^" if crowd else "Question", cliff))
             fx_events.append((offset, "riser"))
         print(f"Chapter {ci + 1} rendered ({mmss(offset)} so far)")
     print("Scene visuals:", kinds)
