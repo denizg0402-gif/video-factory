@@ -1,10 +1,8 @@
-OBJECTS 701
-TIME CYCLES 1080x1920 s24 frame 20: 72.0s
-TIME CYCLES 1080x1920 s24 frame 108: 70.3s
-TIME CYCLES 720x1280 s12 frame 21: 18.2s
-TIME CYCLES 720x1280 s12 frame 60: 18.6s
-EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
-EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
-EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
-TIME BLENDER_EEVEE_NEXT 720x1280 s16 frame 22: 32.1s
-TIME BLENDER_EEVEE_NEXT 720x1280 s16 frame 109: 17.6s
+TIME CYCLES fast 1080x1920 s6 frame 72: 15.0s
+TIME CYCLES fast 1080x1920 s6 frame 108: 12.5s
+TIME CYCLES fast 1080x1920 s10 frame 73: 20.1s
+TIME CYCLES fast 1080x1920 s10 frame 109: 18.6s
+TIME CYCLES fast 720x1280 s10 frame 74: 8.9s
+TIME CYCLES fast 720x1280 s10 frame 110: 8.3s
+TIME CYCLES slow 1080x1920 s10 frame 75: 24.4s
+TIME CYCLES slow 1080x1920 s10 frame 111: 23.1s
