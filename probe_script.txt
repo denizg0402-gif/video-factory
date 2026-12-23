@@ -1,155 +1,129 @@
-#### groq:openai/gpt-oss-120b
-cast: male, fedora, short, suit=#1a1a1a | rival: male, glasses, long, suit=#0044ff  
+#### gemini:gemini-3.6-flash
+cast: male, glasses, short, suit=#2b3a4a | rival: male, mustache, spiky, suit=#4a2b2b
+#1 | A dimly lit server room with glowing fiber optic cables | shocked | mood=crisis | phone>phone
+#2 | A sleek modern tech showroom with glowing glass pedestals | worried | rival, mood=cold | lock>lock
+#3 | A panoramic corner office overlooking a city skyline at sunset | amazed | prop=trophy | keyboard>keyboard
+#4 | A minimalist studio room with a soft gradient backdrop | thinking | - | -
+#5 | A snowy Canadian tech park exterior with low brick buildings | happy | walk_in | trophy>Emmy
+#6 | A vintage corporate office with beige desks and potted plants | excited | gag=jump | phone>pager
+#7 | A Munich conference hall stage with bright spotlights | happy | prop=lightbulb | keyboard>keyboard
+#8 | A luxury airport lounge with wide panoramic windows | amazed | mood=gold | envelope>email
+#9 | A cozy city cafe interior with wooden tables | thinking | extras=1 | -
+#10 | A red carpet premiere event stage with camera flashes | smug | extras=2 | star>stars
+#11 | A brightly lit subway train car interior with overhead handles | excited | walk_across, extras=2, gag=spin | camera>cameras
+#12 | A panoramic corner office overlooking a city skyline at sunset | happy | prop=crown | globe>world
+#13 | A sleek modern tech showroom with glowing glass pedestals | neutral | rival | -
+#14 | A high-tech boardroom with glass wall charts and leather chairs | smug | - | chart_up>scoreboard
+chart #14 | versus | US Smartphone Share in 2010 | | % | BlackBerry:43, Android:7
+#15 | A high-tech boardroom with glass wall charts and leather chairs | worried | rival | -
+chart #15 | versus | Quarterly Smartphone Sales | | M | Apple:6.9, RIM:6.1
+#16 | A vintage corporate office with beige desks and potted plants | thinking | gag=shiver | keyboard>keyboard
+#17 | A vibrant city street corner with colorful food trucks | excited | prop=burger | map>maps
+#18 | A high-tech industrial software lab with glowing monitors | neutral | prop=briefcase | bridge>bridge
+#19 | A vintage corporate office with beige desks and potted plants | sad | mood=cold | globe>world
+#20 | A chaotic tech expo stage with knocked-over banner stands | shocked | gag=fall_over | tablet>tablet
+#21 | A courtroom hallway with tall marble pillars | angry | prop=contract | warning>warning
+#22 | A quiet executive corner office with moving boxes | worried | extras=1 | -
+#23 | A high-tech boardroom with glass wall charts and leather chairs | shocked | rival | -
+#24 | A high-tech boardroom with glass wall charts and leather chairs | angry | prop=money_bag | money_bag>millions
+#25 | A quiet executive corner office with moving boxes | sad | walk_across, prop=box, gag=shrink | box>jobs
+#26 | A tall mountain summit under a grey cloudy sky | worried | mood=cold | chart_down>loss
+#27 | A press conference hall with blue velvet curtains | shocked | - | chart_down>loss
+#28 | A minimalist office with half-empty desks and pink slips | sad | gag=fall_over | board>board
+#29 | A university lecture hall podium with a chalkboard behind it | thinking | - | store>market
+#30 | A sleek modern tech showroom with glowing glass pedestals | amazed | walk_in, prop=phone | phone>phones
+#31 | A press conference hall with blue velvet curtains | excited | mood=gold | star>comeback
+#32 | A Munich conference hall stage with bright spotlights | smug | prop=trophy | globe>world
+#33 | A digital app store gallery room with colorful floating icons | worried | gag=shiver | phone>apps
+#34 | A minimalist office with half-empty desks and pink slips | neutral | prop=contract | cash>shares
+#35 | A minimalist studio room with a soft gradient backdrop | thinking | - | -
+#36 | A sleek smartphone assembly line with robotic arms | sad | mood=cold | phone>phones
+#37 | A tropical street market stand under palm trees with wooden shelves | worried | prop=shopping_bag | heart>love
+#38 | A dark abandoned server room with disconnected hanging wires | shocked | gag=fall_over, mood=night | keyboard>keyboard
+#39 | A high-tech car interior dashboard with glowing displays | happy | prop=car | car>cars
+#40 | A professional restaurant kitchen interior with shiny steel counters | smug | prop=coffee, joke | -
+#41 | A bright colorful studio set with a camera on a tripod | excited | walk_in, fx=sparkles | tablet>touchscreen
 
-#1 | global digital skyline at night | shocked | fx=confetti, mood=crisis | -  
-#2 | modern tech expo hall | angry | walk_across, gag=fall_over | -  
-#3 | global summit hall | amazed | mood=gold, extras=2 | -  
-#4 | global summit hall | thinking | - | -  
-#5 | Waterloo university campus courtyard, 1984 | happy | walk_in, extras=1 | object>Emmy  
-#6 | generic 1990s office cubicle | excited | prop=phone, fx=sparkles | -  
-#7 | Munich conference stage with banner | amazed | prop=keyboard, fx=confetti | object>keyboard  
-#8 | sleek corporate office with glass walls | amazed | mood=warm | -  
-#9 | generic office hallway | thinking | gag=shiver | -  
-#10 | red carpet with flashing lights | smug | prop=star, fx=confetti | object>star  
-#11 | commuter train interior & café window | happy | walk_across, extras=2 | -  
-#12 | mountaintop observation deck, sunrise | proud | mood=gold, extras=1 | -  
-#13 | media conference hall with large screen | calm | - | -
-
-#### groq:openai/gpt-oss-120b
-cast: male, fedora, short, suit=#003366
-
-#14 | global digital skyline at night | amazed | - | object>scoreboard
-#15 | modern tech expo hall | shocked | - | object>iPhone
-#16 | sleek corporate office with glass walls | thinking | - | object>keyboard
-#17 | mountaintop observation deck, sunrise | amazed | gag=spin | object>games
-#18 | generic office hallway | worried | prop=briefcase | object>QNX
-#19 | generic 1990s office cubicle | sad | - | object>platform
-#20 | media conference hall with large screen | shocked | fx=smoke | object>PlayBook
-#21 | Munich conference stage with banner | angry | - | object>BBX
-#22 | commuter train interior & café window | worried | prop=phone | object>iPhone
-#23 | global summit hall | thinking | - | object>CEO
-#24 | generic office hallway | angry | - | object>stock_options
-#25 | sleek corporate office with glass walls | neutral | prop=briefcase | object>jobs
-#26 | global digital skyline at night | sad | - | object>loss
-
-#### groq:openai/gpt-oss-120b
-cast: male, fedora, short, suit=#1a2b3c
-
-#27 | global digital skyline at night | amazed | fx=confetti, mood=gold | object>80 million
-#28 | sleek corporate office with glass walls | shocked | - | object>4,500 jobs
-#29 | modern tech expo hall | worried | - | object>market
-#30 | generic 1990s office cubicle | excited | prop=phone | object>Z10, object>keyboard
-#31 | red carpet with flashing lights | happy | fx=confetti | object>Super Bowl ad
-#32 | Munich conference stage with banner | thinking | - | object>number one
-#33 | mountaintop observation deck, sunrise | sad | gag=shiver | object>70,000 apps
-#34 | media conference hall with large screen | neutral | - | object>13 million shares
-#35 | global summit hall | smug | - | -
-#36 | commuter train interior & café window | amazed | prop=phone | object>Android
-#37 | Waterloo university campus courtyard, 1984 | worried | - | object>Jakarta
-#38 | generic office hallway | shocked | - | object>43%
-#39 | global digital skyline at night | happy | - | object>QNX
-
-chart #27 | versus | Users |  |  | Heins:80, Heins:79
-
-#### groq:openai/gpt-oss-20b
-cast: male, fedora cap, short side, suit=#1A2B3C  
-#40 | sleek corporate office with glass walls | smug | prop=keyboard, fx=confetti | - | keyboard>keyboard  
-#41 | media conference hall with large screen | thinking | prop=phone, fx=confetti | - | phone>touchscreen  
-
-cast: male, fedora, short, suit=#1a1a1a | rival: male, glasses, long, suit=#0044ff
-
-== x
-@ global digital skyline at night; shocked; fx=confetti; mood=crisis
-In October 2011, millions of BlackBerrys went silent. No email. No messages. Nothing, for days. Every phone on earth used the same network, and that network had simply failed. The company owned the pipes.
-@ modern tech expo hall; angry; act=walk_across; gag=fall_over
-The timing was cruel. That same week, Apple launched a new iPhone. Imagine you sell security, and on the day your lock breaks, your rival opens a bigger shop next door.
-@ global summit hall; amazed; mood=gold; extras=2
-Just one year earlier, this company had been worth more than Adidas, MTV or Ben & Jerry's. It owned the smartphone. World leaders typed on its keyboard. So how did it get this fragile, this fast?
-@ global summit hall; thinking
+How BlackBerry Went From 43 Percent of America to Less Than 1
+@ A dimly lit server room with glowing fiber optic cables; shocked; mood=crisis
+In October 2011, millions of BlackBerrys went silent. No email. No messages. Nothing, for days. Every {phone}phone on earth used the same network, and that network had simply failed. The company owned the pipes.
+@ A sleek modern tech showroom with glowing glass pedestals; worried; mood=cold; rival
+The timing was cruel. That same week, Apple launched a new iPhone. Imagine you sell security, and on the day your {lock}lock breaks, your rival opens a bigger shop next door.
+@ A panoramic corner office overlooking a city skyline at sunset; amazed; prop=trophy
+Just one year earlier, this company had been worth more than Adidas, MTV or Ben & Jerry's. It owned the smartphone. World leaders typed on its {keyboard}keyboard. So how did it get this fragile, this fast?
+@ A minimalist studio room with a soft gradient backdrop; thinking
 The answer is not one big mistake. It is one small belief, held for too long, by the two men who ran it. You will meet them in a moment.
-
-== x
-@ Waterloo university campus courtyard, 1984; happy; act=walk_in; extras=1
-The story starts in Waterloo, Canada. In 1984, Mike Lazaridis founded a company called Research In Motion, and Jim Balsillie joined him later. They built small radio gear for other people's machines. One of their gadgets even won an Emmy.
-@ generic 1990s office cubicle; excited; prop=phone; fx=sparkles
-In 1998 their two-way pager shipped. It was about the size of a bar of soap, and executives loved it. It did one thing, and it did it everywhere. You could answer a message from anywhere, with your thumbs.
-@ Munich conference stage with banner; amazed; fx=confetti
-In January 1999 they released the BlackBerry 850, and they introduced it in Munich. The name came from the keyboard, because the little buttons looked like the bumps on a blackberry fruit. Around forty names were considered. The fruit won.
-@ sleek corporate office with glass walls; amazed; mood=warm
-And the device did something nobody else could. Your work email arrived in your pocket, instantly and encrypted. Nobody could read it along the way. For a businessman in 1999, that felt like magic.
-@ generic office hallway; thinking; gag=shiver
+@ A snowy Canadian tech park exterior with low brick buildings; happy; act=walk_in
+The story starts in Waterloo, Canada. In 1984, Mike Lazaridis founded a company called Research In Motion, and Jim Balsillie joined him later. They built small radio gear for other people's machines. One of their gadgets even won an {trophy}Emmy.
+@ A vintage corporate office with beige desks and potted plants; excited; gag=jump
+In 1998 their two-way {phone}pager shipped. It was about the size of a bar of soap, and executives loved it. It did one thing, and it did it everywhere. You could answer a message from anywhere, with your thumbs.
+@ A Munich conference hall stage with bright spotlights; happy; prop=lightbulb
+In January 1999 they released the BlackBerry 850, and they introduced it in Munich. The name came from the {keyboard}keyboard, because the little buttons looked like the bumps on a blackberry fruit. Around forty names were considered. The fruit won.
+@ A Munich conference hall stage with bright spotlights; amazed; mood=gold
+And the device did something nobody else could. Your work {envelope}email arrived in your pocket, instantly and encrypted. Nobody could read it along the way. For a businessman in 1999, that felt like magic.
+@ A cozy city cafe interior with wooden tables; thinking; extras=1
 It was perfect for work, and work loved it back. But a phone that busy people carry all day stops being a tool. It becomes a habit. The question was what would happen when everybody wanted one.
-@ red carpet with flashing lights; smug; fx=confetti
-Everybody included the famous. BlackBerry paid stars to be seen with it, names like Alicia Keys and Beyoncé. It is a strange life for a pager. A few years earlier it had been the size of a bar of soap.
-
-== x
-@ commuter train interior & café window; happy; act=walk_across; extras=2
-Everybody did want one. New models like the Pearl and the Curve added cameras and music. So normal people bought them too, not just suits. You saw them on trains, in cafés, thumbs clicking.
-@ mountaintop observation deck, sunrise; smug; mood=gold; extras=1
-By 2010, one in three American smartphones was a BlackBerry. Governments trusted it. Chief executives typed on nothing else. The company stood on top of the world. From up there, the view is comfortable.
-@ media conference hall with large screen; neutral
+@ A cozy city cafe interior with wooden tables; smug; extras=2
+Everybody included the famous. BlackBerry paid {star}stars to be seen with it, names like Alicia Keys and Beyoncé. It is a strange life for a pager. A few years earlier it had been the size of a bar of soap.
+@ A brightly lit subway train car interior with overhead handles; excited; act=walk_across; gag=spin; extras=2
+Everybody did want one. New models like the Pearl and the Curve added {camera}cameras and music. So normal people bought them too, not just suits. You saw them on trains, in cafés, thumbs clicking.
+@ A panoramic corner office overlooking a city skyline at sunset; happy; prop=crown
+By 2010, one in three American smartphones was a BlackBerry. Governments trusted it. Chief executives typed on nothing else. The company stood on top of the {globe}world. From up there, the view is comfortable.
+@ A sleek modern tech showroom with glowing glass pedestals; neutral; rival
 Then Apple's iPhone appeared, and the media called it a BlackBerry killer. Lazaridis and Balsillie stayed calm. At first, the numbers agreed with them. Why change a phone that keeps selling?
-@ global digital skyline at night; amazed
-The first iPhones sold fewer units than BlackBerrys. Through 2008, RIM still led in most quarterly sales. In January 2010, BlackBerry held 43 percent of American smartphones. Android had barely 7. The scoreboard still said BlackBerry.
-@ modern tech expo hall; shocked
+@ A high-tech boardroom with glass wall charts and leather chairs; smug; chart=versus,US Smartphone Share in 2010,,%: BlackBerry:43,Android:7
+The first iPhones sold fewer units than BlackBerrys. Through 2008, RIM still led in most quarterly sales. In January 2010, BlackBerry held 43 percent of American smartphones. Android had barely 7. The {chart_up}scoreboard still said BlackBerry.
+@ A high-tech boardroom with glass wall charts and leather chairs; worried; rival; chart=versus,Quarterly Smartphone Sales,,M: Apple:6.9,RIM:6.1
 But in October 2008, Apple announced it had sold 6.9 million iPhones. RIM had sold 6.1 million, in a quarter that ended earlier. Apple celebrated the comparison anyway, and some investors got nervous for the first time.
-@ sleek corporate office with glass walls; thinking
-So the founders drew a lesson from the scoreboard. People buy BlackBerrys for the keyboard, they decided. The touchscreen is a toy. It was a reasonable lesson, from real numbers. It was also the wrong one.
-@ mountaintop observation deck, sunrise; amazed; gag=spin
-BlackBerry kept polishing the keyboard. But the iPhone was not a better keyboard. It was a food truck. It brought the whole kitchen to you, and it could cook anything. Games, maps, films, whatever came next.
-
-== x
-@ generic office hallway; worried; prop=briefcase
-In 2010 the company bought QNX, an industrial operating system. The next BlackBerry needed a new foundation, because the old one was built for pagers. You cannot rebuild a bridge while the trucks are still driving over it.
-@ generic 1990s office cubicle; sad
-That old platform was now choking on the new world. It was slow at browsing the web, weak with apps, clumsy with touchscreens. It had been perfect in 1999, which was exactly the problem.
-@ media conference hall with large screen; shocked; fx=smoke
-The first test of QNX was the PlayBook tablet. It was rushed to market half-finished. It flopped. The company wrote down 485 million dollars of unsold tablets. Its first swing at the future had missed, and everyone had watched.
-@ Munich conference stage with banner; angry
-In October 2011 it announced BBX, the new platform that would save everything. Then a lawsuit over the name forced it to become BlackBerry 10. The platform could not even keep its own name. That should have been a warning.
-@ commuter train interior & café window; worried; prop=phone
+@ A vintage corporate office with beige desks and potted plants; thinking; gag=shiver
+So the founders drew a lesson from the scoreboard. People buy BlackBerrys for the {keyboard}keyboard, they decided. The touchscreen is a toy. It was a reasonable lesson, from real numbers. It was also the wrong one.
+@ A vibrant city street corner with colorful food trucks; excited; prop=burger
+BlackBerry kept polishing the keyboard. But the iPhone was not a better keyboard. It was a food truck. It brought the whole kitchen to you, and it could cook anything. Games, {map}maps, films, whatever came next.
+@ A high-tech industrial software lab with glowing monitors; neutral; prop=briefcase
+In 2010 the company bought QNX, an industrial operating system. The next BlackBerry needed a new foundation, because the old one was built for pagers. You cannot rebuild a {bridge}bridge while the trucks are still driving over it.
+@ A vintage corporate office with beige desks and potted plants; sad; mood=cold
+That old platform was now choking on the new {globe}world. It was slow at browsing the web, weak with apps, clumsy with touchscreens. It had been perfect in 1999, which was exactly the problem.
+@ A chaotic tech expo stage with knocked-over banner stands; shocked; gag=fall_over
+The first test of QNX was the PlayBook {tablet}tablet. It was rushed to market half-finished. It flopped. The company wrote down 485 million dollars of unsold tablets. Its first swing at the future had missed, and everyone had watched.
+@ A chaotic tech expo stage with knocked-over banner stands; angry; prop=contract
+In October 2011 it announced BBX, the new platform that would save everything. Then a lawsuit over the name forced it to become BlackBerry 10. The platform could not even keep its own name. That should have been a {warning}warning.
+@ A quiet executive corner office with moving boxes; worried; extras=1
 They promised the new platform soon. Then they delayed it. Then they delayed it again. Meanwhile, in offices everywhere, employees brought their own iPhones to work and asked for support. The ruler of business phones was losing them from inside.
-
-== x
-@ global summit hall; thinking
+@ A high-tech boardroom with glass wall charts and leather chairs; shocked; rival
 Critics pointed at something odd. The company had two CEOs at the same time, and for years it had acted like two companies, pulling in two directions. Even Balsillie had already lost the chairman's seat over a stock-option scandal.
-@ generic office hallway; angry
-That scandal was about stock options timed to a low share price. The two chief executives and a colleague paid the company back millions, and the regulators millions more. Balsillie had to leave the board, but only for a while.
-@ sleek corporate office with glass walls; neutral; prop=briefcase
-In January 2012, both men finally resigned. One new CEO, Thorsten Heins, took over alone. He cut 5,000 jobs. He also had to finish a phone that was already late, inside a company that argued with itself.
-@ global digital skyline at night; sad
-The subscribers were still there. Eighty million of them, the highest number ever. But a peak is only a peak when you look back. In March 2012, the company reported its first loss in years.
-@ global digital skyline at night; amazed; fx=confetti; mood=gold
-Heins told the world the users were up to 80 million, and the stock jumped seven percent. Three months later, the number was down to 79 million, and the quarterly loss came in above a billion dollars.
-@ sleek corporate office with glass walls; shocked
-Then the fall got steep. In September 2013, the company said it would cut 4,500 jobs. That was nearly half its staff. It also announced a billion-dollar loss. The cutting board was now bigger than the company.
-@ modern tech expo hall; worried
-That August, the company had already announced it was open to being bought. One professor wrote that it was a last attempt to survive in a market it had basically invented. The inventor was asking whether the field still had room for him.
-
-== x
-@ generic 1990s office cubicle; excited; prop=phone
-BlackBerry 10 finally arrived, with two phones. One was the Z10, all touchscreen, with no keyboard at all. The founders' beloved keyboard was gone from their own flagship. The company also changed its name, from Research In Motion to simply BlackBerry.
-@ red carpet with flashing lights; happy; fx=confetti
-And here is the strange part. It was good. The company ran its first Super Bowl ad. The carriers backed it, because they feared a world with only Apple and Samsung. The marketing chief called it the greatest comeback in tech history.
-@ Munich conference stage with banner; thinking
-The chief operating officer said they wanted to be number one in the world again. The chief executive explained why he refused to borrow Android like everyone else, because a copy cannot stand out. On stage, it all sounded possible.
-@ mountaintop observation deck, sunrise; sad; gag=shiver
-The delays had cost more than time. Developers spent years building apps for iPhone and Android. BlackBerry 10 launched with 70,000 of them, mostly filler. The food trucks had every dish now, and this kitchen arrived late.
-@ media conference hall with large screen; neutral
-The buyers did not come. The sale offer collapsed, and a turnaround specialist named John Chen arrived to run what was left. His pay was mostly shares, 13 million of them, free only after five years.
-@ global summit hall; smug
+@ A high-tech boardroom with glass wall charts and leather chairs; angry; prop=money_bag
+That scandal was about stock options timed to a low share price. The two chief executives and a colleague paid the company back {money_bag}millions, and the regulators millions more. Balsillie had to leave the board, but only for a while.
+@ A quiet executive corner office with moving boxes; sad; act=walk_across; prop=box; gag=shrink
+In January 2012, both men finally resigned. One new CEO, Thorsten Heins, took over alone. He cut 5,000 {box}jobs. He also had to finish a phone that was already late, inside a company that argued with itself.
+@ A quiet executive corner office with moving boxes; worried; mood=cold
+The subscribers were still there. Eighty million of them, the highest number ever. But a peak is only a peak when you look back. In March 2012, the company reported its first {chart_down}loss in years.
+@ A press conference hall with blue velvet curtains; shocked
+Heins told the world the users were up to 80 million, and the stock jumped seven percent. Three months later, the number was down to 79 million, and the quarterly {chart_down}loss came in above a billion dollars.
+@ A minimalist office with half-empty desks and pink slips; sad; gag=fall_over
+Then the fall got steep. In September 2013, the company said it would cut 4,500 jobs. That was nearly half its staff. It also announced a billion-dollar loss. The cutting {board}board was now bigger than the company.
+@ A university lecture hall podium with a chalkboard behind it; thinking
+That August, the company had already announced it was open to being bought. One professor wrote that it was a last attempt to survive in a {store}market it had basically invented. The inventor was asking whether the field still had room for him.
+@ A sleek modern tech showroom with glowing glass pedestals; amazed; act=walk_in; prop=phone
+BlackBerry 10 finally arrived, with two {phone}phones. One was the Z10, all touchscreen, with no keyboard at all. The founders' beloved keyboard was gone from their own flagship. The company also changed its name, from Research In Motion to simply BlackBerry.
+@ A press conference hall with blue velvet curtains; excited; mood=gold
+And here is the strange part. It was good. The company ran its first Super Bowl ad. The carriers backed it, because they feared a world with only Apple and Samsung. The marketing chief called it the greatest {star}comeback in tech history.
+@ A Munich conference hall stage with bright spotlights; smug; prop=trophy
+The chief operating officer said they wanted to be number one in the {globe}world again. The chief executive explained why he refused to borrow Android like everyone else, because a copy cannot stand out. On stage, it all sounded possible.
+@ A digital app store gallery room with colorful floating icons; worried; gag=shiver
+The delays had cost more than time. Developers spent years building {phone}apps for iPhone and Android. BlackBerry 10 launched with 70,000 of them, mostly filler. The food trucks had every dish now, and this kitchen arrived late.
+@ A minimalist office with half-empty desks and pink slips; neutral; prop=contract
+The buyers did not come. The sale offer collapsed, and a turnaround specialist named John Chen arrived to run what was left. His pay was mostly {cash}shares, 13 million of them, free only after five years.
+@ A minimalist studio room with a soft gradient backdrop; thinking
 The comeback was real. It was just three years late, for a phone nobody was waiting for anymore. If you doubt that, look at what the company did next, because the next move was the honest one.
-
-== x
-@ commuter train interior & café window; amazed; prop=phone
-In 2015, BlackBerry shipped a phone running Android, the enemy's own software, wrapped in its security. In 2016 it stopped designing phones entirely and let partners use the name. The last one, the Key2 LE, shipped in 2018.
-@ Waterloo university campus courtyard, 1984; worried
-There was one last try in Indonesia, where people still loved the brand. The new cheap model had the word Jakarta engraved on its back. But it cost more than twice the local Android phones, so even the love had a price limit.
-@ generic office hallway; shocked
-In 2022 the old network was switched off. The keyboard era ended. The phone that owned the smartphone was gone. Forty-three percent had become less than one. That is not a slide. That is a trapdoor.
-@ global digital skyline at night; happy
-But something survived. The security software and QNX live on, inside Ford and Jaguar cars, inside government networks, inside Angela Merkel's encrypted phone. The company still exists. It sells the thing it was always actually selling.
-@ sleek corporate office with glass walls; smug; fx=confetti
+@ A sleek smartphone assembly line with robotic arms; sad; mood=cold
+In 2015, BlackBerry shipped a phone running Android, the enemy's own software, wrapped in its security. In 2016 it stopped designing {phone}phones entirely and let partners use the name. The last one, the Key2 LE, shipped in 2018.
+@ A tropical street market stand under palm trees with wooden shelves; worried; prop=shopping_bag
+There was one last try in Indonesia, where people still loved the brand. The new cheap model had the word Jakarta engraved on its back. But it cost more than twice the local Android phones, so even the {heart}love had a price limit.
+@ A dark abandoned server room with disconnected hanging wires; shocked; gag=fall_over; mood=night
+In 2022 the old network was switched off. The {keyboard}keyboard era ended. The phone that owned the smartphone was gone. Forty-three percent had become less than one. That is not a slide. That is a trapdoor.
+@ A high-tech car interior dashboard with glowing displays; happy; prop=car
+But something survived. The security software and QNX live on, inside Ford and Jaguar {car}cars, inside government networks, inside Angela Merkel's encrypted phone. The company still exists. It sells the thing it was always actually selling.
+@ A professional restaurant kitchen interior with shiny steel counters; smug; prop=coffee; joke
 Because the keyboard was never the product. Getting things done, securely, was the product. The keyboard was only the badge on the front. And the restaurant that closed? Its kitchen now quietly runs everyone else's trucks.
-@ media conference hall with large screen; thinking; prop=phone; fx=confetti
-So here is one question, answerable in five words. Would you trade your touchscreen back? Tell us below in the comments. And subscribe, because the next story, unlike BlackBerry 10, arrives on time.
+@ A bright colorful studio set with a camera on a tripod; excited; act=walk_in; fx=sparkles
+So here is one question, answerable in five words. Would you trade your {tablet}touchscreen back? Tell us below in the comments. And subscribe, because the next story, unlike BlackBerry 10, arrives on time.

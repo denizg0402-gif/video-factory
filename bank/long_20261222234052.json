@@ -82,9 +82,9 @@
  },
  "scenes": [
   {
-   "background": "dark city skyline at night, all office windows glowing except one tower",
-   "image_prompt": "dark city skyline at night, all office windows glowing except one tower",
-   "search": "dark city skyline at night, all office windows glowing except one tower",
+   "background": "A dimly lit server room with glowing fiber optic cables",
+   "image_prompt": "A dimly lit server room with glowing fiber optic cables",
+   "search": "A dimly lit server room with glowing fiber optic cables",
    "narration": "In October 2011, millions of BlackBerrys went silent. No email. No messages. Nothing, for days. Every phone on earth used the same network, and that network had simply failed. The company owned the pipes.",
    "emotion": "shocked",
    "show_character": true,
@@ -94,7 +94,7 @@
    "prop": null,
    "effect": null,
    "gag": null,
-   "mood": "night",
+   "mood": "crisis",
    "sign_text": "",
    "joke": false,
    "chart": null,
@@ -108,11 +108,11 @@
    ]
   },
   {
-   "background": "dark city skyline at night, all office windows glowing except one tower",
-   "image_prompt": "dark city skyline at night, all office windows glowing except one tower",
-   "search": "dark city skyline at night, all office windows glowing except one tower",
+   "background": "A sleek modern tech showroom with glowing glass pedestals",
+   "image_prompt": "A sleek modern tech showroom with glowing glass pedestals",
+   "search": "A sleek modern tech showroom with glowing glass pedestals",
    "narration": "The timing was cruel. That same week, Apple launched a new iPhone. Imagine you sell security, and on the day your lock breaks, your rival opens a bigger shop next door.",
-   "emotion": "sad",
+   "emotion": "worried",
    "show_character": true,
    "rival": true,
    "extras": 0,
@@ -134,9 +134,9 @@
    ]
   },
   {
-   "background": "gleaming corporate headquarters lobby with trophy wall",
-   "image_prompt": "gleaming corporate headquarters lobby with trophy wall",
-   "search": "gleaming corporate headquarters lobby with trophy wall",
+   "background": "A panoramic corner office overlooking a city skyline at sunset",
+   "image_prompt": "A panoramic corner office overlooking a city skyline at sunset",
+   "search": "A panoramic corner office overlooking a city skyline at sunset",
    "narration": "Just one year earlier, this company had been worth more than Adidas, MTV or Ben & Jerry's. It owned the smartphone. World leaders typed on its keyboard. So how did it get this fragile, this fast?",
    "emotion": "amazed",
    "show_character": true,
@@ -146,16 +146,23 @@
    "prop": "trophy",
    "effect": null,
    "gag": null,
-   "mood": "gold",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     26,
+     "keyboard",
+     "keyboard",
+     36
+    ]
+   ]
   },
   {
-   "background": "gleaming corporate headquarters lobby with trophy wall",
-   "image_prompt": "gleaming corporate headquarters lobby with trophy wall",
-   "search": "gleaming corporate headquarters lobby with trophy wall",
+   "background": "A minimalist studio room with a soft gradient backdrop",
+   "image_prompt": "A minimalist studio room with a soft gradient backdrop",
+   "search": "A minimalist studio room with a soft gradient backdrop",
    "narration": "The answer is not one big mistake. It is one small belief, held for too long, by the two men who ran it. You will meet them in a moment.",
    "emotion": "thinking",
    "show_character": true,
@@ -173,34 +180,15 @@
    "_pop_to": 3.3
   },
   {
-   "background": "small canadian garage workshop cluttered with radio parts",
-   "image_prompt": "small canadian garage workshop cluttered with radio parts",
-   "search": "small canadian garage workshop cluttered with radio parts",
+   "background": "A snowy Canadian tech park exterior with low brick buildings",
+   "image_prompt": "A snowy Canadian tech park exterior with low brick buildings",
+   "search": "A snowy Canadian tech park exterior with low brick buildings",
    "narration": "The story starts in Waterloo, Canada. In 1984, Mike Lazaridis founded a company called Research In Motion, and Jim Balsillie joined him later. They built small radio gear for other people's machines. One of their gadgets even won an Emmy.",
    "emotion": "happy",
    "show_character": true,
    "rival": false,
    "extras": 0,
-   "action": "stand",
-   "prop": "box",
-   "effect": null,
-   "gag": null,
-   "mood": "day",
-   "sign_text": "",
-   "joke": false,
-   "chart": null,
-   "pops": null
-  },
-  {
-   "background": "small canadian garage workshop cluttered with radio parts",
-   "image_prompt": "small canadian garage workshop cluttered with radio parts",
-   "search": "small canadian garage workshop cluttered with radio parts",
-   "narration": "In 1998 their two-way pager shipped. It was about the size of a bar of soap, and executives loved it. It did one thing, and it did it everywhere. You could answer a message from anywhere, with your thumbs.",
-   "emotion": "happy",
-   "show_character": true,
-   "rival": false,
-   "extras": 2,
-   "action": "stand",
+   "action": "walk_in",
    "prop": null,
    "effect": null,
    "gag": null,
@@ -208,31 +196,71 @@
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     39,
+     "trophy",
+     "emmy",
+     40
+    ]
+   ]
   },
   {
-   "background": "german convention stage with a curtain and podium",
-   "image_prompt": "german convention stage with a curtain and podium",
-   "search": "german convention stage with a curtain and podium",
-   "narration": "In January 1999 they released the BlackBerry 850, and they introduced it in Munich. The name came from the keyboard, because the little buttons looked like the bumps on a blackberry fruit. Around forty names were considered. The fruit won.",
+   "background": "A vintage corporate office with beige desks and potted plants",
+   "image_prompt": "A vintage corporate office with beige desks and potted plants",
+   "search": "A vintage corporate office with beige desks and potted plants",
+   "narration": "In 1998 their two-way pager shipped. It was about the size of a bar of soap, and executives loved it. It did one thing, and it did it everywhere. You could answer a message from anywhere, with your thumbs.",
    "emotion": "excited",
    "show_character": true,
    "rival": false,
    "extras": 0,
    "action": "stand",
    "prop": null,
-   "effect": "sparkles",
+   "effect": null,
+   "gag": "jump",
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     4,
+     "phone",
+     "pager",
+     39
+    ]
+   ]
+  },
+  {
+   "background": "A Munich conference hall stage with bright spotlights",
+   "image_prompt": "A Munich conference hall stage with bright spotlights",
+   "search": "A Munich conference hall stage with bright spotlights",
+   "narration": "In January 1999 they released the BlackBerry 850, and they introduced it in Munich. The name came from the keyboard, because the little buttons looked like the bumps on a blackberry fruit. Around forty names were considered. The fruit won.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "lightbulb",
+   "effect": null,
    "gag": null,
    "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     19,
+     "keyboard",
+     "keyboard",
+     40
+    ]
+   ]
   },
   {
-   "background": "german convention stage with a curtain and podium",
-   "image_prompt": "german convention stage with a curtain and podium",
-   "search": "german convention stage with a curtain and podium",
+   "background": "A Munich conference hall stage with bright spotlights",
+   "image_prompt": "A Munich conference hall stage with bright spotlights",
+   "search": "A Munich conference hall stage with bright spotlights",
    "narration": "And the device did something nobody else could. Your work email arrived in your pocket, instantly and encrypted. Nobody could read it along the way. For a businessman in 1999, that felt like magic.",
    "emotion": "amazed",
    "show_character": true,
@@ -240,23 +268,30 @@
    "extras": 0,
    "action": "stand",
    "prop": null,
-   "effect": "sparkles",
+   "effect": null,
    "gag": null,
-   "mood": "day",
+   "mood": "gold",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     10,
+     "envelope",
+     "email",
+     34
+    ]
+   ]
   },
   {
-   "background": "crowded commuter train with people typing on small devices",
-   "image_prompt": "crowded commuter train with people typing on small devices",
-   "search": "crowded commuter train with people typing on small devices",
+   "background": "A cozy city cafe interior with wooden tables",
+   "image_prompt": "A cozy city cafe interior with wooden tables",
+   "search": "A cozy city cafe interior with wooden tables",
    "narration": "It was perfect for work, and work loved it back. But a phone that busy people carry all day stops being a tool. It becomes a habit. The question was what would happen when everybody wanted one.",
-   "emotion": "neutral",
+   "emotion": "thinking",
    "show_character": true,
    "rival": false,
-   "extras": 3,
+   "extras": 1,
    "action": "stand",
    "prop": null,
    "effect": null,
@@ -268,50 +303,64 @@
    "pops": null
   },
   {
-   "background": "crowded commuter train with people typing on small devices",
-   "image_prompt": "crowded commuter train with people typing on small devices",
-   "search": "crowded commuter train with people typing on small devices",
+   "background": "A cozy city cafe interior with wooden tables",
+   "image_prompt": "A cozy city cafe interior with wooden tables",
+   "search": "A cozy city cafe interior with wooden tables",
    "narration": "Everybody included the famous. BlackBerry paid stars to be seen with it, names like Alicia Keys and Beyoncé. It is a strange life for a pager. A few years earlier it had been the size of a bar of soap.",
    "emotion": "smug",
    "show_character": true,
    "rival": false,
-   "extras": 3,
-   "action": "stand",
-   "prop": null,
-   "effect": "sparkles",
-   "gag": null,
-   "mood": "day",
-   "sign_text": "",
-   "joke": false,
-   "chart": null,
-   "pops": null,
-   "_pop_to": 3.3
-  },
-  {
-   "background": "sunny café terrace with people thumb-typing over coffee",
-   "image_prompt": "sunny café terrace with people thumb-typing over coffee",
-   "search": "sunny café terrace with people thumb-typing over coffee",
-   "narration": "Everybody did want one. New models like the Pearl and the Curve added cameras and music. So normal people bought them too, not just suits. You saw them on trains, in cafés, thumbs clicking.",
-   "emotion": "happy",
-   "show_character": true,
-   "rival": false,
    "extras": 2,
    "action": "stand",
-   "prop": "coffee",
+   "prop": null,
    "effect": null,
    "gag": null,
    "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     6,
+     "star",
+     "stars",
+     40
+    ]
+   ],
+   "_pop_to": 3.3
   },
   {
-   "background": "sunny café terrace with people thumb-typing over coffee",
-   "image_prompt": "sunny café terrace with people thumb-typing over coffee",
-   "search": "sunny café terrace with people thumb-typing over coffee",
+   "background": "A brightly lit subway train car interior with overhead handles",
+   "image_prompt": "A brightly lit subway train car interior with overhead handles",
+   "search": "A brightly lit subway train car interior with overhead handles",
+   "narration": "Everybody did want one. New models like the Pearl and the Curve added cameras and music. So normal people bought them too, not just suits. You saw them on trains, in cafés, thumbs clicking.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "walk_across",
+   "prop": null,
+   "effect": null,
+   "gag": "spin",
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     13,
+     "camera",
+     "cameras",
+     34
+    ]
+   ]
+  },
+  {
+   "background": "A panoramic corner office overlooking a city skyline at sunset",
+   "image_prompt": "A panoramic corner office overlooking a city skyline at sunset",
+   "search": "A panoramic corner office overlooking a city skyline at sunset",
    "narration": "By 2010, one in three American smartphones was a BlackBerry. Governments trusted it. Chief executives typed on nothing else. The company stood on top of the world. From up there, the view is comfortable.",
-   "emotion": "smug",
+   "emotion": "happy",
    "show_character": true,
    "rival": false,
    "extras": 0,
@@ -319,16 +368,23 @@
    "prop": "crown",
    "effect": null,
    "gag": null,
-   "mood": "gold",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     26,
+     "globe",
+     "world",
+     34
+    ]
+   ]
   },
   {
-   "background": "boardroom with a big window and two calm chairs",
-   "image_prompt": "boardroom with a big window and two calm chairs",
-   "search": "boardroom with a big window and two calm chairs",
+   "background": "A sleek modern tech showroom with glowing glass pedestals",
+   "image_prompt": "A sleek modern tech showroom with glowing glass pedestals",
+   "search": "A sleek modern tech showroom with glowing glass pedestals",
    "narration": "Then Apple's iPhone appeared, and the media called it a BlackBerry killer. Lazaridis and Balsillie stayed calm. At first, the numbers agreed with them. Why change a phone that keeps selling?",
    "emotion": "neutral",
    "show_character": true,
@@ -345,13 +401,13 @@
    "pops": null
   },
   {
-   "background": "boardroom with a big window and two calm chairs",
-   "image_prompt": "boardroom with a big window and two calm chairs",
-   "search": "boardroom with a big window and two calm chairs",
+   "background": "A high-tech boardroom with glass wall charts and leather chairs",
+   "image_prompt": "A high-tech boardroom with glass wall charts and leather chairs",
+   "search": "A high-tech boardroom with glass wall charts and leather chairs",
    "narration": "The first iPhones sold fewer units than BlackBerrys. Through 2008, RIM still led in most quarterly sales. In January 2010, BlackBerry held 43 percent of American smartphones. Android had barely 7. The scoreboard still said BlackBerry.",
    "emotion": "smug",
    "show_character": true,
-   "rival": true,
+   "rival": false,
    "extras": 0,
    "action": "stand",
    "prop": null,
@@ -359,30 +415,36 @@
    "gag": null,
    "mood": "day",
    "sign_text": "",
-   "joke": true,
+   "joke": false,
    "chart": {
     "type": "versus",
-    "title": "US smartphone share",
-    "prefix": "Ja",
-    "suffix": "",
-    "source": "",
+    "title": "US Smartphone Share in 2010",
+    "prefix": "",
+    "suffix": "%",
     "points": [
-     [
-      "BlackBerry",
-      43.0
-     ],
-     [
-      "Android",
-      7.0
-     ]
+     {
+      "label": "BlackBerry",
+      "value": 43.0
+     },
+     {
+      "label": "Android",
+      "value": 7.0
+     }
     ]
    },
-   "pops": null
+   "pops": [
+    [
+     32,
+     "chart_up",
+     "scoreboard",
+     36
+    ]
+   ]
   },
   {
-   "background": "investor hall with a giant screen showing numbers",
-   "image_prompt": "investor hall with a giant screen showing numbers",
-   "search": "investor hall with a giant screen showing numbers",
+   "background": "A high-tech boardroom with glass wall charts and leather chairs",
+   "image_prompt": "A high-tech boardroom with glass wall charts and leather chairs",
+   "search": "A high-tech boardroom with glass wall charts and leather chairs",
    "narration": "But in October 2008, Apple announced it had sold 6.9 million iPhones. RIM had sold 6.1 million, in a quarter that ended earlier. Apple celebrated the comparison anyway, and some investors got nervous for the first time.",
    "emotion": "worried",
    "show_character": true,
@@ -392,90 +454,110 @@
    "prop": null,
    "effect": null,
    "gag": null,
-   "mood": "night",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": {
     "type": "versus",
-    "title": "Quarterly phones sold",
+    "title": "Quarterly Smartphone Sales",
     "prefix": "",
     "suffix": "M",
-    "source": "",
     "points": [
-     [
-      "Apple",
-      6.9
-     ],
-     [
-      "RIM",
-      6.1
-     ]
+     {
+      "label": "Apple",
+      "value": 6.9
+     },
+     {
+      "label": "RIM",
+      "value": 6.1
+     }
     ]
    },
    "pops": null
   },
   {
-   "background": "investor hall with a giant screen showing numbers",
-   "image_prompt": "investor hall with a giant screen showing numbers",
-   "search": "investor hall with a giant screen showing numbers",
+   "background": "A vintage corporate office with beige desks and potted plants",
+   "image_prompt": "A vintage corporate office with beige desks and potted plants",
+   "search": "A vintage corporate office with beige desks and potted plants",
    "narration": "So the founders drew a lesson from the scoreboard. People buy BlackBerrys for the keyboard, they decided. The touchscreen is a toy. It was a reasonable lesson, from real numbers. It was also the wrong one.",
    "emotion": "thinking",
    "show_character": true,
    "rival": false,
    "extras": 0,
    "action": "stand",
-   "prop": "lightbulb",
-   "effect": null,
-   "gag": null,
-   "mood": "day",
-   "sign_text": "",
-   "joke": false,
-   "chart": null,
-   "pops": null
-  },
-  {
-   "background": "city street where a food truck parks beside a tiny stall",
-   "image_prompt": "city street where a food truck parks beside a tiny stall",
-   "search": "city street where a food truck parks beside a tiny stall",
-   "narration": "BlackBerry kept polishing the keyboard. But the iPhone was not a better keyboard. It was a food truck. It brought the whole kitchen to you, and it could cook anything. Games, maps, films, whatever came next.",
-   "emotion": "amazed",
-   "show_character": true,
-   "rival": true,
-   "extras": 0,
-   "action": "stand",
    "prop": null,
    "effect": null,
-   "gag": null,
+   "gag": "shiver",
    "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null,
-   "_pop_to": 3.3
+   "pops": [
+    [
+     14,
+     "keyboard",
+     "keyboard",
+     36
+    ]
+   ]
   },
   {
-   "background": "construction site with a half-built bridge and trucks crossing",
-   "image_prompt": "construction site with a half-built bridge and trucks crossing",
-   "search": "construction site with a half-built bridge and trucks crossing",
-   "narration": "In 2010 the company bought QNX, an industrial operating system. The next BlackBerry needed a new foundation, because the old one was built for pagers. You cannot rebuild a bridge while the trucks are still driving over it.",
-   "emotion": "worried",
+   "background": "A vibrant city street corner with colorful food trucks",
+   "image_prompt": "A vibrant city street corner with colorful food trucks",
+   "search": "A vibrant city street corner with colorful food trucks",
+   "narration": "BlackBerry kept polishing the keyboard. But the iPhone was not a better keyboard. It was a food truck. It brought the whole kitchen to you, and it could cook anything. Games, maps, films, whatever came next.",
+   "emotion": "excited",
    "show_character": true,
    "rival": false,
    "extras": 0,
    "action": "stand",
-   "prop": null,
+   "prop": "burger",
    "effect": null,
    "gag": null,
    "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     31,
+     "map",
+     "maps",
+     36
+    ]
+   ],
+   "_pop_to": 3.3
   },
   {
-   "background": "construction site with a half-built bridge and trucks crossing",
-   "image_prompt": "construction site with a half-built bridge and trucks crossing",
-   "search": "construction site with a half-built bridge and trucks crossing",
+   "background": "A high-tech industrial software lab with glowing monitors",
+   "image_prompt": "A high-tech industrial software lab with glowing monitors",
+   "search": "A high-tech industrial software lab with glowing monitors",
+   "narration": "In 2010 the company bought QNX, an industrial operating system. The next BlackBerry needed a new foundation, because the old one was built for pagers. You cannot rebuild a bridge while the trucks are still driving over it.",
+   "emotion": "neutral",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "briefcase",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     29,
+     "bridge",
+     "bridge",
+     38
+    ]
+   ]
+  },
+  {
+   "background": "A vintage corporate office with beige desks and potted plants",
+   "image_prompt": "A vintage corporate office with beige desks and potted plants",
+   "search": "A vintage corporate office with beige desks and potted plants",
    "narration": "That old platform was now choking on the new world. It was slow at browsing the web, weak with apps, clumsy with touchscreens. It had been perfect in 1999, which was exactly the problem.",
    "emotion": "sad",
    "show_character": true,
@@ -489,55 +571,76 @@
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     9,
+     "globe",
+     "world",
+     34
+    ]
+   ]
   },
   {
-   "background": "electronics store shelf full of unsold tablets",
-   "image_prompt": "electronics store shelf full of unsold tablets",
-   "search": "electronics store shelf full of unsold tablets",
+   "background": "A chaotic tech expo stage with knocked-over banner stands",
+   "image_prompt": "A chaotic tech expo stage with knocked-over banner stands",
+   "search": "A chaotic tech expo stage with knocked-over banner stands",
    "narration": "The first test of QNX was the PlayBook tablet. It was rushed to market half-finished. It flopped. The company wrote down 485 million dollars of unsold tablets. Its first swing at the future had missed, and everyone had watched.",
-   "emotion": "sad",
-   "show_character": true,
-   "rival": false,
-   "extras": 0,
-   "action": "stand",
-   "prop": "box",
-   "effect": null,
-   "gag": null,
-   "mood": "crisis",
-   "sign_text": "",
-   "joke": false,
-   "chart": null,
-   "pops": null
-  },
-  {
-   "background": "electronics store shelf full of unsold tablets",
-   "image_prompt": "electronics store shelf full of unsold tablets",
-   "search": "electronics store shelf full of unsold tablets",
-   "narration": "In October 2011 it announced BBX, the new platform that would save everything. Then a lawsuit over the name forced it to become BlackBerry 10. The platform could not even keep its own name. That should have been a warning.",
    "emotion": "shocked",
    "show_character": true,
    "rival": false,
    "extras": 0,
    "action": "stand",
    "prop": null,
-   "effect": "smoke",
+   "effect": null,
+   "gag": "fall_over",
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     8,
+     "tablet",
+     "tablet",
+     39
+    ]
+   ]
+  },
+  {
+   "background": "A chaotic tech expo stage with knocked-over banner stands",
+   "image_prompt": "A chaotic tech expo stage with knocked-over banner stands",
+   "search": "A chaotic tech expo stage with knocked-over banner stands",
+   "narration": "In October 2011 it announced BBX, the new platform that would save everything. Then a lawsuit over the name forced it to become BlackBerry 10. The platform could not even keep its own name. That should have been a warning.",
+   "emotion": "angry",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "contract",
+   "effect": null,
    "gag": null,
    "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     39,
+     "warning",
+     "warning",
+     40
+    ]
+   ]
   },
   {
-   "background": "office cubicles where employees hide rival phones on desks",
-   "image_prompt": "office cubicles where employees hide rival phones on desks",
-   "search": "office cubicles where employees hide rival phones on desks",
+   "background": "A quiet executive corner office with moving boxes",
+   "image_prompt": "A quiet executive corner office with moving boxes",
+   "search": "A quiet executive corner office with moving boxes",
    "narration": "They promised the new platform soon. Then they delayed it. Then they delayed it again. Meanwhile, in offices everywhere, employees brought their own iPhones to work and asked for support. The ruler of business phones was losing them from inside.",
    "emotion": "worried",
    "show_character": true,
-   "rival": true,
-   "extras": 2,
+   "rival": false,
+   "extras": 1,
    "action": "stand",
    "prop": null,
    "effect": null,
@@ -550,11 +653,11 @@
    "_pop_to": 3.3
   },
   {
-   "background": "split boardroom with a crack down the middle of the table",
-   "image_prompt": "split boardroom with a crack down the middle of the table",
-   "search": "split boardroom with a crack down the middle of the table",
+   "background": "A high-tech boardroom with glass wall charts and leather chairs",
+   "image_prompt": "A high-tech boardroom with glass wall charts and leather chairs",
+   "search": "A high-tech boardroom with glass wall charts and leather chairs",
    "narration": "Critics pointed at something odd. The company had two CEOs at the same time, and for years it had acted like two companies, pulling in two directions. Even Balsillie had already lost the chairman's seat over a stock-option scandal.",
-   "emotion": "thinking",
+   "emotion": "shocked",
    "show_character": true,
    "rival": true,
    "extras": 0,
@@ -569,47 +672,61 @@
    "pops": null
   },
   {
-   "background": "split boardroom with a crack down the middle of the table",
-   "image_prompt": "split boardroom with a crack down the middle of the table",
-   "search": "split boardroom with a crack down the middle of the table",
+   "background": "A high-tech boardroom with glass wall charts and leather chairs",
+   "image_prompt": "A high-tech boardroom with glass wall charts and leather chairs",
+   "search": "A high-tech boardroom with glass wall charts and leather chairs",
    "narration": "That scandal was about stock options timed to a low share price. The two chief executives and a colleague paid the company back millions, and the regulators millions more. Balsillie had to leave the board, but only for a while.",
-   "emotion": "sad",
+   "emotion": "angry",
    "show_character": true,
    "rival": false,
    "extras": 0,
    "action": "stand",
-   "prop": null,
+   "prop": "money_bag",
    "effect": null,
    "gag": null,
-   "mood": "cold",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     23,
+     "money_bag",
+     "millions",
+     40
+    ]
+   ]
   },
   {
-   "background": "press room with a single podium under harsh lights",
-   "image_prompt": "press room with a single podium under harsh lights",
-   "search": "press room with a single podium under harsh lights",
+   "background": "A quiet executive corner office with moving boxes",
+   "image_prompt": "A quiet executive corner office with moving boxes",
+   "search": "A quiet executive corner office with moving boxes",
    "narration": "In January 2012, both men finally resigned. One new CEO, Thorsten Heins, took over alone. He cut 5,000 jobs. He also had to finish a phone that was already late, inside a company that argued with itself.",
    "emotion": "sad",
    "show_character": true,
    "rival": false,
    "extras": 0,
-   "action": "stand",
-   "prop": null,
+   "action": "walk_across",
+   "prop": "box",
    "effect": null,
-   "gag": null,
-   "mood": "crisis",
+   "gag": "shrink",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     18,
+     "box",
+     "jobs",
+     37
+    ]
+   ]
   },
   {
-   "background": "press room with a single podium under harsh lights",
-   "image_prompt": "press room with a single podium under harsh lights",
-   "search": "press room with a single podium under harsh lights",
+   "background": "A quiet executive corner office with moving boxes",
+   "image_prompt": "A quiet executive corner office with moving boxes",
+   "search": "A quiet executive corner office with moving boxes",
    "narration": "The subscribers were still there. Eighty million of them, the highest number ever. But a peak is only a peak when you look back. In March 2012, the company reported its first loss in years.",
    "emotion": "worried",
    "show_character": true,
@@ -619,16 +736,23 @@
    "prop": null,
    "effect": null,
    "gag": null,
-   "mood": "night",
+   "mood": "cold",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     32,
+     "chart_down",
+     "loss",
+     35
+    ]
+   ]
   },
   {
-   "background": "stock exchange hall with a chart plunging down",
-   "image_prompt": "stock exchange hall with a chart plunging down",
-   "search": "stock exchange hall with a chart plunging down",
+   "background": "A press conference hall with blue velvet curtains",
+   "image_prompt": "A press conference hall with blue velvet curtains",
+   "search": "A press conference hall with blue velvet curtains",
    "narration": "Heins told the world the users were up to 80 million, and the stock jumped seven percent. Three months later, the number was down to 79 million, and the quarterly loss came in above a billion dollars.",
    "emotion": "shocked",
    "show_character": true,
@@ -638,36 +762,24 @@
    "prop": null,
    "effect": null,
    "gag": null,
-   "mood": "crisis",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     30,
+     "chart_down",
+     "loss",
+     37
+    ]
+   ]
   },
   {
-   "background": "stock exchange hall with a chart plunging down",
-   "image_prompt": "stock exchange hall with a chart plunging down",
-   "search": "stock exchange hall with a chart plunging down",
+   "background": "A minimalist office with half-empty desks and pink slips",
+   "image_prompt": "A minimalist office with half-empty desks and pink slips",
+   "search": "A minimalist office with half-empty desks and pink slips",
    "narration": "Then the fall got steep. In September 2013, the company said it would cut 4,500 jobs. That was nearly half its staff. It also announced a billion-dollar loss. The cutting board was now bigger than the company.",
-   "emotion": "shocked",
-   "show_character": true,
-   "rival": false,
-   "extras": 1,
-   "action": "stand",
-   "prop": null,
-   "effect": null,
-   "gag": null,
-   "mood": "crisis",
-   "sign_text": "",
-   "joke": false,
-   "chart": null,
-   "pops": null
-  },
-  {
-   "background": "auction hall with a for-sale sign and one bidder",
-   "image_prompt": "auction hall with a for-sale sign and one bidder",
-   "search": "auction hall with a for-sale sign and one bidder",
-   "narration": "That August, the company had already announced it was open to being bought. One professor wrote that it was a last attempt to survive in a market it had basically invented. The inventor was asking whether the field still had room for him.",
    "emotion": "sad",
    "show_character": true,
    "rival": false,
@@ -675,12 +787,45 @@
    "action": "stand",
    "prop": null,
    "effect": null,
-   "gag": null,
-   "mood": "cold",
+   "gag": "fall_over",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null,
+   "pops": [
+    [
+     30,
+     "board",
+     "board",
+     37
+    ]
+   ]
+  },
+  {
+   "background": "A university lecture hall podium with a chalkboard behind it",
+   "image_prompt": "A university lecture hall podium with a chalkboard behind it",
+   "search": "A university lecture hall podium with a chalkboard behind it",
+   "narration": "That August, the company had already announced it was open to being bought. One professor wrote that it was a last attempt to survive in a market it had basically invented. The inventor was asking whether the field still had room for him.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     26,
+     "store",
+     "market",
+     43
+    ]
+   ],
    "_pop_to": 3.3,
    "headline": {
     "text": "BLACKBERRY CUTS 4,500 JOBS, REDUCES PRODUCT LINE",
@@ -688,28 +833,35 @@
    }
   },
   {
-   "background": "product launch stage with two phones on pedestals",
-   "image_prompt": "product launch stage with two phones on pedestals",
-   "search": "product launch stage with two phones on pedestals",
+   "background": "A sleek modern tech showroom with glowing glass pedestals",
+   "image_prompt": "A sleek modern tech showroom with glowing glass pedestals",
+   "search": "A sleek modern tech showroom with glowing glass pedestals",
    "narration": "BlackBerry 10 finally arrived, with two phones. One was the Z10, all touchscreen, with no keyboard at all. The founders' beloved keyboard was gone from their own flagship. The company also changed its name, from Research In Motion to simply BlackBerry.",
-   "emotion": "neutral",
+   "emotion": "amazed",
    "show_character": true,
    "rival": false,
    "extras": 0,
-   "action": "stand",
-   "prop": null,
-   "effect": "confetti",
+   "action": "walk_in",
+   "prop": "phone",
+   "effect": null,
    "gag": null,
    "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     6,
+     "phone",
+     "phones",
+     41
+    ]
+   ]
   },
   {
-   "background": "product launch stage with two phones on pedestals",
-   "image_prompt": "product launch stage with two phones on pedestals",
-   "search": "product launch stage with two phones on pedestals",
+   "background": "A press conference hall with blue velvet curtains",
+   "image_prompt": "A press conference hall with blue velvet curtains",
+   "search": "A press conference hall with blue velvet curtains",
    "narration": "And here is the strange part. It was good. The company ran its first Super Bowl ad. The carriers backed it, because they feared a world with only Apple and Samsung. The marketing chief called it the greatest comeback in tech history.",
    "emotion": "excited",
    "show_character": true,
@@ -717,56 +869,77 @@
    "extras": 0,
    "action": "stand",
    "prop": null,
-   "effect": "confetti",
+   "effect": null,
    "gag": null,
    "mood": "gold",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     38,
+     "star",
+     "comeback",
+     42
+    ]
+   ]
   },
   {
-   "background": "conference stage with spotlights and a lone speaker",
-   "image_prompt": "conference stage with spotlights and a lone speaker",
-   "search": "conference stage with spotlights and a lone speaker",
+   "background": "A Munich conference hall stage with bright spotlights",
+   "image_prompt": "A Munich conference hall stage with bright spotlights",
+   "search": "A Munich conference hall stage with bright spotlights",
    "narration": "The chief operating officer said they wanted to be number one in the world again. The chief executive explained why he refused to borrow Android like everyone else, because a copy cannot stand out. On stage, it all sounded possible.",
-   "emotion": "excited",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "trophy",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     13,
+     "globe",
+     "world",
+     40
+    ]
+   ]
+  },
+  {
+   "background": "A digital app store gallery room with colorful floating icons",
+   "image_prompt": "A digital app store gallery room with colorful floating icons",
+   "search": "A digital app store gallery room with colorful floating icons",
+   "narration": "The delays had cost more than time. Developers spent years building apps for iPhone and Android. BlackBerry 10 launched with 70,000 of them, mostly filler. The food trucks had every dish now, and this kitchen arrived late.",
+   "emotion": "worried",
    "show_character": true,
    "rival": false,
    "extras": 0,
    "action": "stand",
    "prop": null,
    "effect": null,
-   "gag": null,
-   "mood": "gold",
+   "gag": "shiver",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     11,
+     "phone",
+     "apps",
+     37
+    ]
+   ]
   },
   {
-   "background": "conference stage with spotlights and a lone speaker",
-   "image_prompt": "conference stage with spotlights and a lone speaker",
-   "search": "conference stage with spotlights and a lone speaker",
-   "narration": "The delays had cost more than time. Developers spent years building apps for iPhone and Android. BlackBerry 10 launched with 70,000 of them, mostly filler. The food trucks had every dish now, and this kitchen arrived late.",
-   "emotion": "sad",
-   "show_character": true,
-   "rival": true,
-   "extras": 0,
-   "action": "stand",
-   "prop": null,
-   "effect": null,
-   "gag": null,
-   "mood": "night",
-   "sign_text": "",
-   "joke": false,
-   "chart": null,
-   "pops": null
-  },
-  {
-   "background": "half-empty office with a new boss at the head desk",
-   "image_prompt": "half-empty office with a new boss at the head desk",
-   "search": "half-empty office with a new boss at the head desk",
+   "background": "A minimalist office with half-empty desks and pink slips",
+   "image_prompt": "A minimalist office with half-empty desks and pink slips",
+   "search": "A minimalist office with half-empty desks and pink slips",
    "narration": "The buyers did not come. The sale offer collapsed, and a turnaround specialist named John Chen arrived to run what was left. His pay was mostly shares, 13 million of them, free only after five years.",
    "emotion": "neutral",
    "show_character": true,
@@ -780,13 +953,40 @@
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     26,
+     "cash",
+     "shares",
+     36
+    ]
+   ]
   },
   {
-   "background": "half-empty office with a new boss at the head desk",
-   "image_prompt": "half-empty office with a new boss at the head desk",
-   "search": "half-empty office with a new boss at the head desk",
+   "background": "A minimalist studio room with a soft gradient backdrop",
+   "image_prompt": "A minimalist studio room with a soft gradient backdrop",
+   "search": "A minimalist studio room with a soft gradient backdrop",
    "narration": "The comeback was real. It was just three years late, for a phone nobody was waiting for anymore. If you doubt that, look at what the company did next, because the next move was the honest one.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": null,
+   "_pop_to": 3.3
+  },
+  {
+   "background": "A sleek smartphone assembly line with robotic arms",
+   "image_prompt": "A sleek smartphone assembly line with robotic arms",
+   "search": "A sleek smartphone assembly line with robotic arms",
+   "narration": "In 2015, BlackBerry shipped a phone running Android, the enemy's own software, wrapped in its security. In 2016 it stopped designing phones entirely and let partners use the name. The last one, the Key2 LE, shipped in 2018.",
    "emotion": "sad",
    "show_character": true,
    "rival": false,
@@ -797,53 +997,47 @@
    "gag": null,
    "mood": "cold",
    "sign_text": "",
-   "joke": true,
+   "joke": false,
    "chart": null,
-   "pops": null,
-   "_pop_to": 3.3
+   "pops": [
+    [
+     21,
+     "phone",
+     "phones",
+     38
+    ]
+   ]
   },
   {
-   "background": "factory floor with the lights turning off section by section",
-   "image_prompt": "factory floor with the lights turning off section by section",
-   "search": "factory floor with the lights turning off section by section",
-   "narration": "In 2015, BlackBerry shipped a phone running Android, the enemy's own software, wrapped in its security. In 2016 it stopped designing phones entirely and let partners use the name. The last one, the Key2 LE, shipped in 2018.",
-   "emotion": "sad",
+   "background": "A tropical street market stand under palm trees with wooden shelves",
+   "image_prompt": "A tropical street market stand under palm trees with wooden shelves",
+   "search": "A tropical street market stand under palm trees with wooden shelves",
+   "narration": "There was one last try in Indonesia, where people still loved the brand. The new cheap model had the word Jakarta engraved on its back. But it cost more than twice the local Android phones, so even the love had a price limit.",
+   "emotion": "worried",
    "show_character": true,
    "rival": false,
    "extras": 0,
    "action": "stand",
-   "prop": null,
-   "effect": null,
-   "gag": null,
-   "mood": "night",
-   "sign_text": "",
-   "joke": false,
-   "chart": null,
-   "pops": null
-  },
-  {
-   "background": "factory floor with the lights turning off section by section",
-   "image_prompt": "factory floor with the lights turning off section by section",
-   "search": "factory floor with the lights turning off section by section",
-   "narration": "There was one last try in Indonesia, where people still loved the brand. The new cheap model had the word Jakarta engraved on its back. But it cost more than twice the local Android phones, so even the love had a price limit.",
-   "emotion": "sad",
-   "show_character": true,
-   "rival": false,
-   "extras": 3,
-   "action": "stand",
-   "prop": null,
+   "prop": "shopping_bag",
    "effect": null,
    "gag": null,
    "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     38,
+     "heart",
+     "love",
+     43
+    ]
+   ]
   },
   {
-   "background": "dark server room with one switch flipping off",
-   "image_prompt": "dark server room with one switch flipping off",
-   "search": "dark server room with one switch flipping off",
+   "background": "A dark abandoned server room with disconnected hanging wires",
+   "image_prompt": "A dark abandoned server room with disconnected hanging wires",
+   "search": "A dark abandoned server room with disconnected hanging wires",
    "narration": "In 2022 the old network was switched off. The keyboard era ended. The phone that owned the smartphone was gone. Forty-three percent had become less than one. That is not a slide. That is a trapdoor.",
    "emotion": "shocked",
    "show_character": true,
@@ -852,19 +1046,26 @@
    "action": "stand",
    "prop": null,
    "effect": null,
-   "gag": null,
+   "gag": "fall_over",
    "mood": "night",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     9,
+     "keyboard",
+     "keyboard",
+     36
+    ]
+   ]
   },
   {
-   "background": "modern car interior with a glowing secure dashboard",
-   "image_prompt": "modern car interior with a glowing secure dashboard",
-   "search": "modern car interior with a glowing secure dashboard",
+   "background": "A high-tech car interior dashboard with glowing displays",
+   "image_prompt": "A high-tech car interior dashboard with glowing displays",
+   "search": "A high-tech car interior dashboard with glowing displays",
    "narration": "But something survived. The security software and QNX live on, inside Ford and Jaguar cars, inside government networks, inside Angela Merkel's encrypted phone. The company still exists. It sells the thing it was always actually selling.",
-   "emotion": "amazed",
+   "emotion": "happy",
    "show_character": true,
    "rival": false,
    "extras": 0,
@@ -872,42 +1073,30 @@
    "prop": "car",
    "effect": null,
    "gag": null,
-   "mood": "gold",
+   "mood": "day",
    "sign_text": "",
    "joke": false,
    "chart": null,
-   "pops": null
+   "pops": [
+    [
+     14,
+     "car",
+     "cars",
+     36
+    ]
+   ]
   },
   {
-   "background": "closed restaurant with its kitchen lights still on inside",
-   "image_prompt": "closed restaurant with its kitchen lights still on inside",
-   "search": "closed restaurant with its kitchen lights still on inside",
+   "background": "A professional restaurant kitchen interior with shiny steel counters",
+   "image_prompt": "A professional restaurant kitchen interior with shiny steel counters",
+   "search": "A professional restaurant kitchen interior with shiny steel counters",
    "narration": "Because the keyboard was never the product. Getting things done, securely, was the product. The keyboard was only the badge on the front. And the restaurant that closed? Its kitchen now quietly runs everyone else's trucks.",
-   "emotion": "thinking",
+   "emotion": "smug",
    "show_character": true,
    "rival": false,
    "extras": 0,
    "action": "stand",
-   "prop": null,
-   "effect": null,
-   "gag": null,
-   "mood": "warm",
-   "sign_text": "",
-   "joke": false,
-   "chart": null,
-   "pops": null
-  },
-  {
-   "background": "cozy studio desk with a comment bar glowing on screen",
-   "image_prompt": "cozy studio desk with a comment bar glowing on screen",
-   "search": "cozy studio desk with a comment bar glowing on screen",
-   "narration": "So here is one question, answerable in five words. Would you trade your touchscreen back? Tell us below in the comments. And subscribe, because the next story, unlike BlackBerry 10, arrives on time.",
-   "emotion": "happy",
-   "show_character": true,
-   "rival": false,
-   "extras": 0,
-   "action": "stand",
-   "prop": "phone",
+   "prop": "coffee",
    "effect": null,
    "gag": null,
    "mood": "day",
@@ -915,6 +1104,32 @@
    "joke": true,
    "chart": null,
    "pops": null
+  },
+  {
+   "background": "A bright colorful studio set with a camera on a tripod",
+   "image_prompt": "A bright colorful studio set with a camera on a tripod",
+   "search": "A bright colorful studio set with a camera on a tripod",
+   "narration": "So here is one question, answerable in five words. Would you trade your touchscreen back? Tell us below in the comments. And subscribe, because the next story, unlike BlackBerry 10, arrives on time.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "walk_in",
+   "prop": null,
+   "effect": "sparkles",
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     13,
+     "tablet",
+     "touchscreen",
+     33
+    ]
+   ]
   }
  ],
  "sizes": [
@@ -966,14 +1181,14 @@
     "beard": false,
     "glasses": false,
     "hat": "none",
-    "suit_color": "#1a1a2e"
+    "suit_color": "#2b3a4a"
    },
    "rival": {
     "mustache": false,
     "beard": false,
     "glasses": false,
     "hat": "none",
-    "suit_color": "#c0c0d0"
+    "suit_color": "#4a2b2b"
    }
   },
   "thumb_number": "4,500 JOBS",
@@ -1044,7 +1259,7 @@
   "library": "yazar odası",
   "cover_objects": [
    "phone",
-   "lock"
+   "keyboard"
   ],
   "titles": [
    "How BlackBerry Went From 43 Percent of America to Less Than 1"
@@ -1066,5 +1281,6 @@
    "blackberry company history",
    "blackberry phone call history"
   ]
- }
+ },
+ "touched": true
 }

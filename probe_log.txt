@@ -1,2 +1,6 @@
-  room: groq:openai/gpt-oss-120b: 429 rate limited (retry in 242s): {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6
-LLM tokens this run: gpt-oss-120b 6869, gpt-oss-20b 1018
+  room: gemini:gemini-3.8-flash: 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
+bank: pictures added: How BlackBerry Went From 43 Percent of America to Less Than 1 33 scenes with objects
+LLM tokens this run: gemini-3.6-flash 10796

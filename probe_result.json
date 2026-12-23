@@ -1,8 +1,8 @@
 {
- "time": "2026-12-23 00:59:11",
- "line": "write direct long",
+ "time": "2026-12-23 01:01:33",
+ "line": "write direct long 2",
  "who": {},
  "trouble": [
-  "groq:openai/gpt-oss-120b: 429 rate limited (retry in 242s): {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95sysrteq6"
+  "gemini:gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary"
  ]
 }
