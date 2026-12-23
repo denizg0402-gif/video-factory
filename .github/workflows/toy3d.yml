@@ -28,7 +28,7 @@ jobs:
       - run: bash toy/get_blender.sh
       - name: How long does one picture take?
         run: |
-          for a in "1080 1920 6 72,108 out/" "1080 1920 10 73,109 out/" "720 1280 10 74,110 out/" "1080 1920 10 75,111 out/ slow"; do
+          for a in "1080 1920 8 24,104 out/"; do
             ~/blender/blender -b --python-exit-code 1 --python toy/scene_test.py -- still CYCLES $a 2>&1 | grep -E "TIME|rror|line " | tee -a toy_log.txt
           done
           mkdir -p jpg; for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -q:v 3 "jpg/toy_$(basename "${f%.png}").jpg"; done; cp toy_log.txt jpg/
@@ -62,9 +62,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: parts}
       - run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
           mkdir -p out previews; cp parts/toy-part-*/*.png out/ 2>/dev/null || true; ls out | wc -l
           rm -f previews/toy_*
-          ffmpeg -loglevel error -y -framerate 24 -pattern_type glob -i 'out/*.png' -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p previews/toy_film.mp4 || true
+          ffmpeg -loglevel error -y -framerate 24 -pattern_type glob -i 'out/*.png' -vf eq=saturation=1.2:contrast=1.05 -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p previews/toy_film.mp4 || true
           cp parts/toy-bench/* previews/ 2>/dev/null || true
           git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
           git add -A previews && git commit -qm "Toy studio pictures" || exit 0

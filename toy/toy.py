@@ -154,7 +154,7 @@ def text3d(s, size, material, parent=None, loc=(0, 0, 0), rot=(math.pi / 2, 0, 0
     cu.body, cu.size, cu.extrude, cu.bevel_depth = s, size, deep, min(0.008, size * 0.03)
     cu.align_x, cu.align_y = "CENTER", "CENTER"
     if os.path.exists(FONT):
-        cu.offset = 0.0
+        cu.offset = -cu.bevel_depth * 0.9   # the rounded edge must not fill the holes of the letters
         cu.font = bpy.data.fonts.load(FONT, check_existing=True)
     ob = bpy.data.objects.new(name, cu)
     bpy.context.scene.collection.objects.link(ob)
@@ -238,12 +238,12 @@ class Person:
         self.arms = []
         for s in (-1, 1):
             sh = joint(name + "_sh%d" % s, (s * 0.235, 0, 0.985 - 0.55), self.chest)
-            capsule(0.20, 0.088, 0.075, suit, sh, name="upper")
-            el = joint(name + "_el%d" % s, (0, 0, -0.20), sh)
-            capsule(0.16, 0.076, 0.068, suit, el, name="fore")
-            lathe([(0.062, -0.235), (0.066, -0.235), (0.066, -0.195), (0.05, -0.195)], white, el, n=32, name="cuff")
-            ball((0.066, 0.058, 0.074), skin, el, (0, 0, -0.285), name="hand")
-            ball((0.026, 0.026, 0.045), skin, el, (-s * 0.055, -0.03, -0.268), (0.3, s * 0.6, 0), name="thumb")
+            capsule(0.23, 0.088, 0.075, suit, sh, name="upper")
+            el = joint(name + "_el%d" % s, (0, 0, -0.23), sh)
+            capsule(0.18, 0.076, 0.068, suit, el, name="fore")
+            lathe([(0.066, -0.255), (0.073, -0.252), (0.073, -0.205), (0.05, -0.20)], white, el, n=32, name="cuff")
+            ball((0.066, 0.058, 0.074), skin, el, (0, 0, -0.305), name="hand")
+            ball((0.026, 0.026, 0.045), skin, el, (-s * 0.055, -0.03, -0.288), (0.3, s * 0.6, 0), name="thumb")
             self.arms.append((sh, el))
         self._head(b, skin, ink, white)
 
@@ -345,11 +345,11 @@ class Person:
         d = math.radians
         for i, side in enumerate(("l", "r")):
             if side in kw:
-                up, fwd, bend = kw[side]
+                up, fwd, bend, inward = (*kw[side], 0.35)[:4]   # inward: how much of the bend goes to the body, not to the viewer
                 sh, el = self.arms[i]
                 s = -1 if i == 0 else 1
                 sh.rotation_euler = (d(-fwd), d(-s * up), 0)
-                el.rotation_euler = (d(-bend) * 0.75, d(-s * bend) * 0.45, 0)
+                el.rotation_euler = (d(-bend) * (1 - inward), d(-s * bend) * inward, 0)
                 sh.keyframe_insert("rotation_euler", frame=f)
                 el.keyframe_insert("rotation_euler", frame=f)
         if "head" in kw:
@@ -434,7 +434,7 @@ def office(evening=True):
     """A bright room with a big window and a town of toy houses behind it."""
     floor = block((16, 12, 0.1), planks(), loc=(0, 1.5, -0.05), bevel=0, name="floor")
     del floor
-    wall, frame = mat("#f3e6d2", 0.8), mat("#fbfaf6", 0.5)
+    wall, frame = mat("#ffe2b8", 0.8), mat("#fbfaf6", 0.5)
     y = 3.2
     block((16, 0.2, 1.0), wall, loc=(0, y, 0.5), bevel=0, name="wall_low")
     block((16, 0.2, 3.0), wall, loc=(0, y, 7.2), bevel=0, name="wall_top")
@@ -465,14 +465,14 @@ def lights(evening=True):
         bpy.context.scene.collection.objects.link(ob)
         ob.location, ob.rotation_euler = loc, rot
         return ob
-    area((-2.6, -3.4, 4.2), (math.radians(45), 0, math.radians(-36)), 1.8, 330, "#fff1dc")      # key from the left, above the camera
+    area((-2.6, -3.4, 4.2), (math.radians(45), 0, math.radians(-36)), 1.8, 380, "#fff1dc")      # key from the left, above the camera
     area((3.4, -2.4, 2.4), (math.radians(65), 0, math.radians(55)), 3.0, 95, "#cfe0ff")           # soft fill
     area((1.8, 2.7, 3.6), (math.radians(-50), 0, math.radians(150)), 1.4, 210, "#ffb27a" if evening else "#ffffff")  # rim from the window
     w = bpy.data.worlds.new("w")
     bpy.context.scene.world = w
     w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = lin("#c9b8d8" if evening else "#cfe4ff")
-    w.node_tree.nodes["Background"].inputs[1].default_value = 0.42
+    w.node_tree.nodes["Background"].inputs[0].default_value = lin("#ffd9c2" if evening else "#dcecff")
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.5
 
 
 def money(parent=None, loc=(0, 0, 0), rot=0.0):
@@ -516,7 +516,7 @@ def engine(name="CYCLES", w=1080, h=1920, samples=24, fast=True):
     r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGB"
     s.view_settings.view_transform = "AgX"
     s.view_settings.look = "AgX - Punchy"
-    s.view_settings.exposure = 0.45
+    s.view_settings.exposure = 0.8
     if name == "CYCLES":
         r.engine = "CYCLES"
         c = s.cycles
