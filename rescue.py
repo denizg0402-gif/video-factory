@@ -115,6 +115,7 @@ def heal_stuck(tok, st, now=None):
         return None  # still being finished by its own run, or too old to guess about
     body = {k: status[k] for k in WRITABLE_STATUS if k in status}
     body["privacyStatus"] = "public"
+    body["containsSyntheticMedia"] = True   # YouTube accepts our AI label but never sends it back (checked 23 Dec 2026)
     r = _call("PUT", f"{API}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"},
               json={"id": vid, "status": body}, timeout=30)
     r.raise_for_status()

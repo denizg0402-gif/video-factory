@@ -65,10 +65,17 @@ def angle_weights(angles, kind, items=None):
     items = load() if items is None else items
     done = [x for x in items if x.get("kind") == kind and isinstance(x.get("views"), (int, float))
             and x.get("age_days", 0) >= MIN_AGE_DAYS]
-    base = _median([x["views"] for x in done])
+    held = [x["watched_pct"] for x in done if x.get("watched_pct")]
+    usual = _median(held) if len(held) >= 4 else 0
+
+    def worth(x):
+        """Views, and (when insights.py knows it) whether the people who came also stayed."""
+        stay = max(0.6, min(1.6, x["watched_pct"] / usual)) if usual and x.get("watched_pct") else 1.0
+        return x["views"] * stay
+    base = _median([worth(x) for x in done])
     w = {}
     for a in angles:
-        v = [x["views"] for x in done if x.get("angle") == a]
+        v = [worth(x) for x in done if x.get("angle") == a]
         if len(v) >= 2 and base > 0:
             w[a] = max(0.4, min(2.5, _median(v) / base))
         else:

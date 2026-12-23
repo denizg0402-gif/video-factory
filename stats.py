@@ -229,8 +229,17 @@ def main(argv):
     today = datetime.date.today()
     items = learn.load()
     n = learn.match_uploads(items, uploads, today)
-    learn.save(items)
     history, vids = snapshot(subs, total_views, uploads, _load(HISTORY, []), _load(VIDEOS, {}), today)
+    watched, where = None, []
+    try:  # how long people watch (only when the YouTube Analytics API is switched on)
+        import insights  # noqa: PLC0415
+        watched = insights.update(tok, vids, items)
+        if watched is not None and want_report:
+            where = insights.sources(tok)
+        print("watch time:", "the YouTube Analytics API is switched off" if watched is None else f"{watched} videos")
+    except Exception as e:  # noqa: BLE001
+        print("watch time skipped:", str(e)[:100])
+    learn.save(items)
     _save(HISTORY, history)
     _save(VIDEOS, vids)
     print(f"snapshot saved: {subs} subscribers, {total_views} views, {len(uploads)} videos, {n} matched")
@@ -244,6 +253,8 @@ def main(argv):
     if not want_report:
         return 0
     msg = report(subs, total_views, uploads, items, history, today, vids)
+    if watched:
+        msg += "\n\n" + "\n".join(insights.report_lines(vids, where))
     try:  # the channel strategist moves the topic mix one careful step a week (strategy.py)
         import json as _json  # noqa: PLC0415
         import agents  # noqa: PLC0415

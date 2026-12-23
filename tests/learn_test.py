@@ -82,4 +82,54 @@ check("Shorts vs long counted", "(2 uzun, 1 Shorts)" in msg or "(1 uzun, 1 Short
 check("report names the channel's top video", "Old hit" in msg)
 check("watch-hour estimate for the first step", "Tahmini izlenme saati" in msg and "/ 3000 saat" in msg)
 check("report says which angles win", "THE COMEBACK" in msg)
+
+# watch time (YouTube Analytics): used when it is there, invisible when it is switched off
+import datetime as _dt  # noqa: E402
+import insights  # noqa: E402
+
+
+class Answer:
+    def __init__(self, code, body=None):
+        self.status_code, self._b = code, body or {}
+
+    def json(self):
+        return self._b
+
+    def raise_for_status(self):
+        pass
+
+
+insights.requests.get = lambda *a, **k: Answer(403)
+check("switched off: nothing happens", insights.update("t", {"a": {}}, []) is None and insights.sources("t") == [])
+
+
+def answer(url, params, **k):
+    if params.get("dimensions") == "video":
+        return Answer(200, {"columnHeaders": [{"name": x} for x in ("video", "views", "averageViewDuration", "averageViewPercentage", "subscribersGained")],
+                            "rows": [["a", 2500, 210, 35.6, 4], ["zz", 3, 1, 2.0, 0]]})
+    return Answer(200, {"columnHeaders": [{"name": "insightTrafficSourceType"}, {"name": "views"}], "rows": [["YT_SEARCH", 40], ["SHORTS", 160]]})
+
+
+insights.requests.get = answer
+log = [{"video_id": "a", "title": "Best one"}]
+check("watched share reaches the snapshot and the log", insights.update("t", vids, log) == 1 and vids["a"]["watched_pct"] == 35.6
+      and log[0]["subs_gained"] == 4)
+lines = insights.report_lines(vids, insights.sources("t"))
+check("the report says how long and from where", "%36" in lines[0] and "Shorts akışı %80" in lines[-1])
+same = [{"kind": "long", "angle": A[k % 2], "views": 1000, "age_days": 20, "watched_pct": 60 if k % 2 else 25} for k in range(8)]
+w = learn.angle_weights(A, "long", same)
+check("equal views: the stories people finish win", w[A[1]] > 1.2 > 0.8 > w[A[0]])
+
+# the page that opens without signing in
+import status_page  # noqa: E402
+now = _dt.datetime(2026, 12, 23, 20, 10, tzinfo=_dt.timezone.utc)
+page = status_page.page({"title": "Boardroom Tales", "handle": "@x", "id": "c"}, 1234, 5595,
+                        [{"id": "a", "title": "A | [B]", "published": "2026-12-22", "public": True, "kind": "short", "views": 1177, "likes": 3},
+                         {"id": "b", "title": "Soon", "published": "2026-12-24", "public": False, "kind": "short", "views": 0, "likes": 0,
+                          "publish_at": "2026-12-24T18:00:00Z"}], [{"date": "2026-12-22", "subs": 1200, "views": 5000}], now, "x")
+check("status page: numbers, growth, next videos in Turkish time", all(x in page for x in (
+    "**1.234**", "**5.595**", "Son 1 günde: +595 izlenme, +34 abone", "24 Aralık Perşembe, 21:00**: Soon", "25 Aralık Cuma, 22:00: uzun video",
+    "[A / (B)](https://youtu.be/a)")) and "24 Aralık Perşembe, 21:00: Short (o gün" not in page)
+sunday = status_page.next_slots(_dt.datetime(2026, 12, 27, 1, 0, tzinfo=_dt.timezone.utc), 1)[0]
+check("Sunday long video at 18:00 Turkish time", sunday[1] == "long" and sunday[0].hour == 18)
 sys.exit(1 if FAILS else 0)

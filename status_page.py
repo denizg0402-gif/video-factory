@@ -44,11 +44,13 @@ def clean(title):
 
 
 def table(rows):
-    out = ["| Video | Tür | İzlenme | Beğeni |", "|---|---|---:|---:|"]
+    stay = any(u.get("watched_pct") for u in rows)
+    out = ["| Video | Tür | İzlenme | Beğeni |" + (" İzlenen kısım |" if stay else ""), "|---|---|---:|---:|" + ("---:|" if stay else "")]
     for u in rows:
         link = f"https://youtu.be/{u['id']}"
         out.append(f"| [{clean(u['title'])}]({link}) | {'Short' if u['kind'] == 'short' else 'Uzun'} "
-                   f"| **{number(u['views'])}** | {number(u['likes'])} |")
+                   f"| **{number(u['views'])}** | {number(u['likes'])} |"
+                   + ((f" %{u['watched_pct']:.0f} |" if u.get("watched_pct") else " - |") if stay else ""))
     return out
 
 
@@ -116,6 +118,9 @@ def main():
     tok = stats.access_token(cid, secret, refresh)
     subs, views, playlist = stats.channel_numbers(tok)
     uploads = stats.recent_uploads(tok, playlist)
+    known = stats._load(stats.VIDEOS, {})
+    for u in uploads:
+        u["watched_pct"] = (known.get(u["id"]) or {}).get("watched_pct")
     text = page(channel_card(tok), subs, views, uploads, stats._load(stats.HISTORY, []),
                 datetime.datetime.now(datetime.timezone.utc), stock_line())
     with open(PAGE, "w", encoding="utf-8") as f:
