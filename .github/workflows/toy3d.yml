@@ -31,7 +31,7 @@ jobs:
       - run: bash toy/get_blender.sh
       - name: Pictures
         run: |
-          if ! grep -q "all\|${{ matrix.what }}" tests/toy_trigger.txt; then echo "not asked"; mkdir -p jpg; echo skip > jpg/skip.txt; exit 0; fi
+          if ! grep -q "all\|$(echo ${{ matrix.what }} | tr -d 0-9)" tests/toy_trigger.txt; then echo "not asked"; mkdir -p jpg; echo skip > jpg/skip.txt; exit 0; fi
           case "${{ matrix.what }}" in peek*)
             K=$(echo "${{ matrix.what }}" | tr -d a-z)
             ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- tests/toy_peek_$K.json out/ 0 99999 0.42 peek 2>&1 | grep -E "SHOT|DRAWN|rror" | cut -c1-1500 | tee toy_log.txt
