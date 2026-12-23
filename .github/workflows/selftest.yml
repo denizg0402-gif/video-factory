@@ -99,6 +99,8 @@ jobs:
         run: python tests/room_test.py
       - name: Full-screen inserts
         run: python tests/cutaway_test.py
+      - name: 3D director and the bridge to the toy studio
+        run: python tests/toyplan_test.py
       - name: Smoke test (faked network)
         # every push: Short + script-bank fallback (~2 min). Saturday / by hand: the long video too (~7 min)
         run: |
