@@ -1,0 +1,38 @@
+name: Status page
+
+# DURUM.md: subscribers, views and the newest videos on one page that opens on any phone without signing in.
+on:
+  schedule:
+    - cron: "41 5,8,11,14,17,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status
+  cancel-in-progress: true
+
+jobs:
+  page:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests cryptography
+      - name: Write the page
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          python status_page.py
+          git config user.name "video-factory"
+          git config user.email "bot@users.noreply.github.com"
+          if [ -f DURUM.md ]; then git add DURUM.md; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "status page"
+            git pull --rebase -X theirs && git push
+          fi

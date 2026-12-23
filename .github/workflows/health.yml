@@ -83,6 +83,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for w in long.yml shorts.yml bank.yml health.yml; do
+          for w in long.yml shorts.yml bank.yml health.yml status.yml; do
             gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$w/enable" >/dev/null && echo "on: $w" || echo "could not check $w"
           done

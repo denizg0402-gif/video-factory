@@ -75,6 +75,7 @@ def recent_uploads(tok, playlist, pages=4):
             out.append({"id": v["id"], "title": v["snippet"]["title"],
                         "published": v["snippet"].get("publishedAt", "")[:10],
                         "public": v.get("status", {}).get("privacyStatus") == "public",
+                        "publish_at": v.get("status", {}).get("publishAt", ""),
                         "seconds": sec, "kind": "short" if 0 < sec <= 180 else "long",
                         "views": int(st.get("viewCount") or 0), "likes": int(st.get("likeCount") or 0),
                         "comments": int(st.get("commentCount") or 0)})
