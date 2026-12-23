@@ -132,6 +132,8 @@ def flags(scenes, limit=30):
             why = "'not just X but Y': say it straight"
         elif REACT.search(s):
             why = "a crowd nobody can prove: say who, or cut it"
+        elif re.match(r"You (thought|wondered|knew|asked|felt|believed|were told|had to pay)\b", s):
+            why = "the viewer was not there: say what the people in the story did"
         elif len(_hard(words)) >= 3:
             why = "too many heavy words: " + ", ".join(_hard(words)[:3])
         elif len(re.findall(r"\d[\d,.]*", s)) >= 3:

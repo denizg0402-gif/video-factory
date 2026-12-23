@@ -223,8 +223,8 @@ def fill(n=2):
     if all(len(files(k)) >= MAX for k in ("short", "long")):
         print("bank: the reserve is full")
         return 0
-    if not best_writer_free() and files(wanted()[0]) and files(wanted()[1]):
-        print("bank: the best writer is not free and nothing is urgent: the next shift goes on")
+    if not best_writer_free() and all(files(k) or library.shelf(k, used) for k in ("short", "long")):
+        print("bank: the best writer is not free and nothing is urgent (reserve or shelf): the next shift goes on")
         return 0
     while made < n and misses < 2:
         kind = next((k for k in wanted() if len(files(k)) < MAX), None)

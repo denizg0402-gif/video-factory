@@ -39,6 +39,7 @@ SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1
         "short": {"chapters": "1", "scenes": "8", "per": "18-26", "words": (165, 185), "lo": 138, "hi": 200, "facts": 6}}
 _dead = set()    # used up for today or retired
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
+PASS = {"long": -2.0, "short": -1.5}   # points a script may be behind the channel's best ones (blind, both orders)
 MINUTES = {"long": 32, "short": 20}   # a script takes this long at most; then the best version so far goes to the exam
 LOG = []   # why somebody could not write (for the rehearsal's report)
 
@@ -568,12 +569,15 @@ def refresh(scenes):
         s["pops"] = marks or None
 
 
-def judge(prompt, ok, writer=""):
-    """An opinion from another model family than the writer's; only if nobody else is free, the normal order."""
+def judge(prompt, ok, writer="", strict=False):
+    """An opinion from another model family than the writer's; only if nobody else is free, the normal order (never when
+    strict: a small model praises everything)."""
     try:
         return talk(prompt, as_json(ok), order=sorted(writers(), key=lambda m: "gemini" not in m), temperature=0.3,
                     avoid={family(writer)} if writer else (), tries=3)[0]
     except SystemExit:
+        if strict:
+            raise
         return llm.ask(prompt, ok)
 
 
@@ -795,7 +799,7 @@ def exam(d, kind, writer="", seed=0):
                   "rhythm, humour, human voice).\n\nTEXT 1\n" + a + "\n\nTEXT 2\n" + b + "\n\nGive each text 0-10 points, with halves. Use the whole "
                   'scale: 5 = I would leave, 7 = good, 9 = the best I heard this month.\nReturn ONLY JSON: {"text1": 7.5, "text2": 6, "why": "one sentence"}')
         try:
-            x = judge(prompt, lambda v: isinstance(v.get("text1"), (int, float)) and isinstance(v.get("text2"), (int, float)), writer)
+            x = judge(prompt, lambda v: isinstance(v.get("text1"), (int, float)) and isinstance(v.get("text2"), (int, float)), writer, strict=True)
         except SystemExit:
             continue
         lead = float(x["text1"]) - float(x["text2"])
@@ -975,7 +979,9 @@ def make(pick, kind, name, S=None, seed=None, want=None):
     pts = ear.score(scenes_of(d))
     d.update(ear=round(pts), exam=None if lead is None else round(lead, 1), words=words_of(d))
     log("Bitirme sınavı", "ok", f"kulak {pts:.0f}/100, kanalın en iyi videosuna göre fark {d['exam']}, {d['words']} kelime")
-    if not ok or pts < 70 or (lead is not None and lead < -2.0) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"]:
+    if lead is None and library.files(kind):
+        raise SystemExit("no examiner was free: a script without an exam is not made")
+    if not ok or pts < 70 or (lead is not None and lead < PASS[kind]) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"]:
         raise SystemExit(f"the script did not pass the exam (ear {pts:.0f}, lead {d['exam']}, words {d['words']}, facts ok: {ok})")
     direct(d, kind)
     refresh(scenes_of(d))
