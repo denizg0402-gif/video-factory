@@ -5,7 +5,9 @@ the word on which it happens: 'He sold it for 800 dollars' -> the thing changes 
 plays, things nobody can draw, words that are not in the sentence, a stamp that says something the sentence does not say, jokes
 about the dead. Without an answer the rules in toyplan.py choose alone, so a video never waits for this step.
 """
+import os
 import re
+import time
 
 import objects
 import props
@@ -150,7 +152,7 @@ def act(play, detail, emo):
     return dict(d, emo2=emo or "happy")
 
 
-def board(scenes, title, vertical=True):
+def board(scenes, title, vertical=True, wait=2):
     """Puts scene['plays'] into the script. Returns how many sentences have a play of their own."""
     import room
     n = len(sentences(scenes))
@@ -158,11 +160,17 @@ def board(scenes, title, vertical=True):
     def ok(text):
         got = read(text, scenes, vertical)
         return (got, text) if sum(len(v) for v in got.values()) >= max(3, 0.5 * n) else None
-    try:
-        (got, text), who = room.small(prompt(scenes, title), ok, 0.5)
-    except SystemExit as e:
-        print("3D storyboard: nobody answered, the rules choose:", str(e)[-120:])
-        return 0
+    # (rehearsal of 23 Dec 2026: Gemini understood the stories best, the small models took single words for the meaning)
+    order = sorted((w for w in room.writers() if w.startswith("gemini")), key=lambda w: "flash" not in w)[:3] + room.SMALL + room.writers()
+    for again in range(wait + 1):
+        try:
+            (got, _text), who = room.talk(prompt(scenes, title), ok, order=order, temperature=0.5, tries=9, effort="low")
+            break
+        except SystemExit as e:
+            print("3D storyboard: nobody answered:", str(e)[-120:].replace("\n", " "))
+            if again == wait or not any(os.environ.get(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY")):
+                return 0                    # the rules in toyplan.py choose
+            time.sleep(90)
     for i, s in enumerate(scenes):
         s["plays"] = got.get(i)
     count = sum(len(v) for v in got.values())

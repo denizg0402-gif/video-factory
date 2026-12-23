@@ -278,6 +278,7 @@ def _moments(sc, words, sec, state, first, vertical=True):
     return sorted(out, key=lambda m: m[0])
 
 
+WHOLE = {"make", "run", "clock", "queue", "rain", "travel", "eat", "trend"}
 PLAYS = {"stamp", "trend", "make", "fight", "run", "rain", "queue", "laugh", "clock"}
 
 
@@ -486,6 +487,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                 if m:
                     d = _act_for(m[2], sc, emo, rnd, state)
                     d["at"] = round(max(0.12, m[0] - a), 3)
+                    if d["act"] in WHOLE:       # these need the whole shot: they begin at once
+                        d["at"] = min(d["at"], 0.30)
                     if d["act"] == "words":
                         d["words"] = [[x, round(max(0.05, y - a), 3)] for x, y in d["words"]]
                     if m[2]["show"] == "year":
@@ -537,7 +540,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         if d["act"] not in ("money", "news") and all(abs(d["t0"] - x[0]) > 0.22 for x in ev):
             ev.append((d["t0"], "swish" if k % 2 == 0 else "tick"))
     mute = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] == "words"]
-    free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue", "give", "travel")]
+    free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue", "give", "travel", "make", "run", "eat", "smash", "trash")]
     return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free}
 
 

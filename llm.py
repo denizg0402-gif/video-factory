@@ -150,7 +150,7 @@ def call_groq(prompt):
                 "messages": [{"role": "user", "content": prompt}]}
         if "gpt-oss" in model:
             # fewer hidden tokens -> fewer rate limits; only the desk that hunts untruths may think longer
-            body["reasoning_effort"] = "medium" if "SOURCE DESK" in prompt else "low"
+            body["reasoning_effort"] = effort if "SOURCE DESK" in prompt else "low"
 
         def go():
             r = requests.post(url, headers=headers, json=body, timeout=120)
@@ -284,7 +284,7 @@ def ask_light(prompt, check):
 
 
 # ---------------------------------------------------------------- one named model (the writers' room picks its people)
-def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000):
+def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000, effort="medium"):
     """Text answer of ONE model: 'gemini:gemini-3.8-flash', 'openrouter:z-ai/glm-5.3:free', 'groq:openai/gpt-oss-120b'.
     A short 'try again' is waited for; everything else raises, the room then asks somebody else."""
     maker, _, model = mid.partition(":")
@@ -312,7 +312,7 @@ def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000):
             if groq and "gpt-oss" in model:
                 body["reasoning_effort"] = "medium"
             if not groq:
-                body.update(max_tokens=max_tokens, reasoning={"effort": "medium"})  # (thinking without end left an empty answer)
+                body.update(max_tokens=max_tokens, reasoning={"effort": effort})  # (thinking without end left an empty answer)
             r = requests.post(url, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=timeout)
             d = check(r).json()
             if d.get("error") or not d.get("choices"):

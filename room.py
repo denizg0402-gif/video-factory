@@ -60,14 +60,14 @@ def family(mid):
                              "mistral", "kimi", "flint", "particle") if f in m), m.split("/")[0])
 
 
-def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5):
+def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5, effort="medium"):
     """(answer, model id): the first model in `order` whose answer passes `check` (which may return a cleaned value)."""
     last = "nobody was free"
     todo = list(dict.fromkeys(m for m in (order or writers()) if m not in _dead and family(m) not in avoid))
     todo.sort(key=lambda m: _busy.get(m, 0) > time.time())   # busy ones only when nobody else is free
     for mid in todo[:tries]:
         try:
-            text = llm.call_id(mid, prompt, temperature=temperature, timeout=200)
+            text = llm.call_id(mid, prompt, temperature=temperature, timeout=200, **({} if effort == "medium" else {"effort": effort}))
             val = check(text)
             if val:
                 return val, mid
