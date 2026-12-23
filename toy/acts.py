@@ -51,7 +51,7 @@ def sign(text, size, color, parent=None, loc=(0, 0, 0), deep=0.05, rot=(math.pi 
 def width_of(text, size):
     """Roughly how wide Anton letters are."""
     narrow = sum(1 for c in text if c in "iIl1.,'!|: ")
-    return (len(text) - narrow) * size * 0.415 + narrow * size * 0.22
+    return (len(text) - narrow) * size * 0.335 + narrow * size * 0.18
 
 
 def fit(text, size, wide):
@@ -732,9 +732,9 @@ def cover(s):
     a.mark(-9, pose="hands_on_head" if s.emo == "shocked" else "present_both", emo=s.emo, x=-0.27 if s.d.get("name") else 0.0, turn=(8, 2, -3), gaze=(0.35, 0.25))
     a.voice, a.blinks = [0.9] * 50, []
     if s.d.get("name"):
-        j = O.thing(s.d["name"], 0.80, loc=(0.56, -0.45, 0.42))
+        j = O.thing(s.d["name"], 0.74, loc=(0.47, -0.50, 0.44))
         j.rotation_euler = (0, D(9), D(-16))
-    T.camera((0.02, -4.75, 1.62), (0.02, 0, 1.98), 50)
+    T.camera((0.02, -5.0, 1.62), (0.02, 0, 2.02), 50)
     bpy.context.scene.camera.data.dof.use_dof = False
 
     def update(t):

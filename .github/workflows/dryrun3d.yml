@@ -90,7 +90,7 @@ jobs:
       - name: Film and inspection
         run: |
           python toyfilm.py assemble frames | tee work3d/assemble.txt; echo "assemble: ${PIPESTATUS[0]}" >> work3d/assemble.txt
-          rc=0; python qc.py short >> work3d/assemble.txt 2>&1 || rc=$?; echo "QC $rc" >> work3d/assemble.txt; tail -20 work3d/assemble.txt
+          rc=0; python qc.py short >> work3d/assemble.txt 2>&1 || rc=$?; echo "QC $rc" >> work3d/assemble.txt; python studio.py decide short >> work3d/assemble.txt 2>&1 || true; tail -20 work3d/assemble.txt
       - uses: actions/upload-artifact@v4
         with: {name: toy-film, path: output, retention-days: 5}
       - name: Previews

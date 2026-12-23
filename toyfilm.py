@@ -99,7 +99,7 @@ def found(folder, frames):
         holes += 1
         near = next((have[j] for d in range(1, 9) for j in (k - d, k + d) if j in have), None)
         if near is None:
-            print("3D: picture", k, "and its neighbours are missing")
+            print("3D: picture", k, "and its neighbours are missing", file=sys.stderr)
             return None, have
         out.append(near)
     if holes > max(1, frames * HOLES):
@@ -108,6 +108,20 @@ def found(folder, frames):
     if holes:
         print(f"3D: {holes} missing pictures bridged")
     return out, have
+
+
+def missing(folder):
+    """[(from, to), ...] of the pictures nobody delivered (a machine died): the last job draws a few of them itself."""
+    plan = json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
+    _files, have = found(folder, plan["frames"])
+    gone = [k for k in range(plan["frames"] + 1) if k not in have]
+    out = []
+    for k in gone:
+        if out and k == out[-1][1] + 1:
+            out[-1][1] = k
+        else:
+            out.append([k, k])
+    return out, len(gone)
 
 
 def assemble(folder):
@@ -197,3 +211,11 @@ if __name__ == "__main__":
             sys.exit(1)
     elif what == "undo":
         undo()
+    elif what == "missing":       # prints "from to" per line, nothing when all is there or far too much is gone
+        try:
+            rows, n = missing(sys.argv[2] if len(sys.argv) > 2 else "frames")
+            if 0 < n <= 130:
+                print("\n".join(f"{a} {b}" for a, b in rows))
+            print(f"3D: {n} pictures missing", file=sys.stderr)
+        except Exception as e:  # noqa: BLE001
+            print("3D:", repr(e)[:200], file=sys.stderr)

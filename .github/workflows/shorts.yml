@@ -27,6 +27,9 @@ concurrency:
   group: short-video
   cancel-in-progress: false
 
+env:
+  BLENDER: "4.5.3"
+
 jobs:
   guard:
     runs-on: ubuntu-24.04
@@ -53,6 +56,8 @@ jobs:
           if [ "${N:-0}" != "0" ] || [ "$UP" = "$TODAY" ]; then echo "Already made today"; echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
 
   make:
+    outputs:
+      parts: ${{ steps.parts.outputs.parts }}
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-24.04
@@ -138,6 +143,98 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+
+      - name: What the drawing machines have to do (toy studio, 3D)
+        id: parts
+        continue-on-error: true
+        run: python toyfilm.py parts 18
+
+      - name: Hand the video over to the next job
+        run: |
+          L="output"; for f in work3d topics.json produced.json bank library_tries.json workshop_history.json strategy.json yt_state.json rescue; do [ -e "$f" ] && L="$L $f"; done
+          tar czf state.tgz $L; ls -la state.tgz
+      - uses: actions/upload-artifact@v4
+        with: {name: made, path: state.tgz, retention-days: 3, compression-level: 0}
+
+      - name: Notify tablet (failure)
+        if: failure()
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then exit 0; fi
+          curl -s -H "Title: Short FAILED" -H "Tags: warning" \
+            -H "Click: https://github.com/${{ github.repository }}/actions" \
+            -d "This attempt failed. A backup run will try again automatically later today (up to 5 tries a day)." "https://ntfy.sh/$NTFY_TOPIC"
+
+  draw:
+    # the toy studio: many machines draw the pictures of the 3D film at the same time. Whatever goes wrong here, the 2D video goes out
+    needs: make
+    if: needs.make.outputs.parts != '' && needs.make.outputs.parts != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.make.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with: {name: made}
+      - uses: actions/cache@v4
+        with: {path: ~/blender.tar.xz, key: "blender-${{ env.BLENDER }}"}
+      - run: tar xzf state.tgz work3d && bash toy/get_blender.sh
+      - name: Draw
+        run: ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- work3d/plan.json frames ${{ matrix.part[0] }} ${{ matrix.part[1] }} 2>&1 | grep -E "SHOT|DRAWN|rror" | cut -c1-1500
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "frames-${{ matrix.part[0] }}", path: frames, retention-days: 1, compression-level: 0}
+
+  finish:
+    needs: [guard, make, draw]
+    if: always() && needs.make.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install what is needed
+        timeout-minutes: 20
+        run: |
+          for i in 1 2 3; do
+            command -v ffmpeg >/dev/null && break
+            timeout 240 sudo apt-get update -qq -o Acquire::Retries=3; timeout 300 sudo apt-get install -y -qq ffmpeg >/dev/null || sleep 20
+          done
+          ffmpeg -version | head -1
+          pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: made}
+      - name: Take over the video
+        run: rm -rf bank output work3d && tar xzf state.tgz && ls output
+      - uses: actions/download-artifact@v4
+        if: needs.draw.result != 'skipped'
+        continue-on-error: true
+        with: {pattern: "frames-*", path: frames, merge-multiple: true}
+      - name: Draw what is missing
+        if: needs.draw.result != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          python toyfilm.py missing frames > gone.txt; if [ ! -s gone.txt ]; then exit 0; fi
+          cat gone.txt; bash toy/get_blender.sh
+          while read -r A B; do ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- work3d/plan.json frames "$A" "$B" 2>&1 | grep -E "SHOT|DRAWN|rror" | cut -c1-900; done < gone.txt
+      - name: Put the 3D film together (the 2D video stays when anything is wrong)
+        if: needs.draw.result != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          if python toyfilm.py assemble frames; then
+            rc=0; python qc.py short || rc=$?
+            if [ $rc -eq 1 ]; then echo "The 3D film did not pass the inspection"; python toyfilm.py undo; fi
+          fi
 
       - name: Studio CEO decision (inspectors + publish or hold)
         continue-on-error: true
