@@ -1,22 +1,31 @@
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
   voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
-DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (07:03)
-SECONDS: 1358
+  voice attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 5 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 6 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (08:15)
+SECONDS: 2082
 QUALITY CHECK PASSED
 QC_RC: 0
 -----
@@ -34,17 +43,17 @@ The first PlayStation was built with Nintendo, and the partnership ended one day
 
 CHAPTERS:
 00:00 The Day After
-00:51 The Engineer With a Secret
-02:00 The Small Print
-02:55 Switching Partners
-03:48 Three Hundred Ghosts
-04:47 The Wider Bridge
-05:50 The Box in the Closet
+00:58 The Engineer With a Secret
+02:15 The Small Print
+03:17 Switching Partners
+04:17 Three Hundred Ghosts
+05:23 The Wider Bridge
+06:52 The Box in the Closet
 
 #business #brandstory #businesshistory
 
 TAGS:
-Sony, Sony history, Sony story, Sony documentary, audio history, audio history books, audio history stories, audio history documentary, Play Station, Nintendo Play Station, Sony vs Nintendo, Play Station history, Ken Kutaragi, console wars, Super Nintendo, video game history, business mistakes, worst business decisions
+PlayStation, PlayStation history, PlayStation story, PlayStation documentary, playstation history documentary, playstation history collection, playstation history commercial, Nintendo PlayStation, Sony vs Nintendo, Ken Kutaragi, console wars, Super Nintendo, video game history, business mistakes, worst business decisions, business stories, animated business story, Boardroom Tales
 
 PINNED COMMENT (post it right after upload):
 Would you have signed Sony's deal, or walked away like Nintendo?
@@ -52,7 +61,7 @@ Would you have signed Sony's deal, or walked away like Nintendo?
 THUMBNAILS: thumbnail_a.jpg and thumbnail_b.jpg (use one, or use YouTube's Test & compare)
 
 STORY ANGLE: THE BIG MISTAKE: a famous business blunder and what it cost
-SCENE VISUALS: {'ai background': 1, 'same place': 3, 'reused background': 29, 'chart': 1}
+SCENE VISUALS: {'drawn background': 34, 'chart': 1}
 
 PRODUCER SCORES (opening): -
 
@@ -67,53 +76,51 @@ GENEL MÜDÜR: ONAYLANDI
 İçerik: 1 iş
 Yapım: 1 iş
 Yayın: 1 iş
-Konu: How Nintendo Accidentally Created the PlayStation | süre 7:03 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.79 değişim/10 sn | 4 dilde başlık
-Uyarılar: uzun video hedefin altında (7.1 dk, hedef 9-10)
+Konu: How Nintendo Accidentally Created the PlayStation | süre 8:15 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 4.14 değişim/10 sn | 4 dilde başlık
 -----
 GENEL MÜDÜR: ONAYLANDI
 İçerik: 1 iş
 Yapım: 1 iş
 Yayın: 1 iş
-Konu: How Nintendo Accidentally Created the PlayStation | süre 7:03 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 2.79 değişim/10 sn | 4 dilde başlık
-Uyarılar: uzun video hedefin altında (7.1 dk, hedef 9-10)-----
+Konu: How Nintendo Accidentally Created the PlayStation | süre 8:15 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 4.14 değişim/10 sn | 4 dilde başlık-----
 {
  "kind": "long",
  "title": "How Nintendo Accidentally Created the PlayStation",
- "description": "Would you have signed Sony's deal, or walked away like Nintendo? 👇\n\nThe first PlayStation was built with Nintendo, and the partnership ended one day after it was shown to the world. What was in the contract that scared Nintendo so much? Here is how one public \"no\" created the rival that beat it.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
+ "description": "Would you have signed Sony's deal, or walked away like Nintendo? 👇\n\nThe first PlayStation was built with Nintendo, and the partnership ended one day after it was shown to the world. What was in the contract that scared Nintendo so much? Here is how one public \"no\" created the rival that beat it.\n\n00:00 The Day After\n00:58 The Engineer With a Secret\n02:15 The Small Print\n03:17 Switching Partners\n04:17 Three Hundred Ghosts\n05:23 The Wider Bridge\n06:52 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory",
  "tags": [
-  "Sony",
-  "Sony history",
-  "Sony story",
-  "Sony documentary",
-  "audio history",
-  "audio history books",
-  "audio history stories",
-  "audio history documentary",
-  "Play Station",
-  "Nintendo Play Station",
+  "PlayStation",
+  "PlayStation history",
+  "PlayStation story",
+  "PlayStation documentary",
+  "playstation history documentary",
+  "playstation history collection",
+  "playstation history commercial",
+  "Nintendo PlayStation",
   "Sony vs Nintendo",
-  "Play Station history",
   "Ken Kutaragi",
   "console wars",
-  "Super Nintendo"
+  "Super Nintendo",
+  "video game history",
+  "business mistakes",
+  "worst business decisions"
  ],
  "thumbnail": "thumbnail_a.jpg",
  "localizations": {
   "es": {
    "title": "Cómo Nintendo creó PlayStation sin querer",
-   "description": "La primera PlayStation se construyó con Nintendo. La alianza terminó un día después de presentarla.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "description": "La primera PlayStation se construyó con Nintendo. La alianza terminó un día después de presentarla.\n\n00:00 The Day After\n00:58 The Engineer With a Secret\n02:15 The Small Print\n03:17 Switching Partners\n04:17 Three Hundred Ghosts\n05:23 The Wider Bridge\n06:52 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "pt": {
    "title": "Como a Nintendo criou o PlayStation sem querer",
-   "description": "O primeiro PlayStation foi feito com a Nintendo. A parceria acabou um dia depois da apresentação.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "description": "O primeiro PlayStation foi feito com a Nintendo. A parceria acabou um dia depois da apresentação.\n\n00:00 The Day After\n00:58 The Engineer With a Secret\n02:15 The Small Print\n03:17 Switching Partners\n04:17 Three Hundred Ghosts\n05:23 The Wider Bridge\n06:52 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "fr": {
    "title": "Comment Nintendo a créé la PlayStation sans le vouloir",
-   "description": "La première PlayStation a été conçue avec Nintendo. L'alliance a pris fin un jour après sa présentation.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "description": "La première PlayStation a été conçue avec Nintendo. L'alliance a pris fin un jour après sa présentation.\n\n00:00 The Day After\n00:58 The Engineer With a Secret\n02:15 The Small Print\n03:17 Switching Partners\n04:17 Three Hundred Ghosts\n05:23 The Wider Bridge\n06:52 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   },
   "de": {
    "title": "Wie Nintendo aus Versehen die PlayStation erschuf",
-   "description": "Die erste PlayStation entstand zusammen mit Nintendo. Einen Tag nach der Vorstellung war die Partnerschaft vorbei.\n\n00:00 The Day After\n00:51 The Engineer With a Secret\n02:00 The Small Print\n02:55 Switching Partners\n03:48 Three Hundred Ghosts\n04:47 The Wider Bridge\n05:50 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
+   "description": "Die erste PlayStation entstand zusammen mit Nintendo. Einen Tag nach der Vorstellung war die Partnerschaft vorbei.\n\n00:00 The Day After\n00:58 The Engineer With a Secret\n02:15 The Small Print\n03:17 Switching Partners\n04:17 Three Hundred Ghosts\n05:23 The Wider Bridge\n06:52 The Box in the Closet\n\nSources checked: Super NES CD-ROM, PlayStation (console), Nintendo 64\n🔔 A new true business story every day - subscribe so you don't miss the next one.\nOriginal characters, animation and music by Boardroom Tales. Story researched and fact-checked; script and voice made with AI assistance.\n\n#business #brandstory #businesshistory"
   }
  },
  "alt_titles": [
@@ -128,14 +135,12 @@ Uyarılar: uzun video hedefin altında (7.1 dk, hedef 9-10)-----
   "thumbnail_score": 10,
   "picture_score": 10,
   "pacing": {
-   "changes": 118,
-   "per_10s": 2.79,
-   "longest_still": 4.0,
-   "longest_at": 52.5
+   "changes": 205,
+   "per_10s": 4.14,
+   "longest_still": 6.0,
+   "longest_at": 388.5
   },
-  "seconds": 423.5,
-  "warnings": [
-   "uzun video hedefin altında (7.1 dk, hedef 9-10)"
-  ]
+  "seconds": 495.2,
+  "warnings": []
  }
 }
