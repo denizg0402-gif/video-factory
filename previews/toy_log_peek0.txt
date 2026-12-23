@@ -1,0 +1,9 @@
+SHOT 0 stamp: 1 pictures, 3.0s each
+SHOT 1 stamp: 1 pictures, 3.0s each
+SHOT 2 stamp: 1 pictures, 3.4s each
+SHOT 3 stamp: 1 pictures, 3.7s each
+SHOT 4 trend: 1 pictures, 3.0s each
+SHOT 5 trend: 1 pictures, 2.9s each
+SHOT 6 trend: 1 pictures, 2.8s each
+SHOT 7 trend: 1 pictures, 2.9s each
+DRAWN 8 pictures in 26s

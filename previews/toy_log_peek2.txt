@@ -1,0 +1,14 @@
+SHOT 0 group: 1 pictures, 2.9s each
+SHOT 1 two: 1 pictures, 2.2s each
+SHOT 2 two: 1 pictures, 2.3s each
+SHOT 3 talk: 1 pictures, 2.6s each
+SHOT 4 talk: 1 pictures, 2.7s each
+SHOT 5 talk: 1 pictures, 2.2s each
+SHOT 6 talk: 1 pictures, 2.6s each
+SHOT 7 talk: 1 pictures, 2.1s each
+SHOT 8 talk: 1 pictures, 2.2s each
+SHOT 9 talk: 1 pictures, 2.2s each
+SHOT 10 talk: 1 pictures, 2.6s each
+SHOT 11 talk: 1 pictures, 2.1s each
+SHOT 12 talk: 1 pictures, 2.3s each
+DRAWN 13 pictures in 35s
