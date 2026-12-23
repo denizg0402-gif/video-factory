@@ -11,7 +11,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 import toy as T  # noqa: E402
 
-mode, eng, w, h, samples, frames, out = sys.argv[sys.argv.index("--") + 1:][:7]
+args = sys.argv[sys.argv.index("--") + 1:]
+mode, eng, w, h, samples, frames, out = args[:7]
+fast = "slow" not in args[7:]
 w, h, samples = int(w), int(h), int(samples)
 T.fresh()
 T.office(True)
@@ -29,7 +31,8 @@ for f, z, r in ((1, 2.42, 0.03), (12, 2.47, -0.03), (24, 2.42, 0.03), (34, 2.50,
 # what he got
 small = T.money(loc=(-0.72, -0.55, 6), rot=0.35)
 T.bounce(small, 40, 4.0, 0.055)
-tag = T.text3d("$800", 0.26, T.mat("#fff4d0", 0.4), small, (0, -0.02, 0.24), (math.pi / 2, 0, -0.35), deep=0.02)
+T.block((0.62, 0.07, 0.30), T.mat("#ffd23e", 0.4, coat=0.4), small, (0, 0.02, 0.25), (0, 0, -0.35), bevel=0.05)
+tag = T.text3d("$800", 0.25, T.mat("#2a1c16", 0.5), small, (-0.013, -0.02, 0.245), (math.pi / 2, 0, -0.35), deep=0.012)
 del tag
 # what it would have become
 for k in range(34):
@@ -57,7 +60,7 @@ for f, c, a in ((1, (0.1, -5.3, 1.70), (0, 0, 1.52)), (36, (0, -5.0, 1.65), (0, 
     aim.keyframe_insert("location", frame=f)
 s = bpy.context.scene
 s.frame_start, s.frame_end = 1, 120
-T.engine(eng, w, h, samples)
+T.engine(eng, w, h, samples, fast)
 os.makedirs(out, exist_ok=True)
 a, b = (int(x) for x in frames.split(","))
 todo = [a, b] if mode == "still" else range(a, b + 1)
@@ -65,6 +68,6 @@ print("OBJECTS", len(bpy.data.objects), flush=True)
 for f in todo:
     t = time.time()
     s.frame_set(f)
-    s.render.filepath = os.path.join(os.path.abspath(out), f"{eng.lower()[:6]}_{f:04d}.png")
+    s.render.filepath = os.path.join(os.path.abspath(out), f"{eng.lower()[:6]}_{f:04d}.png" if mode == "film" else f"{h}_s{samples}_{'fast' if fast else 'slow'}_{f:04d}.png")
     bpy.ops.render.render(write_still=True)
-    print(f"TIME {eng} {w}x{h} s{samples} frame {f}: {time.time() - t:.1f}s", flush=True)
+    print(f"TIME {eng} {'fast' if fast else 'slow'} {w}x{h} s{samples} frame {f}: {time.time() - t:.1f}s", flush=True)

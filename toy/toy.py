@@ -154,6 +154,7 @@ def text3d(s, size, material, parent=None, loc=(0, 0, 0), rot=(math.pi / 2, 0, 0
     cu.body, cu.size, cu.extrude, cu.bevel_depth = s, size, deep, min(0.008, size * 0.03)
     cu.align_x, cu.align_y = "CENTER", "CENTER"
     if os.path.exists(FONT):
+        cu.offset = 0.0
         cu.font = bpy.data.fonts.load(FONT, check_existing=True)
     ob = bpy.data.objects.new(name, cu)
     bpy.context.scene.collection.objects.link(ob)
@@ -407,6 +408,28 @@ def planks(a="#c98a4b", b="#b97a3e"):
     return m
 
 
+def _sky(tones):
+    """Glowing gradient: horizon, a little above it, high up."""
+    m = bpy.data.materials.new("sky")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    n.clear()
+    out, em, ramp, sep, co, rng = (n.new("ShaderNodeOutputMaterial"), n.new("ShaderNodeEmission"), n.new("ShaderNodeValToRGB"),
+                                   n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeNewGeometry"), n.new("ShaderNodeMapRange"))
+    rng.inputs["From Min"].default_value, rng.inputs["From Max"].default_value = 0.0, 17.0
+    e = ramp.color_ramp.elements
+    e[0].color, e[0].position, e[1].color, e[1].position = lin(tones[0]), 0.0, lin(tones[2]), 1.0
+    mid = e.new(0.38)
+    mid.color = lin(tones[1])
+    l.new(co.outputs["Position"], sep.inputs[0])
+    l.new(sep.outputs["Z"], rng.inputs["Value"])
+    l.new(rng.outputs[0], ramp.inputs[0])
+    l.new(ramp.outputs[0], em.inputs[0])
+    em.inputs[1].default_value = 1.15
+    l.new(em.outputs[0], out.inputs[0])
+    return m
+
+
 def office(evening=True):
     """A bright room with a big window and a town of toy houses behind it."""
     floor = block((16, 12, 0.1), planks(), loc=(0, 1.5, -0.05), bevel=0, name="floor")
@@ -419,7 +442,7 @@ def office(evening=True):
     for x in (-5.4, -2.7, 0, 2.7, 5.4):
         block((0.13, 0.16, 5), frame, loc=(x, y, 3.4), bevel=0.03, name="bar")
     block((16, 0.16, 0.11), frame, loc=(0, y, 3.75), bevel=0.03, name="cross")
-    sky = mat("#ffb37a" if evening else "#8ecbff", 1.0, glow=1.0)
+    sky = _sky(("#ff9d5c", "#ffd9a0", "#8f7bd0") if evening else ("#d9f0ff", "#8ecbff", "#4f9be8"))
     block((60, 0.1, 40), sky, loc=(0, 26, 8), bevel=0, name="sky")
     rnd = random.Random(8)
     tone = ["#7b4fa3", "#8d5cb8", "#6a4796", "#a066c0"] if evening else ["#5c8fd6", "#6fa3e6", "#4f7fc4"]
@@ -485,14 +508,15 @@ def fresh():
     _mats.clear()
 
 
-def engine(name="CYCLES", w=1080, h=1920, samples=24, threads=0):
+def engine(name="CYCLES", w=1080, h=1920, samples=24, fast=True):
+    """fast: bounced light is estimated after the first bounce (looks the same on toys, much quicker)."""
     s = bpy.context.scene
     r = s.render
     r.resolution_x, r.resolution_y, r.resolution_percentage, r.fps = w, h, 100, 24
     r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGB"
     s.view_settings.view_transform = "AgX"
-    s.view_settings.look = "AgX - Medium High Contrast"
-    s.view_settings.exposure = 0.25
+    s.view_settings.look = "AgX - Punchy"
+    s.view_settings.exposure = 0.45
     if name == "CYCLES":
         r.engine = "CYCLES"
         c = s.cycles
@@ -502,6 +526,12 @@ def engine(name="CYCLES", w=1080, h=1920, samples=24, threads=0):
         c.caustics_reflective = c.caustics_refractive = False
         r.use_persistent_data = True
         r.use_motion_blur = False
+        c.use_light_tree = False
+        c.sample_clamp_indirect, c.sample_clamp_direct = 3.0, 12.0
+        c.denoising_prefilter = "FAST"
+        if fast:
+            c.use_fast_gi, c.fast_gi_method, c.ao_bounces_render = True, "REPLACE", 1
+            s.world.light_settings.ao_factor, s.world.light_settings.distance = 1.0, 3.0
     else:
         r.engine = name
         s.eevee.taa_render_samples = samples
