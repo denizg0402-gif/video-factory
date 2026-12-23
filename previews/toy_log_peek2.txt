@@ -1,13 +1,13 @@
-SHOT 0 think: 1 pictures, 2.2s each
-SHOT 1 think: 1 pictures, 2.3s each
-SHOT 2 smash: 1 pictures, 2.6s each
-SHOT 3 smash: 1 pictures, 2.4s each
-SHOT 4 smash: 1 pictures, 2.3s each
-SHOT 5 eat: 1 pictures, 2.1s each
-SHOT 6 eat: 1 pictures, 2.1s each
-SHOT 7 eat: 1 pictures, 2.1s each
-SHOT 8 versus: 1 pictures, 1.7s each
-SHOT 9 trash: 1 pictures, 1.7s each
-SHOT 10 trash: 1 pictures, 1.7s each
-SHOT 11 trash: 1 pictures, 1.7s each
-DRAWN 12 pictures in 27s
+SHOT 0 money: 1 pictures, 2.9s each
+SHOT 1 words: 1 pictures, 2.7s each
+SHOT 2 stamp: 1 pictures, 3.6s each
+SHOT 3 clock: 1 pictures, 3.9s each
+SHOT 4 rain: 1 pictures, 4.2s each
+SHOT 5 travel: 1 pictures, 2.6s each
+SHOT 6 eat: 1 pictures, 3.8s each
+SHOT 7 thing: 1 pictures, 3.5s each
+SHOT 8 hero: 1 pictures, 3.1s each
+SHOT 9 two: 1 pictures, 3.7s each
+SHOT 10 talk: 1 pictures, 4.2s each
+SHOT 11 desk: 1 pictures, 3.8s each
+DRAWN 12 pictures in 45s

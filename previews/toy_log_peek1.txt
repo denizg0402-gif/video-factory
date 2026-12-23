@@ -1,10 +1,13 @@
-SHOT 0 give: 1 pictures, 3.5s each
-SHOT 1 give: 1 pictures, 4.1s each
-SHOT 2 give: 1 pictures, 4.2s each
-SHOT 3 give: 1 pictures, 4.4s each
-SHOT 4 giant: 1 pictures, 3.1s each
-SHOT 5 travel: 1 pictures, 2.5s each
-SHOT 6 travel: 1 pictures, 2.5s each
-SHOT 7 travel: 1 pictures, 2.8s each
-SHOT 8 travel: 1 pictures, 3.1s each
-DRAWN 9 pictures in 33s
+SHOT 0 number: 1 pictures, 1.7s each
+SHOT 1 year: 1 pictures, 1.7s each
+SHOT 2 bars: 1 pictures, 1.6s each
+SHOT 3 queue: 1 pictures, 2.9s each
+SHOT 4 run: 1 pictures, 2.3s each
+SHOT 5 giant: 1 pictures, 1.7s each
+SHOT 6 smash: 1 pictures, 2.3s each
+SHOT 7 trash: 1 pictures, 1.7s each
+SHOT 8 hero: 1 pictures, 1.7s each
+SHOT 9 two: 1 pictures, 1.9s each
+SHOT 10 talk: 1 pictures, 2.0s each
+SHOT 11 talk: 1 pictures, 2.2s each
+DRAWN 12 pictures in 28s
