@@ -22,5 +22,21 @@
   "level": "ok",
   "note": "2 resimde yanlış yazılmış yazı bulanıklaştırıldı (al)",
   "repaired": true
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "long",
+  "worker": "Tabela ustası",
+  "level": "ok",
+  "note": "8 resimde yanlış yazılmış yazı bulanıklaştırıldı (wea)",
+  "repaired": true
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "long",
+  "worker": "Render ustası",
+  "level": "ok",
+  "note": "2 sahne yedek yöntemle yeniden çizildi",
+  "repaired": true
  }
 ]
