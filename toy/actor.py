@@ -35,6 +35,18 @@ POSES = {
     "type": ((20, 44, 42, -0.3), (20, 44, 42, -0.3)),
     "shake": (REST, (12, 66, 10, 0)),
     "cover_eyes": ((92, 62, 96, 0.75), (92, 62, 96, 0.75)),
+    # gestures for words (toyplan.SAYS)
+    "point_you": (REST, (10, 80, 6, 0)),
+    "wide": ((84, 14, 8, 0.3), (84, 14, 8, 0.3)),
+    "tiny": ((20, 56, 58, -0.42), (20, 56, 58, -0.42)),
+    "stop": (REST, (22, 46, 84, 0)),
+    "no": (REST, (26, 44, 92, 0.1)),
+    "heart": (REST, (20, 34, 116, -0.52)),
+    "facepalm": (REST, (92, 62, 96, 0.75)),
+    "flex": ((88, 4, 98, 1), (88, 4, 98, 1)),
+    "clap": ((16, 56, 50, -0.45), (16, 56, 50, -0.45)),
+    "belly": ((26, 26, 96, -0.7), (26, 26, 96, -0.7)),
+    "hammer": (REST, (14, 112, 26, 0)),
 }
 # brows (angle: + worried, - angry; lift), eye size, lid, mouth curve (1 smile .. -1 frown), smallest opening, nod
 MOODS = {
@@ -76,6 +88,7 @@ class Actor:
         """voice: loudness 0..1 per picture of the shot (None: this person is silent)."""
         self.p = T.Person(look, name=name, simple=simple)
         self.marks, self.walks, self.hops = [], [], []
+        self.hits, self.fast = [], False        # seconds of hammer blows; running instead of walking
         self.voice, self.fps, self.seed = voice, fps, seed
         rnd = random.Random(seed * 7 + 3)
         self.blinks, t = [], rnd.uniform(0.5, 2.2)
@@ -145,7 +158,7 @@ class Actor:
             u = (t - t0) / dur
             if 0 < u < 1:
                 z += math.sin(math.pi * u) * hgt
-        z += abs(math.sin(step)) * 0.045 if step is not None else 0
+        z += abs(math.sin(step)) * (0.10 if self.fast else 0.045) if step is not None else 0
         z += 0.010 * max(0.0, wave(1.9)) * loud * gain
         p.root.location = (x, y, z)
         p.root.rotation_euler = (D(mix(a["tip"], b["tip"], min(1.0, max(0.0, q)) ** 2)), 0, D(face))
@@ -169,8 +182,19 @@ class Actor:
                 beat *= 0.25
             elif b["pose"] == "shake" and i == 1:
                 fwd += 9 * math.sin(2 * math.pi * 2.4 * t)
+            elif b["pose"] == "no" and i == 1:
+                up += 13 * math.sin(2 * math.pi * 2.6 * t)
+                beat = 0
+            elif b["pose"] == "clap":
+                up += 11 * math.sin(2 * math.pi * 3.1 * t)
+                beat = 0
+            elif b["pose"] == "hammer" and i == 1:
+                soon = [h - t for h in self.hits if 0 <= h - t < 0.10]
+                past = [t - h for h in self.hits if 0 <= t - h < 0.28]
+                fwd -= 74 * (1 - soon[0] / 0.10) if soon else 74 * (1 - ease(past[0] / 0.28)) if past else 0
+                beat = 0
             if step is not None:
-                up, fwd, bend, roll = 12, 34 * math.sin(step + i * math.pi), 24, 0
+                up, fwd, bend, roll = (14, 58 * math.sin(step + i * math.pi) + 12, 82, 0) if self.fast else (12, 34 * math.sin(step + i * math.pi), 24, 0)
                 beat = 0
             sh, el, _hand = p.arms[i]
             side = -1 if i == 0 else 1
@@ -179,7 +203,7 @@ class Actor:
             el.rotation_euler = (D(-bend) * (1 - abs(roll)), D(-side * bend) * roll, 0)
         # legs
         for i, hip in enumerate(p.legs):
-            hip.rotation_euler = (D(-30 * math.sin(step + i * math.pi)), 0, 0) if step is not None else (0, 0, 0)
+            hip.rotation_euler = (D((-46 if self.fast else -30) * math.sin(step + i * math.pi)), 0, 0) if step is not None else (0, 0, 0)
         # body and head
         lean = mix(a["lean"], b["lean"], soft)
         breath = 1 + 0.010 * math.sin(2 * math.pi * 0.33 * t + self.phase)
@@ -188,6 +212,8 @@ class Actor:
         ma, mb = MOODS[a["emo"]], MOODS[b["emo"]]
         mood = mix(ma, mb, soft)
         yaw, nod, tilt = mix(a["turn"], b["turn"], soft)
+        if b["pose"] == "no" and 0 < q:         # the head says no as well
+            yaw += 15 * math.sin(2 * math.pi * 1.9 * (t - b["t"])) * math.exp(-0.9 * (t - b["t"]))
         p.head.rotation_euler = (D(nod + mood[6] + 3.2 * loud * wave(2.1)), D(tilt + 1.8 * wave(0.5, 1) + 2.0 * loud * wave(1.05)), D(yaw + 1.6 * wave(0.37, 2)))
         # face
         gx, gy = mix(a["gaze"], b["gaze"], out(q * 1.8))

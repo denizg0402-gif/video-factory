@@ -15,9 +15,9 @@ import toy as T  # noqa: E402
 D = math.radians
 INK = "#241f2b"
 CAP = 0.80            # height of a capital letter (Anton) for size 1
-LIVELY = {"happy": ["wave", "presenting", "thumbs_up", "point_up"], "excited": ["arms_up", "fists_up", "point_up", "wave"], "amazed": ["arms_up", "present_both", "hands_on_head"],
-          "shocked": ["hands_on_head", "arms_up", "cover_eyes"], "worried": ["head_scratch", "shrug", "hands_on_head"], "angry": ["fists_up", "hands_on_hips", "point"],
-          "sad": ["down", "head_scratch"], "smug": ["hands_on_hips", "thumbs_up", "thinking"], "thinking": ["thinking", "head_scratch"],
+LIVELY = {"happy": ["wave", "presenting", "thumbs_up", "point_up", "heart"], "excited": ["arms_up", "fists_up", "point_up", "wave", "flex"], "amazed": ["arms_up", "present_both", "wide", "point_up"],
+          "shocked": ["hands_on_head", "wide", "cover_eyes"], "worried": ["head_scratch", "shrug", "hands_on_head", "facepalm"], "angry": ["fists_up", "hands_on_hips", "point", "no"],
+          "sad": ["down", "head_scratch", "facepalm"], "smug": ["hands_on_hips", "thumbs_up", "thinking"], "thinking": ["thinking", "head_scratch"],
           "neutral": ["presenting", "shrug", "point_up", "hands_on_hips", "present_both"]}
 
 
@@ -170,7 +170,12 @@ def talk(s):
     tw = s.rnd.choice((-1, 1)) * s.rnd.uniform(5, 13)
     a.mark(-1, pose="down" if s.d.get("start") != "in" else p1, emo=s.emo, turn=(tw, 0, 0), face=tw * 0.5)
     a.mark(min(0.18, s.at), pose=p1, emo=s.emo)
-    if s.sec > 1.7:
+    says = [(float(x), q) for x, q in s.d.get("says") or [] if q in A.POSES and x < s.sec - 0.35]
+    if says:                    # the hands show what the words say, exactly when they are said
+        for k, (x, q) in enumerate(says):
+            side = tw * (-0.7) ** (k + 1)
+            a.mark(max(0.05 if k == 0 and x < 0.3 else 0.22, x - 0.12), pose=q, emo=s.emo2, turn=(side, 0, 3 if side < 0 else -3), face=side * 0.5, dur=0.28)
+    elif s.sec > 1.7:
         a.mark(max(0.9, min(s.at if s.at > 0.8 else s.sec * 0.55, s.sec - 0.6)), pose=p2, emo=s.emo2, turn=(-tw * 0.7, 0, 3 if tw > 0 else -3), face=-tw * 0.4)
     gag, conf = s.d.get("gag"), None
     if gag == "jump" or s.emo2 == "excited":
@@ -568,6 +573,8 @@ def two(s):
     if how == "deal":
         a.mark(-1, pose="down", emo=s.emo, x=-1.3, face=50).mark(0.05, pose="shake", emo="happy", x=-x, face=62, turn=(8, 0, 0), dur=0.5)
         b.mark(-1, pose="down", emo="smug", x=1.3, face=-50).mark(0.05, pose="shake", emo="happy", x=x, face=-62, turn=(-8, 0, 0), dur=0.5)
+    elif how == "fight":
+        return _fight(s, a, b)
     else:
         mad = s.emo2 in ("angry", "shocked", "worried", "sad")
         a.mark(-1, pose=s.pose(s.emo), emo=s.emo, x=-x, face=26, turn=(16, 0, 0), gaze=(0.6, 0))
@@ -633,13 +640,25 @@ def walk(s):
 
 
 def group(s):
-    """Many people: customers, workers, fans. The speaker in front."""
-    men = crowd(s, 8, y=0.75, emo=s.d.get("crowd_emo", s.emo2), wide=3.4)
+    """Many people: customers, workers, fans. The speaker in front. laugh: they laugh at him."""
+    men, laugh = crowd(s, 8, y=0.75, emo=s.d.get("crowd_emo", s.emo2), wide=3.4), s.d.get("laugh")
+    if laugh:
+        for k, m in enumerate(men):
+            m.voice = [0.55 + 0.45 * math.sin(1.6 * q + k) for q in range(200)]
+            m.marks[-1].update(pose=("belly", "point", "belly", "clap")[k % 4], emo="excited", lean=(6 * (-1) ** k, 5 * (-1) ** (k // 2)))
+            for q in range(12):
+                m.hop(0.05 * (k % 4) + q * 0.27, 0.055, 0.22)
     for k, m in enumerate(men):
         for q in range(4):
             m.hop(0.15 + 0.09 * (k % 5) + q * (0.62 + 0.05 * (k % 3)), 0.12 if s.emo2 in ("happy", "excited", "amazed", "angry") else 0.04)
     a = s.man()
-    a.mark(-1, pose="down", emo=s.emo, y=-0.75, size=0.94).mark(s.at, pose=s.pose(s.emo2), emo=s.emo2, turn=(8, 0, 0))
+    a.mark(-1, pose="down", emo=s.emo, y=-0.75, size=0.94)
+    says = [] if laugh else [(float(x), q) for x, q in s.d.get("says") or [] if q in A.POSES and x < s.sec - 0.35][:2]
+    if says:
+        for x, q in says:
+            a.mark(max(0.1, x - 0.12), pose=q, emo=s.emo2, turn=(8, 0, 0))
+    else:
+        a.mark(s.at, pose="facepalm" if laugh else s.pose(s.emo2), emo="sad" if laugh else s.emo2, turn=(8, 6 if laugh else 0, 0))
     j = O.thing(s.d["name"], 0.9) if s.d.get("name") else None
     cam = camera(s, "wide", z=1.35, up=1.9, d=6.0)
 
@@ -726,6 +745,300 @@ def bars(s):
     return update
 
 
+def _fight(s, a, b):
+    """Two sides at war: they jump at each other, a burst flashes between them."""
+    a.mark(-1, pose="fists_up", emo="angry", x=-0.62, face=48, turn=(12, 0, 0), gaze=(0.5, 0))
+    b.mark(-1, pose="fists_up", emo="angry", x=0.62, face=-48, turn=(-12, 0, 0), gaze=(-0.5, 0))
+    beats = [s.at + 0.62 * k for k in range(6) if s.at + 0.62 * k < s.sec + 0.3]
+    for k, x in enumerate(beats):
+        for m, way in ((a, 1), (b, -1)):
+            m.mark(max(0.0, x - 0.16), x=-way * 0.62, dur=0.12).mark(x, x=-way * 0.45, lean=(10, 0), dur=0.12).mark(x + 0.2, x=-way * 0.64, lean=(-3, 0), dur=0.22)
+            m.hop(x - 0.12, 0.14, 0.26)
+    pts = [(math.cos(math.pi * k / 9) * (0.40 if k % 2 else 0.20), math.sin(math.pi * k / 9) * (0.40 if k % 2 else 0.20)) for k in range(18)]
+    burst = T.joint("burst", (0, -0.35, 1.72))
+    O.plate(pts, 0.05, T.mat("#ffd23e", 0.4, glow=1.6), burst)
+    O.plate([(x * 0.6, z * 0.6) for x, z in pts], 0.08, T.mat("#ff6a3d", 0.4, glow=1.2), burst)
+    cam = camera(s, "wide", z=1.34, up=1.40, d=5.7, move="in")
+
+    def update(t):
+        a.update(t)
+        b.update(t)
+        u = min([t - x for x in beats if 0 <= t - x] or [9])
+        k = max(0.0001, 1.25 * math.sin(math.pi * min(1.0, u / 0.26)) if u < 0.26 else 0.0001)
+        burst.scale = (k, k, k)
+        burst.rotation_euler = (0, 0.9 * len([x for x in beats if x <= t]), 0)
+        cam(t)
+    return update
+
+
+def stamp(s):
+    """A decision: a huge rubber stamp comes down on the paper, the word stays."""
+    word, good = str(s.d.get("word", "NO")).upper(), s.d.get("good")
+    j = T.joint("sheet", (0, 0.40, 1.98))
+    T.block((1.98, 0.06, 2.52), T.mat("#fbf6e9", 0.8), j, bevel=0.02)
+    ink = T.mat("#b9b2a2", 0.8)
+    for k in range(9):
+        T.block((1.55 if k % 4 != 3 else 0.9, 0.012, 0.045), ink, j, (0 if k % 4 != 3 else -0.325, -0.034, 1.02 - 0.25 * k), bevel=0)
+    hue = "#1f9d55" if good else "#dc2626"
+    red = T.mat(hue, 0.45, coat=0.2)
+    size = fit(word, 1.15, 1.62)
+    mark = T.joint("mark", (0, 0.31, 2.02))
+    mark.rotation_euler = (0, D(-11), 0)
+    T.text3d(word, size, red, mark, deep=0.03, fat=0.01 * size)
+    w, h = width_of(word, size) / 2 + 0.13, size * CAP / 2 + 0.12
+    for z in (-h, h):
+        T.block((2 * w + 0.07, 0.05, 0.07), red, mark, (0, 0, z), bevel=0.012)
+    for x in (-w, w):
+        T.block((0.07, 0.05, 2 * h), red, mark, (x, 0, 0), bevel=0.012)
+    tool = T.joint("tool", (0, 0, 0))
+    wood = T.mat("#b5652b", 0.35, coat=0.6)
+    T.block((2 * w + 0.16, 0.16, 2 * h + 0.10), T.mat("#2d2a36", 0.5), tool, (0, 0.0, 0), bevel=0.04)
+    T.block((2 * w + 0.02, 0.18, 2 * h - 0.02), wood, tool, (0, -0.15, 0), bevel=0.05)
+    grip = T.joint("grip", (0, -0.22, 0), tool)
+    grip.rotation_euler = (math.pi / 2, 0, 0)
+    T.lathe(T.smooth_profile([(0.10, 0.0), (0.075, 0.16), (0.09, 0.34), (0.19, 0.48), (0.20, 0.60), (0.12, 0.72), (0.0, 0.75)]), wood, grip)
+    a = s.man()
+    side = -1 if s.d.get("seed", 1) % 2 else 1
+    a.mark(-1, pose="down", emo=s.emo, x=0.62 * side, y=-0.95, size=0.60, turn=(-14 * side, -14, 0), gaze=(-0.5 * side, 0.9))
+    a.mark(s.at + 0.02, pose=("arms_up" if good else s.rnd.choice(["hands_on_head", "facepalm", "shrug"])), emo=s.emo2, turn=(-6 * side, -4, 0)).hop(s.at, 0.16)
+    s.d.setdefault("shakes", [(s.at, 1.6)])
+    cam = camera(s, "wide", z=1.66, up=1.55, d=5.9)
+
+    def update(t):
+        a.update(t)
+        hit = A.ease((t - s.at + 0.24) / 0.24) ** 2
+        back = A.ease((t - s.at - 0.13) / 0.34)
+        far = 3.2 * (1 - hit) if t < s.at else 3.4 * back
+        tool.location = (1.5 * back * side * -1, 0.24 - far, 2.02 + 0.9 * (1 - hit) + 2.6 * back)
+        tool.rotation_euler = (D(-24 * (1 - hit) + 20 * back), D(-11), 0)
+        mark.scale = (1, 1, 1) if t >= s.at else (0.0001,) * 3
+        j.location.y = 0.40 + 0.05 * math.exp(-9 * max(0, t - s.at)) * math.cos(40 * (t - s.at)) * (t >= s.at)
+        cam(t)
+    return update
+
+
+def trend(s):
+    """Something goes up or down: the speaker rides the arrow."""
+    up = s.d.get("up", True)
+    pts = [(-1.0, 0.75), (-0.62, 1.22), (-0.36, 0.98), (0.10, 1.72), (0.34, 1.50), (0.80, 2.42)]
+    if not up:
+        pts = [(x, 3.10 - z) for x, z in pts]
+    hue = "#22b45f" if up else "#e23b32"
+    m, grid = T.mat(hue, 0.35, coat=0.5), T.mat(T.shade(s.colors[0], 0.72), 0.7)
+    T.block((2.6, 0.06, 2.9), T.mat(T.shade(s.colors[0], 1.12), 0.7), loc=(0, 0.62, 1.70), bevel=0.05)
+    for k in range(5):
+        T.block((2.4, 0.03, 0.022), grid, loc=(0, 0.575, 0.50 + 0.6 * k), bevel=0)
+        T.block((0.022, 0.03, 2.7), grid, loc=(-1.0 + 0.5 * k, 0.575, 1.70), bevel=0)
+    lens = [math.dist(p, q) for p, q in zip(pts, pts[1:])]
+    parts, total = [], sum(lens)
+    for (x0, z0), (x1, z1), ln in zip(pts, pts[1:], lens):
+        j = T.joint("seg", (x0, 0.30, z0))
+        j.rotation_euler = (0, -math.atan2(z1 - z0, x1 - x0), 0)
+        T.block((1, 0.22, 0.17), m, j, (0.5, 0, 0), bevel=0)
+        knot = T.joint("knot", (x0, 0.30, z0))
+        knot.rotation_euler = (math.pi / 2, 0, 0)
+        T.lathe([(0.0005, -0.11), (0.085, -0.11), (0.085, 0.11), (0.0005, 0.11)], m, knot, n=28)
+        parts.append((j, knot, ln))
+    head = T.joint("head", (0, 0.30, 0))
+    O.plate([(-0.02, 0.25), (0.36, 0.0), (-0.02, -0.25)], 0.24, m, head)
+    a = s.man()
+    a.mark(-1, pose="wide", emo=s.emo, size=0.56).mark(s.at, pose="wide", emo=s.emo2)
+    a.mark(s.at + 0.9, pose="arms_up" if up else "hands_on_head", emo=s.emo2)
+    if up:
+        a.hop(s.at + 1.0, 0.16).hop(s.at + 1.45, 0.12)
+    else:
+        s.d.setdefault("shakes", [(s.at + 0.85, 1.4)])
+    cam = camera(s, "wide", z=1.72, up=1.55, d=6.2)
+
+    def update(t):
+        q = 0.10 + 0.90 * A.ease((t - s.at + 0.25) / 1.1)
+        go, tip, ang = q * total, pts[0], 0.0
+        for k, (j, knot, ln) in enumerate(parts):
+            part = min(1.0, max(0.0, go / ln))
+            j.scale = (max(0.0001, part * ln), 1, 1) if part > 0 else (0.0001,) * 3
+            knot.scale = (1, 1, 1) if part > 0 else (0.0001,) * 3
+            if part > 0:
+                (x0, z0), (x1, z1) = pts[k], pts[k + 1]
+                tip, ang = (x0 + (x1 - x0) * part, z0 + (z1 - z0) * part), math.atan2(z1 - z0, x1 - x0)
+            go -= ln
+        head.location = (tip[0], 0.30, tip[1])
+        head.rotation_euler = (0, -ang, 0)
+        a.update(t)
+        r = a.p.root
+        r.location = (tip[0] - 0.05, 0.24, tip[1] + 0.10 + r.location.z)
+        r.rotation_euler = (r.rotation_euler[0], D(-12 if up else 14) * math.cos(3 * t) * (q < 0.98), r.rotation_euler[2])
+        cam(t)
+    return update
+
+
+def queue(s):
+    """People in a long line, they shuffle forward to the thing they want."""
+    path = [(-0.62, -0.55), (0.05, -0.30), (0.66, 0.15), (0.45, 0.95), (-0.25, 1.25), (-0.85, 1.75), (-0.25, 2.45), (0.55, 2.65), (1.2, 2.75)]
+    looks, men = s.d.get("crowd") or [s.d["main"]], []
+
+    def at(u):
+        u = max(0.0, min(len(path) - 1.001, u))
+        k = int(u)
+        return tuple(p + (q - p) * (u - k) for p, q in zip(path[k], path[k + 1]))
+    for k in range(8):
+        m = A.Actor(s.d["main"] if k == 1 else looks[k % len(looks)], f"q{k}", 60 + k, simple=k > 2)
+        m.mark(-1, pose=s.rnd.choice(["down", "hands_on_hips", "wave", "arms_up", "point_up"]), emo=s.emo2 if k % 3 else "excited", size=0.80)
+        for q in range(5):
+            m.hop(0.2 + 0.62 * q + 0.05 * k, 0.07, 0.26)
+        men.append(m)
+    j = O.thing(s.d["name"], 0.8, loc=(-0.78, -1.0, 0)) if s.d.get("name") else None
+    cam = camera(s, "high", z=0.95, up=3.1, d=6.3)
+
+    def update(t):
+        for k, m in enumerate(men):
+            m.update(t)
+            n = (t - 0.2 - 0.05 * k) / 0.62
+            step = min(1.0, max(0.0, math.floor(max(0, n)) + A.ease((max(0, n) % 1) / 0.42)) * 0.24)
+            (x, y), (x2, y2) = at(k + 0.35 - step), at(k - step)
+            r = m.p.root
+            r.location = (x, y, r.location.z)
+            r.rotation_euler = (r.rotation_euler[0], 0, max(-1.15, min(1.15, math.atan2(x2 - x, max(0.12, y - y2)))) * 0.75)
+        if j:
+            pop(j, t, s.at - 0.3)
+        cam(t)
+    return update
+
+
+def clock(s):
+    """Time passes: the hands race around, the speaker waits."""
+    j = T.joint("clock", (0, 0.55, 2.42))
+    j.rotation_euler = (math.pi / 2, 0, 0)
+    T.lathe([(0.0005, -0.10), (0.98, -0.10), (1.02, -0.05), (1.02, 0.08), (0.95, 0.13), (0.88, 0.09), (0.0005, 0.09)], T.mat(s.accent, 0.3, coat=0.6), j, n=80)
+    T.lathe([(0.0005, 0.092), (0.875, 0.092), (0.875, 0.098), (0.0005, 0.10)], T.mat("#fffaf0", 0.6), j, n=80)
+    ink = T.mat(INK, 0.5)
+    for k in range(12):
+        g = T.joint("tick", (0, 0, 0.105), j)
+        g.rotation_euler = (0, 0, D(30 * k))
+        T.block((0.055 if k % 3 else 0.085, 0.13 if k % 3 else 0.20, 0.03), ink, g, (0, 0.76, 0), bevel=0.008)
+    hands = []
+    for wide, ln, z, col in ((0.095, 0.44, 0.135, INK), (0.065, 0.68, 0.165, "#e23b32")):
+        g = T.joint("hand", (0, 0, z), j)
+        T.block((wide, ln + 0.12, 0.03), T.mat(col, 0.45), g, (0, ln / 2 - 0.06, 0), bevel=0.012)
+        hands.append(g)
+    T.lathe([(0.0005, 0.12), (0.075, 0.12), (0.075, 0.20), (0.0005, 0.205)], ink, j, n=30)
+    a = s.man()
+    a.mark(-1, pose="hands_on_hips", emo="thinking" if s.emo not in ("sad", "worried") else s.emo, y=-0.75, size=0.74, turn=(12, -10, 0), gaze=(0.3, 0.9))
+    a.mark(max(0.9, s.sec * 0.5), pose="head_scratch" if s.emo2 in ("sad", "worried", "shocked") else "shrug", emo=s.emo2, turn=(-8, 0, 0), gaze=(0, 0))
+    cam = camera(s, "wide", z=1.72, up=1.55, d=6.0)
+
+    def update(t):
+        a.update(t)
+        run = 1080 * A.ease((t + 0.1) / max(1.0, s.sec - 0.1))
+        hands[1].rotation_euler = (0, 0, D(-run - 20))
+        hands[0].rotation_euler = (0, 0, D(-run / 12 - 60))
+        j.rotation_euler = (math.pi / 2, D(2.2 * math.sin(26 * t)), 0)
+        cam(t)
+    return update
+
+
+def make(s):
+    """Something is built: three blows with the hammer, and it grows with each of them."""
+    a, x = s.man(), 0.56
+    gap = 0.42 if s.sec > 1.9 else 0.32
+    hits = [s.at + gap * k for k in range(3)]
+    a.hits = hits
+    a.mark(-1, pose="hammer", emo=s.emo, x=-0.58, face=58, turn=(4, 8, 0), gaze=(0.4, -0.3))
+    done = hits[-1] + 0.34
+    if done < s.sec - 0.3:
+        a.mark(done, pose="arms_up" if s.emo2 not in ("sad", "worried") else "present_both", emo=s.emo2, face=16, turn=(6, 0, 0), gaze=(0, 0)).hop(done, 0.14)
+    hand = a.p.arms[1][2]
+    T.block((0.05, 0.46, 0.05), T.mat("#c98a4b", 0.5), hand, (0, -0.17, 0), bevel=0.015)
+    T.block((0.15, 0.15, 0.32), T.mat("#8d97a6", 0.25, metal=0.8), hand, (0, -0.40, 0), bevel=0.03)
+    T.block((0.92, 0.72, 0.10), T.mat("#b9793f", 0.45, coat=0.3), loc=(x, -0.05, 0.50), bevel=0.03)
+    for dx in (-0.36, 0.36):
+        T.block((0.12, 0.58, 0.46), T.mat("#8a5a30", 0.5), loc=(x + dx, -0.05, 0.23), bevel=0.02)
+    j = O.thing(s.d.get("name") or "box", 0.86, loc=(x, -0.05, 0.55))
+    glow, bits = T.mat("#ffe27a", 0.4, glow=4), []
+    for k in range(12):
+        bits.append((T.ball(0.03, glow, n=8), 2 * math.pi * k / 12, 0.6 + 0.4 * ((k * 7) % 5) / 4))
+    cam = camera(s, "wide", x=0.02, z=1.24, up=1.45, d=5.7)
+
+    def update(t):
+        a.update(t)
+        n = sum(1 for h in hits if t >= h)
+        last = hits[n - 1] if n else -9
+        size = (0.30, 0.52, 0.76, 1.0)[n]
+        was = (0.30, 0.30, 0.52, 0.76)[n]
+        k = was + (size - was) * A.spring((t - last) / 0.30) if n else size
+        sq = 0.18 * math.exp(-9 * (t - last)) * math.cos(30 * (t - last)) if n else 0
+        j.scale = (k * (1 + sq * 0.6), k * (1 + sq * 0.6), k * (1 - sq))
+        j.rotation_euler.z = D(-16 + (6 * math.sin(2 * t) if n == 3 else 0))
+        u = (t - last) / 0.42
+        for b, g, v in bits:
+            if n and 0 < u < 1:
+                b.location = (x - 0.2 + math.cos(g) * 0.75 * v * A.out(u), -0.45, 1.05 + math.sin(g) * 0.65 * v * A.out(u) - 0.5 * u * u)
+                b.scale = (0.036 * (1 - u),) * 3
+            else:
+                b.scale = (0.0001,) * 3
+        cam(t)
+    return update
+
+
+def run(s):
+    """In a great hurry through the place; chase: somebody is after him."""
+    way = 1 if s.d.get("seed", 1) % 2 else -1
+    half = min(2.7, 1.25 * s.sec)
+    a, men = s.man(), []
+    men.append((a, 0.0))
+    a.fast = True
+    a.mark(-1, pose="down", emo=s.emo2, lean=(13, 0), turn=(-14 * way, -6, 0))
+    a.walk(-0.05, s.sec + 0.1, -way * half, way * half)
+    if s.d.get("chase"):
+        b = A.Actor(s.d.get("rival") or s.d["main"], "rival", s.d.get("seed", 1) + 5, fps=s.d["fps"])
+        b.fast = True
+        b.mark(-1, pose="down", emo="angry", lean=(15, 0), turn=(-10 * way, -4, 0))
+        b.walk(-0.05, s.sec + 0.1, -way * (half + 1.0), way * (half - 0.72), 0.42, 0.42)
+        men.append((b, 0.42))
+    puffs = [(dust((-way * half + 2 * way * half * (k + 0.5) / 7, 0.05, 0), n=5, r=0.26, seed=k), (k + 0.5) / 7) for k in range(7)]
+    cam = camera(s, "wide", z=1.22, up=1.15, d=5.5, move="still")
+
+    def update(t):
+        for m, _y in men:
+            m.update(t)
+        for f, u in puffs:
+            f(t, u * s.sec + 0.04)
+        cam(t)
+        x = a.p.root.location.x - way * (0.28 if s.d.get("chase") else 0.0)
+        cam.cam.location.x += x
+        cam.aim.location.x += x
+    return update
+
+
+def rain(s):
+    """Rich: bank notes fall from the sky."""
+    a = s.man()
+    a.mark(-1, pose="down", emo=s.emo, turn=(6, -4, 0)).mark(s.at, pose="arms_up", emo=s.emo2, turn=(-6, -9, 0), gaze=(0, 0.8))
+    a.hop(s.at + 0.1, 0.15).hop(s.at + 0.55, 0.12).hop(s.at + 1.0, 0.10)
+    green, edge = T.mat("#5fb865", 0.6), T.mat("#cfeecb", 0.6)
+    first = T.joint("note", (0, 0, -5))
+    T.block((0.34, 0.165, 0.012), green, first, bevel=0)
+    T.block((0.27, 0.105, 0.016), edge, first, bevel=0)
+    T.lathe([(0.0005, -0.011), (0.036, -0.011), (0.036, 0.011), (0.0005, 0.011)], green, first, n=24)
+    rnd, notes = random.Random(s.d.get("seed", 1)), []
+    for k in range(46):
+        j = first if k == 0 else O.copy(first)
+        notes.append((j, rnd.uniform(-1.35, 1.35), rnd.choice([rnd.uniform(-1.1, -0.45), rnd.uniform(0.45, 1.8)]), rnd.uniform(0, 5.2), rnd.uniform(1.7, 2.5), rnd.uniform(0, 6.28)))
+    cam = camera(s, "wide", z=1.40, up=1.25, d=5.6)
+
+    def update(t):
+        a.update(t)
+        for j, x, y, off, v, ph in notes:
+            z = 4.3 + off - v * (t - s.at + 0.75)
+            if z <= 0.02:
+                j.location = (x, y, 0.015)
+                j.rotation_euler = (0, 0, ph)
+            else:
+                j.location = (x + 0.20 * math.sin(2.6 * t + ph), y, z)
+                j.rotation_euler = (0.9 * math.sin(3.1 * t + ph), 0.9 * math.cos(2.7 * t + ph), ph + 0.8 * t)
+        cam(t)
+    return update
+
+
 def cover(s):
     """The still for the cover of a Short: a big face, the thing of the story, room for words in the upper half."""
     a = s.man()
@@ -742,7 +1055,7 @@ def cover(s):
     return update
 
 
-ACTS = {f.__name__: f for f in (talk, loop, thing, hero, number, money, share, year, words, two, desk, walk, group, news, bars, cover)}
+ACTS = {f.__name__: f for f in (talk, loop, thing, hero, number, money, share, year, words, two, desk, walk, group, news, bars, stamp, trend, queue, clock, make, run, rain, cover)}
 
 
 def build(d, vertical=True):

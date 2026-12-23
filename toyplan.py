@@ -46,6 +46,97 @@ GROUP = re.compile(r"^(everybody|everyone|customers|people|crowd|fans|workers|em
 DEAL = re.compile(r"^(deal|agreed|agreement|signed|partners|partnership|merged|together|bought|sold)$")
 OTHER = re.compile(r"^(boss|rival|partner|manager|president|brother|founder|colleague|company|bank|lawyer|competitor|he|she|they)$")
 
+# What a word can be PLAYED as. (word, words that must follow, words that must not follow, play)
+NOT = {"no", "not", "never", "nobody", "without", "would", "could", "might", "if", "almost", "nearly", "until", "hardly", "neither", "none", "nothing", "didn't", "wasn't", "weren't",
+       "couldn't", "wouldn't", "don't", "doesn't", "cannot", "can't", "should", "may", "to"}
+STAMPS = {"refused": "REFUSED", "rejected": "REJECTED", "banned": "BANNED", "bankrupt": "BANKRUPT", "bankruptcy": "BANKRUPT", "cancelled": "CANCELLED", "canceled": "CANCELLED",
+          "illegal": "ILLEGAL", "denied": "DENIED", "fired": "FIRED", "guilty": "GUILTY", "failed": "FAILED", "forbidden": "FORBIDDEN", "unacceptable": "REFUSED"}
+GOOD_STAMPS = {"approved": "APPROVED", "patented": "PATENTED", "patent": "PATENTED", "accepted": "ACCEPTED", "signed": "SIGNED"}
+TRADE = re.compile(r"^(sales?|prices?|shares?|stocks?|profits?|revenues?|value|numbers?|demand|business|company|market|popularity|economy|orders?|costs?|customers|sold|brand)$")
+RISE = re.compile(r"^(grew|rose|soared|doubled|tripled|climbed|growing|boomed|skyrocketed|exploded|rising)$")
+FALL = re.compile(r"^(fell|dropped|crashed|collapsed|plunged|sank|shrank|tumbled|falling|shrinking|declined)$")
+MAKES = re.compile(r"^(built|made|invented|created|designed|constructed|repaired|assembled|building|making|inventing)$")
+FIGHTS = re.compile(r"^(fought|fight|fighting|war|battle|sued|suing|argued|enemies|feud|rivals)$")
+RUNS = re.compile(r"^(rushed|raced|hurried|escaped|fled|chased|chasing|racing|rushing)$")
+RICH = re.compile(r"^(rich|fortune|millionaires?|billionaires?|wealthy|jackpot|richest)$")
+QUEUES = re.compile(r"^(queued?|queues|queuing)$")
+TIME = re.compile(r"^(years|months|weeks|decades|hours)$")
+SAYS = [(re.compile(p), pose) for p, pose in (
+    (r"^(no|not|never|nobody|nothing|none|wrong|impossible|refused|nowhere|n't|didn't|wasn't|couldn't|wouldn't|don't|isn't|can't)$", "no"),
+    (r"^(you|your|yours|yourself)$", "point_you"), (r"^(huge|giant|enormous|whole|entire|world|everywhere|biggest|largest|massive|big|all|everything|everyone|everybody)$", "wide"),
+    (r"^(small|tiny|little|smallest|smaller|bit|tiniest)$", "tiny"), (r"^(stop|stopped|wait|but|however|except|unless|instead)$", "stop"),
+    (r"^(why|how|who|what|strange|nobody's|reason|whether|puzzled)$", "shrug"), (r"^(think|thought|wondered|maybe|perhaps|idea|plan|knew|know|remember|realised|realized|believed)$", "thinking"),
+    (r"^(yes|right|exactly|worked|perfect|good|great|correct|true|agreed|best|success)$", "thumbs_up"), (r"^(one|first|only|top|number|once|up|higher|above)$", "point_up"),
+    (r"^(love|loved|heart|favourite|favorite|family|friend|friends|dear|proud|thank|wife|mother|dream|dreamed)$", "heart"), (r"^(strong|power|powerful|won|win|winner|champion|beat|strength|tough)$", "flex"),
+    (r"^(mistake|disaster|sorry|shame|worst|stupid|terrible|forgot|unfortunately|embarrassing|sadly)$", "facepalm"), (r"^(laughed|laughing|funny|joke|joked)$", "belly"),
+    (r"^(applauded|cheered|clapped|celebrated|bravo|congratulations|applause)$", "clap"), (r"^(this|these|here|look|see|that|called|named)$", "presenting"),
+    (r"^(afraid|scared|panic|shocked|crazy|unbelievable|incredible|suddenly|exploded)$", "hands_on_head"), (r"^(angry|furious|fight|fought|attack|rage)$", "fists_up"))]
+LOWKEY = {"thumbs_up", "flex", "heart", "clap", "belly"}       # never while the feeling is a sad one
+
+
+def meanings(words, sec):
+    """Moments the words themselves describe: [(points, second, item)]. A sentence that says it did NOT happen is not played."""
+    ws, out = cutaway._spread(words), []
+    bare = [cutaway._bare(w[0]) for w in ws]
+    for i, (w, s, _e) in enumerate(ws):
+        b = bare[i]
+        near = bare[max(0, i - 9):i + 8]
+        nxt = bare[i + 1] if i + 1 < len(bare) else ""
+        prev = bare[i - 1] if i else ""
+        if set(bare[max(0, i - 4):i]) & NOT and not (b == "no" and prev == "said"):
+            continue
+        play = None
+        if b == "no" and prev in ("said", "answered", "says"):
+            play = dict(show="stamp", word="NO", good=False)
+        elif b in STAMPS and not (b == "failed" and nxt == "to") and not (b == "fired" and nxt in ("up", "at", "a", "the")) and not (b.startswith("bankrupt") and nxt in ("auction", "court", "judge")):
+            play = dict(show="stamp", word=STAMPS[b], good=False)
+        elif b in GOOD_STAMPS and prev not in ("the", "no", "first") and not (b == "patent" and prev not in ("a", "got", "his", "her")):
+            play = dict(show="stamp", word=GOOD_STAMPS[b], good=True)
+        elif b == "sold" and nxt == "out":
+            play = dict(show="stamp", word="SOLD OUT", good=True)
+        elif b in ("closed", "shut") and nxt in ("", "down", "for", "forever", "the", "its", "in", "their") and any(x in near for x in ("store", "stores", "shop", "shops", "company", "factory", "business", "restaurant")):
+            play = dict(show="stamp", word="CLOSED", good=False)
+        elif (RISE.match(b) or FALL.match(b)) and any(TRADE.match(x) for x in near) and nxt not in ("asleep", "in", "off", "out", "into", "from", "on"):
+            play = dict(show="trend", up=bool(RISE.match(b)))
+        elif MAKES.match(b):
+            goal = next((x for x in bare[i + 1:i + 7] if x in objects.KEYWORDS and x not in ("dollars", "won", "idea", "founder", "invented", "late")), None)
+            if goal:
+                play = dict(show="make", name=objects.ALIAS.get(objects.KEYWORDS[goal], objects.KEYWORDS[goal]))
+            elif any(x in ("company", "business", "empire", "firm", "chain") for x in bare[i + 1:i + 6]):
+                play = dict(show="make", name="store")
+        elif FIGHTS.match(b) and prev not in ("world", "civil", "cold", "the") and nxt not in ("i", "ii", "one", "two"):
+            play = dict(show="fight")
+        elif RUNS.match(b) or (b == "ran" and nxt in ("to", "away", "after", "back", "home")):
+            play = dict(show="run", chase=b in ("chased", "chasing", "escaped", "fled") or nxt == "after")
+        elif RICH.match(b):
+            play = dict(show="rain")
+        elif QUEUES.match(b) or (b in ("line", "lines") and prev in ("in", "long", "waiting", "stood", "the") and any(x in near for x in ("wait", "waited", "waiting", "stood", "customers", "people", "outside", "long"))):
+            play = dict(show="queue")
+        elif b == "laughed" or (b == "laughing" and prev in ("was", "were", "started", "kept")):
+            play = dict(show="laugh")
+        elif (TIME.match(b) and (nxt in ("later", "passed", "went", "of") or prev in ("for", "many", "several", "few"))) or b in ("waited", "overnight"):
+            play = dict(show="clock")
+        if play:
+            out.append(({"stamp": 5.0, "trend": 5.1, "queue": 5.1, "fight": 4.9, "make": 4.5, "laugh": 5.1, "run": 5.0, "rain": 4.7, "clock": 4.2}[play["show"]], s, play))
+    return out
+
+
+def says(words, a, b, emo):
+    """Gestures that follow the words of a shot: [(second in the shot, pose)], at most one every 0.8 seconds."""
+    out, last = [], ""
+    for w, s, _e in cutaway._spread(words):
+        if not a - 0.05 <= s < b - 0.45:
+            continue
+        x = cutaway._bare(w)
+        pose = next((p for r, p in SAYS if r.match(x)), None)
+        if not pose or pose == last or (pose in LOWKEY and emo in ("sad", "worried", "angry", "shocked")):
+            continue
+        if out and s - a - out[-1][0] < 0.8:
+            continue
+        out.append([round(max(0.0, s - a), 3), pose])
+        last = pose
+    return out[:3]
+
 
 def place_for(desc, seed=0):
     """The toy place (toy/sets.py) that fits the description of a scene."""
@@ -124,8 +215,18 @@ def _moments(sc, words, sec, state, first, vertical=True):
     marks = sc.get("pops") or []
     pops = objects.pops(words, sec, marks, start=0.0, gap=2.4, most=3, memory=state["objects"])
     out, taken = [], []
-    for pts, t0, t1, item in sorted(cutaway.candidates(words, sec, pops, {m[1] for m in marks}), key=lambda c: (-c[0], c[1])):
+    most = 1 if vertical else 3
+    offers = cutaway.candidates(words, sec, pops, {m[1] for m in marks})
+    offers += [(pts - 0.7 * state["plays"].get(it["show"], 0), s - 0.1, s + 1.5, it) for pts, s, it in meanings(words, sec)]
+    for pts, t0, t1, item in sorted(offers, key=lambda c: (-c[0], c[1])):
         show = item["show"]
+        if show == "hero" and item["name"].startswith("stamp_"):        # (the 2D sticker is a real stamp here)
+            item = dict(show="stamp", word=item["name"][6:].upper().replace("_", " "), good=False)
+            t0, show = item.setdefault("t", t0 + 0.08), "stamp"
+        if show in PLAYS and state["plays"].get(show, 0) + sum(1 for o in out if o[2]["show"] == show) >= (most + 1 if show == "stamp" else most):
+            continue
+        if show in PLAYS:
+            item = dict(item, t=item.get("t", t0 + 0.1))
         key = {"hero": lambda: item["pop"][0] + 0.05, "words": lambda: t0 + 0.12, "year": lambda: t0 + 0.35}.get(show, lambda: item["t"])()
         if first and key < 2.6:
             continue
@@ -150,13 +251,36 @@ def _moments(sc, words, sec, state, first, vertical=True):
             state["shown"][item["name"]] = state["shown"].get(item["name"], 0) + 1
         elif item["show"] == "words":
             state["said"].add(" ".join(cutaway._bare(w) for w, _ in item["words"]))
+        elif item["show"] in PLAYS:
+            state["plays"][item["show"]] = state["plays"].get(item["show"], 0) + 1
     return sorted(out, key=lambda m: m[0])
+
+
+PLAYS = {"stamp", "trend", "make", "fight", "run", "rain", "queue", "laugh", "clock"}
 
 
 def _act_for(item, sc, emo, rnd, state):
     """The play for one moment: its fields for toy/acts.py."""
     show = item["show"]
     bad = item.get("low") or emo in ("sad", "worried", "shocked", "angry")
+    if show == "stamp":
+        return dict(act="stamp", word=item["word"], good=item["good"], emo2="excited" if item["good"] else emo if bad else "shocked")
+    if show == "trend":
+        return dict(act="trend", up=item["up"], emo2="excited" if item["up"] else "shocked")
+    if show == "make":
+        return dict(act="make", name=item["name"], emo2=emo if bad else "excited")
+    if show == "fight":
+        return dict(act="two", how="fight", emo2="angry")
+    if show == "run":
+        return dict(act="run", chase=item["chase"], emo2="shocked" if item["chase"] else emo if bad else "excited")
+    if show == "rain":
+        return dict(act="rain", emo2="excited")
+    if show == "queue":
+        return dict(act="queue", emo2="happy")
+    if show == "laugh":
+        return dict(act="group", laugh=True, crowd_emo="excited", emo2="sad")
+    if show == "clock":
+        return dict(act="clock", emo2=emo)
     if show in ("money", "count", "share"):
         d = {k: item[k] for k in ("value", "decimals", "comma", "prefix", "suffix", "label")}
         d["low"] = bool(item.get("low"))
@@ -209,7 +333,7 @@ def _filler(sc, words, a, b, k, emo, rnd, state):
     if k == 0 and sc.get("action") in ("walk_in", "walk_across") and state["last"] != "walk":
         return dict(d, act="walk")
     if (any(GROUP.match(w) for w in low) or extras >= 2) and state["last"] != "group" and rnd.random() < 0.75:
-        return dict(d, act="group", crowd_emo=emo if emo in ("angry", "sad", "worried", "shocked") else "excited")
+        return dict(d, act="group", crowd_emo=emo if emo in ("angry", "sad", "worried", "shocked") else "excited", says=says(words, a, b, emo))
     if any(DEAL.match(w) for w in low) and state["last"] != "two" and state["deals"] < 2:
         state["deals"] += 1
         return dict(d, act="two", how="deal")
@@ -222,12 +346,14 @@ def _filler(sc, words, a, b, k, emo, rnd, state):
     d.update(act="talk", frame=frame, move=rnd.choice(MOVES), extras=extras if frame in ("wide", "medium", "high") else 0)
     if sc.get("effect") == "confetti":
         d["effect"] = "confetti"
+    d["says"] = says(words, a, b, emo)
     return d
 
 
 SOUND = {"thing": [(-0.27, "swish"), (0.0, "pop")], "hero": [(-0.26, "swish"), (0.0, "boom")], "number": [(-0.2, "pop"), (0.42, "ding")], "share": [(-0.25, "pop"), (0.7, "ding")],
          "money": [(-0.2, "whoosh"), (0.45, "kaching")], "year": [(0.05 + 0.13 * k, "tick") for k in range(7)] + [(0.98, "pop")], "news": [(0.0, "whoosh"), (0.5, "pop")],
-         "bars": [(0.0, "swish"), (0.3, "pop"), (0.6, "pop")], "two": [], "desk": [(-0.05, "tick")], "group": [(0.0, "murmur")], "walk": [], "talk": [], "words": [], "loop": []}
+         "bars": [(0.0, "swish"), (0.3, "pop"), (0.6, "pop")], "stamp": [(-0.24, "whoosh"), (0.0, "boom")], "trend": [(-0.2, "zip"), (0.9, "ding")], "queue": [(0.0, "murmur")],
+         "clock": [(0.12 * k, "tick") for k in range(14)], "make": [], "run": [], "rain": [(0.0, "kaching"), (0.5, "sparkle")], "two": [], "desk": [(-0.05, "tick")], "group": [(0.0, "murmur")], "walk": [], "talk": [], "words": [], "loop": []}
 
 
 def sounds(shot):
@@ -240,6 +366,17 @@ def sounds(shot):
         ev = [(t + at + 0.15, "slide_down")]
     if act == "number" and shot.get("low"):
         ev.append((t + at + 0.8, "deflate"))
+    if act == "trend" and not shot.get("up"):
+        ev = [(t + at - 0.1, "slide_down"), (t + at + 0.85, "boom")]
+    if act == "make":
+        gap = 0.42 if shot["sec"] > 1.9 else 0.32
+        ev = [(t + at + gap * k, "tick" if k < 2 else "pop") for k in range(3)] + [(t + at + gap * k, "step") for k in range(3)] + [(t + at + 2 * gap + 0.3, "sparkle")]
+    if act == "run":
+        ev = [(t + 0.05 + 0.25 * k, "step") for k in range(int(shot["sec"] / 0.25))] + [(t, "zip")]
+    if act == "two" and shot.get("how") == "fight":
+        ev = [(t + at + 0.62 * k, "pop" if k % 2 else "boom") for k in range(6) if at + 0.62 * k < shot["sec"] - 0.1]
+    if act == "clock":
+        ev = [x for x in ev if x[0] < t + shot["sec"] - 0.1]
     if act == "words":
         ws = shot["words"]
         ev = [(t + x, "tick" if k < len(ws) - 1 else "boom") for k, (_w, x) in enumerate(ws)]
@@ -264,7 +401,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     colors = _hexes(brand, seed)
     text = " ".join(s["narration"] for s in scenes).lower()
     festive = "christmas" in text or "santa" in text
-    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed}
+    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}}
     total = sum(v[1] for v in voiced)
     w, h = (1080, 1920) if vertical else (1920, 1080)
     shots, offset = [], 0.0
@@ -333,7 +470,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                 d = dict(shots[0], ending=True) if shots and shots[0]["act"] == "loop" else dict(act="talk", emo2=emo, at=0.4, **base)
             else:
                 d = dict(base, **d)
-                if d["act"] in ("hero", "number", "share", "words", "year", "bars", "news"):
+                if d["act"] in ("hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend"):
                     state["stage"] += 1
                     c = STAGES[state["stage"] % len(STAGES)]
                     if d.get("low"):
@@ -367,7 +504,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         if d["act"] not in ("money", "news") and all(abs(d["t0"] - x[0]) > 0.22 for x in ev):
             ev.append((d["t0"], "swish" if k % 2 == 0 else "tick"))
     mute = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] == "words"]
-    free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk")]
+    free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue")]
     return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free}
 
 
@@ -396,7 +533,7 @@ def describe(plan):
     """One line per shot, for people."""
     out = []
     for d in plan["shots"]:
-        more = d.get("name") or d.get("headline") or " ".join(w for w, _ in d.get("words", [])) or (
+        more = d.get("name") or d.get("headline") or d.get("word") or (("up" if d["up"] else "down") if "up" in d else "") or " ".join(f"{q}@{x}" for x, q in d.get("says") or []) or " ".join(w for w, _ in d.get("words", [])) or (
             f"{d.get('prefix', '')}{d['value']}{d.get('suffix', '')} {d.get('label', '')}" if "value" in d else "")
         out.append(f"{d['t0']:6.2f} {d['sec']:4.1f}s {d['act']:7s} {d.get('way') or d.get('how') or d.get('frame') or '':7s} {d['place']:10s} {d['emo']:>8s}->{d.get('emo2', ''):8s} {more}")
     return "\n".join(out)
