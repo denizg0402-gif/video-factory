@@ -149,12 +149,13 @@ def tube(points, r, material, parent=None, loc=(0, 0, 0), name="tube"):
     return ob
 
 
-def text3d(s, size, material, parent=None, loc=(0, 0, 0), rot=(math.pi / 2, 0, 0), deep=0.02, name="text"):
+def text3d(s, size, material, parent=None, loc=(0, 0, 0), rot=(math.pi / 2, 0, 0), deep=0.02, name="text", fat=0.0):
+    """fat: how much the letters are blown up (the dark copy behind a sign)."""
     cu = bpy.data.curves.new(name, "FONT")
     cu.body, cu.size, cu.extrude, cu.bevel_depth = s, size, deep, min(0.008, size * 0.03)
     cu.align_x, cu.align_y = "CENTER", "CENTER"
     if os.path.exists(FONT):
-        cu.offset = -cu.bevel_depth * 0.9   # the rounded edge must not fill the holes of the letters
+        cu.offset = fat - cu.bevel_depth * 0.9   # the rounded edge must not fill the holes of the letters
         cu.font = bpy.data.fonts.load(FONT, check_existing=True)
     ob = bpy.data.objects.new(name, cu)
     bpy.context.scene.collection.objects.link(ob)
@@ -202,6 +203,15 @@ def shade(c, k):
     return tuple(int(max(0, min(255, v * k if k <= 1 else v + (255 - v) * (k - 1)))) for v in c[:3])
 
 
+def warm(c):
+    """Skin as the film shows it: pale tones turn grey under bright light, so they get more colour."""
+    import colorsys
+    if isinstance(c, str):
+        c = tuple(int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c[:3]))
+    return tuple(int(255 * x) for x in colorsys.hsv_to_rgb(h, min(0.72, s * 1.35 + 0.10), v))
+
+
 class Person:
     """look: the same words as the 2D characters (rig.clean_look): gender, hat, hair, mustache, beard, glasses, suit, tie, hat_color, skin,
     hair_color, skirt, lips, blouse."""
@@ -212,7 +222,7 @@ class Person:
         base = look.get("suit", "#23407a")
         suit = mat(base, 0.62)
         dark = mat(look.get("trousers") or shade(base, 0.42), 0.65)
-        white, skin = mat(look.get("blouse") if self.female and look.get("blouse") else "#f7f4ee", 0.6), mat(look.get("skin", "#eab894"), 0.42, soft=0.12)
+        white, skin = mat(look.get("blouse") if self.female and look.get("blouse") else "#f7f4ee", 0.6), mat(warm(look.get("skin", "#eab894")), 0.42, soft=0.12)
         ink = mat("#221d24", 0.35)
         self.root = joint(name + "_root", loc)
         self.hips = joint(name + "_hips", (0, 0, 0), self.root)
@@ -301,10 +311,13 @@ class Person:
             ball((0.014, 0.006, 0.016), mat("#ffffff", 0.2, glow=1.2), pup, (0.016, -0.023, 0.026), n=12, name="spark")
             lid = ball((0.082, 0.038, 0.105), skin, e, (0, 0, 0), n=30, name="lid")
             lid.scale = (0.082, 0.038, 0.0001)
+            line = joint(self.name + "_line%d" % s, (0, 0, 0), e)   # the dark edge of the upper lid: eyes stay readable on every skin
+            tube([(math.cos(a) * 0.080, -0.016 - 0.012 * math.sin(a), math.sin(a) * 0.103) for a in [math.radians(18 + 18 * k) for k in range(9)]],
+                 0.0075 if not self.female else 0.0095, ink, line, name="lidline")
             if self.female:
                 for k in range(3):
                     tube([(s * (0.045 + 0.016 * k), -0.018, 0.075 - 0.030 * k), (s * (0.075 + 0.020 * k), -0.030, 0.105 - 0.038 * k)], 0.0065, ink, e, name="lash")
-            self.eyes.append((e, pup, lid))
+            self.eyes.append((e, pup, lid, line))
             br = joint(self.name + "_brow%d" % s, self._on(s * 0.38, 0.40, 0.012), h)
             br.rotation_euler = (0, 0, s * 0.38)
             thick = 0.0165 if not self.female else 0.011
@@ -423,10 +436,10 @@ class Person:
             elif style == "bob":
                 ball((0.485, 0.33, 0.44), hair, h, (0, 0.17, -0.10), n=40, name="back")
                 for s in (-1, 1):
-                    ball((0.085, 0.16, 0.24), hair, h, (s * 0.415, -0.06, -0.08), (0, s * 0.1, 0), n=24, name="side")
+                    ball((0.13, 0.27, 0.33), hair, h, (s * 0.375, 0.02, -0.10), (0, s * 0.08, 0), n=30, name="side")
             elif style == "ponytail":
                 ball((0.10, 0.10, 0.08), mat(look.get("tie", "#e8b23a"), 0.5), h, (0, 0.44, 0.22), n=22, name="band")
-                ball((0.13, 0.13, 0.34), hair, h, (0, 0.60, -0.02), (-0.35, 0, 0), n=28, name="tail")
+                ball((0.14, 0.14, 0.36), hair, h, (0.20, 0.50, -0.02), (-0.30, -0.45, 0), n=28, name="tail")
             else:
                 ball(0.19, hair, h, (0, 0.16, 0.52), n=32, name="bun")
             return

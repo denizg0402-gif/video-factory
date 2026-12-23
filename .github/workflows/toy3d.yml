@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: {what: [things, people, poses, sets]}
+      matrix: {what: [things, people, poses, sets, peek0, peek1, peek2]}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/cache@v4
@@ -32,6 +32,11 @@ jobs:
       - name: Pictures
         run: |
           if ! grep -q "all\|${{ matrix.what }}" tests/toy_trigger.txt; then echo "not asked"; mkdir -p jpg; echo skip > jpg/skip.txt; exit 0; fi
+          case "${{ matrix.what }}" in peek*)
+            K=$(echo "${{ matrix.what }}" | tr -d a-z)
+            ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- tests/toy_peek_$K.json out/ 0 99999 0.42 peek 2>&1 | grep -E "SHOT|DRAWN|rror" | cut -c1-1500 | tee toy_log.txt
+            mkdir -p jpg; for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -vf eq=saturation=1.28:contrast=1.06 -q:v 3 "jpg/toy_${{ matrix.what }}_$(basename "${f%.png}").jpg"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt; exit 0 ;;
+          esac
           ~/blender/blender -b --python-exit-code 1 --python toy/catalog.py -- ${{ matrix.what }} out/ 2>&1 | grep -vE "^(Fra|Info|Saved|Blender|$)" | cut -c1-400 | tail -60 | tee toy_log.txt
           mkdir -p jpg; for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -q:v 3 "jpg/toy_$(basename "${f%.png}").jpg"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt
       - uses: actions/upload-artifact@v4

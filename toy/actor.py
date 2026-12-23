@@ -68,7 +68,7 @@ def mix(a, b, q):
     return a + (b - a) * q
 
 
-BASE = {"pose": "down", "emo": "neutral", "turn": (0, 0, 0), "gaze": (0, 0), "x": 0.0, "y": 0.0, "z": 0.0, "face": 0.0, "lean": (0, 0), "size": 1.0}
+BASE = {"pose": "down", "emo": "neutral", "turn": (0, 0, 0), "gaze": (0, 0), "x": 0.0, "y": 0.0, "z": 0.0, "face": 0.0, "lean": (0, 0), "size": 1.0, "tip": 0.0}
 
 
 class Actor:
@@ -116,11 +116,12 @@ class Actor:
             return a, b, 1.0
         return a, b, (t - b["t"]) / b.get("dur", 0.34)
 
-    def update(self, t):
+    def update(self, t, heard=None):
+        """heard: the second of the voice, when the acting runs on another clock."""
         p = self.p
         a, b, q = self._at(t)
         soft, bouncy = ease(q), spring(q)
-        loud = self.loud(t)
+        loud = self.loud(t if heard is None else heard)
         wave = lambda hz, ph=0.0: math.sin(2 * math.pi * hz * t + self.phase + ph)  # noqa: E731
         gain = mix(GESTURE[a["emo"]], GESTURE[b["emo"]], soft)
         # place
@@ -147,7 +148,7 @@ class Actor:
         z += abs(math.sin(step)) * 0.045 if step is not None else 0
         z += 0.010 * max(0.0, wave(1.9)) * loud * gain
         p.root.location = (x, y, z)
-        p.root.rotation_euler = (0, 0, D(face))
+        p.root.rotation_euler = (D(mix(a["tip"], b["tip"], min(1.0, max(0.0, q)) ** 2)), 0, D(face))
         s = mix(a["size"], b["size"], bouncy)
         squash = 1.0
         for t0, hgt, dur in self.hops:
@@ -192,14 +193,16 @@ class Actor:
         gx, gy = mix(a["gaze"], b["gaze"], out(q * 1.8))
         gx += 0.12 * math.sin(math.floor(t * 0.9 + self.phase) * 12.9)
         shut = max([1 - abs(t - bt) / 0.085 for bt in self.blinks if abs(t - bt) < 0.085] or [0.0])
-        for e, pup, lid in p.eyes:
+        for e, pup, lid, line in p.eyes:
             e.scale = (mood[2], 1, mood[2])
             pup.location = (max(-1, min(1, gx)) * 0.026, -0.020, max(-1, min(1, gy)) * 0.032)
             c = max(mood[3], min(1.0, shut * 1.5))
             lid.scale = (0.082, 0.038, max(0.0001, 0.105 * (1.0 if c > 0.6 else 0.0)))
+            line.location, line.scale = ((0, 0, 0), (1, 1, 1)) if c <= 0.6 else ((0, -0.022, 0.0), (1, 1, -0.32))   # closed: a small arc
             if c <= 0.6 and mood[3] > 0.08:   # half-closed: the lid ball is lifted so that it covers the upper part
                 lid.scale = (0.0825, 0.0385, 0.105 * 0.62)
                 lid.location = (0, 0.0, 0.105 * (1.0 - mood[3] * 0.9))
+                line.location, line.scale = (0, -0.006, 0.105 * (0.42 - mood[3] * 0.9)), (1.0, 1, 0.55)
             else:
                 lid.location = (0, 0, 0)
         odd = 6 if b["emo"] in ("smug", "thinking") else 0

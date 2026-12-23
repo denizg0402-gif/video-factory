@@ -32,7 +32,8 @@ def lights(mood="day", power=1.0):
         return ob
     area((-2.6, -3.4, 4.2), (45, 0, -36), 1.8, 400, key)
     area((3.4, -2.6, 2.6), (62, 0, 54), 3.2, 110, fill)
-    area((1.8, 2.6, 3.7), (-52, 0, 150), 1.4, 230, rim)
+    area((1.9, 2.3, 3.5), (-58, 0, -34), 1.2, 260, rim)      # from behind: a bright edge on hair and shoulders
+    area((-2.1, 2.3, 3.3), (-58, 0, 40), 1.0, 120, rim)
     w = bpy.data.worlds.new("w")
     bpy.context.scene.world = w
     w.use_nodes = True
