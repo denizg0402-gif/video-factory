@@ -1060,15 +1060,16 @@ def scene_sounds(members, length, gag, gag_at, effect, n_extras):
 
 
 # ---------------------------------------------------------------- full-screen chapter card
-CARD_COLORS = [(230, 72, 51), (36, 123, 160), (242, 177, 52), (91, 170, 98), (142, 84, 170), (240, 120, 40)]
-
-
-def chapter_card(out, w, h, number, title, sec=1.7, seed=0):
+def chapter_card(out, w, h, number, title, sec=1.7, seed=0, thing=None):
     """Bold animated card between chapters: big number slams in, title slides up. A clear 'new part'
-    moment that resets the viewer's attention."""
+    moment that resets the viewer's attention. seed: the look of this video (colours, pattern), so two videos never share the
+    same set of cards; thing: an object of the chapter that lands beside the number (objects.py)."""
     import fx
     from PIL import ImageFont
-    col = CARD_COLORS[number % len(CARD_COLORS)]
+    looks = [k for k in cutaway.THEMES if k != "cream"]
+    item = {"theme": looks[(number + seed) % len(looks)], "texture": ("rays", "dots", "stripes")[(seed // 7) % 3]}
+    accent = cutaway.THEMES[item["theme"]][2]
+    thing = thing if thing and objects.exists(thing) else None
     frames = max(2, int(round(sec * FPS)))
     small = ImageFont.truetype(fx.big_font_path(), int(h * 0.055))
     words = title.upper().split()
@@ -1094,15 +1095,9 @@ def chapter_card(out, w, h, number, title, sec=1.7, seed=0):
     try:
         for fi in range(frames):
             t = fi / FPS
-            img = Image.new("RGB", (w, h), col)
+            img = cutaway._stage(w, h, item, t, sec)
             d = ImageDraw.Draw(img)
-            rot = t * 0.5
-            cx, cy = w / 2, h * 0.42
-            for k in range(14):
-                a = rot + k * math.pi / 7
-                d.polygon([(cx, cy), (cx + math.cos(a) * w * 1.5, cy + math.sin(a) * w * 1.5),
-                           (cx + math.cos(a + 0.12) * w * 1.5, cy + math.sin(a + 0.12) * w * 1.5)],
-                          fill=tuple(min(255, c + 22) for c in col))
+            cx, cy = w * (0.5 if not thing else 0.40), h * 0.42
             slam = min(1.0, t / 0.18)
             scale = 2.2 - 1.2 * slam if slam < 1 else 1 + 0.03 * math.sin((t - 0.18) * 10) * math.exp(-(t - 0.18) * 4)
             f = ImageFont.truetype(fx.big_font_path(), max(10, int(h * 0.30 * scale)))
@@ -1112,12 +1107,21 @@ def chapter_card(out, w, h, number, title, sec=1.7, seed=0):
                    stroke_fill=(30, 25, 30))
             d.text((cx, cy - h * 0.2 * scale), "CHAPTER", font=small, fill=(255, 255, 255), anchor="mm",
                    stroke_width=4, stroke_fill=(30, 25, 30))
+            if thing:
+                s = cutaway._spring((t - 0.18) / 0.45) if t > 0.18 else 0
+                if s > 0.03:
+                    art = objects.draw(thing, int(h * (0.40 if w > h else 0.24)))
+                    art = art.resize((max(2, int(art.width * s)), max(2, int(art.height * s))), Image.BILINEAR)
+                    art = art.rotate(6 * math.sin(t * 3), resample=Image.BICUBIC)
+                    img.paste(art, (int(w * 0.655 - art.width / 2), int(h * 0.40 - art.height / 2)), art)
+                    d = ImageDraw.Draw(img)
+            cx = w / 2
             up = 1 - min(1.0, max(0.0, (t - 0.15) / 0.35)) ** 0.5
             ty = h * 0.72 + up * h * 0.3
             for i, ln in enumerate(lines[:3]):
                 yy = ty + i * tsize * 1.08
                 d.text((cx + 6, yy + 6), ln, font=tf, fill=(0, 0, 0), anchor="mm")
-                d.text((cx, yy), ln, font=tf, fill=(255, 236, 120), anchor="mm", stroke_width=max(3, tsize // 14),
+                d.text((cx, yy), ln, font=tf, fill=accent, anchor="mm", stroke_width=max(3, tsize // 14),
                        stroke_fill=(30, 25, 30))
             if fi >= frames - 4:  # quick fade to white into the next shot
                 img = Image.blend(img, Image.new("RGB", (w, h), (255, 255, 255)), (fi - frames + 5) / 5)

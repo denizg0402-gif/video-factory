@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zlib
 
 import edge_tts
 import requests
@@ -1008,6 +1009,8 @@ def main():
             voiced[i] = add_beat(voiced[i], 0.4)
             s["_beat"] = 0.4
     prev_bg = None
+    look = zlib.crc32(data["title"].encode()) % 997   # every video has its own colours, poses, camera moves and patterns
+    scene_mod.cutaway.STATE["count"] = look
     for i, scene in enumerate(data["scenes"]):
         words, length, wav = voiced[i]
         words = fx.punctuate(words, scene["narration"])  # captions end chunks at full stops
@@ -1038,7 +1041,7 @@ def main():
                     scene[key] = data["scenes"][0].get(key)
                 scene["show_character"] = True  # the narrator stands where the first frame begins
             else:
-                bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=i)
+                bg, kind = pick_background(scene, i, W_, H_, pool, allow_new=True, seed=look * 100 + i)
             if i == 0:
                 first_bg = bg
                 scene["action"], scene["show_character"] = "stand", True  # the first frame shows the character
@@ -1050,7 +1053,7 @@ def main():
             # the channel's name plate: once, after the viewer got something for it
             scene["_badge"] = not badged and not last and offset + length > 0.5 * sum(v[1] for v in voiced)
             punches, shakes = scene_mod.safe_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
-                                                    shot_len=length + 1 if last else 2.6, seed=i, flash=False,
+                                                    shot_len=length + 1 if last else 2.6, seed=look * 100 + i, flash=False,
                                                     whip=whip,
                                                     first_framing="medium" if i == 0 or last else None)
             if whip:

@@ -12,6 +12,7 @@ import random
 import re
 import shutil
 import time
+import zlib
 
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
@@ -1048,13 +1049,16 @@ def main():
             voiced[k] = add_beat(voiced[k])
             sc["_beat"] = BEAT_SEC
     offset, n_scene, badges = 0.0, 0, []
+    look = zlib.crc32(o["title"].encode()) % 997   # every video has its own colours, poses, camera moves and patterns
+    scene_mod.cutaway.STATE["count"] = look
     total = max(1.0, sum(v[1] for v in voiced) + CARD_SEC * (len(chapters) - 1))
     extras, fx_events = [], []   # on-screen boxes/cards and their sound effects
     for ci, scenes in enumerate(chapters):
         if ci > 0:
             # full-screen chapter card: a clear 'new part' moment that resets attention
             card = WORK / f"card_{ci}.mp4"
-            scene_mod.chapter_card(card, W, H, ci + 1, titles[ci], CARD_SEC, seed=ci)
+            thing = next((m[1] for sc in scenes for m in sc.get("pops") or []), None)
+            scene_mod.chapter_card(card, W, H, ci + 1, titles[ci], CARD_SEC, seed=look, thing=thing)
             silence = WORK / f"card_{ci}.wav"
             run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{CARD_SEC:.3f}",
                  "-c:a", "pcm_s16le", str(silence)])
@@ -1086,7 +1090,7 @@ def main():
                 elif last_bg is not None and not visuals.available():
                     bg, kind = Image.open(last_bg).convert("RGB"), "reused background"
                 else:
-                    bg, kind = pick_background(scene, n_scene, W, H, pool, allow_new=True, seed=n_scene)
+                    bg, kind = pick_background(scene, n_scene, W, H, pool, allow_new=True, seed=look * 100 + n_scene)
                     if kind == "ai background":
                         places[place] = pool[-1]
                         last_bg = pool[-1]
@@ -1099,7 +1103,7 @@ def main():
                 punches, shakes = scene_mod.safe_scene(part, W, H, length, scene, words, str(wav), cast, bg,
                                                         shot_len=(OPENER_SEC if n_scene == 0 else FAST_SEG)
                                                         if offset < FAST_FOR else SEG,
-                                                        seed=n_scene, flash=(si == 0), whip=whip)
+                                                        seed=look * 100 + n_scene, flash=(si == 0), whip=whip)
                 pop_times += [(offset + pt, offset + pt + objects.POP_SEC) for pt, _ in scene.get("_pops") or []]
                 pop_times += [(offset + a, offset + b) for a, b in scene.get("_inserts") or []]
                 mute += [(offset + a, offset + b) for a, b in scene.get("_mute") or []]

@@ -244,7 +244,7 @@ def plan(words, sec, pops=(), marks=(), start=0.0, end=None, vertical=False, avo
             state["heroes"][name] = state["heroes"].get(name, 0) + 1
             word = item.get("said") or ""
             many = word.endswith("s") and not word.endswith("ss") and len(word) > 3
-            turn = sum(state["heroes"].values()) % 3
+            turn = state["count"] % 3
             item["way"] = "parade" if many else ("drop", "word", "stage")[turn] if 3 <= len(word) <= 12 else ("drop", "stage")[turn % 2]
         if item["show"] == "year":
             item["from"] = state["year"]
