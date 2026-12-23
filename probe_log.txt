@@ -1,6 +1,98 @@
+===== Why Millions in Japan Eat KFC at Christmas
+  room: groq:openai/gpt-oss-120b: empty answer
+  room: groq:openai/gpt-oss-20b: empty answer
+  rate limited, waiting 22s
+3D storyboard by groq:qwen/qwen3.8-27b: 14 plays for 21 sentences
+    In Japan, Christmas dinner often looks like this. -> drop bucket @dinner neutral
+    A bucket of fried chicken. -> big bucket @chicken amazed
+    And if you did not order it weeks ago, you may be out of luck. -> -
+    About 3.6 million families do it every year. -> crowd  @million excited
+    Some shops sell ten times more than on a normal day. -> up  @ten happy
+    It is a strange tradition. -> -
+    Very few people in Japan are Christian. -> small  @christian neutral
+    Christmas is not even a day off. -> -
+    It goes back to one man. -> -
+    Takeshi Okawara ran the first KFC in the country. -> hold store @kfc excited
+    It opened in 1970. -> -
+    Then he had an idea. -> think lightbulb @idea excited
+    In one version of the story, he heard foreigners say that they missed their turkey. -> -
+    So he offered them the next best bird. -> give bucket @bird happy
+    In 1974 the whole country heard the message: Kentucky for Christmas. -> drop microphone @christmas excited
+    There was no old tradition in the way. -> stamp NO @tradition shocked
+    So KFC simply made one. -> -
+    And the store manager? -> say point_you @manager 
+    He later became the boss of KFC in Japan. -> boss  @boss happy
+    So what is on your table this Christmas? -> say point_you @table thinking
+    Because in Tokyo, millions of people would say: -> crowd  @tokyo excited
+===== He Sold 10% of Apple for $800
+  room: groq:openai/gpt-oss-120b: empty answer
+  room: groq:openai/gpt-oss-20b: empty answer
+  rate limited, waiting 22s
+  room: groq:qwen/qwen3.8-27b: 429 rate limited (retry in 20s): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m95sysrteq6v6yh7
+  room: openrouter:z-ai/glm-5.3:free: 429 rate limited (retry in 3600s): {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r
+3D storyboard by gemini:gemini-3.8-flash: 25 plays for 26 sentences
+    This man owned ten percent of Apple. -> hold apple @owned happy
+    He sold it after twelve days. -> give apple @sold neutral
+    For 800 dollars. -> get cash @800 neutral
+    His name is Ronald Wayne. -> say presenting @ronald neutral
+    In April 1976 he founded Apple, together with Steve Jobs and Steve Wozniak. -> make apple @founded excited
+    He wrote the contract. -> desk contract @wrote neutral
+    He even drew the first logo. -> big apple @logo smug
+    He was 41. -> drop calendar @41 neutral
+    The other two were in their twenties. -> say shrug @twenties neutral
+    He was there so that somebody could decide when they had an argument. -> argue  @argument worried
+    Then Jobs borrowed 15,000 dollars. -> get money_bag @borrowed shocked
+    If the company failed, the bank could come to every partner. -> chase  @bank worried
+    Jobs and Wozniak owned almost nothing. -> say tiny @nothing neutral
+    Wayne had a house. -> drop house @house worried
+    He had already lost one company in his life. -> -
+    So he got out. -> run  @out worried
+    People ask him if he is sorry. -> crowd  @ask neutral
+    He says no. -> say no @no neutral
+    With those two, he believed, he would have become the richest man in the cemetery. -> rich  @richest thinking
+    One thing does hurt. -> smash heart @hurt sad
+    He sold his copy of the contract for 500 dollars. -> give contract @sold sad
+    Later it was sold again. -> clock  @later neutral
+    For more than two and a half million. -> up  @million amazed
+    So would you have stayed? -> say point_you @stayed thinking
+    Think about it. -> think apple @think thinking
+    Because one morning in 1976, -> walk  @morning neutral
+===== Lamborghini Made Tractors. Then He Met Ferrari
+  room: groq:openai/gpt-oss-120b: empty answer
+  room: groq:openai/gpt-oss-20b: empty answer
+3D storyboard by gemini:gemini-3.8-flash: 16 plays for 16 sentences
+    The man who built the first Lamborghini was a tractor maker with a broken Ferrari. -> smash car @broken angry
+    Ferruccio Lamborghini was the son of farmers. -> drop tree @farmers neutral
+    After the war he took old army vehicles, and turned them into tractors. -> make tractor @tractors happy
+    He became so rich that he had a different car for every day of the week. -> rich  @rich excited
+    One of them was a Ferrari. -> get car @ferrari excited
+    He loved it. -> say heart @loved happy
+    But the clutch kept breaking, and he drove to the factory again and again. -> travel car @drove angry
+    So he complained to the boss himself. -> argue  @complained angry
+    As Lamborghini told it later, Enzo Ferrari said that he could drive a tractor, but not a F -> laugh  @tractor shocked
+    There are different versions of that talk. -> say shrug @versions thinking
+    But we know what he did next. -> clock  @next thinking
+    In 1963 he opened his own car factory. -> make factory @factory excited
+    He put a bull on it. -> hold shield @bull smug
+    And his cars became some of the most famous in the world. -> up  @famous excited
+    So be careful how you talk to your customers. -> say point_you @customers neutral
+    One of them may be -> big crown @be smug
+===== One Joke Cost This Jeweler £500 Million
+  room: groq:openai/gpt-oss-120b: empty answer
+  room: groq:openai/gpt-oss-20b: empty answer
   room: gemini:gemini-3.8-flash: 503 {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
-bank: pictures added: How BlackBerry Went From 43 Percent of America to Less Than 1 33 scenes with objects
-LLM tokens this run: gemini-3.6-flash 10796
+  room: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: 429 rate limited (retry in 3600s): {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r
+  room: gemini:gemini-3.6-flash: 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
+  room: gemini:gemini-3.7-flash: 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
+3D storyboard: nobody answered, the rules choose:    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
+LLM tokens this run: gemini-3.8-flash 10582, gpt-oss-120b 17609, gpt-oss-20b 13513, qwen3.8-27b 1559
