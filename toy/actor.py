@@ -39,13 +39,14 @@ POSES = {
     "point_you": (REST, (10, 80, 6, 0)),
     "wide": ((84, 14, 8, 0.3), (84, 14, 8, 0.3)),
     "tiny": ((20, 56, 58, -0.42), (20, 56, 58, -0.42)),
-    "stop": (REST, (22, 46, 84, 0)),
-    "no": (REST, (26, 44, 92, 0.1)),
+    "stop": (REST, (30, 74, 42, 0)),
+    "no": (REST, (48, 42, 104, 0.35)),
     "heart": (REST, (20, 34, 116, -0.52)),
     "facepalm": (REST, (92, 62, 96, 0.75)),
     "flex": ((88, 4, 98, 1), (88, 4, 98, 1)),
     "clap": ((16, 56, 50, -0.45), (16, 56, 50, -0.45)),
     "belly": ((26, 26, 96, -0.7), (26, 26, 96, -0.7)),
+    "eat": ((8, 68, 74, -0.06), (8, 68, 74, -0.06)),
     "hammer": (REST, (14, 112, 26, 0)),
 }
 # brows (angle: + worried, - angry; lift), eye size, lid, mouth curve (1 smile .. -1 frown), smallest opening, nod
@@ -178,7 +179,7 @@ class Actor:
                 up += 17 * math.sin(2 * math.pi * 2.1 * t) * min(1.0, max(0.0, q))
             elif b["pose"] == "type":
                 fwd += 7 * math.sin(2 * math.pi * 5.2 * t + i * math.pi)
-            elif b["pose"] in ("hold_up", "carry", "hands_on_hips", "thinking", "cover_eyes"):
+            elif b["pose"] in ("hold_up", "carry", "hands_on_hips", "thinking", "cover_eyes", "eat", "facepalm", "heart", "belly"):
                 beat *= 0.25
             elif b["pose"] == "shake" and i == 1:
                 fwd += 9 * math.sin(2 * math.pi * 2.4 * t)
