@@ -503,7 +503,7 @@ def year(s):
     a.hop(0.95, 0.12)
     if s.d.get("label"):
         T.text3d(s.d["label"], fit(s.d["label"], 0.34, 1.1), T.mat(s.accent, 0.4), loc=(0, 0.02, 1.02), deep=0.03)
-    cam = camera(s, "wide", z=1.38, up=1.5, d=5.3, move="still")
+    cam = camera(s, "wide", z=1.10, up=1.45, d=6.1, move="still")       # low enough: the captions stay under the year
 
     def update(t):
         a.update(t)
@@ -734,7 +734,7 @@ def cover(s):
     if s.d.get("name"):
         j = O.thing(s.d["name"], 0.74, loc=(0.47, -0.50, 0.44))
         j.rotation_euler = (0, D(9), D(-16))
-    T.camera((0.02, -5.0, 1.62), (0.02, 0, 2.02), 50)
+    T.camera((0.02, -5.0, 1.62), (0.02, 0, 2.08), 50)
     bpy.context.scene.camera.data.dof.use_dof = False
 
     def update(t):

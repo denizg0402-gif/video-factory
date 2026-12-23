@@ -81,8 +81,8 @@ def _starts(words, sec, moments):
     marks = [(0.0, None)]
     for m in moments:                       # (key second, needs until, item)
         key, need, _item = m
-        near = [c for c in cuts if key - 1.15 <= c <= key - 0.12]
-        t = max(near) if near else key - 0.38
+        near = [c for c in cuts if key - 0.70 <= c <= key - 0.12]     # (an empty stage must not wait for its thing)
+        t = max(near) if near else key - 0.36
         prev = marks[-1]
         if t < 0.55:
             t = 0.0
