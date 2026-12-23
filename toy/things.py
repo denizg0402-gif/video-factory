@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 import toy as T  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 COLORS, SHAPES, ALIAS = {}, {}, {}     # filled from the plan (objects.py needs Pillow, which Blender does not have)
 INK = "#2d2a33"
@@ -252,6 +253,24 @@ def thing(name, size=1.0, parent=None, loc=(0, 0, 0)):
         relief(SHAPES[name], size, j)
     else:
         MODELS["box"](j, size)
+    return ground(j)
+
+
+def ground(j):
+    """Shifts the parts so that the thing really stands on z = 0 and is centred over its joint."""
+    bpy.context.view_layer.update()
+    inv, xs, zs = j.matrix_world.inverted(), [], []
+    parts = [o for o in j.children_recursive if o.type in ("MESH", "CURVE", "FONT")]
+    for o in parts:
+        for c in o.bound_box:
+            v = inv @ (o.matrix_world @ Vector(c))
+            xs.append(v.x)
+            zs.append(v.z)
+    if xs:
+        dx, dz = (min(xs) + max(xs)) / 2, min(zs)
+        for ch in j.children:
+            ch.location.x -= dx
+            ch.location.z -= dz
     return j
 
 

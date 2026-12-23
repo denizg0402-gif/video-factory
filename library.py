@@ -194,6 +194,9 @@ def publish_day():
 def shelf(kind, used, day=None):
     """Ready stories in the order they will be used: this week's seasonal ones first, then file order."""
     day, tries, out = day or publish_day(), _tries(), []
+    only = os.environ.get("SHELF_ONLY")      # rehearsals: exactly this script, told already or not
+    if only:
+        return [load(p) for p in files(kind) if os.path.basename(p).startswith(only)]
     for p in files(kind):
         try:
             d = load(p)
@@ -212,7 +215,7 @@ def take(kind, used, day=None, seasonal=False):
     after MAX_TRIES runs instead of blocking the channel. seasonal=True: only a story whose season is now."""
     if os.environ.get("NO_LIBRARY"):
         return None
-    ready = [d for d in shelf(kind, used, day) if not seasonal or in_season(d, day or publish_day())]
+    ready = [d for d in shelf(kind, used, day) if not seasonal or os.environ.get("SHELF_ONLY") or in_season(d, day or publish_day())]
     if not ready:
         return None
     d = ready[0]

@@ -41,6 +41,7 @@ import fx
 import rig
 import room
 import search_desk
+import toyfilm
 import scene as scene_mod
 import visuals
 
@@ -1143,6 +1144,12 @@ def main():
     learn.log_produced("short", data["title"][:95], data.get("alt_titles"), data.get("angle", ""), data.get("brand", ""),
                        niche=(data.get("pick") or {}).get("niche", "business"))
     print(f"DONE: {final} ({offset:.1f}s)")
+    if toyfilm.on("short"):   # the toy studio gets its own plan of the same story; without it this 2D video goes out
+        try:
+            toyfilm.prepare("short", data["scenes"], voiced, cast, data, all_words, offset, WORK / "voice.wav", music, write_ass)
+        except Exception as e:  # noqa: BLE001
+            print("3D plan skipped:", repr(e)[:300])
+            shutil.rmtree(toyfilm.DIR, ignore_errors=True)
 
 
 if __name__ == "__main__":

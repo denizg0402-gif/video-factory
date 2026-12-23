@@ -3,3 +3,6 @@ output/
 __pycache__/
 failed_stories.json
 bank/_log/
+work3d/
+frames/
+state.tgz

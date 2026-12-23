@@ -209,7 +209,7 @@ def warm(c):
     if isinstance(c, str):
         c = tuple(int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
     h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c[:3]))
-    return tuple(int(255 * x) for x in colorsys.hsv_to_rgb(h, min(0.72, s * 1.35 + 0.10), v))
+    return tuple(int(255 * x) for x in colorsys.hsv_to_rgb(h, min(0.66, s * (1.35 if v > 0.85 else 1.04) + (0.10 if v > 0.85 else 0.0)), v))
 
 
 class Person:

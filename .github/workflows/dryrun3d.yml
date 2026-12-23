@@ -1,0 +1,105 @@
+name: Dry run 3D
+
+# The whole way of a 3D Short with the real voice, WITHOUT publishing anything: script of the shelf -> 2D video and shooting
+# plan -> pictures drawn by many machines at once -> film, inspection. Runs when tests/dryrun3d_trigger.txt changes
+# ("images=0" keeps the daily picture allowance, "story=S03" picks a script).
+on:
+  push:
+    paths: ["tests/dryrun3d_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dry-run-3d
+  cancel-in-progress: true
+
+env:
+  BLENDER: "4.5.3"
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      parts: ${{ steps.parts.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          pip install -q -r requirements.txt; pip install -q -c requirements.txt -r requirements-3d.txt || true
+      - name: The 2D video and the shooting plan
+        env:
+          TOY3D: "1"
+          NO_ROOM: "1"
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          IMG=$(grep -o "images=[0-9]*" tests/dryrun3d_trigger.txt | cut -d= -f2); export AI_IMAGE_BUDGET=${IMG:-0}
+          ST=$(grep -o "story=[A-Z0-9]*" tests/dryrun3d_trigger.txt | cut -d= -f2); if [ -n "$ST" ]; then export SHELF_ONLY=$ST; fi
+          python main.py > run.log 2>&1 || { tail -40 run.log; exit 1; }
+          grep -A60 "3D plan" run.log | head -70
+      - id: parts
+        run: python toyfilm.py parts 18
+      - run: cp run.log work3d/
+      - uses: actions/upload-artifact@v4
+        with: {name: toy-make, path: "work3d\noutput", retention-days: 3}
+
+  draw:
+    needs: make
+    if: needs.make.outputs.parts != '' && needs.make.outputs.parts != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.make.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with: {name: toy-make, path: made}
+      - uses: actions/cache@v4
+        with: {path: ~/blender.tar.xz, key: "blender-${{ env.BLENDER }}"}
+      - run: bash toy/get_blender.sh
+      - run: ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- made/work3d/plan.json frames ${{ matrix.part[0] }} ${{ matrix.part[1] }} 2>&1 | grep -E "SHOT|DRAWN|rror" | cut -c1-1500
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "toy-frames-${{ matrix.part[0] }}", path: frames, retention-days: 1, compression-level: 0}
+
+  film:
+    needs: [make, draw]
+    if: always() && needs.make.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: toy-make, path: .}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "toy-frames-*", path: frames, merge-multiple: true}
+      - name: Film and inspection
+        run: |
+          python toyfilm.py assemble frames | tee work3d/assemble.txt; echo "assemble: ${PIPESTATUS[0]}" >> work3d/assemble.txt
+          rc=0; python qc.py short >> work3d/assemble.txt 2>&1 || rc=$?; echo "QC $rc" >> work3d/assemble.txt; tail -20 work3d/assemble.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: toy-film, path: output, retention-days: 5}
+      - name: Previews
+        run: |
+          rm -f previews/toy_*; V=output/short.mp4
+          ffmpeg -loglevel error -y -i $V -vf "fps=2,scale=200:-1,tile=15x8" -frames:v 1 previews/toy_all.jpg || true
+          ffmpeg -loglevel error -y -i $V -vf "fps=6,scale=200:-1,tile=15x4" -frames:v 1 previews/toy_start.jpg || true
+          cp output/thumbnail_short.jpg previews/toy_cover.jpg || true; cp work3d/plan.txt previews/toy_plan.txt; cp work3d/assemble.txt previews/toy_log.txt
+          ffmpeg -loglevel error -y -i $V -vf scale=540:-2 -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 96k previews/toy_film.mp4 || true
+          git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
+          git add -A previews && git commit -qm "Dry run 3D" || exit 0
+          git pull --rebase -X theirs && git push

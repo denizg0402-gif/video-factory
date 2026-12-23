@@ -312,3 +312,22 @@ def draw(path, bg, line1, line2, name, char, pal, prop=None, size=(1280, 720), b
             _line_block(img, x, y + lh - 8, line2, room, min(left * 0.44, h - (y + lh) - 20), pal[3], pal[4], 2.2)
     img.convert("RGB").save(path, "JPEG", quality=92)
     return path
+
+
+def draw_still(path, still, line1, line2, name, pal, badge=((225, 20, 30), (255, 255, 255))):
+    """A cover on a finished picture of the toy studio (tall): the words stand in the free upper half, the face stays untouched."""
+    from PIL import ImageEnhance
+    img = ImageEnhance.Contrast(ImageEnhance.Color(still.convert("RGB")).enhance(1.35)).enhance(1.06).convert("RGBA")
+    w, h = img.size
+    name = clean(name)
+    if set(name.split()) <= set(f"{line1} {line2}".split()):
+        name = ""
+    top, x, room = (h - 1350) // 2 + 24, 40, w - 80
+    y = top
+    if name and len(name) <= 26:
+        y = top + _badge(img, x, top, name, min(96, 1500 / max(8, len(name))), *badge)[1] + 20
+    _lw, lh = _line_plain(img, x, y, line1, room, 200, pal[2], 2)
+    if line2:
+        _line_block(img, x, y + lh - 14, line2, room, 210, pal[3], pal[4], 2)
+    img.convert("RGB").save(path, "JPEG", quality=92)
+    return path

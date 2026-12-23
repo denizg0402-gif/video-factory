@@ -14,6 +14,7 @@ import toy as T  # noqa: E402
 
 D = math.radians
 INK = "#241f2b"
+CAP = 0.80            # height of a capital letter (Anton) for size 1
 LIVELY = {"happy": ["wave", "presenting", "thumbs_up", "point_up"], "excited": ["arms_up", "fists_up", "point_up", "wave"], "amazed": ["arms_up", "present_both", "hands_on_head"],
           "shocked": ["hands_on_head", "arms_up", "cover_eyes"], "worried": ["head_scratch", "shrug", "hands_on_head"], "angry": ["fists_up", "hands_on_hips", "point"],
           "sad": ["down", "head_scratch"], "smug": ["hands_on_hips", "thumbs_up", "thinking"], "thinking": ["thinking", "head_scratch"],
@@ -39,17 +40,18 @@ class Shot:
 
 
 def sign(text, size, color, parent=None, loc=(0, 0, 0), deep=0.05, rot=(math.pi / 2, 0, 0)):
-    """Thick letters with a dark edge: readable on every background. Returns the joint (its children are the letters)."""
+    """Thick letters with a dark, shifted copy behind them: readable on every background. Returns the joint (its children are the
+    letters)."""
     j = T.joint("sign", loc, parent)
-    T.text3d(text, size, T.mat(color, 0.35, coat=0.4), j, (0, -deep * 0.55, 0), rot, deep=deep * size * 2)
-    T.text3d(text, size, T.mat(INK, 0.6), j, (0, deep * size * 0.6, 0), rot, deep=deep * size * 2, fat=0.045 * size)
+    T.text3d(text, size, T.mat(color, 0.35, coat=0.4), j, (0, 0, 0), rot, deep=deep * size)
+    T.text3d(text, size, T.mat(INK, 0.6), j, (0.032 * size, 0.14 * size, -0.034 * size), rot, deep=deep * size * 1.6)
     return j
 
 
 def width_of(text, size):
     """Roughly how wide Anton letters are."""
     narrow = sum(1 for c in text if c in "iIl1.,'!|: ")
-    return (len(text) - narrow) * size * 0.40 + narrow * size * 0.22
+    return (len(text) - narrow) * size * 0.415 + narrow * size * 0.22
 
 
 def fit(text, size, wide):
@@ -200,13 +202,13 @@ def loop(s):
     end = s.d.get("ending")
     a = s.man()
     name = s.d.get("name")
-    x = -0.50 if name else 0.0
+    x = -0.50 if name else 0.0      # (both stay inside the picture)
     a.mark(-9, pose="present_both" if name else "arms_up", emo=s.emo, x=x, turn=(10 if name else 0, -2, 0), face=8 if name else 0)
     if not end:
         a.mark(max(0.55, s.at), pose=s.pose(s.emo2), emo=s.emo2, turn=(26 if name else -8, 0, 0), gaze=(0.7 if name else 0, 0))
         a.hop(max(0.55, s.at), 0.14)
-    j = O.thing(name, 1.25, loc=(0.66, 0.0, 0)) if name else None
-    cam = camera(s, "wide", x=0.05 if name else 0.0, z=1.30, up=1.40, d=5.1, move="still")
+    j = O.thing(name, 1.02, loc=(0.60, -0.1, 0)) if name else None
+    cam = camera(s, "wide", x=0.03 if name else 0.0, z=1.30, up=1.40, d=5.9 if name else 5.2, move="still")
 
     def update(t):
         u = t - s.sec if end else t
@@ -221,7 +223,7 @@ def loop(s):
 
 def thing(s):
     """The thing that is named lands beside the speaker, or he lifts it over his head."""
-    name, size = s.d["name"], s.d.get("size", 1.15)
+    name, size = s.d["name"], min(1.12, s.d.get("size", 1.0))
     way = s.d.get("way", "drop")
     a = s.man()
     if way == "hold":
@@ -238,7 +240,7 @@ def thing(s):
             pop(j, t, -0.2 if s.at < 0.3 else s.at - 0.3, 0.4)
             cam(t)
         return update
-    x = 0.68
+    x = 0.62
     a.mark(-1, pose="down", emo=s.emo, x=-0.52, turn=(6, 0, 0), face=6)
     a.mark(s.at + 0.05, pose=s.pose(s.emo2), emo=s.emo2, turn=(34, 4, 0), gaze=(0.8, -0.2), face=22)
     if s.sec - s.at > 1.3:
@@ -247,7 +249,7 @@ def thing(s):
     j = O.thing(name, size, loc=(x, -0.1, 6))
     j.rotation_euler.z = D(-14)
     puff = dust((x, -0.1, 0), r=0.55)
-    cam = camera(s, "wide", x=0.05, z=1.22, d=5.5)
+    cam = camera(s, "wide", x=0.04, z=1.30, d=6.1)
 
     def update(t):
         a.update(t)
@@ -311,26 +313,26 @@ def _count(value, share, d):
     return f"{d.get('prefix', '')}{txt}"
 
 
-def _figure(s, z, wide=2.05, size=0.82, y=0.0):
+def _figure(s, z, wide=2.15, size=1.35, y=0.0):
     """The number as thick letters on up to three lines, counting up to what is said. Returns update(t) and the lowest z."""
     d = s.d
     top = _count(d["value"], 1, d) + ("%" if d.get("suffix") == "%" else "")
     lines = [(top, fit(top, size, wide), s.accent)]
     word = str(d.get("suffix") or "").strip()
     if word and word != "%":
-        lines.append((word, fit(word, size * 0.62, wide), "#ffffff"))
+        lines.append((word, fit(word, size * 0.66, wide * 0.92), "#ffffff"))
     label = str(d.get("label") or "")
     if label:
         ws, rows = label.split(), [label]
         if len(label) > 15 and len(ws) > 1:
             cut = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:]))))
             rows = [" ".join(ws[:cut]), " ".join(ws[cut:])]
-        lines += [(r, fit(r, size * 0.34, wide), "#ffffff") for r in rows]
+        lines += [(r, fit(r, size * 0.40, wide * 0.95), "#ffffff") for r in rows]
     js, at_z = [], z
     for k, (txt, sz, col) in enumerate(lines):
-        at_z -= sz * 0.52
+        at_z -= sz * CAP / 2
         js.append((sign(txt, sz, col, loc=(0, y, at_z)), k))
-        at_z -= sz * 0.52 + 0.05
+        at_z -= sz * CAP / 2 + 0.09
     tail = "%" if d.get("suffix") == "%" else ""
 
     def update(t):
@@ -349,7 +351,7 @@ def _figure(s, z, wide=2.05, size=0.82, y=0.0):
 
 def number(s):
     """The number stands behind; below it the things it counts pop out of the floor (people, shops, phones...)."""
-    fig, low = _figure(s, 3.0, y=0.55)
+    fig, low = _figure(s, 3.55, y=0.55)
     name, js, men = s.d.get("name"), [], []
     spots = [(-0.72, -0.55), (0.0, -0.65), (0.72, -0.55), (-0.98, 0.0), (-0.33, 0.05), (0.33, 0.05), (0.98, 0.0)]
     if s.d.get("people"):
@@ -400,8 +402,8 @@ def money(s):
     a.mark(-1, pose="down", emo=s.emo, x=-0.55, y=-0.1, turn=(8, 0, 0), size=0.95)
     a.mark(s.at, pose="hands_on_head" if low else s.pose(s.emo2), emo=s.emo2, turn=(26, -12, 0), gaze=(0.7, 0.8), face=14)
     a.hop(s.at + 0.35, 0.15).hop(s.at + 0.85, 0.10)
-    fig, _z = _figure(s, 3.25, wide=2.1, size=0.66, y=0.75)
-    cam = camera(s, "wide", x=0.05, z=1.62, up=1.25, d=6.1)
+    fig, _z = _figure(s, 3.62, wide=2.2, size=1.0, y=0.75)
+    cam = camera(s, "wide", x=0.05, z=1.70, up=1.30, d=6.4)
 
     def update(t):
         a.update(t)
@@ -444,10 +446,10 @@ def share(s):
     sector(0, 360, 0.56, 0.98, -0.10, 0.10, dark)
     state = {"ob": None, "at": -1}
     txt = _count(s.d["value"], 1, s.d) + "%"
-    num = sign(txt, fit(txt, 0.52, 0.98), "#ffffff", j, (0, -0.12, 0))
-    lab = [sign(r, fit(r, 0.26, 2.1), "#ffffff", loc=(0, 0.3, 0.82 - 0.29 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
+    num = sign(txt, fit(txt, 0.70, 0.96), "#ffffff", j, (0, -0.16, 0))
+    lab = [sign(r, fit(r, 0.42, 2.1), "#ffffff", loc=(0, 0.3, 0.80 - 0.40 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
     a = s.man()
-    a.mark(-1, pose="down", emo=s.emo, x=-0.72, y=-0.9, size=0.62).mark(s.at, pose="point_up", emo=s.emo2, turn=(18, -14, 0), gaze=(0.6, 0.9))
+    a.mark(-1, pose="down", emo=s.emo, x=-0.72, y=-0.7, size=0.55).mark(s.at, pose="point_up", emo=s.emo2, turn=(18, -14, 0), gaze=(0.6, 0.9))
     a.hop(s.at + 0.2, 0.1)
     cam = camera(s, "wide", z=1.62, up=1.55, d=5.9)
 
@@ -493,14 +495,14 @@ def year(s):
     for k, y in enumerate(ys):
         x = way * gap * (k - steps)
         last = k == steps
-        h = 1.25 if last else 0.62
+        h = 1.30 if last else 0.66
         T.block((1.30 if last else 0.98, 0.62, h), T.mat(s.d.get("hot", "#e4412f") if last else cols[k % 2], 0.45, coat=0.3), loc=(x * (1.0 if not last else 1), 0.35, h / 2), bevel=0.07)
-        T.text3d(str(y), 0.50 if last else 0.33, T.mat("#ffffff", 0.4), loc=(x, 0.02, h / 2), deep=0.03)
+        T.text3d(str(y), 0.74 if last else 0.50, T.mat("#ffffff", 0.4), loc=(x, 0.02, h * (0.42 if last and s.d.get("label") else 0.5)), deep=0.03)
     a = s.man()
-    a.mark(-1, pose="arms_up", emo=s.emo, y=0.35, z=1.25, size=0.80).mark(max(0.75, s.at + 0.4), pose=s.pose(s.emo2), emo=s.emo2)
+    a.mark(-1, pose="arms_up", emo=s.emo, y=0.35, z=1.30, size=0.80).mark(max(0.75, s.at + 0.4), pose=s.pose(s.emo2), emo=s.emo2)
     a.hop(0.95, 0.12)
     if s.d.get("label"):
-        sign(s.d["label"], fit(s.d["label"], 0.34, 1.9), "#ffffff", loc=(0, -0.2, 0.0 + 1.42 - 1.30))
+        T.text3d(s.d["label"], fit(s.d["label"], 0.34, 1.1), T.mat(s.accent, 0.4), loc=(0, 0.02, 1.02), deep=0.03)
     cam = camera(s, "wide", z=1.38, up=1.5, d=5.3, move="still")
 
     def update(t):
@@ -528,20 +530,20 @@ def words(s):
         rows.append(cur)
         if len(rows) > 4:
             continue
-        size = min([2.05 / max(0.01, width_of(" ".join(ws[k][0] for k in r), 1.0)) for r in rows] + [3.0 / len(rows) / 1.12, 1.02])
+        size = min([2.05 / max(0.01, width_of(" ".join(ws[k][0] for k in r), 1.0)) for r in rows] + [2.9 / len(rows) / (CAP * 1.22), 1.7])
         if best is None or size > best[0] * 1.03:
             best = (size, rows)
     size, rows = best
     star = max(range(len(ws)), key=lambda k: (len(ws[k][0].strip(".,!?")) - (4 if ws[k][0].strip(".,!?").endswith("LY") else 0), k))
-    z = 1.75 + (len(rows) - 1) * size * 0.56
+    z = 1.78 + (len(rows) - 1) * size * CAP * 0.61
     js = []
     for r in rows:
         x = -width_of(" ".join(ws[k][0] for k in r), size) / 2
         for k in r:
             wd = width_of(ws[k][0], size)
             js.append((sign(ws[k][0], size, s.accent if k == star else "#ffffff", loc=(x + wd / 2, 0, z)), ws[k][1], z, k))
-            x += wd + size * 0.24
-        z -= size * 1.12
+            x += wd + size * 0.20
+        z -= size * CAP * 1.22
     cam = camera(s, "wide", z=1.62, up=1.5, d=5.9, move="orbit" if s.d.get("move") == "orbit" else "in")
 
     def update(t):
@@ -562,7 +564,7 @@ def two(s):
     """The speaker and the other side: they talk, argue or shake hands."""
     a, how = s.man(), s.d.get("how", "talk")
     b = A.Actor(s.d.get("rival") or s.d["main"], "rival", s.d.get("seed", 1) + 5, fps=s.d["fps"])
-    x = 0.62 if how != "deal" else 0.52
+    x = 0.58 if how != "deal" else 0.50
     if how == "deal":
         a.mark(-1, pose="down", emo=s.emo, x=-1.3, face=50).mark(0.05, pose="shake", emo="happy", x=-x, face=62, turn=(8, 0, 0), dur=0.5)
         b.mark(-1, pose="down", emo="smug", x=1.3, face=-50).mark(0.05, pose="shake", emo="happy", x=x, face=-62, turn=(-8, 0, 0), dur=0.5)
@@ -573,7 +575,7 @@ def two(s):
         b.mark(-1, pose="hands_on_hips", emo="smug" if mad else "thinking", x=x, face=-26, turn=(-18, 0, 0), gaze=(-0.6, 0))
         b.mark(s.at + 0.35, pose="shrug" if mad else "thumbs_up", emo="smug" if mad else "happy")
     j = O.thing(s.d["name"], 0.8, loc=(0, 0.35, 0)) if s.d.get("name") and how != "deal" else None
-    cam = camera(s, "wide", z=1.32, up=1.45, d=5.4)
+    cam = camera(s, "wide", z=1.34, up=1.45, d=6.0)
 
     def update(t):
         a.update(t)
@@ -657,7 +659,7 @@ def news(s):
     """A front page as big as a door flies in and is read out."""
     j = T.joint("paper", (0, 0.35, 1.92))
     T.block((1.92, 0.07, 2.30), T.mat("#f8f2e2", 0.8), j, bevel=0.02)
-    T.text3d("THE BUSINESS LEDGER", 0.185, T.mat(INK, 0.6), j, (0, -0.045, 1.00), deep=0.012)
+    T.text3d("THE BUSINESS LEDGER", 0.205, T.mat(INK, 0.6), j, (0, -0.045, 1.00), deep=0.012)
     T.block((1.72, 0.02, 0.022), T.mat(INK, 0.6), j, (0, -0.04, 0.87), bevel=0)
     head, rows, cur = str(s.d["headline"]).upper().split(), [], ""
     for w in head:
@@ -667,12 +669,12 @@ def news(s):
         else:
             cur = (cur + " " + w).strip()
     rows = (rows + [cur])[:4]
-    size = min(0.40, 1.30 / len(rows) / 1.08, min(fit(r, 0.40, 1.68) for r in rows))
-    z = 0.80 - size * 0.55
+    size = min(0.52, 1.30 / len(rows) / (CAP * 1.25), min(fit(r, 0.52, 1.72) for r in rows))
+    z = 0.76 - size * CAP / 2
     for r in rows:
         T.text3d(r, size, T.mat(INK, 0.6), j, (0, -0.045, z), deep=0.015)
-        z -= size * 1.10
-    y0 = z + size * 0.35
+        z -= size * CAP * 1.25
+    y0 = z + size * 0.40
     T.block((0.80, 0.02, max(0.12, y0 + 1.02)), T.mat(s.colors[0], 0.6), j, (-0.45, -0.04, (y0 - 1.02) / 2), bevel=0.01)
     for k in range(7):
         zz = y0 - 0.06 - k * 0.12
@@ -703,12 +705,12 @@ def bars(s):
         j = T.joint("bar", (x, 0.4, 0.0))
         T.block((w * 0.74, 0.55, 1.0), T.mat(cols[k % 4], 0.4, coat=0.4), j, (0, 0, 0.5), bevel=0.035)
         val = f"{s.d.get('prefix', '')}{v:,.{0 if v == int(v) else 1}f}{s.d.get('suffix', '')}"
-        num = sign(val, fit(val, 0.30, w * 0.95), "#ffffff", loc=(x, 0.12, h + 0.25))
-        lab = sign(name.upper()[:14], fit(name.upper()[:14], 0.20, w * 0.95), "#ffffff", loc=(x, -0.02, 0.14))
+        num = sign(val, fit(val, 0.50, w * 0.95), "#ffffff", loc=(x, 0.12, h + 0.28))
+        lab = sign(name.upper()[:14], fit(name.upper()[:14], 0.34, w * 0.94), "#ffffff", loc=(x, -0.02, 0.16))
         js.append((j, num, lab, h, s.at + 0.28 * k))
     title = s.d.get("title")
     if title:
-        sign(str(title).upper()[:22], fit(str(title).upper()[:22], 0.30, 2.0), s.accent, loc=(0, 0.6, 2.75))
+        sign(str(title).upper()[:22], fit(str(title).upper()[:22], 0.55, 2.15), s.accent, loc=(0, 0.6, 3.05))
     a = s.man()
     a.mark(-1, pose="down", emo=s.emo, x=0.0, y=-1.05, size=0.50).mark(s.at, pose="present_both", emo=s.emo2, turn=(0, -10, 0), gaze=(0, 0.8))
     cam = camera(s, "wide", z=1.50, up=1.6, d=5.8)
@@ -718,7 +720,7 @@ def bars(s):
         for j, num, lab, h, t0 in js:
             g = max(0.001, A.spring((t - t0) / 0.6)) if t > t0 else 0.001
             j.scale = (1, 1, h * g)
-            num.location.z = h * g + 0.25
+            num.location.z = h * g + 0.28
             pop(num, t, t0 + 0.1)
         cam(t)
     return update
@@ -727,12 +729,12 @@ def bars(s):
 def cover(s):
     """The still for the cover of a Short: a big face, the thing of the story, room for words in the upper half."""
     a = s.man()
-    a.mark(-9, pose="hands_on_head" if s.emo == "shocked" else "present_both", emo=s.emo, x=-0.24 if s.d.get("name") else 0.0, turn=(8, 2, -3), gaze=(0.35, 0.25))
+    a.mark(-9, pose="hands_on_head" if s.emo == "shocked" else "present_both", emo=s.emo, x=-0.27 if s.d.get("name") else 0.0, turn=(8, 2, -3), gaze=(0.35, 0.25))
     a.voice, a.blinks = [0.9] * 50, []
     if s.d.get("name"):
-        j = O.thing(s.d["name"], 0.95, loc=(0.60, -0.55, 0.50))
+        j = O.thing(s.d["name"], 0.80, loc=(0.56, -0.45, 0.42))
         j.rotation_euler = (0, D(9), D(-16))
-    T.camera((0.02, -4.3, 1.62), (0.02, 0, 1.92), 50)
+    T.camera((0.02, -4.75, 1.62), (0.02, 0, 1.98), 50)
     bpy.context.scene.camera.data.dof.use_dof = False
 
     def update(t):
