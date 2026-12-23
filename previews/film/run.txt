@@ -1,0 +1,69 @@
+Library script: S01_kfc_japan.story (try 1, 1 on the shelf)
+Search desk: kfc history, kfc history documentary, how kfc chicken is made, how kfc gravy is made, how kfc started, how kfc mashed potatoes are made, how kfc was made, how kfc makes their chicken
+Voice: en-US-AndrewNeural | Cast: {'main': {'mustache': False, 'beard': False, 'glasses': True, 'hat': 'beanie', 'gender': 'male', 'gender_checked': True, 'suit_color': '#b3202c'}, 'rival': None}
+Scene 1/8 done (8.1s, drawn background)
+Scene 2/8 done (6.1s, drawn background)
+Scene 3/8 done (6.9s, drawn background)
+Scene 4/8 done (7.2s, drawn background)
+Scene 5/8 done (7.9s, drawn background)
+Scene 6/8 done (8.8s, drawn background)
+Scene 7/8 done (4.2s, drawn background)
+Scene 8/8 done (5.5s, loop)
+Music: pizzicato score, neutral
+DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (54.8s)
+  room: gemini:gemini-3.8-flash: 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
+3D storyboard by gemini:gemini-3.6-flash: 20 plays for 21 sentences
+    In Japan, Christmas dinner often looks like this. -> big map @japan neutral
+    A bucket of fried chicken. -> hold bucket @bucket happy
+    And if you did not order it weeks ago, you may be out of luck. -> -
+    About 3.6 million families do it every year. -> crowd  @families amazed
+    Some shops sell ten times more than on a normal day. -> up  @ten excited
+    It is a strange tradition. -> say head_scratch @strange thinking
+    Very few people in Japan are Christian. -> small  @christian neutral
+    Christmas is not even a day off. -> desk calendar @off sad
+    It goes back to one man. -> clock  @back thinking
+    Takeshi Okawara ran the first KFC in the country. -> make store @ran happy
+    It opened in 1970. -> big store @opened excited
+    Then he had an idea. -> get lightbulb @idea amazed
+    In one version of the story, he heard foreigners say that they missed their turkey. -> think bird @turkey sad
+    So he offered them the next best bird. -> give bucket @offered happy
+    In 1974 the whole country heard the message: Kentucky for Christmas. -> hold tv @message excited
+    There was no old tradition in the way. -> smash board @way smug
+    So KFC simply made one. -> make calendar @made happy
+    And the store manager? -> say point_you @manager thinking
+    He later became the boss of KFC in Japan. -> boss  @boss smug
+    So what is on your table this Christmas? -> say shrug @table neutral
+    Because in Tokyo, millions of people would say: -> eat bucket @say happy
+3D plan: 27 shots, 1315 pictures, plate at 28.45
+  0.00  1.9s loop            street       amazed->amazed   bucket
+  1.90  2.1s talk    wide    street       amazed->amazed   presenting@0.516
+  3.98  2.7s talk    medium  street       amazed->amazed   point_you@1.109
+  6.69  1.4s talk    close   street       amazed->amazed   point_you@0.03
+  8.13  2.2s number          studio      excited->excited  3.6 MILLION FAMILIES
+ 10.33  1.5s group           restaurant  excited->excited  
+ 11.86  2.4s trend           studio      excited->excited  up
+ 14.27  3.0s group           home       thinking->thinking head_scratch@0.468
+ 17.28  2.3s giant           home       thinking->neutral  
+ 19.59  1.6s desk            home       thinking->sad      calendar
+ 21.17  2.5s clock           restaurant    happy->thinking 
+ 23.64  2.7s make            restaurant    happy->happy    store
+ 26.35  2.1s hero            studio        happy->excited  store
+ 28.40  2.2s give            restaurant  excited->amazed   lightbulb
+ 30.60  1.7s walk            restaurant  excited->excited  
+ 32.33  1.7s talk    wide    restaurant  excited->excited  presenting@0.239
+ 34.06  2.2s give            restaurant  excited->happy    bucket
+ 36.27  2.1s year            studio        happy->happy    1974 
+ 38.35  2.2s thing   hold    store         happy->excited  tv
+ 40.55  1.4s group           store         happy->happy    no@0.671
+ 41.94  1.9s smash           store         happy->smug     board
+ 43.81  1.3s make            store         happy->happy    calendar
+ 45.07  1.9s two             store        amazed->thinking 
+ 46.95  2.3s giant           store        amazed->smug     
+ 49.30  2.1s walk            store         happy->neutral  
+ 51.43  1.3s eat             store         happy->happy    bucket
+ 52.75  2.0s loop            street       amazed->amazed   bucket
+ 54.80  1.0s cover           studio       amazed->         bucket
+LLM tokens this run: gemini-3.6-flash 5129

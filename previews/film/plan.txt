@@ -1,0 +1,28 @@
+  0.00  1.9s loop            street       amazed->amazed   bucket
+  1.90  2.1s talk    wide    street       amazed->amazed   presenting@0.516
+  3.98  2.7s talk    medium  street       amazed->amazed   point_you@1.109
+  6.69  1.4s talk    close   street       amazed->amazed   point_you@0.03
+  8.13  2.2s number          studio      excited->excited  3.6 MILLION FAMILIES
+ 10.33  1.5s group           restaurant  excited->excited  
+ 11.86  2.4s trend           studio      excited->excited  up
+ 14.27  3.0s group           home       thinking->thinking head_scratch@0.468
+ 17.28  2.3s giant           home       thinking->neutral  
+ 19.59  1.6s desk            home       thinking->sad      calendar
+ 21.17  2.5s clock           restaurant    happy->thinking 
+ 23.64  2.7s make            restaurant    happy->happy    store
+ 26.35  2.1s hero            studio        happy->excited  store
+ 28.40  2.2s give            restaurant  excited->amazed   lightbulb
+ 30.60  1.7s walk            restaurant  excited->excited  
+ 32.33  1.7s talk    wide    restaurant  excited->excited  presenting@0.239
+ 34.06  2.2s give            restaurant  excited->happy    bucket
+ 36.27  2.1s year            studio        happy->happy    1974 
+ 38.35  2.2s thing   hold    store         happy->excited  tv
+ 40.55  1.4s group           store         happy->happy    no@0.671
+ 41.94  1.9s smash           store         happy->smug     board
+ 43.81  1.3s make            store         happy->happy    calendar
+ 45.07  1.9s two             store        amazed->thinking 
+ 46.95  2.3s giant           store        amazed->smug     
+ 49.30  2.1s walk            store         happy->neutral  
+ 51.43  1.3s eat             store         happy->happy    bucket
+ 52.75  2.0s loop            street       amazed->amazed   bucket
+ 54.80  1.0s cover           studio       amazed->         bucket
