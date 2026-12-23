@@ -2,7 +2,7 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 23 Aralık Çarşamba, 23:38 (Türkiye saati)
+Son güncelleme: 23 Aralık Çarşamba, 23:40 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
