@@ -137,6 +137,37 @@ data = room.as_short(d, pick, "THE COMEBACK: x")
 check("ready for the Short pipeline", len(data["scenes"]) >= 7 and data["cast"]["main"].get("gender") and data["pick"]["wiki"] == "Play-Doh", data.keys())
 check("the story's object goes on the cover", bool(data["cover_objects"]), data["cover_objects"])
 
+# ---- failed the exam: one more chance with the examiners' reasons
+state = {"exams": 0, "why": 0}
+
+
+def strict(mid, prompt, temperature=0.9, **kw):
+    if "Two parts of two different videos" in prompt:
+        state["exams"] += 1
+        better = "lonely soap" in prompt
+        mine = 1 if "Play-Doh" in prompt.split("TEXT 2")[0] else 2
+        low, high = (7, 7) if better else (4, 8)
+        return json.dumps({f"text{mine}": low, f"text{3 - mine}": high, "why": "the end is flat"})
+    if "table read of your script is over" in prompt and "Examiners put it next to" in prompt:
+        state["why"] += "the end is flat" in prompt
+        return "#3 A lonely soap company in Cincinnati sold a soft putty. You rolled it over the wall. The dirt stayed in your hand.\n"
+    return fake(mid, prompt, temperature, **kw)
+
+
+room._dead.clear()
+llm.call_id = strict
+d = room.make(pick, "short", "Play-Doh", seed=1)
+check("a failed exam goes back to the writer with the reasons", state == {"exams": 4, "why": 1} and d["exam"] == 0 and "lonely soap" in room.spoken(d), (state, d["exam"]))
+room._dead.clear()
+llm.call_id = lambda mid, prompt, **kw: strict(mid, prompt.replace("lonely soap", ""), **kw)
+try:
+    room.make(pick, "short", "Play-Doh", seed=1)
+    check("failed twice: not made", False)
+except SystemExit as e:
+    check("failed twice: not made", "did not pass" in str(e), e)
+room._dead.clear()
+llm.call_id = fake
+
 w = room.read_words("Here is the script:\n\n1. First we meet a man who sells rain.\n\n**2.** Nobody buys the rain from him today.\n\n(170 words)", "short")
 check("plain narration is read without numbers and chatter", [x["narration"] for x in room.scenes_of(w)] ==
       ["First we meet a man who sells rain.", "Nobody buys the rain from him today."], w)

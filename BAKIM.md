@@ -318,8 +318,17 @@ Eskiden orta güçte tek bir model bölüm bölüm yazıyor, altı ajan üstünd
 7. **Bitirme sınavı:** kanalın en iyi videosuyla kör karşılaştırma. Geçemeyen senaryo çekilmez.
 8. **Yönetmen:** mekân, yüz ifadesi, nesne ve şaka anlarını seçer (kelimelere dokunamaz).
 
-- **Akşam vardiyası (`bank.yml`, her gün 2 kez):** önümüzdeki günlerin senaryolarını önceden yazar; hedef 3 uzun + 3 Short yedek. Sabah üretimi hazır senaryoyu alır. Sıra: mevsimlik raf -> akşam yazılan -> o an yazdır -> `library/` rafı -> eski yazarlar.
+- **Akşam vardiyası (`bank.yml`, her gün 5 kez):** önümüzdeki günlerin senaryolarını önceden yazar; hedef 8 uzun + 8 Short yedek (iki haftadan fazla). Sabah üretimi depodaki EN İYİ senaryoyu alır. Sıra: mevsimlik raf -> akşam yazılan -> o an yazdır -> `library/` rafı -> eski yazarlar.
 - **Oyuncu seçimi (`casting.py`, ayda bir):** ücretsiz modeller sürekli değişiyor. Her ay mevcut bütün modellere aynı iş verilir, en iyi yazanlar `writers.json` dosyasına yazılır. Kimsenin elle model değiştirmesi gerekmez.
 - Prova: `tests/probe_trigger.txt` -> `write make short wiki=... brand=... name=... topic=...` (sonuç: `probe_script.txt`).
 - `NO_ROOM=1` odayı kapatır (ikinci denemede otomatik kullanılır).
 
+## 23 Aralık 2026 gecesi: ara çekimler, abone rozeti, durum sayfası
+
+- **Durum sayfası (`DURUM.md`, `status_page.py`, `status.yml`):** abone, izlenme, son videolar, sıradaki yayınlar. Günde 6 kez yenilenir. Telefonda giriş yapmadan açılır: github.com/denizg0402-gif/video-factory/blob/main/DURUM.md
+- **Ara çekim masası (`cutaway.py`):** anlatıcının kelimelerinden kendisi bulur ve 1-3 saniye tam ekran gösterir: para (büyüyen desteler), yüzde (dolan halka), sayı (dizilen dükkân / insan), yıl (kayan zaman çizgisi), eşya (düşer, adının önünde durur ya da sıra halinde geçer), çok kısa cümle (kelime kelime ekrana düşer; o sırada altyazı susar). Resim hakkı harcamaz. İki ara çekim arasında en az 7 sn (uzun) / 6 sn (Short). Aynı cümle ve aynı eşya bir videoda bir kez.
+- **Abone rozeti (`badge.py`):** Short'ta bir kez (yarıdan sonra), uzun videoda iki kez; resim boşken çıkar.
+- **İkinci sınav hakkı (`room.py`):** sınavda geride kalan senaryo, sınavı yapanın gerekçesiyle bir kez daha düzeltilir; daha iyi olmazsa eski hali geri gelir ve yine elenir.
+- **Kendini koruma (`bank.py`, `casting.py`):** en iyi yazar model kaldırılırsa (404) hemen yeni oyuncu seçimi yapılır. En iyi yazar 4 vardiya üst üste meşgulse vardiya artık beklemez.
+- "3M" şirket adı artık "3 million" diye okunmaz.
+- Test: `tests/cutaway_test.py`.

@@ -16,7 +16,8 @@ import sys
 import library
 
 BANK = "bank"
-MAX = 3
+MAX = 8        # per kind: more than two weeks of days on which every writer may be down (was 3 until 23 Dec 2026)
+SKIPS = 4      # shifts in a row that may wait for the best writer; the next one works with whoever is there
 MIN_EAR = 60   # (ear.py) scripts below this sound like a list, not like a story
 
 
@@ -87,16 +88,25 @@ def prune(kind="short", used=None):
     return gone
 
 
+def quality(d):
+    """How good the exam found a script of the writers' room: the lead over a finished video of the channel, and how it sounds."""
+    note = (d or {}).get("room") if isinstance((d or {}).get("room"), dict) else {}
+    try:
+        return round(float(note.get("exam") or 0) * 10 + float(note.get("ear") or 0) / 10) / 10
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def _told(d, used, agents):
     return (agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0)
             or agents.wiki_used((d.get("pick") or {}).get("wiki"), used))
 
 
 def take(kind, used, room_only=False):
-    """The oldest banked script whose story was not used meanwhile; it is removed from the bank. room_only: only scripts
+    """The best banked script whose story was not used meanwhile; it is removed from the bank. room_only: only scripts
     of the writers' room (room.py), never one of the older team."""
     import agents
-    for p in files(kind):
+    for p in sorted(files(kind), key=lambda p: -quality(load(p))):   # (sorted keeps the older one first when they are equal)
         d = load(p)
         if d and room_only and not d.get("room"):
             continue
@@ -165,7 +175,12 @@ def best_writer_free(waits=(0, 240, 300, 420, 600), sleep=None):
             llm.call_id(top, "Answer with the single word: ready", temperature=0, timeout=90, max_tokens=3000)
             return True
         except Exception as e:  # noqa: BLE001
-            if "per-day" in str(e) or "daily" in str(e) or " 404" in str(e):
+            if " 404" in str(e) or "not found" in str(e).lower() or "no endpoints" in str(e).lower():
+                import casting
+                print("bank:", top, "does not exist any more: the next shift starts with an audition")
+                casting.miss(by=3)
+                return False
+            if "per-day" in str(e) or "daily" in str(e):
                 print("bank:", top, "is used up for today:", str(e)[:90])
                 return False
     return False
@@ -209,6 +224,22 @@ def touch_up():
             print("bank: pictures added:", d["title"], sum(bool(s.get("pops")) for s in d["scenes"]), "scenes with objects")
 
 
+def _skipped(add=None):
+    """Shifts in a row that did not write because the best writer was not free (kept in bank/shift.json)."""
+    path = os.path.join(BANK, "shift.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            k = int(json.load(fh).get("skipped") or 0)
+    except (OSError, ValueError, AttributeError):
+        k = 0
+    if add is not None:
+        k = k + 1 if add else 0
+        os.makedirs(BANK, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"skipped": k, "date": str(datetime.date.today())}, fh)
+    return k
+
+
 def fill(n=2):
     """The evening shift: with time and unused daily limits, the writers' room fills the reserve for the coming days."""
     import main
@@ -223,9 +254,12 @@ def fill(n=2):
     if all(len(files(k)) >= MAX for k in ("short", "long")):
         print("bank: the reserve is full")
         return 0
-    if not best_writer_free() and all(files(k) or library.shelf(k, used) for k in ("short", "long")):
-        print("bank: the best writer is not free and nothing is urgent (reserve or shelf): the next shift goes on")
+    best = best_writer_free()
+    if not best and all(files(k) or library.shelf(k, used) for k in ("short", "long")) and _skipped() < SKIPS:
+        print("bank: the best writer is not free and nothing is urgent (reserve or shelf): the next shift goes on", _skipped(True))
         return 0
+    if _skipped():
+        _skipped(False)
     while made < n and misses < 2:
         kind = next((k for k in wanted() if len(files(k)) < MAX), None)
         if not kind:
@@ -248,6 +282,9 @@ def fill(n=2):
             continue
         print("banked:", save(kind, data), data["title"], data.get("room"))
         made += 1
+    if best and (made or misses):   # with the best writer at the table and still nothing good: time to look for better ones
+        import casting
+        casting.miss(reset=bool(made))
     return made
 
 

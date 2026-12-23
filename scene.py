@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import acting
+import badge
 import cutaway
 import depth3d
 import objects
@@ -323,9 +324,9 @@ def camera_path(move, p, held, w, h):
 def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot_len=4.5, seed=0,
                  punch_times=(), shake_times=(), flash_at_start=False, crf=16, flash=None, whip=False,
                  prop=None, effect=None, extras=(), first_framing=None, gag=None, gag_at=None,
-                 foreground=None, beat=0.0, cuts=(), pops=(), inserts=()):
+                 foreground=None, beat=0.0, cuts=(), pops=(), inserts=(), badge_at=None):
     """pops: [(seconds, object name)] things that appear on screen when the narrator names them (objects.py).
-    inserts: [(from, to, item)] full-screen inserts (cutaway.py).
+    inserts: [(from, to, item)] full-screen inserts (cutaway.py). badge_at: when the channel's name plate slides in (badge.py).
     bg: PIL RGB image (any size); cast: list of dicts {puppet, emotion, pose, x (0..1), talks,
     walk=(x_from, x_to, t_from, t_to) optional}. voice: mono samples of the narration (drives the mouth).
     prop: name from props.PROPS shown next to the main character; effect: money_rain/confetti/sparkles;
@@ -552,6 +553,8 @@ def render_scene(out, w, h, sec, bg, cast, voice=None, sr=44100, events=(), shot
                     art = art.rotate(9 * math.sin((t - pt) * 22) * (1 - (t - pt) / 0.4), resample=Image.BILINEAR)
                 bob = math.sin((t - pt) * 3.1) * h * 0.004
                 frame.paste(art, (int(pop_xy[k][0] - art.width / 2), int(pop_xy[k][1] - art.height / 2 + bob)), art)
+            if badge_at is not None:
+                badge.draw(frame, t - badge_at)
             if whip and fi < 6:
                 # whip-pan transition: the new scene slides in with motion blur
                 k = 1 - fi / 6
@@ -910,14 +913,21 @@ def build_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, 
     pops = [p for p in pops if tuple(p) not in hidden and not any(a - 0.6 < p[0] < b for a, b, _ in inserts)]
     scene["_pops"], scene["_inserts"], scene["_mute"] = pops, cutaway.windows(inserts), cutaway.windows(inserts, "words")
     punches = [p for p in punches if not any(a <= p <= b for a, b, _ in inserts)]
+    scene["_badge_at"] = None
+    if scene.get("_badge") and not scene.get("_plain"):
+        scene["_badge_at"] = badge.slot(length, scene["_inserts"] + [(a - 0.1, a + objects.POP_SEC) for a, _ in pops],
+                                        start=max(0.4, float(scene.get("_pop_from") or 0)),
+                                        end=length - float(scene.get("_beat") or 0) - float(scene.get("_pop_to") or 0))
     foreground = rnd.choice(FOREGROUNDS) if (members and rnd.random() < 0.45) else None
     shots = render_scene(out, w, h, length, bg, members, samples, 44100, shot_len=shot_len, seed=seed,
                          punch_times=punches, shake_times=shakes, flash_at_start=flash, whip=whip and not flash,
                          prop=prop, effect=effect, extras=extras, first_framing=first_framing, gag=gag, gag_at=gag_at,
                          foreground=foreground, beat=float(scene.get("_beat") or 0), cuts=cut_points(words, length),
-                         pops=pops, inserts=inserts)
+                         pops=pops, inserts=inserts, badge_at=scene["_badge_at"])
     scene["_sfx"] = scene_sounds(members, length, gag, gag_at, effect, len(extras)) + [(t, "pop") for t, _ in pops]
     scene["_sfx"] += cutaway.sounds(inserts, length)
+    if scene["_badge_at"] is not None:
+        scene["_sfx"] += badge.sounds(scene["_badge_at"])
     if shot_len < 4.0:  # Shorts: a soft swish or tick on every camera cut, like the top story Shorts
         seen = [s for s in shots or [] if not any(a - 0.3 < s[0] < b + 0.3 for a, b, _ in inserts)]
         scene["_sfx"] += cut_sounds(seen, scene["_sfx"])
@@ -977,7 +987,7 @@ def safe_scene(out, w, h, length, scene, words, voice_wav, cast, bg, shot_len, s
         raise RuntimeError("the clip came out too short")
     except (Exception, SystemExit) as e:  # noqa: BLE001
         _note_repair(seed, "drawn again without extras", repr(e))
-    scene["_pops"], scene["_inserts"], scene["_mute"] = [], [], []
+    scene["_pops"], scene["_inserts"], scene["_mute"], scene["_badge_at"] = [], [], [], None
     plain = dict(scene, _plain=True, pops=[], prop=None, effect=None, gag=None, extras=0, sign_text="", action="stand", rival=False)
     old = depth3d.cv2
     try:

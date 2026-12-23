@@ -52,11 +52,11 @@ MONTHS = {"january", "february", "march", "april", "may", "june", "july", "augus
           "december"}
 OPENERS = {"in", "by", "until", "since", "of", "late", "early"}
 
-STATE = {"clock": 0.0, "last": -99.0, "year": None, "heroes": {}, "count": 0, "recent": []}   # one video per process
+STATE = {"clock": 0.0, "last": -99.0, "year": None, "heroes": {}, "count": 0, "recent": [], "said": []}   # one video per process
 
 
 def reset():
-    STATE.update(clock=0.0, last=-99.0, year=None, heroes={}, count=0, recent=[])
+    STATE.update(clock=0.0, last=-99.0, year=None, heroes={}, count=0, recent=[], said=[])
 
 
 # ---------------------------------------------------------------- what to show, and when
@@ -191,7 +191,8 @@ def candidates(words, sec, pops=(), marked=()):
             continue
         s, a = ws[a:i + 1], i + 1
         text = " ".join(x[0] for x in s)
-        if 2 <= len(s) <= 5 and 7 <= len(text) <= 30 and a > len(s) and not re.search(r"\d|comment|subscribe|tell us", text, re.I) \
+        if 2 <= len(s) <= 5 and 7 <= len(text) <= 30 and a > len(s) and _bare(s[0][0]) not in ("at", "from", "of", "in", "with", "a", "perhaps", "other") \
+                and not re.search(r" of (it|them|that)\W*$", text) and not re.search(r"\d|comment|subscribe|tell us", text, re.I) \
                 and s[-1][2] - s[0][1] < 2.4:
             low = any(DOWN.match(_bare(x[0])) for x in s) or _bare(s[0][0]) in ("no", "nobody", "nothing", "never")
             out.append((4.4, s[0][1] - 0.12, max(s[-1][2] + 0.6, s[0][1] + 1.3),
@@ -227,6 +228,10 @@ def plan(words, sec, pops=(), marks=(), start=0.0, end=None, vertical=False, avo
             name = objects.ALIAS.get(item["name"], item["name"])
             if state["heroes"].get(name, 0) >= 1 or len(state["heroes"]) >= MOST_HERO:
                 continue
+        if item["show"] == "words":
+            line = " ".join(_bare(x) for x, _ in item["words"])
+            if line in state.setdefault("said", []) or any(line == " ".join(_bare(x) for x, _ in c[2].get("words", [])) for c in chosen):
+                continue                          # a line that returns is a refrain for the ear, not a second big sign
         if item["show"] == "year":
             if state["year"] is not None and abs(item["value"] - state["year"]) < 1:
                 continue
@@ -244,6 +249,7 @@ def plan(words, sec, pops=(), marks=(), start=0.0, end=None, vertical=False, avo
         if item["show"] == "year":
             item["from"] = state["year"]
         if item["show"] == "words":
+            state.setdefault("said", []).append(" ".join(_bare(x) for x, _ in item["words"]))
             item["words"] = [(x, x_t - t0) for x, x_t in item["words"]]
         state["recent"] = [item["show"]] + state["recent"][:2]
         state["count"] += 1

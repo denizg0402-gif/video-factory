@@ -87,5 +87,32 @@ check("the shift waits for the best writer", bank.best_writer_free(sleep=naps.ap
 llm.call_id = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("429 free-models-per-day"))
 naps.clear()
 check("used up for today: no waiting", not bank.best_writer_free(sleep=naps.append) and not naps)
+# ---- the reserve and the audition look after themselves
+import tempfile as _t  # noqa: E402
+import types  # noqa: E402
+sys.modules.setdefault('edge_tts', types.ModuleType('edge_tts'))
+import casting  # noqa: E402
+import room  # noqa: E402
+room.CAST_FILE = os.path.join(_t.mkdtemp(), "writers.json")
+json.dump({"date": str(datetime.date.today()), "misses": 0, "ranked": ["openrouter:a/b:free"]}, open(room.CAST_FILE, "w"))
+check("nobody is auditioned without a reason", not casting.due())
+llm.call_id = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("OpenRouter 404: No endpoints found for a/b:free"))
+check("a writer who no longer exists brings the audition forward", not bank.best_writer_free(sleep=naps.append) and casting.due() and not naps)
+casting.miss(reset=True)
+check("a finished script clears the count", not casting.due())
+check("shifts that only waited are counted", [bank._skipped(True), bank._skipped(True), bank._skipped()] == [1, 2, 2] and bank._skipped(False) == 0)
+bank.BANK = _t.mkdtemp()
+for name, exam in (("20260101", -1.0), ("20260102", 1.5), ("20260103", 0.5)):
+    json.dump(dict(d, title=f"Script {exam}", room={"exam": exam, "ear": 90}), open(os.path.join(bank.BANK, f"long_{name}.json"), "w"))
+got = bank.take("long", [], room_only=True)
+check("the best script of the reserve is made first", got and got["title"] == "Script 1.5" and len(bank.files("long")) == 2)
+made = []
+bank.best_writer_free = lambda *a, **k: False
+bank._write = lambda kind, used: made.append(kind) or (_ for _ in ()).throw(SystemExit("nobody"))
+for _ in range(bank.SKIPS):
+    bank.fill(1)
+check("while the shelf has stories the shift waits for the best writer", not made and bank._skipped() == bank.SKIPS)
+bank.fill(1)
+check("but not for ever", len(made) == 2 and bank._skipped() == 0, )
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)

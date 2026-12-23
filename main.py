@@ -24,6 +24,7 @@ import acting
 import agents
 import covers
 import meeting
+import badge
 import bank
 import gates
 import learn
@@ -996,7 +997,7 @@ def main():
     visuals.avoid(data.get("brand"), data.get("name"))  # the image model would try to write the brand name (and misspell it)
     cast = make_cast(data, H_, W_)
     all_words, video_parts, audio_parts, pool, chart_times, kinds, chart_sfx = [], [], [], [], [], {}, []
-    chart_kinds, pop_times, mute = [], [], []
+    chart_kinds, pop_times, mute, badged = [], [], [], False
     offset = 0.0
     first_bg = None
     for s in data["scenes"]:
@@ -1046,6 +1047,8 @@ def main():
             # whip pan (and its whoosh) only for a change of place between two cartoon scenes;
             # after a chart or into the same room it is a clean cut
             whip = 0 < i and not last and prev_bg is not None and not scene_mod.same_picture(bg, prev_bg)
+            # the channel's name plate: once, after the viewer got something for it
+            scene["_badge"] = not badged and not last and offset + length > 0.5 * sum(v[1] for v in voiced)
             punches, shakes = scene_mod.safe_scene(out, W_, H_, length, scene, words, str(wav), cast, bg,
                                                     shot_len=length + 1 if last else 2.6, seed=i, flash=False,
                                                     whip=whip,
@@ -1057,6 +1060,9 @@ def main():
             pop_times += [(offset + pt, offset + pt + objects.POP_SEC) for pt, _ in scene.get("_pops") or []]
             pop_times += [(offset + a, offset + b) for a, b in scene.get("_inserts") or []]
             mute += [(offset + a, offset + b) for a, b in scene.get("_mute") or []]
+            if scene.get("_badge_at") is not None:
+                badged = True
+                pop_times.append((offset + scene["_badge_at"], offset + scene["_badge_at"] + badge.SEC))
             out, news_sfx = add_headline(out, scene, length, bg, cast, W_, H_, data.get("brand", ""))
             chart_sfx.extend((offset + st, k) for st, k in news_sfx)
             prev_bg = bg

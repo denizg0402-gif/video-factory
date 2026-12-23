@@ -66,6 +66,11 @@ assert [w for w, _ in i["words"]] in (["Nobody", "wanted", "it."], ["So", "he", 
 assert all(abs((t0 + x) - next(w[1] for w in ws if w[0] == tok and abs(w[1] - t0 - x) < .02)) < .02 for tok, x in i["words"])
 assert not any(x[2]["show"] == "words" for x in plan("It was a long day for all of them. Tell us below.")[0])
 
+st = fresh()
+twice = "The scientist showed the strange glue to everybody in the building. Nobody wanted it. The end of the day came slowly for him."
+assert "words" in {x[2]["show"] for x in plan(twice, state=st)[0]}
+assert "words" not in {x[2]["show"] for x in plan(twice.replace("The end", "Then the end"), state=st)[0]}   # the same line is shown once
+
 # distance, limits, forbidden zones
 long_text = " ".join(["The company sold 9,000 stores in one summer and paid $5 billion for the rest of them."] * 12)
 for v in (False, True):
@@ -108,4 +113,16 @@ for W, H in ((640, 360), (360, 640)):
 cuts = [(2.0, 4.0, {"show": "hero", "theme": "teal"}), (8.0, 10.0, {"show": "year", "theme": "cream"})]
 assert c.swipe_at(cuts, 2.0, 10.0)[0] == 0 and c.swipe_at(cuts, 4.05, 10.0) and not c.swipe_at(cuts, 9.99, 10.0) and not c.swipe_at(cuts, 6, 10)
 assert ("swish" in {k for _, k in c.sounds(cuts, 10.0)}) and c.windows(cuts, "year") == [(8.0, 10.0)]
+
+# the channel's name plate: only where the picture is free, never blocks anything
+import badge  # noqa: E402
+from PIL import Image  # noqa: E402
+assert badge.slot(9.0, [(1.0, 3.0), (3.5, 5.6)]) == 5.75 and badge.slot(5.0, [(1, 3)]) is None and badge.slot(12, []) == 0.4
+assert badge.slot(12, [], start=3.4) == 3.4 and badge.slot(12, [], start=3.4, end=6.0) is None
+for size in ((640, 360), (360, 640)):
+    plain = Image.new("RGB", size, (90, 120, 90))
+    assert badge.draw(plain.copy(), -1).tobytes() == plain.tobytes() == badge.draw(plain.copy(), badge.SEC).tobytes()
+    for q in (0.0, 0.2, 1.0, badge.CLICK, 1.9, badge.SEC - 0.05):
+        im = badge.draw(plain.copy(), q)
+        assert im.size == size and im.crop((0, size[1] // 2, *size)).tobytes() == plain.crop((0, size[1] // 2, *size)).tobytes()
 print("CUTAWAY TEST OK")

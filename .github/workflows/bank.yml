@@ -1,7 +1,7 @@
 name: Script bank
 
 # The evening shift. Every day the writers' room (room.py) writes up to 2 finished, fact-checked and packaged scripts into
-# bank/ until 3 long videos and 3 Shorts are waiting. The morning run only has to take one: the writers have time, the
+# bank/ until 8 long videos and 8 Shorts are waiting. The morning run only has to take one: the writers have time, the
 # day's unused AI limits are used, and a day on which every AI is down costs nothing. Several starts: GitHub drops some, and the best
 # free writer is not always free; a shift with a full reserve ends after seconds.
 on:

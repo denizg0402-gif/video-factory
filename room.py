@@ -772,6 +772,9 @@ def fact_desk(d, pick, kind, name):
     return left <= (1 if kind == "short" else 4), note, fixed + cut
 
 
+EXAM_WHY = []   # what the examiners said last (the writer gets it when the script failed)
+
+
 def exam(d, kind, writer="", seed=0):
     """Blind comparison of the opening and one part from the middle with a finished video of the channel, in both orders.
     Returns the average lead in points (0 = just as good), or None when nobody could judge."""
@@ -793,6 +796,7 @@ def exam(d, kind, writer="", seed=0):
         mid = len(t) // 2
         return " ".join(t[:6]) + "\n[...]\n" + " ".join(t[mid:mid + 5])
     leads = []
+    EXAM_WHY.clear()
     for flip in (False, True):
         a, b = (cut(ref), cut(d)) if flip else (cut(d), cut(ref))
         prompt = (READER + "Two parts of two different videos of the same kind (the topics differ; judge only how well they are TOLD: pull, clearness, "
@@ -804,6 +808,7 @@ def exam(d, kind, writer="", seed=0):
             continue
         lead = float(x["text1"]) - float(x["text2"])
         leads.append(-lead if flip else lead)
+        EXAM_WHY.append(f"{str(x.get('why') or '')[:260]} (your script was text {2 if flip else 1})")
     return sum(leads) / len(leads) if leads else None
 
 
@@ -976,6 +981,21 @@ def make(pick, kind, name, S=None, seed=None, want=None):
         c["scenes"] = [s for s in c["scenes"] if len(s["narration"].split()) >= 4]
     d["chapters"] = [c for c in d["chapters"] if c["scenes"]]
     lead = exam(d, kind, d["writer"], seed)
+    if lead is not None and lead < PASS[kind] and ok and not late():   # one more chance, with the examiners' reasons
+        log("Bitirme sınavı", "warn", f"fark {lead:.1f}: yazar gerekçeyle bir kez daha düzeltiyor")
+        old, why = json.dumps(d["chapters"]), " / ".join(EXAM_WHY)
+        if rewrite(d, pick, notes_for(d, pick, [], kind), kind, name, d["writer"],
+                   ["Examiners put it next to our best video and liked ours less. They said: " + why + ". Repair exactly that, in the scenes where "
+                    "it shows, above all in the first scenes and the ending. Do not make it louder: simpler, more concrete, one surprise per scene."]):
+            ok2, note, _ = fact_desk(d, pick, kind, name)
+            for i, s, _why in code_facts(d, pick):
+                gates._cut(scenes_of(d), i, s)
+            lead2 = exam(d, kind, d["writer"], seed) if ok2 else None
+            log("Bitirme sınavı", "ok", f"ikinci sınav: {lead:.1f} -> {lead2}")
+            if lead2 is None or lead2 <= lead or not SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"]:
+                d["chapters"] = json.loads(old)
+            else:
+                lead = lead2
     pts = ear.score(scenes_of(d))
     d.update(ear=round(pts), exam=None if lead is None else round(lead, 1), words=words_of(d))
     log("Bitirme sınavı", "ok", f"kulak {pts:.0f}/100, kanalın en iyi videosuna göre fark {d['exam']}, {d['words']} kelime")

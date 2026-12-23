@@ -63,14 +63,15 @@ def due(path=None, today=None):
         return True
 
 
-def miss(reset=False):
-    """The room notes when it had no script; three times in a row bring the next audition forward."""
+def miss(reset=False, by=1):
+    """The shift notes when it had no script (or by=3: the best writer no longer exists); three misses in a row bring the next
+    audition forward."""
     try:
         with open(room.CAST_FILE, encoding="utf-8") as fh:
             d = json.load(fh)
     except (OSError, ValueError):
         return
-    n = 0 if reset else int(d.get("misses") or 0) + 1
+    n = 0 if reset else int(d.get("misses") or 0) + by
     if n != int(d.get("misses") or 0):
         d["misses"] = n
         with open(room.CAST_FILE, "w", encoding="utf-8") as fh:

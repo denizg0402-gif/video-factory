@@ -16,6 +16,7 @@ import time
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
+import badge
 import bank
 import fx
 import llm
@@ -1046,7 +1047,8 @@ def main():
         if sc.get("joke"):
             voiced[k] = add_beat(voiced[k])
             sc["_beat"] = BEAT_SEC
-    offset, n_scene = 0.0, 0
+    offset, n_scene, badges = 0.0, 0, []
+    total = max(1.0, sum(v[1] for v in voiced) + CARD_SEC * (len(chapters) - 1))
     extras, fx_events = [], []   # on-screen boxes/cards and their sound effects
     for ci, scenes in enumerate(chapters):
         if ci > 0:
@@ -1091,6 +1093,9 @@ def main():
                 # whip pan (and its whoosh) only for a change of place between two cartoon scenes;
                 # after a chart or in the same place it is a clean cut
                 whip = si > 0 and prev_bg is not None and not scene_mod.same_picture(bg, prev_bg)
+                # the channel's name plate: after the first fifth and once more near the end
+                at = (offset + length) / total
+                scene["_badge"] = (not badges and at > 0.17) or (len(badges) == 1 and at > 0.72 and offset - badges[0] > 120)
                 punches, shakes = scene_mod.safe_scene(part, W, H, length, scene, words, str(wav), cast, bg,
                                                         shot_len=(OPENER_SEC if n_scene == 0 else FAST_SEG)
                                                         if offset < FAST_FOR else SEG,
@@ -1098,6 +1103,9 @@ def main():
                 pop_times += [(offset + pt, offset + pt + objects.POP_SEC) for pt, _ in scene.get("_pops") or []]
                 pop_times += [(offset + a, offset + b) for a, b in scene.get("_inserts") or []]
                 mute += [(offset + a, offset + b) for a, b in scene.get("_mute") or []]
+                if scene.get("_badge_at") is not None:
+                    badges.append(offset + scene["_badge_at"])
+                    pop_times.append((badges[-1], badges[-1] + badge.SEC))
                 if whip:
                     fx_events.append((offset, "whoosh"))
                 prev_bg = bg
@@ -1138,7 +1146,7 @@ def main():
         if not any(a - 1 <= t_sub <= b + 1 or a - 1 <= t_sub + 3 <= b + 1 for a, b in busy):
             break
         t_sub += 2.0
-    if t_sub + 3 < offset * 0.6:
+    if not badges and t_sub + 3 < offset * 0.6:   # (the name plate of badge.py found no free place)
         extras.append((t_sub, t_sub + 3.0, "Sub", "SUBSCRIBE FOR A NEW STORY EVERY DAY"))
         fx_events.append((t_sub, "pop"))
 
