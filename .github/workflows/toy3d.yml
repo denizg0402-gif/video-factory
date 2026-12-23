@@ -1,0 +1,60 @@
+name: Toy studio (3D test)
+
+# An experiment: our characters as 3D toys, rendered by Blender on the free runner. It never touches the daily videos.
+# Runs when tests/toy_trigger.txt changes: "still" (two pictures and how long they take) or "film" (the whole little scene).
+on:
+  push:
+    paths: ["tests/toy_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: toy
+  cancel-in-progress: true
+
+env:
+  BLENDER: "4.5.3"
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender.tar.xz
+          key: blender-${{ env.BLENDER }}
+      - name: Get Blender
+        run: |
+          if [ ! -s ~/blender.tar.xz ]; then
+            curl -fsSL --retry 3 -o ~/blender.tar.xz "https://download.blender.org/release/Blender${BLENDER%.*}/blender-${BLENDER}-linux-x64.tar.xz"
+          fi
+          mkdir -p ~/blender && tar -xf ~/blender.tar.xz -C ~/blender --strip-components=1
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libegl1 libgl1 libgl1-mesa-dri ffmpeg >/dev/null || true
+          ~/blender/blender --version | head -1; nproc; free -g | head -2
+      - name: Render
+        run: |
+          mkdir -p out; T=$(cat tests/toy_trigger.txt); echo "$T"
+          case "$T" in
+            film*) ~/blender/blender -b --python-exit-code 1 --python toy/scene_test.py -- film CYCLES 720 1280 12 1,120 out/ 2>&1 | grep -E "TIME|OBJECTS|Error|error|Traceback|line " | tee toy_log.txt ;;
+            *) ~/blender/blender -b --python-exit-code 1 --python toy/scene_test.py -- still CYCLES 1080 1920 24 20,108 out/ 2>&1 | grep -E "TIME|OBJECTS|Error|error|Traceback|line " | tee toy_log.txt
+               ~/blender/blender -b --python toy/scene_test.py -- still CYCLES 720 1280 12 21,60 out/ 2>&1 | grep -E "TIME|rror|line " | tee -a toy_log.txt
+               timeout 420 ~/blender/blender -b --python toy/scene_test.py -- still BLENDER_EEVEE_NEXT 720 1280 16 22,109 out/ 2>&1 | grep -E "TIME|rror|line " | tee -a toy_log.txt || true ;;
+          esac
+          ls -la out | head
+      - name: Save
+        if: always()
+        run: |
+          mkdir -p previews
+          case "$(cat tests/toy_trigger.txt)" in
+            film*) ffmpeg -loglevel error -y -framerate 24 -i out/cycles_%04d.png -vf "scale=720:-2" -c:v libx264 -crf 20 -pix_fmt yuv420p previews/toy_film.mp4 || true ;;
+            *) for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -q:v 3 "previews/toy_$(basename "${f%.png}").jpg" || true; done ;;
+          esac
+          cp toy_log.txt previews/toy_log.txt || true
+          git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
+          git add previews/toy_* && git commit -qm "Toy studio pictures" || exit 0
+          git pull --rebase -X theirs && git push

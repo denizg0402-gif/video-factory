@@ -1,0 +1,70 @@
+"""Rehearsal: 'This man owned ten percent of Apple. He sold it after twelve days. For 800 dollars.' as a 3D toy scene (5 seconds).
+
+blender -b --python toy/scene_test.py -- still CYCLES 1080 1920 24 30,110 out/   |   -- film CYCLES 720 1280 16 1,120 out/
+"""
+import math
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy  # noqa: E402
+import toy as T  # noqa: E402
+
+mode, eng, w, h, samples, frames, out = sys.argv[sys.argv.index("--") + 1:][:7]
+w, h, samples = int(w), int(h), int(samples)
+T.fresh()
+T.office(True)
+T.lights(True)
+p = T.Person({"suit": "#2f5aa8", "lapel": "#254a8c", "tie": "#e9b23c", "trousers": "#27304a", "skin": "#e9b591", "hair_color": "#5a3520", "mustache": True,
+              "glasses": True})
+# the plate with his share
+plate = T.joint("plate", (0, -0.10, 2.42))
+T.block((1.25, 0.22, 0.66), T.mat("#e23d2e", 0.35, coat=0.5), plate, bevel=0.09)
+T.text3d("10%", 0.62, T.mat("#fff8e8", 0.4), plate, (0, -0.125, -0.01), deep=0.03)
+for f, z, r in ((1, 2.42, 0.03), (12, 2.47, -0.03), (24, 2.42, 0.03), (34, 2.50, 0.0), (44, 5.6, 0.5)):
+    plate.location, plate.rotation_euler = (0, -0.10, z), (0, r, 0)
+    plate.keyframe_insert("location", frame=f)
+    plate.keyframe_insert("rotation_euler", frame=f)
+# what he got
+small = T.money(loc=(-0.72, -0.55, 6), rot=0.35)
+T.bounce(small, 40, 4.0, 0.055)
+tag = T.text3d("$800", 0.26, T.mat("#fff4d0", 0.4), small, (0, -0.02, 0.24), (math.pi / 2, 0, -0.35), deep=0.02)
+del tag
+# what it would have become
+for k in range(34):
+    m = T.money(loc=(0.98 + 0.05 * math.sin(k * 2.1), 0.55 + 0.04 * math.cos(k * 1.7), 9), rot=0.12 * math.sin(k * 1.3))
+    T.bounce(m, 56 + int(k * 1.55), 6.5 + k * 0.1, 0.055 + k * 0.108, drop=6)
+down, up = (12, 6, 14), (158, 12, 16)
+p.key(1, l=up, r=up, head=(-6, 0, 0), eyes=(0, 0.1), brow=(4, 0.7), wide=1.0, lid=0, mouth=0.9, z=0, lean=(0, 0))
+p.key(12, l=(155, 14, 20), r=(155, 14, 20), head=(-8, 4, 3), mouth=0.5, z=0.03)
+p.key(24, l=up, r=up, head=(-6, -3, -3), mouth=0.95, z=0)
+p.key(33, l=up, r=up, head=(-10, 0, 0), eyes=(0, 0.6), mouth=0.2)
+p.key(42, l=(70, 20, 30), r=(70, 20, 30), head=(-22, 0, 0), eyes=(0, 1.0), brow=(8, 1.0), mouth=0.0)
+p.key(50, l=down, r=down, head=(16, 24, 0), eyes=(-0.6, -0.8), brow=(6, 0.5), mouth=0.0, smile=0.9)
+p.key(60, l=(14, 8, 16), r=down, head=(14, 22, 2), eyes=(-0.5, -0.7), brow=(4, 0.4), mouth=0.0, lid=0)
+p.key(62, lid=1)
+p.key(64, lid=0)
+p.key(70, l=down, r=down, head=(0, -26, 0), eyes=(0.9, 0.1), brow=(8, 0.9), mouth=0.15, wide=1.0)
+p.key(84, l=(100, 30, 100), r=(100, 30, 100), head=(-14, -26, 4), eyes=(0.8, 0.8), brow=(14, 1.3), mouth=0.8, wide=1.12)
+p.key(98, l=(128, 34, 128), r=(128, 34, 128), head=(-22, -24, 5), eyes=(0.7, 1.0), brow=(16, 1.5), mouth=1.15, wide=1.18, lean=(-3, 0))
+p.key(120, l=(130, 32, 132), r=(130, 32, 132), head=(-24, -22, -3), eyes=(0.7, 1.0), brow=(16, 1.5), mouth=1.05, wide=1.18, lean=(-4, 1))
+cam, aim = T.camera((0, -5.4, 1.75), (0, 0, 1.50), 50)
+for f, c, a in ((1, (0.1, -5.3, 1.70), (0, 0, 1.52)), (36, (0, -5.0, 1.65), (0, 0, 1.55)), (52, (-0.3, -4.6, 1.75), (-0.12, 0, 1.12)), (66, (-0.3, -4.7, 1.6), (-0.05, 0, 1.2)),
+                (90, (-0.7, -6.0, 0.85), (0.28, 0, 1.55)), (120, (-0.9, -6.7, 0.55), (0.32, 0, 2.05))):
+    cam.location, aim.location = c, a
+    cam.keyframe_insert("location", frame=f)
+    aim.keyframe_insert("location", frame=f)
+s = bpy.context.scene
+s.frame_start, s.frame_end = 1, 120
+T.engine(eng, w, h, samples)
+os.makedirs(out, exist_ok=True)
+a, b = (int(x) for x in frames.split(","))
+todo = [a, b] if mode == "still" else range(a, b + 1)
+print("OBJECTS", len(bpy.data.objects), flush=True)
+for f in todo:
+    t = time.time()
+    s.frame_set(f)
+    s.render.filepath = os.path.join(os.path.abspath(out), f"{eng.lower()[:6]}_{f:04d}.png")
+    bpy.ops.render.render(write_still=True)
+    print(f"TIME {eng} {w}x{h} s{samples} frame {f}: {time.time() - t:.1f}s", flush=True)
