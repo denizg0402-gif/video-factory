@@ -44,6 +44,8 @@ TITLE_FRAMES = (
     "Empire, Money Machine, Giant, Everything, Game-Changer, Redefine, Could; at most ONE number, with what it "
     "counts. Good: 'How LEGO Turned a Near-Bankruptcy Into a Toy Empire Comeback' is still too vague - better "
     "'How LEGO Was Saved by a Movie Nobody Wanted to Make'; 'Inside Nokia's Meeting That Laughed at the iPhone'.\n"
+    "Two frames carried the business videos with 10 million views on the biggest 3D channel: '<Brand>'s $2 Billion Mistake' and 'The "
+    "<thing> That <huge consequence>'. Use one of them when the research really holds the sum or the consequence.\n"
     "The strongest titles put two TRUE things side by side that do not seem to belong together, so the reader has "
     "to know how: 'Why Parents Paid $300 for a $35 Furby', 'The Record Label That Rejected the Beatles', 'Why "
     "Lamborghini Started With Tractors', 'Yahoo Said No to Buying Google for $1 Million'. Words a 13-year-old "
@@ -243,6 +245,11 @@ SCOUT_RULES = (
     "company history. Bad: 'The Rise of LEGO: From Carpentry to Empire', 'The History of Zoom'. Good: 'The Toy "
     "Company That Almost Died From Too Many Ideas', 'Why Blockbuster Laughed Netflix Out of the Room', 'The Typo "
     "That Named Google'.\n"
+    "What the biggest 3D story channel shows (measured Dec 2026): its business videos with 10 to 13 million views are all a brand the "
+    "whole world knows plus ONE mistake with a huge consequence (a contest that went wrong, a recall that cost billions); the strange "
+    "true story behind a famous logo or a famous origin story that is not true got 4 to 5 million; a company that only one region "
+    "knows, told as an 'empire', got 1 million. So look first for stakes: money, a whole company, a reputation lost or saved in one "
+    "moment. Never pick a story that this channel or another one is known for only to repeat it.\n"
     "Only stories famous enough to be in Wikipedia (the company's article or the story's own article): never a "
     "small anecdote you are not sure really happened ('a wrong barcode', 'a wrong-turn road trip', 'a silly ad "
     "that sparked a boom'). Every candidate the researcher cannot confirm costs a day's quota. Put a year in "
@@ -267,9 +274,9 @@ def scout_candidates(ask, used, angle, kind="Short", niche="business"):
     prompt = (SCOUT_RULES + strategy.scout_hint(niche) + trends.hint(recent) + _yt_hint(recent) + comments.hint(recent) +
               f"Format: YouTube {kind}.\nAngle: {angle}\nUsed (newest first): {used_digest(used)}\n"
               "Score each candidate 1-10 on: fame (how many people know the brand), twist (how surprising), "
-              "funny (real absurd detail), facts (how well documented, be strict).\n"
+              "funny (real absurd detail), stakes (how much was lost or won), facts (how well documented, be strict).\n"
               "Return ONLY JSON: {\"candidates\": [{\"topic\": \"short story title\", \"brand\": \"...\", "
-              "\"hook\": \"first sentence of the video\", \"fame\": 8, \"twist\": 7, \"funny\": 6, \"facts\": 9}]}")
+              "\"hook\": \"first sentence of the video\", \"fame\": 8, \"twist\": 7, \"funny\": 6, \"stakes\": 8, \"facts\": 9}]}")
     try:
         data = ask(prompt, lambda d: isinstance(d.get("candidates"), list) and len(d["candidates"]) >= 3)
     except (Exception, SystemExit) as e:  # noqa: BLE001
@@ -284,7 +291,7 @@ def scout_candidates(ask, used, angle, kind="Short", niche="business"):
         try:
             facts = float(c.get("facts", 5) or 0)
             sc = (float(c.get("fame", 5)) * 1.2 + float(c.get("twist", 5)) + float(c.get("funny", 5)) * 0.8
-                  + facts * 1.5)
+                  + float(c.get("stakes", 5) or 5) * 0.8 + facts * 1.5)
         except (TypeError, ValueError):
             continue
         if facts < 6:

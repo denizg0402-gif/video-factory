@@ -36,7 +36,7 @@ DEFAULT_WRITERS = ["openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.8-flash", "o
 CAST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "writers.json")
 SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1380, 1560), "lo": 1250, "hi": 1850,
                  "facts": 20},
-        "short": {"chapters": "1", "scenes": "8", "per": "18-26", "words": (165, 185), "lo": 138, "hi": 200, "facts": 6}}
+        "short": {"chapters": "1", "scenes": "8", "per": "15-23", "words": (140, 165), "lo": 118, "hi": 185, "facts": 6}}
 _dead = set()    # used up for today or retired
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
 PASS = {"long": -2.0, "short": -1.5}   # points a script may be behind the channel's best ones (blind, both orders)
@@ -975,8 +975,11 @@ def make(pick, kind, name, S=None, seed=None, want=None):
             break
         if not rewrite(d, pick, again, kind, name, d["writer"], ear.advice(scenes_of(d))):
             break
+    full = words_of(d)
     for i, s, _why in code_facts(d, pick):  # nothing unproven leaves the room
         gates._cut(scenes_of(d), i, s)
+    if words_of(d) < full * 0.80:           # what is left is a story with holes
+        raise SystemExit(f"the script did not pass the exam: only {words_of(d)} of {full} words are proven by the research")
     for c in d["chapters"]:
         c["scenes"] = [s for s in c["scenes"] if len(s["narration"].split()) >= 4]
     d["chapters"] = [c for c in d["chapters"] if c["scenes"]]

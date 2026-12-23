@@ -24,6 +24,10 @@ ANGLES = [
     "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
 ]
 
+# Until our own numbers speak: the business videos with 10 to 13 million views on the biggest 3D channel are one mistake with a huge
+# consequence; the strange story behind a famous name or logo got 4 to 5 million (docs/RAKIPLER_VE_3D.md, December 2026).
+PRIOR = {"THE BIG MISTAKE": 1.6, "WENT HILARIOUSLY WRONG": 1.5, "THE ABSURD DETAIL": 1.3, "THE COLLAPSE": 1.2, "THE HIDDEN MACHINE": 0.8, "THE NUMBERS": 0.8}
+
 MIN_AGE_DAYS = 7  # views are compared after a video has had a week
 
 
@@ -79,7 +83,7 @@ def angle_weights(angles, kind, items=None):
         if len(v) >= 2 and base > 0:
             w[a] = max(0.4, min(2.5, _median(v) / base))
         else:
-            w[a] = 1.0
+            w[a] = PRIOR.get(a.split(":")[0], 1.0)
     return w
 
 

@@ -38,7 +38,7 @@ for i in range(12):
     hist.append({"kind": "long", "angle": a, "views": 9000 if a == A[2] else 3000, "age_days": 10})
 w = learn.angle_weights(A, "long", hist)
 check("winning angle weighted up", w[A[2]] > 2)
-check("unmeasured angles keep weight 1", w[A[9]] == 1.0)
+check("unmeasured angles keep what the rivals teach, or 1", w[A[9]] == learn.PRIOR["THE ABSURD DETAIL"] and w[A[3]] <= 1.0)
 check("young videos ignored", learn.angle_weights(A, "long", [dict(h, age_days=3) for h in hist])[A[2]] == 1.0)
 check("shorts and long kept apart", learn.angle_weights(A, "short", hist)[A[2]] == 1.0)
 hist.append({"kind": "long", "angle": A[2]})
