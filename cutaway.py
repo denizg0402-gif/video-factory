@@ -25,7 +25,7 @@ import objects
 FPS = 30
 INK = (28, 24, 30)
 WIPE = 3.4 / FPS                  # half of the coloured swipe that covers the cut
-GAP = {"long": 7.0, "short": 6.0}    # seconds of story between the end of one insert and the start of the next
+GAP = {"long": 7.0, "short": 4.2}    # seconds of story between the end of one insert and the start of the next
 FIRST = {"long": 6.0, "short": 4.2}  # the opening belongs to the character and the opening words
 MOST_HERO = 18                    # per video
 
