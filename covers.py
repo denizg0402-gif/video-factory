@@ -88,7 +88,9 @@ def appeal(l1, l2):
 
 def write(ask, name, title, script, sheet="", refused=()):
     prompt = (WRITE + (("\nTHESE WERE REFUSED AS UNTRUE OR WEAK, write clearly different and strictly literal ones: "
-                        + "; ".join(refused)[:500] + "\n") if refused else "") +f"\nTHE STORY IS ABOUT: {name}\nTITLE OF THE VIDEO: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:5500]}\n"
+                        + "; ".join(refused)[:500] + "\n") if refused else "") +f"\nTHE STORY IS ABOUT: {name}\nTITLE OF THE VIDEO: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:10000]}\n"
+              "The cover promises the MAIN event of the video - what the whole story is about, the thing a viewer will still be hearing about after five "
+              "minutes. Never a side detail that is mentioned once, however funny.\n"
               'Write 8 different covers. Return ONLY JSON: {"covers": [{"line1": "...", "line2": "...", '
               '"proof": "the sentence in the script or fact sheet that proves it"}]}')
     data = ask(prompt, lambda d: isinstance(d.get("covers"), list) and len(d["covers"]) >= 3)
@@ -101,9 +103,10 @@ def judge(ask, covers, name, title, script, sheet=""):
     prompt = ("You are two people. First a sceptical fact checker: for each cover, would the average viewer "
               "understand something that is NOT true according to the script and fact sheet? Then it is false. "
               "Then a tired 30-year-old scrolling YouTube at night in the US: how much does he want to click "
-              "(1-10)? Confusing or boring = low.\n"
-              f"STORY: {name}\nTITLE SHOWN NEXT TO IT: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:5500]}\nCOVERS:\n{lst}\n"
-              'Return ONLY JSON: {"covers": [{"i": 0, "true": true, "understood_as": "...", "click": 7}]}')
+              "(1-10)? Confusing or boring = low. And say what the cover is about: 'main' = the central event or question of the whole "
+              "video, 'side' = a detail that only one or two scenes mention.\n"
+              f"STORY: {name}\nTITLE SHOWN NEXT TO IT: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:10000]}\nCOVERS:\n{lst}\n"
+              'Return ONLY JSON: {"covers": [{"i": 0, "true": true, "understood_as": "...", "about": "main", "click": 7}]}')
     data = ask(prompt, lambda d: isinstance(d.get("covers"), list) and len(d["covers"]) >= 1)
     out = {}
     for c in data["covers"]:
@@ -112,7 +115,7 @@ def judge(ask, covers, name, title, script, sheet=""):
         except (TypeError, ValueError, AttributeError):
             continue
         if c.get("true") is True and 0 <= i < len(covers):
-            out[i] = max(1.0, min(10.0, sc))
+            out[i] = max(1.0, min(10.0, sc - (3.0 if str(c.get("about", "")).lower().startswith("side") else 0)))
     return out
 
 

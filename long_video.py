@@ -1030,6 +1030,7 @@ def main():
     for scenes in chapters:
         for sc in scenes:
             sc["narration"] = speakable(sc["narration"])
+            sc["chart"] = visuals.clean_chart(sc["chart"]) if sc.get("chart") else None  # (whoever made it)
     chapters[0][0].update(extras=0, sign_text="", rival=False)  # the opening words stand on a clean picture
     chapters[0][0]["_pop_from"] = 3.4
     for sc in (x for scenes in chapters for x in scenes):

@@ -11,7 +11,7 @@ import re
 import requests
 
 URL = "https://suggestqueries.google.com/complete/search"
-BAD = re.compile(r"\b(porn|sex\w*|nude|naked|kill\w*|murder|suicide|drug\w*|weapon|gun|scam|torrent|crack|hack|free download|"
+BAD = re.compile(r"\b(tamil|hindi|telugu|malayalam|bangla|urdu|marathi|kannada|arabic|spanish|espa\w*|deutsch|turkish|in english|esl|quiz|ppt|porn|sex\w*|nude|naked|kill\w*|murder|suicide|drug\w*|weapon|gun|scam|torrent|crack|hack|free download|"
                  r"mod|apk|cheat\w*|asmr|unboxing|gameplay|remix|lyrics|song|roblox|fortnite|minecraft|for kids|"
                  r"cartoon|reddit|near me|jobs?|careers|login|customer service|phone number|stock price|"
                  r"logo|channel|wikipedia|wiki|slogan|theme|intro|shirt|toys?|review|menu|recipe|price|buy|sell|coupon|election|trump|biden|war)\b", re.I)

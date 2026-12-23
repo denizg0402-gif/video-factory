@@ -524,7 +524,7 @@ def direct(d, kind):
             n = int(m.group(1))
             said = agents._numbers(scs[n - 1]["narration"])
             if visuals.clean_chart(c) and all(agents._nums_ok(f"{p['value']:g}", known) and agents._nums_ok(f"{p['value']:g}", said) for p in c["points"]):
-                scs[n - 1]["chart"] = c
+                scs[n - 1]["chart"] = visuals.clean_chart(c)
         except (ValueError, IndexError, KeyError):
             continue
     return d
