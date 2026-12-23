@@ -1,2 +1,0 @@
-TIME CYCLES fast 1080x1920 s8 frame 24: 13.4s
-TIME CYCLES fast 1080x1920 s8 frame 104: 11.8s

@@ -1,0 +1,30 @@
+Time: 00:04.09 (Saving: 00:00.18)
+TIME set_00_office 4.1s
+Time: 00:05.31 (Saving: 00:00.10)
+TIME set_01_street 5.4s
+Time: 00:04.46 (Saving: 00:00.08)
+TIME set_02_city 4.5s
+Time: 00:04.90 (Saving: 00:00.09)
+TIME set_03_store 4.9s
+Time: 00:04.91 (Saving: 00:00.09)
+TIME set_04_factory 4.9s
+Time: 00:05.43 (Saving: 00:00.08)
+TIME set_05_tech 5.4s
+Time: 00:05.10 (Saving: 00:00.08)
+TIME set_06_stage 5.1s
+Time: 00:05.03 (Saving: 00:00.08)
+TIME set_07_money 5.0s
+Time: 00:04.31 (Saving: 00:00.09)
+TIME set_08_studio 4.3s
+Time: 00:04.79 (Saving: 00:00.08)
+TIME set_09_court 4.8s
+Time: 00:04.66 (Saving: 00:00.08)
+TIME set_10_garage 4.7s
+Time: 00:04.92 (Saving: 00:00.08)
+TIME set_11_restaurant 4.9s
+Time: 00:05.03 (Saving: 00:00.08)
+TIME set_12_home 5.0s
+Time: 00:03.67 (Saving: 00:00.08)
+TIME set_13_harbor 3.7s
+Time: 00:04.41 (Saving: 00:00.08)
+TIME set_14_lab 4.4s
