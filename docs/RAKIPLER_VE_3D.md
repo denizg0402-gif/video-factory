@@ -13,15 +13,33 @@ Benzerlerinden His Story 6,75 M'ye çıktı; konu olarak iş/marka hikâyesi 3D'
 
 **Alınacak ders (kopya değil):** her cümle EKRANDA OYNANIR, karakter konuşan kafa değildir; tek video tek fikir; ilk kesme 2 saniyeden önce; 35-45 sn.
 
-## 3D denemesi (`toy/`, `toy3d.yml`)
-- Blender 4.5 LTS, Cycles, kendi karakterimiz (kodla çizilir, model indirilmez). 1080x1920, 8 örnek: kare başına 9-17 sn (makineye göre).
-- 10 makine paralel: 5 saniyelik film 4,5 dakikada. 45 sn'lik Short ~20 makineyle ~15 dk; 8,5 dk'lık uzun video ~2-2,5 saat (hesap, daha denenmedi).
-- Günlük yayına dokunmaz; tests/toy_trigger.txt değişince çalışır.
+## Derin analiz (24 Aralık 2026)
+**Zack'in iş/marka videoları (uzun, 3D, 5-6,5 dk; outlierkit.com, tubeai.app, Aralık 2026):**
+| Video | İzlenme |
+|---|---|
+| The Pepsi Contest That Killed 5 People | 12-13 M |
+| Toyota's $2,300,000,000 Mistake | 10-11 M |
+| The Disturbing Story Behind The Starbucks Logo | 4,8 M |
+| The Flamin' Hot Lie (explained) | 4,3 M |
+| The Buc-ee's Empire (yalnız bir bölgede bilinen marka) | 1,2 M |
 
-## Yapılacaklar (sıra)
-1. 92 nesneyi 2D tariflerinden (`objects.O`) kalın oyuncak olarak 3D'ye çevirmek.
-2. Karakter: şapkalar, kadın karakter, kalabalık; duygu ve poz tablosu (`rig.POSES` ile aynı adlar); ağız `rig.mouth_levels` ile.
-3. 8-10 set (ofis, sokak, dükkân, fabrika, sahne, depo, ev, liman).
-4. Sahne oyunları: sayı, para, dükkânlar, kalabalık, yıl, eşya düşmesi, el sıkışma, kısa cümle (şimdiki `cutaway.py` planı aynen kullanılır).
-5. Üretim: hazırlık işi -> paralel çizim işleri -> birleştirme + kalite kontrol + yükleme. 3D bitmezse o günün videosu 2D çıkar (yayın hiç durmaz).
-6. Önce Short'lar, izlenme 2D'den iyiyse uzun videolar.
+En çok izlenen 10 videosunun 4'ü bizim konumuz. Yani soru "Zack mi, biz mi" değil: **onun anlatımı (her cümle oynanır) + bizim konumuz** en güçlü birleşim.
+Kazanan kalıp: dünyanın tanıdığı marka + tek hata + büyük sonuç. "Empire" ve bölgesel marka 5-10 kat az izlendi.
+
+**Short süresi:** OverseerOS (16.537 Short): 16-30 sn ortanca 36.970, 31-45 sn 22.947, 46-60 sn 20.938 izlenme; ama aynı kanal içinde fark yalnız 1,09 kat (sebep değil, birliktelik).
+Kendi tarzımızdaki en çok izlenen 15 Short 56-66 sn idi. Karar: 165-185 kelimeden 140-165 kelimeye (yaklaşık 48-55 sn).
+**İzlenme oranı:** ortanca Short ~%45 izleniyor, en iyi %10'luk dilim ~%91 (quso.ai, 508 bin gönderi); vidIQ kendi ortalaması %73,6.
+**Yapı:** soru/kanca -> her adım GÖSTERİLİR -> dönüş. İlk kesme 1,5-2,0 sn.
+**Kural (YouTube):** şablon gibi tekrarlanan içerik para kazanmaz; gerçek hikâye ve çeşitlilikle yapay zekâ araçları serbest. Bu yüzden her videoda farklı yer, oyun, renk, kişi.
+
+**Otomasyona işlenenler:** `agents.SCOUT_RULES` (stakes puanı), `agents.TITLE_FRAMES` (iki kalıp), `learn.PRIOR` (hata / ters giden plan / tuhaf ayrıntı daha sık; kendi verimiz gelince o geçerli),
+`room.SIZE` (kısa Short), `storyboard.py` + `toy/acts.py` (her cümle bir oyun).
+
+## 3D stüdyo nasıl çalışıyor (`toy/`, `toyplan.py`, `storyboard.py`, `toyfilm.py`)
+1. `main.py` her zaman önce 2D videoyu yapar. `toy/settings.json` "short": true ise `toyfilm.prepare` çalışır.
+2. `storyboard.py`: bir yapay zekâ her cümle için oyun seçer (ver, al, damga, çekiç, yolculuk, düşünce balonu, dev-küçük ...). Kod her satırı denetler; cevap yoksa kurallar seçer.
+3. `toyplan.py`: oyunları kelimelerin saniyesine yerleştirir (çekim ~2 sn), ses efektlerini ve abone rozetini yazar.
+4. `shorts.yml` / draw: 18 makine resimleri aynı anda çizer (~15 dk). finish: eksik resimleri tamamlar, birleştirir, kalite kontrolünden geçirir, yükler.
+5. Herhangi bir adım bozulursa o günün videosu 2D çıkar; yayın durmaz.
+- Kapatmak: `toy/settings.json` içinde `"short": false`. Prova: `tests/dryrun3d_trigger.txt` -> `story=S01 images=0`. Tek tek oyun resmi: `tests/toy_trigger.txt` -> `peek`.
+

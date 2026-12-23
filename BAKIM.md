@@ -332,3 +332,7 @@ Eskiden orta güçte tek bir model bölüm bölüm yazıyor, altı ajan üstünd
 - **Kendini koruma (`bank.py`, `casting.py`):** en iyi yazar model kaldırılırsa (404) hemen yeni oyuncu seçimi yapılır. En iyi yazar 4 vardiya üst üste meşgulse vardiya artık beklemez.
 - "3M" şirket adı artık "3 million" diye okunmaz.
 - Test: `tests/cutaway_test.py`.
+
+## 24 Aralık 2026: 3D oyuncak stüdyosu
+Short'lar artık 3D çizilebiliyor (Blender, GitHub'ın ücretsiz makinelerinde, model indirilmez, her şey kodla). Açma/kapama: `toy/settings.json`.
+3D'de bir şey bozulursa o gün 2D video yayınlanır. Ayrıntılar, rakip ölçümleri ve prova yolu: `docs/RAKIPLER_VE_3D.md`.
