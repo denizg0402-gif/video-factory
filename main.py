@@ -46,6 +46,7 @@ import toyfilm
 import variety
 import scene as scene_mod
 import visuals
+import voicebox
 
 ROOT = pathlib.Path(__file__).parent.resolve()
 WORK = ROOT / "work"
@@ -413,7 +414,11 @@ def fake_words(text, duration):
 VOICE_GAP = float(os.environ.get("VOICE_GAP", "0.7"))  # seconds between calls to the voice service
 
 
-def voice_scene(text, voice, base, tail=0.25, how=None):
+class WebVoiceGone(Exception):
+    """The web voice does not answer any more: the whole script goes to one of our own voices."""
+
+
+def voice_scene(text, voice, base, tail=0.25, how=None, own_first=False):
     """Text -> clean wav with exact length. Retries when the voice service sends back
     cut-off audio (one cause of 'the sound stops in some places')."""
     mp3, wav = WORK / f"{base}.mp3", WORK / f"{base}.wav"
@@ -439,6 +444,9 @@ def voice_scene(text, voice, base, tail=0.25, how=None):
             break
         print(f"  voice looked cut off (attempt {attempt + 1}), retrying")
         time.sleep(2)
+    if dur <= 0 and own_first and not PIPER["dead_edge"]:
+        PIPER["dead_edge"] = True
+        raise WebVoiceGone
     if dur <= 0:
         try:
             PIPER["dead_edge"] = True  # stop wasting retries on the main voice for the rest of the run
@@ -453,6 +461,9 @@ def voice_scene(text, voice, base, tail=0.25, how=None):
         raise SystemExit("voice service failed")
     if not words:
         words = fake_words(text, dur)
+    if PAUSE["most"]:
+        words = fx.tighten(wav, words, PAUSE["most"])
+        dur = fx.wav_duration(wav)
     # round up to a whole video frame, so picture and sound never drift apart over a long video
     length = math.ceil((dur + tail) * 30) / 30
     padded = WORK / f"{base}_p.wav"
@@ -461,6 +472,7 @@ def voice_scene(text, voice, base, tail=0.25, how=None):
     return words, length, padded
 
 
+PAUSE = {"most": 0.34}   # seconds: longer pauses inside a scene are shortened (Shorts and long videos)
 BEAT_SEC = 0.5  # silence after a punchline (with a deadpan close-up): the viewer gets time to laugh
 
 
@@ -496,16 +508,46 @@ def add_headline(clip, scene, length, bg, cast, w, h, brand=""):
         return clip, []
 
 
+def own_voice(texts, name, prefix, tail, moods):
+    """The whole script with one of our own voices (voicebox.py), in the form voice_scene() gives. None when it does not work."""
+    if os.environ.get("NO_VOICEBOX"):
+        return None
+    got = voicebox.read(name, texts, moods, WORK, prefix + "own_", woman=PIPER.get("gender") == "female")
+    if not got:
+        return None
+    out = []
+    for words, _sec, path in got:
+        wav = pathlib.Path(path)
+        words = fx.tighten(wav, words, PAUSE["most"]) if PAUSE["most"] else words
+        length = math.ceil((fx.wav_duration(wav) + tail) * 30) / 30
+        padded = wav.with_name(wav.stem + "_p.wav")
+        run(["ffmpeg", "-y", "-i", str(wav), "-af", "apad", "-t", f"{length:.3f}", "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(padded)])
+        out.append((words, length, padded))
+    print(f"voice: {name}")
+    return out
+
+
 def voice_all(texts, voice, prefix="voice_", tail=0.25, moods=()):
     """Voices every scene BEFORE the picture is made. If the main voice dies half way, the scenes already done
     are voiced again with the backup voice: one video never switches voices in the middle."""
+    own = voicebox.engine()
+    if own != "edge":
+        got = own_voice(texts, own, prefix, tail, moods)
+        if got:
+            return got
+        print("::warning title=Own voice failed::the web voice reads today")
     out = []
     for i, text in enumerate(texts):
-        main_voice_alive = not PIPER["dead_edge"]
-        out.append(voice_scene(text, voice, f"{prefix}{i}", tail, delivery(moods[i], i, len(texts)) if i < len(moods) else None))
-        if main_voice_alive and PIPER["dead_edge"] and i > 0:
-            print("main voice failed mid-video: re-voicing the earlier scenes with the backup voice")
-            out = [voice_scene(t, voice, f"{prefix}{k}", tail) for k, t in enumerate(texts[:i])] + out[-1:]
+        try:
+            out.append(voice_scene(text, voice, f"{prefix}{i}", tail, delivery(moods[i], i, len(texts)) if i < len(moods) else None, own_first=not PIPER["dead_edge"]))
+        except WebVoiceGone:            # our own voices first, the simple one last
+            print("::warning title=Web voice gone::the whole script is read by another voice")
+            for name in voicebox.ENGINES:
+                got = own_voice(texts, name, prefix, tail, moods)
+                if got:
+                    return got
+            print("the simple backup voice reads everything, from the first scene")
+            return [voice_scene(t, voice, f"{prefix}{k}", tail) for k, t in enumerate(texts)]
     return out
 
 

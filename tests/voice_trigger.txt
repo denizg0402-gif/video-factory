@@ -1,1 +1,1 @@
-edge kokoro S03_ronald_wayne 1798136640
+chatterbox kokoro S03_ronald_wayne 1798136964

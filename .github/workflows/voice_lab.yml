@@ -1,7 +1,7 @@
 name: Voice lab
 
-# Reads one finished Short with different free voice programs (tests/voice_lab.py). Never touches the daily videos.
-# Runs when tests/voice_trigger.txt changes (the words in it: edge kokoro chatterbox nano).
+# Reads one finished Short with our own voices (voicebox.py), exactly the way the daily videos would do it. Nothing is published.
+# Runs when tests/voice_trigger.txt changes: "chatterbox kokoro S03_ronald_wayne".
 on:
   push:
     paths: ["tests/voice_trigger.txt"]
@@ -17,35 +17,25 @@ concurrency:
 jobs:
   read:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      matrix: {engine: [edge, kokoro, chatterbox, nano]}
+      matrix: {engine: [chatterbox, kokoro]}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
-        with: {python-version: "${{ (matrix.engine == 'edge' || matrix.engine == 'kokoro') && '3.12' || '3.11' }}"}
-      - name: Install
-        run: |
-          grep -q "${{ matrix.engine }}" tests/voice_trigger.txt || { echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; }
-          bash full_ffmpeg.sh
-          pip install -q -r requirements.txt || true
-          case "${{ matrix.engine }}" in
-            kokoro) sudo apt-get install -y -qq espeak-ng >/dev/null || true
-              pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9.4" soundfile ;;
-            chatterbox|nano) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-              pip install -q "git+https://github.com/resemble-ai/chatterbox.git" ;;
-          esac
-          pip install -q faster-whisper
-          pip list 2>/dev/null | grep -iE "^(torch|numpy|chatterbox|kokoro|faster)" || true
+        with: {python-version: "3.12"}
+      - run: bash full_ffmpeg.sh && pip install -q -r requirements.txt
       - name: Read
-        if: env.SKIP != '1'
-        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
         run: |
-          mkdir -p voice; python tests/voice_lab.py ${{ matrix.engine }} voice $(grep -o "S0[0-9]_[a-z_]*" tests/voice_trigger.txt | head -1) 2>&1 | tee voice/log_${{ matrix.engine }}.txt | grep -E "LOAD|SCENE|DONE|HEARD|TEXT|rror"
-          ffmpeg -loglevel error -y -i voice/voice_${{ matrix.engine }}.wav -c:a aac -b:a 160k voice/voice_${{ matrix.engine }}.m4a; rm -f voice/*.wav
+          mkdir -p voice; S=$(grep -oE "[SL]0[0-9]_[a-z_]*" tests/voice_trigger.txt | head -1)
+          grep -q "${{ matrix.engine }}" tests/voice_trigger.txt || { echo skip > voice/skip.txt; exit 0; }
+          python voicebox.py try ${{ matrix.engine }} "$S" work 2>&1 | tee voice/log_${{ matrix.engine }}.txt
+          free -g | head -2
+          for f in $(ls work/voice_*.wav | sort -V); do echo "file '$PWD/$f'"; done > l.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i l.txt -c:a aac -b:a 160k voice/voice_${{ matrix.engine }}.m4a; cp work/voice_done.json voice/voice_${{ matrix.engine }}.json
       - uses: actions/upload-artifact@v4
-        if: always() && env.SKIP != '1'
+        if: always()
         with: {name: "voice-${{ matrix.engine }}", path: voice, retention-days: 3}
   save:
     needs: read

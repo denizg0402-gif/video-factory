@@ -125,6 +125,55 @@ def write_wav(path, data, sr=SR):
         w.writeframes((data * 32767).astype(np.int16).tobytes())
 
 
+def tighten(path, words, most=0.32):
+    """Shortens long pauses inside a spoken scene to `most` seconds (free voices rest half a second after every sentence, which is where
+    viewers swipe away). The words keep their speed; their times move along. Returns the new list of words."""
+    with wave.open(str(path), "rb") as w:
+        rate, ch, wide, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes()
+        raw = w.readframes(n)
+    if ch != 1 or wide != 2 or n < rate // 2:
+        return words
+    a = np.frombuffer(raw, "<i2")
+    step = max(1, rate // 100)
+    m = len(a) // step
+    level = np.abs(a[:m * step].reshape(m, step).astype(np.int32)).max(1)
+    quiet = level < max(60, 0.018 * int(np.abs(a.astype(np.int32)).max()))
+    cuts, start = [], None                  # (from, to) in samples: what is taken out, from the middle of the pause
+    for k in range(m + 1):
+        q = k < m and bool(quiet[k])
+        if q and start is None:
+            start = k
+        elif not q and start is not None:
+            long_ = (k - start) / 100
+            if start > 0 and k < m and long_ > most + 0.04:
+                take = int((long_ - most) * rate)
+                mid = (start + k) * step // 2
+                cuts.append((mid - take // 2, mid - take // 2 + take))
+            start = None
+    if not cuts:
+        return words
+    parts, at, fade = [], 0, min(200, step)
+    for x, y in cuts + [(len(a), len(a))]:
+        part = a[at:x].astype(np.float32)
+        if at and len(part) > fade:
+            part[:fade] *= np.linspace(0, 1, fade)
+        if x < len(a) and len(part) > fade:
+            part[-fade:] *= np.linspace(1, 0, fade)
+        parts.append(part)
+        at = y
+    b = np.concatenate(parts).astype("<i2")
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(b.tobytes())
+
+    def moved(t):
+        s = t * rate
+        return (s - sum(min(max(0, s - x), y - x) for x, y in cuts)) / rate
+    return [(w, moved(s), moved(e)) for w, s, e in words]
+
+
 def wav_duration(path):
     with wave.open(str(path), "rb") as w:
         return w.getnframes() / w.getframerate()

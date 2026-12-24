@@ -65,6 +65,8 @@ jobs:
         run: bash tests/save_test.sh
       - name: Publishing gate test (covers, titles, repairs)
         run: python tests/prepublish_test.py
+      - name: Our own voices (listener, captions clock, pauses, fallback)
+        run: python tests/voicebox_test.py
       - name: YouTube upload test (fake YouTube)
         run: python tests/upload_test.py
       - name: Agent rules test (fake AI, no network)
