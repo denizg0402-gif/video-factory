@@ -26,7 +26,6 @@ import rig
 import room
 import search_desk
 import scene as scene_mod
-import acting
 import agents
 import covers
 import meeting
@@ -35,8 +34,11 @@ import gates
 import learn
 import library
 import objects
+import prepublish
 import story_seeds
 import toyfilm
+import toyplan
+import variety
 import strategy
 from studio import Studio
 from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICE_RATE, WORK,
@@ -263,7 +265,7 @@ def ok_outline(d):
     except (TypeError, ValueError):
         best = 0
     best = best if 0 <= best < len(titles) else 0
-    d["title"] = titles[best][:95]
+    d["title"] = prepublish.clean_title(titles[best], 95)
     d["alt_titles"] = [t for i, t in enumerate(titles) if i != best]
     tt = d.get("thumb_texts")
     tt = [norm_text(x).strip() for x in (tt if isinstance(tt, list) else [tt]) if x]
@@ -475,60 +477,6 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=(), mut
 
 
 # ---------------------------------------------------------------- Thumbnails
-def clean_caps(text):
-    # '2.4\u202fMILLION' (a narrow no-break space) once came out as '2.4MILLION': every odd space or dash is
-    # made plain first, then anything a thumbnail font may not have is dropped
-    t = re.sub(r"[\s\u00a0\u2007\u202f\u2009]+", " ", str(text or "")).translate(DASHES).upper()
-    return re.sub(r" {2,}", " ", re.sub(r"[^A-Z0-9 $%?!'&.,+-]", "", t)).strip()
-
-
-DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-",
-                        "\u2019": "'", "\u2018": "'"})
-
-
-def fit_font(d, text, max_w, max_h, start=260):
-    size = start
-    while size > 40:
-        f = ImageFont.truetype(fx.big_font_path(), size)
-        l, t, r, b = d.textbbox((0, 0), text, font=f)
-        if r - l <= max_w and b - t <= max_h:
-            return f, (l, t, r, b)
-        size -= 6
-    f = ImageFont.truetype(fx.big_font_path(), 40)
-    return f, d.textbbox((0, 0), text, font=f)
-
-
-def draw_text(img, xy, text, f, fill, stroke=12, shadow=10, angle=0):
-    """Text with thick outline + drop shadow, optionally tilted."""
-    d0 = ImageDraw.Draw(img)
-    l, t, r, b = d0.textbbox((0, 0), text, font=f, stroke_width=stroke)
-    w, h = r - l + shadow + 20, b - t + shadow + 20
-    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    d.text((10 - l + shadow, 10 - t + shadow), text, font=f, fill=(0, 0, 0, 200), stroke_width=stroke,
-           stroke_fill=(0, 0, 0, 200))
-    d.text((10 - l, 10 - t), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0))
-    if angle:
-        layer = layer.rotate(angle, resample=Image.BICUBIC, expand=True)
-    img.paste(layer, xy, layer)
-    return layer.size
-
-
-def draw_arrow(img, tip, color):
-    """Classic YouTube arrow pointing at the subject."""
-    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    x, y = tip
-    k = 1.5
-    shaft = [(x - 150 * k, y - 92 * k), (x - 55 * k, y - 30 * k), (x - 75 * k, y - 8 * k), (x - 170 * k, y - 70 * k)]
-    head = [(x, y), (x - 100 * k, y - 5 * k), (x - 30 * k, y - 95 * k)]
-    for poly in (shaft, head):
-        d.polygon([(px + 6, py + 6) for px, py in poly], fill=(0, 0, 0, 160))
-    d.polygon(shaft, fill=color, outline=(0, 0, 0), width=6)
-    d.polygon(head, fill=color, outline=(0, 0, 0), width=6)
-    img.alpha_composite(layer)
-
-
 def badge_colors(hex_color):
     """(fill, text) for a brand-coloured badge: the brand colour, with black or white text that reads on it."""
     try:
@@ -541,86 +489,6 @@ def badge_colors(hex_color):
         rgb = (35, 35, 35)
         lum = 35
     return rgb, ((20, 20, 20) if lum > 150 else (255, 255, 255))
-
-
-def make_thumb(bg, big, small, badge, accent, arrow, path, char=None, badge_fill=(225, 20, 30),
-               badge_text=(255, 255, 255)):
-    img = ImageOps.fit(bg, (W, H), Image.LANCZOS, centering=(0.65, 0.45))
-    img = ImageEnhance.Brightness(img).enhance(1.12)
-    img = ImageEnhance.Contrast(img).enhance(1.25)
-    img = ImageEnhance.Color(img).enhance(1.45)
-    img = ImageEnhance.Sharpness(img).enhance(1.6)
-    img = img.convert("RGBA")
-    # dark fade on the left 55% only, so the subject on the right stays bright
-    grad = Image.new("L", (W, H))
-    gd = ImageDraw.Draw(grad)
-    for x in range(W):
-        gd.line([(x, 0), (x, H)], fill=int(245 * min(1.0, max(0.0, 1.15 - x / (W * 0.62))) ** 1.2))
-    img = Image.composite(Image.new("RGBA", (W, H), (0, 0, 0, 255)), img, grad)
-    # subtle vignette
-    vig = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(vig).rectangle((0, 0, W, H), outline=110, width=60)
-    vig = vig.filter(ImageFilter.GaussianBlur(60))
-    img = Image.composite(Image.new("RGBA", (W, H), (0, 0, 0, 255)), img, vig)
-    head = None
-    if char is not None:
-        # the channel's own puppet character, big, with a strong emotion = the 'face' that drives clicks
-        sh = int(H * 1.35)
-        spr = char.resize((int(char.size[0] * sh / char.size[1]), sh), Image.LANCZOS)
-        cx = int(W * 0.79)
-        top = int(H * 0.11 - 0.155 * sh)
-        shadow = Image.new("RGBA", spr.size, (0, 0, 0, 0))
-        shadow.paste((0, 0, 0, 170), (0, 0), spr.split()[3])
-        shadow = shadow.filter(ImageFilter.GaussianBlur(14))
-        img.paste(shadow, (cx - spr.size[0] // 2 + 14, top + 14), shadow)
-        img.paste(spr, (cx - spr.size[0] // 2, top), spr)
-        head = (cx, top + int(0.333 * sh), int(0.178 * sh))
-
-    d = ImageDraw.Draw(img)
-    big, small = clean_caps(big), clean_caps(small)
-    canvas = img
-    img = Image.new("RGBA", (W, H * 2), (0, 0, 0, 0))  # the words get their own layer (see the end)
-    y, right = 128, 0
-    if big:
-        f, _ = fit_font(d, big, 700 if head else 780, 270, start=300)
-        w, h = draw_text(img, (30, y), big, f, accent, stroke=13, shadow=12, angle=3)
-        y += h - 14
-        right = max(right, 30 + w)
-    if small:
-        words = small.split()
-        half = len(words) // 2 + len(words) % 2
-        lines = [small] if len(small) <= 13 or len(words) == 1 else [" ".join(words[:half]), " ".join(words[half:])]
-        space = max(120, H - y - 30)
-        for line in lines:
-            f, _ = fit_font(d, line, 660 if head else 720, min(170, space // len(lines)), start=190)
-            w, h = draw_text(img, (44, y), line, f, (255, 255, 255), stroke=11, shadow=10)
-            y += h - 20
-            right = max(right, 44 + w)
-    box = img.getbbox()
-    if box and box[3] > H - 24:  # 'BOOKLET' once ran off the bottom: shrink the whole block until it fits
-        k = (H - 24 - box[1]) / (box[3] - box[1])
-        part = img.crop(box)
-        part = part.resize((max(1, int(part.size[0] * k)), max(1, int(part.size[1] * k))), Image.LANCZOS)
-        img = Image.new("RGBA", (W, H * 2), (0, 0, 0, 0))
-        img.paste(part, (box[0], box[1]))
-        right = box[0] + int((right - box[0]) * k)
-    canvas.alpha_composite(img.crop((0, 0, W, H)))
-    img = canvas
-    d = ImageDraw.Draw(img)
-    bf = ImageFont.truetype(fx.big_font_path(), 50)
-    badge = clean_caps(badge) or "TRUE STORY"
-    l, t, r, b = d.textbbox((0, 0), badge, font=bf)
-    d.rounded_rectangle((40, 30, 40 + (r - l) + 44, 30 + (b - t) + 30), radius=12, fill=tuple(badge_fill),
-                        outline=(255, 255, 255), width=3)
-    d.text((62 - l, 45 - t), badge, font=bf, fill=tuple(badge_text))
-    if arrow:
-        if head:
-            tip = (head[0] - head[2] - 10, head[1] + head[2] // 2)
-        else:
-            tip = (min(W - 60, max(right + 290, 960)), 470)
-        if tip[0] - 255 > right - 10:  # only draw when it does not cover the text
-            draw_arrow(img, tip, (255, 40, 40, 255))
-    img.convert("RGB").save(path, "JPEG", quality=92)
 
 
 def thumb_background(data, query, plain_video, name):
@@ -676,28 +544,6 @@ HYPE = {"UNBELIEVABLE", "SHOCKING", "INSANE", "CRAZY", "WOW", "AMAZING", "INCRED
         "MIND BLOWING", "EPIC", "OMG", "WILD", "STUNNING", "JAW-DROPPING", "UNREAL", "MUST WATCH", "SHOCKED",
         "STUNNED", "SHOCK", "WHOA", "UNSTOPPABLE", "LEGENDARY", "GENIUS", "HUGE", "MASSIVE", "BRILLIANT",
         "GAME CHANGER", "GAME-CHANGER", "ICONIC", "EMPIRE", "SUCCESS", "BIG WIN", "RECORD"}
-# the corner badge follows the story angle (the writer's own badge was often a generic 'THE RISE')
-ANGLE_BADGE = {"THE RISE": "THE RISE", "THE COLLAPSE": "THE FALL", "THE COMEBACK": "COMEBACK",
-               "THE RIVALRY": "RIVALRY", "THE GAMBLE": "THE BET", "THE BIG MISTAKE": "BIG MISTAKE",
-               "THE HIDDEN MACHINE": "HOW IT WORKS", "THE NUMBERS": "TRUE STORY",
-               "WENT HILARIOUSLY WRONG": "EPIC FAIL", "THE ABSURD DETAIL": "TRUE STORY"}
-
-
-GOOD_ANGLES = ("THE RISE", "THE COMEBACK")
-BAD_ANGLES = ("THE COLLAPSE", "THE BIG MISTAKE", "WENT HILARIOUSLY WRONG")
-
-
-def story_mood(o, ending=""):
-    """+1 good-news story, -1 bad-news story, 0 unclear: from the angle, the titles and how the story ends."""
-    angle = str(o.get("angle", "")).split(":")[0].strip().upper()
-    if angle in GOOD_ANGLES:
-        return 1
-    if angle in BAD_ANGLES:
-        return -1
-    words = " ".join([str(o.get("title", "")), " ".join(o.get("alt_titles") or []), str(o.get("topic", ""))])
-    v = acting.valence(words) + acting.valence(ending)
-    return 1 if v >= 1 else -1 if v <= -1 else 0
-
 
 def story_prop(scenes):
     """The object that turns up most often in the story (cash, car, box...): it goes on the cover."""
@@ -709,9 +555,25 @@ def story_prop(scenes):
     return max(count, key=count.get) if count else None
 
 
-def cover_pair(o, bg_a, bg_b, look, emo_a, emo_b):
+def fallback_covers(o):
+    """Cover words when the cover room found none: a text of the packaging that stands on its own and passes the publishing gate, else
+    words that are always true. (Until 24 Dec 2026 a number and a text were glued together here: '$12 BILLION MILLION DOLLAR DAY'.)"""
+    name, title = o.get("name") or o.get("brand", ""), str(o.get("title", "")).upper()
+    out = []
+    for t in o.get("thumb_texts") or []:
+        ws = covers.clean(t).split()
+        if not 2 <= len(ws) <= covers.MAX_WORDS or " ".join(ws).strip("!?. ") in HYPE or " ".join(ws) in title:
+            continue
+        half = (len(ws) + 1) // 2
+        pair = (" ".join(ws[:half]), " ".join(ws[half:]))
+        if not prepublish.wording(" ".join(ws)) and max(len(x) for x in pair) <= 17:
+            out.append(pair)
+    return (out + [prepublish.safe_words(name, o.get("title", ""))])[:2]
+
+
+def cover_pair(o, bg_a, bg_b, look):
     """Cover A (used at upload) and cover B (rescue.py puts it on after two slow days): other words, other
-    colours, other face."""
+    colours, other face, the figure on the other side."""
     name, words = o.get("name") or o.get("brand", ""), list(o["covers"])
     second = words[1] if len(words) > 1 else words[0]
     cols = rig.brand_colors(o.get("brand"))
@@ -720,81 +582,25 @@ def cover_pair(o, bg_a, bg_b, look, emo_a, emo_b):
     obj = story_prop(o.get("_scenes"))
     if not art and obj:
         art = [props.draw_prop(obj, 420)]
-    for (l1, l2), bg, emo, shift, prop, path in (
-            (words[0], bg_a, emo_a, 0, art[0] if art else None, "thumbnail_a.jpg"),
-            (second, bg_b, emo_b, 2, art[1] if len(art) > 1 else None, "thumbnail_b.jpg")):
-        emo = covers.face_for(l1, l2, emo, second=path.endswith("_b.jpg"))
-        char = rig.draw_character(look, emo, covers.pose_for(emo), mouth=2, size=1500, facing=-1)
-        covers.draw(OUT / path, bg, l1, l2, name, char, covers.palette_for(shift=shift),
-                    prop, (W, H), badge)
-    print("Covers:", " / ".join(words[0]), "|", " / ".join(second))
+    used = []
+    for k, ((l1, l2), bg, shift, prop, path) in enumerate((
+            (words[0], bg_a, 0, art[0] if art else None, "thumbnail_a.jpg"),
+            (second, bg_b, 2, art[1] if len(art) > 1 else None, "thumbnail_b.jpg"))):
+        emo = variety.pick([f for f in toyplan.cover_faces(f"{l1} {l2}") if f != "thinking"], "face", "long", seed=k, skip=used)
+        used.append(emo)
+        side = "left" if (len(variety.history("long")) + k) % 3 == 1 else "right"
+        char = rig.draw_character(look, emo, covers.pose_for(emo, seed=len(variety.history("long")) + k), mouth=2, size=1500, facing=1 if side == "left" else -1)
+        covers.draw(OUT / path, bg, l1, l2, name, char, covers.palette_for(shift=shift), prop, (W, H), badge, side=side)
+    o["_style"] = {"face": used[0]}
+    print("Covers:", " / ".join(words[0]), "|", " / ".join(second), "| faces", used)
 
 
 def thumbnails(o, plain_video, ai_bgs, ending=""):
     q = o.get("thumb_prompt") or o.get("thumb_query") or o["topic"]
     bg_a = thumb_background(ai_bgs[0], q, plain_video, "bg_a")
     bg_b = thumb_background(ai_bgs[1] or ai_bgs[0], q, plain_video, "bg_b")
-    num = o.get("thumb_number", "")
-    t1, t2 = o["thumb_texts"]
-    brand = o.get("brand", "")
-    look = main_look(o)  # the same character (and brand colours) as in the video
-    emo_a = rig.clean_emotion(o.get("thumb_emotion") or "shocked")
-    if emo_a in ("neutral", "thinking", "sad"):
-        emo_a = "shocked"
-    # open, expressive eyes sell a thumbnail: 'amazed' (wide eyes, sparkles) instead of 'excited' (eyes shut)
-    if emo_a in ("excited", "happy"):
-        emo_a = "amazed"
-    mood = story_mood(o, ending)
-    if mood > 0 and emo_a in ("shocked", "worried", "angry"):
-        emo_a = "amazed"  # Rudolph's success story once got a sweating, shocked face
-    elif mood < 0 and emo_a in ("amazed", "smug"):
-        emo_a = "shocked"
-    emo_b = {"shocked": "amazed", "amazed": "shocked", "worried": "smug", "smug": "worried",
-             "angry": "shocked"}.get(emo_a, "amazed")
-    if mood > 0 and emo_b in ("shocked", "worried"):
-        emo_b = "happy"
-    print(f"Thumbnail faces: {emo_a} / {emo_b} (story mood {mood:+d})")
-    char_a = rig.draw_character(look, emo_a, rig.pick_pose(emo_a), mouth=2, size=900, facing=-1)
-    char_b = rig.draw_character(look, emo_b, rig.pick_pose(emo_b), mouth=1, size=900, facing=-1)
-    if o.get("covers"):
-        try:
-            return cover_pair(o, bg_a, bg_b, look, emo_a, emo_b)
-        except Exception as e:  # noqa: BLE001
-            print("New cover failed, the old layout is used:", str(e)[:120])
-    # A: big number + the story's words (or the brand), yellow;  B: brand name + second text, red arrow
-    badge = ANGLE_BADGE.get(str(o.get("angle", "")).split(":")[0].strip().upper()) or o["thumb_badge"]
-    def stems(x):
-        return {w.rstrip("S") for w in re.findall(r"[A-Z]{3,}", str(x or "").upper())}
-
-    def repeats(text):  # '2.4M BOOKLETS' over 'FREE BOOKLET' says the same word twice
-        return bool(num and text and stems(text) & stems(num))
-    if repeats(t1) and t2 and not repeats(t2) and t2.upper().strip("!?. ") not in HYPE:
-        t1, t2 = t2, t1
-    weak = (t1 or "").upper().strip("!?. ") in HYPE
-    if num and t1 and (set(t1.upper().split()) <= set(num.upper().split()) or repeats(t1)):
-        weak = True  # '$30,000 CEREAL FUND' over 'CEREAL FUND' only repeats itself
-    title_words = stems(o.get("title"))
-
-    def echoes_title(text):  # the thumbnail should say what the title does not (2026 CTR studies)
-        w = stems(text)
-        return bool(w) and w <= title_words
-    if echoes_title(t1) and t2 and not echoes_title(t2) and not repeats(t2) \
-            and t2.upper().strip("!?. ") not in HYPE:
-        t1, t2 = t2, t1
-    big_a, small_a = num or t1, (brand if weak and brand else t1) if num else brand
-    if num and small_a and len(str(small_a).split()) > 2 and brand and len(brand.split()) <= 2:
-        small_a = brand  # thumbnails with 3 words or fewer get more clicks (never cut a phrase in half)
-    badge_a, fill_a, text_a = badge, (225, 20, 30), (255, 255, 255)
-    shown = f"{big_a} {small_a}".upper()
-    if brand and brand.upper() not in shown and len(brand) <= 18:
-        # viewers must see WHICH company it is: the brand name goes in the corner, in the brand's colour
-        badge_a = brand.upper()
-        cols = rig.brand_colors(brand)
-        if cols:
-            fill_a, text_a = badge_colors(cols[0])
-    make_thumb(bg_a, big_a, small_a, badge_a, (255, 220, 0), False, OUT / "thumbnail_a.jpg", char_a,
-               badge_fill=fill_a, badge_text=text_a)
-    make_thumb(bg_b, brand or t2, t2, badge, (255, 70, 50), True, OUT / "thumbnail_b.jpg", char_b)
+    o["covers"] = [c for c in o.get("covers") or [] if not prepublish.wording(" ".join(c))] or fallback_covers(o)
+    cover_pair(o, bg_a, bg_b, main_look(o))
 
 
 # ---------------------------------------------------------------- Main
@@ -1233,12 +1039,13 @@ def main():
                                                           keep=(name, o.get("brand")))
     S.log("publishing", "Çevirmen", "ok" if loc else "warn", f"{len(loc)} languages")
     write_meta("long", o["title"], f"{o.get('description', '')}\n\n" + rest, tags, "thumbnail_a.jpg", loc, rest,
-               o.get("alt_titles"))
+               o.get("alt_titles"), o.get("covers"), o.get("name") or o.get("brand", ""))
 
     used.append(history_entry(o.get("brand"), o["topic"], o.get("_pick")))
     HIST.write_text(json.dumps(used, indent=1))
     learn.log_produced("long", o["title"], o.get("alt_titles"), o.get("angle", ""), o.get("brand", ""),
                        niche=(o.get("_pick") or {}).get("niche", "business"))
+    variety.note(o.get("_style") or {})
     print(f"DONE: {final} ({mmss(offset)})")
     if toyfilm.on("long"):   # the toy studio gets its own plan of the same story; without it this 2D video goes out
         try:
@@ -1255,8 +1062,9 @@ def main():
             toyfilm.prepare("long", flat, said, cast, o, offset, WORK / "voice.wav", music,
                             lambda path, mute, _plates: write_ass(all_words, ch_marks, path, opener, (), (), [(0.0, 1e9)], mute))
         except Exception as e:  # noqa: BLE001
-            print("3D plan skipped:", repr(e)[:300])
+            print("::warning title=No 3D plan::" + repr(e)[:300])
             shutil.rmtree(toyfilm.DIR, ignore_errors=True)
+            toyfilm.failed(drew=False)
 
 
 if __name__ == "__main__":

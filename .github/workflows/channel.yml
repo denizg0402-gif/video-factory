@@ -1,10 +1,10 @@
 name: Channel page
 
-# Banner, description, search words, trailer, watermark and rows of the channel page (channel_care.py). Runs on the first Monday of a
+# Banner, description, search words, trailer, watermark and rows of the channel page (channel_care.py). Runs on the 2nd of every
 # month (the trailer for new visitors follows the most watched video) and when tests/channel_trigger.txt changes ("look" only prints).
 on:
   schedule:
-    - cron: "33 10 1-7 * 1"
+    - cron: "33 10 2 * *"
   push:
     paths: ["tests/channel_trigger.txt"]
   workflow_dispatch:

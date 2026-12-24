@@ -16,6 +16,7 @@ import json
 import os
 import re
 
+import prepublish
 import objects
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -319,7 +320,7 @@ def _scenes(d):
 
 def as_short(d):
     scenes = [s for _, s in _scenes(d)]
-    return {"title": d["title"][:95], "alt_titles": d["alt"], "topic": d["topic"], "brand": d.get("brand", ""),
+    return {"title": prepublish.clean_title(d["title"], 95), "alt_titles": d["alt"], "topic": d["topic"], "brand": d.get("brand", ""),
             "name": d.get("name") or d.get("brand", ""), "angle": _angle(d), "hook_text": " ".join(d["covers"][0]),
             "covers": d["covers"], "description": _describe(d), "scenes": scenes, "cast": _cast(d.get("cast")),
             "tags": [t.strip() for t in d.get("tags", "").split(",") if t.strip()], "localizations": d["loc"],
@@ -335,7 +336,7 @@ def as_long(d):
     q = d.get("q") or "What would you have done?"
     main_place = chapters[0][0]["background"]
     o = {"topic": d["topic"], "brand": d.get("brand", ""), "name": d.get("name") or d.get("brand", ""),
-         "title": d["title"][:95], "alt_titles": d["alt"], "angle": _angle(d), "covers": d["covers"],
+         "title": prepublish.clean_title(d["title"], 95), "alt_titles": d["alt"], "angle": _angle(d), "covers": d["covers"],
          "description": _describe(d), "tags": [t.strip() for t in d.get("tags", "").split(",") if t.strip()],
          "cast": _cast(d.get("cast")), "thumb_number": "", "thumb_texts": [" ".join(d["covers"][0]), d.get("name", "")],
          "thumb_badge": "TRUE STORY", "thumb_prompt": d.get("thumb") or main_place,

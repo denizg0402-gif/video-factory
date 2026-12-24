@@ -474,9 +474,9 @@ def share(s):
     state, arc = {"at": -1}, sector(0, 1.0, 0.54, 1.00, -0.17, 0.12, acc)
     txt = _count(s.d["value"], 1, s.d) + "%"
     num = sign(txt, fit(txt, 0.70, 0.96), "#ffffff", j, (0, -0.16, 0))
-    lab = [sign(r, fit(r, 0.42, 2.1), "#ffffff", loc=(0, 0.3, 0.80 - 0.40 * k) if s.v else (-0.95, 0.5, 2.05 - 0.40 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
+    lab = [sign(r, fit(r, 0.42, 1.34 if s.v else 2.1), "#ffffff", loc=(0.30, 0.3, 0.80 - 0.40 * k) if s.v else (-0.95, 0.5, 2.05 - 0.40 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
     a = s.man()
-    a.mark(-1, pose="down", emo=s.emo, x=-0.72 if s.v else -0.95, y=-0.7 if s.v else -0.2, size=0.55 if s.v else 0.80).mark(s.at, pose="point_up", emo=s.emo2, turn=(18, -14, 0), gaze=(0.6, 0.9))
+    a.mark(-1, pose="down", emo=s.emo, x=-0.80 if s.v else -0.95, y=-0.35 if s.v else -0.2, size=0.52 if s.v else 0.80).mark(s.at, pose="point_up", emo=s.emo2, turn=(18, -14, 0), gaze=(0.6, 0.9))
     a.hop(s.at + 0.2, 0.1)
     cam = camera(s, "wide", z=1.62 if s.v else 1.36, up=1.55, d=5.9)
 
@@ -1420,22 +1420,75 @@ def card(s):
     return update
 
 
+COVER_POSES = {"shocked": ("hands_on_head", "wide", "stop"), "amazed": ("arms_up", "present_both", "point_up"), "worried": ("head_scratch", "shrug", "facepalm"), "angry": ("fists_up", "point", "no"),
+               "sad": ("facepalm", "down", "shrug"), "smug": ("hands_on_hips", "thumbs_up", "thinking"), "happy": ("thumbs_up", "wave", "present_both"), "excited": ("fists_up", "arms_up", "flex"), "thinking": ("thinking", "head_scratch", "point_up")}
+
+
 def cover(s):
-    """The still for the cover of a Short: a big face, the thing of the story, room for words in the upper half."""
-    a = s.man()
-    a.mark(-9, pose="hands_on_head" if s.emo == "shocked" else "present_both", emo=s.emo, x=-0.27 if s.d.get("name") else 0.0, turn=(8, 2, -3), gaze=(0.35, 0.25))
-    a.voice, a.blinks = [0.9] * 50, []
-    if s.d.get("name"):
-        j = O.thing(s.d["name"], 0.74, loc=(0.47, -0.50, 0.44)) if s.v else O.thing(s.d["name"], 0.54, loc=(-0.06, -0.62, 0.78))
-        j.rotation_euler = (0, D(9), D(-16))
-    if s.v:
-        T.camera((0.02, -5.0, 1.62), (0.02, 0, 2.08), 50)
-    else:                                  # wide: the words stand on the left half
-        T.camera((-0.94, -3.95, 1.46), (-0.94, 0, 1.43), 50, False)
-    bpy.context.scene.camera.data.dof.use_dof = False
+    """The still for a cover. layout: how the picture is composed (toyplan.LAYOUTS), so that covers of the channel do not look alike;
+    side: where the figure stands on a wide cover (the words take the other side). Upright: the words stand in the upper half."""
+    how, side = s.d.get("layout", "face"), -1 if s.d.get("side") == "left" else 1
+    a, name, emo = s.man(), s.d.get("name"), s.emo
+    pose = s.d.get("pose") or s.rnd.choice(COVER_POSES.get(emo, ("present_both",)))
+    a.voice, a.blinks = [0.9] * 200 if emo in ("shocked", "amazed", "excited", "angry") else [0.35] * 200, []
+    X, more, tall = (0.94 * side if not s.v else 0.0), [], s.v          # X: the middle of the figure's half
+    look = -10 * side
+    cam = [(0.0, -5.0, 1.62), (0.0, 0, 2.08)] if tall else [(0.0, -3.95, 1.46), (0.0, 0, 1.43)]
+    if how == "giant" and name:                 # a tiny man in front of a huge thing
+        a.mark(-9, pose=pose, emo=emo, x=X - 0.42 * side, y=-1.15, size=0.50, turn=(look * 0.4, -12, 0), face=look * 0.5, gaze=(0.2 * side, 0.7))
+        j = O.thing(name, 1.95 if not tall else 1.55, loc=(X + (0.30 * side if not tall else 0.22), 0.25, 0.0 if not tall else 0.0))
+        j.rotation_euler = (0, D(4), D(-18 * side))
+        cam = [(0.0, -5.6, 1.15), (0.0, 0, 1.12 if not tall else 1.95)]
+        if tall:
+            cam = [(0.0, -5.8, 1.3), (0.0, 0, 1.85)]
+    elif how == "duel":                         # two against each other, the thing between them
+        b = A.Actor(s.d.get("rival") or s.d["main"], "rival", s.d.get("seed", 1) + 5, fps=s.d["fps"])
+        a.mark(-9, pose="fists_up" if emo in ("angry", "shocked") else pose, emo=emo, x=X - 0.52, face=40, turn=(6, 0, 0), size=0.86)
+        b.mark(-9, pose="hands_on_hips", emo="angry" if emo != "angry" else "smug", x=X + 0.52, face=-40, turn=(-6, 0, 0), size=0.86)
+        b.voice, b.blinks = None, []
+        more.append(b)
+        if name:
+            O.thing(name, 0.50, loc=(X, -0.75, 0.62)).rotation_euler = (0, 0, D(-12 * side))
+        cam = [(0.0, -4.7, 1.35), (0.0, 0, 1.22 if not tall else 1.80)]
+    elif how == "hold" and name:                # he lifts it over his head
+        a.mark(-9, pose="hold_up", emo=emo, x=X, turn=(look, -4, 0), face=look * 0.5, size=0.86)
+        j = O.thing(name, 0.78, loc=(X, -0.02, 1.75))
+        j.rotation_euler = (0, D(6 * side), D(-14 * side))
+        cam = [(0.0, -4.75, 0.85), (0.0, 0, 1.42 if not tall else 1.95)]
+    elif how == "crowd":                        # everybody behind him
+        a.mark(-9, pose=pose, emo=emo, x=X, y=-0.55, turn=(look * 0.6, 0, 0), size=0.95)
+        for k, m in enumerate(crowd(s, 5, y=0.95, emo="shocked" if emo in ("shocked", "worried", "sad") else "excited", wide=2.9, seed=40, x0=X)):
+            m.blinks = []
+            more.append(m)
+        if name:
+            O.thing(name, 0.50, loc=(X - 0.62 * side, -1.25, 0.72)).rotation_euler = (0, 0, D(-16 * side))
+        cam = [(0.0, -4.5, 1.62), (0.0, 0, 1.36 if not tall else 1.98)]
+    elif how == "peek" and name:                # he looks out from behind the thing
+        a.mark(-9, pose="cover_eyes" if emo == "worried" else pose, emo=emo, x=X + 0.24 * side, y=0.35, turn=(look * 1.6, 4, 8 * side), face=look, size=1.05)
+        j = O.thing(name, 1.05, loc=(X - 0.30 * side, -0.80, 0.18))
+        j.rotation_euler = (0, 0, D(20 * side))
+        cam = [(0.0, -4.0, 1.30), (0.0, 0, 1.30 if not tall else 1.92)]
+    elif how == "point":                        # he shows the words
+        a.mark(-9, pose="presenting" if side > 0 else "present_both", emo=emo, x=X + 0.10 * side, turn=(-22 * side, 0, -4 * side), face=-26 * side, gaze=(-0.8 * side, 0.1), size=1.0)
+        if name:
+            O.thing(name, 0.50, loc=(X + 0.02 * side, -1.0, 0.55)).rotation_euler = (0, 0, D(-14 * side))
+        cam = [(0.0, -4.1, 1.50), (0.0, 0, 1.36 if not tall else 1.98)]
+    else:                                       # the big face
+        a.mark(-9, pose=pose, emo=emo, x=X + (-0.0 if not tall else (-0.27 if name else 0.0)), turn=(8 * side, 2, -3 * side), gaze=(0.35 * side, 0.25))
+        if name:
+            j = O.thing(name, 0.74, loc=(0.47, -0.50, 0.44)) if tall else O.thing(name, 0.54, loc=(X - 0.06 * side, -0.62, 0.78))
+            j.rotation_euler = (0, D(9), D(-16 * side))
+    T.camera(cam[0], cam[1], 50, tall)
+    lens = bpy.context.scene.camera.data
+    if s.d.get("place", "studio") == "studio":
+        lens.dof.use_dof = False
+    else:
+        lens.dof.aperture_fstop = 1.1           # the place behind him gets soft: words and face stay clear
 
     def update(t):
         a.update(0.9)
+        for m in more:
+            m.update(0.9)
     return update
 
 

@@ -174,10 +174,11 @@ check("talking hands bend at the elbow, the upper arm stays low",
       all(a[2] <= 40 and a[0] <= 30 and a[1] >= 0 and a[3] >= 0 for a in _talk))
 
 # 19 Dec: Shorts get their own vertical cover (YouTube opened Short covers to every channel on 23 Nov 2026)
-import main as _main  # noqa: E402
 import tempfile as _tf  # noqa: E402
+from PIL import Image as _Im1  # noqa: E402
 _cov = os.path.join(_tf.mkdtemp(), "c.jpg")
-_main.short_thumbnail(None, "THE $1 BILLION MISTAKE", "The Coca-Cola Company", rig.clean_look({}, 2), "shocked", _cov)
+import covers as _covers  # noqa: E402
+_covers.draw(_cov, _Im1.new("RGB", (1080, 1920), (90, 80, 120)), "THE $1 BILLION", "MISTAKE", "The Coca-Cola Company", rig.draw_character(rig.clean_look({}, 2), "shocked", "down", size=900), _covers.PALETTES[0], None, (1080, 1920))
 from PIL import Image as _Im2  # noqa: E402
 _ci = np.asarray(_Im2.open(_cov).convert("L"))
 check("Short cover is vertical 1080x1920 with words in the home-page (4:5) band",
@@ -203,19 +204,7 @@ visuals.avoid("")
 
 # 17 Dec: the first thumbnail read '2.4MILLION', ran off the bottom and sweated over a success story
 import long_video as lv  # noqa: E402
-check("odd spaces kept as spaces on thumbnails", lv.clean_caps("2.4\u202fmillion cost\u2011cut") == "2.4 MILLION COST-CUT")
+check("odd spaces kept as spaces on covers", _covers.clean("2.4\u202fmillion cost\u2011cut") == "2.4 MILLION COST-CUT")
 check("AI replies lose odd spaces and hyphens", agents.plain_chars({"a": ["Cost\u2011Cut 2.4\u202fmillion"]})
       == {"a": ["Cost-Cut 2.4 million"]})
-good = {"angle": "THE ABSURD DETAIL: x", "title": "How the Booklet Became the Rudolph Phenomenon"}
-check("story mood: success story = good news", lv.story_mood(good) == 1
-      and lv.story_mood({"angle": "THE COLLAPSE: x"}) == -1)
-import tempfile  # noqa: E402
-from PIL import Image  # noqa: E402
-tmp = tempfile.mkdtemp()
-lv.make_thumb(Image.new("RGB", (1280, 720), (90, 60, 40)), "2.4 MILLION", "RUDOLPH BOOKLET", "TRUE STORY",
-              (255, 220, 0), False, os.path.join(tmp, "t.jpg"), rig.draw_character(rig.clean_look({}, 3), "amazed", "down", size=900))
-px = np.asarray(Image.open(os.path.join(tmp, "t.jpg")).convert("L"))
-check("thumbnail words stay inside the frame (bottom rows keep the background)",
-      px[-8:, 40:500].max() < 200)
-
 sys.exit(1 if FAILS else 0)

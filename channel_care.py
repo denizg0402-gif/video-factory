@@ -17,6 +17,7 @@ import sys
 
 import requests
 
+import prepublish
 import upload
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -75,7 +76,7 @@ def look(h):
         print("VIDEO", v)
 
 
-def care(h, page):
+def care(h, page, st, tok):
     """Every step on its own: when one fails, the others are still done. Returns what was changed (Turkish, for the owner)."""
     did = []
 
@@ -153,7 +154,28 @@ def care(h, page):
                 done.append(p["snippet"]["title"])
         return f"kanal sayfasına satır eklendi: {', '.join(done)}" if done else None
 
-    for name, fn in (("banner", banner), ("text", text), ("watermark", watermark), ("rows", rows)):
+    def titles():
+        """Hashtags and half words leave the titles of videos that are out already ('... #business #bus...' on phones)."""
+        import rescue
+        done = 0
+        for vid, title, _views, _sec, _day in videos(h, ch):
+            if prepublish.clean_title(title) == title or done >= 15:
+                continue
+            r = ok(upload._call("GET", f"{upload.API}/videos", params={"part": "snippet", "id": vid}, headers=h, timeout=30), "video")
+            rescue.set_title(tok, vid, r.json()["items"][0]["snippet"], prepublish.clean_title(title))
+            done += 1
+            print("title cleaned:", prepublish.clean_title(title))
+        return f"{done} eski başlıktan etiketler (#) silindi" if done else None
+
+    def longs():
+        """The list of our long videos: every new Short leads to the one that fits it (upload.related_long)."""
+        have = {x.get("id") for x in st.get("longs") or []}
+        new = [{"id": v, "title": prepublish.clean_title(title), "name": "", "tags": []} for v, title, _views, sec, _day in reversed(videos(h, ch)) if sec > 185 and v not in have]
+        if new:
+            st["longs"] = (new + (st.get("longs") or []))[-60:]
+        return None
+
+    for name, fn in (("banner", banner), ("text", text), ("watermark", watermark), ("rows", rows), ("titles", titles), ("longs", longs)):
         step(name, fn)
     return did
 
@@ -165,12 +187,13 @@ def main():
     if not (cid and secret and refresh):
         print("YouTube is not connected")
         return 0
-    h = {"Authorization": f"Bearer {upload.access_token(cid, secret, refresh)}"}
+    tok = upload.access_token(cid, secret, refresh)
+    h = {"Authorization": f"Bearer {tok}"}
     if what == "look":
         look(h)
         return 0
     st = upload.load_state()
-    did = care(h, st.setdefault("page", {}))
+    did = care(h, st.setdefault("page", {}), st, tok)
     print("CHANGED:", "; ".join(did) or "nothing")
     upload.save_state(st)
     return 0

@@ -62,8 +62,8 @@ def domino(s):
     """One falls, all fall: a row of blocks tips over and the last one hits him."""
     n = 9 if s.v else 13
     a = s.man()
-    x1, gap = 0.72 if s.v else 1.9, 0.235 if s.v else 0.29
-    a.mark(-1, pose="hands_on_hips", emo=s.emo, x=x1 + 0.05, y=0.15, face=-34, turn=(-10, 0, 0), size=0.86)
+    x1, gap = 0.44 if s.v else 1.75, 0.235 if s.v else 0.29
+    a.mark(-1, pose="hands_on_hips", emo=s.emo, x=x1 + 0.05, y=0.15, face=-34, turn=(-10, 0, 0), size=0.72 if s.v else 0.86)
     speed = 0.085
     hit = s.at + speed * n + 0.05
     a.mark(s.at + 0.2, pose="stop", emo="shocked", turn=(-16, 4, 0)).mark(hit, pose="hands_on_head", emo=s.emo2, x=x1 + 0.22, roll=12, dur=0.18).mark(hit + 0.45, roll=0, emo=s.emo2)
@@ -320,7 +320,7 @@ def podium(s):
     wide = 1.0 if s.v else 1.35
     for x, h, n in ((0.0, 0.82, "1"), (-0.80 * wide, 0.50, "2"), (0.80 * wide, 0.34, "3")):
         T.block((0.78 * wide, 0.8, h), c, loc=(x, 0.1, h / 2), bevel=0.03)
-        C.sign(n, 0.42 if h > 0.6 else 0.30, s.accent if n == "1" else "#ffffff", loc=(x, -0.34, h * 0.5 - 0.15))
+        C.sign(n, 0.42 if h > 0.6 else 0.30, s.accent if n == "1" else "#ffffff", loc=(x, -0.34, h * 0.5))
     looks = s.d.get("crowd") or [s.d["main"]]
     third = A.Actor(looks[1 % len(looks)], "third", 9, simple=True)
     third.mark(-1, pose="clap", emo="happy", x=0.80 * wide, y=0.15, z=0.34, size=0.66, face=-14)
@@ -474,7 +474,7 @@ def climb(s):
     up = s.d.get("up", True)
     a = s.man()
     n = 5
-    w, dh = (0.44, 0.27) if s.v else (0.66, 0.25)
+    w, dh = (0.37, 0.27) if s.v else (0.66, 0.25)
     x0 = -w * (n - 1) / 2
     col = [T.mat(T.shade(s.colors[0], 0.70 + 0.10 * k), 0.5, coat=0.3) for k in range(n)]
     tops = []
@@ -496,6 +496,7 @@ def climb(s):
         a.update(t)
         cam(t)
         cam.aim.location.z += 0.10 * min(1.0, t / s.sec) * (1 if up else -1)
+        cam.aim.location.x += (0.34 if s.v else 0.20) * a.p.root.location.x      # (the camera goes along)
     return update
 
 

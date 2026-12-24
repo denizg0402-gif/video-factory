@@ -66,6 +66,7 @@ jobs:
           echo "SECONDS: $(( $(date +%s) - START ))" >> run.log
           rc=0; python qc.py $KIND >> run.log 2>&1 || rc=$?; echo "QC_RC: $rc" >> run.log
           python studio.py decide $KIND >> run.log 2>&1 || true
+          python prepublish.py $KIND >> run.log 2>&1 || true
           tail -60 run.log
       - name: Save previews
         if: always()

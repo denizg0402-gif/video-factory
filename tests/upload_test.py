@@ -251,6 +251,13 @@ if __name__ == "__main__":
     check(len(upload.clip_bytes(long_desc, 4900).encode("utf-8")) <= 4900, "description cut by bytes, not characters")
     check(upload.clean_title("  <b>Why</b>  Crocs   ") == "bWhy/b Crocs" and upload.clean_title("", "x") == "x",
           "titles cleaned (no < >, single spaces)")
+    check(upload.clean_title("Nokia Lost the Crown #business #brandstory #bus...") == "Nokia Lost the Crown", "hashtags never reach a title")
+    shelf = {"longs": [{"id": "N1", "title": "How Nintendo Accidentally Created the PlayStation", "name": "Nintendo", "tags": ["Nintendo history", "video games"]},
+                       {"id": "F1", "title": "Why Stores Ran Out of Furbies in 1998", "name": "Furby", "tags": ["toys"]}]}
+    s = {"kind": "short", "title": "Nintendo Sold Playing Cards First", "name": "Nintendo", "description": "D", "tags": ["Nintendo", "video games"]}
+    check(upload.related_long(s, shelf)["id"] == "N1" and "youtu.be/N1" in upload.build_body(s, "unlisted", shelf)["snippet"]["description"]
+          and upload.related_long({"title": "Why Japan Eats KFC", "tags": []}, shelf)["id"] == "F1" and upload.related_long(s, {}) is None,
+          "a Short leads to the long video about the same thing, else to the newest one")
     import datetime as _dt
     u = _dt.timezone.utc
     check(upload.publish_time(_dt.datetime(2026, 12, 17, 2, 10, tzinfo=u), "long") == "2026-12-17T19:00:00Z",

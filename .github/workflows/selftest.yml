@@ -61,6 +61,10 @@ jobs:
           if grep -E "undefined name|syntax error|invalid syntax|unexpected indent|redefinition of unused .* from line|referenced before assignment|unable to detect undefined names" pyflakes.txt; then
             echo "Serious code problems found"; exit 1
           fi
+      - name: No keys in the repository
+        run: python safe.py scan
+      - name: Publishing gate test (covers, titles, repairs)
+        run: python tests/prepublish_test.py
       - name: YouTube upload test (fake YouTube)
         run: python tests/upload_test.py
       - name: Agent rules test (fake AI, no network)

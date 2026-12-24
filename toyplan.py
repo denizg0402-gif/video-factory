@@ -21,6 +21,7 @@ import rig
 import scene as scene_mod
 import stagecraft
 import storyboard
+import variety
 
 FPS = 60             # pictures a second in the film (profile 4k60)
 # base: every how manyth picture is drawn, for a Short and a long video; the ones between are computed (toy/flow.py). scale: drawn size
@@ -458,7 +459,7 @@ def sounds(shot):
     return [(round(max(0.0, x), 3), k) for x, k in ev if x < shot["t0"] + shot["sec"] + 0.05]
 
 
-def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True, profile="4k60"):
+def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True, profile="4k60", cover_lines=()):
     """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture of the film.
     A scene {'card': title, 'number': n} without words is the card of a new chapter.
     Returns {'plan', 'sfx', 'mute', 'free'}: the plan for toy/film.py, the sounds, the seconds without captions, the shots in which
@@ -614,13 +615,24 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         d["voice"] = None if d.get("who") else [round(float(x), 2) for x in (levels or [])[d["f0"]:d["f0"] + d["n"]]] or None
         d["peek"] = max(0, min(d["n"] - 1, round((d.get("at", 0.3) + 0.6) * fps)))
     _cuts(shots, rnd)
-    cover = dict(act="cover", peek=0, title="", place="studio", mood="day", colors=[STAGES[seed % len(STAGES)][0], colors[1]], accent=STAGES[seed % len(STAGES)][1], festive=False, emo="shocked" if acting.valence(title) < 0
-                 else "amazed", name=thing, seed=seed, f0=n_all, n=1, t0=total, sec=1.0, id=len(shots), at=0.0, voice=None)
-    covers = [cover]
-    if not vertical:                        # the second cover (rescue.py uses it after slow days): other colours, other face, other thing
-        c = STAGES[(seed + 3) % len(STAGES)]
-        other = [objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n) and objects.ALIAS.get(n, n) != thing]
-        covers.append(dict(cover, colors=[c[0], colors[1]], accent=c[1], emo="amazed" if cover["emo"] == "shocked" else "shocked", name=(other or [thing])[0], f0=n_all + 1, id=len(shots) + 1, seed=seed + 1))
+    # the covers: composition, side, face and place change from video to video (variety.py), and the second one is different again
+    kind_, other = "short" if vertical else "long", [objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n) and objects.ALIAS.get(n, n) != thing]
+    best = max((x for x in tour.story if x in stagecraft.PLACES), key=lambda x: (tour.story[x], stagecraft.CONTEXT[x][0]), default="")
+    grounds = [x for x in dict.fromkeys([tour.home if not shots else next((s["place"] for s in shots if s["place"] != "studio"), ""), best, "studio"]) if x]
+    covers, taken = [], []
+    for k in range(1 if vertical else 2):
+        line = " ".join(str(x) for x in (list(cover_lines)[k:k + 1] or list(cover_lines)[:1] or [()])[0])
+        item = (other or [thing])[0] if k else thing
+        layouts = [x for x in LAYOUTS if item or x in ("face", "duel", "crowd", "point")]
+        how_ = variety.pick(layouts, "cover", kind_, seed=seed + 3 * k, skip=taken)
+        face = variety.pick(cover_faces(line or title), "face", kind_, seed=seed + k)
+        ground_ = variety.pick(grounds, "ground", kind_, seed=k, skip=[c_["place"] for c_ in covers])
+        c = STAGES[(seed + 3 * k) % len(STAGES)]
+        taken.append(how_)
+        covers.append(dict(act="cover", peek=0, title="", layout=how_, side="left" if (seed + k + len(variety.history(kind_))) % 3 == 0 and not vertical else "right", place=ground_, mood="day" if ground_ == "studio" else ("day", "warm", "gold")[(seed + k) % 3],
+                           set_seed=seed % 97 + sum(ord(c_) for c_ in ground_), colors=[c[0], colors[1]], accent=c[1], festive=False, emo=face, name=item, seed=seed + k, f0=n_all + k, n=1, t0=total, sec=1.0, id=len(shots) + k, at=0.0, voice=None))
+        if ground_ in stagecraft.HATS and k:
+            covers[-1]["hat"] = list(stagecraft.HATS[ground_])
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
     plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": how["samples"], "cover_samples": 24, "scale": how["scale"][k_], "base": how["base"][k_], "out": [w * how["out"], h * how["out"]], "profile": profile,
             "bands": [[255, 255, 255], _rgb(shots[0].get("accent") or "#ffd23e"), _rgb(colors[0])], "main": look3d(cast["main"].look),
@@ -637,7 +649,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
             ev.append((round(max(0.0, d["t0"] - (0.03 if kind == "swish" else 0.0)), 3), kind))
     mute = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] == "words"]
     free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue", "give", "travel", "make", "run", "eat", "smash", "trash")]
-    return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free}
+    style = {"cover": [c_["layout"] for c_ in covers], "face": covers[0]["emo"], "ground": covers[0]["place"], "opening": shots[0].get("scene", shots[0]["act"]), "place": shots[0]["place"], "palette": covers[0]["colors"][0]}
+    return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free, "style": style}
 
 
 STUDIO = {"hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend", "versus", "ask", "scales", "bubble", "podium", "world", "domino", "climb", "door", "alone"}
@@ -662,6 +675,19 @@ def _people(d, here, state, rnd, place=""):
     state["strangers"] += 1
     if place in stagecraft.HATS and d["act"] not in ("loop", "open"):
         d["hat"] = list(stagecraft.HATS[place])
+
+
+LAYOUTS = ("face", "giant", "hold", "duel", "peek", "crowd", "point")         # toy/acts.py cover()
+
+
+def cover_faces(line):
+    """The faces that fit the words of a cover, several of them: the same open mouth on every cover is what people stop seeing."""
+    up = str(line).upper()
+    if re.search(r"\b(SUED|BANNED|FIRED|FIGHT|WAR|STOLE|STOLEN|COPIED|LIED|BETRAY\w*|RIVALS?|ANGRY)\b", up):
+        return ("angry", "shocked", "worried")
+    if re.search(r"\b(NO|NOBODY|NEVER|REJECT\w*|FAIL\w*|LOST|BROKE\w*|BANKRUPT\w*|CLOSED|DIED|MISTAKES?|WRONG|FORGOT|LAUGHED|REFUSED|SOLD OUT|RAN OUT)\b", up) or acting.valence(line) < 0:
+        return ("shocked", "worried", "sad", "angry")
+    return ("amazed", "excited", "smug", "happy", "thinking")
 
 
 def _rgb(c):

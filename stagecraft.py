@@ -140,7 +140,9 @@ class Tour:
     def step(self, wish=(), most=2, act="", fixed=False):
         """The place of the next shot. wish: places the words ask for (best first); most: shots in one place before it moves on."""
         wish = [p for p in wish if p in PLACES] or ([self.now] if self.now else [self.home])
-        place = wish[0] if fixed or wish[0] != self.now or self.run < most else self._best(wish[1:] + COUSINS.get(self.now, "").split())
+        worn = self.seen.get(wish[0], 0) >= max(3, 0.16 * sum(self.seen.values()))          # (shown often enough: a neighbour of it that fits the story)
+        stay = wish[0] != self.now or self.run < most
+        place = wish[0] if fixed or (stay and not worn) else self._best([p for p in dict.fromkeys(wish[1:] + COUSINS.get(wish[0], "").split() + COUSINS.get(self.now, "").split()) if p != wish[0]])
         if act in ("travel", "run", "launch", "empty") and place not in OUTDOOR:
             place = self._best([p for p in COUSINS.get(place, "").split() + ["street", "suburb", "city"] if p in OUTDOOR])
         if act == "desk" and place not in INDOOR:

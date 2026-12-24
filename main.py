@@ -31,6 +31,7 @@ import gates
 import learn
 import library
 import objects
+import prepublish
 import story_seeds
 import strategy
 import newspaper
@@ -42,6 +43,7 @@ import rig
 import room
 import search_desk
 import toyfilm
+import variety
 import scene as scene_mod
 import visuals
 
@@ -614,18 +616,18 @@ def sources_line(sources):
     return ("Sources checked: " + ", ".join(s[:6]) + "\n" + made) if s else made
 
 
-def write_meta(kind, title, description, tags, thumbnail, localizations=None, rest="", alt_titles=()):
+def write_meta(kind, title, description, tags, thumbnail, localizations=None, rest="", alt_titles=(), covers_=(), name=""):
     """Machine-readable upload data (used by upload.py and handy for any assistant).
     localizations: {lang: {title, description}}; `rest` (chapters, sources) is added under each translation.
     alt_titles: checked backup titles - rescue.py uses one if the video does not take off."""
     loc = {}
     for k, v in (localizations or {}).items():
         d = (v.get("description") or "").strip()
-        loc[k] = {"title": v["title"][:100], "description": ((d + "\n\n" if d else "") + rest).strip()[:4900]}
+        loc[k] = {"title": prepublish.clean_title(v["title"]), "description": ((d + "\n\n" if d else "") + rest).strip()[:4900]}
     (OUT / "meta.json").write_text(json.dumps({
-        "kind": kind, "title": title[:100], "description": description[:4900],
+        "kind": kind, "title": prepublish.clean_title(title), "covers": [list(c) for c in covers_ or []][:4], "name": name, "description": description[:4900],
         "tags": [t for t in tags if t][:15], "thumbnail": thumbnail, "localizations": loc,
-        "alt_titles": [str(t)[:100] for t in alt_titles or [] if t and str(t) != title][:3],
+        "alt_titles": [prepublish.clean_title(t) for t in alt_titles or [] if t and str(t) != title][:3],
         "video": "short.mp4" if kind == "short" else "long.mp4"}, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
@@ -682,50 +684,6 @@ def _wrap(words, n):
         return [" ".join(words)]
     best = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
     return [" ".join(words[:best]), " ".join(words[best:])]
-
-
-def short_thumbnail(bg, hook, brand, look, emotion, path):
-    """A vertical (9:16) cover for the Short. Since 23 Nov 2026 every channel may set one (the API too, once the
-    video is processed); without it YouTube picked a frame full of confetti. Everything that matters sits in the
-    middle 4:5 band, which is what the home page shows."""
-    W, H = 1080, 1920
-    img = bg.convert("RGB") if bg is not None else Image.new("RGB", (W, H), (40, 40, 60))
-    k = max(W / img.width, H / img.height)
-    img = img.resize((int(img.width * k) + 1, int(img.height * k) + 1), Image.LANCZOS)
-    img = img.crop(((img.width - W) // 2, (img.height - H) // 2, (img.width - W) // 2 + W,
-                    (img.height - H) // 2 + H)).filter(ImageFilter.GaussianBlur(3))
-    shade = Image.new("L", (W, H), 0)
-    sd = ImageDraw.Draw(shade)
-    for y in range(H):  # darker at the top where the words are, so they read on any picture
-        sd.line([(0, y), (W, y)], fill=int(150 * max(0.0, 1 - y / (H * 0.62)) + 40))
-    img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
-    top = (H - 1350) // 2  # top of the 4:5 band the home page shows
-    char = rig.draw_character(look, emotion, rig.pick_pose(emotion), mouth=2, size=1150, facing=1)
-    bx = char.getbbox() or (0, 0, char.width, char.height)
-    char = char.crop((bx[0], bx[1], bx[2], bx[1] + int((bx[3] - bx[1]) * 0.66)))  # head and chest: a close-up
-    s = min(1060 / char.width, 900 / char.height)
-    char = char.resize((int(char.width * s), int(char.height * s)), Image.LANCZOS)
-    img.alpha_composite(char, ((W - char.width) // 2, H - char.height))
-    d = ImageDraw.Draw(img)
-    y = top + 30
-    name = re.sub(r"^THE\s+|\s+(?:COMPANY|CORPORATION|INC\.?|CO\.?)$", "",
-                  re.sub(r"\s+", " ", str(brand or "")).strip().upper())
-    if name and len(name) <= 22:
-        bf = _fit(d, name, fx.big_font_path(), 760, 90, 84)
-        bw = d.textbbox((0, 0), name, font=bf)
-        w_, h_ = bw[2] - bw[0], bw[3] - bw[1]
-        d.rounded_rectangle([(W - w_) // 2 - 28, y, (W + w_) // 2 + 28, y + h_ + 40], 18, fill=(225, 20, 30))
-        d.text(((W - w_) // 2 - bw[0], y + 20 - bw[1]), name, font=bf, fill=(255, 255, 255))
-        y += h_ + 70
-    words = re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 $%?!'&.,+-]", "", str(hook or "").upper())).split()[:5]
-    for n, line in enumerate(_wrap(words, 2 if len(" ".join(words)) > 11 else 1)):
-        f = _fit(d, line, fx.big_font_path(), 980, 230)
-        b = d.textbbox((0, 0), line, font=f, stroke_width=max(4, f.size // 14))
-        d.text(((W - (b[2] - b[0])) // 2 - b[0], y - b[1]), line, font=f, fill=(255, 220, 0) if n == 0 else
-               (255, 255, 255), stroke_width=max(4, f.size // 14), stroke_fill=(0, 0, 0))
-        y += b[3] - b[1] + 24
-    img.convert("RGB").save(path, "JPEG", quality=90)
-    return path
 
 
 def clean_topic(topic, angle, pick=None, brand=""):
@@ -932,7 +890,7 @@ def pack_short(S, data, name, ask):  # noqa: F811  (the packaging uses the write
                                     [data.get("hook_text", "")], "short",
                                     craft=[agents.title_score(t, name, "short") for t in titles])
         S.log("publishing", "Toplantı odası", "fixed" if mins.get("changed") else "ok", meeting.summary(mins))
-        data["title"] = titles[best if 0 <= best < len(titles) else 0][:95]
+        data["title"] = prepublish.clean_title(titles[best if 0 <= best < len(titles) else 0], 95)
         data["alt_titles"] = [t for t in titles if t != data["title"]]
     data["tags"] = agents.smart_tags(name or data.get("brand"), data.get("topic"), data.get("angle"), data["searches"][:4] +
                                      [norm_text(t).strip().lstrip("#") for t in data.get("tags", [])])
@@ -946,7 +904,7 @@ def pack_short(S, data, name, ask):  # noqa: F811  (the packaging uses the write
         data["hook_text"] = " ".join(found[0]).strip()
     S.log("publishing", "Kapak odası", "ok" if found else "warn",
           " | ".join(" / ".join(c) for c in found[:2]) or "yeni kapak sözü çıkmadı")
-    data["localizations"] = agents.translate_meta(ask, data["title"][:95], data.get("description", ""),
+    data["localizations"] = agents.translate_meta(ask, prepublish.clean_title(data["title"], 95), data.get("description", ""),
                                                   keep=(name, data.get("brand")))
     S.log("publishing", "Çevirmen", "ok" if data["localizations"] else "warn",
           f"{len(data['localizations'])} languages")
@@ -1100,7 +1058,7 @@ def main():
          *fx.final_encode("short"), str(final)], cwd=WORK)
 
     tags = data.get("tags", [])
-    info = (f"TITLE:\n{data['title'][:95]}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"
+    info = (f"TITLE:\n{prepublish.clean_title(data['title'], 95)}\n\nDESCRIPTION:\n{data.get('description', '')}\n\n"
             f"#Shorts #business #brandstory\n\nTAGS:\n{', '.join(tags)}\n\n"
             + ("OTHER TITLE OPTIONS:\n" + "\n".join(f"- {t}" for t in data.get("alt_titles", [])) + "\n\n"
                if data.get("alt_titles") else "") +
@@ -1119,38 +1077,38 @@ def main():
     try:
         mood = acting.valence(" ".join([data.get("title", ""), data.get("hook_text", "")]))
         emo = "shocked" if mood < 0 else "amazed"
-        words = (data.get("covers") or [None])[0]
-        if words:
-            emo = covers.face_for(words[0], words[1], emo)
-            cols = rig.brand_colors(data.get("brand"))
-            covers.draw(OUT / "thumbnail_short.jpg", first_bg or Image.new("RGB", (W_, H_), (90, 80, 120)),
-                        words[0], words[1], data.get("name") or data.get("brand", ""),
-                        rig.draw_character(main_look(data), emo, covers.pose_for(emo), mouth=2, size=1500, facing=1),
-                        covers.palette_for(), next((objects.plain(n, 420) for n in data.get("cover_objects") or []
-                                                    if objects.exists(n)), None), (W_, H_),
-                        ((rig._hex(cols[0], (225, 20, 30, 255))[:3], (255, 255, 255)) if cols and sum(
-                            rig._hex(cols[0], (0, 0, 0, 255))[:3]) < 480 else ((225, 20, 30), (255, 255, 255))))
-        else:
-            short_thumbnail(first_bg, data.get("hook_text") or data["title"], data.get("name") or data.get("brand", ""), main_look(data),
-                            emo, OUT / "thumbnail_short.jpg")
+        # (words of the cover room, or words that are always true: a hook line on a cover was cut in the middle)
+        words = next((c for c in data.get("covers") or [] if len(c) >= 2 and not prepublish.wording(" ".join(c))), None) or prepublish.safe_words(data.get("name") or data.get("brand", ""), data["title"])
+        data["covers"] = [list(words)] + [list(c) for c in data.get("covers") or [] if list(c) != list(words)]
+        emo = covers.face_for(words[0], words[1], emo)
+        cols = rig.brand_colors(data.get("brand"))
+        covers.draw(OUT / "thumbnail_short.jpg", first_bg or Image.new("RGB", (W_, H_), (90, 80, 120)),
+                    words[0], words[1], data.get("name") or data.get("brand", ""),
+                    rig.draw_character(main_look(data), emo, covers.pose_for(emo, seed=len(variety.history("short"))), mouth=2, size=1500, facing=1),
+                    covers.palette_for(), next((objects.plain(n, 420) for n in data.get("cover_objects") or []
+                                                if objects.exists(n)), None), (W_, H_),
+                    ((rig._hex(cols[0], (225, 20, 30, 255))[:3], (255, 255, 255)) if cols and sum(
+                        rig._hex(cols[0], (0, 0, 0, 255))[:3]) < 480 else ((225, 20, 30), (255, 255, 255))))
         thumb = "thumbnail_short.jpg"
     except Exception as e:  # noqa: BLE001  (a cover is a bonus: never lose the video over it)
         print("Short cover skipped:", str(e)[:120])
-    write_meta("short", data["title"][:95], f"{data.get('description', '')}\n\n" + rest, tags, thumb,
-               data.get("localizations"), rest, data.get("alt_titles"))
+    write_meta("short", prepublish.clean_title(data["title"], 95), f"{data.get('description', '')}\n\n" + rest, tags, thumb,
+               data.get("localizations"), rest, data.get("alt_titles"), data.get("covers"), data.get("name") or data.get("brand", ""))
 
     used.append(history_entry(data.get("brand"), data.get("topic") or data["title"], data.get("pick")))
     HIST.write_text(json.dumps(used, indent=1))
-    learn.log_produced("short", data["title"][:95], data.get("alt_titles"), data.get("angle", ""), data.get("brand", ""),
+    learn.log_produced("short", prepublish.clean_title(data["title"], 95), data.get("alt_titles"), data.get("angle", ""), data.get("brand", ""),
                        niche=(data.get("pick") or {}).get("niche", "business"))
+    variety.note(data.get("_style") or {})
     print(f"DONE: {final} ({offset:.1f}s)")
     if toyfilm.on("short"):   # the toy studio gets its own plan of the same story; without it this 2D video goes out
         try:
             toyfilm.prepare("short", data["scenes"], voiced, cast, data, offset, WORK / "voice.wav", music,
                             lambda path, mute, _plates: write_ass(all_words, path, data.get("hook_text", ""), [(0.0, 1e9)], mute))
         except Exception as e:  # noqa: BLE001
-            print("3D plan skipped:", repr(e)[:300])
+            print("::warning title=No 3D plan::" + repr(e)[:300])
             shutil.rmtree(toyfilm.DIR, ignore_errors=True)
+            toyfilm.failed(drew=False)
 
 
 if __name__ == "__main__":

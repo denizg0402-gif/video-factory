@@ -12,12 +12,15 @@ misleading videos to fewer people (and can strike the channel), and viewers leav
 Any problem -> [] and the old cover is used. Nothing here can stop a video.
 """
 import datetime
+import json
 import math
+import os
 import re
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 import fx
+import prepublish
 
 MAX_WORDS, MAX_CHARS = 5, 28
 HYPE = re.compile(r"\b(shocking|insane|crazy|unbelievable|epic|omg|wow|amazing|incredible|genius|legendary|"
@@ -42,10 +45,14 @@ def clean(line):
     return re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 $\u00a3\u20ac%?!'&.,+-]", "", t)).strip(" .,-")
 
 
-def usable(l1, l2, title, known):
+def usable(l1, l2, title, known, vocabulary=None):
     import agents
     from studio import ad_words
     text = f"{l1} {l2}".strip()
+    wrong = prepublish.wording(text, vocabulary)
+    if wrong:
+        print(f"Cover room: '{text}' refused: {'; '.join(wrong)}")
+        return False
     words = text.split()
     if not l1 or not 2 <= len(words) <= MAX_WORDS or max(len(l1), len(l2)) > 17 or len(text) > MAX_CHARS:
         return False
@@ -69,9 +76,11 @@ def face_for(l1, l2, emotion, second=False):
     return "amazed" if emotion in ("happy", "excited", "amazed", "neutral") else emotion
 
 
-def pose_for(emotion):
-    """Poses with the arms close to the body: spread arms make the whole figure small on a wide cover."""
-    return {"shocked": "hands_on_head", "amazed": "arms_up", "worried": "hands_on_head"}.get(emotion, "down")
+def pose_for(emotion, seed=0):
+    """Poses with the arms close to the body: spread arms make the whole figure small on a wide cover. seed: another one every time."""
+    pool = {"shocked": ("hands_on_head", "down"), "amazed": ("arms_up", "down", "thumbs_up"), "worried": ("hands_on_head", "thinking", "down"), "angry": ("hands_on_hips", "down"),
+            "excited": ("arms_up", "thumbs_up"), "happy": ("thumbs_up", "wave", "down"), "smug": ("hands_on_hips", "thumbs_up"), "sad": ("down", "thinking"), "thinking": ("thinking",)}.get(emotion, ("down",))
+    return pool[seed % len(pool)]
 
 
 def appeal(l1, l2):
@@ -104,9 +113,10 @@ def judge(ask, covers, name, title, script, sheet=""):
               "understand something that is NOT true according to the script and fact sheet? Then it is false. "
               "Then a tired 30-year-old scrolling YouTube at night in the US: how much does he want to click "
               "(1-10)? Confusing or boring = low. And say what the cover is about: 'main' = the central event or question of the whole "
-              "video, 'side' = a detail that only one or two scenes mention.\n"
+              "video, 'side' = a detail that only one or two scenes mention. And is it correct, natural English, a phrase a native speaker would say "
+              "out loud ('$12 BILLION MILLION DOLLAR DAY' is not)?\n"
               f"STORY: {name}\nTITLE SHOWN NEXT TO IT: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:10000]}\nCOVERS:\n{lst}\n"
-              'Return ONLY JSON: {"covers": [{"i": 0, "true": true, "understood_as": "...", "about": "main", "click": 7}]}')
+              'Return ONLY JSON: {"covers": [{"i": 0, "true": true, "understood_as": "...", "about": "main", "english": true, "click": 7}]}')
     data = ask(prompt, lambda d: isinstance(d.get("covers"), list) and len(d["covers"]) >= 1)
     out = {}
     for c in data["covers"]:
@@ -114,7 +124,7 @@ def judge(ask, covers, name, title, script, sheet=""):
             i, sc = int(c.get("i")), float(c.get("click"))
         except (TypeError, ValueError, AttributeError):
             continue
-        if c.get("true") is True and 0 <= i < len(covers):
+        if c.get("true") is True and c.get("english", True) is not False and 0 <= i < len(covers):
             out[i] = max(1.0, min(10.0, sc - (3.0 if str(c.get("about", "")).lower().startswith("side") else 0)))
     return out
 
@@ -123,9 +133,10 @@ def pick(ask, name, title, script, sheet="", judge_ask=None, refused=()):
     """The best cover lines [(line1, line2), ...] (best first, at most 3), or []."""
     import agents
     known = agents._numbers(script + " " + sheet)
+    words = prepublish.vocabulary(script, sheet, title, name)
     try:
         raw = [(clean(c.get("line1")), clean(c.get("line2"))) for c in write(ask, name, title, script, sheet, refused)]
-        good = [c for c in dict.fromkeys(raw) if usable(*c, title, known)]
+        good = [c for c in dict.fromkeys(raw) if usable(*c, title, known, words)]
         if not good:
             print("Cover room: no usable cover words", raw[:4])
             return [] if refused else pick(ask, name, title, script, sheet, judge_ask, [" / ".join(c) for c in raw[:8]])
@@ -224,6 +235,36 @@ def _cutout(spr, edge=9):
     return out
 
 
+_seen = {}
+
+
+def _measured(img, key, size, x, y, w, h):
+    """Notes how big the words are and whether they stay inside the picture (prepublish.py judges it)."""
+    _seen[key + "_px"] = round(float(size), 1)
+    if x < 0 or y < 0 or x + w > img.width + 6 or y + h > img.height + 6:
+        _seen["inside"] = False
+
+
+def _start(line1, line2, name, tall):
+    _seen.clear()
+    _seen.update(line1=line1, line2=line2, name=name, plate_px=0, line1_px=0, line2_px=0, inside=True, tall=bool(tall))
+
+
+def _report(path):
+    """output/cover_report.json: the measurements of every cover, for the publishing gate."""
+    rep = dict(_seen)
+    file = os.path.join(os.path.dirname(str(path)) or ".", "cover_report.json")
+    try:
+        with open(file, encoding="utf-8") as fh:
+            old = json.load(fh)
+    except (OSError, ValueError):
+        old = {}
+    old[os.path.basename(str(path))] = rep
+    with open(file, "w", encoding="utf-8") as fh:
+        json.dump(old, fh, indent=1, ensure_ascii=False)
+    return rep
+
+
 def _line_plain(img, x, y, text, max_w, max_h, fill, tilt):
     f, box = _fit(text, max_w * 0.9, max_h, 340)  # (the outline needs the other 10 %)
     st = max(8, f.size // 11)
@@ -234,23 +275,39 @@ def _line_plain(img, x, y, text, max_w, max_h, fill, tilt):
     d.text((2 * st - box[0] + st * 0.7, 2 * st - box[1] + st * 0.7), text, font=f, fill=dark, stroke_width=st, stroke_fill=dark)
     d.text((2 * st - box[0], 2 * st - box[1]), text, font=f, fill=fill, stroke_width=st, stroke_fill=dark)
     lay = lay.rotate(tilt, resample=Image.BICUBIC, expand=True)
-    img.alpha_composite(lay, (max(0, int(x)), max(0, int(y))))
+    ink = lay.getbbox() or (0, 0, 1, 1)                                  # (what is painted; the turned layer has empty corners)
+    x, y = int(max(-ink[0], min(x, img.width - ink[2]))), max(0, int(y))
+    _measured(img, "line1", f.size, x + ink[0], y + ink[1], ink[2] - ink[0], ink[3] - ink[1])
+    img.alpha_composite(lay.crop((max(0, -x), 0, lay.width, lay.height)), (max(0, x), y))
     return lay.size
 
 
 def _line_block(img, x, y, text, max_w, max_h, block, fill, tilt):
-    f, box = _fit(text, max_w - 60, max_h - 30, 300)
-    tw, th = box[2] - box[0], box[3] - box[1]
-    px, py = 30, max(16, int(th * 0.2))
-    lay = Image.new("RGBA", (tw + 2 * px + 30, th + 2 * py + 20), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    bw, bh = tw + 2 * px, th + 2 * py
-    d.polygon([(16, 12), (bw + 24, 12), (bw + 10, bh + 12), (2, bh + 12)], fill=(10, 8, 16, 220))
-    d.polygon([(10, 0), (bw + 16, 0), (bw + 2, bh), (0, bh)], fill=tuple(block) + (255,))
-    d.text((px + 6 - box[0], py - box[1]), text, font=f, fill=fill)
-    lay = lay.rotate(tilt, resample=Image.BICUBIC, expand=True)
-    img.alpha_composite(lay, (max(0, int(x)), max(0, int(y))))
+    for k in range(8):                                  # (a little smaller until the turned block ends above the lower edge)
+        f, box = _fit(text, max_w - 60, (max_h - 30) * 0.94 ** k, 300)
+        tw, th = box[2] - box[0], box[3] - box[1]
+        px, py = 30, max(16, int(th * 0.2))
+        lay = Image.new("RGBA", (tw + 2 * px + 30, th + 2 * py + 20), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        bw, bh = tw + 2 * px, th + 2 * py
+        d.polygon([(16, 12), (bw + 24, 12), (bw + 10, bh + 12), (2, bh + 12)], fill=(10, 8, 16, 220))
+        d.polygon([(10, 0), (bw + 16, 0), (bw + 2, bh), (0, bh)], fill=tuple(block) + (255,))
+        d.text((px + 6 - box[0], py - box[1]), text, font=f, fill=fill)
+        lay = lay.rotate(tilt, resample=Image.BICUBIC, expand=True)
+        if max(0, int(y)) + (lay.getbbox() or (0, 0, 1, 1))[3] <= img.height - 6:
+            break
+    ink = lay.getbbox() or (0, 0, 1, 1)                                  # (what is painted; the turned layer has empty corners)
+    x, y = int(max(-ink[0], min(x, img.width - ink[2]))), max(0, int(y))
+    _measured(img, "line2", f.size, x + ink[0], y + ink[1], ink[2] - ink[0], ink[3] - ink[1])
+    img.alpha_composite(lay.crop((max(0, -x), 0, lay.width, lay.height)), (max(0, x), y))
     return lay.size
+
+
+def plate_size(name, tall, room):
+    """The name plate is read on a phone or it is not there: big letters, a short name."""
+    low = prepublish.MIN_PLATE[tall]
+    size = min(low * 1.35, room / max(4.0, 0.47 * len(name) + 0.95))
+    return size if size >= low else 0
 
 
 def _badge(img, x, y, name, size, colour, words=(255, 255, 255)):
@@ -260,14 +317,15 @@ def _badge(img, x, y, name, size, colour, words=(255, 255, 255)):
     w, h = b[2] - b[0] + size * 0.9, b[3] - b[1] + size * 0.62
     d.rounded_rectangle((x, y, x + w, y + h), radius=int(size * 0.26), fill=colour, outline=(255, 255, 255), width=4)
     d.text((x + size * 0.45 - b[0], y + size * 0.31 - b[1]), name, font=f, fill=words)
+    _measured(img, "plate", f.size, int(x), int(y), int(w), int(h))
     return w, h
 
 
-def draw(path, bg, line1, line2, name, char, pal, prop=None, size=(1280, 720), badge=((225, 20, 30), (255, 255, 255))):
-    """Draws one cover (wide for long videos, tall for Shorts) and saves it."""
+def draw(path, bg, line1, line2, name, char, pal, prop=None, size=(1280, 720), badge=((225, 20, 30), (255, 255, 255)), side="right"):
+    """Draws one cover (wide for long videos, tall for Shorts) and saves it. side: where the figure stands on a wide one."""
     w, h = size
     tall = h > w
-    face_x, face_y = (w * (0.5 if prop is None else 0.40), h * 0.66) if tall else (w * 0.79, h * 0.46)
+    face_x, face_y = (w * (0.5 if prop is None else 0.40), h * 0.66) if tall else (w * (0.79 if side == "right" else 0.21), h * 0.46)
     img = _world(bg, w, h, pal, face_x, face_y)
     bb = char.getbbox() or (0, 0, char.width, char.height)
     char = char.crop((bb[0], bb[1], bb[2], bb[1] + int((bb[3] - bb[1]) * (0.70 if tall else 0.72))))  # head and chest
@@ -280,65 +338,99 @@ def draw(path, bg, line1, line2, name, char, pal, prop=None, size=(1280, 720), b
         pr = _cutout(prop.resize((max(1, int(prop.width * k)), max(1, int(prop.height * k))), Image.LANCZOS), 6)
         pr = pr.rotate(10, resample=Image.BICUBIC, expand=True)
         thing = (pr, (w - pr.width - int(w * 0.02), int(h * 0.845) - pr.height) if tall else
-                 (int(w * 0.775 - pr.width / 2), h - pr.height - int(h * 0.015)))
+                 (int(w * (0.775 if side == "right" else 0.225) - pr.width / 2), h - pr.height - int(h * 0.015)))
     # the cut edge of the bust sits below the frame, never as a visible straight line
-    cx = int(face_x - char.width / 2) if tall else min(int(face_x - char.width / 2), w - int(char.width * 0.93))
+    cx = int(face_x - char.width / 2)
+    if not tall:
+        cx = min(cx, w - int(char.width * 0.93)) if side == "right" else max(cx, -int(char.width * 0.07))
     cy = h - char.height + 40
-    img.alpha_composite(char.crop((0, 0, char.width, max(1, h - max(0, cy)))), (max(0, cx), max(0, cy)))
+    img.alpha_composite(char.crop((max(0, -cx), 0, char.width, max(1, h - max(0, cy)))), (max(0, cx), max(0, cy)))
     if thing is not None:  # in front of the character: the viewer sees at once what the story is about
         img.alpha_composite(*thing)
-    name = clean(name)
-    if set(name.split()) <= set(f"{line1} {line2}".split()):
-        name = ""  # never the same word twice on a cover
+    name = plate_for(name, line1, line2, tall, w - 80 if tall else int(w * 0.555))
+    _start(line1, line2, name, tall)
     if tall:
         top = (h - 1350) // 2 + 24    # the 4:5 band the home page shows
         x, room = 40, w - 80
-        if name and len(name) <= 26:
-            f = min(96, 1500 / max(8, len(name)))
-            y = top + _badge(img, x, top, name, f, *badge)[1] + 20
-        else:
-            y = top
+        y = top + _badge(img, x, top, name, plate_size(name, True, room), *badge)[1] + 20 if name else top
         lw, lh = _line_plain(img, x, y, line1, room, 220, pal[2], 2)
         if line2:
             _line_block(img, x, y + lh - 14, line2, room, 230, pal[3], pal[4], 2)
     else:
-        x, room = 34, int(w * 0.555)
-        y = 26
-        if name and len(name) <= 30:
-            y += _badge(img, x, y, name, min(54, 900 / max(8, len(name))), *badge)[1] + 14
-        left = h - y - 34
-        lw, lh = _line_plain(img, x - 8, y, line1, room, left * (0.50 if line2 else 0.85), pal[2], 2.2)
+        room, tilt, foot = int(w * 0.555), 2.2 if side == "right" else -2.0, 0 if side == "right" else 44      # (down on the right YouTube writes the length)
+        x, y = 34 if side == "right" else w - room - 6, 26
+        if name:
+            y += _badge(img, x, y, name, plate_size(name, False, room), *badge)[1] + 14
+        left = h - y - 34 - foot
+        lw, lh = _line_plain(img, x - 8, y, line1, room, left * (0.50 if line2 else 0.85), pal[2], tilt)
         if line2:
-            _line_block(img, x, y + lh - 8, line2, room, min(left * 0.44, h - (y + lh) - 20), pal[3], pal[4], 2.2)
+            _line_block(img, x, y + lh - 8, line2, room, min(left * 0.44, h - (y + lh) - 20 - foot), pal[3], pal[4], tilt)
     img.convert("RGB").save(path, "JPEG", quality=92)
+    _report(path)
     return path
 
 
-def draw_still(path, still, line1, line2, name, pal, badge=((225, 20, 30), (255, 255, 255))):
-    """A cover on a finished picture of the toy studio (tall): the words stand in the free upper half, the face stays untouched."""
-    from PIL import ImageEnhance
+def plate_for(name, line1, line2, tall, room):
+    """The words of the name plate, or '' when they stand on the cover already or would be too small to read."""
+    n = prepublish.plate(clean(name))
+    if not n or set(n.split()) & {w for w in f"{line1} {line2}".split() if len(w) > 3} or set(n.split()) <= set(f"{line1} {line2}".split()):
+        return ""  # never the same word twice on a cover
+    return n if plate_size(n, tall, room) else ""
+
+
+def draw_still(path, still, line1, line2, name, pal, badge=((225, 20, 30), (255, 255, 255)), side="left"):
+    """A cover on a finished picture of the toy studio. Tall: the words stand in the free upper half. Wide: on the free side (left or
+    right), the face stays untouched."""
     img = ImageEnhance.Contrast(ImageEnhance.Color(still.convert("RGB")).enhance(1.35)).enhance(1.06).convert("RGBA")
     w, h = img.size
-    name = clean(name)
-    if set(name.split()) <= set(f"{line1} {line2}".split()):
-        name = ""
-    if w > h:                              # wide: the words on the left half, the face on the right
+    if w > h:
         img = img.resize((1280, 720), Image.LANCZOS)
-        w, h, x, room, y = 1280, 720, 34, 690, 26
-        if name and len(name) <= 30:
-            y += _badge(img, x, y, name, min(54, 900 / max(8, len(name))), *badge)[1] + 14
-        left = h - y - 34
-        _lw, lh = _line_plain(img, x - 8, y, line1, room, left * (0.50 if line2 else 0.85), pal[2], 2.2)
+        w, h, room, y = 1280, 720, 690, 26
+        name = plate_for(name, line1, line2, False, room)
+        _start(line1, line2, name, False)
+        x = 34 if side == "left" else w - room - 6
+        if name:
+            y += _badge(img, x, y, name, plate_size(name, False, room), *badge)[1] + 14
+        left = h - y - 34 - (44 if side != "left" else 0)       # (down on the right YouTube writes the length of the video)
+        tilt = 2.2 if side == "left" else -2.0
+        _lw, lh = _line_plain(img, x - 8, y, line1, room, left * (0.50 if line2 else 0.85), pal[2], tilt)
         if line2:
-            _line_block(img, x, y + lh - 8, line2, room, min(left * 0.44, h - (y + lh) - 20), pal[3], pal[4], 2.2)
-        img.convert("RGB").save(path, "JPEG", quality=92)
-        return path
-    top, x, room = (h - 1350) // 2 + 24, 40, w - 80
-    y = top
-    if name and len(name) <= 26:
-        y = top + _badge(img, x, top, name, min(96, 1500 / max(8, len(name))), *badge)[1] + 20
-    _lw, lh = _line_plain(img, x, y, line1, room, 200, pal[2], 2)
-    if line2:
-        _line_block(img, x, y + lh - 14, line2, room, 210, pal[3], pal[4], 2)
+            _line_block(img, x, y + lh - 8, line2, room, min(left * 0.44, h - (y + lh) - 20 - (44 if side != "left" else 0)), pal[3], pal[4], tilt)
+    else:
+        top, x, room = (h - 1350) // 2 + 24, 40, w - 80
+        name = plate_for(name, line1, line2, True, room)
+        _start(line1, line2, name, True)
+        y = top + _badge(img, x, top, name, plate_size(name, True, room), *badge)[1] + 20 if name else top
+        _lw, lh = _line_plain(img, x, y, line1, room, 200, pal[2], 2)
+        if line2:
+            _line_block(img, x, y + lh - 14, line2, room, 210, pal[3], pal[4], 2)
     img.convert("RGB").save(path, "JPEG", quality=92)
+    _report(path)
     return path
+
+
+def repaint(file, words, out="output"):
+    """The publishing gate refused a cover: the same picture with other words. The 3D picture is taken again when there is one, else a
+    calm frame of the video itself. Returns the new measurements, or None."""
+    try:
+        import toyfilm
+        got = toyfilm.cover_again(file, words)
+        if got:
+            return got
+    except Exception as e:  # noqa: BLE001
+        print("3D cover not painted again:", str(e)[:120])
+    try:
+        import subprocess
+        with open(os.path.join(out, "meta.json"), encoding="utf-8") as fh:
+            meta = json.load(fh)
+        shot = os.path.join(out, "_frame.png")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "4", "-i", os.path.join(out, meta["video"]), "-frames:v", "1", shot], check=True, timeout=120)
+        with Image.open(shot) as im:
+            tall = im.height > im.width
+            pic = im.convert("RGB").resize((1080, 1920) if tall else (1280, 720), Image.LANCZOS).filter(ImageFilter.GaussianBlur(5))
+        os.remove(shot)
+        draw_still(os.path.join(out, file), ImageEnhance.Brightness(pic).enhance(0.85), words[0], words[1], meta.get("name", ""), palette_for())
+        return dict(_seen)
+    except Exception as e:  # noqa: BLE001
+        print("cover not painted again:", str(e)[:160])
+        return None

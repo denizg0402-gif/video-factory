@@ -56,7 +56,7 @@ def table(rows):
     return out
 
 
-def page(channel, subs, views, uploads, history, now, stock="", looks=()):
+def page(channel, subs, views, uploads, history, now, stock="", looks=(), links=()):
     """channel: {'title', 'handle', 'id'}; uploads as stats.recent_uploads gives them."""
     now = now.astimezone(TR)
     today = str(now.date())
@@ -89,6 +89,10 @@ def page(channel, subs, views, uploads, history, now, stock="", looks=()):
         out += ["", "## En çok izlenenler", ""] + table(sorted(shown, key=lambda u: -u["views"])[:5])
     if looks:
         out += ["", "## 3D mi, 2D mi?", ""] + list(looks)
+    if links:
+        out += ["", "## Short'tan uzun videoya köprü (istersen, 20 saniye)", "",
+                "YouTube bunu programlara açmadı, sadece elle yapılabiliyor: Studio > İçerik > Short > Düzenle > **İlgili video**. Yapmazsan da bir şey bozulmaz.", ""]
+        out += [f"- Short: [{clean(x['short_title'])}](https://youtu.be/{x['short']}) → uzun video: **{clean(x['long_title'])}**" for x in reversed(list(links)[-3:])]
     if stock:
         out += ["", "## Otomasyon", "", stock]
     return "\n".join(out) + "\n"
@@ -147,7 +151,8 @@ def main():
     for u in uploads:
         u["watched_pct"] = (known.get(u["id"]) or {}).get("watched_pct")
     now = datetime.datetime.now(datetime.timezone.utc)
-    text = page(channel_card(tok), subs, views, uploads, stats._load(stats.HISTORY, []), now, stock_line(), look_lines(uploads, learn.load(), now))
+    text = page(channel_card(tok), subs, views, uploads, stats._load(stats.HISTORY, []), now, stock_line(), look_lines(uploads, learn.load(), now),
+                (stats._load("yt_state.json", {}) or {}).get("link_todo") or ())
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write(text)
     print(text)

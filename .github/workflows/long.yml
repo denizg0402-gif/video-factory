@@ -299,6 +299,12 @@ jobs:
         timeout-minutes: 15
         run: python studio.py decide auto
 
+      - name: Publishing gate (cover words, sizes, title, description; repairs or holds)
+        id: gate
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python prepublish.py long
+
       - name: Pack into one file
         id: pack
         run: python package.py long ${{ github.run_number }}

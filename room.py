@@ -27,6 +27,7 @@ import gates
 import library
 import llm
 import objects
+import prepublish
 import props
 
 # best first; casting.py replaces this list from its monthly audition (writers.json)
@@ -1053,7 +1054,7 @@ def cover_objects(d):
 def _ready(d, pick, angle):
     """The script with all fields a library file has; titles and covers are filled in by the packaging."""
     d = dict(d)
-    d.update(topic=pick["topic"], brand=pick.get("brand", ""), title=pick["topic"][:95], alt=[], covers=[["", ""]], desc="", q="",
+    d.update(topic=pick["topic"], brand=pick.get("brand", ""), title=prepublish.clean_title(pick["topic"], 95), alt=[], covers=[["", ""]], desc="", q="",
              tags="", src=[s["title"] for s in pick.get("sources") or []], loc={}, facts=pick["facts"], wiki=pick.get("wiki", ""),
              obj=" ".join(cover_objects(d)), file="yazar odası")
     return d

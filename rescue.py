@@ -12,6 +12,7 @@ import json
 import os
 import sys
 
+import prepublish
 from upload import API, _call, access_token, load_state, load_token, save_state, set_thumbnail, strip_channel
 
 MIN_AGE_DAYS, MAX_AGE_DAYS = 2, 5
@@ -34,7 +35,7 @@ def set_title(tok, vid, snippet, title):
     """videos.update needs the whole snippet back: only the title changes."""
     keep = {k: snippet[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
             if k in snippet}
-    keep["title"] = str(title).translate(_ODD)  # '2.4\u202fMillion' was saved before the clean-up existed
+    keep["title"] = prepublish.clean_title(str(title).translate(_ODD))  # '2.4\u202fMillion' was saved before the clean-up existed
     r = _call("PUT", f"{API}/videos", params={"part": "snippet"}, headers={"Authorization": f"Bearer {tok}"},
               json={"id": vid, "snippet": keep}, timeout=30)
     r.raise_for_status()
@@ -151,7 +152,7 @@ def apply_fixes(tok, st, path=None):
             sn = item.get("snippet") or {}
             keep = {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage",
                                        "defaultAudioLanguage") if k in sn}
-            keep["title"] = str(fix.get("title") or sn.get("title", "")).translate(_ODD)[:100]
+            keep["title"] = prepublish.clean_title(str(fix.get("title") or sn.get("title", "")).translate(_ODD))
             body, part = {"id": vid, "snippet": keep}, "snippet"
             loc = {**(item.get("localizations") or {}), **(fix.get("localizations") or {})}
             loc.pop("en", None)

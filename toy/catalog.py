@@ -204,6 +204,25 @@ elif what.startswith("acts"):     # acts0..acts3: a quarter of the plays each, u
             except Exception:  # noqa: BLE001
                 import traceback
                 print("ACT FAILED", n, wide, traceback.format_exc().replace("\n", " | ")[-700:], flush=True)
+elif what.startswith("covers"):   # covers0..covers2: new covers for videos that are out already (tests/covers.json), wide in full size, upright as a small test
+    import acts
+    plan = json.load(open(os.path.join(os.path.dirname(HERE), "tests", "toy_peek_0.json"), encoding="utf-8"))
+    for k, c in enumerate(json.load(open(os.path.join(os.path.dirname(HERE), "tests", "covers.json"), encoding="utf-8"))):
+        if k % 3 != int(what[6:] or 0):
+            continue
+        for wide in (True, False):
+            try:
+                T.fresh()
+                d = dict(plan["shots"][0], act="cover", fps=60, n=1, sec=1.0, at=0.0, seed=k + 5, emo=c["emo"], place=c["place"], set_seed=k + 2, colors=[S.PASTEL[(3 * k) % 8], S.PASTEL[(3 * k + 3) % 8]], accent="#ffd23e",
+                         mood="day" if c["place"] == "studio" else ("day", "warm", "gold")[k % 3], festive=False, name=c["obj"], layout=c["layout"], side=c["side"], main=LOOKS[c["look"]], rival=LOOKS[(c["look"] + 5) % 12],
+                         crowd=[LOOKS[(c["look"] + q) % 12] for q in (1, 2, 3, 4, 6)], voice=None)
+                for x in ("move", "frame", "gag", "says", "ending", "way", "zoom", "pose"):
+                    d.pop(x, None)
+                acts.build(d, not wide)(0.5)
+                shoot(f"cover_{c['id']}{'' if wide else '_tall'}", *((1920, 1080, 32) if wide else (432, 768, 12)))
+            except Exception:  # noqa: BLE001
+                import traceback
+                print("COVER FAILED", c["id"], wide, traceback.format_exc().replace("\n", " | ")[-700:], flush=True)
 else:                           # sets0..sets3: a quarter of the places each, upright and wide; sets9: the backdrops of the studio
     import places
     moods, part = ["day", "warm", "day", "gold", "day", "night"], int(what[4:] or 0)

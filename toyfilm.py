@@ -26,9 +26,11 @@ import badge
 import covers
 import cuts
 import fx
+import prepublish
 import rig
 import storyboard
 import toyplan
+import variety
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = pathlib.Path("work3d")
@@ -68,7 +70,7 @@ def prepare(kind, scenes, voiced, cast, data, total, voice_wav, music, captions,
     look = profile(kind)
     levels = loudness(voice_wav, round(total * toyplan.PROFILES[look]["fps"]), toyplan.PROFILES[look]["fps"])
     storyboard.board(scenes, data["title"], vertical=short)
-    r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=short, profile=look)
+    r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=short, profile=look, cover_lines=data.get("covers") or ())
     if short:
         plates = [toyplan.plate_time(r["free"], total)]
     else:                                            # after the first fifth, and once more near the end
@@ -82,6 +84,7 @@ def prepare(kind, scenes, voiced, cast, data, total, voice_wav, music, captions,
     dark = cols and sum(rig._hex(cols[0], (0, 0, 0, 255))[:3]) < 480
     finish = {"kind": kind, "total": total, "plates": plates, "covers": [list(c) for c in (data.get("covers") or [])[:2]], "name": data.get("name") or data.get("brand", ""),
               "badge": [list(rig._hex(cols[0], (225, 20, 30, 255))[:3]) if dark else [225, 20, 30], [255, 255, 255]], "title": data["title"]}
+    finish["style"] = r["style"]
     (DIR / "finish.json").write_text(json.dumps(finish, ensure_ascii=False), encoding="utf-8")
     (DIR / "plan.json").write_text(json.dumps(r["plan"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     text = toyplan.describe(r["plan"])
@@ -261,21 +264,48 @@ def assemble(folder):
     if target.exists():
         shutil.move(str(target), str(DIR / ("flat_" + name)))   # the 2D version, in case the 3D one fails the inspection
     shutil.move(str(out), str(target))
-    for k, jpg in enumerate(["thumbnail_short.jpg"] if fin["kind"] == "short" else ["thumbnail_a.jpg", "thumbnail_b.jpg"]):
-        still, words = stills.get(plan["frames"] + k), (fin.get("covers") or [])[k:k + 1] or (fin.get("covers") or [])[:1]
-        if not still or not words:
-            continue
+    for k, jpg in enumerate(COVERS[fin["kind"]]):
         try:
             flat = pathlib.Path("output") / jpg
             if flat.exists():
                 shutil.copy(flat, DIR / ("flat_" + jpg))
-            covers.draw_still(flat, Image.open(still).convert("RGB").resize((plan["w"], plan["h"]), Image.LANCZOS), words[0][0], words[0][1], fin["name"], covers.palette_for(shift=2 * k),
-                              (tuple(fin["badge"][0]), tuple(fin["badge"][1])))
+            words = (fin.get("covers") or [])[k:k + 1] or (fin.get("covers") or [])[:1]
+            _cover(plan, fin, stills, k, words[0] if words else prepublish.safe_words(fin["name"], fin["title"]))
         except Exception as e:  # noqa: BLE001  (the 2D cover stays)
             print("3D cover skipped:", str(e)[:160])
     mark("3d")
+    variety.note(fin.get("style") or {})
     print(f"3D film ready: {target} ({real:.1f} s, {n} pictures, {v.get('width')}x{v.get('height')}, {os.path.getsize(target) / 1e6:.0f} MB)")
     return 0
+
+
+COVERS = {"short": ["thumbnail_short.jpg"], "long": ["thumbnail_a.jpg", "thumbnail_b.jpg"]}
+
+
+def _cover(plan, fin, stills, k, words):
+    """Paints cover k on its 3D picture. False when the picture is missing."""
+    still = stills.get(plan["frames"] + k)
+    if not still:
+        return False
+    shot = [s for s in plan["shots"] if s["f0"] == plan["frames"] + k][0]
+    with Image.open(still) as im:
+        pic = im.convert("RGB").resize((plan["w"], plan["h"]), Image.LANCZOS)
+    covers.draw_still(pathlib.Path("output") / COVERS[fin["kind"]][k], pic, words[0], words[1], fin["name"], covers.palette_for(shift=2 * k), (tuple(fin["badge"][0]), tuple(fin["badge"][1])),
+                      side="right" if shot.get("side") == "left" else "left")
+    return True
+
+
+def cover_again(file, words, folder="frames"):
+    """The publishing gate refused the words of a cover: the same 3D picture with other ones. Returns its measurements or None."""
+    if not (DIR / "plan.json").exists() or not (DIR / "finish.json").exists():
+        return None
+    plan, fin = _plan(), json.loads((DIR / "finish.json").read_text(encoding="utf-8"))
+    if file not in COVERS[fin["kind"]]:
+        return None
+    _files, stills = found(folder, plan["frames"])
+    if not _cover(plan, fin, stills, COVERS[fin["kind"]].index(file), words):
+        return None
+    return json.loads((pathlib.Path("output") / "cover_report.json").read_text(encoding="utf-8")).get(file)
 
 
 def undo():
@@ -297,9 +327,10 @@ def mark(look, **more):
         learn.save(items)
 
 
-def failed():
-    """The 3D film did not come: the note makes profile() choose a lighter one next time, and the message to the phone says it."""
-    mark("2d", tried3d=True)
+def failed(drew=True):
+    """The 3D film did not come: the note makes profile() choose a lighter one next time, and the message to the phone says it.
+    drew=False: there was no plan at all (that has nothing to do with the size of the picture)."""
+    mark("2d", **({"tried3d": True} if drew else {}))
     (pathlib.Path("output") / "note_3d.txt").write_text("3D film bu kez olmadı, video 2D çıktı.\n", encoding="utf-8")
     print("noted: 3D failed")
 

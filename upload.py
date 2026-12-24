@@ -23,6 +23,7 @@ import os
 import sys
 import time
 
+import prepublish
 import requests
 
 import safe
@@ -173,8 +174,30 @@ def strip_channel(text):
 
 
 def clean_title(text, fallback="Boardroom Tales"):
-    t = strip_channel(str(text or "").replace("<", "").replace(">", ""))
-    return (t or fallback)[:100]
+    """The last look at a title: no hashtags ('#bus...' on phones), no half words, no channel name."""
+    t = prepublish.clean_title(strip_channel(str(text or "").replace("<", "").replace(">", "")))
+    return t or fallback
+
+
+SMALL = {"the", "and", "for", "how", "why", "that", "with", "from", "into", "its", "was", "were", "who", "what", "their", "than", "this", "one", "company", "story", "business", "brand", "history", "stories", "documentary",
+         "true", "biggest", "world", "billion", "million", "went", "became", "made"}
+
+
+def _topic(*texts):
+    return {w for x in texts for w in re.findall(r"[a-z0-9]{3,}", str(x or "").lower()) if w not in SMALL}
+
+
+def related_long(meta, st):
+    """The long video a Short should lead to: the one with the most words in common (brand, title, tags), else the newest one."""
+    longs = [x for x in st.get("longs") or [] if x.get("id") and x.get("title")]
+    if not longs and st.get("last_long"):
+        longs = [{"id": st["last_long"], "title": st.get("last_long_title") or "our newest full story"}]
+    if not longs:
+        return None
+    mine = _topic(meta.get("title"), meta.get("name"), " ".join(str(x) for x in (meta.get("tags") or [])[:12]))
+    score = [(len(mine & _topic(x["title"], x.get("name"), " ".join(x.get("tags") or []))), k) for k, x in enumerate(longs)]
+    best = max(score)
+    return dict(longs[best[1] if best[0] >= 2 else -1], match=best[0])
 
 
 def build_body(meta, privacy, st=None):
@@ -185,8 +208,10 @@ def build_body(meta, privacy, st=None):
     title = clean_title(str(meta.get("title") or "").translate(odd))
     desc = str(meta.get("description", "")).translate(odd).replace("<", "").replace(">", "")
     # cross-promotion: every Short points to the newest full story, every long video to the playlist
-    if kind == "short" and st.get("last_long"):
-        desc = f"Full story: https://youtu.be/{st['last_long']}\n\n" + desc
+    if kind == "short":
+        full = related_long(meta, st)
+        if full:  # (links under Shorts cannot be tapped, a name can be remembered and searched; the tappable one is Studio's 'Related video')
+            desc = desc.rstrip() + f"\n\n\u25b6 Full story on this channel: {full['title']}\nhttps://youtu.be/{full['id']}"
     if kind == "long" and st.get("last_long"):  # the viewer who finished one story gets the next one
         nxt = st.get("last_long_title") or "the previous full story"
         desc = desc.rstrip() + f"\n\nWatch next: {nxt}\nhttps://youtu.be/{st['last_long']}"
@@ -479,6 +504,10 @@ def main():
             save_state(st)
             raise Stop(f"the channel already has a video from today (https://youtu.be/{prev}) - "
                        "this one was not uploaded")
+    if not os.path.exists("output/gate_report.json") and os.path.exists("output/cover_report.json"):       # the gate itself broke: a video never passes unseen
+        did, stop = prepublish.gate(meta.get("kind", "long"))
+        print("publishing gate (inside the upload):", did, stop)
+        meta = json.load(open("output/meta.json", encoding="utf-8"))
     body = build_body(meta, "unlisted", st)
     vid = upload_video(tok, video, body)
     print("uploaded as unlisted:", vid)
@@ -584,6 +613,12 @@ def finish(tok, vid, meta, body, st):
     st.update(locked_until="", last_result="uploaded", last_video=vid, approved=True)
     kind = meta.get("kind", "long")
     st[f"last_{kind}"], st[f"last_{kind}_title"] = vid, body["snippet"]["title"]
+    if kind == "long":
+        st["longs"] = [x for x in st.get("longs") or [] if x.get("id") != vid][-59:] + [{"id": vid, "title": body["snippet"]["title"], "name": meta.get("name", ""), "tags": [str(x) for x in (meta.get("tags") or [])[:10]]}]
+    else:   # YouTube has no API for the tappable 'Related video' of a Short: the status page shows which one belongs to it
+        full = related_long(meta, st)
+        if full:
+            st["link_todo"] = (st.get("link_todo") or [])[-4:] + [{"short": vid, "short_title": body["snippet"]["title"], "long": full["id"], "long_title": full["title"]}]
     remember_for_rescue(st, vid, meta)
     save_state(st)
     out("youtube", f"https://youtu.be/{vid}")

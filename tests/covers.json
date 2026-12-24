@@ -1,0 +1,137 @@
+[
+ {
+  "id": "TGFO0evucHw",
+  "name": "Spotify",
+  "words": [
+   "FREE MUSIC",
+   "$12 BILLION"
+  ],
+  "title": "The $12 Billion Mystery Behind Spotify's Rise",
+  "obj": "headphones",
+  "layout": "giant",
+  "side": "right",
+  "emo": "amazed",
+  "place": "studio",
+  "look": 11
+ },
+ {
+  "id": "6mHMEUkl4wE",
+  "name": "Nokia",
+  "words": [
+   "NO. 1 FOR",
+   "14 YEARS"
+  ],
+  "title": "How Nokia Ruled Phones and Lost the Crown",
+  "obj": "phone",
+  "layout": "hold",
+  "side": "left",
+  "emo": "worried",
+  "place": "city",
+  "look": 3
+ },
+ {
+  "id": "lo746iHr8iA",
+  "name": "Apple",
+  "words": [
+   "ONE PHONE",
+   "CHANGED IT ALL"
+  ],
+  "title": "How the iPhone Turned Apple Into an Empire",
+  "obj": "phone",
+  "layout": "peek",
+  "side": "right",
+  "emo": "excited",
+  "place": "tech",
+  "look": 8
+ },
+ {
+  "id": "0U-zb6Gxg8M",
+  "name": "Starbucks",
+  "words": [
+   "ONE SHOP",
+   "TO $30 BILLION"
+  ],
+  "title": "7 Lessons From Starbucks' $30 Billion Empire",
+  "obj": "coffee",
+  "layout": "crowd",
+  "side": "right",
+  "emo": "happy",
+  "place": "restaurant",
+  "look": 7
+ },
+ {
+  "id": "uzSCB72gQ0o",
+  "name": "Nike",
+  "words": [
+   "MORE THAN",
+   "SNEAKERS"
+  ],
+  "title": "How Nike Really Makes Its Money",
+  "obj": "sneaker",
+  "layout": "point",
+  "side": "right",
+  "emo": "smug",
+  "place": "warehouse",
+  "look": 4
+ },
+ {
+  "id": "gV4IMbVYvgM",
+  "name": "BlackBerry",
+  "words": [
+   "WORTH MORE",
+   "THAN ADIDAS"
+  ],
+  "title": "",
+  "obj": "keyboard",
+  "layout": "face",
+  "side": "left",
+  "emo": "shocked",
+  "place": "office",
+  "look": 2
+ },
+ {
+  "id": "gTIyctHjk2c",
+  "name": "Furby",
+  "words": [
+   "$35 TOY",
+   "SOLD FOR $300"
+  ],
+  "title": "",
+  "obj": "cash",
+  "layout": "duel",
+  "side": "right",
+  "emo": "angry",
+  "place": "store",
+  "look": 10
+ },
+ {
+  "id": "z9sDyhk604s",
+  "name": "Cabbage Patch Kids",
+  "words": [
+   "RIOTS",
+   "OVER A DOLL"
+  ],
+  "title": "",
+  "obj": "shopping_bag",
+  "layout": "crowd",
+  "side": "left",
+  "emo": "shocked",
+  "place": "mall",
+  "look": 9
+ },
+ {
+  "id": "NNnSHo8qo8I",
+  "name": "Rudolph",
+  "words": [
+   "A STORE",
+   "MADE HIM UP"
+  ],
+  "title": "",
+  "obj": "book",
+  "layout": "giant",
+  "side": "left",
+  "emo": "happy",
+  "place": "store",
+  "look": 5
+ }
+]
