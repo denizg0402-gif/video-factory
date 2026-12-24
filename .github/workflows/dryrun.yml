@@ -110,6 +110,7 @@ jobs:
             echo "-----"; [ -f output/meta.json ] && cat output/meta.json; } > previews/${KIND}_report.txt
           git config user.name "video-factory"
           git config user.email "bot@users.noreply.github.com"
+          python safe.py previews/*.txt
           git add previews
           git commit -m "Dry run previews ($KIND)" || exit 0
           git checkout -- . 2>/dev/null || true   # the run's own topics/produced changes are not kept

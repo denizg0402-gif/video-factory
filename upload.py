@@ -25,6 +25,8 @@ import time
 
 import requests
 
+import safe
+
 API = "https://www.googleapis.com/youtube/v3"
 # Publish hours (UTC), from the 2026 timing studies (Buffer 1.8M videos, SocialPilot 301k, eClincher):
 # long-form does best uploaded at 2-4 pm US Eastern, so YouTube can test it before the 6-9 pm evening peak
@@ -38,6 +40,10 @@ STATE = "yt_state.json"
 TOKEN_FILE = "yt_token.enc"
 RETRY_LOCKED_DAYS = 7
 PLAYLISTS = {"short": "Boardroom Tales Shorts", "long": "Boardroom Tales - Full Stories"}
+
+
+class Failed(Exception):
+    """The video is finished but not on YouTube: the next scheduled run must try again."""
 
 
 class Stop(Exception):
@@ -201,18 +207,25 @@ def build_body(meta, privacy, st=None):
 
 # ---------------------------------------------------------------- YouTube calls
 def _call(method, url, tries=4, **kw):
-    """requests call that rides out short network / server hiccups (5xx, timeouts) - not client errors."""
+    """requests call that rides out short hiccups (5xx, timeouts, too many requests) with growing pauses - not client errors.
+    An empty daily quota is no hiccup: it stops the work with a clear message."""
     for k in range(tries):
+        pause = 5 * 2 ** k
         try:
             r = requests.request(method, url, **kw)
-            if r.status_code < 500 or k == tries - 1:
+            why = r.text[:2000] if r.status_code in (403, 429) else ""
+            if re.search(r"quotaExceeded|dailyLimitExceeded|uploadLimitExceeded", why):
+                raise Stop(f"YouTube daily quota reached ({'uploads' if 'uploadLimit' in why else 'API'}) - it is free again at 08:00 UTC")
+            busy = r.status_code >= 500 or r.status_code == 429 or (r.status_code == 403 and re.search(r"rateLimitExceeded|userRateLimitExceeded|SLOW_DOWN", why))
+            if not busy or k == tries - 1:
                 return r
-            print(f"YouTube {r.status_code}, retrying")
+            pause = max(pause, min(120, int(r.headers.get("Retry-After") or 0))) if str(r.headers.get("Retry-After") or "").isdigit() else pause
+            print(f"YouTube {r.status_code}, retrying in {pause} s")
         except (requests.ConnectionError, requests.Timeout) as e:
             if k == tries - 1:
                 raise
-            print("network hiccup, retrying:", str(e)[:80])
-        time.sleep(5 * (k + 1))
+            print("network hiccup, retrying:", safe.scrub(e)[:80])
+        time.sleep(pause)
     return r
 
 
@@ -238,10 +251,10 @@ def upload_video(tok, path, body):
                 up = requests.put(url, data=fh, headers=hdr, timeout=3600)
             if up.status_code in (200, 201):
                 return up.json()["id"]
-            if up.status_code not in (308, 500, 502, 503, 504):
+            if up.status_code not in (308, 429, 500, 502, 503, 504):
                 raise RuntimeError(f"upload failed {up.status_code} {up.text[:200]}")
         except requests.RequestException as e:
-            print("upload interrupted:", str(e)[:100])
+            print("upload interrupted:", safe.scrub(e)[:100])
         time.sleep(min(60, 10 * (attempt + 1)))
         sent, done = _upload_progress(url, size)
         if done:  # it had arrived completely, only the answer was lost: no second copy
@@ -286,6 +299,30 @@ def wait_processed(tok, vid, minutes=20):
             return item
         time.sleep(30)
     return item
+
+
+def seconds_of(path):
+    import subprocess
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True, timeout=60)
+        return float(r.stdout.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return 0.0
+
+
+def arrived_whole(tok, vid, path):
+    """Half a video must never go public: is it on YouTube as long as it is here? True also when nobody can tell."""
+    here = seconds_of(path)
+    if not here:
+        return True
+    r = _call("GET", f"{API}/videos", params={"part": "contentDetails", "id": vid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    items = r.json().get("items") if r.ok else None
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$", ((items or [{}])[0].get("contentDetails") or {}).get("duration", ""))
+    there = sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
+    if there and there < here - 3:
+        print(f"YouTube has {there} s of {here:.0f} s")
+        return False
+    return True
 
 
 def _small_jpeg(path, limit=2_000_000):
@@ -459,6 +496,8 @@ def main():
         delete_video(tok, vid)
         st.update(last_upload_date="", last_video="")
         save_state(st)
+        if "part of the file" in str(e):
+            raise Failed(f"YouTube rejected the file ({e})") from None
         raise Stop(f"YouTube rejected the file ({e}) - upload the zip by hand") from None
     except Exception as e:  # noqa: BLE001
         raise Stop(f"uploaded (https://youtu.be/{vid}) but a later step failed ({str(e)[:80]}) - open YouTube "
@@ -489,6 +528,8 @@ def remember_for_rescue(st, vid, meta):
 def finish(tok, vid, meta, body, st):
     """Everything after the upload: lock check, thumbnail, playlist, scheduled publish."""
     item = wait_processed(tok, vid)
+    if not arrived_whole(tok, vid, os.path.join("output", meta["video"])):
+        raise Rejected("only a part of the file arrived")
     privacy = ((item or {}).get("status") or {}).get("privacyStatus")
     if privacy == "private":
         delete_video(tok, vid)
@@ -550,11 +591,38 @@ def finish(tok, vid, meta, body, st):
     out("ytmsg", f"uploaded, goes public {when[11:16]} UTC ({tr:02d}:{when[14:16]} Turkey)")
 
 
+def note_pending(why):
+    """Remembers that a finished video still waits for its upload: the next scheduled run fetches it from its download page and
+    tries again (job 'again' of the workflows) instead of losing the day."""
+    st = load_state()
+    p = st.get("pending") or {}
+    tag = os.environ.get("RELEASE_TAG", "") or p.get("tag", "")
+    if tag:
+        st["pending"] = {"tag": tag, "tries": p.get("tries", 0) + 1 if p.get("tag") == tag else 1, "why": safe.scrub(why)[:160], "date": str(today())}
+        if st["pending"]["tries"] > 6:
+            st.pop("pending")
+    st["last_result"] = "failed"
+    save_state(st)
+
+
 if __name__ == "__main__":
     try:
         main()
-    except Stop as e:
-        out("ytmsg", str(e))
-    except Exception as e:  # noqa: BLE001  (never fail the whole run because of the upload)
-        out("ytmsg", f"upload error ({str(e)[:120]}) - upload the zip by hand")
-    sys.exit(0)
+        state = load_state()
+        if state.pop("pending", None):
+            save_state(state)
+        sys.exit(0)
+    except Stop as e:               # nothing is broken: held, switched off, already done today, quota empty
+        text = safe.scrub(e)
+        print("upload:", text)
+        out("ytmsg", text)
+        if "quota" in text:
+            note_pending(text)
+            sys.exit(1)
+        sys.exit(0)
+    except Exception as e:  # noqa: BLE001
+        text = safe.scrub(e)[:160]
+        print("UPLOAD FAILED:", repr(type(e).__name__), text)
+        out("ytmsg", f"upload error ({text}) - the next scheduled run tries again; the zip is on the download page")
+        note_pending(text)
+        sys.exit(1)                 # loud: the run turns red after the state has been saved

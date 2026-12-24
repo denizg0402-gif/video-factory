@@ -1,4 +1,4 @@
-"""3D sahne bilgisi - which places exist in the toy studio, what belongs there and who may stand in it.
+"""3D sahne bilgisi - which places exist in the toy studio, what they stand for in a business story and who may stand in them.
 
 toyplan.py asks: where does this sentence play? The storyboard's answer comes first, then the words of the sentence, then the scene's
 description. No place stays for more than a few seconds: after two or three shots the story moves next door (COUSINS), and the place
@@ -50,7 +50,27 @@ COUSINS = {"office": "boardroom headquarters tech library", "boardroom": "office
            "gas": "street suburb desert", "construction": "city factory plant", "powerplant": "windfarm plant city", "windfarm": "powerplant farm mountains", "quarry": "mountains construction desert", "sawmill": "forest warehouse village",
            "farm": "village forest market", "village": "farm castle forest", "castle": "village mountains forest", "mountains": "forest snow village", "forest": "camp mountains sawmill", "camp": "forest mountains lawn", "desert": "gas quarry mountains",
            "snow": "mountains village forest", "moon": "tech lab", "graveyard": "village forest", "fair": "street lawn stadium", "prison": "police court", "police": "prison court street"}
-RARE = {"moon", "graveyard", "castle", "village", "prison", "police", "snow", "desert", "stadium", "fair", "hospital", "camp", "quarry", "windfarm", "powerplant", "sawmill", "ship"}     # only when the words ask for them
+# what a place stands for in stories about companies, money and products, and its weight: how naturally it fits such a story without
+# being named. 5-10: may appear as a change of scene; 2-4: only when the story touches its subject; 1: only when the sentence or the
+# scene itself speaks of it
+CONTEXT = {
+    "office": (10, "daily work, plans, employees"), "boardroom": (10, "decisions, directors, contracts"), "headquarters": (9, "the company itself, power, stock exchange"), "store": (8, "customers, sales, products on shelves"),
+    "factory": (8, "production, machines, costs"), "city": (7, "growth, competition, big business"), "street": (7, "customers, first shops, public opinion"), "warehouse": (7, "stock, deliveries, unsold goods"),
+    "money": (7, "vault, profits, savings"), "bankfront": (7, "loans, investors, bankruptcy"), "mall": (6, "retail, mass market, fashion"), "market": (6, "trade, first sales, prices"), "home": (6, "founders at home, families as customers"),
+    "garage": (6, "founders, first prototypes, repairs"), "tech": (6, "software, data, internet companies"), "plant": (6, "heavy industry, jobs, expansion"), "suburb": (5, "households, post-war boom, families"),
+    "stage": (5, "product launches, awards, speeches"), "lab": (5, "inventions, formulas, patents"), "restaurant": (5, "food brands, franchises"), "showroom": (5, "cars, new models, luxury"), "port": (5, "exports, containers, world trade"),
+    "court": (4, "lawsuits, patents, antitrust"), "townhall": (4, "government, laws, taxes"), "tvstudio": (4, "advertising, news, public image"), "kitchen": (4, "recipes, food inventions"), "harbor": (4, "shipping, imports, fishing"),
+    "library": (4, "history, archives, publishing"), "university": (4, "research, student founders"), "construction": (4, "expansion, new buildings"), "station": (3, "railways, travelling salesmen"), "airport": (3, "airlines, business trips, global brands"),
+    "hotel": (3, "tourism, hotel chains"), "cinema": (3, "film business, streaming"), "gallery": (3, "auctions, collectors, design"), "museum": (3, "company history, famous objects"), "classroom": (3, "lessons, school products"),
+    "schoolyard": (3, "children as customers, toys, fads"), "bedroom": (3, "sleepless founders, ideas at night"), "arcade": (3, "video games, eighties boom"), "gas": (3, "oil companies, car culture, roadside business"),
+    "lawn": (2, "neighbourhood, leisure products"), "beach": (2, "holidays, summer products"), "farm": (2, "raw materials, food supply"), "forest": (2, "paper, wood, outdoor brands"), "mountains": (2, "outdoor brands, mining, sport"),
+    "ship": (1, "sea trade, navy deals"), "moon": (1, "space race, NASA contracts"), "graveyard": (1, "dead brands, only when it is said"), "castle": (1, "kings as customers, old monopolies"),
+    "village": (1, "craftsmen before industry"), "prison": (1, "fraud, convictions"), "police": (1, "theft, fraud, investigations"), "snow": (1, "winter sport, ski brands"), "desert": (1, "road business, test drives, casinos"),
+    "stadium": (1, "sponsoring, sport brands"), "fair": (1, "world fairs, theme parks"), "hospital": (1, "medicine, health business"), "camp": (1, "outdoor gear"), "quarry": (1, "mining, gold rush"),
+    "windfarm": (1, "green energy"), "powerplant": (1, "electricity companies"), "sawmill": (1, "wood and paper industry")}
+RARE = {k for k, (w, _what) in CONTEXT.items() if w == 1}
+
+
 # the hat that belongs to a place: the same person, dressed for it
 HATS = {"factory": ("hardhat", "#f2c430"), "plant": ("hardhat", "#f2c430"), "construction": ("hardhat", "#f2c430"), "quarry": ("hardhat", "#ff8c3a"), "powerplant": ("hardhat", "#ffffff"), "warehouse": ("cap", "#ef7d32"),
         "kitchen": ("chef", "#ffffff"), "farm": ("cowboy", "#c98a4b"), "desert": ("cowboy", "#b5763c"), "snow": ("beanie", "#d64045"), "sawmill": ("hardhat", "#f2c430"), "camp": ("cap", "#3f7f5b"), "gas": ("cap", "#d64045")}
@@ -83,24 +103,48 @@ def person(text):
     return next((w for r, w in WHO if r.search(str(text or ""))), "")
 
 
+def relevance(text):
+    """How often a story touches the subject of every place: {place: points}."""
+    out = {}
+    for r, places in WORDS:
+        n = len(r.findall(str(text or "")))
+        if n:
+            for k, p in enumerate(places):
+                out[p] = out.get(p, 0) + min(n, 4) * (1.0 if k == 0 else 0.4)
+    return out
+
+
+def belongs(place, near="", story=None):
+    """May this place appear here? near: the sentence and the description of its scene; story: relevance() of the whole script."""
+    if place not in CONTEXT:
+        return False
+    weight = CONTEXT[place][0]
+    if weight >= 5:
+        return True
+    if any(place in p for r, p in WORDS if r.search(str(near or ""))):
+        return True
+    return weight >= 2 and (story or {}).get(place, 0) > 0
+
+
 class Tour:
-    """Keeps the story moving: where was it, how long, what has been seen least."""
+    """Keeps the story moving: where was it, how long, what has been seen least, and what has to do with the story at all."""
 
-    def __init__(self, rnd, home="office"):
-        self.rnd, self.seen, self.now, self.run, self.home = rnd, {}, "", 0, home
+    def __init__(self, rnd, home="office", story=None):
+        self.rnd, self.seen, self.now, self.run, self.home, self.story = rnd, {}, "", 0, home, story or {}
 
-    def _least(self, places):
-        return min(places, key=lambda p: (self.seen.get(p, 0), places.index(p)))
+    def _best(self, places):
+        """The place with the most to do with the story that has been seen least; the order of the list breaks ties."""
+        good = [p for p in places if belongs(p, "", self.story)] or [p for p in ("street", "headquarters", "store", "office") if p != self.now]
+        return max(good, key=lambda p: (0.08 * CONTEXT[p][0] + 0.25 * min(4.0, self.story.get(p, 0)) - 0.75 * self.seen.get(p, 0), -good.index(p)))
 
     def step(self, wish=(), most=2, act="", fixed=False):
         """The place of the next shot. wish: places the words ask for (best first); most: shots in one place before it moves on."""
         wish = [p for p in wish if p in PLACES] or ([self.now] if self.now else [self.home])
-        place = wish[0] if fixed or wish[0] != self.now or self.run < most else self._least(wish[1:] or [p for p in COUSINS.get(self.now, "street office").split() if p not in RARE] or ["street"])
+        place = wish[0] if fixed or wish[0] != self.now or self.run < most else self._best(wish[1:] + COUSINS.get(self.now, "").split())
         if act in ("travel", "run", "launch", "empty") and place not in OUTDOOR:
-            out = [p for p in COUSINS.get(place, "").split() + ["street", "suburb", "city"] if p in OUTDOOR and p not in RARE]
-            place = self._least(out[:4])
+            place = self._best([p for p in COUSINS.get(place, "").split() + ["street", "suburb", "city"] if p in OUTDOOR])
         if act == "desk" and place not in INDOOR:
-            place = self._least([p for p in COUSINS.get(place, "").split() + ["office", "home"] if p in INDOOR and p not in RARE])
+            place = self._best([p for p in COUSINS.get(place, "").split() + ["office", "home"] if p in INDOOR])
         self.run = self.run + 1 if place == self.now else 1
         self.now = place
         self.seen[place] = self.seen.get(place, 0) + 1

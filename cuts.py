@@ -12,6 +12,11 @@ SOUND = {"flash": "tick", "whip": "swish", "whip_left": "swish", "whip_up": "swi
 LONGEST = max(LENGTH.values())
 
 
+def length(kind, fps=60):
+    """How many pictures a cut takes at this speed."""
+    return round(LENGTH.get(kind or "cut", 0) * fps / 60)
+
+
 def _soft(q):
     return q * q * (3 - 2 * q)
 

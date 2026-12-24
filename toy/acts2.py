@@ -170,7 +170,7 @@ def call(s):
     for q in (-1, 1):
         T.lathe([(0.06, -0.05), (0.09, -0.06), (0.08, 0.02), (0.03, 0.05)], red, horn, (0.22 * q, 0, -0.01), n=24)
     waves = [T.tube([(r * math.cos(D(g)), 0, r * math.sin(D(g))) for g in range(35, 146, 10)], 0.022, T.mat(s.accent, 0.4, glow=1.5), loc=(0.62, -0.05, 1.30)) for r in (0.34, 0.50, 0.66)]
-    cam = C.camera(s, "medium", x=0.05, z=1.26, up=1.5, d=4.9)
+    cam = C.camera(s, "medium", x=0.05, z=1.26, up=1.5, d=4.9 if s.v else 6.2)
 
     def update(t):
         a.update(t)
@@ -207,7 +207,7 @@ def empty(s):
         u, v = rnd.uniform(0, 6.28), rnd.uniform(-1.2, 1.2)
         pts = [(0.24 * math.cos(u + k * 0.5) * math.cos(v + 0.3 * k), 0.24 * math.sin(u + k * 0.5) * math.cos(v + 0.3 * k), 0.24 * math.sin(v + 0.3 * k)) for k in range(6)]
         T.tube(pts, 0.012, straw, ball_)
-    cam = C.camera(s, "wide", z=1.38, up=1.45, d=5.9)
+    cam = C.camera(s, "wide", z=1.38, up=1.45, d=5.9 if s.v else 7.4)
 
     def update(t):
         a.update(t)
@@ -447,7 +447,7 @@ def launch(s):
     def update(t):
         a.update(t)
         u = max(0.0, t - s.at)
-        z = 0.12 + 2.6 * u * u + 0.35 * u
+        z = 0.12 + 1.25 * u * u + 0.30 * u
         jig = 0.012 * math.sin(70 * t) if s.at - 0.4 < t < s.at + 0.8 else 0
         j.location = (0.42 + jig, 0.25, z)
         on = t > s.at - 0.25
@@ -465,7 +465,7 @@ def launch(s):
                 b.location = (0, 0, -5)
         cam(t)
         cam.cam.location.z += 0.25 * min(1.4, z - 0.12)
-        cam.aim.location.z += 0.45 * min(1.8, z - 0.12)
+        cam.aim.location.z += 0.42 * min(1.7, z - 0.12)
     return update
 
 
@@ -575,7 +575,7 @@ def cash_in(s):
         for q in range(n):
             c = first if not coins else O.copy(first)
             coins.append((c, x + rnd.uniform(-0.012, 0.012), 0.043 * q, 0.02 + (s.at + 0.95) * (q / 23) + 0.02 * n_))
-    cam = C.camera(s, "wide", z=1.22, up=1.45, d=5.3)
+    cam = C.camera(s, "wide", z=1.22, up=1.45, d=5.3 if s.v else 6.4)
 
     def update(t):
         a.update(t)

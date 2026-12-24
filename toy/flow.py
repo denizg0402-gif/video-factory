@@ -106,6 +106,8 @@ class Flow:
         rec = {c: np.zeros((n, len(obs), 3), np.float32) for c in ("location", "rotation_euler", "scale")}
         for k, t in enumerate(self.secs):
             self.move(t)
+            if len(bpy.data.objects) != len(obs):
+                raise RuntimeError("this play makes or removes objects while it runs")
             for c, a in rec.items():
                 buf = np.zeros(3 * len(obs), np.float32)
                 bpy.data.objects.foreach_get(c, buf)

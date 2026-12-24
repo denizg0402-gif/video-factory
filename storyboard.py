@@ -82,7 +82,7 @@ world: pins pop up on a turning globe (countries, worldwide) | coins: coins pile
 say GESTURE: he only speaks, with a gesture: {', '.join(HANDS)}
 
 THINGS: {', '.join(things())}
-PLACES: {' '.join(sorted(stagecraft.PLACES))}
+PLACES (what they stand for): {'; '.join(f"{k} = {v[1]}" for k, v in stagecraft.CONTEXT.items())}
 PEOPLE: {' '.join(stagecraft.ROLES)}
 
 RULES
@@ -94,7 +94,7 @@ RULES
 - Numbers, money sums and years appear by themselves. A long sentence may have two lines with two different words.
 - WORD is copied exactly from the sentence: the moment at which the picture must change.
 - FEELING of the main person in that moment: {', '.join(FEELINGS)}.
-- PLACE: where this moment happens in the story (one of the places). Travel through the story: never more than two lines in a row in the same place, and use the special places when the story goes there.
+- PLACE: where this moment happens in the story (one of the places). Travel through the story: never more than two lines in a row in the same place. A place must have to do with the sentence: a special one (moon, castle, stadium, prison ...) only when the story really goes there.
 - WHO: me = the main person. When the sentence is about somebody else (a customer, a chef, a rich buyer, a woman ...), or when the main person deals with somebody, name that other person from the list of people.
 
 SCRIPT: {title}

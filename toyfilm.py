@@ -4,6 +4,7 @@
     python toyfilm.py parts [n]          which pictures each drawing machine makes (for the workflow matrix)
     python toyfilm.py piece FRAMES A B   on a drawing machine, after toy/film.py: its pictures get cuts, captions, plate and colours
                                          and become a finished piece of the film in full size (4K, 60 pictures a second)
+    python toyfilm.py failed             notes that the 3D film did not come (after that a lighter profile is tried)
     python toyfilm.py assemble FRAMES    pieces + sound -> output/short.mp4; exit code 1 = the 2D video stays
 
 The 2D video is always finished first and is what goes out when anything here fails: the channel never misses a day because
@@ -64,9 +65,10 @@ def prepare(kind, scenes, voiced, cast, data, total, voice_wav, music, captions,
     shutil.rmtree(DIR, ignore_errors=True)
     DIR.mkdir()
     short = kind == "short"
-    levels = loudness(voice_wav, round(total * toyplan.FPS))
+    look = profile(kind)
+    levels = loudness(voice_wav, round(total * toyplan.PROFILES[look]["fps"]), toyplan.PROFILES[look]["fps"])
     storyboard.board(scenes, data["title"], vertical=short)
-    r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=short)
+    r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=short, profile=look)
     if short:
         plates = [toyplan.plate_time(r["free"], total)]
     else:                                            # after the first fifth, and once more near the end
@@ -84,7 +86,7 @@ def prepare(kind, scenes, voiced, cast, data, total, voice_wav, music, captions,
     (DIR / "plan.json").write_text(json.dumps(r["plan"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     text = toyplan.describe(r["plan"])
     (DIR / "plan.txt").write_text(text + "\n", encoding="utf-8")
-    print(f"3D plan: {len(r['plan']['shots']) - 1} shots, {r['plan']['frames']} pictures, {r['plan']['frames'] // r['plan']['base']} of them drawn, plates at {plates}\n{text}")
+    print(f"3D plan: {len(r['plan']['shots']) - 1} shots, {r['plan']['frames']} pictures ({look}), {r['plan']['frames'] // r['plan']['base']} of them drawn, plates at {plates}\n{text}")
     return r["plan"]
 
 
@@ -175,8 +177,8 @@ def piece(folder, a, b):
             if k in starts and k > 0:
                 kind, old, since = (starts[k].get("cut") or "cut") if last is not None else "cut", last, 0
             last = img
-            if kind and since < cuts.LENGTH.get(kind, 0):
-                img = cuts.draw(kind, old, img, (since + 0.5) / cuts.LENGTH[kind], [tuple(c) for c in plan.get("bands") or []] or ((255, 255, 255),))
+            if kind and since < cuts.length(kind, fps):
+                img = cuts.draw(kind, old, img, (since + 0.5) / cuts.length(kind, fps), [tuple(c) for c in plan.get("bands") or []] or ((255, 255, 255),))
                 since += 1
             else:
                 old = kind = None
@@ -286,13 +288,42 @@ def undo():
     mark("2d")
 
 
-def mark(look):
+def mark(look, **more):
     """Notes in the production log how this video was drawn: the numbers will show what viewers prefer."""
     import learn
     items = learn.load()
     if items:
-        items[-1]["look"] = look
+        items[-1].update(look=look, **more)
         learn.save(items)
+
+
+def failed():
+    """The 3D film did not come: the note makes profile() choose a lighter one next time, and the message to the phone says it."""
+    mark("2d", tried3d=True)
+    (pathlib.Path("output") / "note_3d.txt").write_text("3D film bu kez olmadı, video 2D çıktı.\n", encoding="utf-8")
+    print("noted: 3D failed")
+
+
+def profile(kind):
+    """How big and how smooth (toyplan.PROFILES): what toy/settings.json says; after two failed 3D films of this kind in a row the
+    lighter one, until one works again. PROFILE3D overrules it (rehearsals)."""
+    want = os.environ.get("PROFILE3D", "")
+    if not want:
+        try:
+            with open(os.path.join(HERE, "toy", "settings.json"), encoding="utf-8") as fh:
+                want = (json.load(fh).get("profile") or {}).get(kind, "")
+        except (OSError, ValueError, AttributeError):
+            want = ""
+    want = want if want in toyplan.PROFILES else "4k60"
+    if not os.environ.get("PROFILE3D"):
+        try:
+            import learn
+            last = [x for x in learn.load() if x.get("kind") == kind and x.get("look")][-2:]
+            if len(last) == 2 and all(x.get("tried3d") and x["look"] == "2d" for x in last):
+                want = "hd60" if want == "4k60" else "hd30"
+        except Exception as e:  # noqa: BLE001
+            print("3D history not readable:", str(e)[:80])
+    return want
 
 
 if __name__ == "__main__":
@@ -311,6 +342,8 @@ if __name__ == "__main__":
             sys.exit(1)
     elif what == "undo":
         undo()
+    elif what == "failed":
+        failed()
     elif what == "piece":
         try:
             sys.exit(piece(sys.argv[2], int(sys.argv[3]), int(sys.argv[4])))

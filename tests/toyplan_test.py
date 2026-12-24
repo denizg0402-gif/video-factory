@@ -76,6 +76,10 @@ for path in library.files("short"):
         runs = runs + 1 if a_["place"] == b_["place"] and b_["place"] != "studio" else 0
         longest = max(longest, runs)
     check(f"{name}: the story travels", len({s["place"] for s in film}) >= 6 and longest <= 2, ([s["place"] for s in film]))
+    story = stagecraft.relevance(" ".join([d["title"]] + [s["narration"] for s in d["scenes"]]))
+    odd = [s["place"] for s in film if s["place"] != "studio" and stagecraft.CONTEXT[s["place"]][0] < 5 and not story.get(s["place"]) and s["place"] not in [toyplan.place_for(x.get("background")) for x in d["scenes"]]
+           and not any(s["place"] in stagecraft.spoken_place(x.get("background")) for x in d["scenes"])]
+    check(f"{name}: no place without a reason", len(odd) <= 1, odd)
     check(f"{name}: sounds and silence inside the video", all(0 <= t <= total + 1 for t, _ in r["sfx"]) and all(b > a for a, b in r["mute"]))
     check(f"{name}: the plan is plain JSON", json.loads(json.dumps(plan)) == json.loads(json.dumps(plan)) and shots[-1]["act"] == "cover" and shots[-1]["f0"] == plan["frames"])
     for s in film:
@@ -89,6 +93,9 @@ asked = {"a crowded harbour in Odessa": "port harbor", "a chemistry laboratory":
 check("places are understood", all(toyplan.place_for(k) in v.split() for k, v in asked.items()), {k: toyplan.place_for(k) for k in asked})
 check("every place of the tables is built", stagecraft.PLACES | {"studio"} == places and all(set(p) <= places for _r, p in stagecraft.WORDS) and set(stagecraft.COUSINS) == stagecraft.PLACES
       and all(set(v.split()) <= places for v in stagecraft.COUSINS.values()), stagecraft.PLACES ^ places)
+check("every place has a meaning and a weight", set(stagecraft.CONTEXT) == stagecraft.PLACES and all(1 <= w <= 10 and what for w, what in stagecraft.CONTEXT.values()))
+check("a place without connection to the story stays out", not stagecraft.belongs("moon", "He sold it for 800 dollars", {}) and stagecraft.belongs("moon", "NASA took it to the moon") and stagecraft.belongs("office")
+      and not stagecraft.belongs("cinema", "", {}) and stagecraft.belongs("cinema", "", stagecraft.relevance("They made a movie about it")))
 check("the plate comes once the story has given something", toyplan.plate_time([(0, 9), (24, 27.6), (30, 31)], 50) == 24.05 and toyplan.plate_time([(0, 9)], 50) is None)
 
 # long videos: chapter cards, open questions, two covers
@@ -181,6 +188,14 @@ v = info["streams"][0]
 pts = sorted(float(x["pts_time"]) for x in info["packets"])
 check("size, number and rhythm of the pictures", (v["width"], v["height"], int(v["nb_read_frames"])) == (180, 320, n_all) and all(abs((y - x) - 1 / 60) < 0.0007 for x, y in zip(pts, pts[1:])),
       (v["width"], v["height"], v["nb_read_frames"], max(y - x for x, y in zip(pts, pts[1:]))))
+for name, how in toyplan.PROFILES.items():            # the lighter profiles are complete plans as well
+    tiny = library.as_short(library.load(library.files("short")[0]))
+    voiced = [(*spoken(main.speakable(s["narration"])), None) for s in tiny["scenes"]]
+    plan = toyplan.build(tiny["scenes"], voiced, main.make_cast(tiny, 1920, 1080), tiny["title"], "", (), None, profile=name)["plan"]
+    check(f"profile {name}", plan["fps"] == how["fps"] and plan["out"] == [1080 * how["out"], 1920 * how["out"]] and abs(plan["frames"] / plan["fps"] - sum(v[1] for v in voiced)) < 0.05)
+import learn  # noqa: E402
+learn.save([{"kind": "short", "look": "2d", "tried3d": True}, {"kind": "short", "look": "2d", "tried3d": True}])
+check("after two failed 3D films a lighter one is tried", toyfilm.profile("short") == "hd60" and toyfilm.profile("long") == "4k60", (toyfilm.profile("short"), toyfilm.profile("long")))
 os.environ["TOY3D"] = "0"
 check("a rehearsal can switch it off", not toyfilm.on("short"))
 print(json.dumps({"failed": FAILS}))

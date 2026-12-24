@@ -35,6 +35,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       skip: ${{ steps.check.outputs.skip }}
+      pending: ${{ steps.check.outputs.pending }}
     steps:
       - name: Skip if today's video already exists
         id: check
@@ -48,12 +49,49 @@ jobs:
           DAYNUM=$(( $(date -u +%s) / 86400 ))
           if [ $(( DAYNUM % 2 )) -ne 0 ]; then echo "Not a long day"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           TODAY=$(date -u +%Y-%m-%d)
+          # a finished video whose upload failed (network, quota): job "again" fetches it from its page and tries once more
+          P=$(gh api "repos/${{ github.repository }}/contents/yt_state.json" --jq .content 2>/dev/null | base64 -d 2>/dev/null \
+              | python3 -c "import json,sys; print((json.load(sys.stdin).get('pending') or {}).get('tag',''))" 2>/dev/null || true)
+          case "$P" in long-*) echo "pending=$P" >> "$GITHUB_OUTPUT"; echo "Waiting upload: $P";; esac
           N=$(gh release list -R "${{ github.repository }}" --limit 30 --json tagName,createdAt \
               -q "[.[] | select(.tagName|startswith(\"long-\")) | select(.createdAt|startswith(\"$TODAY\"))] | length")
           # also skip when today's video is already on YouTube (even if its download page failed)
           UP=$(gh api "repos/${{ github.repository }}/contents/yt_state.json" --jq .content 2>/dev/null | base64 -d 2>/dev/null \
                | python3 -c "import json,sys; print(json.load(sys.stdin).get('last_upload_date',''))" 2>/dev/null || true)
           if [ "${N:-0}" != "0" ] || [ "$UP" = "$TODAY" ]; then echo "Already made today"; echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
+  again:
+    needs: guard
+    if: needs.guard.outputs.pending != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ needs.guard.outputs.pending }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt && bash toy/get_ffmpeg.sh
+      - name: Upload the finished video that is still waiting
+        id: yt
+        env:
+          YT_AUTO_UPLOAD: ${{ secrets.YT_AUTO_UPLOAD }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            python -c "import upload; s = upload.load_state(); s.pop('pending', None); upload.save_state(s)"; echo "::warning::the waiting video has no page any more"; exit 0
+          fi
+          gh release download "$RELEASE_TAG" -p "*.zip" -D waiting && mkdir -p output && unzip -q -o waiting/*.zip -d output && rm -rf waiting
+          python upload.py
+      - name: Save what happened
+        if: always()
+        run: |
+          git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
+          git add yt_state.json rescue 2>/dev/null || git add yt_state.json
+          git diff --cached --quiet || { git commit -qm "upload tried again"; git pull -q --rebase -X theirs && git push -q; }
 
   make:
     outputs:
@@ -191,7 +229,7 @@ jobs:
       - run: tar xzf state.tgz work3d && bash toy/get_blender.sh && bash toy/get_ffmpeg.sh && pip install -q -r requirements.txt
       - name: Draw, cut and encode this part of the film
         run: |
-          A=${{ matrix.part[0] }}; B=${{ matrix.part[1] }}
+          A=${{ matrix.part[0] }}; B=${{ matrix.part[1] }}; export DRAW_MINUTES=105
           for i in 1 2; do     # (a crash costs only the shot it happened in: finished shots are kept)
             ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- work3d/plan.json frames $A $B 2>&1 | grep -E "SHOT|DRAWN|FLOW|rror" | cut -c1-1500 || true
             if python toyfilm.py piece frames $A $B; then exit 0; fi
@@ -248,10 +286,13 @@ jobs:
         continue-on-error: true
         timeout-minutes: 80
         run: |
-          if python toyfilm.py assemble frames; then
+          LOOK=2D
+          if python toyfilm.py assemble frames | tee assemble.txt; [ "${PIPESTATUS[0]}" -eq 0 ]; then LOOK=3D
             K=$([ -f output/long.mp4 ] && echo long || echo short); rc=0; python qc.py $K || rc=$?
-            if [ $rc -eq 1 ]; then echo "The 3D film did not pass the inspection"; python toyfilm.py undo; fi
+            if [ $rc -eq 1 ]; then echo "The 3D film did not pass the inspection"; python toyfilm.py undo; LOOK=2D; fi
           fi
+          df -h . | tail -1
+          if [ "$LOOK" = 2D ]; then echo "::warning title=3D film failed::the 2D version goes out: $(grep 3D assemble.txt | tail -1)"; python toyfilm.py failed; fi
 
       - name: Studio CEO decision (inspectors + publish or hold)
         continue-on-error: true
@@ -271,6 +312,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          RELEASE_TAG: "long-${{ github.run_number }}"
 
       - name: Publish download page
         continue-on-error: true   # a GitHub hiccup here must never stop the state from being saved
@@ -298,6 +340,12 @@ jobs:
           git pull --rebase -X theirs
           git push
 
+      - name: Say it loudly when the video did not reach YouTube
+        if: steps.yt.outcome == 'failure'
+        run: |
+          echo "::error title=Upload failed::${{ steps.yt.outputs.ytmsg }}"
+          exit 1
+
       - name: Notify tablet (success)
         if: success()
         env:
@@ -314,6 +362,7 @@ jobs:
           HEAD="Long video is ready - upload it by hand (tap to download)"; CLICK="$ZIP"
           if [ -n "$YT" ]; then HEAD="Long video uploaded to YouTube - goes public 22:00 Turkey (Sundays 18:00; 30 min after upload if late)"; CLICK="$YT"; fi
           case "$YTMSG" in "ON HOLD"*) HEAD="Video ON HOLD - unlisted on YouTube, watch it and set Public";; esac
+          if [ -f output/note_3d.txt ]; then MSG="$MSG | $(cat output/note_3d.txt)"; fi
           if [ -f output/studio_summary.txt ]; then MSG="$MSG
           $(head -c 1200 output/studio_summary.txt)"; fi
           curl -s -H "Title: $HEAD" -H "Click: $CLICK" -H "Tags: movie_camera" \

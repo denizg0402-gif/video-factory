@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/cache@v4
         with: {path: ~/blender.tar.xz, key: "blender-${{ env.BLENDER }}"}
-      - run: bash toy/get_blender.sh; command -v ffmpeg >/dev/null || { timeout 90 sudo apt-get update -qq; timeout 200 sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - run: bash toy/get_blender.sh && bash toy/get_ffmpeg.sh
       - name: Pictures
         run: |
           if ! grep -q "all\|$(echo ${{ matrix.what }} | tr -d 0-9)" tests/toy_trigger.txt; then echo "not asked"; mkdir -p jpg; echo skip > jpg/skip.txt; exit 0; fi

@@ -22,11 +22,13 @@ import scene as scene_mod
 import stagecraft
 import storyboard
 
-FPS = 60             # pictures a second in the film
-BASE = {True: 3, False: 4}          # every how manyth is drawn (20 a second in a Short, 15 in a long video); the ones between are computed: toy/flow.py
-SCALE = {True: 4 / 3, False: 1.0}   # drawn size: 1440 x 2560 and 1920 x 1080
-OUT = {True: (2160, 3840), False: (3840, 2160)}         # size of the film: 4K
-SAMPLES = {True: 3, False: 3}
+FPS = 60             # pictures a second in the film (profile 4k60)
+# base: every how manyth picture is drawn, for a Short and a long video; the ones between are computed (toy/flow.py). scale: drawn size
+# compared with 1080 x 1920. out: size of the film compared with it. 4k60 is what we want; the others are the way out when the free
+# machines are too slow (toyfilm.profile): a film in hd60 costs half, in hd30 a third
+PROFILES = {"4k60": {"fps": 60, "base": (3, 4), "scale": (4 / 3, 1.0), "out": 2, "samples": 3},
+            "hd60": {"fps": 60, "base": (3, 4), "scale": (1.0, 0.75), "out": 1, "samples": 3},
+            "hd30": {"fps": 30, "base": (2, 2), "scale": (0.85, 0.6667), "out": 1, "samples": 3}}
 SHOT_MAX, SHOT_MIN, IDEAL = 3.1, 1.25, 2.3
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASTEL = ["#e4572e", "#f2b134", "#3f8efc", "#4bb36b", "#9b5de5", "#f15bb5", "#17a2a2", "#ff8c61"]
@@ -456,12 +458,13 @@ def sounds(shot):
     return [(round(max(0.0, x), 3), k) for x, k in ev if x < shot["t0"] + shot["sec"] + 0.05]
 
 
-def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True):
-    """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture (FPS a second).
+def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True, profile="4k60"):
+    """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture of the film.
     A scene {'card': title, 'number': n} without words is the card of a new chapter.
     Returns {'plan', 'sfx', 'mute', 'free'}: the plan for toy/film.py, the sounds, the seconds without captions, the shots in which
     the channel's plate may appear."""
-    fps, seed = FPS, zlib.crc32(title.encode()) % 9973
+    how, k_ = PROFILES[profile], 0 if vertical else 1
+    fps, seed = how["fps"], zlib.crc32(title.encode()) % 9973
     rnd = random.Random(seed)
     colors = _hexes(brand, seed)
     text = " ".join(s.get("narration") or "" for s in scenes).lower()
@@ -470,7 +473,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     total = sum(v[1] for v in voiced)
     w, h = (1080, 1920) if vertical else (1920, 1080)
     shots, offset = [], 0.0
-    tour = stagecraft.Tour(rnd)
+    whole = " ".join([title] + [str(s.get("narration") or "") for s in scenes])
+    tour = stagecraft.Tour(rnd, story=stagecraft.relevance(whole))
     thing = next((objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n)), None)
     if thing is None:
         thing = next((objects.ALIAS.get(m[1], m[1]) for s in scenes for m in s.get("pops") or [] if objects.exists(m[1])), None)
@@ -588,10 +592,11 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                     d.update(place="studio", colors=[c[0], colors[1]], accent=c[1], mood="day", festive=False, set_seed=state["stage"])
                     _people(d, here, state, rnd)
                 else:
-                    wish = ([here[2]] if here[2] else []) + stagecraft.spoken_place(here[1])
+                    near = f"{here[1]} {sc.get('background') or ''}"
+                    wish = [x for x in ([here[2]] if here[2] else []) + stagecraft.spoken_place(here[1]) if stagecraft.belongs(x, near, tour.story)]
                     wish = {"jail": ["prison"], "belt": ["factory", "plant", "warehouse"], "empty": ["market", "street", "suburb"], "tv": ["home", "tvstudio"]}.get(d["act"]) or wish or ([place] if not tour.now else [])
                     first = not shots and vertical
-                    spot = tour.step(wish or [place, *stagecraft.COUSINS.get(place, "").split()], act=d["act"], fixed=first)
+                    spot = tour.step(wish or [x for x in (place, *stagecraft.COUSINS.get(place, "").split()) if stagecraft.belongs(x, near, tour.story)], act=d["act"], fixed=first)
                     d.update(place=spot, set_seed=seed % 97 + sum(ord(c_) for c_ in spot))
                     _people(d, here, state, rnd, spot if spot in wish else "")
                 d["seed"] = seed + 13 * len(shots)
@@ -617,7 +622,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         other = [objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n) and objects.ALIAS.get(n, n) != thing]
         covers.append(dict(cover, colors=[c[0], colors[1]], accent=c[1], emo="amazed" if cover["emo"] == "shocked" else "shocked", name=(other or [thing])[0], f0=n_all + 1, id=len(shots) + 1, seed=seed + 1))
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
-    plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": SAMPLES[vertical], "cover_samples": 24, "scale": SCALE[vertical], "base": BASE[vertical], "out": list(OUT[vertical]),
+    plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": how["samples"], "cover_samples": 24, "scale": how["scale"][k_], "base": how["base"][k_], "out": [w * how["out"], h * how["out"]], "profile": profile,
             "bands": [[255, 255, 255], _rgb(shots[0].get("accent") or "#ffd23e"), _rgb(colors[0])], "main": look3d(cast["main"].look),
             "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "roles": stagecraft.ROLES, "shots": shots + covers, "covers": len(covers)}
     a, b = plan["main"].get("suit"), plan["rival"].get("suit")

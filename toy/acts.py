@@ -471,7 +471,7 @@ def share(s):
         fs += [(0, 1, 2, 3), (4 * n + 3, 4 * n + 2, 4 * n + 1, 4 * n)]
         return T._add("sector", vs, fs, m, j, smooth=False)
     sector(0, 360, 0.56, 0.98, -0.10, 0.10, dark)
-    state = {"ob": None, "at": -1}
+    state, arc = {"at": -1}, sector(0, 1.0, 0.54, 1.00, -0.17, 0.12, acc)
     txt = _count(s.d["value"], 1, s.d) + "%"
     num = sign(txt, fit(txt, 0.70, 0.96), "#ffffff", j, (0, -0.16, 0))
     lab = [sign(r, fit(r, 0.42, 2.1), "#ffffff", loc=(0, 0.3, 0.80 - 0.40 * k) if s.v else (-0.95, 0.5, 2.05 - 0.40 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
@@ -487,9 +487,11 @@ def share(s):
         q = A.out((t - s.at) / 0.75)
         deg = round(max(1.0, 3.6 * v * q), 1)
         if deg != state["at"]:
-            if state["ob"]:
-                bpy.data.objects.remove(state["ob"], do_unlink=True)
-            state["ob"], state["at"] = sector(0, deg, 0.54, 1.00, -0.17, 0.12, acc), deg
+            new = sector(0, deg, 0.54, 1.00, -0.17, 0.12, acc)
+            old, arc.data = arc.data, new.data          # (always the same object: toy/flow.py keeps a list of them)
+            bpy.data.objects.remove(new, do_unlink=True)
+            bpy.data.meshes.remove(old)
+            state["at"] = deg
         body = _count(s.d["value"], q, s.d) + "%"
         for ch in num.children:
             if ch.data.body != body:
