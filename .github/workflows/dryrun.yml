@@ -27,14 +27,7 @@ jobs:
       - name: Install system packages
         timeout-minutes: 15
         run: |
-          # the fonts are bundled in fonts/, only ffmpeg is needed; skip when the runner already has it
-          if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then ffmpeg -version | head -1; exit 0; fi
-          for i in 1 2 3; do
-            if timeout 240 sudo apt-get update -o Acquire::Retries=3 -o Acquire::http::Timeout=30 && \
-               timeout 300 sudo apt-get install -y ffmpeg; then exit 0; fi
-            echo "package install attempt $i failed, retrying"; sleep 20
-          done
-          exit 1
+          bash full_ffmpeg.sh      # (the fonts are bundled in fonts/)
       - run: pip install -r requirements.txt
       - name: Install the 3D camera
         continue-on-error: true

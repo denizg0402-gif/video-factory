@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: |
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          bash full_ffmpeg.sh
           pip install -q -r requirements.txt; pip install -q -c requirements.txt -r requirements-3d.txt || true
       - name: The 2D video and the shooting plan
         env:
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: |
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          bash full_ffmpeg.sh
           pip install -q -r requirements.txt
       - uses: actions/download-artifact@v4
         with: {name: toy-make, path: .}
