@@ -378,6 +378,9 @@ def _filler(sc, words, a, b, k, emo, rnd, state):
     if sc.get("effect") == "confetti":
         d["effect"] = "confetti"
     d["says"] = _said(sc, words, a, b, emo)
+    if state.get("wide") and frame in ("medium", "wide", "low") and not d.get("extras") and state["thing"] and state["items"] % 2 == 0:
+        d["item"] = state["thing"]
+    state["items"] += 1
     return d
 
 
@@ -436,7 +439,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     colors = _hexes(brand, seed)
     text = " ".join(s.get("narration") or "" for s in scenes).lower()
     festive = "christmas" in text or "santa" in text
-    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}, "opening": []}
+    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}, "opening": [], "wide": not vertical, "thing": None, "items": 0}
     total = sum(v[1] for v in voiced)
     w, h = (1080, 1920) if vertical else (1920, 1080)
     shots, offset = [], 0.0
@@ -529,6 +532,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                                  "many": dict(act="hero", name=thing, many=thing not in BIG, emo2=emo)}[fresh[0]]
                     d.setdefault("at", round(min(1.0, (b - a) * 0.45), 2))
                 state["last"] = d["act"]
+                if d.get("name") and d["act"] != "think":
+                    state["thing"] = d["name"]              # what the story is about just now
                 state["since_walk"] = 0 if d["act"] == "walk" else state["since_walk"] + 1
                 pieces.append((head + a, head + b, d))
         if last_scene and vertical:

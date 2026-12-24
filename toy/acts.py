@@ -192,10 +192,17 @@ def talk(s):
         m.hop(0.4 + 0.31 * k, 0.07)
     if s.d.get("effect") == "confetti":
         conf = confetti()
+    j, side = None, 1 if tw < 0 else -1
+    if s.d.get("item") and not s.v:             # the wide picture has room: what this is about stands beside him
+        a.marks = [dict(m, x=m["x"] - 0.42 * side) for m in a.marks]
+        T.lathe([(0.0005, 0.70), (0.36, 0.70), (0.38, 0.67), (0.36, 0.64), (0.16, 0.60), (0.13, 0.10), (0.32, 0.03), (0.33, 0.0), (0.0005, 0.0)], T.mat(T.shade(s.colors[1], 0.8), 0.4, coat=0.4), loc=(0.92 * side, 0.15, 0), n=48)
+        j = O.thing(s.d["item"], 0.62, loc=(0.92 * side, 0.15, 0.70))
     cam = camera(s)
 
     def update(t):
         a.update(t)
+        if j:
+            j.rotation_euler.z = D(-14 * side + 14 * math.sin(1.1 * t + s.d.get("seed", 1)))
         for m in men:
             m.update(t)
         if conf:
