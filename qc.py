@@ -17,9 +17,9 @@ import fx
 
 OUT = "output"
 RULES = {
-    # Shorts may run up to 3 minutes; ours aim at ~55 s (the top story Shorts run about a minute), and a
+    # Shorts may run up to 3 minutes; ours aim at ~37 s (the owner's rule since 24 Dec 2026: nobody may look away), and a
     # few seconds over must never fail a finished video
-    "short": dict(video="short.mp4", w=1080, h=1920, min_s=25, max_s=95),
+    "short": dict(video="short.mp4", w=1080, h=1920, min_s=20, max_s=75),
     "long": dict(video="long.mp4", w=1920, h=1080, min_s=240, max_s=900),
 }
 

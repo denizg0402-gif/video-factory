@@ -575,7 +575,7 @@ def gate_source(ask, scenes, source, context, known, kind="long", floor=0, name=
     return len(left) <= limit, note if bad else f"{total} sentences held against the research, all carried"
 
 
-MIN_WORDS = {"short": int(os.environ.get("GATE_MIN_WORDS_SHORT", "120")),
+MIN_WORDS = {"short": int(os.environ.get("GATE_MIN_WORDS_SHORT", "72")),
              "long": int(os.environ.get("GATE_MIN_WORDS_LONG", "1150"))}  # long: ~8+ min keeps mid-roll ads
 
 

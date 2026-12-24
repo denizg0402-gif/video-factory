@@ -37,7 +37,7 @@ DEFAULT_WRITERS = ["openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.8-flash", "o
 CAST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "writers.json")
 SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1380, 1560), "lo": 1250, "hi": 1850,
                  "facts": 20},
-        "short": {"chapters": "1", "scenes": "8", "per": "15-23", "words": (140, 165), "lo": 118, "hi": 185, "facts": 6}}
+        "short": {"chapters": "1", "scenes": "6", "per": "12-22", "words": (92, 112), "lo": 78, "hi": 124, "facts": 5}}      # (24 Dec 2026: 35-40 seconds, before it was a minute)
 _dead = set()    # used up for today or retired
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
 PASS = {"long": -2.0, "short": -1.5}   # points a script may be behind the channel's best ones (blind, both orders)
@@ -152,20 +152,21 @@ SHAPE_LONG = """THE SHAPE (long video, 8 to 9 minutes)
   viewer one thought to take home, in plain words, as a friend would. Last scene: ONE question the viewer can answer in
   five words, then "subscribe" with a small joke from this story."""
 
-SHAPE_SHORT = """THE SHAPE (YouTube Short, about 50 seconds, 8 scenes)
+SHAPE_SHORT = """THE SHAPE (YouTube Short, 35 to 40 seconds, 6 scenes)
+- It is short, so nothing may be there that the story can live without. Tell the shortest version that still makes a friend say "no way".
 - One video answers ONE question. The first sentence opens it, nothing else is told, and when it is answered the video is over.
 - Every sentence is something one can SEE: a person does something with a thing (toy figures will act it out). Not "demand increased",
   but "people stood in line around the block". Not "they had doubts", but "they sent it back".
-- Use only 5 to 7 facts: the ones that make ONE story. Everything else stays on the sheet.
+- Use only 4 or 5 facts: the ones that make ONE story. Everything else stays on the sheet, also when it is interesting.
 - Scene 1: the most unbelievable true thing, in a first sentence of at most 13 words that anybody understands without knowing the story.
-- Scenes 2-3: who wanted what, and why it made perfect sense to them. Scenes 4-6: what happened instead, step by step; the trick with
-  its everyday picture. Scene 7: how it ended, with the best number. Scene 8: one short thought or question, and a last unfinished
-  half-sentence that runs straight into the first sentence of scene 1, because the Short plays in a loop."""
+- Scene 2: who wanted what, and why it made perfect sense to them. Scenes 3-4: what happened instead, step by step. Scene 5: how it
+  ended, with the best number or the best joke. Scene 6: one short thought or question, and a last unfinished half-sentence that runs
+  straight into the first sentence of scene 1, because the Short plays in a loop."""
 
 
 def format_rules(kind):
     if kind == "short":
-        return ("FORMAT: plain text, exactly 8 paragraphs with an empty line between them. One paragraph is one scene (one picture on the screen) of 15 to 22 "
+        return ("FORMAT: plain text, exactly 6 paragraphs with an empty line between them. One paragraph is one scene (one picture on the screen) of 12 to 22 "
                 "words. No headings, no numbers in front, no stage directions, nothing else.")
     return ("FORMAT: plain text. A chapter starts with a line '== Title | Question' (title: 2-5 plain, curious words; question: the open question at the "
             "end of the chapter, 3-8 words; the last chapter has none). Under it the scenes: one paragraph is one scene (one picture on the screen) of 30 "
@@ -432,7 +433,7 @@ def usable(kind):
         d = read_words(text, kind)
         n, w = SIZE[kind], words_of(d)
         if not n["lo"] * 0.8 <= w <= n["hi"] * 1.12 or len(d["chapters"]) < (5 if kind == "long" else 1) \
-                or not (6 if kind == "short" else 24) <= len(scenes_of(d)) <= (11 if kind == "short" else 56):
+                or not (5 if kind == "short" else 24) <= len(scenes_of(d)) <= (8 if kind == "short" else 56):
             print(f"  room: a draft of {w} words, {len(scenes_of(d))} scenes, {len(d['chapters'])} chapters is not usable")
             return None
         return d

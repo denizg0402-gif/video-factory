@@ -28,17 +28,13 @@ facts:
 == One
 @ an Italian farm field with a shiny supercar parked in the mud; smug
 The man who built the first Lamborghini was a {tractor}tractor maker with a broken Ferrari.
-@ an Italian workshop yard after the war with old army trucks; happy; mood=warm
-Ferruccio Lamborghini was the son of farmers. After the war he took old army vehicles, and turned them into tractors.
-@ a garage with seven different fine cars; smug; prop=cash; joke
-He became so rich that he had a different {car}car for every day of the week.
+@ an Italian workshop yard after the war with old army trucks; happy; mood=warm; joke
+Ferruccio Lamborghini made tractors from old army vehicles. He got so rich that he had a different {car}car for every day of the week.
 @ a mountain road with a red car and smoke from the engine; angry; fx=smoke
-One of them was a Ferrari. He loved it. But the clutch kept breaking, and he drove to the factory again and again.
+One of them was a Ferrari. He loved it. But the clutch kept breaking.
 @ a dark elegant office with a racing trophy; angry; rival; mood=night
-So he complained to the boss himself. As Lamborghini told it later, Enzo Ferrari said that he could drive a tractor, but not a {car}Ferrari.
-@ same; thinking; prop=lightbulb
-There are different versions of that talk. But we know what he did next. In 1963 he opened his own car {factory}factory.
+So he complained to the boss himself. As he told it later, Enzo Ferrari said that he could drive a tractor, but not a {car}Ferrari.
 @ a glamorous car show with bright lights; amazed; extras=3; fx=confetti; mood=gold
-He put a bull on it. And his {car}cars became some of the most famous in the world.
+In 1963 he opened his own car {factory}factory, and put a bull on it. His cars became some of the most famous in the world.
 @ same; happy
 So be careful how you talk to your customers. One of them may be

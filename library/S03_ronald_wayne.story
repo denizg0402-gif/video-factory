@@ -31,16 +31,12 @@ facts:
 @ a 1970s Californian garage with a workbench and wires; shocked
 This man owned ten percent of {apple}Apple. He sold it after twelve days. For 800 dollars.
 @ same; happy; prop=contract; mood=warm
-His name is Ronald Wayne. In April 1976 he founded Apple, together with Steve Jobs and Steve Wozniak. He wrote the contract. He even drew the first {pen}logo.
-@ same; smug; joke
-He was 41. The other two were in their twenties. He was there so that somebody could decide when they had an argument.
+His name is Ronald Wayne. In 1976 he founded Apple with Steve Jobs and Steve Wozniak. He even drew the first {pen}logo.
 @ a small bank office with a wooden desk; worried; prop=coins; mood=night
-Then Jobs borrowed 15,000 dollars. If the company failed, the bank could come to every partner. Jobs and Wozniak owned almost nothing. Wayne had a {house}house.
+Then Jobs borrowed 15,000 dollars. If Apple failed, every partner had to pay. Jobs and Wozniak owned almost nothing. Wayne had a {house}house.
 @ same; sad; mood=cold
 He had already lost one company in his life. So he got {stamp_no}out.
-@ a desert town in Nevada with a small house; thinking; mood=warm
-People ask him if he is sorry. He says no. With those two, he believed, he would have become the richest man in the cemetery.
-@ an auction house with rows of chairs; amazed; extras=2; fx=money_rain
-One thing does hurt. He sold his copy of the {contract}contract for 500 dollars. Later it was sold again. For more than two and a half million.
+@ a desert town in Nevada with a small house; smug; mood=warm; joke
+Is he sorry? He says no. With those two, he believed, he would have become the richest man in the cemetery.
 @ same; thinking
 So would you have stayed? Think about it. Because one morning in 1976,

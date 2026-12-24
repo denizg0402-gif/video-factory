@@ -29,18 +29,14 @@ facts:
 
 == One
 @ a snowy narrow street at night with red paper lanterns and warm windows; amazed; mood=warm
-In Japan, Christmas dinner often looks like this. A {bucket}bucket of fried chicken. And if you did not order it weeks ago, you may be out of luck.
+In Japan, Christmas dinner often looks like this. A {bucket}bucket of fried chicken. Ordered weeks ago.
 @ a bright red diner with a plain awning in the snow at night; excited; extras=3
-About 3.6 million families do it every year. Some shops sell ten times more than on a normal day.
-@ a small Japanese living room with a low table; thinking; joke
-It is a strange tradition. Very few people in Japan are Christian. Christmas is not even a day off.
-@ a 1970s fast food kitchen with steel counters; happy; prop=box; mood=warm
-It goes back to one man. Takeshi Okawara ran the first KFC in the country. It opened in 1970.
-@ same; excited; prop=lightbulb
-Then he had an idea. In one version of the story, he heard foreigners say that they missed their turkey. So he offered them the next best {bird}bird.
+About 3.6 million families do it every year. But very few people in Japan are Christian.
+@ a 1970s fast food kitchen with steel counters; thinking; prop=lightbulb; mood=warm
+So why chicken? One store manager had an idea. In one version of the story, foreigners told him that they missed their turkey, the big {bird}bird.
 @ a 1970s city street with colourful shop windows; happy; extras=2; mood=gold
-In 1974 the whole country heard the message: Kentucky for Christmas. There was no old tradition in the way. So KFC simply {tree}made one.
-@ same; amazed; prop=crown
+In 1974 the whole country heard the message: Kentucky for Christmas. There was no old tradition in the way. So KFC {tree}made one.
+@ same; amazed; prop=crown; joke
 And the store manager? He later became the {crown}boss of KFC in Japan.
 @ same; happy
 So what is on your table this Christmas? Because in Tokyo, millions of people would say:

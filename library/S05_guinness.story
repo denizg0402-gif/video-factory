@@ -28,18 +28,14 @@ facts:
 
 == One
 @ a foggy green Irish field in the morning; worried
-The most famous book of records in the world exists because a man shot at a {bird}bird, and missed.
-@ same; thinking; mood=cold
-It was 1951, in Ireland. The man was Sir Hugh Beaver, the head of the Guinness {glass}beer company.
+The most famous book of records exists because a man shot at a {bird}bird, and missed.
 @ a country house dining room with candles; angry; rival; mood=warm
-That evening there was an argument. Was this the fastest game bird in Europe, or was it another one? He looked in one book after the other. {book}Nothing.
+He was Sir Hugh Beaver, the head of the Guinness {glass}beer company. That evening there was an argument. Was this the fastest game bird in Europe?
+@ same; thinking; mood=cold
+He looked in one book after the other. {book}Nothing.
 @ an old Irish pub with a wooden bar; smug; extras=3; mood=warm; joke
-And then he understood something. Every night, in thousands of pubs, people were having arguments like this. Over a glass of his beer. And nobody could {trophy}win.
-@ a small office full of newspapers and files; excited; prop=lightbulb; extras=2
-So he found two brothers, twins, who collected facts. They wrote the {book}answers down. The first thousand copies went to pubs, for free.
+Then he understood. Every night, in thousands of pubs, people argued like this. Over a glass of his beer. And nobody could {trophy}win.
 @ a 1950s book shop window at Christmas; amazed; fx=confetti; mood=gold
-In 1955 it went on sale in the shops. By Christmas it was number one in Britain. It has now sold more than 150 million copies.
-@ same; smug; joke
-And the bird that got away? It really was the faster one of the two. Just not the {crown}fastest in Europe.
+So he let two brothers write the {book}answers down. The first thousand books went to pubs, for free. Since then, more than 150 million were sold.
 @ same; happy
-So next time you lose an argument, write it down. You never know. After all,
+So next time you lose an argument, write it down. After all,

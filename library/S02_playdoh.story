@@ -27,18 +27,14 @@ facts:
 
 == One
 @ a bright kindergarten room with small tables and paintings; happy
-Every child knows this {dough}stuff. But it was not made for children. It was made to clean dirty walls.
+Every child knows this {dough}stuff. But it was made to clean dirty walls.
 @ a 1930s living room with patterned wallpaper and a coal stove; worried; mood=cold
-In the 1930s, people heated their homes with coal. The smoke made the {wallpaper}wallpaper black. And you could not wash it. It was paper.
-@ same; happy; prop=box
-So a soap company in Cincinnati sold a soft putty. You rolled it over the wall, and the dirt came off.
+People heated with coal, and the smoke made the {wallpaper}wallpaper black. You rolled this putty over it, and the dirt came off.
 @ a small factory office with unpaid bills; sad; mood=cold; joke
-Then people changed to oil and gas. No smoke. No dirt. And soon, no customers. They had the perfect answer to a {question}question nobody asked anymore.
+Then people changed to oil and gas. No smoke. No dirt. And soon, no customers.
 @ a bright kindergarten room with small tables and paintings; excited; extras=3; act=walk_in
-But the owner's family included a nursery teacher, Kay Zufall. She gave the putty to her children in class. They did not clean anything. They made {star}animals.
-@ same; smug; joke
-The company wanted to call it Rainbow Modeling Compound. Kay had a better idea. {stamp_no}No. Play-Doh.
+But the owner's family included a nursery teacher, Kay Zufall. She gave the putty to her children. They did not clean anything. They made {star}animals.
 @ a 1950s toy store window; amazed; fx=money_rain; mood=gold
-Two years after it was sold as a toy, it brought in almost three million dollars a year. By 2005, more than two billion {dough}cans had been sold.
-@ same; happy
-Not bad for something that was meant to clean a wall. And you know, every child still
+The company wanted to call it Rainbow Modeling Compound. Kay had a better name. Play-Doh. More than two billion {dough}cans were sold.
+@ same; smug
+Not bad for a wall cleaner that nobody needed anymore. And that is why

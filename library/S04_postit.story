@@ -27,18 +27,14 @@ facts:
 
 == One
 @ a 1960s chemistry lab with glass bottles; worried
-A scientist wanted to make the strongest {bottle}glue in the world. What he got was so weak that you could pull it off with one finger.
-@ same; thinking; prop=lightbulb
-That was in 1968, at a company named 3M. Spencer Silver knew that his glue was special. He just did not know what it was good for.
+A scientist wanted to make the strongest {bottle}glue in the world. What he got came off with one finger.
 @ a corporate hallway with closed office doors; sad; mood=cold; joke
-For five years he told everybody in the building about it. They were very polite. {stamp_no}Nobody wanted it.
+For five years, Spencer Silver told everybody at 3M about it. They were very polite. {stamp_no}Nobody wanted it.
 @ a small church with a choir and wooden benches; angry; extras=3; mood=warm
-Then a colleague, Art Fry, had a problem in church. He sang in the choir, and the paper marks kept falling out of his {book}book.
-@ same; excited; gag=jump; prop=lightbulb
-A mark that sticks, and comes off again without a trace. He took some paper from the lab next door. It happened to be {note}yellow.
-@ a store shelf with small yellow pads nobody takes; sad; mood=cold
-But in the shops, it failed. People saw a small pad of paper and did not understand why they should pay for it.
+Then a colleague had a problem in church. He sang in the choir, and the paper marks kept falling out of his {book}book.
+@ a 1960s chemistry lab with glass bottles; excited; gag=jump; prop=lightbulb
+A mark that sticks, and comes off again. The paper from the lab next door happened to be {note}yellow.
 @ a busy 1970s office full of desks; amazed; extras=2; fx=confetti
-So 3M gave it away. Offices in one city got it for free. And more than ninety percent of them said that they would {cash}buy more.
+In the shops, nobody understood it. So 3M gave it away for free. More than ninety percent wanted to {cash}buy more.
 @ same; happy
-You cannot explain it. You have to stick it on something. And it only exists because
+So look at the next yellow note you see. It only exists because

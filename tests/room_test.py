@@ -89,7 +89,7 @@ def fake(mid, prompt, temperature=0.9, **kw):
     if "You are the DIRECTOR" in prompt:
         return ("cast: female bun glasses suit=#e2b72c\n" + "\n".join(
             f"#{k} | a bright kindergarten room {k % 3} | {'happy' if k % 2 else 'Surprised'} | {'walk_in, extras=2' if k == 1 else 'joke' if k == 4 else '-'} | "
-            + ("dough>stuff" if k == 1 else "star>animals, rocket>nothing" if k == 5 else "-") for k in range(1, 9)))
+            + ("dough>stuff" if k == 1 else "star>animals, rocket>nothing" if k == 4 else "-") for k in range(1, 7)))
     if "You write openings" in prompt:
         return ("- Play-Doh was made to clean dirty walls. It is on the hands of children today. That was never the plan.\n"
                 "- In 1807 a dragon sold Play-Doh to 77 kings, and nobody knows why this happened at all.\n")
@@ -104,11 +104,11 @@ def fake(mid, prompt, temperature=0.9, **kw):
     if "are two scripts" in prompt:
         return json.dumps({"better": "A" if ("Play-Doh was made to clean" in prompt.split("SCRIPT B")[0]) >= ("Play-Doh was made to clean" in prompt.split("SCRIPT B")[1])
                            and "1807" not in prompt.split("SCRIPT B")[0] else "B", "why": "clearer",
-                           "weak": [{"scene": 3, "problem": "flat", "idea": "end on the dirt"}]})
+                           "weak": [{"scene": 2, "problem": "flat", "idea": "end on the dirt"}]})
     if "is a script" in prompt:
-        return json.dumps({"why": "fine", "weak": [{"scene": 3, "problem": "flat", "idea": "end on the dirt"}]})
+        return json.dumps({"why": "fine", "weak": [{"scene": 2, "problem": "flat", "idea": "end on the dirt"}]})
     if "table read of your script is over" in prompt:
-        return ("#3 So a soap company in Cincinnati sold a soft putty. You rolled it over the wall. "
+        return ("#2 People heated with coal, and the smoke made the wallpaper black. You rolled this putty over it. "
                 "The dirt came off, and stayed in your hand.\n")
     if "You are the FACT JUDGE" in prompt:
         return json.dumps({"wrong": [{"id": 0, "why": "test", "fix": ""}] if "FALSE CLAIM" in prompt else []})
@@ -122,19 +122,19 @@ def fake(mid, prompt, temperature=0.9, **kw):
 llm.call_id = fake
 llm.ask = lambda prompt, ok: (_ for _ in ()).throw(SystemExit("nobody"))
 d = room.make(pick, "short", "Play-Doh", seed=1)
-check("the room delivers a script", d["words"] >= 138 and d["ear"] >= 80, d)
+check("the room delivers a script", room.SIZE["short"]["lo"] <= d["words"] <= room.SIZE["short"]["hi"] and d["ear"] >= 80, d)
 check("two writers of different families were asked, the empty one was skipped",
       len({room.family(m) for m, p in calls if "head writer" in p}) >= 2 and "openrouter:z-ai/glm-5.3:free" in room._dead, calls)
-check("the weak scene was rewritten", "stayed in your hand" in room.scenes_of(d)[2]["narration"], room.scenes_of(d)[2])
+check("the weak scene was rewritten", "stayed in your hand" in room.scenes_of(d)[1]["narration"], room.scenes_of(d)[1])
 check("a better opening won, the invented one was thrown out", room.scenes_of(d)[0]["narration"].startswith("Play-Doh was made to clean")
       and "dragon" not in room.spoken(d), room.scenes_of(d)[0])
 s0 = room.scenes_of(d)
 check("the director's pictures fit the words", s0[0]["action"] == "walk_in" and s0[0]["extras"] == 2 and s0[1]["emotion"] == "amazed"
-      and s0[3]["joke"] and s0[4]["pops"][0][1] == "star" and len(s0[4]["pops"]) == 1 and s0[0]["background"].startswith("a bright kinder"), s0[4])
+      and s0[3]["joke"] and s0[3]["pops"][0][1] == "star" and len(s0[3]["pops"]) == 1 and s0[0]["background"].startswith("a bright kinder"), s0[3])
 check("the invented number did not get through", "1807" not in room.spoken(d))
 check("the exam compares with a finished video", d["exam"] == 0, d["exam"])
 data = room.as_short(d, pick, "THE COMEBACK: x")
-check("ready for the Short pipeline", len(data["scenes"]) >= 7 and data["cast"]["main"].get("gender") and data["pick"]["wiki"] == "Play-Doh", data.keys())
+check("ready for the Short pipeline", len(data["scenes"]) >= 6 and data["cast"]["main"].get("gender") and data["pick"]["wiki"] == "Play-Doh", data.keys())
 check("the story's object goes on the cover", bool(data["cover_objects"]), data["cover_objects"])
 
 # ---- failed the exam: one more chance with the examiners' reasons
@@ -150,7 +150,7 @@ def strict(mid, prompt, temperature=0.9, **kw):
         return json.dumps({f"text{mine}": low, f"text{3 - mine}": high, "why": "the end is flat"})
     if "table read of your script is over" in prompt and "Examiners put it next to" in prompt:
         state["why"] += "the end is flat" in prompt
-        return "#3 A lonely soap company in Cincinnati sold a soft putty. You rolled it over the wall. The dirt stayed in your hand.\n"
+        return "#2 A lonely soap company in Cincinnati sold this putty. You rolled it over the wall. The dirt stayed in your hand.\n"
     return fake(mid, prompt, temperature, **kw)
 
 

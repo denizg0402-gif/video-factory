@@ -29,17 +29,13 @@ facts:
 == One
 @ a school yard with a fighter jet parked next to bicycles; amazed
 In 1996, Pepsi offered a fighter {jet}jet for seven million points. One student took out his calculator.
-@ a 1990s living room with a TV and soda cans on the table; happy; mood=warm
-You drank Pepsi, you collected points, and you got a T-shirt or a jacket. At the end of the {tv}ad there was a jet. It was a joke.
+@ a 1990s living room with a TV and soda cans on the table; happy; mood=warm; joke
+It was a joke at the end of an {tv}ad. You collected points for a T-shirt. Not for a jet.
 @ a messy student room with papers on the desk; excited; prop=laptop
-John Leonard was 21, and he read the rules. You could also buy points. Ten cents each. So the jet cost 700,000 dollars. The real one was worth about 37 {coins}million.
-@ same; smug; prop=cash; joke
-He did not have 700,000 dollars. But he found five people who did. That may be the most surprising part of this story.
-@ a corporate mail room with letters; shocked; gag=jump; rival
-He sent Pepsi a {check}check. Pepsi said that it had only been a joke, and offered him some free soda instead of a jet.
+But John Leonard read the rules. You could also buy points. Ten cents each. So the jet cost 700,000 dollars. A real one was worth about 37 {coins}million.
+@ same; smug; prop=cash
+He found five people with money, and he sent Pepsi a {check}check.
 @ a solemn courtroom with wooden benches; worried; rival; extras=2
-So they met in {gavel}court. In 1999 the judge decided: no reasonable person could believe that Pepsi sells fighter jets.
+Pepsi said no. So they met in {gavel}court. The judge decided: no reasonable person believes that Pepsi sells fighter jets.
 @ a 1990s living room with a TV and soda cans on the table; smug; joke
-Pepsi showed the ad again, with a new price. 700 million points. And two extra words: Just kidding.
-@ same; thinking
-So who was right? Tell us in the comments. And always read the rules. Because once,
+Pepsi showed the ad again, with two extra words: Just kidding. So always read the rules. Because once,

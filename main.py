@@ -197,16 +197,16 @@ def build_prompt(used, angle, pick=None):
         + agents.RHYTHM +
         "- Do NOT list events like a timeline. Pick the single most surprising thread of the story and leave out facts "
         "that do not serve it. A Short is one punchline, not a summary. The beats (the formula of the most-watched "
-        "cartoon-story Shorts): 1 = HOOK, a paradox stated as a plain fact, no setup, 10-16 words ('A company sold "
-        "the ugliest shoe in America and made a billion dollars.'); 2 = SETTING in 1-2 lines, past tense, one exact "
-        "number or year; 3-5 = ESCALATION, each beat bigger: an obstacle or a doubter FROM THE FACT SHEET (what they really "
+        "cartoon-story Shorts): 1 = HOOK, a paradox stated as a plain fact, no setup, 8-13 words ('A company sold "
+        "the ugliest shoe in America and made a billion dollars.'); 2 = SETTING in ONE line, past tense, one exact "
+        "number or year; 3 = ESCALATION: an obstacle or a doubter FROM THE FACT SHEET (what they really "
         "did, e.g. 'Seven investors passed.'; when the sheet has no doubters leave them out - 'investors sneered' "
-        "and 'jewelers whispered' are inventions), the stakes climbing; 6 = a MYSTERY beat ('So why did it work?' or "
-        "'Wait...'); 7 = the PIVOT, start with 'You see,' and explain the real business trick with an everyday "
+        "and 'jewelers whispered' are inventions), the stakes climbing; 4 = a MYSTERY beat ('So why did it work?' or "
+        "'Wait...'); 5 = the PIVOT, start with 'You see,' and explain the real business trick with an everyday "
         "comparison the viewer knows ('like a restaurant that loses money on fries to sell you the drink'); "
-        "8 = the ironic PAYOFF in one or two short lines - the biggest reveal is the VERY LAST line, nothing after it: "
+        "6 = the ironic PAYOFF in one or two short lines - the biggest reveal is the VERY LAST line, nothing after it: "
         "no moral, no lesson, no question (the most-watched story Shorts end on the reveal and loop back to the hook). "
-        "Around second 15 (scene 3 or 4) put ONE short open question the story answers later ('So why would a store "
+        "Around second 12 (scene 3) put ONE short open question the story answers later ('So why would a store "
         "give its best idea away?'): it keeps people watching past the first swipe point. "
         "Each scene follows from the previous one ('but', 'so', 'then'), never a list of dates. Simple past "
         "tense from the first line to the last, contractions, sentences around 12 words.\n"
@@ -216,8 +216,7 @@ def build_prompt(used, angle, pick=None):
         "job.'), not random comparisons with unrelated things.\n"
         "- Use only well-known, verifiable facts. Never invent numbers, quotes or dates. "
         "If unsure, say 'around' or leave the detail out. Tell stories; never give investment advice.\n"
-        "- Total narration 165-185 words (about 60-65 seconds: the 15 most-watched Shorts in this style all run "
-        "0:56-1:06), 9-11 scenes, conversational English, short punchy sentences, "
+        "- Total narration 92-112 words (35-40 seconds: nobody may look away for a moment), 6 scenes, conversational English, short punchy sentences, "
         "told like a cartoon story: a character, a goal, a problem, ONE surprising twist near the end. Avoid clichés such as "
         "'jaw-dropping', 'buckle up', 'let's dive in', 'game-changer'.\n"
         "- Scene 1 is a strong hook in the first 2 seconds: a strange true statement, no date, no setup. "
@@ -281,7 +280,7 @@ def choose_short(used):
     angle = learn.pick_angle(ANGLES, "short")
     niche = strategy.pick_niche()
     print("Story angle:", angle, "| niche:", niche)
-    pick = agents.choose_story(ask, used, angle, "Short (60 seconds)", niche)
+    pick = agents.choose_story(ask, used, angle, "Short (37 seconds)", niche)
     return pick, story_seeds.fit_angle(angle, pick, ANGLES)
 
 
@@ -709,7 +708,7 @@ def history_entry(brand, topic, pick=None):
     return f"{base} [wiki:{wiki}]" if wiki else base
 
 
-SHORT_WORDS = 172  # Short narration target, ~62 s at the calmer voice speed; the top story Shorts run 0:56-1:06
+SHORT_WORDS = 102  # Short narration target, about 37 s (owner, 24 Dec 2026: a minute is too long to keep the eyes on the screen)
 
 
 def write_short(used, S, strict=False):
@@ -748,7 +747,7 @@ def old_short(used, S, chosen=None):
           (data.get("pick") or {}).get("topic", "no verified story, free writing"), topic=data.get("topic") or data["title"])
     S.log("content", "Senarist", "ok", f"{len(data['scenes'])} scenes, {words0} words", angle=data.get("angle", ""))
     # ---- agent team: retention editor -> fact checker -> packager
-    context = f"{data.get('topic')} | {data['title']} | YouTube Short, 50-60 seconds"
+    context = f"{data.get('topic')} | {data['title']} | YouTube Short, 35-40 seconds"
     agents.edit_for_retention(ask, data["scenes"], context, max_ratio=1.05,
                               length_rule="- this is a Short: make every scene SHORTER or equal, never longer.\n")
     notes, still = agents.fact_check(ask, data["scenes"], context, data.get("verify", []),
@@ -768,16 +767,16 @@ def old_short(used, S, chosen=None):
     n = agents.punch_up(ask, data["scenes"], agents.fact_sheet(data.get("pick")), jokes=2, max_ratio=1.3)
     S.log("content", "Komedi yazarı", "fixed" if n else "ok", f"{n} jokes added")
     scores, better_title = agents.producer_review(ask, data["scenes"], data["title"], data.get("hook_text", ""),
-                                                  "YouTube Short (55 seconds)", agents.fact_sheet(data.get("pick")),
+                                                  "YouTube Short (37 seconds)", agents.fact_sheet(data.get("pick")),
                                                   max_fix=3, max_ratio=1.4)
     data["producer"] = scores
     S.log("quality", "Yapımcı", "ok" if scores else "skip", str(scores or "no score"),
           producer_overall=(scores or {}).get("overall"))
     if better_title:
         data["title"] = better_title
-    # length: the top story Shorts run about a minute; a 38 s draft gets more true detail, a long one is cut
+    # length: about 37 seconds; a very thin draft gets more true detail, a long one is cut
     agents.expand(ask, data["scenes"], SHORT_WORDS, agents.fact_sheet(data.get("pick")))
-    agents.shorten(ask, data["scenes"], 190)  # at most ~68 seconds
+    agents.shorten(ask, data["scenes"], 120)  # at most ~43 seconds
     hook = agents.hook_doctor(ask, data["scenes"], agents.fact_sheet(data.get("pick")), "YouTube Short",
                               topic=f"{data.get('brand', '')}: {data.get('topic') or data['title']}")
     S.log("content", "Kanca doktoru", "fixed" if hook else "ok", hook or "kept the opening")

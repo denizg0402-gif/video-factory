@@ -27,18 +27,14 @@ facts:
 
 == One
 @ an elegant French restaurant with white tablecloths; smug
-The best cooks in the world are afraid of a company that makes car {tyre}tires. And that was the plan from the start.
+The best cooks in the world are afraid of a company that makes car {tyre}tires.
 @ an empty French country road in 1900 with one old car; worried; mood=warm
-In the year 1900 there were fewer than 3,000 {car}cars in all of France. If you sell tires, that is a problem.
+In 1900 there were fewer than 3,000 {car}cars in all of France. If you sell tires, that is a problem.
 @ a small workshop with tires on the wall; excited; prop=lightbulb
-The Michelin brothers had an idea. If people drive more, they need more tires. So how do you make them drive?
-@ same; happy; prop=box
-You give them a free {book}book. With maps. With places to find petrol, a mechanic, and a bed for the night.
-@ a dusty garage with a workbench; angry; joke
-Then, so the story goes, one of them visited a garage. Their beautiful book was holding up a table. So they started to charge {coins}money for it.
+So how do you make people drive more? The Michelin brothers gave them a free {book}book. With maps, mechanics, and a bed for the night.
 @ an elegant French restaurant with white tablecloths; amazed; mood=gold
-And in 1926 they gave a {star}star to restaurants with very good food. Later there were two, and three.
+In 1926 the book gave its first {star}star to restaurants with very good food.
 @ same; smug; joke
-Now look at what they mean. One star: worth a stop. Two stars: worth a detour. Three stars: worth a special {map}journey. It was always about driving.
+Look at what the stars mean. One: worth a stop. Two: worth a detour. Three: worth a special {map}journey. It was always about driving.
 @ same; happy
-More than a hundred years later, people cross whole countries for dinner. And that is why
+And it still works. People cross whole countries for one dinner. And that is why

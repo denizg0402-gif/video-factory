@@ -135,7 +135,7 @@ Yüklemeden önce otomasyon YouTube'a sorar: "kanala bugün video yüklendi mi?"
 yüklenmez (bir çalıştırma yarıda kesilip kaydını yazamasa bile). Kayıt her durumda kaydedilir.
 
 ## Shorts formülü (rakip analizi, docs/RAKIP_RAPORU.md)
-Shorts ~55 saniye ve en çok izlenen çizgi-hikaye Shorts'larının kalıbıyla yazılır: şaşırtıcı bir gerçekle
+Shorts 35-40 saniye (24 Aralık 2026'dan beri; önceden bir dakikaydı), 6 sahne, tek fikir ve en çok izlenen çizgi-hikaye Shorts'larının kalıbıyla yazılır: şaşırtıcı bir gerçekle
 açılış, kısa kurulum, alay eden/şüphe eden insanlarla tırmanış, "Peki neden?" anı, "You see," + gündelik bir
 benzetme, ironik son. Başlıklar "Why ... / The ... That ..." tarzında, cevabı vermez. Her kesmede hafif bir ses.
 
@@ -184,7 +184,7 @@ grafiklerde yakın plana kesilir.
 - **Ekstra doğruluk katmanı (sayı masası):** Bütün yazarlardan sonra, seslendirmeden hemen önce çalışıyor. Anlatıcının söylediği her sayı ve yıl araştırma metninde geçiyor mu, kod kontrol ediyor. Geçmiyorsa cümle bir kez düzeltiliyor; düzeltme de geçmezse cümle siliniyor. Bir sahnenin tek cümlesi asla silinmiyor ve hikayenin %15'inden fazlası kesilmiyor.
 - **İngilizce editörü:** LanguageTool (açık kaynak dil denetimi, ücretsiz) bütün anlatımı tek istekte tarıyor. Yalnızca tek ve net önerili dil bilgisi hataları düzeltiliyor (an/a, there/their, tekrarlanan kelime). İsimler, markalar ve sayılar asla değişmiyor. Servis çökerse video yine çıkıyor.
 - **Yayın saati:** Uzun video 19:00 UTC (22:00 TR, New York 14:00), Shorts 18:00 UTC (21:00 TR, New York 13:00). Değiştirmek için YT_PUBLISH_HOUR_LONG_UTC / YT_PUBLISH_HOUR_SHORT_UTC kullanılıyor.
-- **Shorts:** Hedef 185-210 kelime, yaklaşık 60-65 saniye; en çok izlenen 15 Ricks Clips Short'u 0:56 ile 1:06 arasında. 15. saniye civarında açık bir soru var. Video en büyük ters köşeyle bitiyor, sonunda ders ya da soru yok, başa dönüyor. Yorum sorusu açıklamanın ilk satırında.
+- **Shorts:** Hedef 92-112 kelime, 35-40 saniye, 6 sahne: izleyicinin gözü ekrandan ayrılmasın. Video en büyük ters köşeyle bitiyor, sonunda ders yok, başa dönüyor. Yorum sorusu açıklamanın ilk satırında.
 - **Haftalık sağlık kontrolü:** Artık iki anlatıcı sesini ve LanguageTool'u da kontrol ediyor.
 
 ## 15 Aralık akşam güncellemesi: duygular, kapılar, strateji beyni
