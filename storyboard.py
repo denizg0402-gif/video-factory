@@ -27,10 +27,14 @@ PLAYS = {"drop": (1, "amazed", 3), "hold": (1, "excited", 2), "big": (1, "amazed
 GRAVE = re.compile(r"\b(died|dies|dead|death|deaths|killed|kills|suicide|cancer|funeral|murder\w*|victims?|earthquake|tsunami|disease|massacre|slaves?|slavery)\b", re.I)
 QUIET = {"say", "walk", "clock", "think", "drop", "big", "desk"}     # what is allowed beside a grave
 STAMP_OK = {"NO", "YES", "REFUSED", "REJECTED", "BANNED", "BANKRUPT", "CANCELLED", "ILLEGAL", "DENIED", "FIRED", "GUILTY", "FAILED", "FORBIDDEN", "CLOSED", "SOLD OUT", "SOLD", "APPROVED",
-            "PATENTED", "ACCEPTED", "SIGNED", "LOST", "WON", "SECRET", "TOP SECRET", "FAKE", "FREE", "OVER"}
+            "PATENTED", "ACCEPTED", "SIGNED", "LOST", "WON", "SECRET", "TOP SECRET", "FAKE", "FREE", "OVER", "WRONG", "LATE", "STOLEN", "BROKEN", "TROUBLE", "RECALLED", "LAST CHANCE", "TOO LATE"}
 ROOT = {"NO": ("no", "refus", "reject", "turned"), "YES": ("yes", "agreed", "accept"), "REFUSED": ("refus", "no", "reject", "turned"), "REJECTED": ("reject", "refus", "no", "turned"),
         "CANCELLED": ("cancel",), "SOLD OUT": ("sold",), "TOP SECRET": ("secret",), "FIRED": ("fired", "sacked"), "OVER": ("over", "end"), "APPROVED": ("approv", "allow"),
         "ACCEPTED": ("accept", "agreed", "yes"), "ILLEGAL": ("illegal", "law"), "BANKRUPT": ("bankrupt",)}
+
+
+NOT = {"no", "not", "never", "nobody", "without", "neither", "none", "nothing", "hardly", "didn't", "wasn't", "weren't", "couldn't", "wouldn't", "don't", "doesn't", "cannot", "can't", "isn't"}
+HAPPENS = {"laugh", "fight", "run", "chase", "rich", "deal", "up", "down", "queue", "goodstamp", "make", "give", "get", "crowd", "travel", "smash", "eat"}   # shown = it happened
 
 
 def sentences(scenes):
@@ -114,7 +118,7 @@ def read(text, scenes, vertical=True):
             detail = " ".join(parts[1:3]).upper()
             low = [objects._norm(w) for w in ws]
             roots = ROOT.get(detail, (detail.lower()[:5],))
-            if detail not in STAMP_OK and detail.lower() not in low or not any(w == r or (len(r) > 2 and w.startswith(r)) for w in low for r in roots):
+            if detail not in STAMP_OK or not any(w == r or (len(r) > 2 and w.startswith(r)) for w in low for r in roots):
                 continue
         elif need == -2:
             detail = parts[1].lower() if len(parts) > 1 else ""
@@ -129,6 +133,9 @@ def read(text, scenes, vertical=True):
         if hit is None:
             hit = next((k for k, w in enumerate(ws) if len(key) > 3 and objects._norm(w).startswith(key[:4])), None)
         if hit is None:
+            continue
+        before = {re.sub(r"[^a-z']", "", w.lower().replace("\u2019", "'")) for w in ws[max(0, hit - 3):hit]}
+        if play in HAPPENS and before & NOT:    # 'nobody laughed' is not a laughing crowd
             continue
         emo = objects._norm(m.group(4) or "")
         emo = emo if emo in FEELINGS else feel

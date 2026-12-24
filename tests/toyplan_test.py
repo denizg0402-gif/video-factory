@@ -99,6 +99,25 @@ for path in library.files("long")[:4]:
     check(f"{name}: about half of the pictures are drawn", 0.48 < drawn / plan["frames"] < 0.72, drawn)
     print(f"   {name}: {len(film)} shots in {total:.0f} s, {drawn} of {plan['frames']} pictures drawn, talk {talk:.0%}")
 
+# the storyboard: what a model answers is checked line by line
+import storyboard  # noqa: E402
+sc = [dict(narration="He sold it for one dollar. Nobody laughed. Then the bank said no. Two people died that night. He bought a car and he drove to the factory.")]
+got = storyboard.read("""#1 | give apple | sold | sad
+#2 | laugh | laughed | sad
+#3 | stamp NO | no | shocked
+#4 | laugh | died | sad
+#4 | stamp FIRST | night | sad
+#5 | travel banana | car | happy
+#5 | travel car | drove | excited
+#5 | hold unicorn | factory | happy
+#9 | walk | he | happy
+#1 | dance | sold | happy""", sc)[0]
+check("the storyboard is checked", [(m[3], m[4], m[1]) for m in got] == [("give", "apple", "sold"), ("stamp", "NO", "no"), ("travel", "car", "drove")], got)
+check("every play of the storyboard exists in the studio", all(storyboard.act(k, "car phone", "happy")["act"] in acts for k in storyboard.PLAYS if k != "say"))
+pose = set(re.findall(r'"(\w+)": \(\(|"(\w+)": \(REST', open(os.path.join(ROOT, "toy", "actor.py"), encoding="utf-8").read()))
+pose = {x for y in pose for x in y if x}
+check("every gesture exists in the studio", set(storyboard.HANDS) | {q for _r, q in toyplan.SAYS} <= pose, (set(storyboard.HANDS) | {q for _r, q in toyplan.SAYS}) - pose)
+
 # the bridge: ranges, holes, the way back
 os.chdir(tempfile.mkdtemp())
 toyfilm.DIR.mkdir()

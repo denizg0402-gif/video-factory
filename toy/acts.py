@@ -1068,11 +1068,24 @@ def rain(s):
     return update
 
 
-def _top(j):
-    """The highest point of a thing (for whoever sits on it)."""
+def _top(j, x0=0.0, near=0.13):
+    """The height of a thing at its middle (for whoever stands on it)."""
     bpy.context.view_layer.update()
-    zs = [(o.matrix_world @ Vector(c)).z for o in j.children_recursive if o.type in ("MESH", "CURVE", "FONT") for c in o.bound_box]
-    return max(zs) if zs else 0.8
+    dg, best = bpy.context.evaluated_depsgraph_get(), None
+    for o in j.children_recursive:
+        if o.type not in ("MESH", "CURVE", "FONT"):
+            continue
+        ev = o.evaluated_get(dg)
+        me = ev.to_mesh()
+        pts = [o.matrix_world @ v.co for v in me.vertices]
+        for e in me.edges:                      # long flat shapes have no corner in the middle: where their edges cross it counts
+            p, q = pts[e.vertices[0]], pts[e.vertices[1]]
+            for x in (x0 - near, x0, x0 + near):
+                if (p.x - x) * (q.x - x) <= 0 and abs(q.x - p.x) > 1e-6:
+                    z = p.z + (q.z - p.z) * (x - p.x) / (q.x - p.x)
+                    best = z if best is None else max(best, z)
+        ev.to_mesh_clear()
+    return best if best is not None else 0.8
 
 
 def give(s):
@@ -1359,14 +1372,15 @@ def open_(s):
     a, name = s.man(), s.d.get("name")
     a.mark(-9, pose="present_both", emo=s.emo, x=0.55, turn=(-8, -2, 0), face=-6)
     a.mark(max(0.8, s.at), pose=s.pose(s.emo2), emo=s.emo2, turn=(16 if name else -10, 0, 0), gaze=(0.6 if name else 0, 0)).hop(max(0.8, s.at), 0.14)
-    j = O.thing(name, 0.92, loc=(1.38, 0.0, 0.0)) if name else None
+    j = O.thing(name, 0.80, loc=(1.42, 0.0, 0.62)) if name else None
+    if name:
+        T.lathe([(0.0005, 0.62), (0.42, 0.62), (0.44, 0.59), (0.42, 0.56), (0.18, 0.52), (0.15, 0.10), (0.36, 0.03), (0.37, 0.0), (0.0005, 0.0)], T.mat(T.shade(s.colors[1], 0.8), 0.4, coat=0.4), loc=(1.42, 0.0, 0), n=48)
     cam = camera(s, "wide", z=1.36, up=1.45, d=6.0, move="in")
 
     def update(t):
         a.update(t)
         if j:
             j.rotation_euler.z = D(-14 + 12 * math.sin(1.3 * t))
-            j.location.z = 0.05 * abs(math.sin(1.9 * t))
         cam(t)
     return update
 
