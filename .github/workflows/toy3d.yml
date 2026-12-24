@@ -35,10 +35,10 @@ jobs:
           case "${{ matrix.what }}" in peek*)
             K=$(echo "${{ matrix.what }}" | tr -d a-z)
             ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- tests/toy_peek_$K.json out/ 0 99999 0.42 peek 2>&1 | grep -E "SHOT|DRAWN|rror" | cut -c1-1500 | tee toy_log.txt
-            mkdir -p jpg; for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -vf eq=saturation=1.28:contrast=1.06 -q:v 3 "jpg/toy_${{ matrix.what }}_$(basename "${f%.png}").jpg"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt; exit 0 ;;
+            mkdir -p jpg; for f in out/*.jpg; do ffmpeg -loglevel error -y -i "$f" -vf eq=saturation=1.28:contrast=1.06 -q:v 3 "jpg/toy_${{ matrix.what }}_$(basename "$f")"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt; exit 0 ;;
           esac
           ~/blender/blender -b --python-exit-code 1 --python toy/catalog.py -- ${{ matrix.what }} out/ 2>&1 | grep -vE "^(Fra|Info|Saved|Blender|$)" | cut -c1-400 | tail -60 | tee toy_log.txt
-          mkdir -p jpg; for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -q:v 3 "jpg/toy_$(basename "${f%.png}").jpg"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt
+          mkdir -p jpg; for f in out/*.png; do [ -e "$f" ] && ffmpeg -loglevel error -y -i "$f" -q:v 3 "jpg/toy_$(basename "${f%.png}").jpg"; done; for f in out/*.jpg; do [ -e "$f" ] && cp "$f" "jpg/toy_$(basename "$f")"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "toy-cat-${{ matrix.what }}", path: jpg, retention-days: 3}
