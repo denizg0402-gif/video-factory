@@ -141,6 +141,13 @@ elif what == "flow":            # are the computed pictures between two drawn on
                 a.to_next, b.to_prev = an, bp
                 best["longest"] = round(float(abs(an).max()), 1)
             print(f"FLOW {name} gap {gap}: computed {err(got):.2f}, repeated {err(a.rgb):.2f}, crossfade {err(((a.rgb.astype(int) + b.rgb) // 2).astype('uint8')):.2f}; signs {best}; bake {t2 - t1:.1f}s draw {t4 - t3:.1f}s {t5 - t4:.1f}s mix {t6 - t5:.2f}s", flush=True)
+            if a.to_next is not None and gap < 0.06:
+                import numpy as np
+                raw = F.read_exr(os.path.join(os.path.abspath(out), "tmp", "now.exr"))
+                fl.draw(0)
+                rawa = F.read_exr(os.path.join(os.path.abspath(out), "tmp", "now.exr"))
+                half = lambda ch: {k.split(".")[-2] + k.split(".")[-1]: v.astype(np.float16) if "Vector" in k else v for k, v in ch.items() if "Vector" in k or "Depth" in k}  # noqa: E731
+                np.savez_compressed(os.path.join(os.path.abspath(out), f"flow_{name}.npz"), A=a.rgb, B=b.rgb, M=mid, **{"a_" + k: v for k, v in half(rawa).items()}, **{"b_" + k: v for k, v in half(raw).items()})
             if gap > 0.06:
                 import numpy as np
                 F.save(np.ascontiguousarray(np.concatenate([a.rgb, got, mid, b.rgb], 1)), os.path.join(os.path.abspath(out), f"flow_{name}.png"))
