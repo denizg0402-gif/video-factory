@@ -688,12 +688,4 @@ def bounce(ob, f0, z0, z1, drop=8):
         ob.keyframe_insert("location", frame=f)
 
 
-def ease_all(kind="BEZIER"):
-    for a in bpy.data.actions:
-        curves = getattr(a, "fcurves", None) or []
-        for fc in curves:
-            for k in fc.keyframe_points:
-                k.interpolation = kind
-
-
 Vector  # (kept for scene files that import * from here)

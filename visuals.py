@@ -4,13 +4,11 @@ import base64
 import io
 import os
 import re
-import random
 import time
 
 import requests
 from PIL import Image
 
-import fx
 
 # ---------------------------------------------------------------- cartoon style
 # One fixed style for every background, so all scenes look like the same show. Characters are NOT
@@ -313,34 +311,6 @@ def save_image(data, path, w=1280, h=720):
 
 
 # ---------------------------------------------------------------- camera motion on a still image
-MOTIONS = ["in", "out", "pan_l", "pan_r", "bob", "drift_up", "breathe"]
-
-
-def motion_segment(img_path, sec, out, w, h, motion=None, grade="", crop=None):
-    """Still image -> moving shot. crop=(x0,y0,x1,y1) in 0..1 lets one image give several 'camera angles'."""
-    frames = max(2, int(round(sec * 30)))
-    motion = motion or random.choice(MOTIONS)
-    big_w, big_h = w * 2, h * 2
-    cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
-    f = frames
-    z, x, y = {
-        "in": (f"1+0.18*on/{f}", cx, cy),
-        "out": (f"1.18-0.18*on/{f}", cx, cy),
-        "pan_l": ("1.15", f"(iw-iw/zoom)*(1-on/{f})", cy),
-        "pan_r": ("1.15", f"(iw-iw/zoom)*on/{f}", cy),
-        "bob": ("1.1", cx, "(ih-ih/zoom)/2+ih*0.012*sin(on/9)"),       # gentle 'alive' bounce
-        "drift_up": ("1.14", cx, f"(ih-ih/zoom)*(1-on/{f})"),
-        "breathe": ("1.08+0.03*sin(on/22)", cx, cy),                    # slow push in and out
-    }[motion]
-    pre = ""
-    if crop:
-        x0, y0, x1, y1 = crop
-        pre = f"crop=iw*{x1 - x0:.3f}:ih*{y1 - y0:.3f}:iw*{x0:.3f}:ih*{y0:.3f},"
-    vf = (f"{pre}scale={big_w}:{big_h}:force_original_aspect_ratio=increase,crop={big_w}:{big_h},"
-          f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={w}x{h}:fps=30,setsar=1"
-          + (f",{grade}" if grade else ""))
-    fx.run(["ffmpeg", "-y", "-i", str(img_path), "-vf", vf, "-frames:v", str(frames),
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", str(out)])
 
 
 ANGLES = [None, (0.0, 0.0, 0.75, 0.75), (0.25, 0.1, 1.0, 0.85), (0.1, 0.2, 0.9, 1.0), (0.2, 0.0, 0.95, 0.75)]

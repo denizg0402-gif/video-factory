@@ -259,12 +259,6 @@ _GENERIC = re.compile(r"\b(rise of|'s rise|history of|story of|evolution of|jour
                       r"meteoric|explained|overview|global expansion|global giant|toy empire|to global)\b", re.I)
 
 
-def scout_topic(ask, used, angle, kind="Short"):
-    """The strongest NEW candidate (no research), or None."""
-    c = scout_candidates(ask, used, angle, kind)
-    return c[0] if c else None
-
-
 def scout_candidates(ask, used, angle, kind="Short", niche="business"):
     """Returns NEW candidate stories ranked best first: [{'topic', 'brand', 'hook'}]."""
     import trends

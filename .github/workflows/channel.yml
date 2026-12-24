@@ -31,5 +31,6 @@ jobs:
         run: |
           W=care; if [ "${{ github.event_name }}" = push ]; then W=$(head -1 tests/channel_trigger.txt | cut -d' ' -f1); fi
           python channel_care.py "$W"
+          if [ "$W" = care ]; then python rescue.py; fi      # corrections of title_fixes.json at once
           git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
-          git add yt_state.json; git diff --cached --quiet || { git commit -qm "channel page"; git pull -q --rebase -X theirs && git push -q; }
+          git add yt_state.json rescue_log.json; git diff --cached --quiet || { git commit -qm "channel page"; git pull -q --rebase -X theirs && git push -q; }

@@ -68,7 +68,6 @@ CONTEXT = {
     "village": (1, "craftsmen before industry"), "prison": (1, "fraud, convictions"), "police": (1, "theft, fraud, investigations"), "snow": (1, "winter sport, ski brands"), "desert": (1, "road business, test drives, casinos"),
     "stadium": (1, "sponsoring, sport brands"), "fair": (1, "world fairs, theme parks"), "hospital": (1, "medicine, health business"), "camp": (1, "outdoor gear"), "quarry": (1, "mining, gold rush"),
     "windfarm": (1, "green energy"), "powerplant": (1, "electricity companies"), "sawmill": (1, "wood and paper industry")}
-RARE = {k for k, (w, _what) in CONTEXT.items() if w == 1}
 
 
 # the hat that belongs to a place: the same person, dressed for it

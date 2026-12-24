@@ -127,6 +127,34 @@ def heal_stuck(tok, st, now=None):
 FIXES = "title_fixes.json"
 
 
+def _fix_one(tok, st, vid, fix, out):
+    r = _call("GET", f"{API}/videos", params={"part": "snippet,localizations", "id": vid},
+              headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    r.raise_for_status()
+    item = (r.json().get("items") or [None])[0]
+    if item and fix.get("thumb") and os.path.exists(fix["thumb"]):
+        set_thumbnail(tok, vid, fix["thumb"])
+    for e in st.get("rescue") or []:  # corrected by hand: the automatic second chance leaves it alone
+        if e.get("id") == vid and not e.get("done"):
+            e["done"] = "corrected"
+    if item:
+        sn = item.get("snippet") or {}
+        keep = {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage",
+                                   "defaultAudioLanguage") if k in sn}
+        keep["title"] = prepublish.clean_title(str(fix.get("title") or sn.get("title", "")).translate(_ODD))
+        body, part = {"id": vid, "snippet": keep}, "snippet"
+        loc = {**(item.get("localizations") or {}), **(fix.get("localizations") or {})}
+        loc.pop("en", None)
+        if keep["title"] != prepublish.clean_title(sn.get("title", "")) and not fix.get("localizations"):
+            loc = {}  # the old translations belong to the old title
+        if loc:
+            body["localizations"], part = loc, "snippet,localizations"
+        r = _call("PUT", f"{API}/videos", params={"part": part}, headers={"Authorization": f"Bearer {tok}"},
+                  json=body, timeout=30)
+        r.raise_for_status()
+        out.append(f"başlık/çeviri düzeltildi -> \"{keep['title'][:60]}\"")
+
+
 def apply_fixes(tok, st, path=None):
     """Corrections written by hand into title_fixes.json ({video id: {"title", "localizations"}}): applied once,
     remembered in yt_state.json. Only our own newest uploads can be named there."""
@@ -142,32 +170,13 @@ def apply_fixes(tok, st, path=None):
         key = f"{vid}#{fix['rev']}" if fix.get("rev") else vid          # (rev: corrected once more)
         if key in done:
             continue
-        r = _call("GET", f"{API}/videos", params={"part": "snippet,localizations", "id": vid},
-                  headers={"Authorization": f"Bearer {tok}"}, timeout=30)
-        r.raise_for_status()
-        item = (r.json().get("items") or [None])[0]
-        if item and fix.get("thumb") and os.path.exists(fix["thumb"]):
-            set_thumbnail(tok, vid, fix["thumb"])
-        for e in st.get("rescue") or []:  # corrected by hand: the automatic second chance leaves it alone
-            if e.get("id") == vid and not e.get("done"):
-                e["done"] = "corrected"
-        if item:
-            sn = item.get("snippet") or {}
-            keep = {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage",
-                                       "defaultAudioLanguage") if k in sn}
-            keep["title"] = prepublish.clean_title(str(fix.get("title") or sn.get("title", "")).translate(_ODD))
-            body, part = {"id": vid, "snippet": keep}, "snippet"
-            loc = {**(item.get("localizations") or {}), **(fix.get("localizations") or {})}
-            loc.pop("en", None)
-            if fix.get("title") and not fix.get("localizations"):
-                loc = {}  # the old translations belong to the old title
-            if loc:
-                body["localizations"], part = loc, "snippet,localizations"
-            r = _call("PUT", f"{API}/videos", params={"part": part}, headers={"Authorization": f"Bearer {tok}"},
-                      json=body, timeout=30)
-            r.raise_for_status()
-            out.append(f"başlık/çeviri düzeltildi -> \"{keep['title'][:60]}\"")
-        done.append(key)
+        try:                                                            # (one that fails does not cost the others)
+            _fix_one(tok, st, vid, fix, out)
+            done.append(key)
+        except Exception as e:  # noqa: BLE001
+            print("correction not possible now:", vid, str(e)[:120])
+            if "quota" in str(e):
+                break
     st["fixed_titles"] = done[-50:]
     return out
 

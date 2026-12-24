@@ -14,7 +14,6 @@ File format (see library/OKU.md):
 import datetime
 import json
 import os
-import re
 
 import prepublish
 import objects

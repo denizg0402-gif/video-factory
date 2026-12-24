@@ -7,15 +7,13 @@ Output in output/: long.mp4, thumbnail_a.jpg, thumbnail_b.jpg, upload_info.txt
 """
 import io
 import json
-import os
-import random
 import re
 import shutil
 import time
 import zlib
 
 import requests
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+from PIL import Image
 
 import badge
 import bank
@@ -41,7 +39,7 @@ import toyplan
 import variety
 import strategy
 from studio import Studio
-from main import (ANGLES, BANNED_SLUG, BEAT_SEC, FALLBACK_QUERIES, GRADES, HIST, OUT, VOICE_RATE, WORK,
+from main import (ANGLES, BEAT_SEC, HIST, OUT, VOICE_RATE, WORK,
                   add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, final_desks,
                   history_entry, main_look, narrator_for, speakable, make_cast, norm_text, pick_background,
                   real_claim, recheck, run,
@@ -316,20 +314,6 @@ def ok_chapter(d):
 
 
 # ---------------------------------------------------------------- Stock (backup when AI images run out)
-def stock_photo(query):
-    headers = {"Authorization": os.environ["PEXELS_API_KEY"]}
-    r = requests.get("https://api.pexels.com/v1/search", headers=headers, timeout=30,
-                     params={"query": query, "orientation": "landscape", "per_page": 15, "size": "large"})
-    r.raise_for_status()
-    photos = r.json().get("photos", [])
-    if not photos:
-        return None
-    p = random.choice(photos[:8])
-    resp = requests.get(p["src"]["large2x"], timeout=60)
-    resp.raise_for_status()
-    return resp.content
-
-
 def download(url, path):
     with requests.get(url, stream=True, timeout=180) as resp:
         resp.raise_for_status()
@@ -338,58 +322,9 @@ def download(url, path):
                 fh.write(part)
 
 
-def scene_clips(query, n, used_ids, idx):
-    if n <= 0:
-        return []
-    headers = {"Authorization": os.environ["PEXELS_API_KEY"]}
-    query = norm_text(query).strip() or random.choice(FALLBACK_QUERIES)
-    pool, backup = [], []
-    for q in [query, query.split()[0], random.choice(FALLBACK_QUERIES)]:
-        r = requests.get("https://api.pexels.com/videos/search", headers=headers, timeout=30,
-                         params={"query": q, "orientation": "landscape", "per_page": 20, "size": "medium"})
-        r.raise_for_status()
-        have = {p["id"] for p in pool + backup}
-        for v in r.json().get("videos", []):
-            if v["id"] in used_ids or v["id"] in have or v["duration"] < 4:
-                continue
-            slug = (v.get("url") or "").lower()
-            (backup if any(b in slug for b in BANNED_SLUG) else pool).append(v)
-        if len(pool) >= n:
-            break
-    pool = pool or backup
-    if not pool:
-        raise SystemExit(f"No footage found for '{query}'")
-    random.shuffle(pool)
-    chosen = pool[:n]
-    while len(chosen) < n:
-        chosen.append(random.choice(chosen))
-    res = []
-    for j, v in enumerate(chosen):
-        files = [f for f in v["video_files"] if f.get("file_type") == "video/mp4" and (f.get("width") or 0) >= 960]
-        if not files:
-            files = [f for f in v["video_files"] if f.get("file_type") == "video/mp4"]
-        files.sort(key=lambda f: abs((f.get("width") or 0) - W))
-        path = WORK / f"clip_{idx}_{j}.mp4"
-        download(files[0]["link"], path)
-        used_ids.add(v["id"])
-        res.append((path, float(v["duration"])))
-    return res
-
-
 # ---------------------------------------------------------------- Segment rendering
 def enc(out):
     return ["-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", str(out)]
-
-
-def clip_segment(clip, cdur, sub, out):
-    start = random.uniform(0, cdur - sub - 0.1) if cdur > sub + 0.2 else 0
-    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps=30,"
-          + random.choice(GRADES))
-    cmd = ["ffmpeg", "-y"]
-    if cdur < sub + 0.2:
-        cmd += ["-stream_loop", "-1"]
-    cmd += ["-ss", f"{start:.2f}", "-i", str(clip), "-t", f"{sub:.3f}", "-vf", vf, "-an"] + enc(out)
-    run(cmd)
 
 
 # ---------------------------------------------------------------- Captions (highlighted words + chapter label)

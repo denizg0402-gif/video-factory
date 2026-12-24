@@ -27,7 +27,7 @@ Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
 3. Değişecek anahtarın yanındaki kalem simgesine bas, yeni değeri yapıştır, **Update secret**'a bas.
 
 Anahtarların adları: `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `CLOUDFLARE_API_TOKEN`,
-`CLOUDFLARE_ACCOUNT_ID`, `PEXELS_API_KEY`, `NTFY_TOPIC`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`.
+`CLOUDFLARE_ACCOUNT_ID`, `NTFY_TOPIC`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`.
 
 ## Bilgilerin doğruluğu
 

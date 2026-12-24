@@ -80,14 +80,6 @@ def cloudflare():
     return "token geçersiz veya süresi dolmuş"
 
 
-def pexels():
-    if not env("PEXELS_API_KEY"):
-        return True  # optional backup
-    r = requests.get("https://api.pexels.com/v1/search", params={"query": "office", "per_page": 1},
-                     headers={"Authorization": env("PEXELS_API_KEY")}, timeout=T)
-    return True if r.ok else f"hata {r.status_code}"
-
-
 def youtube():
     cid, secret = env("YT_CLIENT_ID"), env("YT_CLIENT_SECRET")
     if not (cid and secret):
@@ -195,7 +187,6 @@ def main():
     test("Cloudflare (AI arka planlar)", cloudflare,
          "dash.cloudflare.com > My Profile > API Tokens > 'Workers AI' şablonuyla yeni token, "
          "CLOUDFLARE_API_TOKEN'ı güncelle.")
-    test("Pexels (yedek görseller)", pexels, "pexels.com/api > yeni anahtar, PEXELS_API_KEY'i güncelle.")
     test("Anlatıcı sesleri (Andrew + Ava)", voices,
          "Microsoft bir sesi kaldırmış olabilir. Bir şey yapmana gerek yok: video yedek sesle çıkar. Sürerse "
          "GitHub > Settings > Variables'a NARRATOR_VOICE / NARRATOR_VOICE_FEMALE ekleyip başka bir ses adı yaz "

@@ -19,7 +19,7 @@ import zlib
 
 import edge_tts
 import requests
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageFont
 
 import acting
 import agents
@@ -35,8 +35,8 @@ import prepublish
 import story_seeds
 import strategy
 import newspaper
-from llm import (call_small, GEMINI_MODELS, GROQ_LIGHT, GROQ_PREF, _MODELS, _model_size, ask, ask_judge, ask_light,  # noqa: F401
-                 call_gemini, call_groq, call_openrouter, check, groq_model, parse_json, with_retry)
+from llm import (call_small, ask, ask_judge, ask_light,  # noqa: F401
+                 call_gemini, call_groq, call_openrouter, check, parse_json)
 from studio import Studio
 import fx
 import rig
@@ -104,16 +104,8 @@ def narrator_for(data):
     g = settle_gender(data)
     PIPER["gender"] = g
     return NARRATOR_FEMALE if g == "female" else NARRATOR
-VOICES = [
-    "en-US-AndrewNeural", "en-US-GuyNeural", "en-US-ChristopherNeural",
-    "en-US-BrianNeural", "en-GB-RyanNeural", "en-US-EricNeural",
-]
-GRADES = [
-    "eq=saturation=1.15:contrast=1.05",
-    "eq=saturation=0.9:contrast=1.1:brightness=-0.03",
-    "colorbalance=rs=0.05:bs=-0.05",
-    "eq=saturation=1.05:contrast=1.08:gamma=0.95",
-]
+
+
 FALLBACK_QUERIES = ["city skyline", "business meeting", "stock market screen", "busy street", "office work"]
 
 
@@ -378,7 +370,6 @@ PIPER = {"dead_edge": False, "voices": {}, "gender": "male"}
 PIPER_BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/"
 PIPER_URLS = {"male": PIPER_BASE + "ryan/high/en_US-ryan-high.onnx",
               "female": PIPER_BASE + "lessac/high/en_US-lessac-high.onnx"}
-PIPER_URL = PIPER_URLS["male"]
 
 
 def piper_voice():
@@ -407,12 +398,6 @@ def piper_synth(text, wav_path):
             voice.synthesize_wav(text, wf, syn_config=SynthesisConfig(length_scale=speed))
         except ImportError:  # older piper-tts
             voice.synthesize(text, wf, length_scale=speed)
-
-
-def audio_duration(path):
-    out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-               "-of", "default=nw=1:nk=1", str(path)])
-    return float(out.strip())
 
 
 def fake_words(text, duration):
@@ -526,49 +511,6 @@ def voice_all(texts, voice, prefix="voice_", tail=0.25, moods=()):
 
 
 # ---------------------------------------------------------------- Footage
-BANNED_SLUG = ("abstract", "particle", "hologram", "glitch", "matrix", "binary", "code", "coding",
-               "programming", "neon", "loop", "animation", "motion-graphic", "futuristic", "digital",
-               "vortex", "tunnel", "streaks", "background", "grid", "3d-render")
-
-
-def get_clips(query, n, used_ids, idx):
-    headers = {"Authorization": os.environ["PEXELS_API_KEY"]}
-    query = norm_text(query).strip() or random.choice(FALLBACK_QUERIES)
-    pool, backup = [], []
-    for q in [query, query.split()[0], random.choice(FALLBACK_QUERIES)]:
-        r = requests.get("https://api.pexels.com/videos/search", headers=headers, timeout=30,
-                         params={"query": q, "orientation": "portrait", "per_page": 20, "size": "medium"})
-        r.raise_for_status()
-        have = {p["id"] for p in pool + backup}
-        for v in r.json().get("videos", []):
-            if v["id"] in used_ids or v["id"] in have or v["duration"] < 3:
-                continue
-            slug = (v.get("url") or "").lower()
-            (backup if any(b in slug for b in BANNED_SLUG) else pool).append(v)
-        if len(pool) >= n:
-            break
-    pool = pool or backup
-    if not pool:
-        raise SystemExit(f"No footage found for '{query}'")
-    random.shuffle(pool)
-    chosen = pool[:n]
-    while len(chosen) < n:
-        chosen.append(random.choice(chosen))
-    res = []
-    for j, v in enumerate(chosen):
-        files = [f for f in v["video_files"] if f.get("file_type") == "video/mp4" and (f.get("width") or 0) >= 540]
-        if not files:
-            files = [f for f in v["video_files"] if f.get("file_type") == "video/mp4"]
-        files.sort(key=lambda f: abs((f.get("width") or 0) - 1080))
-        path = WORK / f"clip_{idx}_{j}.mp4"
-        with requests.get(files[0]["link"], stream=True, timeout=120) as resp:
-            resp.raise_for_status()
-            with open(path, "wb") as fh:
-                for part in resp.iter_content(1 << 20):
-                    fh.write(part)
-        used_ids.add(v["id"])
-        res.append((path, float(v["duration"])))
-    return res
 
 
 # ---------------------------------------------------------------- Captions
@@ -644,7 +586,6 @@ def write_meta(kind, title, description, tags, thumbnail, localizations=None, re
 
 
 # ---------------------------------------------------------------- Main
-CARTOON_GRADE = "eq=saturation=1.08:contrast=1.04"
 
 
 def pick_background(scene, idx, w, h, pool, allow_new=True, seed=0):
