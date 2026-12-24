@@ -246,8 +246,8 @@ def thing(s):
     if way == "hold":
         a.mark(-1, pose="hold_up", emo=s.emo, y=0).mark(s.at, pose="hold_up", emo=s.emo2)
         a.hop(s.at, 0.14).hop(s.at + 0.45, 0.09)
-        j = O.thing(name, 0.95)
-        cam = camera(s, "medium", z=1.72 if s.v else 1.58, up=1.5, d=5.3 if s.v else 6.8)
+        j = O.thing(name, 0.95 if s.v else 0.74)
+        cam = camera(s, "medium", z=1.72 if s.v else 1.62, up=1.5, d=5.3 if s.v else 6.8)
 
         def update(t):
             a.update(t)
@@ -515,7 +515,7 @@ def year(s):
     to = int(s.d["value"])
     frm = s.d.get("from")
     frm = to - 6 if frm is None or frm == to or abs(frm - to) > 150 else int(frm)
-    steps = min(6, max(2, abs(to - frm)))
+    steps = min(6, max(1, abs(to - frm)))         # (1: the year before stands beside it, never the same year twice)
     ys = [round(frm + (to - frm) * k / steps) for k in range(steps + 1)]
     gap, way = 1.25, 1 if to >= frm else -1
     cols = [T.shade(s.colors[0], 0.9), T.shade(s.colors[0], 1.25)]
@@ -1393,8 +1393,8 @@ def open_(s):
 def card(s):
     """A new chapter: its name in thick letters, the speaker shows it."""
     rows, wide, x0 = _rows(str(s.d.get("title", "")).upper(), 13), (2.9 if not s.v else 2.1), (-0.62 if not s.v else 0.0)
-    size = min([0.92] + [fit(r, 0.92, wide) for r in rows])
-    z = (1.08 if not s.v else 1.95) + (len(rows) - 1) * size * CAP * 0.62
+    size = min([0.84] + [fit(r, 0.84, wide) for r in rows])
+    z = (1.04 if not s.v else 1.95) + (len(rows) - 1) * size * CAP * 0.62
     top = sign(f"PART {s.d.get('number', 1)}", 0.44, "#ffffff", loc=(x0, 0.0, z + size * CAP * 0.5 + 0.34))
     js = []
     for k, row in enumerate(rows):

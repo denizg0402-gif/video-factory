@@ -197,7 +197,7 @@ jobs:
     needs: [guard, make, draw]
     if: always() && needs.make.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 170
     env:
       GH_TOKEN: ${{ github.token }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -234,7 +234,7 @@ jobs:
       - name: Put the 3D film together (the 2D video stays when anything is wrong)
         if: needs.draw.result != 'skipped'
         continue-on-error: true
-        timeout-minutes: 45
+        timeout-minutes: 80
         run: |
           if python toyfilm.py assemble frames; then
             K=$([ -f output/long.mp4 ] && echo long || echo short); rc=0; python qc.py $K || rc=$?
