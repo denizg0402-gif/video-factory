@@ -523,11 +523,11 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         elif i == 0 and vertical:           # the opening picture: speaker and thing, before anything else happens
             cuts = [c for c in scene_mod.cut_points(words, sec) if 1.3 <= c <= 2.6]
             head = cuts[0] if cuts else min(end, 1.9)
-            pieces.append((0.0, head, dict(act="loop", name=thing, emo2="shocked" if acting.valence(sc["narration"]) < 0 else "amazed", at=round(head * 0.5, 2))))
+            pieces.append((0.0, head, dict(act="loop", scene=variety.pick(OPENINGS if thing else OPENINGS[1:4], "opening", "short", seed=seed), name=thing, emo2="shocked" if acting.valence(sc["narration"]) < 0 else "amazed", at=round(head * 0.5, 2))))
         elif i == 0:                        # long: the promise of the cover stands on the left for three seconds
             cuts = [c for c in scene_mod.cut_points(words, sec) if 2.8 <= c <= 4.0]
             head = cuts[0] if cuts else min(end, 3.1)
-            pieces.append((0.0, head, dict(act="open", name=thing, emo2="shocked" if acting.valence(sc["narration"]) < 0 else "amazed", at=round(head * 0.45, 2))))
+            pieces.append((0.0, head, dict(act="open", scene=variety.pick(OPENINGS if thing else OPENINGS[1:4], "opening", "long", seed=seed), name=thing, emo2="shocked" if acting.valence(sc["narration"]) < 0 else "amazed", at=round(head * 0.45, 2))))
         else:
             head = 0.0
         asks = str(sc.get("ask") or "").strip()
@@ -677,6 +677,7 @@ def _people(d, here, state, rnd, place=""):
         d["hat"] = list(stagecraft.HATS[place])
 
 
+OPENINGS = ("stand", "round", "near", "crowd", "giant", "fall")                 # toy/acts.py loop() and open_()
 LAYOUTS = ("face", "giant", "hold", "duel", "peek", "crowd", "point")         # toy/acts.py cover()
 
 

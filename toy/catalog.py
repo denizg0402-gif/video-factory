@@ -223,6 +223,34 @@ elif what.startswith("covers"):   # covers0..covers2: new covers for videos that
             except Exception:  # noqa: BLE001
                 import traceback
                 print("COVER FAILED", c["id"], wide, traceback.format_exc().replace("\n", " | ")[-700:], flush=True)
+elif what == "opens":              # every staging of the first shot, upright and wide
+    import acts
+    import numpy as np
+    import flow as F
+    plan = json.load(open(os.path.join(os.path.dirname(HERE), "tests", "toy_peek_0.json"), encoding="utf-8"))
+    for k, n in enumerate(("stand", "round", "near", "crowd", "giant", "fall")):
+        for wide in (False, True):
+            try:
+                T.fresh()
+                d = dict(plan["shots"][0], act="open" if wide else "loop", scene=n, fps=60, n=132, sec=2.2, at=0.9, seed=k + 3, emo="happy", emo2="amazed", place=("store", "garage", "city", "mall", "studio", "street")[k], set_seed=k, name="burger",
+                         colors=[S.PASTEL[k], S.PASTEL[(k + 3) % 8]], accent="#ffd23e", mood="day", festive=False, main=LOOKS[(k * 5) % 12], crowd=LOOKS[:6], voice=[0.5 + 0.5 * math.sin(q * 0.35) for q in range(132)])
+                for x in ("move", "frame", "gag", "says", "ending", "way", "zoom"):
+                    d.pop(x, None)
+                w, h = (640, 360) if wide else (432, 768)
+                move = acts.build(d, not wide)
+                T.engine("CYCLES", w, h, 6)
+                fl = F.Flow(move, [0.0, 0.05, 0.45, 0.5, 1.2, 1.25, 2.0, 2.05], os.path.join(os.path.abspath(out), "tmp"), w, h)
+                pics = [fl.draw(q).rgb for q in (0, 2, 4, 6)]
+                if not wide:                    # the last shot must end where the first one begins
+                    T.fresh()
+                    move = acts.build(dict(d, ending=True), True)
+                    T.engine("CYCLES", w, h, 6)
+                    pics.append(F.Flow(move, [2.1, 2.15, 2.2], os.path.join(os.path.abspath(out), "tmp"), w, h).draw(2).rgb)
+                    print("SEAM", n, round(float(np.abs(pics[0].astype(int) - pics[-1]).mean()), 2), flush=True)
+                F.save(np.concatenate(pics, 1), os.path.join(os.path.abspath(out), f"open_{n}{'_w' if wide else ''}.jpg"), 90)
+            except Exception:  # noqa: BLE001
+                import traceback
+                print("OPENING FAILED", n, wide, traceback.format_exc().replace("\n", " | ")[-700:], flush=True)
 else:                           # sets0..sets3: a quarter of the places each, upright and wide; sets9: the backdrops of the studio
     import places
     moods, part = ["day", "warm", "day", "gold", "day", "night"], int(what[4:] or 0)

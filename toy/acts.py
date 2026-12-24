@@ -215,10 +215,13 @@ def talk(s):
 
 def loop(s):
     """The first shot of a Short and its last one: the same room, the same people, one clock. The last shot counts down to the
-    second in which the first one begins, so a replay shows no seam."""
+    second in which the first one begins, so a replay shows no seam. scene: how it is staged (toyplan.OPENINGS), another one every day."""
     end = s.d.get("ending")
     a = s.man()
     name = s.d.get("name")
+    how = s.d.get("scene", "stand")
+    if how in ("giant", "fall", "round", "near", "crowd"):
+        return _loop_more(s, a, name, how, end)
     x = -0.50 if name else 0.0      # (both stay inside the picture)
     a.mark(-9, pose="present_both" if name else "arms_up", emo=s.emo, x=x, turn=(10 if name else 0, -2, 0), face=8 if name else 0)
     if not end:
@@ -235,6 +238,63 @@ def loop(s):
             j.location.z = 0.05 * abs(math.sin(1.9 * u))
         cam(0)
         cam.cam.location.y += 0.16 * u
+    return update
+
+
+def _loop_more(s, a, name, how, end):
+    """The other stagings of loop(). Everything follows u: seconds since the first picture, below zero in the last shot."""
+    hop = max(0.55, s.at)
+    more, j = [], None
+    cam = camera(s, "wide", z=1.32, up=1.40, d=5.8, move="still")
+    if how == "giant" and name:             # a small man, a huge thing
+        a.mark(-9, pose="down", emo=s.emo, x=-0.42, y=-1.15, size=0.56, turn=(18, -14, 0), face=16, gaze=(0.6, 0.8))
+        a.mark(hop, pose="arms_up", emo=s.emo2, turn=(4, 0, 0), face=6, gaze=(0, 0))
+        j = O.thing(name, 1.75 if s.v else 1.9, loc=(0.24, 0.55, 0))
+        cam = camera(s, "wide", z=1.38, up=0.95, d=6.2, move="still")
+    elif how == "fall" and name:            # it falls into the picture beside him
+        a.mark(-9, pose="thinking", emo="thinking", x=-0.50, turn=(8, -14, 0), gaze=(0.4, 0.9), face=6)
+        a.mark(0.42, pose="stop", emo="shocked", turn=(22, 4, 0), gaze=(0.8, -0.2), dur=0.12).mark(1.05, pose=s.pose(s.emo2), emo=s.emo2, turn=(12, 0, 0), gaze=(0.3, 0))
+        a.hop(0.42, 0.16)
+        j = O.thing(name, 1.02, loc=(0.60, -0.1, 0))
+    elif how == "near":                     # the face first, then the camera goes back
+        a.mark(-9, pose="present_both" if name else "down", emo=s.emo, x=0.0, turn=(0, -2, 0))
+        a.mark(hop, pose="arms_up" if not name else "present_both", emo=s.emo2, turn=(-6, 0, 0))
+        j = O.thing(name, 0.62, loc=(0.0, -0.75, 0.28)) if name else None
+        cam = camera(s, "wide", z=1.52, up=1.55, d=3.7, move="still")
+    elif how == "crowd":                    # everybody wants to see it
+        a.mark(-9, pose="presenting", emo=s.emo, x=-0.40 if name else 0.0, y=-0.35, turn=(12, -2, 0), face=8)
+        a.mark(hop, pose=s.pose(s.emo2), emo=s.emo2, turn=(16 if name else -8, 0, 0))
+        more = crowd(s, 5, y=1.0, emo="amazed", wide=2.7, seed=31)
+        j = O.thing(name, 0.85, loc=(0.52, -0.55, 0)) if name else None
+    else:                                   # round: the camera goes round both
+        a.mark(-9, pose="hands_on_hips", emo=s.emo, x=-0.40 if name else 0.0, turn=(10, -2, 0), face=6)
+        a.mark(hop, pose=s.pose(s.emo2), emo=s.emo2, turn=(20 if name else -8, 0, 0), gaze=(0.6 if name else 0, 0))
+        j = O.thing(name, 1.02, loc=(0.52, 0.05, 0)) if name else None
+    r = -cam.cam.location.y
+
+    def update(t):
+        u = t - s.sec if end else t
+        a.update(u, t)
+        for m in more:
+            m.update(u, t)
+        if j:
+            j.rotation_euler.z = D(-14 + 12 * math.sin(1.3 * u))
+            if how == "fall":
+                q = u - 0.12
+                drop = 4.3 - 26.0 * max(0.0, q) ** 2
+                j.location.z = max(0.0, drop) if q < 0.407 else 0.20 * abs(math.sin(8.0 * (q - 0.407))) * math.exp(-4.0 * (q - 0.407))
+            elif how not in ("giant", "near"):
+                j.location.z = 0.05 * abs(math.sin(1.9 * u))
+        cam(0)
+        if how == "near":
+            cam.cam.location.y -= 0.42 * (u + 0.2)
+        elif how == "round":
+            yaw = D(-9 + 7.5 * u)
+            cam.cam.location.x, cam.cam.location.y = math.sin(yaw) * r, -math.cos(yaw) * r
+        elif how == "giant":
+            cam.cam.location.z += 0.10 * u
+        else:
+            cam.cam.location.y += 0.16 * u
     return update
 
 
@@ -1376,19 +1436,45 @@ def ask(s):
 
 
 def open_(s):
-    """The first seconds of a long video: he and the thing of the story on the right, the promise of the cover on the left."""
-    a, name = s.man(), s.d.get("name")
-    a.mark(-9, pose="present_both", emo=s.emo, x=0.55, turn=(-8, -2, 0), face=-6)
-    a.mark(max(0.8, s.at), pose=s.pose(s.emo2), emo=s.emo2, turn=(16 if name else -10, 0, 0), gaze=(0.6 if name else 0, 0)).hop(max(0.8, s.at), 0.14)
-    j = O.thing(name, 0.80, loc=(1.42, 0.0, 0.62)) if name else None
-    if name:
-        T.lathe([(0.0005, 0.62), (0.42, 0.62), (0.44, 0.59), (0.42, 0.56), (0.18, 0.52), (0.15, 0.10), (0.36, 0.03), (0.37, 0.0), (0.0005, 0.0)], T.mat(T.shade(s.colors[1], 0.8), 0.4, coat=0.4), loc=(1.42, 0.0, 0), n=48)
-    cam = camera(s, "wide", z=1.36, up=1.45, d=6.0, move="in")
+    """The first seconds of a long video: he and the thing of the story on the right, the promise of the cover on the left.
+    scene: how it is staged (toyplan.OPENINGS), another one every time."""
+    a, name, how, more, j = s.man(), s.d.get("name"), s.d.get("scene", "stand"), [], None
+    act = max(0.8, s.at)
+    cam = dict(z=1.36, up=1.45, d=6.0, move="in")
+    if how == "giant" and name:
+        a.mark(-9, pose="hands_on_hips", emo=s.emo, x=0.62, y=-1.0, size=0.62, turn=(10, -12, 0), face=10, gaze=(0.5, 0.8))
+        a.mark(act, pose="arms_up", emo=s.emo2, turn=(-6, 0, 0), gaze=(0, 0)).hop(act, 0.14)
+        j = O.thing(name, 2.0, loc=(1.38, 0.55, 0))
+        cam = dict(z=1.30, up=1.05, d=6.2, move="rise")
+    elif how == "crowd":
+        a.mark(-9, pose="presenting", emo=s.emo, x=0.98, y=-0.45, turn=(-10, -2, 0), face=-8)
+        a.mark(act, pose=s.pose(s.emo2), emo=s.emo2, turn=(8, 0, 0)).hop(act, 0.12)
+        more = crowd(s, 4, y=0.95, emo="amazed", wide=2.5, seed=31, x0=1.05)
+        j = O.thing(name, 0.62, loc=(1.62, -0.80, 0)) if name else None
+        cam = dict(z=1.36, up=1.50, d=6.0, move="side")
+    elif how == "near":
+        a.mark(-9, pose="present_both", emo=s.emo, x=0.82, turn=(-8, -2, 0), face=-6)
+        a.mark(act, pose=s.pose(s.emo2), emo=s.emo2, turn=(4, 0, 0))
+        j = O.thing(name, 0.58, loc=(1.20, -0.80, 0.42)) if name else None
+        cam = dict(z=1.46, up=1.55, d=4.5, move="out")
+    else:                                   # stand, fall, round: the thing on a little table
+        a.mark(-9, pose="present_both", emo=s.emo, x=0.55, turn=(-8, -2, 0), face=-6)
+        a.mark(act, pose=s.pose(s.emo2), emo=s.emo2, turn=(16 if name else -10, 0, 0), gaze=(0.6 if name else 0, 0)).hop(act, 0.14)
+        if name:
+            j = O.thing(name, 0.80, loc=(1.42, 0.0, 0.62))
+            T.lathe([(0.0005, 0.62), (0.42, 0.62), (0.44, 0.59), (0.42, 0.56), (0.18, 0.52), (0.15, 0.10), (0.36, 0.03), (0.37, 0.0), (0.0005, 0.0)], T.mat(T.shade(s.colors[1], 0.8), 0.4, coat=0.4), loc=(1.42, 0.0, 0), n=48)
+        cam["move"] = {"round": "orbit", "fall": "still"}.get(how, "in")
+    cam = camera(s, "wide", **cam)
 
     def update(t):
         a.update(t)
+        for m in more:
+            m.update(t)
         if j:
             j.rotation_euler.z = D(-14 + 12 * math.sin(1.3 * t))
+            if how == "fall":
+                q = t - act + 0.42
+                j.location.z = 0.62 + (max(0.0, 4.3 - 26.0 * max(0.0, q) ** 2) if q < 0.407 else 0.20 * abs(math.sin(8.0 * (q - 0.407))) * math.exp(-4.0 * (q - 0.407)))
         cam(t)
     return update
 
