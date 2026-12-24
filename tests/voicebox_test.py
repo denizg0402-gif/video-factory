@@ -54,7 +54,7 @@ calls = []
 
 def fake_read(name, texts, moods=(), out="work", prefix="", woman=False, minutes=None):
     calls.append(name)
-    if name == "chatterbox":
+    if name == os.environ.get("BROKEN"):
         return None
     res = []
     for k, t in enumerate(texts):
@@ -71,6 +71,7 @@ os.environ["VOICE_ENGINE"] = "kokoro"
 got = main.voice_all(["one two", "three four"], "x", "t_", moods=["happy", "sad"])
 check("the chosen own voice reads everything", calls == ["kokoro"] and len(got) == 2 and got[0][0][1][0] == "two" and got[0][2].exists() and got[0][1] >= 1.0, (calls, got))
 os.environ["VOICE_ENGINE"] = "edge"
+os.environ["BROKEN"] = "kokoro"
 calls.clear()
 main.VOICE_GAP = 0
 
@@ -83,7 +84,7 @@ try:
     got = main.voice_all(["one two", "three four"], "x", "u_")
 except SystemExit as e:
     got = str(e)
-check("when the web voice is gone, our own voices take over", calls == ["chatterbox", "kokoro"] and isinstance(got, list) and len(got) == 2, (calls, got))
+check("when the web voice is gone, our own voices take over", calls == ["kokoro", "chatterbox"] and isinstance(got, list) and len(got) == 2, (calls, got))
 os.environ.pop("VOICE_ENGINE")
 check("the setting is read", v.engine() in ("edge",) + v.ENGINES and json.load(open(os.path.join(ROOT, "toy", "settings.json"))).get("voice", "edge") in ("edge",) + v.ENGINES)
 print(json.dumps({"failed": FAILS}))

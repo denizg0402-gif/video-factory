@@ -10,6 +10,7 @@ import numpy as np  # noqa: E402
 from voicebox import compare  # noqa: E402
 
 MOOD = {"excited": 0.70, "amazed": 0.70, "shocked": 0.75, "happy": 0.60, "smug": 0.55, "angry": 0.70, "worried": 0.55, "sad": 0.45, "thinking": 0.50}
+PACE = {"excited": 0.05, "amazed": 0.03, "shocked": 0.04, "happy": 0.02, "angry": 0.03, "worried": -0.02, "sad": -0.06, "thinking": -0.03}      # Kokoro knows no feelings, but a feeling has a speed
 GOOD, LAST = 0.06, 0.14       # share of wrong words: up to GOOD it is taken at once, up to LAST after three tries
 RATE = 44100
 
@@ -25,7 +26,7 @@ def speaker(name, woman):
         pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
 
         def say(text, mood, seed):
-            parts = [r.audio.numpy() for r in pipe(text, voice="af_heart" if woman else "am_michael", speed=1.10 + 0.02 * (seed % 3))]
+            parts = [r.audio.numpy() for r in pipe(text, voice="af_heart" if woman else "am_michael", speed=1.06 + PACE.get(mood, 0.0) + 0.02 * (seed % 10))]
             return np.concatenate(parts), 24000
         return say
     import torch

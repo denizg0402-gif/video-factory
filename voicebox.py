@@ -20,7 +20,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = pathlib.Path(os.environ.get("VOICEBOX_HOME", os.path.expanduser("~/voicebox")))
-ENGINES = ("chatterbox", "kokoro")
+ENGINES = ("kokoro", "chatterbox")
 CHATTERBOX = "git+https://github.com/resemble-ai/chatterbox.git"
 CPU = ["--index-url", "https://download.pytorch.org/whl/cpu"]
 _dead = set()
@@ -124,6 +124,36 @@ def _python():
     return HOME / "bin" / "python"
 
 
+def _env():
+    e = dict(os.environ, HF_HOME=str(HOME / "hf"), TOKENIZERS_PARALLELISM="false")
+    if (HOME / "frozen").exists():
+        e["HF_HUB_OFFLINE"] = "1"
+    return e
+
+
+def _frozen():
+    """The whole program with its libraries and its voice, exactly as it was tested on 24 Dec 2026, from our own release "models": nothing
+    that changes or disappears outside (PyPI, Hugging Face) can stop the voice. False: not there or not fitting, then it is installed anew."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    if not repo or os.environ.get("NO_FROZEN"):
+        return False
+    try:
+        HOME.mkdir(parents=True, exist_ok=True)
+        subprocess.run([sys.executable, "-m", "venv", str(HOME)], check=True, capture_output=True, timeout=120)
+        lib = HOME / "lib" / f"python{sys.version_info[0]}.{sys.version_info[1]}" / "site-packages"
+        url = f"https://github.com/{repo}/releases/download/models/voicebox_kokoro_py{sys.version_info[0]}{sys.version_info[1]}.tar.zst"
+        subprocess.run(["bash", "-c", 'set -o pipefail; curl -fsSL --retry 3 "$1" | tar --zstd -xf - -C "$2"', "x", url, str(HOME)], check=True, capture_output=True, timeout=600)
+        if not lib.is_dir():
+            return False
+        (HOME / "frozen").write_text("1")
+        subprocess.run([str(_python()), "-c", "import torch, kokoro, faster_whisper"], check=True, capture_output=True, timeout=300, env=_env())
+        return True
+    except (OSError, subprocess.SubprocessError) as e:
+        print("voicebox: our own store does not work:", str(getattr(e, "stderr", b"") or e)[-160:])
+        subprocess.run(["rm", "-rf", str(HOME)], check=False)
+        return False
+
+
 def install(name, minutes=14):
     """Puts the program into ~/voicebox. True when it is there."""
     mark = HOME / f"ready_{name}"
@@ -132,14 +162,19 @@ def install(name, minutes=14):
     if name in _dead:
         return False
     t0 = time.time()
+    if name == "kokoro" and _frozen():
+        mark.write_text("frozen")
+        print(f"voicebox: {name} from our own store in {time.time() - t0:.0f} s")
+        return True
     try:
         def run(*cmd, sec=600):
             subprocess.run([str(c) for c in cmd], check=True, capture_output=True, text=True, timeout=sec)
         if not _python().exists():
+            HOME.mkdir(parents=True, exist_ok=True)
             run(sys.executable, "-m", "venv", HOME)
             run(_python(), "-m", "pip", "install", "-q", "-U", "pip", "wheel", "setuptools<81")
             run(_python(), "-m", "pip", "install", "-q", "torch==2.6.0", "torchaudio==2.6.0", *CPU)
-        run(_python(), "-m", "pip", "install", "-q", *([CHATTERBOX] if name == "chatterbox" else ["kokoro>=0.9.4", "soundfile"]), "faster-whisper", sec=60 * minutes)
+        run(_python(), "-m", "pip", "install", "-q", *([CHATTERBOX] if name == "chatterbox" else ["kokoro==0.9.4", "soundfile"]), "faster-whisper", sec=60 * minutes)
         mark.write_text("ok")
         print(f"voicebox: {name} installed in {time.time() - t0:.0f} s")
         return True
@@ -160,7 +195,7 @@ def read(name, texts, moods=(), out="work", prefix="voice_", woman=False, minute
     words = sum(len(t.split()) for t in texts)
     limit = 60 * (minutes or max(15, words / 14))       # (measured: 100 words take 3.6 minutes with Chatterbox; twice that is the end)
     try:
-        r = subprocess.run([str(_python()), os.path.join(HERE, "voicebox_worker.py"), str(job)], timeout=limit, capture_output=True, text=True)
+        r = subprocess.run([str(_python()), os.path.join(HERE, "voicebox_worker.py"), str(job)], timeout=limit, capture_output=True, text=True, env=_env())
         for line in (r.stdout or "").splitlines():
             if line.startswith("VOICE"):
                 print(" ", line[:300])

@@ -27,6 +27,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: bash full_ffmpeg.sh && pip install -q -r requirements.txt
       - name: Read
+        env: {NO_FROZEN: "1"}
         run: |
           mkdir -p voice; S=$(grep -oE "[SL]0[0-9]_[a-z_]*" tests/voice_trigger.txt | head -1)
           grep -q "${{ matrix.engine }}" tests/voice_trigger.txt || { echo skip > voice/skip.txt; exit 0; }
@@ -34,6 +35,18 @@ jobs:
           free -g | head -2
           for f in $(ls work/voice_*.wav | sort -V); do echo "file '$PWD/$f'"; done > l.txt
           ffmpeg -loglevel error -y -f concat -safe 0 -i l.txt -c:a aac -b:a 160k voice/voice_${{ matrix.engine }}.m4a; cp work/voice_done.json voice/voice_${{ matrix.engine }}.json
+      - name: Keep the tested program in our own store
+        if: matrix.engine == 'kokoro'
+        env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+        run: |
+          grep -q keep tests/voice_trigger.txt || exit 0
+          grep -q "kokoro ok" voice/log_kokoro.txt || exit 1
+          ~/voicebox/bin/python -m pip freeze > voice/freeze.txt; du -sh ~/voicebox/lib ~/voicebox/hf
+          find ~/voicebox/lib -name __pycache__ -prune -exec rm -rf {} +
+          tar -C ~/voicebox -cf - lib hf | zstd -9 -T0 -o voicebox_kokoro_py312.tar.zst; ls -la voicebox_kokoro_py312.tar.zst
+          gh release upload models voicebox_kokoro_py312.tar.zst --clobber
+          # and now the way the daily run will take: from the store, without the outside world
+          rm -rf ~/voicebox ~/.cache/huggingface work; python voicebox.py try kokoro S08_lamborghini work 2>&1 | tee voice/log_store.txt; grep -q "from our own store" voice/log_store.txt && grep -q "kokoro ok" voice/log_store.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "voice-${{ matrix.engine }}", path: voice, retention-days: 3}
