@@ -64,6 +64,13 @@ def cost(a, b):
 
 def compare(script, heard):
     """heard: [(word, start, end)]. Returns (share of wrong words, [(script word, start, end)])."""
+    joined = []
+    for w, s, e in heard:                       # the listener writes '15' ',000' as two words
+        if joined and re.match(r"[,.]\d", w) and re.search(r"\d$", joined[-1][0]):
+            joined[-1] = (joined[-1][0] + w, joined[-1][1], e)
+        else:
+            joined.append((w, s, e))
+    heard = joined
     a = tokens(script)
     b = [(t, k) for k, w in enumerate(heard) for t, _ in tokens(w[0])]
     n, m = len(a), len(b)

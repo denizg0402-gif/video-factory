@@ -31,6 +31,7 @@ def heard(text, t=0.3):
 wrong, words = v.compare("Then Jobs borrowed 15,000 dollars. Twelve days later, Wozniak stayed.", heard("Then Jobs borrowed $15,000 12 days later Wosniak stayed"))
 check("numbers, money and a name written differently are the same words", wrong < 0.05, wrong)
 check("every word of the script gets a time, in order", [w[0] for w in words] == "Then Jobs borrowed 15,000 dollars. Twelve days later, Wozniak stayed.".split() and all(a[2] <= b[1] + 1e-6 for a, b in zip(words, words[1:])), words)
+check("a number in two pieces is one number", v.compare("He borrowed 15,000 dollars.", [("He", 0, .2), ("borrowed", .2, .5), ("$15", .5, .8), (",000.", .8, 1.2)])[0] == 0.0)
 check("a skipped sentence is noticed", v.compare("He sold it. Nobody wanted the company anymore.", heard("He sold it"))[0] > 0.4)
 check("a wrong number is noticed", v.compare("It cost 700,000 dollars.", heard("It cost $70,000"))[0] > 0.2)
 check("invented words are noticed", v.compare("He sold it for one dollar.", heard("He sold it for one dollar uh uh thank you for watching"))[0] > 0.5)

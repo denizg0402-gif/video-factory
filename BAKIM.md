@@ -112,6 +112,11 @@ Her video önce 2D yapılır, sonra 18 makine aynı hikâyeyi 3D çizer (4K, san
 Üst üste iki 3D denemesi olmazsa otomasyon kendiliğinden daha hafif ayara iner (4K 60 → 1080p 60 → 1080p 30). Elle değiştirmek için
 `toy/settings.json`. Kapak düzeni, yüz ifadesi, açılış sahnesi, mekân ve renkler her videoda değişir (variety.py; kayıt: produced.json "style").
 
+## Ses (voicebox.py)
+Anlatıcının sesi `toy/settings.json` içindeki `"voice"` ile seçilir: `edge` (Microsoft'un ücretsiz web sesi), `chatterbox` ya da `kokoro`
+(ikisi de kendi makinemizde çalışır, lisansları para kazanan videoya izin verir). Seçilen ses o gün çalışmazsa sıradaki devreye girer; bir
+videoda asla iki ses olmaz. Kendi seslerimizde bir dinleyici her sahneyi yazıya döker; kelime eksikse sahne yeniden okunur.
+
 ## Yükleme yarıda kalırsa
 Bitmiş video çöpe gitmez: sıradaki çalıştırma onu indirme sayfasından alıp tekrar yükler ("again" işi). İş kırmızı görünür ve bildirim gelir.
 
