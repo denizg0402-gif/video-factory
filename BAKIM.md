@@ -56,7 +56,7 @@ Actions > Dry run > Artifacts altından indirilebilir.
 
 1. https://github.com/denizg0402-gif/video-factory/actions/workflows/yt_connect.yml adresini aç.
 2. **Run workflow** > yeşil **Run workflow**.
-3. Gelen bildirimdeki kodu https://www.google.com/device adresine yaz, noobhavali hesabını seç, izin ver.
+3. Gelen bildirimdeki kodu https://www.google.com/device adresine yaz, kanalın bağlı olduğu hesabı seç, izin ver.
 
 ## Bir videoyu elle başlatma
 

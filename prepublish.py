@@ -136,10 +136,21 @@ def clean_title(text, limit=100):
     return shorten(t.rstrip(" #|-\u2013\u2014,:;"), limit)
 
 
+def _ads(text):
+    """Words that cost a video its advertising (the studio's list)."""
+    try:
+        import studio
+        return studio.ad_words(str(text or ""))
+    except Exception as e:  # noqa: BLE001
+        print("ad word list not readable:", str(e)[:80])
+        return []
+
+
 def title_problems(text):
     """[] when a title may go out."""
     t = str(text or "")
-    bad = [b for b in wording(t) if not b.startswith("a word is repeated")]
+    bad = ["a word advertisers avoid (" + ", ".join(_ads(t)) + ")"] if _ads(t) else []
+    bad += [b for b in wording(t) if not b.startswith("a word is repeated") and not re.match(r"it breaks off \((WITH|FOR|TO|FROM|BY|INTO|THAT)\)", b)]      # ('... Not to Play With' is a whole sentence)
     if "#" in re.sub(r"#\d", "", t):
         bad.append("a hashtag in the title")
     if len(t) < 12:
@@ -279,6 +290,8 @@ def gate(kind, out=OUT, repaint=None):
             json.dump(reps, fh, indent=1, ensure_ascii=False)
     # blocked: it is uploaded, but nobody sees it before the owner has looked at it
     hold = [h for h in meta.get("hold") or [] if not str(h).startswith("yayın kapısı")]
+    if not _ads(now + " " + str(meta.get("description") or "").split("\n")[0]):       # the studio held it for a word that is gone now
+        hold = [h for h in hold if not str(h).startswith("başlıkta/açıklamada reklam dostu olmayan")]
     if stop:
         hold.append("yayın kapısı: " + " | ".join(stop)[:240])
     if hold or meta.get("hold"):

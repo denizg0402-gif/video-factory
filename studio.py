@@ -367,6 +367,11 @@ def decide(kind, out=None):
     ph, pw = inspect_policy(meta, m.get("script", ""), previous)
     holds += ph
     warns += pw
+    try:    # a copy of one of the last videos: same cover layout, face, opening, place, colours (variety.py)
+        import variety
+        warns += variety.report((variety.history(kind) or [{}])[-1], kind)
+    except Exception as e:  # noqa: BLE001
+        print("variety check skipped:", str(e)[:100])
     prod = m.get("producer_overall")
     if isinstance(prod, (int, float)) and prod < HOLD_PRODUCER_BELOW:
         holds.append(f"yapımcı puanı düşük ({prod}/10)")
