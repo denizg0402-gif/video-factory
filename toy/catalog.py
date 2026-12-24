@@ -137,7 +137,6 @@ elif what == "flow":            # are the computed pictures between two drawn on
             F.save(np.concatenate([got, mid, a.rgb], 1), os.path.join(os.path.abspath(out), f"flow_{name}_{int(gap * 1000)}.jpg"), 92)
     for w_, h_, n in ((1440, 2560, 2), (1440, 2560, 3), (1440, 2560, 4), (1920, 1080, 2), (1920, 1080, 3), (1920, 1080, 4)):     # speed and noise at the size of the film
         T.fresh()
-        T.engine("CYCLES", w_, h_, n)
         move = acts.build(dict(base, act="talk", place="store", extras=3), h_ > w_)
         T.engine("CYCLES", w_, h_, n)
         fl = F.Flow(move, [0.4, 0.45, 0.5, 0.55], os.path.join(os.path.abspath(out), "tmp"), w_, h_)
@@ -171,15 +170,22 @@ elif what == "bench":           # where do the seconds go?
             bpy.ops.render.render(write_still=True)
             times.append(time.time() - t0)
         print(f"BENCH {name}: first {times[0]:.1f}s, then {sum(times[1:]) / 3:.1f}s", flush=True)
-else:
-    moods = list(S.MOODS)
-    for k, n in enumerate(S.PLACES):
-        T.fresh()
-        up = S.build(n, moods[k % len(moods)] if n not in ("studio", "store") else "day", k + 3, (S.PASTEL[k % 8], S.PASTEL[(k + 3) % 8]), festive=n in ("home",))
-        a = A.Actor(LOOKS[k % 12], "p", k, voice=[0.6] * 48)
-        a.mark(-3, pose=list(A.POSES)[(k * 3) % 17], emo=list(A.MOODS)[k % 10], turn=(8, 0, 0))
-        a.update(1.0)
-        if up:
-            up(1.0)
-        T.camera((0.25, -5.6, 1.55), (0, 0, 1.45), 50)
-        shoot(f"set_{k:02d}_{n}", 540, 960, 8)
+else:                           # sets0..sets3: a quarter of the places each, upright and wide; sets9: the backdrops of the studio
+    import places
+    moods, part = ["day", "warm", "day", "gold", "day", "night"], int(what[4:] or 0)
+    names = [("studio", k) for k in range(8)] if part == 9 else [(n, 3 + k) for k, n in enumerate(list(S.PLACES) + list(places.PLACES2)) if k % 4 == part]
+    for k, (n, seed) in enumerate(names):
+        for wide in (False, True):
+            try:
+                T.fresh()
+                up = S.build(n, moods[(k + part) % 6] if n not in ("studio", "store") else "day", seed, (S.PASTEL[(k + part) % 8], S.PASTEL[(k + part + 3) % 8]))
+                a = A.Actor(LOOKS[(k + 3 * part) % 12], "p", k, voice=[0.6] * 48)
+                a.mark(-3, pose=list(A.POSES)[(k * 3) % 17], emo=list(A.MOODS)[k % 10], turn=(8, 0, 0))
+                a.update(1.0)
+                if up:
+                    up(1.0)
+                T.camera((0.25, -4.9 if not wide else -4.2, 1.55), (0, 0, 1.45 if not wide else 1.25), 50, vertical=not wide)
+                shoot(f"set{part}_{k:02d}_{n}{'_w' if wide else ''}", *((640, 360) if wide else (432, 768)), 8)
+            except Exception as e:  # noqa: BLE001
+                import traceback
+                print("PLACE FAILED", n, traceback.format_exc().replace("\n", " | ")[-600:], flush=True)

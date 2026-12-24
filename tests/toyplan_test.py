@@ -41,9 +41,11 @@ def spoken(text, wps=3.05):
 
 source = open(os.path.join(ROOT, "toy", "acts.py"), encoding="utf-8").read()
 acts = set(re.findall(r"[a-z]+", re.search(r"for f in \(([^)]*)\)", source).group(1)))
-places = set(re.findall(r'"(\w+)": \w+', re.search(r"PLACES = \{(.*?)\}", open(os.path.join(ROOT, "toy", "sets.py"), encoding="utf-8").read(), re.S).group(1)))
+places = set()
+for name, table in (("sets.py", "PLACES"), ("places.py", "PLACES2")):
+    places |= set(re.findall(r'"(\w+)": [\w_]+', re.search(table + r" = \{(.*?)\}\n", open(os.path.join(ROOT, "toy", name), encoding="utf-8").read(), re.S).group(1)))
 models = set(re.findall(r'"(\w+)": _\w+', open(os.path.join(ROOT, "toy", "things.py"), encoding="utf-8").read()))
-for name in ("toy.py", "actor.py", "sets.py", "things.py", "acts.py", "film.py", "catalog.py"):
+for name in ("toy.py", "actor.py", "sets.py", "things.py", "acts.py", "film.py", "catalog.py", "flow.py", "kit.py", "places.py"):
     ast.parse(open(os.path.join(ROOT, "toy", name), encoding="utf-8").read())
 check("the toy box knows today's objects", json.loads(json.dumps(toyplan.vocab())) == json.load(open(os.path.join(ROOT, "toy", "vocab.json"), encoding="utf-8")),
       "run: python toyplan.py")

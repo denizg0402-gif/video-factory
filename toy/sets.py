@@ -315,6 +315,82 @@ def studio(mood, seed, colors):
     for k in range(len(prof) - 1):
         f.append((2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2))
     T._add("sweep", v, f, c)
+    return _backdrop(seed % 8, seed, colors)
+
+
+def _backdrop(kind, seed, colors):
+    """What makes the coloured sweep lively, always in tones of the same colour so that numbers stay readable. Returns update(t) or None."""
+    rnd = random.Random(seed)
+    light, dark, y = T.mat(T.shade(colors[0], 1.16), 0.75), T.mat(T.shade(colors[0], 0.86), 0.75), 3.30
+    flat = (D(90), 0, 0)
+    if kind == 0:                                   # rings around the middle
+        j = T.joint("rings", (0, y, 2.3))
+        for k in range(5):
+            T.lathe([(0.9 + 1.0 * k, 0.0), (0.9 + 1.0 * k, 0.05), (1.4 + 1.0 * k, 0.05), (1.4 + 1.0 * k, 0.0)], light, j, n=72).rotation_euler = flat
+        return lambda t: setattr(j, "scale", (1 + 0.03 * math.sin(1.5 * t),) * 3)
+    if kind == 1:                                   # sun rays that turn slowly
+        j = T.joint("rays", (0, y + 0.10, 2.0))
+        v, f = [], []
+        for k in range(14):
+            a, b, i = 2 * math.pi * k / 14, 2 * math.pi * (k + 0.5) / 14, len(v)
+            v += [(0, 0, 0), (14 * math.cos(a), 0, 14 * math.sin(a)), (14 * math.cos(b), 0, 14 * math.sin(b))]
+            f.append((i, i + 1, i + 2))
+        T._add("rays", v, f, light, j, smooth=False)
+        return lambda t: setattr(j, "rotation_euler", (0, 0.10 * t, 0))
+    if kind == 2:                                   # big dots
+        for r in range(8):
+            for q in range(-6, 7):
+                T.lathe([(0.001, 0.03), (0.30, 0.03), (0.30, 0.0)], light, loc=(q * 1.15 + 0.57 * (r % 2), y, 0.75 + r * 0.95), n=32).rotation_euler = flat
+        return None
+    if kind == 3:                                   # toys floating in the background
+        j, out = [T.mat(c, 0.4, coat=0.4) for c in (colors[1 % len(colors)], "#ffffff", T.shade(colors[0], 1.3))], []
+        for k in range(12):
+            x, z, s, m = rnd.uniform(-4.4, 4.4), rnd.uniform(0.5, 6.0), rnd.uniform(0.14, 0.34), j[k % 3]
+            if k % 3 == 0:
+                o = T.ball(s, m, loc=(x, 2.4, z), n=26)
+            elif k % 3 == 1:
+                o = T.lathe([(s * 0.62, -s * 0.3), (s, -s * 0.3), (s, s * 0.3), (s * 0.62, s * 0.3), (s * 0.62, -s * 0.3)], m, loc=(x, 2.4, z), n=36)
+            else:
+                o = T.block((1.4 * s,) * 3, m, loc=(x, 2.4, z), bevel=0.05)
+            out.append((o, z, rnd.uniform(0, 6), rnd.uniform(-0.6, 0.6)))
+
+        def update(t):
+            for o, z, ph, v in out:
+                o.location.z = z + 0.14 * math.sin(1.1 * t + ph)
+                o.rotation_euler = (0.5 + v * t, 0.4 + 0.7 * v * t, ph)
+        return update
+    if kind == 4:                                   # slanted stripes
+        for k in range(-9, 10):
+            T.block((0.62, 0.03, 16), light if k % 2 else dark, loc=(k * 1.24, y + 0.05, 5), rot=(0, D(28), 0), bevel=0)
+        return None
+    if kind == 5:                                   # an arch with steps, like a shop window
+        for k, (r, m) in enumerate(((2.9, light), (2.35, dark), (1.8, light))):
+            pts = [(r * math.cos(math.pi * q / 30), 1.6 + r * math.sin(math.pi * q / 30)) for q in range(31)]
+            v = [(x, 3.05 - 0.05 * k, z) for x, z in pts] + [(-r, 3.05 - 0.05 * k, 0), (r, 3.05 - 0.05 * k, 0)]
+            T._add("arch", v, [tuple(range(len(v)))], m, smooth=False)
+        for q in (-1, 1):
+            T.lathe([(0.55, 0), (0.55, 0.42), (0.50, 0.46), (0.001, 0.46)], light, loc=(q * 2.3, 2.0, 0), n=40)
+            T.ball(0.30, T.mat(colors[1 % len(colors)], 0.35, coat=0.5), loc=(q * 2.3, 2.0, 0.76), n=30)
+        return None
+    if kind == 6:                                   # skyline of blocks
+        for k in range(19):
+            h = rnd.uniform(0.7, 3.4)
+            T.block((0.62, 0.3, h), light if k % 2 else dark, loc=(-5.9 + k * 0.655, 3.0, h / 2), bevel=0.03)
+        return None
+    waves = []                                      # paper waves
+    for k in range(4):
+        v, f = [], []
+        for q in range(61):
+            x = -10 + q / 3
+            v += [(x, 0, -8), (x, 0, 0.22 * math.sin(1.5 * x + k))]
+            if q:
+                f.append((2 * q - 2, 2 * q, 2 * q + 1, 2 * q - 1))
+        waves.append((T._add("wave", v, f, T.mat(T.shade(colors[0], 0.84 + 0.10 * k), 0.75), loc=(0, 3.1 - 0.10 * (3 - k), 4.6 - 0.95 * (3 - k)), smooth=False), k))
+
+    def update(t):
+        for o, k in waves:
+            o.location.x = 0.35 * math.sin(0.7 * t + k)
+    return update
 
 
 def court(mood, seed, colors):
@@ -438,8 +514,12 @@ PLACES = {"office": office, "street": street, "city": city, "store": store, "fac
 
 def build(name, mood="day", seed=1, colors=("#3f8efc", "#f2b134"), festive=False):
     """Lights and place. Returns update(t) or None."""
+    import kit
+    import places
+    kit.forget()
+    kit.GLOW = {"night": 2.2, "crisis": 1.2, "warm": 0.8}.get(mood, 0.0)
     lights(mood)
-    up = PLACES.get(name, studio)(mood, seed, colors)
+    up = (PLACES.get(name) or places.PLACES2.get(name) or studio)(mood, seed, colors)
     if festive and name != "studio":
         import things
         things.thing("tree", 2.5, loc=(-1.75, 2.0, 0))
