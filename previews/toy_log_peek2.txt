@@ -1,0 +1,2 @@
+SHOT 0 card: 1 pictures, 2.2s each
+DRAWN 1 pictures in 2s

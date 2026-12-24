@@ -1,0 +1,2 @@
+SHOT 0 thing: 1 pictures, 1.7s each
+DRAWN 1 pictures in 2s

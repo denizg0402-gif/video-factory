@@ -1,0 +1,2 @@
+SHOT 0 year: 1 pictures, 1.2s each
+DRAWN 1 pictures in 1s
