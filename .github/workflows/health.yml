@@ -42,16 +42,7 @@ jobs:
           fi
           python rescue.py   # second chance: a slow video switches to its backup title / thumbnail once
           python yt_trends.py || true   # which brands are watched in business stories on YouTube this week
-          git config user.name "video-factory"
-          git config user.email "bot@users.noreply.github.com"
-          for f in produced.json stats.json video_stats.json yt_state.json rescue_log.json viewer_requests.json strategy.json lessons.json workshop_history.json yt_trends.json; do
-            if [ -f "$f" ]; then git add "$f"; fi
-          done
-          git add -A rescue 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "channel stats"
-            git pull --rebase -X theirs && git push
-          fi
+          bash save.sh "channel stats" produced.json stats.json video_stats.json yt_state.json rescue_log.json viewer_requests.json strategy.json lessons.json workshop_history.json yt_trends.json rescue
       - run: python health.py
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

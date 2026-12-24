@@ -35,10 +35,4 @@ jobs:
         run: |
           python status_page.py
           if [ "${{ inputs.diag }}" = "true" ]; then python yt_diag.py; fi
-          git config user.name "video-factory"
-          git config user.email "bot@users.noreply.github.com"
-          if [ -f DURUM.md ]; then git add DURUM.md; fi
-          if ! git diff --cached --quiet; then
-            git commit -m "status page"
-            git pull --rebase -X theirs && git push
-          fi
+          bash save.sh "status page" DURUM.md

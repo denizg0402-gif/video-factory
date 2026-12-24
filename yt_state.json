@@ -12,13 +12,13 @@
    "kind": "long",
    "date": "2026-12-17",
    "alt_titles": [
-    "Montgomery Ward Turned 2.4\u202fMillion Booklets Into a Christmas Legend",
-    "The 2.4\u202fMillion Booklet Blitz No One Saw Coming at Montgomery Ward",
-    "Why Montgomery Ward\u2019s Tiny Reindeer Story Outlived Its Catalog Empire"
+    "Montgomery Ward Turned 2.4 Million Booklets Into a Christmas Legend",
+    "The 2.4 Million Booklet Blitz No One Saw Coming at Montgomery Ward",
+    "Why Montgomery Ward’s Tiny Reindeer Story Outlived Its Catalog Empire"
    ],
    "thumb": "",
    "done": "swapped",
-   "old_title": "How Montgomery Ward\u2019s Cost\u2011Cut Became the Rudolph Phenomenon",
+   "old_title": "How Montgomery Ward’s Cost‑Cut Became the Rudolph Phenomenon",
    "views_at_swap": 0
   },
   {
@@ -48,9 +48,9 @@
    "kind": "short",
    "date": "2026-12-20",
    "alt_titles": [
-    "Inside Tyco\u2019s 1996 Toy Frenzy That Made Elmo $7,100 Worth",
-    "Why Tyco\u2019s $28.99 Plush Became a $1,500 Scalper Goldmine",
-    "How Tyco\u2019s Elmo Triggered a $18,500 Radio Auction Shock"
+    "Inside Tyco’s 1996 Toy Frenzy That Made Elmo $7,100 Worth",
+    "Why Tyco’s $28.99 Plush Became a $1,500 Scalper Goldmine",
+    "How Tyco’s Elmo Triggered a $18,500 Radio Auction Shock"
    ],
    "thumb": "",
    "done": "fine (1171 views)"
@@ -60,7 +60,7 @@
    "kind": "long",
    "date": "2026-12-21",
    "alt_titles": [
-    "Tiger Electronics\u2019 Furby Boom: 14 Million Units Sold in 1999",
+    "Tiger Electronics’ Furby Boom: 14 Million Units Sold in 1999",
     "Tiger Electronics Turned a $35 Toy Into a $300 Holiday Frenzy",
     "Inside Tiger Electronics' 1998 Furby Launch That Sparked 27 Million Sales"
    ],
@@ -73,7 +73,7 @@
    "date": "2026-12-22",
    "alt_titles": [
     "Boardroom Tales: How a 2005 Elf Book Built a Million-Dollar Empire",
-    "Boardroom Tales The 2008 Triple Award Elf That Parents Couldn\u2019t Stop Sharing"
+    "Boardroom Tales The 2008 Triple Award Elf That Parents Couldn’t Stop Sharing"
    ],
    "thumb": "",
    "done": "fine (433 views)"
@@ -83,7 +83,8 @@
    "kind": "long",
    "date": "2026-12-23",
    "alt_titles": [],
-   "thumb": "rescue/gV4IMbVYvgM.jpg"
+   "thumb": "",
+   "done": "corrected"
   },
   {
    "id": "tRqkT1qcFBc",
@@ -104,6 +105,76 @@
   "_j52DEOXdFE",
   "gTIyctHjk2c",
   "z9sDyhk604s",
-  "NNnSHo8qo8I"
+  "NNnSHo8qo8I",
+  "gTIyctHjk2c#2",
+  "z9sDyhk604s#2",
+  "NNnSHo8qo8I#2",
+  "TGFO0evucHw#2",
+  "6mHMEUkl4wE#2",
+  "lo746iHr8iA#2",
+  "0U-zb6Gxg8M#2",
+  "uzSCB72gQ0o#2",
+  "gV4IMbVYvgM#2"
+ ],
+ "page": {
+  "banner": "d0d71c55d0aaf5ae",
+  "watermark": "e62757a29bd9c8bb",
+  "words": "\"business stories\" \"true business stories\" \"business documentary\" \"company history\" \"brand stories\" \"history of brands\" \"animated documentary\" \"3d animation\" \"how companies started\" \"business explained\" \"entrepreneur stories\" \"biggest business mistakes\" \"business shorts\" \"boardroom tales\""
+ },
+ "longs": [
+  {
+   "id": "6mHMEUkl4wE",
+   "title": "How Nokia Ruled Phones and Lost the Crown",
+   "name": "Nokia",
+   "tags": []
+  },
+  {
+   "id": "0U-zb6Gxg8M",
+   "title": "7 Lessons From Starbucks' $30 Billion Empire",
+   "name": "Starbucks",
+   "tags": []
+  },
+  {
+   "id": "lo746iHr8iA",
+   "title": "How the iPhone Turned Apple Into an Empire",
+   "name": "Apple",
+   "tags": []
+  },
+  {
+   "id": "uzSCB72gQ0o",
+   "title": "How Nike Really Makes Its Money",
+   "name": "Nike",
+   "tags": []
+  },
+  {
+   "id": "TGFO0evucHw",
+   "title": "The $12 Billion Mystery Behind Spotify's Rise",
+   "name": "Spotify",
+   "tags": []
+  },
+  {
+   "id": "NNnSHo8qo8I",
+   "title": "Rudolph Was Invented by a Department Store",
+   "name": "Montgomery Ward",
+   "tags": []
+  },
+  {
+   "id": "z9sDyhk604s",
+   "title": "How Cabbage Patch Kids Took Over Christmas 1983",
+   "name": "Cabbage Patch Kids",
+   "tags": []
+  },
+  {
+   "id": "gTIyctHjk2c",
+   "title": "Why Stores Ran Out of Furbies in 1998",
+   "name": "Furby",
+   "tags": []
+  },
+  {
+   "id": "gV4IMbVYvgM",
+   "title": "How BlackBerry Went From 43 Percent of America to Less Than 1",
+   "name": "BlackBerry",
+   "tags": []
+  }
  ]
 }

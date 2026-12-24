@@ -43,10 +43,5 @@ jobs:
       - name: Save the bank
         if: always()   # what is finished is kept even when the shift is stopped
         run: |
-          git config user.name "video-factory"
-          git config user.email "bot@users.noreply.github.com"
           git rm -rq --cached bank/_log 2>/dev/null || true; rm -rf bank/_log
-          git add -A bank/ writers.json 2>/dev/null || git add -A bank/ 2>/dev/null || true
-          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-          git commit -m "script bank"
-          git pull --rebase -X theirs && git push
+          bash save.sh "script bank" bank writers.json
