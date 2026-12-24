@@ -150,7 +150,7 @@ def call_groq(prompt):
                 "messages": [{"role": "user", "content": prompt}]}
         if "gpt-oss" in model:
             # fewer hidden tokens -> fewer rate limits; only the desk that hunts untruths may think longer
-            body["reasoning_effort"] = effort if "SOURCE DESK" in prompt else "low"
+            body["reasoning_effort"] = "medium" if "SOURCE DESK" in prompt else "low"
 
         def go():
             r = requests.post(url, headers=headers, json=body, timeout=120)
@@ -310,7 +310,7 @@ def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000, effort=
             url = "https://api.groq.com/openai/v1/chat/completions" if groq else "https://openrouter.ai/api/v1/chat/completions"
             body = {"model": model, "temperature": temperature, "messages": [{"role": "user", "content": prompt}]}
             if groq and "gpt-oss" in model:
-                body["reasoning_effort"] = "medium"
+                body["reasoning_effort"] = effort
             if not groq:
                 body.update(max_tokens=max_tokens, reasoning={"effort": effort})  # (thinking without end left an empty answer)
             r = requests.post(url, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=timeout)
