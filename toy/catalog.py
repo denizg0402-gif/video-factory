@@ -76,26 +76,27 @@ elif what == "brand":           # the channel's own pictures: profile and banner
     import acts
     boss = json.load(open(os.path.join(HERE, "boss.json"), encoding="utf-8"))
     T.fresh()
-    S.build("studio", "day", 1, ("#3b5fb8", "#ffd23e"))
+    S.build("studio", "day", 1, ("#f2b134", "#ffd23e"))
     a = A.Actor(boss, "boss", 3)
     a.blinks = []
     a.mark(-3, pose="down", emo="happy", turn=(-9, -2, -4), gaze=(0.15, 0.1))
     a.update(1.0)
-    T.camera((0.0, -3.55, 1.60), (0, 0, 1.40), 50)
+    T.camera((0.0, -2.05, 1.62), (0, 0, 1.46), 50)
     bpy.context.scene.camera.data.dof.use_dof = False
     shoot("profile", 1000, 1000, 48)
     T.fresh()
     S.build("city", "warm", 4, ("#3b5fb8", "#ffd23e"))
-    who = [(boss, -2.12, -0.75, 1.0, "presenting", "happy", 10)] + [(LOOKS[k], x, y, 0.98, pose, emo, turn) for k, x, y, pose, emo, turn in (
-        (3, -3.10, 0.10, "hands_on_hips", "smug", 12), (7, -3.95, -0.25, "wave", "happy", 14), (5, -4.85, 0.15, "thumbs_up", "excited", 16), (8, 2.98, -0.10, "wave", "happy", -12),
-        (0, 3.85, 0.15, "arms_up", "excited", -14), (10, 4.70, -0.15, "thumbs_up", "happy", -16), (2, 5.55, 0.2, "flex", "excited", -18), (4, -5.75, -0.1, "arms_up", "happy", 18))]
+    who = [(boss, -2.10, -0.75, 1.0, "presenting", "happy", 10)] + [(LOOKS[k], x, y, 0.98, pose, emo, turn) for k, x, y, pose, emo, turn in (
+        (3, -3.10, 0.10, "hands_on_hips", "smug", 12), (7, -3.95, -0.25, "wave", "happy", 14), (5, -4.85, 0.15, "thumbs_up", "excited", 16), (8, 3.32, -0.10, "wave", "happy", -12),
+        (0, 4.22, 0.15, "arms_up", "excited", -14), (10, 5.08, -0.15, "thumbs_up", "happy", -16), (2, 5.9, 0.2, "flex", "excited", -18), (4, -5.75, -0.1, "arms_up", "happy", 18))]
     for k, (l, x, y, size, pose, emo, turn) in enumerate(who):
         m = A.Actor(l, f"b{k}", k)
         m.blinks = []
         m.mark(-3, pose=pose, emo=emo, x=x, y=y, size=size, turn=(turn, 0, 0), face=turn)
         m.update(1.0)
-    acts.sign("BOARDROOM TALES", 0.80, "#ffd23e", loc=(0.42, -0.6, 1.62), deep=0.07)
-    acts.sign("TRUE BUSINESS STORIES, EVERY DAY", 0.262, "#ffffff", loc=(0.42, -0.6, 1.09), deep=0.05)
+    T.block((4.15, 0.10, 1.42), T.mat("#1b2440", 0.5, coat=0.3), loc=(0.62, -0.42, 1.45), bevel=0.05)
+    acts.sign("BOARDROOM TALES", 0.86, "#ffc21a", loc=(0.62, -0.6, 1.68), deep=0.07)
+    acts.sign("TRUE BUSINESS STORIES, EVERY DAY", 0.36, "#ffffff", loc=(0.62, -0.6, 1.06), deep=0.05)
     T.camera((0, -13.2, 1.75), (0, 0, 1.43), 50, vertical=False)
     bpy.context.scene.camera.data.dof.use_dof = False
     shoot("banner", 2560, 1440, 32)
