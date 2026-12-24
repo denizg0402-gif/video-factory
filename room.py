@@ -988,7 +988,7 @@ def make(pick, kind, name, S=None, seed=None, want=None):
     full = words_of(d)
     for i, s, _why in code_facts(d, pick):  # nothing unproven leaves the room
         gates._cut(scenes_of(d), i, s)
-    if words_of(d) < full * 0.80:           # what is left is a story with holes
+    if words_of(d) < full * (0.88 if kind == "short" else 0.80):           # what is left is a story with holes (in a Short every sentence carries it)
         raise SystemExit(f"the script did not pass the exam: only {words_of(d)} of {full} words are proven by the research")
     for c in d["chapters"]:
         c["scenes"] = [s for s in c["scenes"] if len(s["narration"].split()) >= 4]
