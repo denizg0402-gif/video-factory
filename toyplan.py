@@ -532,7 +532,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                 else:
                     d = _filler(sc, rest, a, b, k if head == 0 else k + 1, emo, rnd, state)
                     if i == 0 and d["act"] == "talk" and offset + head + a < 9:     # the first seconds: something to look at in every shot
-                        fresh = [x for x in ("hold", "crowd", "many") if x not in state["opening"] and not (x != "crowd" and (thing is None or state["last"] in ("hero", "thing")))]
+                        fresh = [x for x in ("hold", "crowd", "many") if x not in state["opening"] and not (x != "crowd" and (thing is None or state["last"] in ("hero", "thing")))
+                                 and not (x == "hold" and any(s_[2] and s_[2].get("way") == "hold" for s_ in pieces))]
                         if state["last"] in ("talk", "loop", "open") and fresh:
                             state["opening"].append(fresh[0])
                             d = {"hold": dict(act="thing", way="hold", name=thing, emo2="excited" if emo not in ("sad", "worried", "angry", "shocked") else emo),
