@@ -72,8 +72,14 @@ def look(h):
     print("SECTIONS", [(s["snippet"].get("type"), s["snippet"].get("title"), s.get("contentDetails")) for s in r.json().get("items", [])] if r.ok else r.text[:200])
     r = upload._call("GET", f"{upload.API}/playlists", params={"part": "snippet,contentDetails", "mine": "true", "maxResults": 50}, headers=h, timeout=30)
     print("PLAYLISTS", [(p["id"], p["snippet"]["title"], p["contentDetails"]["itemCount"]) for p in r.json().get("items", [])] if r.ok else r.text[:200])
-    for v in videos(h, ch):
-        print("VIDEO", v)
+    vids = videos(h, ch)
+    r = upload._call("GET", f"{upload.API}/videos", params={"part": "status,contentDetails,statistics", "id": ",".join(v[0] for v in vids)}, headers=h, timeout=30)
+    more = {x["id"]: x for x in r.json().get("items", [])} if r.ok else {}
+    for v in vids:
+        s, c = (more.get(v[0]) or {}).get("status", {}), (more.get(v[0]) or {}).get("contentDetails", {})
+        # (a cartoon that YouTube takes for a children's video is hardly recommended: this must be False)
+        print("VIDEO", v, "| for kids", s.get("madeForKids"), s.get("selfDeclaredMadeForKids"), "| embed", s.get("embeddable"), "| ai", s.get("containsSyntheticMedia"), "| blocked", c.get("regionRestriction"), c.get("contentRating") or "",
+              c.get("definition"), "captions", c.get("caption"))
 
 
 def care(h, page, st, tok):
