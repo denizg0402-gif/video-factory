@@ -37,6 +37,7 @@ Her video nasıl göründüğünü deftere yazar; sıradaki video en uzun süred
 | Prova | Resim | Çizim (18 makine) | Bellek | Sonuç |
 | --- | --- | --- | --- | --- |
 | Short, 65 sn (eski uzunluk) | 3.908 (4K, 2160x3840) | makine başına 13-25 dk | 6,3 / 16 GB | 103 MB, kalite kontrolü geçti |
+| Short, 40 sn (yeni uzunluk) | 2.384 (4K) | makine başına 8-17 dk | 6,3 / 16 GB | 63 MB, kalite kontrolü geçti |
 | Uzun, 7:41 | 27.702 (4K, 3840x2160) | makine başına 41-81 dk, toplam 18,7 makine-saati | 4,4 / 16 GB, 88 GB disk boş | 536 MB, kalite kontrolü geçti |
 
 Sınır 150 dakika, zaman bekçisi 105. dakikada kendiliğinden sadeleştirir. **Yani 4K 60 kare sürdürülebilir**, çünkü bilgisayar her 3-4
@@ -48,7 +49,7 @@ Shorts artık 35-40 sn: çizim yükü yaklaşık %40 azaldı.
 | --- | --- |
 | HyperFrames | 3 geçiş efekti uyarlandı |
 | Blender, FFmpeg | Zaten sistemin kalbi |
-| Chatterbox, Kokoro | Kendi sesimiz: seçenek ve yedek olarak kuruldu |
+| Chatterbox, Kokoro | Kokoro (Ses 3) artık ana ses, bir kopyası kendi depomuzda; Chatterbox yedek |
 | WhisperX (kardeşi faster-whisper) | Her sahneyi dinleyip kelimeleri denetler, altyazı saatini verir |
 | LosslessCut | Fikri zaten var: parçalar yeniden sıkıştırılmadan birleşiyor |
 | Manim, Three.js, MoviePy | Aynı işi Blender ve kendi kodumuz daha iyi yapıyor |

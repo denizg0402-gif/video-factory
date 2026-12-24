@@ -1,1 +1,1 @@
-story=S06 images=0 1798137350
+story=S08 images=0 1798139336
