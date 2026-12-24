@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: {what: [things, people, poses, sets, bench, brand, peek0, peek1, peek2]}
+      matrix: {what: [things, people, poses, sets, bench, flow, brand, peek0, peek1, peek2]}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/cache@v4

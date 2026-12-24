@@ -1,5 +1,6 @@
 """Test pictures of the toy studio: blender -b --python toy/catalog.py -- things|people|sets|poses out/"""
 import json
+import math
 import os
 import sys
 import time
@@ -100,6 +101,49 @@ elif what == "brand":           # the channel's own pictures: profile and banner
     T.camera((0, -13.2, 1.75), (0, 0, 1.43), 50, vertical=False)
     bpy.context.scene.camera.data.dof.use_dof = False
     shoot("banner", 2560, 1440, 32)
+elif what == "flow":            # are the computed pictures between two drawn ones as good as drawn ones?
+    import acts
+    import flow as F
+    plan = json.load(open(os.path.join(os.path.dirname(HERE), "tests", "toy_peek_0.json"), encoding="utf-8"))
+    base = dict(plan["shots"][0], fps=60, main=plan["main"], rival=plan["rival"], crowd=plan["crowd"], n=150, sec=2.5, at=0.6, festive=False, zoom=None)
+    base["voice"] = [0.5 + 0.5 * math.sin(k * 0.35) for k in range(200)]
+    print("FLOW helper", bool(F.lib()), flush=True)
+    for name, over, t0 in (("run", dict(act="run", chase=True, place="street"), 1.0), ("drop", dict(act="thing", way="drop", name="car", place="garage"), 0.45), ("fight", dict(act="two", how="fight", place="office"), 0.55),
+                           ("wave", dict(act="talk", frame="medium", move="orbit", says=[[0.5, "arms_up"]], place="store"), 0.50), ("rain", dict(act="rain", place="money"), 1.0)):
+        for gap in (0.05, 0.0667):
+            T.fresh()
+            move = acts.build(dict(base, **over), True)
+            T.engine("CYCLES", 720, 1280, 6)
+            bpy.context.scene.render.image_settings.quality = 96
+            t1 = time.time()
+            fl = F.Flow(move, [t0, t0 + gap / 2, t0 + gap], os.path.join(os.path.abspath(out), "tmp"), 720, 1280)
+            t2 = time.time()
+            mid = fl.draw(1).rgb
+            T.fresh()
+            move = acts.build(dict(base, **over), True)
+            T.engine("CYCLES", 720, 1280, 6)
+            fl = F.Flow(move, [t0, t0 + gap], os.path.join(os.path.abspath(out), "tmp"), 720, 1280)
+            t3 = time.time()
+            a = fl.draw(0)
+            t4 = time.time()
+            b = fl.draw(1)
+            t5 = time.time()
+            got = F.mix(a, b, 0.5)
+            t6 = time.time()
+            err = lambda x: float(abs(x.astype(int) - mid.astype(int)).mean())  # noqa: E731
+            best = {}
+            if a.to_next is not None:
+                import numpy as np
+                an, bp = a.to_next.copy(), b.to_prev.copy()
+                for nm, sx, sy in (("as is", 1, 1), ("-x", -1, 1), ("-y", 1, -1), ("-x-y", -1, -1)):
+                    a.to_next, b.to_prev = np.ascontiguousarray(an * np.array([sx, sy], np.float32)), np.ascontiguousarray(bp * np.array([sx, sy], np.float32))
+                    best[nm] = round(err(F.mix(a, b, 0.5)), 2)
+                a.to_next, b.to_prev = an, bp
+                best["longest"] = round(float(abs(an).max()), 1)
+            print(f"FLOW {name} gap {gap}: computed {err(got):.2f}, repeated {err(a.rgb):.2f}, crossfade {err(((a.rgb.astype(int) + b.rgb) // 2).astype('uint8')):.2f}; signs {best}; bake {t2 - t1:.1f}s draw {t4 - t3:.1f}s {t5 - t4:.1f}s mix {t6 - t5:.2f}s", flush=True)
+            if gap > 0.06:
+                import numpy as np
+                F.save(np.ascontiguousarray(np.concatenate([a.rgb, got, mid, b.rgb], 1)), os.path.join(os.path.abspath(out), f"flow_{name}.png"))
 elif what == "bench":           # where do the seconds go?
     import acts
     plan = json.load(open(os.path.join(os.path.dirname(HERE), "tests", "toy_peek_1.json"), encoding="utf-8"))
