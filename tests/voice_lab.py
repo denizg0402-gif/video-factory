@@ -42,7 +42,13 @@ if engine == "edge":
         async def go():
             rate, pitch = main.delivery(s["emotion"], k, len(scenes))
             await edge_tts.Communicate(s["narration"], "en-US-AndrewNeural", rate=rate, pitch=pitch).save("/tmp/e.mp3")
-        asyncio.run(go())
+        for wait in (3, 8, 20, 40, 60, 0):
+            try:
+                asyncio.run(go())
+                break
+            except Exception as e:  # noqa: BLE001
+                print("edge said no:", str(e)[:90], flush=True)
+                time.sleep(wait)
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "/tmp/e.mp3", "-f", "f32le", "-ar", "24000", "-ac", "1", "-"], capture_output=True, check=True).stdout
         return np.frombuffer(raw, np.float32), 24000
 elif engine == "kokoro":

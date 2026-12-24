@@ -32,7 +32,7 @@ jobs:
           pip install -q -r requirements.txt || true
           case "${{ matrix.engine }}" in
             kokoro) sudo apt-get install -y -qq espeak-ng >/dev/null || true
-              pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9.4" soundfile ;;
+              pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9.4" soundfile ;;
             chatterbox|nano) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
               pip install -q "git+https://github.com/resemble-ai/chatterbox.git" ;;
           esac
