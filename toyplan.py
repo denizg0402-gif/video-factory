@@ -633,6 +633,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                            set_seed=seed % 97 + sum(ord(c_) for c_ in ground_), colors=[c[0], colors[1]], accent=c[1], festive=False, emo=face, name=item, seed=seed + k, f0=n_all + k, n=1, t0=total, sec=1.0, id=len(shots) + k, at=0.0, voice=None))
         if ground_ in stagecraft.HATS and k:
             covers[-1]["hat"] = list(stagecraft.HATS[ground_])
+        if how_ == "hold":
+            covers[-1]["hat"] = ["none", "#000000"]          # (the thing is over his head: a tall hat would push it out of the picture)
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
     plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": how["samples"], "cover_samples": 24, "scale": how["scale"][k_], "base": how["base"][k_], "out": [w * how["out"], h * how["out"]], "profile": profile,
             "bands": [[255, 255, 255], _rgb(shots[0].get("accent") or "#ffd23e"), _rgb(colors[0])], "main": look3d(cast["main"].look),

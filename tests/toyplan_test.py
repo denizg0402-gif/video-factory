@@ -188,6 +188,14 @@ v = info["streams"][0]
 pts = sorted(float(x["pts_time"]) for x in info["packets"])
 check("size, number and rhythm of the pictures", (v["width"], v["height"], int(v["nb_read_frames"])) == (180, 320, n_all) and all(abs((y - x) - 1 / 60) < 0.0007 for x, y in zip(pts, pts[1:])),
       (v["width"], v["height"], v["nb_read_frames"], max(y - x for x, y in zip(pts, pts[1:]))))
+import covers  # noqa: E402
+rep = covers.repaint("thumbnail_short.jpg", ("LOST", "EVERYTHING"))
+check("the publishing gate can put other words on the 3D cover", bool(rep) and rep["line1"] == "LOST" and Image.open("output/thumbnail_short.jpg").height > Image.open("output/thumbnail_short.jpg").width, rep)
+json.dump({"kind": "short", "video": "short.mp4", "title": "How Nokia Lost the Crown", "name": "Nokia", "thumbnail": "thumbnail_short.jpg"}, open("output/meta.json", "w"))
+os.rename("work3d/plan.json", "work3d/plan_.json")
+rep = covers.repaint("thumbnail_short.jpg", ("LOST", "EVERYTHING"))
+check("without the 3D picture it takes a frame of the video", bool(rep) and rep["name"] == "NOKIA", rep)
+os.rename("work3d/plan_.json", "work3d/plan.json")
 for name, how in toyplan.PROFILES.items():            # the lighter profiles are complete plans as well
     tiny = library.as_short(library.load(library.files("short")[0]))
     voiced = [(*spoken(main.speakable(s["narration"])), None) for s in tiny["scenes"]]
