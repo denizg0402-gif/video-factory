@@ -1,10 +1,16 @@
 """Draws the pictures FROM..TO of a planned video:  blender -b --python toy/film.py -- plan.json out/ FROM TO [scale] [peek]
 
-plan.json comes from toyplan.py. Shots are independent, so any machine can draw any piece. A picture that exists already is
-skipped; a shot that cannot be built is replaced by the plainest one (the speaker), so a mistake costs one shot, not the video."""
+plan.json comes from toyplan.py. Shots are independent, so any machine can draw any piece. The film shows plan["fps"] pictures a
+second; only every plan["base"]-th is drawn, the ones between are computed from Blender's movement data (toy/flow.py). Every piece
+of a shot becomes one small film out/raw/<first picture>_<number>.mkv (toyfilm.py puts them together); the covers are single
+pictures. A piece that exists already is skipped; a shot that cannot be built is replaced by the plainest one (the speaker), so a
+mistake costs one shot, not the video."""
 import json
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import traceback
 
@@ -12,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bpy  # noqa: E402
 import acts  # noqa: E402
+import flow  # noqa: E402
 import things  # noqa: E402
 import toy as T  # noqa: E402
 
@@ -19,36 +26,97 @@ args = sys.argv[sys.argv.index("--") + 1:]
 plan = json.load(open(args[0], encoding="utf-8"))
 out, first, last = os.path.abspath(args[1]), int(args[2]), int(args[3])
 scale = float(args[4]) if len(args) > 4 else float(plan.get("scale", 1.0))
-every = 0 if len(args) > 5 else 1      # peek: one picture per shot
-fmt = plan.get("format", "PNG") if every else "PNG"     # (JPEG: the pictures of a long video would fill the machine)
-ext_ = ".jpg" if fmt == "JPEG" else ".png"
-os.makedirs(out, exist_ok=True)
+peek = len(args) > 5                   # one picture per shot, to look at
+raw, tmp = os.path.join(out, "raw"), tempfile.mkdtemp()
+os.makedirs(raw, exist_ok=True)
 things.load(json.load(open(os.path.join(HERE, "vocab.json"), encoding="utf-8")))
-w, h = plan["w"], plan["h"]
-t_all, drawn = time.time(), 0
-for shot in plan["shots"]:
-    a, b = max(first, shot["f0"]), min(last, shot["f0"] + shot["n"] - 1)
-    step = shot.get("step", 1) if every else 1
-    todo = [f for f in range(a, b + 1) if (f - shot["f0"]) % step == 0 and (every == 1 or f - shot["f0"] == shot.get("peek", 0)) and not os.path.exists(os.path.join(out, f"{f:05d}{ext_}"))]
-    if not todo:
-        continue
-    d = dict(shot, fps=plan["fps"], main=plan["main"], rival=plan.get("rival"), crowd=plan.get("crowd"))
+fps, base = plan["fps"], max(1, int(plan.get("base", 1)))
+W, H = int(plan["w"] * scale) // 2 * 2, int(plan["h"] * scale) // 2 * 2
+FFMPEG = shutil.which("ffmpeg") or os.path.expanduser("~/bin/ffmpeg")
+t_all, drawn, shown, failed = time.time(), 0, 0, 0
+
+
+def studio(shot):
+    """Builds a shot; returns (its acting, the act that is really shown)."""
+    d = dict(shot, fps=fps, main=plan["main"], rival=plan.get("rival"), crowd=plan.get("crowd"))
     for attempt in (d, dict(d, act="talk", gag=None, extras=0, effect=None, place="studio")):
         try:
             T.fresh()
-            move = acts.build(attempt, h > w)
-            T.engine("CYCLES", int(w * scale), int(h * scale), plan.get("samples", 8))
-            bpy.context.scene.render.image_settings.file_format, bpy.context.scene.render.image_settings.quality = fmt, 96
+            move = acts.build(attempt, H > W)
+            T.engine("CYCLES", W, H, plan.get("samples", 8) if shot["f0"] < plan["frames"] else plan.get("cover_samples", 24))
+            bpy.context.scene.render.image_settings.quality = 96
             move(0.0)
-            break
+            return move, attempt["act"]
         except Exception:  # noqa: BLE001
             print("SHOT FAILED", shot.get("id"), attempt["act"], traceback.format_exc().replace("\n", " | ")[-900:], flush=True)
+    return None, None
+
+
+def still(shot, k, path):
+    move, act = studio(shot)
+    if move is None:
+        return
+    move(k / fps)
+    bpy.context.scene.frame_set(1)
+    im = bpy.context.scene.render.image_settings
+    im.file_format, im.quality = "JPEG", 97
+    bpy.context.scene.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    print(f"SHOT {shot.get('id')} {act}: one picture", flush=True)
+
+
+def piece(shot, a, b, path):
+    """Pictures a..b of a shot (counted from its beginning) as a film without loss worth mentioning."""
+    global drawn, shown
+    move, act = studio(shot)
+    if move is None:
+        return False
+    g0, g1 = a // base, -(-b // base)
+    ks = list(range(max(0, g0 - 1), g1 + 2 if g1 > g0 else g0 + 1))         # one moment more on both sides: how the ways bend
     t0 = time.time()
-    for f in todo:
-        move((f - shot["f0"]) / plan["fps"])
-        bpy.context.scene.frame_set(1)
-        bpy.context.scene.render.filepath = os.path.join(out, f"{f:05d}{ext_}")
-        bpy.ops.render.render(write_still=True)
-        drawn += 1
-    print(f"SHOT {shot.get('id')} {attempt['act']}: {len(todo)} pictures, {(time.time() - t0) / len(todo):.1f}s each", flush=True)
-print(f"DRAWN {drawn} pictures in {time.time() - t_all:.0f}s", flush=True)
+    fl = flow.Flow(move, [k * base / fps for k in ks], tmp, W, H)
+    part = path[:-4] + ".part.mkv"
+    pipe = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+                             "-c:v", "libx264rgb", "-preset", "ultrafast", "-crf", "7", "-threads", "2", part], stdin=subprocess.PIPE)
+    n, left = 0, fl.draw(ks.index(g0))
+    for g in range(g0, g1 + 1):
+        right = fl.draw(ks.index(g + 1)) if g < g1 else None
+        for s in range(base):
+            k = g * base + s
+            if a <= k <= b:
+                pipe.stdin.write((left.rgb if s == 0 else flow.mix(left, right, s / base)).tobytes())
+                n += 1
+        drawn, left = drawn + 1, right
+    pipe.stdin.close()
+    if pipe.wait() != 0 or n != b - a + 1:
+        raise RuntimeError(f"ffmpeg stopped ({n} of {b - a + 1} pictures)")
+    os.replace(part, path)
+    shown += n
+    print(f"SHOT {shot.get('id')} {act}: {n} pictures, {g1 - g0 + 1} drawn, {(time.time() - t0) / (g1 - g0 + 1):.1f}s each", flush=True)
+    return True
+
+
+for shot in plan["shots"]:
+    a, b = max(first, shot["f0"]), min(last, shot["f0"] + shot["n"] - 1)
+    if a > b:
+        continue
+    if peek or shot["f0"] >= plan["frames"]:
+        path = os.path.join(out, f"{a if not peek else shot['f0']:06d}.jpg")
+        if not os.path.exists(path):
+            still(shot, shot.get("peek", 0) if peek else 0, path)
+        continue
+    path = os.path.join(raw, f"{a:06d}_{b - a + 1}.mkv")
+    if os.path.exists(path):
+        continue
+    for attempt in (shot, dict(shot, act="talk", gag=None, extras=0, effect=None, place="studio")):
+        try:
+            if piece(attempt, a - shot["f0"], b - shot["f0"], path):
+                break
+        except Exception:  # noqa: BLE001
+            print("SHOT FAILED while drawing", shot.get("id"), attempt["act"], traceback.format_exc().replace("\n", " | ")[-900:], flush=True)
+    else:
+        failed += 1
+shutil.rmtree(tmp, ignore_errors=True)
+print(f"DRAWN {drawn} pictures for {shown} in {time.time() - t_all:.0f}s" + (f", {failed} pieces FAILED" if failed else ""), flush=True)
+if failed:
+    raise SystemExit(1)

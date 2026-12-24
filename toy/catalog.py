@@ -103,6 +103,7 @@ elif what == "brand":           # the channel's own pictures: profile and banner
     shoot("banner", 2560, 1440, 32)
 elif what == "flow":            # are the computed pictures between two drawn ones as good as drawn ones?
     import acts
+    import numpy as np
     import flow as F
     plan = json.load(open(os.path.join(os.path.dirname(HERE), "tests", "toy_peek_0.json"), encoding="utf-8"))
     base = dict(plan["shots"][0], fps=60, main=plan["main"], rival=plan["rival"], crowd=plan["crowd"], n=150, sec=2.5, at=0.6, festive=False, zoom=None)
@@ -111,46 +112,41 @@ elif what == "flow":            # are the computed pictures between two drawn on
     for name, over, t0 in (("run", dict(act="run", chase=True, place="street"), 1.0), ("drop", dict(act="thing", way="drop", name="car", place="garage"), 0.45), ("fight", dict(act="two", how="fight", place="office"), 0.55),
                            ("wave", dict(act="talk", frame="medium", move="orbit", says=[[0.5, "arms_up"]], place="store"), 0.50), ("rain", dict(act="rain", place="money"), 1.0)):
         for gap in (0.05, 0.0667):
-            T.fresh()
-            move = acts.build(dict(base, **over), True)
-            T.engine("CYCLES", 720, 1280, 6)
-            bpy.context.scene.render.image_settings.quality = 96
-            t1 = time.time()
-            fl = F.Flow(move, [t0, t0 + gap / 2, t0 + gap], os.path.join(os.path.abspath(out), "tmp"), 720, 1280)
-            t2 = time.time()
-            mid = fl.draw(1).rgb
-            T.fresh()
-            move = acts.build(dict(base, **over), True)
-            T.engine("CYCLES", 720, 1280, 6)
-            fl = F.Flow(move, [t0, t0 + gap], os.path.join(os.path.abspath(out), "tmp"), 720, 1280)
+            def studio(times, w=720, h=1280, n=6):
+                T.fresh()
+                move = acts.build(dict(base, **over), True)
+                T.engine("CYCLES", w, h, n)
+                return F.Flow(move, times, os.path.join(os.path.abspath(out), "tmp"), w, h)  # noqa: B023
+            mid = studio([t0, t0 + gap / 2, t0 + gap]).draw(1).rgb
+            fl = studio([max(0.0, t0 - gap), t0, t0 + gap, t0 + 2 * gap])
             t3 = time.time()
-            a = fl.draw(0)
+            a = fl.draw(1)
             t4 = time.time()
-            b = fl.draw(1)
+            b = fl.draw(2)
             t5 = time.time()
             got = F.mix(a, b, 0.5)
             t6 = time.time()
             err = lambda x: float(abs(x.astype(int) - mid.astype(int)).mean())  # noqa: E731
-            best = {}
+            straight = -1.0
             if a.to_next is not None:
-                import numpy as np
                 an, bp = a.to_next.copy(), b.to_prev.copy()
-                for nm, sx, sy in (("as is", 1, 1), ("-x", -1, 1), ("-y", 1, -1), ("-x-y", -1, -1)):
-                    a.to_next, b.to_prev = np.ascontiguousarray(an * np.array([sx, sy], np.float32)), np.ascontiguousarray(bp * np.array([sx, sy], np.float32))
-                    best[nm] = round(err(F.mix(a, b, 0.5)), 2)
+                a.to_next[:, :, 2:4] = b.to_prev[:, :, 2:4] = 0
+                straight = err(F.mix(a, b, 0.5))
                 a.to_next, b.to_prev = an, bp
-                best["longest"] = round(float(abs(an).max()), 1)
-            print(f"FLOW {name} gap {gap}: computed {err(got):.2f}, repeated {err(a.rgb):.2f}, crossfade {err(((a.rgb.astype(int) + b.rgb) // 2).astype('uint8')):.2f}; signs {best}; bake {t2 - t1:.1f}s draw {t4 - t3:.1f}s {t5 - t4:.1f}s mix {t6 - t5:.2f}s", flush=True)
-            if a.to_next is not None and gap < 0.06:
-                import numpy as np
-                raw = F.read_exr(os.path.join(os.path.abspath(out), "tmp", "now.exr"))
-                fl.draw(0)
-                rawa = F.read_exr(os.path.join(os.path.abspath(out), "tmp", "now.exr"))
-                half = lambda ch: {k.split(".")[-2] + k.split(".")[-1]: v.astype(np.float16) if "Vector" in k else v for k, v in ch.items() if "Vector" in k or "Depth" in k}  # noqa: E731
-                np.savez_compressed(os.path.join(os.path.abspath(out), f"flow_{name}.npz"), A=a.rgb, B=b.rgb, M=mid, **{"a_" + k: v for k, v in half(rawa).items()}, **{"b_" + k: v for k, v in half(raw).items()})
-            if gap > 0.06:
-                import numpy as np
-                F.save(np.ascontiguousarray(np.concatenate([a.rgb, got, mid, b.rgb], 1)), os.path.join(os.path.abspath(out), f"flow_{name}.png"))
+            print(f"FLOW {name} gap {gap}: computed {err(got):.2f}, on straight ways {straight:.2f}, repeated {err(a.rgb):.2f}, crossfade {err(((a.rgb.astype(int) + b.rgb) // 2).astype('uint8')):.2f}; draw {t4 - t3:.1f}s {t5 - t4:.1f}s mix {t6 - t5:.2f}s", flush=True)
+            F.save(np.concatenate([got, mid, a.rgb], 1), os.path.join(os.path.abspath(out), f"flow_{name}_{int(gap * 1000)}.jpg"), 92)
+    for w_, h_, n in ((1440, 2560, 2), (1440, 2560, 3), (1440, 2560, 4), (1920, 1080, 2), (1920, 1080, 3), (1920, 1080, 4)):     # speed and noise at the size of the film
+        T.fresh()
+        T.engine("CYCLES", w_, h_, n)
+        move = acts.build(dict(base, act="talk", place="store", extras=3), h_ > w_)
+        T.engine("CYCLES", w_, h_, n)
+        fl = F.Flow(move, [0.4, 0.45, 0.5, 0.55], os.path.join(os.path.abspath(out), "tmp"), w_, h_)
+        a = fl.draw(1)
+        t1 = time.time()
+        b = fl.draw(2, os.path.join(os.path.abspath(out), f"flow_size_{w_}_{n}.jpg"))
+        t2 = time.time()
+        F.mix(a, b, 0.5)
+        print(f"FLOW size {w_}x{h_} samples {n}: {t2 - t1:.1f}s a picture, {time.time() - t2:.2f}s between", flush=True)
 elif what == "bench":           # where do the seconds go?
     import acts
     plan = json.load(open(os.path.join(os.path.dirname(HERE), "tests", "toy_peek_1.json"), encoding="utf-8"))

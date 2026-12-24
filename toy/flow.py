@@ -1,7 +1,8 @@
 """Smooth motion: only every second or third picture is drawn, the ones between are computed from Blender's own movement data.
 
-    sh = Flow(move, seconds, folder, w, h)      the acting of a shot becomes real animation (needed for the movement data)
-    sh.draw(k) -> Pic                           draws picture k: colours, movement to the next and from the previous one, depth
+    sh = Flow(move, seconds, folder, w, h)      the acting of a shot becomes real animation (needed for the movement data); the first
+                                                and the last moment may be neighbours that are never drawn: they tell how the way bends
+    sh.draw(k) -> Pic                           draws picture k: colours and movement fields towards the next and the previous one
     mix(a, b, s) -> colours                     the picture at the moment s (0..1) between two drawn ones (toy/between.c)
 
 Without the compiled helper (~/between.so) or without movement data mix() returns the nearer picture: less smooth, never wrong."""
@@ -87,7 +88,7 @@ def read_exr(path):
 
 
 class Pic:
-    __slots__ = ("rgb", "to_next", "to_prev", "zn", "zp")
+    __slots__ = ("rgb", "to_next", "to_prev")       # fields: h x w x 6 (toy/between.c)
 
 
 class Flow:
@@ -129,8 +130,8 @@ class Flow:
         sc.frame_set(k + 1 if self.ok else 1)
         fmt, q, depth = im.file_format, im.quality, im.color_depth
         p = Pic()
-        p.to_next = p.to_prev = p.zn = p.zp = None
-        jpg = path or os.path.join(self.dir, "now.png")
+        p.to_next = p.to_prev = None
+        bmp = os.path.join(self.dir, "now.bmp")
         if self.ok:
             lay = bpy.context.view_layer
             lay.use_pass_vector = lay.use_pass_z = True
@@ -138,44 +139,63 @@ class Flow:
             im.file_format, im.color_depth, im.exr_codec = "OPEN_EXR_MULTILAYER", "16", "NONE"
             r.filepath = exr
             bpy.ops.render.render(write_still=True)
-            im.file_format = fmt if path else "PNG"
-            im.color_mode, im.color_depth, im.quality = "RGB", "8", q
-            bpy.data.images["Render Result"].save_render(jpg, scene=sc)
+            im.file_format, im.color_mode, im.color_depth = "BMP", "RGB", "8"
+            bpy.data.images["Render Result"].save_render(bmp, scene=sc)
             try:
-                self._read(p, exr)
+                self._read(p, exr, k)
             except Exception as e:  # noqa: BLE001
                 print("FLOW no movement data:", repr(e)[:200], flush=True)
         else:
-            r.filepath = jpg
-            if not path:
-                im.file_format = "PNG"
+            im.file_format, im.color_mode, im.color_depth = "BMP", "RGB", "8"
+            r.filepath = bmp
             bpy.ops.render.render(write_still=True)
-        im.file_format, im.quality, im.color_depth = fmt, q, "8"
-        p.rgb = load(jpg)
+        im.file_format, im.quality, im.color_mode, im.color_depth = fmt, q, "RGB", "8"
+        p.rgb = load(bmp)
+        if path:
+            save(p.rgb, path)
         return p
 
-    def _read(self, p, exr):
+    def _read(self, p, exr, k):
         ch = read_exr(exr)
         get = lambda *ends: next(v for n, v in ch.items() if n.endswith(ends))  # noqa: E731
         z = get("Depth.Z", "Depth.V")
         v = [get("Vector." + c) for c in "XYZW"]
-        z = np.ascontiguousarray(np.where(np.isfinite(z), z, 1e9), np.float32)
+        z = np.ascontiguousarray(np.where(np.isfinite(z) & (z < 1e9), z, 1e9), np.float32)
         lim = ctypes.c_float(JUMP * self.w)
         # Cycles: X, Y = the place in the previous picture seen from here, Z, W = from here back from the next one; y grows upwards
-        prev = np.ascontiguousarray(np.stack([v[0], -v[1]], -1), np.float32)
-        nxt = np.ascontiguousarray(np.stack([-v[2], v[3]], -1), np.float32)
-        p.to_prev, p.to_next, p.zp, p.zn = np.empty_like(prev), np.empty_like(nxt), np.empty_like(z), np.empty_like(z)
-        lib().nearest(self.w, self.h, _ptr(prev), _ptr(z), lim, _ptr(p.to_prev), _ptr(p.zp))
-        lib().nearest(self.w, self.h, _ptr(nxt), _ptr(z), lim, _ptr(p.to_next), _ptr(p.zn))
+        prev = np.ascontiguousarray(np.nan_to_num(np.stack([v[0], -v[1]], -1), nan=0.0, posinf=1e6, neginf=-1e6), np.float32)
+        nxt = np.ascontiguousarray(np.nan_to_num(np.stack([-v[2], v[3]], -1), nan=0.0, posinf=1e6, neginf=-1e6), np.float32)
+        ends = k == 0 or k == len(self.secs) - 1            # nothing beyond this moment: straight way
+        for name, to, away in (("to_next", nxt, prev), ("to_prev", prev, nxt)):
+            f = np.empty((self.h, self.w, 6), np.float32)
+            if lib().field(self.w, self.h, _ptr(to), None if ends else _ptr(away), _ptr(z), lim, _ptr(f)):
+                raise MemoryError("field")
+            setattr(p, name, f)
 
 
 def load(path):
+    if path.endswith(".bmp"):
+        try:
+            return load_bmp(path)
+        except Exception as e:  # noqa: BLE001
+            print("FLOW picture read the slow way:", repr(e)[:120], flush=True)
     img = bpy.data.images.load(path, check_existing=False)
     w, h = img.size
     a = np.empty(w * h * 4, np.float32)
     img.pixels.foreach_get(a)
     bpy.data.images.remove(img)
     return np.ascontiguousarray((a.reshape(h, w, 4)[::-1, :, :3] * 255 + 0.5).astype(np.uint8))
+
+
+def load_bmp(path):
+    raw = open(path, "rb").read()
+    at, w, h, bits, packed = struct.unpack("<I", raw[10:14])[0], *struct.unpack("<ii", raw[18:26]), struct.unpack("<H", raw[28:30])[0], struct.unpack("<I", raw[30:34])[0]
+    if raw[:2] != b"BM" or bits not in (24, 32) or packed not in (0, 3):
+        raise ValueError(f"BMP of another kind ({bits} bits, {packed})")
+    n = bits // 8
+    line = (w * n + 3) // 4 * 4
+    a = np.frombuffer(raw, np.uint8, count=line * abs(h), offset=at).reshape(abs(h), line)[:, :w * n].reshape(abs(h), w, n)
+    return np.ascontiguousarray((a[::-1] if h > 0 else a)[:, :, 2::-1])
 
 
 def save(rgb, path, quality=96):
@@ -194,5 +214,5 @@ def mix(a, b, s):
         return a.rgb if s < 0.5 else b.rgb
     out = np.empty_like(a.rgb)
     h, w = out.shape[:2]
-    bad = lib().between(w, h, _ptr(a.rgb), _ptr(b.rgb), _ptr(a.to_next), _ptr(b.to_prev), _ptr(a.zn), _ptr(b.zp), ctypes.c_float(s), _ptr(out))
+    bad = lib().between(w, h, _ptr(a.rgb), _ptr(b.rgb), _ptr(a.to_next), _ptr(b.to_prev), ctypes.c_float(s), _ptr(out))
     return (a.rgb if s < 0.5 else b.rgb) if bad else out

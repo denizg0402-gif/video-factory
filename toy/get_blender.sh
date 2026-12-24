@@ -6,7 +6,7 @@ if [ ! -s ~/blender.tar.xz ]; then
   curl -fsSL --retry 4 --retry-all-errors --connect-timeout 20 --max-time 500 -o ~/blender.part "https://download.blender.org/release/Blender${V%.*}/blender-${V}-linux-x64.tar.xz"
   mv ~/blender.part ~/blender.tar.xz
 fi
-gcc -O3 -march=native -shared -fPIC -o ~/between.so "$(dirname "$0")/between.c" -lm || echo "no helper for the pictures between"
+gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC -o ~/between.so "$(dirname "$0")/between.c" -lm || echo "no helper for the pictures between"
 mkdir -p ~/blender && tar -xf ~/blender.tar.xz -C ~/blender --strip-components=1
 if ~/blender/blender --version >/dev/null 2>&1; then ~/blender/blender --version | head -1; exit 0; fi   # everything it needs is there already
 for i in 1 2 3; do

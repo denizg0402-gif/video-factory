@@ -39,13 +39,6 @@ jobs:
           esac
           ~/blender/blender -b --python-exit-code 1 --python toy/catalog.py -- ${{ matrix.what }} out/ 2>&1 | grep -vE "^(Fra|Info|Saved|Blender|$)" | cut -c1-400 | tail -60 | tee toy_log.txt
           mkdir -p jpg; for f in out/*.png; do ffmpeg -loglevel error -y -i "$f" -q:v 3 "jpg/toy_$(basename "${f%.png}").jpg"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt
-      - name: Numbers for the workbench (movement data of a few pictures)
-        if: matrix.what == 'flow'
-        env: {GH_TOKEN: "${{ github.token }}"}
-        run: |
-          ls out/*.npz >/dev/null 2>&1 || exit 0
-          gh release view lab >/dev/null 2>&1 || gh release create lab --prerelease --title "Workbench" --notes "Test data of the toy studio, not a video."
-          gh release upload lab out/*.npz --clobber
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "toy-cat-${{ matrix.what }}", path: jpg, retention-days: 3}
