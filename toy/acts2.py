@@ -51,7 +51,7 @@ def reveal(s):
         j.location = (x, 0, 0.10 + 0.86 * q)
         k = max(0.0001, min(1.1, q)) if t > s.at else 0.0001
         j.scale = (k, k, k)
-        j.rotation_euler.z = 1.5 * (t - s.at)
+        j.rotation_euler.z = D(30 * math.sin(1.7 * (t - s.at)))        # (many things are flat: they never show their edge)
         glow.scale = (1, 1, 1) if t > s.at else (0.001,) * 3
         conf(t, s.at + 0.05)
         cam(t)
