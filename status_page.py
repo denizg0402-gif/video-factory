@@ -8,8 +8,10 @@ can see on the channel anyway belong here: no address, no account, no key.
 import datetime
 import json
 import os
+import statistics
 import sys
 
+import learn
 import stats
 
 PAGE = "DURUM.md"
@@ -54,7 +56,7 @@ def table(rows):
     return out
 
 
-def page(channel, subs, views, uploads, history, now, stock=""):
+def page(channel, subs, views, uploads, history, now, stock="", looks=()):
     """channel: {'title', 'handle', 'id'}; uploads as stats.recent_uploads gives them."""
     now = now.astimezone(TR)
     today = str(now.date())
@@ -85,9 +87,32 @@ def page(channel, subs, views, uploads, history, now, stock=""):
     out += ["", "## Son videolar", ""] + table(sorted(shown, key=lambda u: u["published"], reverse=True)[:10])
     if len(shown) > 5:
         out += ["", "## En çok izlenenler", ""] + table(sorted(shown, key=lambda u: -u["views"])[:5])
+    if looks:
+        out += ["", "## 3D mi, 2D mi?", ""] + list(looks)
     if stock:
         out += ["", "## Otomasyon", "", stock]
     return "\n".join(out) + "\n"
+
+
+def look_lines(uploads, produced, now):
+    """Is the 3D look better than the drawn one? Middle value of the views, videos that are at least two days old."""
+    looks = {}
+    for x in produced:
+        for t in [x.get("title")] + list(x.get("alt_titles") or []):
+            looks[learn._norm(t)] = x.get("look") or "2d"
+        looks[x.get("video_id")] = x.get("look") or "2d"
+    out = []
+    for kind, name in (("short", "Short"), ("long", "Uzun video")):
+        got = {"3d": [], "2d": []}
+        for u in uploads:
+            old = (now.astimezone(TR).date() - datetime.date.fromisoformat(u["published"][:10])).days
+            look = looks.get(u["id"]) or looks.get(learn._norm(u["title"]))
+            if u.get("public") and u["kind"] == kind and look in got and old >= 2:
+                got[look].append(u["views"])
+        if got["3d"]:
+            says = [f"{a}: ortanca **{number(round(statistics.median(v)))}** izlenme ({len(v)} video)" for a, v in (("3D", got["3d"]), ("2D", got["2d"])) if v]
+            out.append(f"- {name}: " + ", ".join(says))
+    return out
 
 
 def stock_line():
@@ -121,8 +146,8 @@ def main():
     known = stats._load(stats.VIDEOS, {})
     for u in uploads:
         u["watched_pct"] = (known.get(u["id"]) or {}).get("watched_pct")
-    text = page(channel_card(tok), subs, views, uploads, stats._load(stats.HISTORY, []),
-                datetime.datetime.now(datetime.timezone.utc), stock_line())
+    now = datetime.datetime.now(datetime.timezone.utc)
+    text = page(channel_card(tok), subs, views, uploads, stats._load(stats.HISTORY, []), now, stock_line(), look_lines(uploads, learn.load(), now))
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write(text)
     print(text)

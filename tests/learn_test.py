@@ -130,6 +130,10 @@ page = status_page.page({"title": "Boardroom Tales", "handle": "@x", "id": "c"},
 check("status page: numbers, growth, next videos in Turkish time", all(x in page for x in (
     "**1.234**", "**5.595**", "Son 1 günde: +595 izlenme, +34 abone", "24 Aralık Perşembe, 21:00**: Soon", "25 Aralık Cuma, 22:00: uzun video",
     "[A / (B)](https://youtu.be/a)")) and "24 Aralık Perşembe, 21:00: Short (o gün" not in page)
+_now = _dt.datetime(2026, 12, 30, 9, tzinfo=_dt.timezone.utc)
+_ups = [{"id": f"v{k}", "title": f"T{k}", "published": "2026-12-2%d" % (k % 8), "public": True, "kind": "short", "views": 100 * (k + 1)} for k in range(4)]
+_look = status_page.look_lines(_ups, [{"title": "T3", "look": "3d"}, {"title": "T0"}, {"title": "T1"}, {"title": "nobody", "video_id": "v2", "look": "3d"}], _now)
+check("the page compares the two looks", len(_look) == 1 and "3D: ortanca **350**" in _look[0] and "2D: ortanca **150**" in _look[0], _look)
 sunday = status_page.next_slots(_dt.datetime(2026, 12, 27, 1, 0, tzinfo=_dt.timezone.utc), 1)[0]
 check("Sunday long video at 18:00 Turkish time", sunday[1] == "long" and sunday[0].hour == 18)
 sys.exit(1 if FAILS else 0)

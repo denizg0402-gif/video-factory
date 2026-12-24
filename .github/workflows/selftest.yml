@@ -56,7 +56,7 @@ jobs:
           timeout 200 python depth3d.py || true
       - name: Code check (undefined names, syntax, broken imports)
         run: |
-          python -m pyflakes *.py tests/*.py > pyflakes.txt || true
+          python -m pyflakes *.py tests/*.py toy/*.py > pyflakes.txt || true
           cat pyflakes.txt
           if grep -E "undefined name|syntax error|invalid syntax|unexpected indent|redefinition of unused .* from line|referenced before assignment|unable to detect undefined names" pyflakes.txt; then
             echo "Serious code problems found"; exit 1
