@@ -434,7 +434,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     colors = _hexes(brand, seed)
     text = " ".join(s.get("narration") or "" for s in scenes).lower()
     festive = "christmas" in text or "santa" in text
-    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}}
+    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}, "opening": []}
     total = sum(v[1] for v in voiced)
     w, h = (1080, 1920) if vertical else (1920, 1080)
     shots, offset = [], 0.0
@@ -518,6 +518,13 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                         state["year"] = m[2]["value"]
                 else:
                     d = _filler(sc, rest, a, b, k if head == 0 else k + 1, emo, rnd, state)
+                    if i == 0 and d["act"] == "talk" and offset + head + a < 9:     # the first seconds: something to look at in every shot
+                        fresh = [x for x in ("hold", "crowd", "many") if x not in state["opening"] and not (x != "crowd" and (thing is None or state["last"] in ("hero", "thing")))]
+                        if state["last"] in ("talk", "loop", "open") and fresh:
+                            state["opening"].append(fresh[0])
+                            d = {"hold": dict(act="thing", way="hold", name=thing, emo2="excited" if emo not in ("sad", "worried", "angry", "shocked") else emo),
+                                 "crowd": dict(act="group", crowd_emo=emo if emo in ("angry", "sad", "worried", "shocked") else "excited", emo2=emo, says=_said(sc, rest, a, b, emo)),
+                                 "many": dict(act="hero", name=thing, many=thing not in BIG, emo2=emo)}[fresh[0]]
                     d.setdefault("at", round(min(1.0, (b - a) * 0.45), 2))
                 state["last"] = d["act"]
                 state["since_walk"] = 0 if d["act"] == "walk" else state["since_walk"] + 1

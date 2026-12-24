@@ -180,7 +180,7 @@ def assemble(folder):
             flat = pathlib.Path("output") / name
             if flat.exists():
                 shutil.copy(flat, DIR / ("flat_" + name))
-            covers.draw_still(flat, Image.open(still).convert("RGB"), words[0][0], words[0][1], fin["name"], covers.palette_for(shift=2 * n),
+            covers.draw_still(flat, Image.open(still).convert("RGB").resize((w, h), Image.LANCZOS), words[0][0], words[0][1], fin["name"], covers.palette_for(shift=2 * n),
                               (tuple(fin["badge"][0]), tuple(fin["badge"][1])))
         except Exception as e:  # noqa: BLE001  (the 2D cover stays)
             print("3D cover skipped:", str(e)[:160])

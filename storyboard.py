@@ -72,6 +72,7 @@ THINGS: {', '.join(things())}
 RULES
 - Think about what the sentence MEANS in this story, not about single words. A thing must really belong to the sentence.
 - Never the same play twice in a row. No play more than twice in the whole script, except 'say', 'drop' and 'big' (three times).
+- The first three sentences decide whether people stay: something must HAPPEN there, no 'say' among them.
 - 'say' for at most one sentence in three: for questions to the viewer, for dry remarks, and when nothing else is honest.
 - What did NOT happen is not shown as if it happened. A stamp may only say what the sentence says. Nothing funny about death or suffering.
 - Numbers, money sums and years appear by themselves. A long sentence may have two lines with two different words.

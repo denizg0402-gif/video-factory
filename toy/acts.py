@@ -443,7 +443,7 @@ def money(s):
 def share(s):
     """A thick ring that fills up to the per cent that are said."""
     v = max(0.5, min(100.0, s.d["value"]))
-    j = T.joint("ring", (0, 0.55, 2.05) if s.v else (0.95, 0.35, 1.24))
+    j = T.joint("ring", (0, 0.55, 2.05) if s.v else (0.95, 0.35, 1.17))
     dark, acc = T.mat(T.shade(s.colors[0], 0.45), 0.5), T.mat(s.accent, 0.35, coat=0.4)
 
     def sector(a0, a1, r0, r1, y0, y1, m):
@@ -868,7 +868,7 @@ def trend(s):
         a.hop(s.at + 1.0, 0.16).hop(s.at + 1.45, 0.12)
     else:
         s.d.setdefault("shakes", [(s.at + 0.85, 1.4)])
-    cam = camera(s, "wide", z=1.72 if s.v else 1.40, up=1.55, d=6.2 if s.v else 6.6)
+    cam = camera(s, "wide", z=1.72 if s.v else 1.52, up=1.55, d=6.2 if s.v else 6.7)
 
     def update(t):
         q = 0.10 + 0.90 * A.ease((t - s.at + 0.25) / 1.1)
@@ -1395,7 +1395,7 @@ def cover(s):
     a.mark(-9, pose="hands_on_head" if s.emo == "shocked" else "present_both", emo=s.emo, x=-0.27 if s.d.get("name") else 0.0, turn=(8, 2, -3), gaze=(0.35, 0.25))
     a.voice, a.blinks = [0.9] * 50, []
     if s.d.get("name"):
-        j = O.thing(s.d["name"], 0.74, loc=(0.47, -0.50, 0.44)) if s.v else O.thing(s.d["name"], 0.54, loc=(0.06, -0.62, 0.76))
+        j = O.thing(s.d["name"], 0.74, loc=(0.47, -0.50, 0.44)) if s.v else O.thing(s.d["name"], 0.54, loc=(-0.06, -0.62, 0.78))
         j.rotation_euler = (0, D(9), D(-16))
     if s.v:
         T.camera((0.02, -5.0, 1.62), (0.02, 0, 2.08), 50)
