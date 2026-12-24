@@ -1,15 +1,4 @@
-SHOT 0 number: 1 pictures, 2.8s each
-SHOT 1 year: 1 pictures, 2.8s each
-SHOT 2 bars: 1 pictures, 3.1s each
-SHOT 3 queue: 1 pictures, 3.3s each
-SHOT 4 run: 1 pictures, 3.1s each
-SHOT 5 giant: 1 pictures, 2.6s each
-SHOT 6 smash: 1 pictures, 3.4s each
-SHOT 7 trash: 1 pictures, 2.6s each
-SHOT 8 hero: 1 pictures, 2.6s each
-SHOT 9 two: 1 pictures, 2.9s each
-SHOT 10 talk: 1 pictures, 2.9s each
-SHOT 11 talk: 1 pictures, 3.5s each
-SHOT 12 cover: 1 pictures, 2.8s each
-SHOT 13 open: 1 pictures, 3.5s each
-DRAWN 14 pictures in 47s
+SHOT 0 share: 1 pictures, 1.4s each
+SHOT 1 trend: 1 pictures, 1.1s each
+SHOT 2 card: 1 pictures, 1.2s each
+DRAWN 3 pictures in 4s

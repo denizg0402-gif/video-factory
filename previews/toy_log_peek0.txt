@@ -1,15 +1,5 @@
-SHOT 0 number: 1 pictures, 4.0s each
-SHOT 1 share: 1 pictures, 3.7s each
-SHOT 2 news: 1 pictures, 3.9s each
-SHOT 3 trend: 1 pictures, 3.7s each
-SHOT 4 make: 1 pictures, 3.6s each
-SHOT 5 give: 1 pictures, 3.6s each
-SHOT 6 think: 1 pictures, 3.6s each
-SHOT 7 versus: 1 pictures, 3.2s each
-SHOT 8 thing: 1 pictures, 3.1s each
-SHOT 9 two: 1 pictures, 3.6s each
-SHOT 10 group: 1 pictures, 4.6s each
-SHOT 11 talk: 1 pictures, 2.7s each
-SHOT 12 walk: 1 pictures, 3.1s each
-SHOT 13 ask: 1 pictures, 3.3s each
-DRAWN 14 pictures in 57s
+SHOT 0 number: 1 pictures, 1.9s each
+SHOT 1 words: 1 pictures, 1.4s each
+SHOT 2 cover: 1 pictures, 1.9s each
+SHOT 3 stamp: 1 pictures, 1.9s each
+DRAWN 4 pictures in 9s
