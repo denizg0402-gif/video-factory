@@ -853,7 +853,7 @@ def main():
     for i, scenes in enumerate(chapters[:-1]):  # room for the closing question of the chapter
         if o["chapters"][i].get("cliffhanger"):
             scenes[-1]["_pop_to"] = 3.3
-    voiced = voice_all([sc["narration"] for scenes in chapters for sc in scenes], voice, "voice_", tail=0.12)
+    voiced = voice_all([sc["narration"] for scenes in chapters for sc in scenes], voice, "voice_", tail=0.12, moods=[sc.get("emotion", "") for scenes in chapters for sc in scenes])
     for k, sc in enumerate(sc for scenes in chapters for sc in scenes):
         if sc.get("joke"):
             voiced[k] = add_beat(voiced[k])

@@ -698,7 +698,7 @@ def _rgb(c):
 def _cuts(shots, rnd):
     """How every shot begins (cuts.py). A new place: the camera is torn there, or a wipe; a number or a stamp: push, zoom, flash; the
     same place: mostly the plain cut. A new chapter always comes with the coloured bands. Sad moments get no games."""
-    last = ""
+    last, used = "", {}
     for a, b in zip(shots, shots[1:]):
         sad = b.get("emo2", b.get("emo")) in ("sad",) or b.get("emo") == "sad"
         if b["act"] == "card":
@@ -709,17 +709,20 @@ def _cuts(shots, rnd):
             pool = ["cut", "cut", "whip", "whip_left"]
         elif b.get("ending"):
             pool = ["whip", "zoom"]
+        elif b["act"] == "year":                    # a jump in time
+            pool = ["leak", "leak", "swirl", "ripple", "flash"]
         elif b["place"] == "studio" and b["act"] != "talk":
-            pool = ["push", "zoom", "flash", "bands", "whip_up", "iris"]
+            pool = ["push", "zoom", "flash", "bands", "whip_up", "iris", "tiles", "star"]
         elif a["place"] != b["place"] or a.get("set_seed") != b.get("set_seed"):
-            pool = ["whip", "whip_left", "iris", "zoom", "bands", "push", "whip_up"]
+            pool = ["whip", "whip_left", "iris", "zoom", "bands", "push", "whip_up", "tiles", "ripple", "leak", "star" if b.get("emo") in ("happy", "excited", "amazed") else "swirl"]
         else:
             pool = ["cut", "cut", "cut", "zoom", "whip"]
         pool = [k for k in pool if k != last or k == "cut"] or pool
-        kind = rnd.choice(pool)
+        kind = min(pool, key=lambda k: (used.get(k, 0) if k != "cut" else 0) + rnd.random() * 1.6)        # (the one that was seen least comes sooner)
         if b["n"] < edits.LENGTH[kind] + 30:
             kind = "cut"
         b["cut"] = kind
+        used[kind] = used.get(kind, 0) + 1
         last = kind
 
 

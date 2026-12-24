@@ -68,7 +68,7 @@ def fake_ai(prompt, important=False, w=1280, h=720):
     return b.getvalue()
 
 
-async def fake_synth(text, voice, path):
+async def fake_synth(text, voice, path, how=None):
     toks = text.split()
     dur = len(toks) / 2.7
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency=200:duration={dur:.2f}",
@@ -210,7 +210,7 @@ if __name__ == "__main__":
         main.WORK.mkdir(exist_ok=True)
         calls = {"n": 0}
 
-        async def dying_synth(text, voice, path):
+        async def dying_synth(text, voice, path, how=None):
             calls["n"] += 1
             if calls["n"] > 2:
                 raise RuntimeError("close code 1006")

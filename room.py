@@ -111,6 +111,9 @@ VOICE = """HOW WE TELL A STORY
 - The listener always knows who wants what and why the next thing happens. When something needs explaining, explain it before it matters.
 - Explain the trick behind the story once with an everyday comparison that works EXACTLY like the real thing, step by step, so that a child gets
   it. Find your own. If no exact one exists, explain it plainly. It may come back once at the end.
+- Keep them listening: every second scene leaves a small question in the listener's head (who? why? what now?) that is answered a little later,
+  never in the same sentence. Now and then put the listener in the chair of the person who has to decide ("You have one week and no money").
+- Change the pace: after two normal sentences a very short one. The strongest word stands at the end of its sentence.
 - Humour comes from true facts, said plainly, and then you stop. No puns, no exclamation marks, no explained jokes.
 - At most one number in a sentence and two in a scene.
 - Simple past tense. Introduce a person once, with the full name and who they are. Few people, few places.

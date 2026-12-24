@@ -51,6 +51,10 @@ class Stop(Exception):
     """Ends the upload with a message for the tablet notification."""
 
 
+class NotConnected(Stop):
+    """The key to the channel is gone (password changed, access withdrawn): every day without a new one is a day without a video, so this is loud."""
+
+
 class Rejected(Exception):
     """YouTube refused the file (duplicate, corrupt, too long...)."""
 
@@ -87,7 +91,7 @@ def access_token(cid, secret, refresh):
     r = _call("POST", "https://oauth2.googleapis.com/token", timeout=30, data={
         "client_id": cid, "client_secret": secret, "refresh_token": refresh, "grant_type": "refresh_token"})
     if r.status_code == 400 and "invalid_grant" in r.text:
-        raise Stop("YouTube connection expired - run the 'YouTube connect' workflow once again")
+        raise NotConnected("YouTube connection expired - run the 'YouTube connect' workflow once again")
     r.raise_for_status()
     return r.json()["access_token"]
 
@@ -95,8 +99,16 @@ def access_token(cid, secret, refresh):
 # ---------------------------------------------------------------- state (locked / approved)
 def load_state():
     try:
-        return json.load(open(STATE, encoding="utf-8"))
-    except Exception:  # noqa: BLE001
+        with open(STATE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as e:
+        print(f"::warning title=Upload memory damaged::{STATE} cannot be read ({str(e)[:80]}); starting a new one, the old one is kept as {STATE}.broken")
+        try:
+            os.replace(STATE, STATE + ".broken")
+        except OSError:
+            pass
         return {}
 
 
@@ -485,7 +497,7 @@ def main():
     try:
         refresh = load_token(secret)
     except Exception:  # noqa: BLE001  (token saved with another client secret, or the file is damaged)
-        raise Stop("YouTube connection unreadable - run the 'YouTube connect' workflow once again") from None
+        raise NotConnected("YouTube connection unreadable - run the 'YouTube connect' workflow once again") from None
     if not refresh:
         raise Stop("not connected to YouTube yet - run the 'YouTube connect' workflow")
     st = load_state()
@@ -651,8 +663,9 @@ if __name__ == "__main__":
         text = safe.scrub(e)
         print("upload:", text)
         out("ytmsg", text)
-        if "quota" in text:
-            note_pending(text)
+        if "quota" in text or isinstance(e, NotConnected):
+            note_pending(text)      # the finished video waits for the next run
+            print(f"::error title=Not uploaded::{text[:200]}")
             sys.exit(1)
         sys.exit(0)
     except Exception as e:  # noqa: BLE001

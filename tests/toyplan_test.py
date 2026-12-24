@@ -169,7 +169,7 @@ def draw_raw(a, b):
     for s in film:
         x, y = max(a, s["f0"]), min(b, s["f0"] + s["n"] - 1)
         if x <= y:
-            px = bytes([40 + 20 * (s["f0"] // 90), 200, 90]) * (120 * 212) * (y - x + 1)
+            px = bytes([40 + 20 * (s["f0"] // 90 % 10), 200, 90]) * (120 * 212) * (y - x + 1)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "120x212", "-r", "60", "-i", "-", "-c:v", "libx264rgb", "-preset", "ultrafast", "-crf", "7",
                             f"frames/raw/{x:06d}_{y - x + 1}.mkv"], input=px, check=True)
 

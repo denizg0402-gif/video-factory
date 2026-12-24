@@ -258,6 +258,11 @@ if __name__ == "__main__":
     check(upload.related_long(s, shelf)["id"] == "N1" and "youtu.be/N1" in upload.build_body(s, "unlisted", shelf)["snippet"]["description"]
           and upload.related_long({"title": "Why Japan Eats KFC", "tags": []}, shelf)["id"] == "F1" and upload.related_long(s, {}) is None,
           "a Short leads to the long video about the same thing, else to the newest one")
+    with open("yt_state.json", "w", encoding="utf-8") as fh:
+        fh.write('{"last_video": "X", ')
+    check(upload.load_state() == {} and os.path.exists("yt_state.json.broken"), "a damaged memory file is kept and reported, never silently overwritten")
+    os.remove("yt_state.json.broken")
+    check(issubclass(upload.NotConnected, upload.Stop), "a lost connection has its own loud error")
     import datetime as _dt
     u = _dt.timezone.utc
     check(upload.publish_time(_dt.datetime(2026, 12, 17, 2, 10, tzinfo=u), "long") == "2026-12-17T19:00:00Z",

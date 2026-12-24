@@ -339,10 +339,22 @@ def generate_script(used, chosen=None):
 VOICE_RATE = {"value": "+12%"}
 
 
-async def synth(text, voice, path):
-    rate = VOICE_RATE["value"]
+# How a feeling sounds: (speed in points on top of VOICE_RATE, pitch in Hz). Small steps, so it stays one calm narrator; without them every
+# scene had exactly the same melody, which is what makes a computer voice tiring.
+DELIVERY = {"excited": (4, 5), "amazed": (2, 5), "shocked": (3, 4), "happy": (2, 3), "smug": (-1, -2), "angry": (3, -1), "worried": (-2, -2), "sad": (-5, -5), "thinking": (-3, 0)}
+
+
+def delivery(emotion="", k=0, n=9):
+    """(rate, pitch) of one scene for the voice service. The first scene has a little more energy, the last one comes to rest."""
+    more, pitch = DELIVERY.get(str(emotion or ""), (0, 0))
+    more += 2 if k == 0 else -2 if k == n - 1 and n > 12 else 0
+    return f"{max(0, min(20, int(VOICE_RATE['value'].strip('%+') or 0) + more)):+d}%", f"{pitch:+d}Hz"
+
+
+async def synth(text, voice, path, how=None):
+    rate, pitch = how or (VOICE_RATE["value"], "+0Hz")
     try:
-        comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+        comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     except TypeError:
         try:
             comm = edge_tts.Communicate(text, voice, rate=rate)
@@ -417,7 +429,7 @@ def fake_words(text, duration):
 VOICE_GAP = float(os.environ.get("VOICE_GAP", "0.7"))  # seconds between calls to the voice service
 
 
-def voice_scene(text, voice, base, tail=0.25):
+def voice_scene(text, voice, base, tail=0.25, how=None):
     """Text -> clean wav with exact length. Retries when the voice service sends back
     cut-off audio (one cause of 'the sound stops in some places')."""
     mp3, wav = WORK / f"{base}.mp3", WORK / f"{base}.wav"
@@ -430,7 +442,7 @@ def voice_scene(text, voice, base, tail=0.25):
     for attempt in range(0 if PIPER["dead_edge"] else len(waits)):
         try:
             time.sleep(VOICE_GAP)
-            words = asyncio.run(synth(text, voice, mp3))
+            words = asyncio.run(synth(text, voice, mp3, how if attempt < 4 else None))
             run(["ffmpeg", "-y", "-i", str(mp3), "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(wav)])
             dur = fx.wav_duration(wav)
         except (Exception, SystemExit) as e:  # noqa: BLE001
@@ -500,13 +512,13 @@ def add_headline(clip, scene, length, bg, cast, w, h, brand=""):
         return clip, []
 
 
-def voice_all(texts, voice, prefix="voice_", tail=0.25):
+def voice_all(texts, voice, prefix="voice_", tail=0.25, moods=()):
     """Voices every scene BEFORE the picture is made. If the main voice dies half way, the scenes already done
     are voiced again with the backup voice: one video never switches voices in the middle."""
     out = []
     for i, text in enumerate(texts):
         main_voice_alive = not PIPER["dead_edge"]
-        out.append(voice_scene(text, voice, f"{prefix}{i}", tail))
+        out.append(voice_scene(text, voice, f"{prefix}{i}", tail, delivery(moods[i], i, len(texts)) if i < len(moods) else None))
         if main_voice_alive and PIPER["dead_edge"] and i > 0:
             print("main voice failed mid-video: re-voicing the earlier scenes with the backup voice")
             out = [voice_scene(t, voice, f"{prefix}{k}", tail) for k, t in enumerate(texts[:i])] + out[-1:]
@@ -962,7 +974,7 @@ def main():
     first_bg = None
     for s in data["scenes"]:
         s["narration"] = speakable(s["narration"])
-    voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06)
+    voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06, moods=[s.get("emotion", "") for s in data["scenes"]])
     for i, s in enumerate(data["scenes"]):
         if s.get("joke") and i < len(data["scenes"]) - 1:  # (the last scene loops back to the start)
             voiced[i] = add_beat(voiced[i], 0.4)
