@@ -46,5 +46,7 @@ Kendi tarzımızdaki en çok izlenen 15 Short 56-66 sn idi. Karar: 165-185 kelim
 3. `toyplan.py`: oyunları kelimelerin saniyesine yerleştirir (çekim ~2 sn), ses efektlerini ve abone rozetini yazar.
 4. `shorts.yml` / draw: 18 makine resimleri aynı anda çizer (~15 dk). finish: eksik resimleri tamamlar, birleştirir, kalite kontrolünden geçirir, yükler.
 5. Herhangi bir adım bozulursa o günün videosu 2D çıkar; yayın durmaz.
+- **Uzun videolar** (`"long"` anahtarı): 720p çizilir, 1080p verilir; oyuncaklar stop-motion gibi iki resimde bir hareket eder (`toyplan.STEP`), kamera hareketi bitmiş resimde saniyede 24 kez yapılır (`toyfilm.glide`). Bölüm kartı, açık soru, iki kapak da 3D.
+- **Makine yükü:** Short ~2 makine-saati, uzun video ~7-9 makine-saati (18 makineye bölünür). GitHub, açık depolarda standart makineleri ücretsiz verir; ama şartları "aşırı yük" ve "projeyle ilgisiz iş" istemez. Bu yüzden: gereksiz prova yapma, çözünürlük ve örnek sayısını artırma (`toyplan.SCALE`, `samples`). GitHub bir gün kısıtlarsa `settings.json` ile 3D kapatılır, 2D üretim çok daha hafiftir.
 - Kapatmak: `toy/settings.json` içinde `"short": false`. Prova: `tests/dryrun3d_trigger.txt` -> `story=S01 images=0`. Tek tek oyun resmi: `tests/toy_trigger.txt` -> `peek`.
 
