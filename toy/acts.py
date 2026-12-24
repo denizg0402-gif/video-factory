@@ -184,7 +184,9 @@ def talk(s):
     if gag == "jump" or s.emo2 == "excited":
         a.hop(s.at, 0.20).hop(s.at + 0.42, 0.12)
     if gag == "fall_over":
-        a.mark(s.at, tip=88, emo="shocked", pose="arms_up", dur=0.42)
+        a.mark(s.at, roll=84, x=-0.72, z=0.16, emo="shocked", pose="arms_up", face=0, turn=(0, 0, 0), dur=0.40)      # sideways: he stays in the picture
+        if s.sec - s.at > 1.3:
+            a.mark(s.at + 0.95, roll=0, x=0.0, z=0.0, emo="worried", pose="head_scratch", dur=0.36)
     if gag == "spin":
         a.mark(s.at, face=360, dur=0.6)
     men = crowd(s, s.d["extras"], emo=s.d.get("crowd_emo", "happy")) if s.d.get("extras") else []
@@ -389,7 +391,7 @@ def number(s):
         js = [(first if k == 0 else O.copy(first), xy) for k, xy in enumerate(spots)]
     else:
         a = s.man()
-        a.mark(-1, pose="down", emo=s.emo, y=-0.45, size=0.86).mark(s.at, pose=s.pose(s.emo2), emo=s.emo2, turn=(0, -8, 0), gaze=(0, 0.7))
+        a.mark(-1, pose="down", emo=s.emo, y=-0.45, size=0.86 if s.v else 0.58).mark(s.at, pose=s.pose(s.emo2), emo=s.emo2, turn=(0, -8, 0), gaze=(0, 0.7))
         a.hop(s.at + 0.1, 0.14)
         men.append((a, None))
     gone = s.d.get("low")
@@ -524,11 +526,11 @@ def year(s):
         T.block((1.30 if last else 0.98, 0.62, h), T.mat(s.d.get("hot", "#e4412f") if last else cols[k % 2], 0.45, coat=0.3), loc=(x * (1.0 if not last else 1), 0.35, h / 2), bevel=0.07)
         T.text3d(str(y), 0.74 if last else 0.50, T.mat("#ffffff", 0.4), loc=(x, 0.02, h * (0.42 if last and s.d.get("label") else 0.5)), deep=0.03)
     a = s.man()
-    a.mark(-1, pose="arms_up", emo=s.emo, y=0.35, z=1.30 if s.v else 0.98, size=0.80 if s.v else 0.66).mark(max(0.75, s.at + 0.4), pose=s.pose(s.emo2), emo=s.emo2)
+    a.mark(-1, pose="arms_up", emo=s.emo, y=0.35, z=1.30 if s.v else 0.98, size=0.80 if s.v else 0.50).mark(max(0.75, s.at + 0.4), pose=s.pose(s.emo2), emo=s.emo2)
     a.hop(0.95, 0.12)
     if s.d.get("label"):
         T.text3d(s.d["label"], fit(s.d["label"], 0.34, 1.1), T.mat(s.accent, 0.4), loc=(0, 0.02, 1.02 if s.v else 0.80), deep=0.03)
-    cam = camera(s, "wide", z=1.10 if s.v else 1.36, up=1.45, d=6.1, move="still")       # low enough: the captions stay under the year
+    cam = camera(s, "wide", z=1.10 if s.v else 1.12, up=1.45, d=6.1, move="still")       # low enough: the captions stay under the year
 
     def update(t):
         a.update(t)
@@ -737,15 +739,18 @@ def bars(s):
     pts = [(str(k), float(v)) for k, v in s.d["points"]][:4]
     top = max(v for _, v in pts) or 1.0
     n, cols, js = len(pts), [s.d.get("hot", "#e4412f"), "#3f8efc", "#4bb36b", "#f2b134"], []
-    w, left, tall = (1.9 / n, -0.95, 1.75) if s.v else (2.8 / n, -0.80, 1.22)
+    w, left, tall = (1.9 / n, -0.95, 1.75) if s.v else (2.8 / n, -0.80, 1.02)
+    z0 = 0.0 if s.v else 0.34                   # (wide: the captions stand in the lowest part of the picture)
+    if z0:
+        T.block((3.1, 0.75, z0), T.mat(T.shade(s.colors[0], 0.72), 0.5, coat=0.3), loc=(0.60, 0.4, z0 / 2), bevel=0.04)
     for k, (name, v) in enumerate(pts):
         x = left + w * (k + 0.5)
         h = max(0.07, tall * v / top)
-        j = T.joint("bar", (x, 0.4, 0.0))
+        j = T.joint("bar", (x, 0.4, z0))
         T.block((min(0.95, w * 0.74), 0.55, 1.0), T.mat(cols[k % 4], 0.4, coat=0.4), j, (0, 0, 0.5), bevel=0.035)
         val = f"{s.d.get('prefix', '')}{v:,.{0 if v == int(v) else 1}f}{s.d.get('suffix', '')}"
-        num = sign(val, fit(val, 0.50, w * 0.95), "#ffffff", loc=(x, 0.12, h + 0.28))
-        lab = sign(name.upper()[:14], fit(name.upper()[:14], 0.34, w * 0.94), "#ffffff", loc=(x, -0.02, 0.16 if s.v else 0.42))
+        num = sign(val, fit(val, 0.50, w * 0.95), "#ffffff", loc=(x, 0.12, z0 + h + 0.28))
+        lab = sign(name.upper()[:14], fit(name.upper()[:14], 0.34, w * 0.94), "#ffffff", loc=(x, -0.02, 0.16 if s.v else 0.52))
         js.append((j, num, lab, h, s.at + 0.28 * k))
     title = s.d.get("title")
     if title:
@@ -759,7 +764,7 @@ def bars(s):
         for j, num, lab, h, t0 in js:
             g = max(0.001, A.spring((t - t0) / 0.6)) if t > t0 else 0.001
             j.scale = (1, 1, h * g)
-            num.location.z = h * g + 0.28
+            num.location.z = z0 + h * g + 0.28
             pop(num, t, t0 + 0.1)
         cam(t)
     return update
@@ -1389,7 +1394,7 @@ def card(s):
     """A new chapter: its name in thick letters, the speaker shows it."""
     rows, wide, x0 = _rows(str(s.d.get("title", "")).upper(), 13), (2.9 if not s.v else 2.1), (-0.62 if not s.v else 0.0)
     size = min([0.92] + [fit(r, 0.92, wide) for r in rows])
-    z = (1.18 if not s.v else 1.95) + (len(rows) - 1) * size * CAP * 0.62
+    z = (1.08 if not s.v else 1.95) + (len(rows) - 1) * size * CAP * 0.62
     top = sign(f"PART {s.d.get('number', 1)}", 0.44, "#ffffff", loc=(x0, 0.0, z + size * CAP * 0.5 + 0.34))
     js = []
     for k, row in enumerate(rows):

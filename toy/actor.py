@@ -81,7 +81,7 @@ def mix(a, b, q):
     return a + (b - a) * q
 
 
-BASE = {"pose": "down", "emo": "neutral", "turn": (0, 0, 0), "gaze": (0, 0), "x": 0.0, "y": 0.0, "z": 0.0, "face": 0.0, "lean": (0, 0), "size": 1.0, "tip": 0.0}
+BASE = {"pose": "down", "emo": "neutral", "turn": (0, 0, 0), "gaze": (0, 0), "x": 0.0, "y": 0.0, "z": 0.0, "face": 0.0, "lean": (0, 0), "size": 1.0, "tip": 0.0, "roll": 0.0}
 
 
 class Actor:
@@ -162,7 +162,8 @@ class Actor:
         z += abs(math.sin(step)) * (0.10 if self.fast else 0.045) if step is not None else 0
         z += 0.010 * max(0.0, wave(1.9)) * loud * gain
         p.root.location = (x, y, z)
-        p.root.rotation_euler = (D(mix(a["tip"], b["tip"], min(1.0, max(0.0, q)) ** 2)), 0, D(face))
+        fall = min(1.0, max(0.0, q)) ** 2
+        p.root.rotation_euler = (D(mix(a["tip"], b["tip"], fall)), D(mix(a["roll"], b["roll"], fall)), D(face))
         s = mix(a["size"], b["size"], bouncy)
         squash = 1.0
         for t0, hgt, dur in self.hops:

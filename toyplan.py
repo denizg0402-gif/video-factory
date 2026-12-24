@@ -173,6 +173,14 @@ def look3d(look):
     return out
 
 
+def _near(a, b, d=150):
+    """Two colours (hex or numbers) that look alike from far away."""
+    def rgb(c):
+        return [int(c[i:i + 2], 16) for i in (1, 3, 5)] if isinstance(c, str) and c.startswith("#") else [int(x) for x in c[:3]] if isinstance(c, (list, tuple)) else None
+    a, b = rgb(a), rgb(b)
+    return bool(a and b) and sum(abs(x - y) for x, y in zip(a, b)) < d
+
+
 def _hexes(brand, seed):
     cols = rig.brand_colors(brand)
     rnd = random.Random(seed)
@@ -569,7 +577,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         d["voice"] = [round(float(x), 2) for x in (levels or [])[d["f0"]:d["f0"] + d["n"]]] or None
         if not vertical and d["act"] not in RIDE:
             move = d.get("move") or rnd.choice(MOVES)
-            big = 1.05 if d["act"] in ("number", "share", "news", "bars", "stamp", "trend", "card", "ask", "words", "money", "clock") else 1.09
+            big = 1.025 if d["act"] in ("card", "ask", "news", "year") else 1.05 if d["act"] in ("number", "share", "news", "bars", "stamp", "trend", "card", "ask", "words", "money", "clock") else 1.09
             d["step"], d["zoom"] = STEP, {"out": [big, 1.0, 0.0], "side": [big, big, 1.0], "orbit": [big, big, -1.0]}.get(move, [1.0, big, 0.0])
         d["peek"] = max(0, min(d["n"] - 1, round((d.get("at", 0.3) + 0.6) * fps)))
     cover = dict(act="cover", peek=0, title="", place="studio", mood="day", colors=[STAGES[seed % len(STAGES)][0], colors[1]], accent=STAGES[seed % len(STAGES)][1], festive=False, emo="shocked" if acting.valence(title) < 0
@@ -582,6 +590,9 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
     plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": 5 if vertical else 4, "scale": scale, "format": "JPEG", "main": look3d(cast["main"].look),
             "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "shots": shots + covers, "covers": len(covers)}
+    a, b = plan["main"].get("suit"), plan["rival"].get("suit")
+    if _near(a, b):                         # two people, two colours: the viewer must know at once who is who
+        plan["rival"]["suit"] = next(c for c in ("#c8452f", "#2f6fbf", "#2f8f5b", "#8a4fbf", "#d08a1e") if not _near(a, c))
     if festive:
         plan["crowd"][0]["hat"] = plan["crowd"][3]["hat"] = "santa_hat"
     ev = [x for d in shots for x in sounds(d)]
