@@ -12,7 +12,7 @@ import toy as T  # noqa: E402
 D = math.radians
 PASTEL = ["#e4572e", "#f2b134", "#3f8efc", "#4bb36b", "#9b5de5", "#f15bb5", "#17a2a2", "#ff8c61"]
 # key light, fill, rim, world colour, world strength, sky (horizon, middle, top)
-MOODS = {"day": ("#fff3df", "#cfe0ff", "#ffffff", "#dcecff", 0.62, ("#e6f6ff", "#9bd3ff", "#4f9be8")),
+MOODS = {"day": ("#fff3df", "#cfe0ff", "#ffffff", "#dcecff", 0.62, ("#d8f1ff", "#7cc8ff", "#2f86ea")),
          "warm": ("#ffe9c9", "#ffd9c0", "#ffb27a", "#ffdcc2", 0.52, ("#ff9d5c", "#ffd29a", "#8f7bd0")),
          "gold": ("#ffe7b0", "#ffe3b0", "#ffc65a", "#ffe6b8", 0.58, ("#ffc46b", "#ffe2a4", "#f09a5a")),
          "night": ("#dfe6ff", "#7f9cf0", "#ffb86a", "#5a6bb0", 0.42, ("#6a5fb8", "#2f3a86", "#141a48")),
@@ -326,7 +326,7 @@ def _backdrop(kind, seed, colors):
     if kind == 0:                                   # rings around the middle
         j = T.joint("rings", (0, y, 2.3))
         for k in range(5):
-            T.lathe([(0.9 + 1.0 * k, 0.0), (0.9 + 1.0 * k, 0.05), (1.4 + 1.0 * k, 0.05), (1.4 + 1.0 * k, 0.0)], light, j, n=72).rotation_euler = flat
+            T.lathe([(0.9 + 1.0 * k, 0.0), (0.9 + 1.0 * k, 0.05), (1.4 + 1.0 * k, 0.05), (1.4 + 1.0 * k, 0.0), (0.9 + 1.0 * k, 0.0)], light, j, n=72).rotation_euler = flat
         return lambda t: setattr(j, "scale", (1 + 0.03 * math.sin(1.5 * t),) * 3)
     if kind == 1:                                   # sun rays that turn slowly
         j = T.joint("rays", (0, y + 0.10, 2.0))

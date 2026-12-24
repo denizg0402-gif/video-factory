@@ -15,7 +15,7 @@
 
 #define FAR 1e9f
 #define N 6
-#define PART 0.2f       /* less of the figure than this in an edge pixel: it stays with the ground */
+#define PART 0.45f      /* less of the figure than this in an edge pixel: it stays with the ground */
 
 static inline int calm(int w, int h, const float *a, const float *b, int x, int y)
 {
@@ -33,11 +33,12 @@ static inline int calm(int w, int h, const float *a, const float *b, int x, int 
 
 /* to: way to the picture in question, away: way to the one on the other side (its place seen from here), or NULL at a cut.
  * The edge of a figure is a mix of figure and background: it takes the movement of the nearest clean surface around it. */
-int field(int w, int h, const float *to, const float *away, const float *z, float limit, float *out)
+int field(int w, int h, const uint8_t *rgb, const float *to, const float *away, const float *z, float limit, float *out, uint8_t *plate)
 {
     size_t n = (size_t)w * h;
     uint8_t *ok = malloc(n);
     if (!ok) return 1;
+    memcpy(plate, rgb, 3 * n);
     const float *aw = away ? away : to;
 #pragma omp parallel for schedule(static)
     for (int y = 0; y < h; y++)
@@ -67,7 +68,16 @@ int field(int w, int h, const float *to, const float *away, const float *z, floa
                 if (gz > 0 && z[back] > z[best] * 1.02f) {                  /* how much of the figure is in this pixel? */
                     float fx = to[2 * best] - to[2 * back], fy = to[2 * best + 1] - to[2 * back + 1];
                     float part = ((to[2 * p] - to[2 * back]) * fx + (to[2 * p + 1] - to[2 * back + 1]) * fy) / (fx * fx + fy * fy + 1e-6f);
-                    if (part < PART) { best = back; clean = 0.02f; }
+                    const uint8_t *cf = rgb + 3 * best, *cb = rgb + 3 * back, *cp = rgb + 3 * p;    /* the colours know it better: they are free of noise */
+                    float up = 0, down = 0;
+                    for (int c = 0; c < 3; c++) { float e = (float)cf[c] - cb[c]; up += (cp[c] - (float)cb[c]) * e; down += e * e; }
+                    float byc = up / (down + 1), g = down > 4000 ? 1 : down < 900 ? 0 : (down - 900) / 3100;
+                    if (best == near) g = 0;                                /* (thin things have no clean colour) */
+                    part = part * (1 - g) + byc * g;
+                    if (part < PART) {
+                        best = back; clean = 0.02f;
+                        if (part > 0.02f) memcpy(plate + 3 * p, cb, 3);
+                    }
                 }
             }
             float a = to[2 * best], b = to[2 * best + 1], c = away ? away[2 * best] + a : 0, d = away ? away[2 * best + 1] + b : 0;
@@ -102,6 +112,13 @@ static void splat(int w, int h, const float *f, const float *other, float s, int
                 for (int i = 0; i <= nx; i++) {
                     int a = ix + i, b = iy + j;
                     if (a < 0 || b < 0 || a >= w || b >= h) continue;
+                    if (i || j || nx || ny) {       /* a step beyond the edge of the surface would bring its old ground along */
+                        int rx = (int)lrintf(a - px), ry = (int)lrintf(b - py);
+                        if ((rx != x || ry != y) && rx >= 0 && ry >= 0 && rx < w && ry < h) {
+                            const float *r = f + N * ((size_t)ry * w + rx);
+                            if (fabsf(r[0] - vx) + fabsf(r[1] - vy) > 1.5f + 0.05f * (fabsf(vx) + fabsf(vy))) continue;
+                        }
+                    }
                     size_t q = (size_t)b * w + a;
                     if (d < Z[q] * 0.995f) {
                         float *t = F + 4 * q;
@@ -154,10 +171,17 @@ static float seen(int w, int h, const float *f, float x, float y, float vx, floa
     return q[5] * (e < t ? 1 : e > 4 * t ? 0 : 1 - (e - t) / (3 * t));
 }
 
+/* Something else stands in front of that place */
+static int hidden(int w, int h, const float *f, float x, float y, float z)
+{
+    int ix = (int)floorf(x + 0.5f), iy = (int)floorf(y + 0.5f);
+    return ix < 0 || iy < 0 || ix >= w || iy >= h || f[N * ((size_t)iy * w + ix) + 4] < z * 0.985f;
+}
+
 #define G(i) (K[(ptrdiff_t)p + (i)] < 0 ? k : K[(ptrdiff_t)p + (i)])
 
-/* A, B: colours; fa: field of A towards B; fb: field of B towards A; 0 < s < 1 */
-int between(int w, int h, const uint8_t *A, const uint8_t *B, const float *fa, const float *fb, float s, uint8_t *out)
+/* pa, pb: colours of A and B (plates of field()); fa: field of A towards B; fb: field of B towards A; 0 < s < 1 */
+int between(int w, int h, const uint8_t *pa, const uint8_t *pb, const float *fa, const float *fb, float s, uint8_t *out)
 {
     size_t n = (size_t)w * h;
     float *F = calloc(4 * n, sizeof(float)), *Z = malloc(n * sizeof(float)), *K = malloc(n * sizeof(float));
@@ -192,17 +216,17 @@ int between(int w, int h, const uint8_t *A, const uint8_t *B, const float *fa, c
             size_t p = (size_t)y * w + x;
             const float *t = F + 4 * p;
             float k = K[p], ca[3] = {0, 0, 0}, cb[3] = {0, 0, 0};
-            if (k < 0) {                            /* neither picture shows this place: if they do not agree, look around it */
-                look(w, h, A, x + t[0], y + t[1], ca);
-                look(w, h, B, x + t[2], y + t[3], cb);
-                k = fabsf(ca[0] - cb[0]) + fabsf(ca[1] - cb[1]) + fabsf(ca[2] - cb[2]) < 40 ? s : -1;
+            if (k < 0) {                            /* neither picture shows this place: something else stands there in both -> look around it; it changed its shape -> it fades over */
+                look(w, h, pa, x + t[0], y + t[1], ca);
+                look(w, h, pb, x + t[2], y + t[3], cb);
+k = hidden(w, h, fa, x + t[0], y + t[1], Z[p]) && hidden(w, h, fb, x + t[2], y + t[3], Z[p]) ? -1 : s;
                 hole[p] = k < 0;
                 if (k < 0) k = s;
             }
             if (k > 0.001f && k < 0.999f && x > 0 && y > 0 && x < w - 1 && y < h - 1)        /* (never where only one picture shows it) */
                 k = (4 * k + 2 * (G(-1) + G(1) + G(-w) + G(w)) + G(-w - 1) + G(-w + 1) + G(w - 1) + G(w + 1)) / 16;
-            if (k < 0.999f) look(w, h, A, x + t[0], y + t[1], ca);
-            if (k > 0.001f) look(w, h, B, x + t[2], y + t[3], cb);
+            if (k < 0.999f) look(w, h, pa, x + t[0], y + t[1], ca);
+            if (k > 0.001f) look(w, h, pb, x + t[2], y + t[3], cb);
             for (int c = 0; c < 3; c++) {
                 float u = k <= 0.001f ? ca[c] : k >= 0.999f ? cb[c] : ca[c] * (1 - k) + cb[c] * k;
                 out[3 * p + c] = u < 0 ? 0 : u > 255 ? 255 : (uint8_t)(u + 0.5f);
@@ -224,7 +248,7 @@ int between(int w, int h, const uint8_t *A, const uint8_t *B, const float *fa, c
                     if (a < 0 || b < 0 || a >= w || b >= h) break;
                     size_t q = (size_t)b * w + a;
                     if (hole[q]) continue;
-                    if (Z[q] < Z[p] * 0.9f) break;      /* another surface in front */
+                    if (Z[q] < Z[p] * 0.985f) break;    /* another surface in front */
                     at[k] = q; dist[k] = r;
                     break;
                 }

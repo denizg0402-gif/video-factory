@@ -32,9 +32,12 @@ def clouds(mood, seed, n=5, y=24, z=8.5):
     if mood in DARK:
         return None
     rnd, cs = random.Random(seed), []
+    white = T.mat({"day": "#ffffff", "cold": "#eef4ff"}.get(mood, "#ffe9d6"), 0.9, glow=0.55)
     for k in range(n):
         s = rnd.uniform(3.2, 5.5)
         c = kit.put("old_cloud_big" if k % 2 else "old_cloud_small", (-11 + 22 * (k + 0.5) / n + rnd.uniform(-1, 1), y + rnd.uniform(-2, 1), z + rnd.uniform(-1.5, 3.2)), wide=s)
+        c.data = c.data.copy()
+        c.data.materials[0] = white
         cs.append((c, c.location.x, rnd.uniform(0.10, 0.22)))
 
     def update(t):
@@ -155,8 +158,13 @@ def castle(mood, seed, colors):
 def mountains(mood, seed, colors):
     ground("#8ccb6a")
     sky(mood)
-    for n, x, y, w in (("old_mountain_a", -4.8, 17, 9.5), ("old_mountain_b", 3.8, 19, 12), ("old_mountain_c", 10.5, 18, 9), ("old_mountain_a_grass_trees", -11, 15, 8), ("old_hills_c", 5.5, 10, 6)):
-        kit.put(n, (x, y, -0.2), wide=w)
+    rnd = random.Random(seed)
+    for x, y, h, r in ((-5.2, 18, 7.0, 5.2), (3.4, 20, 9.2, 6.4), (10.5, 19, 7.4, 5.4), (-12, 17, 6.0, 5.0), (-1.4, 16, 4.6, 3.8)):
+        rock = T.mat(rnd.choice(["#8a9bc0", "#7f8fb6", "#97a6c8"]), 0.9)
+        a = rnd.uniform(0, 1)
+        for prof, m in (([(r, 0), (r * 0.62, h * 0.40), (r * 0.30, h * 0.72), (0.02, h)], rock), ([(r * 0.335, h * 0.70), (r * 0.17, h * 0.86), (0.03, h * 1.015)], T.mat("#ffffff", 0.8))):
+            T.lathe(prof, m, loc=(x, y, -0.2), n=9).rotation_euler = (0, 0, a)
+    kit.put("old_hills_c", (5.5, 10.5, -0.2), wide=6)
     trees(seed, [(-2.4, 4.4), (2.7, 4.8), (-3.9, 6.5), (4.3, 6.6), (-5.6, 8.8), (1.9, 9.2)], ("old_trees_b_large", "old_tree_single_b", "old_trees_a_large"), (1.7, 2.7))
     return clouds(mood, seed)
 
@@ -202,8 +210,7 @@ def _water(z, y0, color="#2f9ac8", deep=24, wide=60):
 
 
 def beach(mood, seed, colors):
-    ground("#f3d9a0", 0.95, y=-22)
-    T.block((90, 14, 0.1), T.mat("#f3d9a0", 0.95), loc=(0, 0.6, -0.05), bevel=0)
+    ground("#f3d9a0", 0.95, y=-23.2)
     water = _water(-0.10, 6.2)
     sky(mood)
     kit.put("palm", (-1.95, 3.7, 0), high=4.3, turn=20)
@@ -332,7 +339,7 @@ def stadium(mood, seed, colors):
         T.block((3.2, 14, 0.1), T.mat("#54b04c" if k % 2 else "#63c058", 0.95), loc=(k * 3.2, 3.0, -0.05), bevel=0)
     line = T.mat("#ffffff", 0.7)
     T.block((60, 0.10, 0.012), line, loc=(0, 4.6, 0.004), bevel=0)
-    T.lathe([(1.9, 0.0), (1.9, 0.012), (2.0, 0.012), (2.0, 0.0)], line, loc=(0, 0.6, 0), n=60)
+    T.lathe([(1.9, 0.0), (1.9, 0.012), (2.0, 0.012), (2.0, 0.0), (1.9, 0.0)], line, loc=(0, 0.6, 0), n=60)
     sky(mood)
     T.block((40, 0.25, 0.9), T.mat(colors[0], 0.6), loc=(0, 9.0, 0.45), bevel=0.02)
     for k in range(-6, 7):
@@ -740,7 +747,7 @@ PLACES2 = {"museum": _site("museum", 9.5, 11.5, side="lamps"), "university": _si
            "schoolyard": _site("school", 9.5, 11), "bankfront": _site("bank", 7.0, 9.6, way="road", side="lamps"), "police": _site("police", 7.0, 9.5, way="road", side="lamps"), "hotel": _site("hotel", 6.2, 11, way="road"),
            "mall": _site("mall", 11, 12, way="yard", side="lamps"), "market": _site("market", 9.5, 8.6, soil="#cfc3ae", way="none", side="none"), "gas": _site("gas", 8.0, 9.4, way="yard", side="lamps"),
            "airport": _site("airport", 20, 15.5, soil="#8fcf6c", way="yard", side="none"), "station": _site("station", 11, 11, way="yard", side="lamps"), "construction": _site("construction", 9.5, 11, soil="#c99b63", way="none", side="none"),
-           "port": _site("port", 12, 11.5, soil="#b9bec8", way="none", side="none", turn=180), "powerplant": _site("coalplant", 12, 13, soil="#9fbf7a", way="yard", side="none"), "windfarm": _site("windpark", 15, 15, way="path"),
+           "port": _site("port", 12, 11.5, soil="#b9bec8", way="none", side="none", turn=180), "powerplant": _site("coalplant", 12, 13, soil="#9fbf7a", way="yard", side="none"), "windfarm": _site("windpark", 9, 13, way="path"),
            "quarry": _site("quarry", 13, 13, soil="#cdb68c", way="none", side="none"), "sawmill": _site("sawmill", 8.5, 9.5, soil="#b99a6a", way="none", side="pines"), "plant": _site("factory", 10, 11, soil="#a9adb8", way="yard", side="lamps"),
            "lawn": _site("park", 9, 9.5, way="path"), "suburb": suburb, "headquarters": headquarters, "village": village, "castle": castle, "mountains": mountains, "forest": forest, "camp": camp, "beach": beach, "desert": desert, "snow": snow,
            "moon": moon, "graveyard": graveyard, "farm": harvest, "stadium": stadium, "fair": fair, "ship": ship,

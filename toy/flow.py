@@ -88,7 +88,7 @@ def read_exr(path):
 
 
 class Pic:
-    __slots__ = ("rgb", "to_next", "to_prev")       # fields: h x w x 6 (toy/between.c)
+    __slots__ = ("rgb", "to_next", "to_prev", "plate_next", "plate_prev", "raw")       # fields: h x w x 6, plates: the colours without mixed edges (toy/between.c)
 
 
 class Flow:
@@ -130,7 +130,7 @@ class Flow:
         sc.frame_set(k + 1 if self.ok else 1)
         fmt, q, depth = im.file_format, im.quality, im.color_depth
         p = Pic()
-        p.to_next = p.to_prev = None
+        p.to_next = p.to_prev = p.raw = None
         bmp = os.path.join(self.dir, "now.bmp")
         if self.ok:
             lay = bpy.context.view_layer
@@ -142,8 +142,9 @@ class Flow:
             im.file_format, im.color_mode, im.color_depth = "BMP", "RGB", "8"
             bpy.data.images["Render Result"].save_render(bmp, scene=sc)
             try:
-                self._read(p, exr, k)
+                self._read(p, exr)
             except Exception as e:  # noqa: BLE001
+                p.raw = None
                 print("FLOW no movement data:", repr(e)[:200], flush=True)
         else:
             im.file_format, im.color_mode, im.color_depth = "BMP", "RGB", "8"
@@ -151,26 +152,32 @@ class Flow:
             bpy.ops.render.render(write_still=True)
         im.file_format, im.quality, im.color_mode, im.color_depth = fmt, q, "RGB", "8"
         p.rgb = load(bmp)
+        if p.raw:
+            self._fields(p, k)
         if path:
             save(p.rgb, path)
         return p
 
-    def _read(self, p, exr, k):
+    def _read(self, p, exr):
         ch = read_exr(exr)
         get = lambda *ends: next(v for n, v in ch.items() if n.endswith(ends))  # noqa: E731
         z = get("Depth.Z", "Depth.V")
         v = [get("Vector." + c) for c in "XYZW"]
         z = np.ascontiguousarray(np.where(np.isfinite(z) & (z < 1e9), z, 1e9), np.float32)
-        lim = ctypes.c_float(JUMP * self.w)
         # Cycles: X, Y = the place in the previous picture seen from here, Z, W = from here back from the next one; y grows upwards
-        prev = np.ascontiguousarray(np.nan_to_num(np.stack([v[0], -v[1]], -1), nan=0.0, posinf=1e6, neginf=-1e6), np.float32)
-        nxt = np.ascontiguousarray(np.nan_to_num(np.stack([-v[2], v[3]], -1), nan=0.0, posinf=1e6, neginf=-1e6), np.float32)
+        p.raw = (np.ascontiguousarray(np.nan_to_num(np.stack([v[0], -v[1]], -1), nan=0.0, posinf=1e6, neginf=-1e6), np.float32),
+                 np.ascontiguousarray(np.nan_to_num(np.stack([-v[2], v[3]], -1), nan=0.0, posinf=1e6, neginf=-1e6), np.float32), z)
+
+    def _fields(self, p, k):
+        prev, nxt, z = p.raw
+        p.raw = None
         ends = k == 0 or k == len(self.secs) - 1            # nothing beyond this moment: straight way
-        for name, to, away in (("to_next", nxt, prev), ("to_prev", prev, nxt)):
-            f = np.empty((self.h, self.w, 6), np.float32)
-            if lib().field(self.w, self.h, _ptr(to), None if ends else _ptr(away), _ptr(z), lim, _ptr(f)):
+        for name, to, away in (("next", nxt, prev), ("prev", prev, nxt)):
+            f, plate = np.empty((self.h, self.w, 6), np.float32), np.empty_like(p.rgb)
+            if lib().field(self.w, self.h, _ptr(p.rgb), _ptr(to), None if ends else _ptr(away), _ptr(z), ctypes.c_float(JUMP * self.w), _ptr(f), _ptr(plate)):
                 raise MemoryError("field")
-            setattr(p, name, f)
+            setattr(p, "to_" + name, f)
+            setattr(p, "plate_" + name, plate)
 
 
 def load(path):
@@ -214,5 +221,5 @@ def mix(a, b, s):
         return a.rgb if s < 0.5 else b.rgb
     out = np.empty_like(a.rgb)
     h, w = out.shape[:2]
-    bad = lib().between(w, h, _ptr(a.rgb), _ptr(b.rgb), _ptr(a.to_next), _ptr(b.to_prev), ctypes.c_float(s), _ptr(out))
+    bad = lib().between(w, h, _ptr(a.plate_next), _ptr(b.plate_prev), _ptr(a.to_next), _ptr(b.to_prev), ctypes.c_float(s), _ptr(out))
     return (a.rgb if s < 0.5 else b.rgb) if bad else out

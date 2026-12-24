@@ -110,7 +110,7 @@ elif what == "flow":            # are the computed pictures between two drawn on
     base["voice"] = [0.5 + 0.5 * math.sin(k * 0.35) for k in range(200)]
     print("FLOW helper", bool(F.lib()), flush=True)
     for name, over, t0 in (("run", dict(act="run", chase=True, place="street"), 1.0), ("drop", dict(act="thing", way="drop", name="car", place="garage"), 0.45), ("fight", dict(act="two", how="fight", place="office"), 0.55),
-                           ("wave", dict(act="talk", frame="medium", move="orbit", says=[[0.5, "arms_up"]], place="store"), 0.50), ("rain", dict(act="rain", place="money"), 1.0)):
+                           ("wave", dict(act="talk", frame="medium", move="orbit", says=[[0.5, "arms_up"]], place="store"), 0.50), ("rain", dict(act="rain", place="money"), 1.0), ("trend", dict(act="trend", up=True, place="studio"), 0.9), ("walk", dict(act="walk", place="street"), 0.7)):
         for gap in (0.05, 0.0667):
             def studio(times, w=720, h=1280, n=6):
                 T.fresh()

@@ -862,13 +862,13 @@ def trend(s):
     T.block((2.6 * gw, 0.06, 2.9 * gh), T.mat(T.shade(s.colors[0], 1.12), 0.7), loc=(0, 0.62, 1.70 * gh), bevel=0.05)
     for k in range(5):
         T.block((2.4 * gw, 0.03, 0.022), grid, loc=(0, 0.575, (0.50 + 0.6 * k) * gh), bevel=0)
-        T.block((0.022, 0.03, 2.7 * gh), grid, loc=((-1.0 + 0.5 * k) * gw, 0.575, 1.70 * gh), bevel=0)
+        T.block((0.022, 0.026, 2.7 * gh), grid, loc=((-1.0 + 0.5 * k) * gw, 0.576, 1.70 * gh), bevel=0)
     lens = [math.dist(p, q) for p, q in zip(pts, pts[1:])]
     parts, total = [], sum(lens)
     for (x0, z0), (x1, z1), ln in zip(pts, pts[1:], lens):
         j = T.joint("seg", (x0, 0.30, z0))
         j.rotation_euler = (0, -math.atan2(z1 - z0, x1 - x0), 0)
-        T.block((1, 0.22, 0.17), m, j, (0.5, 0, 0), bevel=0)
+        T.block((1, 0.22 - 0.008 * (len(parts) % 2), 0.17), m, j, (0.5, 0, 0), bevel=0)
         knot = T.joint("knot", (x0, 0.30, z0))
         knot.rotation_euler = (math.pi / 2, 0, 0)
         T.lathe([(0.0005, -0.118), (0.092, -0.118), (0.092, 0.118), (0.0005, 0.118)], m, knot, n=28)

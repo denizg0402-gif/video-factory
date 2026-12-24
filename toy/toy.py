@@ -84,8 +84,9 @@ def lathe(profile, material, parent=None, loc=(0, 0, 0), n=56, flat=1.0, name="l
         for k in range(n):
             a, b = i * n + k, i * n + (k + 1) % n
             faces.append((a, b, b + n, a + n))
-    faces.append(tuple(reversed(range(n))))
-    faces.append(tuple(range((len(profile) - 1) * n, len(profile) * n)))
+    if profile[0] != profile[-1]:           # (a profile that comes back to its beginning is a ring: no lids)
+        faces.append(tuple(reversed(range(n))))
+        faces.append(tuple(range((len(profile) - 1) * n, len(profile) * n)))
     return _add(name, verts, faces, material, parent, loc)
 
 
@@ -118,8 +119,12 @@ def ball(size, material, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), n=40, name="
     return ob
 
 
+_blocks = [0]
+
+
 def block(size, material, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), bevel=0.02, name="block"):
-    x, y, z = (v / 2 for v in size)
+    _blocks[0] = (_blocks[0] + 1) % 13          # two blocks never end in exactly the same plane: where they cross, the renderer sees black
+    x, y, z = (v / 2 + 0.00016 * _blocks[0] for v in size)
     v = [(-x, -y, -z), (x, -y, -z), (x, y, -z), (-x, y, -z), (-x, -y, z), (x, -y, z), (x, y, z), (-x, y, z)]
     f = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
     ob = _add(name, v, f, material, parent, loc, smooth=False)
@@ -618,6 +623,7 @@ def camera(loc, target, lens=50, vertical=True):
 
 def fresh():
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    _blocks[0] = 0          # (every machine must build exactly the same shot)
     _mats.clear()
 
 
