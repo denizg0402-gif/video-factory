@@ -1,4 +1,4 @@
-SHOT 0 talk: 1 pictures, 2.1s each
-SHOT 1 trend: 1 pictures, 1.5s each
+SHOT 0 talk: 1 pictures, 2.0s each
+SHOT 1 year: 1 pictures, 1.6s each
 SHOT 2 travel: 1 pictures, 1.5s each
 DRAWN 3 pictures in 6s

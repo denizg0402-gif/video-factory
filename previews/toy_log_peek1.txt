@@ -1,4 +1,4 @@
-SHOT 0 talk: 1 pictures, 1.1s each
-SHOT 1 share: 1 pictures, 1.1s each
-SHOT 2 giant: 1 pictures, 1.0s each
-DRAWN 3 pictures in 4s
+SHOT 0 talk: 1 pictures, 1.9s each
+SHOT 1 bars: 1 pictures, 1.7s each
+SHOT 2 open: 1 pictures, 2.0s each
+DRAWN 3 pictures in 6s
