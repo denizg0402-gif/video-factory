@@ -26,11 +26,11 @@ jobs:
       - name: Previews
         run: |
           D=/tmp/film; mkdir -p $D; V=$(ls output/short.mp4 output/long.mp4 2>/dev/null | head -1)
-          if [ "$V" = output/long.mp4 ]; then S="fps=1/3,scale=320:-1,tile=10x18"; B="fps=2,scale=320:-1,tile=10x9"; W=640; else S="fps=2,scale=200:-1,tile=15x8"; B="fps=6,scale=200:-1,tile=15x4"; W=540; fi
+          if [ "$V" = output/long.mp4 ]; then S="fps=1/3,scale=320:-1,tile=10x18"; B="fps=2,scale=320:-1,tile=10x9"; W=640; T="-t 90"; else S="fps=2,scale=200:-1,tile=15x8"; B="fps=6,scale=200:-1,tile=15x4"; W=540; T=""; fi
           ffmpeg -loglevel error -y -i $V -vf "$S" -frames:v 1 $D/all.jpg || true
           ffmpeg -loglevel error -y -i $V -vf "$B" -frames:v 1 $D/start.jpg || true
           cp output/thumbnail_*.jpg $D/ || true; cp work3d/plan.txt work3d/assemble.txt $D/; cp work3d/run.log $D/run.txt 2>/dev/null || true
-          ffmpeg -loglevel error -y -i $V -vf scale=$W:-2 -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 96k $D/film.mp4 || true
+          ffmpeg -loglevel error -y -i $V $T -vf scale=$W:-2 -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 96k $D/film.mp4 || true
           git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
           for i in 1 2 3; do     # (another run may be saving pictures at the same moment)
             git fetch -q origin main && git reset -q --hard origin/main && rm -rf previews/film && mkdir -p previews && cp -r $D previews/film

@@ -391,7 +391,7 @@ def number(s):
         js = [(first if k == 0 else O.copy(first), xy) for k, xy in enumerate(spots)]
     else:
         a = s.man()
-        a.mark(-1, pose="down", emo=s.emo, y=-0.45, size=0.86 if s.v else 0.58).mark(s.at, pose=s.pose(s.emo2), emo=s.emo2, turn=(0, -8, 0), gaze=(0, 0.7))
+        a.mark(-1, pose="down", emo=s.emo, y=-0.45, size=0.86 if s.v else 0.50).mark(s.at, pose=s.pose(s.emo2), emo=s.emo2, turn=(0, -8, 0), gaze=(0, 0.7))
         a.hop(s.at + 0.1, 0.14)
         men.append((a, None))
     gone = s.d.get("low")
