@@ -1,4 +1,0 @@
-SHOT 0 talk: 1 pictures, 1.9s each
-SHOT 1 bars: 1 pictures, 1.7s each
-SHOT 2 open: 1 pictures, 2.0s each
-DRAWN 3 pictures in 6s

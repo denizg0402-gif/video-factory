@@ -1,4 +1,0 @@
-SHOT 0 number: 1 pictures, 1.0s each
-SHOT 1 card: 1 pictures, 1.0s each
-SHOT 2 open: 1 pictures, 1.1s each
-DRAWN 3 pictures in 4s

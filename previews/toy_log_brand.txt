@@ -1,0 +1,4 @@
+Time: 00:32.36 (Saving: 00:00.20)
+TIME profile 32.4s
+Time: 01:14.16 (Saving: 00:00.48)
+TIME banner 74.2s
