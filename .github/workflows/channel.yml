@@ -1,0 +1,35 @@
+name: Channel page
+
+# Banner, description, search words, trailer, watermark and rows of the channel page (channel_care.py). Runs on the first Monday of a
+# month (the trailer for new visitors follows the most watched video) and when tests/channel_trigger.txt changes ("look" only prints).
+on:
+  schedule:
+    - cron: "33 10 1-7 * 1"
+  push:
+    paths: ["tests/channel_trigger.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: channel-page
+  cancel-in-progress: false
+
+jobs:
+  care:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests cryptography
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          W=care; if [ "${{ github.event_name }}" = push ]; then W=$(head -1 tests/channel_trigger.txt | cut -d' ' -f1); fi
+          python channel_care.py "$W"
+          git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
+          git add yt_state.json; git diff --cached --quiet || { git commit -qm "channel page"; git pull -q --rebase -X theirs && git push -q; }
