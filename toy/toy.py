@@ -245,12 +245,13 @@ def shade(c, k):
 
 
 def warm(c):
-    """Skin as the film shows it: pale tones turn grey under bright light, so they get more colour."""
+    """Skin as the film shows it: pale tones turn grey under bright light, so they get more colour (the darker a tone already
+    is, the less: tanned faces had turned orange)."""
     import colorsys
     if isinstance(c, str):
         c = tuple(int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
     h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c[:3]))
-    return tuple(int(255 * x) for x in colorsys.hsv_to_rgb(h, min(0.66, s * (1.35 if v > 0.85 else 1.04) + (0.10 if v > 0.85 else 0.0)), v))
+    return tuple(int(255 * x) for x in colorsys.hsv_to_rgb(h, min(0.60, 0.25 + 0.55 * s if v > 0.85 else s * 1.02), v))
 
 
 class Person:

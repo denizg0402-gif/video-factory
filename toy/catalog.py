@@ -214,7 +214,7 @@ elif what.startswith("covers"):   # covers0..covers2: new covers for videos that
             try:
                 T.fresh()
                 d = dict(plan["shots"][0], act="cover", fps=60, n=1, sec=1.0, at=0.0, seed=k + 5, emo=c["emo"], place=c["place"], set_seed=k + 2, colors=[S.PASTEL[(3 * k) % 8], S.PASTEL[(3 * k + 3) % 8]], accent="#ffd23e",
-                         mood="day" if c["place"] == "studio" else ("day", "warm", "gold")[k % 3], festive=False, name=c["obj"], layout=c["layout"], side=c["side"], main=LOOKS[c["look"]], rival=LOOKS[(c["look"] + 5) % 12],
+                         mood="day" if c["place"] == "studio" else ("day", "warm", "gold")[k % 3], festive=False, name=c["obj"], layout=c["layout"], side=c["side"], main=dict(LOOKS[c["look"]], **({"hat": "none"} if c["layout"] == "hold" else {})), rival=LOOKS[(c["look"] + 5) % 12],
                          crowd=[LOOKS[(c["look"] + q) % 12] for q in (1, 2, 3, 4, 6)], voice=None)
                 for x in ("move", "frame", "gag", "says", "ending", "way", "zoom", "pose"):
                     d.pop(x, None)

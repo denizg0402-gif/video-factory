@@ -1559,7 +1559,7 @@ def cover(s):
     elif how == "point":                        # he shows the words
         a.mark(-9, pose="presenting" if side > 0 else "present_both", emo=emo, x=X - 0.06 * side, turn=(-22 * side, 0, -4 * side), face=-26 * side, gaze=(-0.8 * side, 0.1), size=1.0)
         if name:
-            O.thing(name, 0.52, loc=(X - 0.05 * side, -1.0, 0.62)).rotation_euler = (0, 0, D(-14 * side))
+            O.thing(name, 0.50, loc=(X - 0.34 * side, -0.95, 0.80)).rotation_euler = (0, 0, D(-14 * side))
         cam = [(0.0, -4.1, 1.50), (0.0, 0, 1.36 if not tall else 1.98)]
     else:                                       # the big face
         a.mark(-9, pose=pose, emo=emo, x=X + (-0.0 if not tall else (-0.27 if name else 0.0)), turn=(8 * side, 2, -3 * side), gaze=(0.35 * side, 0.25))

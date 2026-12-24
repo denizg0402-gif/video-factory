@@ -137,7 +137,10 @@ def apply_fixes(tok, st, path=None):
         return []
     done, out = st.get("fixed_titles") or [], []
     for vid, fix in fixes.items():
-        if vid in done or not isinstance(fix, dict):
+        if not isinstance(fix, dict):
+            continue
+        key = f"{vid}#{fix['rev']}" if fix.get("rev") else vid          # (rev: corrected once more)
+        if key in done:
             continue
         r = _call("GET", f"{API}/videos", params={"part": "snippet,localizations", "id": vid},
                   headers={"Authorization": f"Bearer {tok}"}, timeout=30)
@@ -164,7 +167,7 @@ def apply_fixes(tok, st, path=None):
                       json=body, timeout=30)
             r.raise_for_status()
             out.append(f"başlık/çeviri düzeltildi -> \"{keep['title'][:60]}\"")
-        done.append(vid)
+        done.append(key)
     st["fixed_titles"] = done[-50:]
     return out
 
