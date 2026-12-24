@@ -1,4 +1,4 @@
-3D film ready: output/long.mp4 (495.2 s, 5942 pictures)
+3D film ready: output/long.mp4 (483.5 s, 11605 pictures)
 assemble: 0
 QUALITY CHECK PASSED
 QC 0
@@ -6,4 +6,4 @@ GENEL MÜDÜR: ONAYLANDI
 İçerik: 1 iş
 Yapım: 1 iş, sorun: Ses + görüntü + montaj (uyarı)
 Yayın: 1 iş
-Konu: How Nintendo Accidentally Created the PlayStation | süre 8:15 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 14.68 değişim/10 sn | 4 dilde başlık
+Konu: Why Blockbuster Could Not Afford to Stop Late Fees | süre 8:03 | başlık/açıklama 10/10 | kapak 10/10 | görüntü 10/10 | tempo 7.47 değişim/10 sn | 4 dilde başlık
