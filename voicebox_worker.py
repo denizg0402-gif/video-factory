@@ -79,10 +79,11 @@ def main():
             found, _ = ears.transcribe(low, word_timestamps=True, beam_size=5, condition_on_previous_text=False)
             heard = [(w.word.strip(), w.start, w.end) for s in found for w in (s.words or [])]
             wrong, words = compare(text, heard)
-            print(f"VOICE scene {k} try {turn}: {sec:.1f} s, {100 * wrong:.0f} % wrong, {time.time() - t1:.0f} s", flush=True)
+            print(f"VOICE scene {k} try {turn}: {sec:.1f} s, {100 * wrong:.0f} % wrong, {time.time() - t1:.0f} s" + (" | heard: " + " ".join(h[0] for h in heard)[:220] if wrong else ""), flush=True)
+            same = best is not None and abs(best[0] - wrong) < 1e-6 and wrong <= LAST          # (always the same: the listener writes it differently)
             if best is None or wrong < best[0]:
                 best = (wrong, words, a, sec)
-            if wrong <= GOOD:
+            if wrong <= GOOD or same:
                 break
         if best is None or best[0] > LAST:
             print(f"VOICE scene {k} never right: {text[:80]}", flush=True)

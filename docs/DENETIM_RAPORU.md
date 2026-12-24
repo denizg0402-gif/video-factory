@@ -34,9 +34,29 @@ Her video nasıl göründüğünü deftere yazar; sıradaki video en uzun süred
 7 kapak düzeni, sağ/sol taraf, 10 yüz ifadesi, 6 açılış sahnesi, 63 mekân (anlam ağırlığıyla), 52 oyun, 13 geçiş, 8 stüdyo fonu.
 
 ## 5. 4K 60 kare: ölçülen süreler
-@@TIMES@@
+| Prova | Resim | Çizim (18 makine) | Bellek | Sonuç |
+| --- | --- | --- | --- | --- |
+| Short, 65 sn (eski uzunluk) | 3.908 (4K, 2160x3840) | makine başına 13-25 dk | 6,3 / 16 GB | 103 MB, kalite kontrolü geçti |
+| Uzun, 7:41 | 27.702 (4K, 3840x2160) | makine başına 41-81 dk, toplam 18,7 makine-saati | 4,4 / 16 GB, 88 GB disk boş | 536 MB, kalite kontrolü geçti |
 
-## 6. Kalan riskler
+Sınır 150 dakika, zaman bekçisi 105. dakikada kendiliğinden sadeleştirir. **Yani 4K 60 kare sürdürülebilir**, çünkü bilgisayar her 3-4
+resimden birini çiziyor, aradakileri hareketten hesaplıyor. Yedek ayarlar: 4K60 → 1080p60 → 1080p30 → 2D.
+Shorts artık 35-40 sn: çizim yükü yaklaşık %40 azaldı.
+
+## 6. Videodaki 13 araç (24 Aralık akşamı incelendi)
+| Araç | Karar |
+| --- | --- |
+| HyperFrames | 3 geçiş efekti uyarlandı |
+| Blender, FFmpeg | Zaten sistemin kalbi |
+| Chatterbox, Kokoro | Kendi sesimiz: seçenek ve yedek olarak kuruldu |
+| WhisperX (kardeşi faster-whisper) | Her sahneyi dinleyip kelimeleri denetler, altyazı saatini verir |
+| LosslessCut | Fikri zaten var: parçalar yeniden sıkıştırılmadan birleşiyor |
+| Manim, Three.js, MoviePy | Aynı işi Blender ve kendi kodumuz daha iyi yapıyor |
+| Wan 2.2, ComfyUI | Güçlü ekran kartı ister; ücretsiz makinelerde yok |
+| AudioCraft (müzik) | Lisansı para kazanan videoya izin vermiyor |
+| Fish Speech | Kendi özel lisansı var; Chatterbox/Kokoro daha serbest |
+
+## 7. Kalan riskler
 - GitHub'ın ücretsiz makineleri açık depoda sınırsız, ama şartlarında "aşırı kullanım" yasağı var. Kısıtlanırsa otomasyon kendiliğinden hafif ayara iner; tamamen kapanırsa 2D devam eder.
 - Ücretsiz yapay zekâ kotaları değişebilir. Üç ayrı sağlayıcı + rafta hazır senaryolar var.
 - Short'a tıklanabilir "İlgili video" ve yorum sabitleme YouTube API'sinde yok: elle yapılır (isteğe bağlı).

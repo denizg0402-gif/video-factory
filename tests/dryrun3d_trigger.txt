@@ -1,1 +1,1 @@
-story=L01 kind=long images=0 1798129249
+story=S06 images=0 1798137350
