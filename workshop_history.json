@@ -38,5 +38,21 @@
   "level": "ok",
   "note": "2 sahne yedek yöntemle yeniden çizildi",
   "repaired": true
+ },
+ {
+  "date": "2026-12-24",
+  "kind": "short",
+  "worker": "Tabela ustası",
+  "level": "ok",
+  "note": "2 resimde yanlış yazılmış yazı bulanıklaştırıldı (raf)",
+  "repaired": true
+ },
+ {
+  "date": "2026-12-24",
+  "kind": "short",
+  "worker": "Altyazı ustası",
+  "level": "minor",
+  "note": "saniyede 3.1 kelime, çok hızlı geçen altyazı %32",
+  "repaired": false
  }
 ]

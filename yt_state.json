@@ -1,6 +1,6 @@
 {
- "last_upload_date": "2026-12-23",
- "last_video": "gV4IMbVYvgM",
+ "last_upload_date": "2026-12-24",
+ "last_video": "tRqkT1qcFBc",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
@@ -83,11 +83,21 @@
    "date": "2026-12-23",
    "alt_titles": [],
    "thumb": "rescue/gV4IMbVYvgM.jpg"
+  },
+  {
+   "id": "tRqkT1qcFBc",
+   "kind": "short",
+   "date": "2026-12-24",
+   "alt_titles": [
+    "How KFC Became Japan's Christmas Dinner",
+    "Japan Orders Its Christmas Chicken Weeks Ahead"
+   ],
+   "thumb": ""
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
- "last_short": "_j52DEOXdFE",
- "last_short_title": "Boardroom Tales Why Netflix Chased the Elf on the Shelf in 2020",
+ "last_short": "tRqkT1qcFBc",
+ "last_short_title": "Why Millions in Japan Eat KFC at Christmas",
  "playlist_long": "PLFyK8mSKhfbs",
  "fixed_titles": [
   "_j52DEOXdFE",
