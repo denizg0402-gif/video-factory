@@ -38,7 +38,11 @@ t_all, drawn, shown, failed = time.time(), 0, 0, 0
 
 def studio(shot):
     """Builds a shot; returns (its acting, the act that is really shown)."""
-    d = dict(shot, fps=fps, main=plan["main"], rival=plan.get("rival"), crowd=plan.get("crowd"))
+    roles = plan.get("roles") or {}
+    main = roles.get(shot.get("who")) or plan["main"]
+    if shot.get("hat") and not shot.get("who"):         # the main person, dressed for the place
+        main = dict(main, hat=shot["hat"][0], hat_color=shot["hat"][1])
+    d = dict(shot, fps=fps, main=main, rival=roles.get(shot.get("other")) or plan.get("rival"), crowd=plan.get("crowd"))
     for attempt in (d, dict(d, act="talk", gag=None, extras=0, effect=None, place="studio")):
         try:
             T.fresh()

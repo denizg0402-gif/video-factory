@@ -19,6 +19,7 @@ import objects
 import props
 import rig
 import scene as scene_mod
+import stagecraft
 import storyboard
 
 FPS = 60             # pictures a second in the film
@@ -36,18 +37,6 @@ DESK = {"laptop", "phone", "contract", "check", "patent", "note", "book", "newsp
 LIGHT = {"trophy", "crown", "star", "medal", "box", "sandwich", "burger", "pizza", "bear", "heart", "football", "gift", "bucket", "money_bag", "ticket", "lightbulb",
          "ring", "candy", "piggy_bank", "sneaker", "cartridge", "console", "phone", "book"}
 BIG = {"submarine", "store", "car", "factory", "ship", "jet", "plane", "bank", "hotel", "house", "rocket", "tractor", "van", "tree", "washer", "bridge", "mountain", "safe"}
-WORDS_PLACE = (("harbor", ("harbour", "harbor", "port ", "dock", "ship", "sea", "beach", "navy", "coast", "boat", "submarine")),
-               ("lab", ("laborator", "chemist", "scientist", "lab ", "test tube", "research")),
-               ("home", ("living room", "bedroom", "kitchen table", "family home", "at home", "apartment", "sofa", "house", "home", "kindergarten", "classroom", "school")),
-               ("court", ("court", "judge", "trial", "lawsuit", "senate")), ("money", ("vault", "bank", "stock exchange", "treasury")),
-               ("restaurant", ("restaurant", "diner", "kitchen", "cafe", "coffee shop", "burger", "pizza", "fried chicken", "bar ", "pub")),
-               ("factory", ("factory", "warehouse", "assembly", "production", "workshop floor", "brewery", "plant ")),
-               ("garage", ("garage", "workshop", "basement", "shed")), ("store", ("store", "shop", "shelf", "shelves", "supermarket", "aisle", "market", "mall")),
-               ("tech", ("computer", "server", "data", "software", "screens", "control room", "trading floor", "tv studio", "newsroom")),
-               ("stage", ("stage", "keynote", "conference hall", "theatre", "theater", "arena", "stadium", "ceremony", "presentation", "trade show")),
-               ("street", ("street", "town", "village", "road", "sidewalk", "neighbo", "outside", "square", "queue")),
-               ("city", ("skyline", "rooftop", "city", "skyscraper", "new york", "tokyo", "world")),
-               ("office", ("office", "boardroom", "meeting", "desk", "headquarters")))
 GROUP = re.compile(r"^(everybody|everyone|customers|people|crowd|fans|workers|employees|children|kids|families|millions|thousands|viewers|players)$")
 DEAL = re.compile(r"^(deal|agreed|agreement|signed|partners|partnership|merged|together|bought|sold)$")
 OTHER = re.compile(r"^(boss|rival|partner|manager|president|brother|founder|colleague|company|bank|lawyer|competitor|he|she|they)$")
@@ -127,6 +116,28 @@ def meanings(words, sec):
     return out
 
 
+def _lines(sc):
+    """The storyboard's lines of a scene: word index, key, words, play, detail, feeling."""
+    return [p[:6] for p in sc.get("plays") or []]
+
+
+def _spots(sc, words):
+    """[(second at which a sentence begins, its words, place of the storyboard, person of the storyboard)] of a scene, in order."""
+    ws, out, a = cutaway._spread(words), [], 0
+    board = {}
+    for p in sc.get("plays") or []:
+        if len(p) > 8:
+            old = board.get(p[8], ("", ""))
+            board[p[8]] = (old[0] or p[6], old[1] or p[7])
+    said = str(sc.get("narration") or "").split()
+    for k, w in enumerate(said):
+        if re.search(r"[.!?][\"')\u201d\u2019]*$", w) or k == len(said) - 1:
+            i = min(len(ws) - 1, round(a * len(ws) / max(1, len(said)))) if ws else 0
+            out.append((ws[i][1] if ws else 0.0, " ".join(said[a:k + 1]), *board.get(a, ("", ""))))
+            a = k + 1
+    return out
+
+
 def says(words, a, b, emo):
     """Gestures that follow the words of a shot: [(second in the shot, pose)], at most one every 0.8 seconds."""
     out, last = [], ""
@@ -147,7 +158,7 @@ def says(words, a, b, emo):
 def _said(sc, words, a, b, emo):
     """The gestures of a shot: first what the storyboard wants, then what the words suggest."""
     out = []
-    for idx, key, n, play, detail, _feel in sc.get("plays") or []:
+    for idx, key, n, play, detail, _feel in _lines(sc):
         s = objects._moment(words, max(0, idx), key, n)
         if play == "say" and a - 0.05 <= s < b - 0.4:
             out.append([round(max(0.0, s - a), 3), detail])
@@ -158,13 +169,12 @@ def _said(sc, words, a, b, emo):
 
 
 def place_for(desc, seed=0):
-    """The toy place (toy/sets.py) that fits the description of a scene."""
-    t = f" {str(desc or '').lower()} "
-    for name, keys in WORDS_PLACE:
-        if any(k in t for k in keys):
-            return name
-    theme = scene_mod.theme_for(t, fallback_seed=seed)
-    return theme if theme != "studio" else "office"
+    """The toy place (toy/sets.py, toy/places.py) that fits the description of a scene."""
+    got = stagecraft.spoken_place(desc)
+    if got:
+        return got[0]
+    theme = scene_mod.theme_for(f" {str(desc or '').lower()} ", fallback_seed=seed)
+    return theme if theme in stagecraft.PLACES else "office"
 
 
 def look3d(look):
@@ -245,7 +255,7 @@ def _moments(sc, words, sec, state, first, vertical=True):
     most = 1 if vertical else 3
     offers = cutaway.candidates(words, sec, pops, {m[1] for m in marks})
     if sc.get("plays"):                     # the storyboard has read the whole story: its choice comes first, the rules fill the holes
-        for idx, key, n, play, detail, feel in sc["plays"]:
+        for idx, key, n, play, detail, feel in _lines(sc):
             if play == "say" or idx < 0:
                 continue
             s = objects._moment(words, idx, key, n)
@@ -291,7 +301,7 @@ def _moments(sc, words, sec, state, first, vertical=True):
     return sorted(out, key=lambda m: m[0])
 
 
-WHOLE = {"make", "run", "clock", "queue", "rain", "travel", "eat", "trend"}
+WHOLE = {"make", "run", "clock", "queue", "rain", "travel", "eat", "trend", "climb", "belt", "empty", "buried", "world", "cash_in"}
 PLAYS = {"stamp", "trend", "make", "fight", "run", "rain", "queue", "laugh", "clock"}
 
 
@@ -362,7 +372,7 @@ def _filler(sc, words, a, b, k, emo, rnd, state):
     said = [cutaway._bare(w) for w, s, _e in words if a - 0.2 <= s < b]
     low = {w for w in said}
     d = dict(emo2=emo)
-    for idx, key, n, play, _detail, feel in sc.get("plays") or []:      # he only speaks here: the feeling of this sentence
+    for idx, key, n, play, _detail, feel in _lines(sc):      # he only speaks here: the feeling of this sentence
         if play == "say" and feel and a - 0.05 <= objects._moment(words, max(0, idx), key, n) < b:
             d["emo2"] = emo = feel
     gag = sc.get("gag") if sc.get("gag") in ("jump", "fall_over", "spin") and not sc.get("_gag_done") else None
@@ -398,6 +408,11 @@ SOUND = {"thing": [(-0.27, "swish"), (0.0, "pop")], "hero": [(-0.26, "swish"), (
          "money": [(-0.2, "whoosh"), (0.45, "kaching")], "year": [(0.05 + 0.13 * k, "tick") for k in range(7)] + [(0.98, "pop")], "news": [(0.0, "whoosh"), (0.5, "pop")],
          "bars": [(0.0, "swish"), (0.3, "pop"), (0.6, "pop")], "stamp": [(-0.24, "whoosh"), (0.0, "boom")], "give": [(-0.2, "swish"), (0.22, "pop")], "giant": [(0.0, "boom"), (0.15, "boing")], "card": [(0.0, "whoosh"), (0.2, "boom"), (0.4, "pop")], "ask": [(0.0, "pop"), (0.15, "pop"), (0.3, "ding")], "open": [(0.0, "whoosh"), (0.3, "boing")], "travel": [(0.0, "zip")], "think": [(-0.4, "tick"), (-0.3, "tick"), (-0.2, "pop"), (0.0, "sparkle")],
          "smash": [(0.0, "boom"), (0.05, "crackle")], "eat": [(0.42 * k, "tick") for k in range(3)], "versus": [(0.0, "boom"), (0.25, "ding"), (0.48, "boom")], "trash": [(-0.05, "swish"), (0.4, "pop")], "trend": [(-0.2, "zip"), (0.9, "ding")], "queue": [(0.0, "murmur")],
+         "reveal": [(-0.35, "crackle"), (0.0, "pop"), (0.08, "sparkle"), (0.05, "confetti")], "domino": [(0.085 * k, "tick") for k in range(8)] + [(0.82, "boom")], "scales": [(-0.05, "ding"), (0.3, "swish")],
+         "door": [(-0.02, "boom")], "call": [(-0.55, "ding"), (-0.42, "ding"), (0.1, "pop")], "empty": [(0.0, "slide_down")], "belt": [(0.0, "step"), (0.38, "step"), (0.76, "step"), (1.14, "step")], "search": [(-0.3, "swish"), (0.0, "sparkle")],
+         "bubble": [(-0.45, "zip"), (0.0, "pop"), (0.02, "boom"), (0.35, "deflate")], "podium": [(-0.2, "boing"), (0.05, "sparkle"), (0.0, "confetti")], "buried": [(0.12 * k, "swish") for k in range(4)], "jail": [(-0.15, "whoosh"), (0.0, "boom")],
+         "tv": [(-0.1, "tick"), (0.0, "pop")], "launch": [(-0.3, "crackle"), (0.0, "whoosh"), (0.12, "boom")], "climb": [(0.32 * k, "step") for k in range(5)] + [(1.75, "ding")], "world": [(0.11 * k, "pop") for k in range(7)], "alone": [(0.0, "tick")],
+         "cash_in": [(0.0, "kaching"), (0.5, "sparkle"), (0.9, "ding")],
          "clock": [(0.12 * k, "tick") for k in range(14)], "make": [], "run": [], "rain": [(0.0, "kaching"), (0.5, "sparkle")], "two": [], "desk": [(-0.05, "tick")], "group": [(0.0, "murmur")], "walk": [], "talk": [], "words": [], "loop": []}
 
 
@@ -429,6 +444,8 @@ def sounds(shot):
         ev = [(t + x, "tick" if k < len(ws) - 1 else "boom") for k, (_w, x) in enumerate(ws)]
     if act == "walk":
         ev = [(t + 0.12 + 0.28 * k, "step") for k in range(int(max(0.8, min(shot["sec"] * 0.72, shot["sec"] - 0.45)) / 0.28))]
+    if act == "door" and shot.get("good"):
+        ev = [(t + at - 0.3, "tick"), (t + at - 0.15, "tick"), (t + at + 0.1, "sparkle")]
     if act == "two" and shot.get("how") == "deal":
         ev = [(t + 0.55, "ding")]
     gag = {"jump": "boing", "fall_over": "slide_down", "spin": "zip"}.get(shot.get("gag"))
@@ -436,7 +453,7 @@ def sounds(shot):
         ev.append((t + at, gag))
     if shot.get("effect") == "confetti":
         ev.append((t + max(0.0, at - 0.2), "confetti"))
-    return [(round(max(0.0, x), 3), k) for x, k in ev]
+    return [(round(max(0.0, x), 3), k) for x, k in ev if x < shot["t0"] + shot["sec"] + 0.05]
 
 
 def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True):
@@ -449,10 +466,11 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     colors = _hexes(brand, seed)
     text = " ".join(s.get("narration") or "" for s in scenes).lower()
     festive = "christmas" in text or "santa" in text
-    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}, "opening": [], "wide": not vertical, "thing": None, "items": 0}
+    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}, "opening": [], "wide": not vertical, "thing": None, "items": 0, "others": 0, "strangers": 2, "who": ""}
     total = sum(v[1] for v in voiced)
     w, h = (1080, 1920) if vertical else (1920, 1080)
     shots, offset = [], 0.0
+    tour = stagecraft.Tour(rnd)
     thing = next((objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n)), None)
     if thing is None:
         thing = next((objects.ALIAS.get(m[1], m[1]) for s in scenes for m in s.get("pops") or [] if objects.exists(m[1])), None)
@@ -552,19 +570,30 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         elif asks and end < sec:
             pieces.append((end, sec, dict(act="ask", text=asks, emo2="thinking", at=0.3)))
             state["last"] = "ask"
+        spots = _spots(sc, words)
         for a, b, d in pieces:
             if d is None:                   # exactly the first shot again
                 d = dict(shots[0], ending=True) if shots and shots[0]["act"] == "loop" else dict(act="talk", emo2=emo, at=0.4, **base)
             else:
                 d = dict(base, **d)
-                if d["act"] in ("hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend", "versus", "ask"):
+                here = [x for x in spots if x[0] <= b - 0.55] or spots[:1]
+                here = here[-1] if here else (0.0, "", "", "")
+                if d["act"] in STUDIO:
                     state["stage"] += 1
                     c = STAGES[state["stage"] % len(STAGES)]
                     if d.get("low"):
                         c = STAGES[1]
                     elif d["act"] in ("money",):
                         c = STAGES[5]
-                    d.update(place="studio", colors=[c[0], colors[1]], accent=c[1], mood="day", festive=False)
+                    d.update(place="studio", colors=[c[0], colors[1]], accent=c[1], mood="day", festive=False, set_seed=state["stage"])
+                    _people(d, here, state, rnd)
+                else:
+                    wish = ([here[2]] if here[2] else []) + stagecraft.spoken_place(here[1])
+                    wish = {"jail": ["prison"], "belt": ["factory", "plant", "warehouse"], "empty": ["market", "street", "suburb"], "tv": ["home", "tvstudio"]}.get(d["act"]) or wish or ([place] if not tour.now else [])
+                    first = not shots and vertical
+                    spot = tour.step(wish or [place, *stagecraft.COUSINS.get(place, "").split()], act=d["act"], fixed=first)
+                    d.update(place=spot, set_seed=seed % 97 + sum(ord(c_) for c_ in spot))
+                    _people(d, here, state, rnd, spot if spot in wish else "")
                 d["seed"] = seed + 13 * len(shots)
             d.update(t0=round(offset + a, 3), sec=round(b - a, 3), id=len(shots))
             shots.append(d)
@@ -577,7 +606,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         d["f0"] = round(d["t0"] * fps)
         nxt = round(shots[k + 1]["t0"] * fps) if k + 1 < len(shots) else n_all
         d["n"] = max(1, nxt - d["f0"])
-        d["voice"] = [round(float(x), 2) for x in (levels or [])[d["f0"]:d["f0"] + d["n"]]] or None
+        d["voice"] = None if d.get("who") else [round(float(x), 2) for x in (levels or [])[d["f0"]:d["f0"] + d["n"]]] or None
         d["peek"] = max(0, min(d["n"] - 1, round((d.get("at", 0.3) + 0.6) * fps)))
     _cuts(shots, rnd)
     cover = dict(act="cover", peek=0, title="", place="studio", mood="day", colors=[STAGES[seed % len(STAGES)][0], colors[1]], accent=STAGES[seed % len(STAGES)][1], festive=False, emo="shocked" if acting.valence(title) < 0
@@ -590,7 +619,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
     plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": SAMPLES[vertical], "cover_samples": 24, "scale": SCALE[vertical], "base": BASE[vertical], "out": list(OUT[vertical]),
             "bands": [[255, 255, 255], _rgb(shots[0].get("accent") or "#ffd23e"), _rgb(colors[0])], "main": look3d(cast["main"].look),
-            "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "shots": shots + covers, "covers": len(covers)}
+            "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "roles": stagecraft.ROLES, "shots": shots + covers, "covers": len(covers)}
     a, b = plan["main"].get("suit"), plan["rival"].get("suit")
     if _near(a, b):                         # two people, two colours: the viewer must know at once who is who
         plan["rival"]["suit"] = next(c for c in ("#c8452f", "#2f6fbf", "#2f8f5b", "#8a4fbf", "#d08a1e") if not _near(a, c))
@@ -604,6 +633,30 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     mute = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] == "words"]
     free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue", "give", "travel", "make", "run", "eat", "smash", "trash")]
     return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free}
+
+
+STUDIO = {"hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend", "versus", "ask", "scales", "bubble", "podium", "world", "domino", "climb", "door", "alone"}
+TWO = {"two", "give", "giant", "run", "podium"}         # the main person and another one
+
+
+def _people(d, here, state, rnd, place=""):
+    """Who acts: usually the main person, dressed for the place; when the sentence is about somebody else, that person for one shot."""
+    who = here[3] or stagecraft.person(here[1])
+    if d["act"] in TWO:
+        if d.get("how") != "fight" and who:
+            d["other"] = who
+        elif d.get("how") != "fight" and d["act"] != "podium" and state["others"] % 2:
+            d["other"] = rnd.choice([k for k in stagecraft.ROLES if k not in ("king", "police", "cowboy") and k != state["who"]])
+        state["others"] += 1
+        state["who"] = d.get("other", "")
+    elif who and state["strangers"] >= 3 and d["act"] in ("talk", "walk", "think", "desk", "make", "eat", "call", "search", "thing", "belt", "tv", "buried", "alone") and d.get("way") != "hold" and not d.get("gag"):
+        d["who"] = who                      # (at most every fourth shot: the viewer must not lose the main person)
+        d["voice"] = None
+        state["strangers"] = 0
+        return
+    state["strangers"] += 1
+    if place in stagecraft.HATS and d["act"] not in ("loop", "open"):
+        d["hat"] = list(stagecraft.HATS[place])
 
 
 def _rgb(c):

@@ -457,6 +457,29 @@ class Person:
                 lathe(smooth_profile([(0.44, 0.02), (0.42, 0.14), (0.30, 0.34), (0.15, 0.50), (0.05, 0.60)]), red, t, flat=0.96, name="cone")
                 lathe(smooth_profile([(0.42, -0.04), (0.49, -0.01), (0.49, 0.08), (0.44, 0.11)]), mat("#fffaf2", 0.9), t, flat=0.96, name="fur")
                 ball(0.095, mat("#fffaf2", 0.9), t, (0.03, 0, 0.64), n=24, name="pom")
+            elif hat == "chef":
+                white = mat("#ffffff", 0.75)
+                lathe([(0.40, -0.02), (0.425, 0.0), (0.42, 0.20), (0.40, 0.22)], white, t, flat=0.96, name="band")
+                for k in range(9):
+                    a = 2 * math.pi * k / 9
+                    ball((0.21, 0.20, 0.17), white, t, (0.27 * math.cos(a), 0.26 * math.sin(a), 0.31), n=26, name="puff")
+                ball((0.33, 0.32, 0.20), white, t, (0, 0, 0.38), n=30, name="puff")
+            elif hat == "police":
+                lathe(smooth_profile([(0.42, 0.0), (0.43, 0.09), (0.50, 0.20), (0.52, 0.27), (0.40, 0.34), (0.02, 0.36)]), felt, t, flat=0.96, name="dome")
+                lathe([(0.41, 0.0), (0.437, 0.0), (0.437, 0.08), (0.41, 0.08)], mat("#1d1f2b", 0.4), t, flat=0.96, name="band")
+                ball((0.30, 0.26, 0.025), mat("#1d1f2b", 0.25, coat=0.6), t, (0, -0.40, 0.01), (0.22, 0, 0), n=36, name="visor")
+                ball((0.075, 0.03, 0.085), mat("#f0c04a", 0.25, metal=0.6), t, (0, -0.465, 0.17), n=20, name="badge")
+            elif hat == "crown":
+                gold = mat("#f3bd38", 0.22, metal=0.6, coat=0.5)
+                lathe([(0.37, 0.02), (0.415, 0.02), (0.425, 0.16), (0.38, 0.16)], gold, t, flat=0.96, name="ring")
+                for k in range(8):
+                    a = 2 * math.pi * k / 8
+                    lathe([(0.10, 0), (0.05, 0.10), (0.008, 0.20)], gold, t, (0.395 * math.sin(a), -0.38 * math.cos(a), 0.13), n=14, name="tip")
+                    ball(0.034, mat(("#e0392f", "#3f8efc")[k % 2], 0.15, coat=0.9), t, (0.40 * math.sin(a), -0.385 * math.cos(a), 0.34), n=14, name="gem")
+            elif hat == "cowboy":
+                lathe(smooth_profile([(0.38, 0.03), (0.60, 0.02), (0.74, 0.10), (0.70, 0.08), (0.42, 0.045)]), felt, t, flat=0.86, name="brim")
+                lathe(smooth_profile([(0.42, 0.0), (0.41, 0.14), (0.36, 0.30), (0.25, 0.37), (0.10, 0.34), (0.02, 0.32)]), felt, t, flat=0.92, name="crown")
+                lathe([(0.40, 0.04), (0.432, 0.04), (0.428, 0.11), (0.40, 0.11)], band, t, flat=0.94, name="band")
             else:   # cap, hardhat
                 lathe(smooth_profile([(0.445, 0.0), (0.44, 0.10), (0.375, 0.26), (0.20, 0.35), (0.02, 0.365)]), felt, t, flat=0.96, name="dome")
                 if hat == "hardhat":

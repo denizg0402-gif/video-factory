@@ -15,6 +15,7 @@ import cuts  # noqa: E402
 import library  # noqa: E402
 import fx  # noqa: E402
 import main  # noqa: E402
+import stagecraft  # noqa: E402
 import numpy as np  # noqa: E402
 import objects  # noqa: E402
 import toyfilm  # noqa: E402
@@ -39,13 +40,14 @@ def spoken(text, wps=3.05):
     return out, round(t + 0.12, 3)
 
 
-source = open(os.path.join(ROOT, "toy", "acts.py"), encoding="utf-8").read()
-acts = set(re.findall(r"[a-z]+", re.search(r"for f in \(([^)]*)\)", source).group(1)))
+acts = set()
+for name, table in (("acts.py", r"for f in \(([^)]*)\)"), ("acts2.py", r"for f in \(([^)]*)\)")):
+    acts |= set(re.findall(r"[a-z]+(?:_[a-z]+)?", re.search(table, open(os.path.join(ROOT, "toy", name), encoding="utf-8").read().split("ACTS")[-1] if name == "acts2.py" else re.search(r"(?m)^ACTS = .*$", open(os.path.join(ROOT, "toy", name), encoding="utf-8").read()).group(0)).group(1)))
 places = set()
 for name, table in (("sets.py", "PLACES"), ("places.py", "PLACES2")):
     places |= set(re.findall(r'"(\w+)": [\w_]+', re.search(table + r" = \{(.*?)\}\n", open(os.path.join(ROOT, "toy", name), encoding="utf-8").read(), re.S).group(1)))
 models = set(re.findall(r'"(\w+)": _\w+', open(os.path.join(ROOT, "toy", "things.py"), encoding="utf-8").read()))
-for name in ("toy.py", "actor.py", "sets.py", "things.py", "acts.py", "film.py", "catalog.py", "flow.py", "kit.py", "places.py"):
+for name in ("toy.py", "actor.py", "sets.py", "things.py", "acts.py", "acts2.py", "film.py", "catalog.py", "flow.py", "kit.py", "places.py"):
     ast.parse(open(os.path.join(ROOT, "toy", name), encoding="utf-8").read())
 check("the toy box knows today's objects", json.loads(json.dumps(toyplan.vocab())) == json.load(open(os.path.join(ROOT, "toy", "vocab.json"), encoding="utf-8")),
       "run: python toyplan.py")
@@ -68,7 +70,12 @@ for path in library.files("short"):
         film[0].get(k) == film[-1].get(k) for k in ("name", "seed", "set_seed", "place", "mood", "emo", "colors")))
     check(f"{name}: known cuts, none longer than its shot", all((s.get("cut") or "cut") in cuts.LENGTH and cuts.LENGTH[s.get("cut") or "cut"] < s["n"] for s in film) and len({s.get("cut") for s in film}) >= 4,
           [s.get("cut") for s in film])
-    check(f"{name}: the voice moves the mouth in every shot", all(len(s["voice"] or []) == s["n"] for s in film))
+    check(f"{name}: the voice moves the mouth in every shot", all(len(s["voice"] or []) == s["n"] for s in film if not s.get("who")) and sum(bool(s.get("who")) for s in film) <= 0.3 * len(film))
+    runs, longest = 0, 0
+    for a_, b_ in zip(film, film[1:]):
+        runs = runs + 1 if a_["place"] == b_["place"] and b_["place"] != "studio" else 0
+        longest = max(longest, runs)
+    check(f"{name}: the story travels", len({s["place"] for s in film}) >= 6 and longest <= 2, ([s["place"] for s in film]))
     check(f"{name}: sounds and silence inside the video", all(0 <= t <= total + 1 for t, _ in r["sfx"]) and all(b > a for a, b in r["mute"]))
     check(f"{name}: the plan is plain JSON", json.loads(json.dumps(plan)) == json.loads(json.dumps(plan)) and shots[-1]["act"] == "cover" and shots[-1]["f0"] == plan["frames"])
     for s in film:
@@ -77,8 +84,11 @@ for path in library.files("short"):
             check(f"{name}: words land inside their shot", all(0 <= t < s["sec"] for _, t in s["words"]), s)
 print(kinds)
 check("many different plays, not a talking head", len(kinds) >= 10 and kinds.get("talk", 0) < 0.42 * sum(kinds.values()), kinds)
-check("places are understood", [toyplan.place_for(x) for x in ("a crowded harbour in Odessa", "a chemistry laboratory", "a small bedroom", "a courtroom in New York",
-                                                              "a big toy factory", "the trading floor with many screens")] == ["harbor", "lab", "home", "court", "factory", "tech"])
+asked = {"a crowded harbour in Odessa": "port harbor", "a chemistry laboratory": "lab", "a small bedroom": "bedroom", "a courtroom in New York": "court city", "a big toy factory": "factory", "the trading floor with many screens": "headquarters tech",
+         "snow in the Alps": "snow mountains", "a gas station in Kentucky": "gas", "the first astronauts": "moon", "his father's farm": "farm"}
+check("places are understood", all(toyplan.place_for(k) in v.split() for k, v in asked.items()), {k: toyplan.place_for(k) for k in asked})
+check("every place of the tables is built", stagecraft.PLACES | {"studio"} == places and all(set(p) <= places for _r, p in stagecraft.WORDS) and set(stagecraft.COUSINS) == stagecraft.PLACES
+      and all(set(v.split()) <= places for v in stagecraft.COUSINS.values()), stagecraft.PLACES ^ places)
 check("the plate comes once the story has given something", toyplan.plate_time([(0, 9), (24, 27.6), (30, 31)], 50) == 24.05 and toyplan.plate_time([(0, 9)], 50) is None)
 
 # long videos: chapter cards, open questions, two covers
@@ -101,6 +111,7 @@ for path in library.files("long")[:4]:
     check(f"{name}: known plays, places and things", all(s["act"] in acts and s["place"] in places and (not s.get("name") or s["name"] in drawable) for s in plan["shots"]))
     check(f"{name}: a card for every chapter, a question before it", sum(s["act"] == "card" for s in film) == len(chapters) - 1 and sum(s["act"] == "ask" for s in film) >= len(chapters) - 3)
     check(f"{name}: no shot is long", max(s["sec"] for s in film) <= 4.2, [(s["act"], s["sec"]) for s in film if s["sec"] > 4.2])
+    check(f"{name}: the story travels", len({s["place"] for s in film}) >= 18, len({s["place"] for s in film}))
     talk = sum(s["act"] == "talk" for s in film) / len(film)
     check(f"{name}: not a talking head", talk < 0.5, round(talk, 2))
     print(f"   {name}: {len(film)} shots in {total:.0f} s, {plan['frames'] // plan['base']} of {plan['frames']} pictures drawn, talk {talk:.0%}")
@@ -108,9 +119,9 @@ for path in library.files("long")[:4]:
 # the storyboard: what a model answers is checked line by line
 import storyboard  # noqa: E402
 sc = [dict(narration="He sold it for one dollar. Nobody laughed. Then the bank said no. Two people died that night. He bought a car and he drove to the factory.")]
-got = storyboard.read("""#1 | give apple | sold | sad
+got = storyboard.read("""#1 | give apple | sold | sad | market | customer
 #2 | laugh | laughed | sad
-#3 | stamp NO | no | shocked
+#3 | stamp NO | no | shocked | mars | king of france
 #4 | laugh | died | sad
 #4 | stamp FIRST | night | sad
 #5 | travel banana | car | happy
@@ -118,7 +129,7 @@ got = storyboard.read("""#1 | give apple | sold | sad
 #5 | hold unicorn | factory | happy
 #9 | walk | he | happy
 #1 | dance | sold | happy""", sc)[0]
-check("the storyboard is checked", [(m[3], m[4], m[1]) for m in got] == [("give", "apple", "sold"), ("stamp", "NO", "no"), ("travel", "car", "drove")], got)
+check("the storyboard is checked", [(m[3], m[4], m[1], m[6], m[7]) for m in got] == [("give", "apple", "sold", "market", "customer"), ("stamp", "NO", "no", "", ""), ("travel", "car", "drove", "", "")], got)
 check("every play of the storyboard exists in the studio", all(storyboard.act(k, "car phone", "happy")["act"] in acts for k in storyboard.PLAYS if k != "say"))
 pose = set(re.findall(r'"(\w+)": \(\(|"(\w+)": \(REST', open(os.path.join(ROOT, "toy", "actor.py"), encoding="utf-8").read()))
 pose = {x for y in pose for x in y if x}

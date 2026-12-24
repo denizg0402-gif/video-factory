@@ -11,6 +11,7 @@ import time
 
 import objects
 import props
+import stagecraft
 
 FEELINGS = ("neutral", "happy", "excited", "amazed", "shocked", "worried", "angry", "sad", "smug", "thinking")
 HANDS = ("point_you", "wide", "tiny", "stop", "no", "heart", "facepalm", "flex", "clap", "belly", "shrug", "thinking", "thumbs_up", "point_up", "arms_up", "hands_on_head",
@@ -23,9 +24,12 @@ PLAYS = {"drop": (1, "amazed", 3), "hold": (1, "excited", 2), "big": (1, "amazed
          "versus": (2, "amazed", 1), "desk": (1, "thinking", 2), "stamp": (-1, "shocked", 2), "goodstamp": (-1, "excited", 1), "up": (0, "excited", 1), "down": (0, "shocked", 1),
          "queue": (0, "happy", 1), "clock": (0, "thinking", 1), "run": (0, "excited", 1), "chase": (0, "shocked", 1), "rich": (0, "excited", 1), "fight": (0, "angry", 1),
          "laugh": (0, "sad", 1), "crowd": (0, "excited", 2), "deal": (0, "happy", 1), "argue": (0, "angry", 2), "small": (0, "worried", 1), "boss": (0, "smug", 1), "walk": (0, "happy", 2),
+         "reveal": (1, "excited", 1), "domino": (0, "shocked", 1), "scales": (2, "amazed", 1), "shut": (0, "shocked", 1), "open": (0, "excited", 1), "call": (0, "amazed", 1), "empty": (0, "sad", 1),
+         "belt": (1, "excited", 1), "search": (1, "thinking", 1), "bubble": (0, "shocked", 1), "podium": (0, "excited", 1), "buried": (0, "worried", 1), "jail": (0, "shocked", 1), "tv": (0, "excited", 1),
+         "launch": (0, "excited", 1), "climb": (0, "excited", 1), "descend": (0, "sad", 1), "world": (0, "excited", 1), "alone": (0, "sad", 1), "coins": (0, "excited", 1),
          "say": (-2, "", 9)}
 GRAVE = re.compile(r"\b(died|dies|dead|death|deaths|killed|kills|suicide|cancer|funeral|murder\w*|victims?|earthquake|tsunami|disease|massacre|slaves?|slavery)\b", re.I)
-QUIET = {"say", "walk", "clock", "think", "drop", "big", "desk"}     # what is allowed beside a grave
+QUIET = {"say", "walk", "clock", "think", "drop", "big", "desk", "alone", "call"}     # what is allowed beside a grave
 STAMP_OK = {"NO", "YES", "REFUSED", "REJECTED", "BANNED", "BANKRUPT", "CANCELLED", "ILLEGAL", "DENIED", "FIRED", "GUILTY", "FAILED", "FORBIDDEN", "CLOSED", "SOLD OUT", "SOLD", "APPROVED",
             "PATENTED", "ACCEPTED", "SIGNED", "LOST", "WON", "SECRET", "TOP SECRET", "FAKE", "FREE", "OVER", "WRONG", "LATE", "STOLEN", "BROKEN", "TROUBLE", "RECALLED", "LAST CHANCE", "TOO LATE"}
 ROOT = {"NO": ("no", "refus", "reject", "turned"), "YES": ("yes", "agreed", "accept"), "REFUSED": ("refus", "no", "reject", "turned"), "REJECTED": ("reject", "refus", "no", "turned"),
@@ -34,7 +38,8 @@ ROOT = {"NO": ("no", "refus", "reject", "turned"), "YES": ("yes", "agreed", "acc
 
 
 NOT = {"no", "not", "never", "nobody", "without", "neither", "none", "nothing", "hardly", "didn't", "wasn't", "weren't", "couldn't", "wouldn't", "don't", "doesn't", "cannot", "can't", "isn't"}
-HAPPENS = {"laugh", "fight", "run", "chase", "rich", "deal", "up", "down", "queue", "goodstamp", "make", "give", "get", "crowd", "travel", "smash", "eat"}   # shown = it happened
+HAPPENS = {"laugh", "fight", "run", "chase", "rich", "deal", "up", "down", "queue", "goodstamp", "make", "give", "get", "crowd", "travel", "smash", "eat", "reveal", "domino", "shut", "open", "call", "belt",
+           "bubble", "podium", "buried", "jail", "tv", "launch", "climb", "descend", "world", "coins"}   # shown = it happened
 
 
 def sentences(scenes):
@@ -69,9 +74,16 @@ stamp WORD: a huge red stamp (NO, REJECTED, FAILED, BANNED, CLOSED, BANKRUPT, FI
 up: he rides a rising arrow (sales grew) | down: he falls with a red arrow | queue: people in a long line | clock: the hands race (years later, waiting) | run: he runs | chase: somebody runs after him
 rich: bank notes rain | fight: two rivals strike at each other | laugh: everybody laughs at him | crowd: many people around him | deal: two shake hands | argue: two people talk or argue
 small: he is tiny in front of a giant rival | boss: he is the giant | walk: he walks through the place
+reveal THING: a present bursts open and the thing rises out of it (launched, unveiled, surprise) | belt THING: a machine makes one after the other (mass production) | search THING: he looks for it with a huge magnifying glass
+scales THING THING: a balance tips to one side (worth more, compared) | domino: a row of blocks falls (one thing led to the next, collapse) | bubble: it swells and bursts (hype, prices) | buried: papers bury him (debts, orders, letters)
+shut: a door slams in his face | open: a door opens for him (a chance) | call: the telephone rings and he jumps | empty: he waits at his stall, nobody comes | alone: one spotlight in the dark, nobody believes him
+podium: he jumps on the first place (number one, beat them) | tv: he stands in a huge television (advert, show, famous) | launch: a rocket takes off (sudden success, the start) | climb: he climbs step by step | descend: step by step down
+world: pins pop up on a turning globe (countries, worldwide) | coins: coins pile up in front of him (earned, saved) | jail: bars come down in front of him
 say GESTURE: he only speaks, with a gesture: {', '.join(HANDS)}
 
 THINGS: {', '.join(things())}
+PLACES: {' '.join(sorted(stagecraft.PLACES))}
+PEOPLE: {' '.join(stagecraft.ROLES)}
 
 RULES
 - Think about what the sentence MEANS in this story, not about single words. A thing must really belong to the sentence.
@@ -82,20 +94,22 @@ RULES
 - Numbers, money sums and years appear by themselves. A long sentence may have two lines with two different words.
 - WORD is copied exactly from the sentence: the moment at which the picture must change.
 - FEELING of the main person in that moment: {', '.join(FEELINGS)}.
+- PLACE: where this moment happens in the story (one of the places). Travel through the story: never more than two lines in a row in the same place, and use the special places when the story goes there.
+- WHO: me = the main person. When the sentence is about somebody else (a customer, a chef, a rich buyer, a woman ...), or when the main person deals with somebody, name that other person from the list of people.
 
 SCRIPT: {title}
 {chr(10).join(lines)}
 
 Answer only with lines like these, one or two per sentence, no other text:
-#1 | get car | bought | excited
-#2 | say shrug | why | thinking"""
+#1 | get car | bought | excited | showroom | rich
+#2 | say shrug | why | thinking | street | me"""
 
 
 def read(text, scenes, vertical=True):
-    """The checked lines: {scene: [[word index, key word, words in the scene, play, detail, feeling]]}."""
+    """The checked lines: {scene: [[word index, key word, words in the scene, play, detail, feeling, place, person, first word of the sentence]]}."""
     ss, out, used, last, drawable = sentences(scenes), {}, {}, "", set(things())
     seen = {}
-    for m in re.finditer(r"(?m)^\W*#?(\d+)\W*\|([^|\n]+)\|([^|\n]+)(?:\|([^|\n]*))?", text):
+    for m in re.finditer(r"(?m)^\W*#?(\d+)\W*\|([^|\n]+)\|([^|\n]+)(?:\|([^|\n]*))?(?:\|([^|\n]*))?(?:\|([^|\n]*))?", text):
         n = int(m.group(1))
         if not 1 <= n <= len(ss) or seen.get(n, 0) >= 2:
             continue
@@ -142,7 +156,9 @@ def read(text, scenes, vertical=True):
         used[play] = used.get(play, 0) + 1
         seen[n] = seen.get(n, 0) + 1
         last = play
-        out.setdefault(i, []).append([a + hit, objects._norm(ws[hit]), len(str(scenes[i]["narration"]).split()), play, detail, emo])
+        place, who = (re.sub(r"[^a-z]", "", str(m.group(k) or "").lower()) for k in (5, 6))
+        out.setdefault(i, []).append([a + hit, objects._norm(ws[hit]), len(str(scenes[i]["narration"]).split()), play, detail, emo,
+                                      place if place in stagecraft.PLACES else "", who if who in stagecraft.ROLES else "", a])
     return {i: sorted(v) for i, v in out.items()}
 
 
@@ -156,7 +172,10 @@ def act(play, detail, emo):
          "up": dict(act="trend", up=True), "down": dict(act="trend", up=False), "queue": dict(act="queue"), "clock": dict(act="clock"), "run": dict(act="run", chase=False), "chase": dict(act="run", chase=True),
          "rich": dict(act="rain"), "fight": dict(act="two", how="fight"), "laugh": dict(act="group", laugh=True, crowd_emo="excited"),
          "crowd": dict(act="group", crowd_emo=emo if emo in ("angry", "sad", "worried", "shocked") else "excited"), "deal": dict(act="two", how="deal"), "argue": dict(act="two"), "small": dict(act="giant"),
-         "boss": dict(act="giant", speaker="big"), "walk": dict(act="walk")}[play]
+         "boss": dict(act="giant", speaker="big"), "walk": dict(act="walk"), "reveal": dict(act="reveal", name=one), "domino": dict(act="domino"), "scales": dict(act="scales", name=one, name2=two),
+         "shut": dict(act="door", good=False), "open": dict(act="door", good=True), "call": dict(act="call"), "empty": dict(act="empty"), "belt": dict(act="belt", name=one), "search": dict(act="search", name=one),
+         "bubble": dict(act="bubble"), "podium": dict(act="podium"), "buried": dict(act="buried"), "jail": dict(act="jail"), "tv": dict(act="tv"), "launch": dict(act="launch"), "climb": dict(act="climb", up=True),
+         "descend": dict(act="climb", up=False), "world": dict(act="world"), "alone": dict(act="alone"), "coins": dict(act="cash_in")}[play]
     return dict(d, emo2=emo or "happy")
 
 
@@ -197,5 +216,5 @@ def _board(scenes, title, vertical, wait):
     print(f"3D storyboard by {who}: {count} plays for {n} sentences")
     for i, a, ws in sentences(scenes):
         mine = [p for p in got.get(i, []) if a <= p[0] < a + len(ws)]
-        print("   ", " ".join(ws)[:90], "->", "; ".join(f"{p[3]} {p[4]} @{p[1]} {p[5]}" for p in mine) or "-")
+        print("   ", " ".join(ws)[:90], "->", "; ".join(f"{p[3]} {p[4]} @{p[1]} {p[5]} {p[6]} {p[7]}" for p in mine) or "-")
     return count

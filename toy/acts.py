@@ -1439,6 +1439,10 @@ def cover(s):
 
 ACTS = {f.__name__.strip("_"): f for f in (talk, loop, thing, hero, number, money, share, year, words, two, desk, walk, group, news, bars, stamp, trend, queue, clock, make, run, rain, give, giant, travel, think, smash, eat, versus, trash, card, ask, open_, cover)}
 
+import acts2  # noqa: E402  (it needs what stands above)
+
+ACTS.update(acts2.ACTS2)
+
 
 def build(d, vertical=True):
     """Everything of one shot. Returns update(t)."""

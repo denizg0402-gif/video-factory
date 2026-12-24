@@ -170,6 +170,40 @@ elif what == "bench":           # where do the seconds go?
             bpy.ops.render.render(write_still=True)
             times.append(time.time() - t0)
         print(f"BENCH {name}: first {times[0]:.1f}s, then {sum(times[1:]) / 3:.1f}s", flush=True)
+elif what.startswith("acts"):     # acts0..acts3: a quarter of the plays each, upright and wide, with the real drawing engine
+    import acts
+    import flow as F
+    plan = json.load(open(os.path.join(os.path.dirname(HERE), "tests", "toy_peek_0.json"), encoding="utf-8"))
+    part = int(what[4:] or 0)
+    more = {"thing": dict(name="burger"), "hero": dict(name="car"), "number": dict(value=250, label="STORES", people=True), "money": dict(value=800, prefix="$", label="A MONTH"), "share": dict(value=73, label="OF THE MARKET"),
+            "year": dict(value=1974, **{"from": 1970}), "words": dict(words=[["HE", 0.1], ["SAID", 0.4], ["NO", 0.8]]), "two": dict(how="fight"), "desk": dict(name="laptop"), "news": dict(headline="KFC IS SOLD OUT"),
+            "bars": dict(points=[["1990", 3.0], ["2000", 9.0], ["2010", 5.0]], title="SALES"), "stamp": dict(word="REJECTED"), "trend": dict(up=False), "make": dict(name="car"), "give": dict(name="contract"), "travel": dict(name="car"),
+            "think": dict(name="trophy"), "smash": dict(name="phone"), "eat": dict(name="burger"), "versus": dict(name="burger", name2="pizza"), "trash": dict(name="contract"), "card": dict(title="The Beginning", number=2), "ask": dict(text="Would you have said yes?"),
+            "reveal": dict(name="console"), "scales": dict(name="cash", name2="heart"), "empty": dict(name="burger"), "belt": dict(name="sneaker"), "search": dict(name="ring"), "bubble": dict(word="PRICE"), "tv": dict(name="soda"), "climb": dict(name="crown"),
+            "loop": dict(name="burger"), "open": dict(name="burger"), "cover": dict(name="burger"), "alone": dict(name="lightbulb"), "door": dict()}
+    hats = ["chef", "police", "crown", "cowboy", "hardhat", "top"]
+    for k, n in enumerate(sorted(acts.ACTS)):
+        if k % 4 != part:
+            continue
+        for wide in (False, True):
+            try:
+                T.fresh()
+                sec, c = 2.6, S.PASTEL[k % 8]
+                d = dict(plan["shots"][0], act=n, fps=60, n=int(sec * 60), sec=sec, at=0.7, seed=k + 3, emo="happy", emo2="amazed", place="studio", set_seed=k, colors=[c, S.PASTEL[(k + 3) % 8]], accent="#ffd23e", mood="day", festive=False,
+                         main=dict(LOOKS[k % 12], hat=hats[k % 6]) if k % 2 else plan["main"], rival=plan["rival"], crowd=plan["crowd"], voice=[0.5 + 0.5 * math.sin(q * 0.35) for q in range(int(sec * 60))], **more.get(n, {}))
+                for x in ("move", "frame", "gag", "says", "ending", "way", "zoom") + (() if "name" in more.get(n, {}) else ("name",)):
+                    d.pop(x, None)
+                move = acts.build(d, not wide)
+                w, h = (640, 360) if wide else (432, 768)
+                T.engine("CYCLES", w, h, 6)
+                fl = F.Flow(move, [0.3, 0.35, 1.0, 1.05, 1.1, 1.9, 1.95, 2.0], os.path.join(os.path.abspath(out), "tmp"), w, h)
+                pics = [fl.draw(1).rgb, F.mix(fl.draw(3), fl.draw(4), 0.5), fl.draw(6).rgb]
+                import numpy as np
+                F.save(np.concatenate(pics, 1), os.path.join(os.path.abspath(out), f"act{part}_{n}{'_w' if wide else ''}.jpg"), 90)
+                print("ACT", n, "wide" if wide else "tall", len(bpy.data.objects), "objects", flush=True)
+            except Exception:  # noqa: BLE001
+                import traceback
+                print("ACT FAILED", n, wide, traceback.format_exc().replace("\n", " | ")[-700:], flush=True)
 else:                           # sets0..sets3: a quarter of the places each, upright and wide; sets9: the backdrops of the studio
     import places
     moods, part = ["day", "warm", "day", "gold", "day", "night"], int(what[4:] or 0)
