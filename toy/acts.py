@@ -116,6 +116,8 @@ def confetti(n=70, seed=2, z=4.6):
 def camera(s, frame=None, x=0.0, z=None, move=None, y=0.0, turn=0.0, d=None, up=None):
     """The camera of a shot: how close, from where, and how it moves. Returns update(t)."""
     frame, move = frame or s.d.get("frame", "medium"), move or s.d.get("move", "in")
+    if s.d.get("zoom"):         # the move is made later, on the finished pictures (toyfilm.glide)
+        move = "still"
     dist, height, tz = {"wide": (6.1, 1.35, 1.35), "medium": (4.3, 1.55, 1.36), "close": (3.15, 1.62, 1.46), "low": (4.7, 0.55, 1.45), "high": (5.0, 3.2, 1.05)}[frame]
     dist, tz, height = d or dist, tz if z is None else z, height if up is None else up
     if not s.v:

@@ -28,7 +28,8 @@ w, h = plan["w"], plan["h"]
 t_all, drawn = time.time(), 0
 for shot in plan["shots"]:
     a, b = max(first, shot["f0"]), min(last, shot["f0"] + shot["n"] - 1)
-    todo = [f for f in range(a, b + 1) if (every == 1 or f - shot["f0"] == shot.get("peek", 0)) and not os.path.exists(os.path.join(out, f"{f:05d}{ext_}"))]
+    step = shot.get("step", 1) if every else 1
+    todo = [f for f in range(a, b + 1) if (f - shot["f0"]) % step == 0 and (every == 1 or f - shot["f0"] == shot.get("peek", 0)) and not os.path.exists(os.path.join(out, f"{f:05d}{ext_}"))]
     if not todo:
         continue
     d = dict(shot, fps=plan["fps"], main=plan["main"], rival=plan.get("rival"), crowd=plan.get("crowd"))

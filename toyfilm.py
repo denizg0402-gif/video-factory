@@ -28,7 +28,7 @@ import toyplan
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = pathlib.Path("work3d")
 GRADE = "unsharp=5:5:0.35:5:5:0,eq=saturation=1.28:contrast=1.06:gamma=1.02,vignette=PI/10"
-LONG = (12, 0.6667)     # long videos: 12 pictures a second like stop-motion toys, drawn at 720p: the free machines stay fair-sized
+LONG = (24, 0.6667)     # long videos: drawn at 720p, and the figures move on every second picture like stop-motion toys (toyplan.STEP)
 HOLES = 0.02          # share of missing pictures that may be bridged by the picture before
 
 
@@ -97,15 +97,27 @@ def parts(n=18):
     return [[a, b - 1] for a, b in zip(edges, edges[1:]) if b > a]
 
 
-def found(folder, frames):
-    """Path per picture; short holes are bridged. None when too much is missing."""
+def wanted(plan):
+    """The numbers of all pictures that are drawn (a shot with step 2 shows each of its pictures twice)."""
+    out = set()
+    for s in plan.get("shots") or [{"f0": 0, "n": plan["frames"]}]:
+        if s["f0"] < plan["frames"]:
+            out |= set(range(s["f0"], s["f0"] + s["n"], s.get("step", 1)))
+    return out
+
+
+def found(folder, frames, want=None):
+    """Path per picture; short holes are bridged. None when too much is missing. want: the pictures that are drawn at all."""
     have = {int(pathlib.Path(p).stem): p for p in glob.glob(os.path.join(folder, "**", "*.*"), recursive=True) if p.endswith((".png", ".jpg")) and pathlib.Path(p).stem.isdigit() and os.path.getsize(p) > 5000}
     out, holes = [], 0
     for k in range(frames):
         if k in have:
             out.append(have[k])
             continue
-        holes += 1
+        if want is not None and k not in want and k - 1 in have:
+            out.append(have[k - 1])
+            continue
+        holes += want is None or k in want
         near = next((have[j] for d in range(1, 9) for j in (k - d, k + d) if j in have), None)
         if near is None:
             print("3D: picture", k, "and its neighbours are missing", file=sys.stderr)
@@ -122,21 +134,33 @@ def found(folder, frames):
 def missing(folder):
     """[(from, to), ...] of the pictures nobody delivered (a machine died): the last job draws a few of them itself."""
     plan = json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
-    _files, have = found(folder, plan["frames"])
-    gone = [k for k in range(plan["frames"] + plan.get("covers", 1)) if k not in have]
+    want = wanted(plan)
+    _files, have = found(folder, plan["frames"], want)
+    gone = [k for k in range(plan["frames"] + plan.get("covers", 1)) if k not in have and (k in want or k >= plan["frames"])]
     out = []
     for k in gone:
-        if out and k == out[-1][1] + 1:
+        if out and k <= out[-1][1] + 2:
             out[-1][1] = k
         else:
             out.append([k, k])
     return out, len(gone)
 
 
+def glide(img, w, h, zoom, q):
+    """The camera move of a stop-motion shot, done on the finished picture 24 times a second: perfectly smooth while the figures
+    move on twos. zoom: [size at the beginning, at the end, drift to the side]."""
+    q = q * q * (3 - 2 * q)
+    z = zoom[0] + (zoom[1] - zoom[0]) * q
+    cw, ch = img.width / z, img.height / z
+    x = (img.width - cw) * (0.5 + zoom[2] * (q - 0.5))
+    y = (img.height - ch) * 0.42
+    return img.transform((w, h), Image.AFFINE, (cw / w, 0, x, 0, ch / h, y), resample=Image.BICUBIC)
+
+
 def assemble(folder):
     plan = json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
     fin = json.loads((DIR / "finish.json").read_text(encoding="utf-8"))
-    files, have = found(folder, plan["frames"])
+    files, have = found(folder, plan["frames"], wanted(plan))
     if files is None:
         return 1
     w, h, fps, total = plan["w"], plan["h"], plan["fps"], fin["total"]
@@ -150,10 +174,22 @@ def assemble(folder):
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=DIR)
     plates = fin.get("plates") or []
     try:
+        moves = [None] * len(files)
+        for s in plan["shots"]:
+            if s.get("zoom") and s["f0"] < len(files):
+                for q in range(s["n"]):
+                    moves[s["f0"] + q] = (s["zoom"], q / max(1, s["n"] - 1))
+        last, img0 = None, None
         for k, p in enumerate(files):
-            img = Image.open(p).convert("RGB")
-            if img.size != (w, h):
+            if p != last:
+                last, img0 = p, Image.open(p).convert("RGB")
+            img = img0
+            if moves[k]:
+                img = glide(img, w, h, *moves[k])
+            elif img.size != (w, h):
                 img = img.resize((w, h), Image.LANCZOS)
+            else:
+                img = img.copy()
             for plate in plates:
                 if 0 <= k / fps - plate < badge.SEC:
                     img = badge.draw(img, k / fps - plate)

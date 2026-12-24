@@ -22,6 +22,8 @@ import storyboard
 
 FPS = 24
 SHOT_MAX, SHOT_MIN, IDEAL = 3.1, 1.25, 2.3
+RIDE = {"walk", "run", "travel", "year", "cover"}     # the camera travels through the place here: every picture is drawn
+STEP = 2             # long videos: figures move on every second picture, the camera on every one
 SCALE = 0.8          # drawn a little smaller and enlarged: a third less work for the free machines, no visible difference on a phone
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASTEL = ["#e4572e", "#f2b134", "#3f8efc", "#4bb36b", "#9b5de5", "#f15bb5", "#17a2a2", "#ff8c61"]
@@ -560,6 +562,10 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         nxt = round(shots[k + 1]["t0"] * fps) if k + 1 < len(shots) else n_all
         d["n"] = max(1, nxt - d["f0"])
         d["voice"] = [round(float(x), 2) for x in (levels or [])[d["f0"]:d["f0"] + d["n"]]] or None
+        if not vertical and d["act"] not in RIDE:
+            move = d.get("move") or rnd.choice(MOVES)
+            big = 1.05 if d["act"] in ("number", "share", "news", "bars", "stamp", "trend", "card", "ask", "words", "money", "clock") else 1.09
+            d["step"], d["zoom"] = STEP, {"out": [big, 1.0, 0.0], "side": [big, big, 1.0], "orbit": [big, big, -1.0]}.get(move, [1.0, big, 0.0])
         d["peek"] = max(0, min(d["n"] - 1, round((d.get("at", 0.3) + 0.6) * fps)))
     cover = dict(act="cover", peek=0, title="", place="studio", mood="day", colors=[STAGES[seed % len(STAGES)][0], colors[1]], accent=STAGES[seed % len(STAGES)][1], festive=False, emo="shocked" if acting.valence(title) < 0
                  else "amazed", name=thing, seed=seed, f0=n_all, n=1, t0=total, sec=1.0, id=len(shots), at=0.0, voice=None)
