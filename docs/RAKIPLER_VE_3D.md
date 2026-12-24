@@ -26,6 +26,11 @@ Benzerlerinden His Story 6,75 M'ye çıktı; konu olarak iş/marka hikâyesi 3D'
 En çok izlenen 10 videosunun 4'ü bizim konumuz. Yani soru "Zack mi, biz mi" değil: **onun anlatımı (her cümle oynanır) + bizim konumuz** en güçlü birleşim.
 Kazanan kalıp: dünyanın tanıdığı marka + tek hata + büyük sonuç. "Empire" ve bölgesel marka 5-10 kat az izlendi.
 
+**3D uzun videonun kanıtı: fern** (belgesel, Blender tarzı 3D, yüzsüz): 2023'te ilk 1.000 abone, 2024'te 1 M, 2026'da 5,7 M; 148 video, video başına ~4-5 M izlenme, ~21 dk, Short yok (socialblade, vidanalyze).
+**3D Short'un kanıtı: Low Poly Shorts:** Haziran 2025'te açıldı, 94 videoyla 1,3 M abone, 869 M izlenme (video başına ~9 M).
+**Zack'in 253 M izlenen 31 saniyelik Short'u:** tek soru; ilk cümle soruyu söyler; cevap gelince video BİTER; başlık birkaç kelimelik kanca (danielrusnok.substack.com). Kişi başı ~1,4 izleme.
+Bu sayılar büyük ekiplerin; bizimki aynı olacak demek değildir. Ama iki biçimin de 3D ile büyüdüğünü gösterir.
+
 **Short süresi:** OverseerOS (16.537 Short): 16-30 sn ortanca 36.970, 31-45 sn 22.947, 46-60 sn 20.938 izlenme; ama aynı kanal içinde fark yalnız 1,09 kat (sebep değil, birliktelik).
 Kendi tarzımızdaki en çok izlenen 15 Short 56-66 sn idi. Karar: 165-185 kelimeden 140-165 kelimeye (yaklaşık 48-55 sn).
 **İzlenme oranı:** ortanca Short ~%45 izleniyor, en iyi %10'luk dilim ~%91 (quso.ai, 508 bin gönderi); vidIQ kendi ortalaması %73,6.

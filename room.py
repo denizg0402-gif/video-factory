@@ -140,13 +140,18 @@ SHAPE_LONG = """THE SHAPE (long video, 8 to 9 minutes)
 - Chapter 1 is the cold open, 4 scenes: start inside the single most unbelievable true moment. Second scene: it gets
   stranger. Then a small comparison from daily life. Fourth scene: what the viewer will understand by the end - without
   giving the answer away.
+- Tell it in things one can SEE, because toy figures act every sentence out: a person does something with a thing. Not "demand
+  increased", but "people stood in line around the block". Abstract sentences are rare guests, at most one in a scene.
 - Then tell it in the order it happened. Each chapter answers the question that was left open and opens a new one.
 - About two thirds in, things look settled - and then they turn.
 - Last chapter: go back to the place or picture of the first scene and show that it now means something else. Give the
   viewer one thought to take home, in plain words, as a friend would. Last scene: ONE question the viewer can answer in
   five words, then "subscribe" with a small joke from this story."""
 
-SHAPE_SHORT = """THE SHAPE (YouTube Short, about 55 seconds, 8 scenes)
+SHAPE_SHORT = """THE SHAPE (YouTube Short, about 50 seconds, 8 scenes)
+- One video answers ONE question. The first sentence opens it, nothing else is told, and when it is answered the video is over.
+- Every sentence is something one can SEE: a person does something with a thing (toy figures will act it out). Not "demand increased",
+  but "people stood in line around the block". Not "they had doubts", but "they sent it back".
 - Use only 5 to 7 facts: the ones that make ONE story. Everything else stays on the sheet.
 - Scene 1: the most unbelievable true thing, in a first sentence of at most 13 words that anybody understands without knowing the story.
 - Scenes 2-3: who wanted what, and why it made perfect sense to them. Scenes 4-6: what happened instead, step by step; the trick with
@@ -156,7 +161,7 @@ SHAPE_SHORT = """THE SHAPE (YouTube Short, about 55 seconds, 8 scenes)
 
 def format_rules(kind):
     if kind == "short":
-        return ("FORMAT: plain text, exactly 8 paragraphs with an empty line between them. One paragraph is one scene (one picture on the screen) of 17 to 26 "
+        return ("FORMAT: plain text, exactly 8 paragraphs with an empty line between them. One paragraph is one scene (one picture on the screen) of 15 to 22 "
                 "words. No headings, no numbers in front, no stage directions, nothing else.")
     return ("FORMAT: plain text. A chapter starts with a line '== Title | Question' (title: 2-5 plain, curious words; question: the open question at the "
             "end of the chapter, 3-8 words; the last chapter has none). Under it the scenes: one paragraph is one scene (one picture on the screen) of 30 "
