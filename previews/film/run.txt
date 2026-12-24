@@ -1,69 +1,405 @@
-Library script: S01_kfc_japan.story (try 1, 1 on the shelf)
-Search desk: kfc history, kfc history documentary, how kfc chicken is made, how kfc gravy is made, how kfc started, how kfc mashed potatoes are made, how kfc was made, how kfc makes their chicken
-Voice: en-US-AndrewNeural | Cast: {'main': {'mustache': False, 'beard': False, 'glasses': True, 'hat': 'beanie', 'gender': 'male', 'gender_checked': True, 'suit_color': '#b3202c'}, 'rival': None}
-Scene 1/8 done (8.1s, drawn background)
-Scene 2/8 done (6.1s, drawn background)
-Scene 3/8 done (6.9s, drawn background)
-Scene 4/8 done (7.2s, drawn background)
-Scene 5/8 done (7.9s, drawn background)
-Scene 6/8 done (8.8s, drawn background)
-Scene 7/8 done (4.2s, drawn background)
-Scene 8/8 done (5.5s, loop)
-Music: pizzicato score, neutral
-DONE: /home/runner/work/video-factory/video-factory/output/short.mp4 (54.8s)
+Library script: L01_playstation.story (try 1, 1 on the shelf)
+Thumbnail AI images: 0 of 2
+Voice: en-US-AndrewNeural | main character: male
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+  voice attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+Chapter 1 rendered (00:57 so far)
+Chapter 2 rendered (02:14 so far)
+Chapter 3 rendered (03:16 so far)
+Chapter 4 rendered (04:15 so far)
+Chapter 5 rendered (05:21 so far)
+Chapter 6 rendered (06:51 so far)
+Chapter 7 rendered (08:15 so far)
+Scene visuals: {'drawn background': 34, 'chart': 1}
+Music: pizzicato score, dark
+Thumbnail bg_a: drawn background
+Thumbnail bg_b: drawn background
+Thumbnail faces: shocked / amazed (story mood -1)
+Covers: BETRAYED / IN ONE DAY | NINTENDO / SAID NO
+Search desk: playstation history, playstation history documentary, playstation history collection, playstation history commercial, playstation console history, playstation controller history, how playstation portal works, how playstation 2 sound was made
+DONE: /home/runner/work/video-factory/video-factory/output/long.mp4 (08:15)
   room: gemini:gemini-3.8-flash: 503 {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
-3D storyboard by gemini:gemini-3.6-flash: 20 plays for 21 sentences
-    In Japan, Christmas dinner often looks like this. -> big map @japan neutral
-    A bucket of fried chicken. -> hold bucket @bucket happy
-    And if you did not order it weeks ago, you may be out of luck. -> -
-    About 3.6 million families do it every year. -> crowd  @families amazed
-    Some shops sell ten times more than on a normal day. -> up  @ten excited
-    It is a strange tradition. -> say head_scratch @strange thinking
-    Very few people in Japan are Christian. -> small  @christian neutral
-    Christmas is not even a day off. -> desk calendar @off sad
-    It goes back to one man. -> clock  @back thinking
-    Takeshi Okawara ran the first KFC in the country. -> make store @ran happy
-    It opened in 1970. -> big store @opened excited
-    Then he had an idea. -> get lightbulb @idea amazed
-    In one version of the story, he heard foreigners say that they missed their turkey. -> think bird @turkey sad
-    So he offered them the next best bird. -> give bucket @offered happy
-    In 1974 the whole country heard the message: Kentucky for Christmas. -> hold tv @message excited
-    There was no old tradition in the way. -> smash board @way smug
-    So KFC simply made one. -> make calendar @made happy
-    And the store manager? -> say point_you @manager thinking
-    He later became the boss of KFC in Japan. -> boss  @boss smug
-    So what is on your table this Christmas? -> say shrug @table neutral
-    Because in Tokyo, millions of people would say: -> eat bucket @say happy
-3D plan: 27 shots, 1315 pictures, plate at 28.45
-  0.00  1.9s loop            street       amazed->amazed   bucket
-  1.90  2.1s talk    wide    street       amazed->amazed   presenting@0.516
-  3.98  2.7s talk    medium  street       amazed->amazed   point_you@1.109
-  6.69  1.4s talk    close   street       amazed->amazed   point_you@0.03
-  8.13  2.2s number          studio      excited->excited  3.6 MILLION FAMILIES
- 10.33  1.5s group           restaurant  excited->excited  
- 11.86  2.4s trend           studio      excited->excited  up
- 14.27  3.0s group           home       thinking->thinking head_scratch@0.468
- 17.28  2.3s giant           home       thinking->neutral  
- 19.59  1.6s desk            home       thinking->sad      calendar
- 21.17  2.5s clock           restaurant    happy->thinking 
- 23.64  2.7s make            restaurant    happy->happy    store
- 26.35  2.1s hero            studio        happy->excited  store
- 28.40  2.2s give            restaurant  excited->amazed   lightbulb
- 30.60  1.7s walk            restaurant  excited->excited  
- 32.33  1.7s talk    wide    restaurant  excited->excited  presenting@0.239
- 34.06  2.2s give            restaurant  excited->happy    bucket
- 36.27  2.1s year            studio        happy->happy    1974 
- 38.35  2.2s thing   hold    store         happy->excited  tv
- 40.55  1.4s group           store         happy->happy    no@0.671
- 41.94  1.9s smash           store         happy->smug     board
- 43.81  1.3s make            store         happy->happy    calendar
- 45.07  1.9s two             store        amazed->thinking 
- 46.95  2.3s giant           store        amazed->smug     
- 49.30  2.1s walk            store         happy->neutral  
- 51.43  1.3s eat             store         happy->happy    bucket
- 52.75  2.0s loop            street       amazed->amazed   bucket
- 54.80  1.0s cover           studio       amazed->         bucket
-LLM tokens this run: gemini-3.6-flash 5129
+3D storyboard by gemini:gemini-3.6-flash: 44 plays for 45 sentences
+    In June 1991, Sony walked onto a stage in Chicago and showed the world a new games console -> walk  @stage excited
+    It was called the PlayStation. -> big console @playstation smug
+    It had been built together with Nintendo, the biggest name in video games. -> make console @built happy
+    It looked like the perfect partnership. -> deal  @partnership happy
+    It lasted one day. -> clock  @day shocked
+    The next morning it was Nintendo's turn to speak. -> say presenting @speak neutral
+    The room expected some kind words about its new partner. -> think handshake @partner happy
+    Instead, Nintendo said it would build its disc player with somebody else. -> refuse console @else shocked
+    The new partner was Philips, one of Sony's great rivals. -> -
+    Imagine that you get engaged on Monday. -> give ring @engaged happy
+    And on Tuesday your partner introduces everybody to a new fiancé. -> drop ring @fianc shocked
+    That is roughly what happened to one of the proudest companies in Japan. -> down  @happened sad
+    The strangest part is what Sony did next. -> say thinking @next thinking
+    It kept the name. -> hold tag @name smug
+    And that name, PlayStation, went on to beat Nintendo for years. -> up  @beat excited
+    Nintendo had created its own worst enemy, and it had needed about twenty-four hours. -> fight  @enemy worried
+    The story starts with a man named Ken Kutaragi. -> crowd  @story neutral
+    He was an engineer at Sony, and in the late 1980s he had a secret. -> desk laptop @secret thinking
+    While he was working for Sony, he was quietly designing a sound chip for Nintendo's next m -> get chip @chip happy
+    When his bosses found out, most of them were not pleased. -> argue  @pleased angry
+    Sony made serious things. -> big tv @things neutral
+    Televisions, cameras, music players. -> many camera @cameras neutral
+    Many people there thought of games as toys. -> think console @toys neutral
+    And here was one of their engineers, helping a toy company, without asking anybody first. -> stamp FIRST @first angry
+    One man protected him. -> boss  @protected smug
+    Norio Ohga, a top executive, decided that this engineer was worth the trouble. -> goodstamp TROUBLE @trouble happy
+    So the chip was finished. -> hold chip @finished excited
+    If you ever played a Super Nintendo, the music you heard came out of a chip from Sony. -> drop headphones @music amazed
+    Now the two companies knew each other. -> deal  @each happy
+    And Sony had something that Nintendo wanted: the compact disc. -> get disc @disc excited
+    A game cartridge was expensive to make, and it held very little. -> small  @cartridge sad
+    A disc was cheap, and it could hold hundreds of times more. -> big disc @cheap amazed
+    So in 1988 they started to work on a plan. -> desk contract @plan thinking
+    Nintendo would get a disc drive for its console. -> give disc @disc happy
+    And Sony would be allowed to build a machine of its own, one that played Nintendo cartridg -> make console @machine excited
+    That machine was called the PlayStation. -> drop console @playstation excited
+    To understand what went wrong, you need to know one trick. -> smash warning @wrong shocked
+    A games console hardly makes money. -> refuse cash @money sad
+    The games do, because every company that wants to sell a game has to pay the owner of the  -> rich  @pay excited
+    It is like owning the only bridge into a city. -> boss  @bridge smug
+    You charge every truck. -> travel van @truck smug
+    For cartridges, that bridge belonged to Nintendo. -> many cartridge @cartridges smug
+    But for discs, Sony wanted to keep control. -> stamp CONTROL @control angry
+    Every new game on a disc would cross Sony's bridge, and Sony would hold the key. -> fight  @key smug
+    It wanted the benefits from music and films as well. -> rich  @benefits excited
+  room: gemini:gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=200)
+  room: gemini:gemini-3.7-flash: 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
+3D storyboard by groq:openai/gpt-oss-120b: 30 plays for 46 sentences
+    Nintendo's president was Hiroshi Yamauchi. -> -
+    He had run the company since 1949. -> -
+    Back then it made playing cards. -> -
+    He was not a man who liked to share, and when he looked at Sony's terms, he found them una -> think flag_finish @unacceptable worried
+    He also had a suspicion. -> -
+    He believed that Sony was using Nintendo as a front door. -> -
+    First it would learn the games business. -> make book @learn excited; make book @learn excited
+    Then it would close the door behind it and become a rival. -> smash door @close angry; smash door @close angry
+    He was right to worry. -> think chart_up @worry worried; think chart_up @worry worried
+    He just found a way to solve the problem that made it come true. -> make key @solve excited; make key @solve excited
+    Nintendo could have argued about the terms. -> argue  @argued angry; argue  @argued angry
+    It could have left politely. -> -
+    Instead it went to Europe and shook hands with Philips, the very company that had develope -> deal  @shook happy; deal  @shook happy
+    With Philips, Nintendo would keep control of its games. -> give globe @control excited; give globe @control excited
+    A newspaper in Seattle heard about the plan a few days before the show. -> get newspaper @heard neutral; get newspaper @heard neutral
+    A few days later it was in the New York Times as well. -> -
+    One of the biggest companies in Japan had been left standing at the altar, in front of its -> -
+    You would think that this was the end. -> -
+    It was not. -> -
+    The two sides sat down again. -> -
+    In early 1992 they even had a new plan. -> make calendar @plan excited
+    Sony could build machines that played Nintendo games. -> -
+    Nintendo would keep the control, and the profit. -> give money_bag @profit happy
+    Look at that offer from Sony's side of the table. -> -
+    You do the work, we keep the money. -> say thumbs_up @work thinking
+    In May 1992 Sony cut its ties with Nintendo. -> smash bridge @ties angry
+    This time nobody needed a stage. -> drop flag_finish @stage sad
+    By then, two to three hundred PlayStations already existed. -> many rocket @playstations amazed
+    Not the one you know. -> small  @know shocked
+    These had a disc drive, and also a slot for Nintendo cartridges. -> -
+    They had been built for a friendship that was over. -> -
+    Sony now had a simple choice. -> -
+    It could forget about games, which many people in the company had never liked anyway. -> -
+    Or it could start again, alone, against Nintendo and Sega, the two giants of the business. -> -
+    Ken Kutaragi, the man with the secret chip, had an opinion about that. -> think chip @chip thinking
+    He told his company to fight. -> fight  @fight angry
+    And he persuaded Sony to build its own console, from zero, with no Nintendo in it at all. -> make console @own excited
+    And Nintendo's new love story? -> -
+    The disc player with Philips was planned. -> -
+    It was written about in magazines. -> -
+    In 1993 it was quietly cancelled. -> -
+    As far as anyone knows, not even one was ever built. -> small  @built sad
+    Philips did get something out of it. -> get money_bag @something happy
+    It was allowed to put Nintendo's characters into games for its own machine. -> -
+    Those games still exist. -> -
+    People show them to each other today, mostly as a warning. -> crowd  @warning neutral
+  room: groq:openai/gpt-oss-120b: empty answer
+  room: groq:openai/gpt-oss-20b: empty answer
+3D storyboard by groq:qwen/qwen3.8-27b: 28 plays for 47 sentences
+    In December 1994 the new PlayStation went on sale in Japan. -> drop console @sale neutral
+    In September 1995 it came to America and Europe. -> travel jet @america happy
+    It was grey, it was simple, and it ran on discs. -> hold disc @discs neutral
+    Nintendo's next console still used cartridges. -> big cartridge @cartridges worried
+    That was a problem for the people who made games. -> -
+    On a disc there was room for film scenes, real music and giant worlds. -> -
+    So studios that had grown up with Nintendo began to pack their bags. -> throw suitcase @bags sad
+    You see, a cartridge was a small machine. -> small  @small neutral
+    It had to be ordered months before, and if nobody bought the game, you were left with a wa -> clock  @months worried
+    A disc was pressed in days. -> -
+    If a game was a hit, you simply made more. -> make disc @made excited
+    For a small studio, that was the difference between a risk and a chance. -> -
+    The most famous one was Square, the maker of Final Fantasy. -> hold trophy @square smug
+    For years its games had come out on Nintendo machines. -> clock  @years neutral
+    Now the next one was made for the PlayStation. -> give console @playstation happy
+    You see, Nintendo had kept its bridge. -> hold bridge @bridge neutral
+    But Sony had built a wider one right next to it. -> make bridge @wider excited
+    And all the trucks were turning left. -> travel car @trucks neutral
+    Nintendo sold about 33 million Nintendo 64 consoles. -> hold chart_up @million neutral
+    Sony sold more than 100 million PlayStations, about three times as many. -> -
+    No home console had ever reached that number before. -> -
+    In the end, Nintendo did build a console with discs. -> make console @build neutral
+    It was the GameCube, in 2001. -> hold console @gamecube neutral
+    That was ten years after the morning in Chicago. -> clock  @years sad
+    What about the old machines from 1991? -> think box @machines thinking
+    They were supposed to be gone. -> stamp GONE @gone neutral
+    Then, in 2009, a man named Terry Diebold bought some things at a bankruptcy sale. -> get box @bought excited
+    In there was a games console with two names on it that did not belong together. -> -
+    Sony, and Nintendo. -> hold console @sony shocked
+    In 2015 the world found out about it. -> -
+    An electronics expert, Benjamin Heckendorn, opened the machine, looked for the broken part -> make console @repaired happy
+    The ghost was alive. -> -
+    In 2020 it went to auction. -> -
+    The bidding started at 15,000 dollars. -> -
+    Two days later it had passed 350,000. -> up  @350000 excited
+    It was sold for 360,000 dollars to the man who had founded Pets.com, an internet company f -> deal  @sold happy
+    And in 2025 Ken Kutaragi showed that he had one too. -> -
+    He had kept it in his closet. -> -
+    So who made the mistake? -> think magnifier @mistake thinking
+    Nintendo was afraid that Sony would become a rival. -> -
+    So it ended the friendship, in public. -> -
+    And Sony, which might have spent years building disc drives for Nintendo, became exactly t -> fight  @rival angry
+    It never even changed the name on the box. -> -
+    Now you decide. -> -
+    If you had been Nintendo in 1991, would you have signed Sony's deal, or walked away too? -> -
+    Tell us in the comments. -> say wave @comments happy
+    And subscribe, because there is another true story tomorrow. -> -
+3D plan: 228 shots, 5942 pictures, plates at [104.15, 360.237]
+  0.00  3.1s open            stage        amazed->amazed   console
+  3.10  2.3s walk            stage        amazed->excited  
+  5.38  2.2s hero            studio       amazed->amazed   console
+  7.58  1.3s talk    wide    stage        amazed->amazed   
+  8.86  2.4s make            stage        amazed->happy    console
+ 11.24  3.0s talk    high    stage        amazed->amazed   wide@0.151
+ 14.19  1.9s two     deal    stage        amazed->happy    
+ 16.09  1.2s clock           stage        amazed->shocked  
+ 17.27  3.1s talk    wide    stage       shocked->neutral  
+ 20.35  2.1s walk            stage       shocked->shocked  
+ 22.41  2.2s think           stage       shocked->happy    handshake
+ 24.63  2.3s talk    wide    stage       shocked->shocked  
+ 26.97  2.2s give            stage       shocked->shocked  console
+ 29.17  1.3s talk    high    stage       shocked->shocked  point_up@0.687
+ 30.50  1.5s two     fight   stage       shocked->angry    
+ 32.00  2.6s talk    medium  restaurant     smug->smug     presenting@0.664
+ 34.57  2.7s two             restaurant     smug->smug     
+ 37.28  2.1s thing   drop    restaurant     smug->shocked  ring
+ 39.41  2.2s trend           studio         smug->sad      down
+ 41.60  1.6s walk            restaurant     smug->smug     
+ 43.20  3.1s talk    low     stage      thinking->thinking thinking@2.183
+ 46.27  1.9s thing   hold    stage      thinking->smug     tag
+ 48.19  1.2s talk    close   stage      thinking->thinking 
+ 49.44  2.1s trend           studio     thinking->excited  up
+ 51.50  2.4s talk    medium  stage      thinking->thinking facepalm@1.911
+ 53.90  3.1s ask             studio     thinking->thinking 
+ 57.00  1.3s card            studio        happy->excited  The Engineer With a Secret
+ 58.30  3.4s group           lab        thinking->neutral  
+ 61.73  1.9s walk            lab        thinking->thinking 
+ 63.60  1.7s talk    close   lab        thinking->thinking 
+ 65.26  3.0s desk            lab        thinking->thinking laptop
+ 68.24  1.5s talk    low     lab        thinking->thinking 
+ 69.70  2.4s give            lab        thinking->happy    chip
+ 72.06  1.6s talk    close   lab        thinking->thinking 
+ 73.67  2.4s group           office      worried->worried  
+ 76.03  2.2s two             office      worried->angry    
+ 78.25  1.8s hero            studio      worried->neutral  tv
+ 80.09  2.3s hero            studio      worried->neutral  camera
+ 82.42  1.4s group           office      worried->worried  thinking@0.903
+ 83.83  2.9s think           office      worried->neutral  console
+ 86.77  2.3s two             office      worried->worried  
+ 89.02  1.5s stamp           studio      worried->angry    FIRST
+ 90.47  3.0s giant           office        happy->smug     
+ 93.43  2.9s walk            office        happy->happy    
+ 96.33  2.8s stamp           studio        happy->happy    TROUBLE
+ 99.14  2.0s talk    wide    office        happy->happy    point_you@0.232
+101.15  3.0s thing   drop    office        happy->amazed   headphones
+104.10  2.3s talk    high    garage      excited->excited  thinking@1.229
+106.43  2.5s talk    close   garage      excited->excited  presenting@1.145
+108.94  2.2s give            garage      excited->excited  disc
+111.14  1.9s walk            garage      excited->excited  
+113.07  1.5s talk    wide    garage      excited->excited  tiny@0.809
+114.60  2.2s hero            studio      excited->amazed   disc
+116.80  1.8s talk    close   garage      excited->excited  
+118.57  2.2s talk    low     garage        happy->happy    
+120.79  1.9s desk            garage        happy->thinking contract
+122.65  2.3s give            garage        happy->happy    disc
+124.94  1.4s walk            garage        happy->happy    
+126.30  2.2s make            garage        happy->excited  console
+128.50  2.5s talk    high    garage        happy->happy    
+131.03  3.1s ask             studio        happy->thinking 
+134.13  1.3s card            studio        happy->excited  The Small Print
+135.43  1.8s talk    wide    city           smug->smug     shrug@0.853
+137.21  3.0s talk    high    city           smug->smug     point_you@0.03
+140.18  2.3s give            city           smug->sad      cash
+142.44  2.2s talk    close   city           smug->smug     presenting@1.038
+144.68  2.1s rain            city           smug->excited  
+146.78  1.2s walk            city           smug->smug     
+148.03  2.4s giant           city           smug->smug     
+150.42  1.3s travel          city           smug->smug     van
+151.73  3.3s hero            studio      worried->smug     cartridge
+154.99  1.7s talk    high    city        worried->worried  stop@0.03
+156.71  2.2s stamp           studio      worried->angry    CONTROL
+158.91  2.7s talk    medium  city        worried->worried  
+161.60  2.2s two     fight   city        worried->smug     
+163.80  2.0s walk            city        worried->worried  
+165.80  2.9s two             office        angry->angry    
+168.72  3.0s talk    low     office        angry->angry    
+171.73  2.0s talk    high    office        angry->angry    
+173.74  2.3s talk    low     office        angry->angry    no@0.393
+176.05  1.8s talk    medium  office        angry->angry    
+177.88  1.9s think           office        angry->worried  flag_finish
+179.80  1.9s walk            office     thinking->thinking 
+181.74  2.4s talk    high    office     thinking->thinking thinking@0.232
+184.13  2.2s hero            studio     thinking->amazed   house
+186.33  1.5s talk    wide    office     thinking->thinking 
+187.83  2.0s smash           office     thinking->angry    door
+189.85  2.9s make            office     thinking->excited  key
+192.72  3.6s ask             studio     thinking->thinking 
+196.37  1.3s card            studio        happy->excited  Switching Partners
+197.67  2.8s talk    high    office         smug->smug     
+200.43  2.8s walk            office         smug->smug     
+203.22  2.0s two     deal    office         smug->happy    
+205.20  2.0s talk    low     office         smug->smug     presenting@0.891
+207.22  1.9s desk            office         smug->amazed   disc
+209.16  1.6s talk    medium  office         smug->smug     
+210.80  2.2s give            office         smug->excited  globe
+212.97  2.8s news            studio      shocked->shocked  Nintendo Picks Philips
+215.77  2.5s group           street      shocked->shocked  
+218.29  2.3s walk            street      shocked->shocked  
+220.57  2.6s group           street      shocked->shocked  point_up@0.03
+223.17  3.0s talk    wide    street      shocked->shocked  
+226.15  2.2s group           street      shocked->shocked  
+228.37  2.0s two             stage      thinking->thinking 
+230.32  3.3s talk    close   stage      thinking->thinking no@0.365
+233.63  2.1s two             stage      thinking->thinking 
+235.76  2.2s make            stage      thinking->excited  calendar
+237.96  2.3s two             stage      thinking->thinking 
+240.27  2.0s walk            stage      thinking->thinking 
+242.25  1.2s give            stage      thinking->happy    money_bag
+243.47  2.9s talk    low     factory       angry->angry    presenting@0.1
+246.36  2.4s talk    close   factory       angry->thinking thumbs_up@0.528
+248.76  2.0s talk    low     factory       angry->angry    
+250.76  1.9s smash           factory       angry->angry    bridge
+252.67  3.1s ask             studio        angry->thinking 
+255.73  1.3s card            studio        happy->excited  Three Hundred Ghosts
+257.03  1.5s talk    high    store       worried->worried  
+258.49  2.9s hero            studio      worried->amazed   rocket
+261.37  2.2s giant           store       worried->shocked  
+263.57  1.6s walk            store       worried->worried  
+265.14  2.2s hero            studio      worried->worried  cartridge
+267.34  2.3s talk    medium  store       worried->worried  presenting@1.036
+269.60  2.4s group           city       thinking->thinking 
+272.00  1.7s talk    low     city       thinking->thinking 
+273.68  3.2s group           city       thinking->thinking no@1.724
+276.88  2.3s talk    high    city       thinking->thinking 
+279.16  2.1s group           city       thinking->thinking 
+281.29  2.2s walk            city       thinking->thinking 
+283.50  2.1s talk    wide    city        excited->excited  
+285.56  2.1s think           city        excited->thinking chip
+287.71  1.2s talk    medium  city        excited->excited  
+288.96  2.6s two     fight   city        excited->angry    
+291.59  2.2s make            city        excited->excited  console
+293.83  2.2s talk    high    city        excited->excited  no@0.205 wide@1.294
+296.00  2.0s walk            garage         smug->smug     
+297.97  2.6s talk    close   garage         smug->smug     
+300.58  2.2s talk    high    garage         smug->smug     
+302.73  1.8s talk    low     garage         smug->smug     
+304.56  2.2s stamp           studio         smug->shocked  CANCELLED
+306.76  1.5s talk    wide    garage         smug->smug     no@0.808
+308.24  1.7s giant           garage         smug->sad      
+309.97  2.1s walk            home          happy->happy    
+312.11  2.4s talk    high    home          happy->happy    
+314.51  2.4s talk    close   home          happy->happy    
+316.90  1.3s group           home          happy->neutral  
+318.19  3.5s ask             studio        happy->thinking 
+321.73  1.3s card            studio        happy->excited  The Wider Bridge
+323.03  2.8s walk            street      excited->excited  
+325.86  1.7s thing   drop    street      excited->neutral  console
+327.57  2.2s group           street      excited->excited  
+329.75  2.0s travel          street      excited->happy    jet
+331.71  2.0s group           street      excited->excited  
+333.70  1.8s thing   hold    street      excited->neutral  disc
+335.50  1.8s group           store        amazed->amazed   
+337.34  2.8s hero            studio       amazed->worried  cartridge
+340.12  2.2s make            store        amazed->excited  disc
+342.32  1.9s group           store        amazed->amazed   
+344.19  2.2s walk            store        amazed->amazed   
+346.35  1.6s group           store        amazed->amazed   presenting@0.917
+347.92  1.6s talk    low     store        amazed->amazed   point_up@0.054
+349.48  1.5s trash           store        amazed->sad      suitcase
+350.93  1.4s talk    close   store      thinking->thinking point_you@0.1
+352.29  2.1s giant           store      thinking->neutral  
+354.37  2.0s clock           store      thinking->worried  
+356.38  1.2s two     deal    store      thinking->thinking 
+357.63  2.6s thing   drop    store      thinking->amazed   box
+360.19  2.0s walk            store      thinking->thinking 
+362.23  1.4s talk    wide    store      thinking->thinking 
+363.65  3.0s make            store      thinking->excited  disc
+366.67  1.6s talk    high    store      thinking->thinking presenting@0.03
+368.27  1.6s talk    medium  store      thinking->thinking 
+369.87  2.0s talk    wide    tech          happy->happy    point_up@0.933
+371.87  2.0s talk    low     tech          happy->happy    
+373.82  2.2s clock           tech          happy->neutral  
+376.02  2.3s walk            tech          happy->happy    
+378.33  1.6s give            tech          happy->happy    console
+379.97  1.8s talk    high    city           smug->smug     point_you@0.1
+381.79  1.9s thing   hold    city           smug->neutral  bridge
+383.73  2.2s make            city           smug->excited  bridge
+385.91  2.4s travel          city           smug->neutral  car
+388.33  3.6s bars            studio       amazed->amazed   
+391.93  2.1s two     deal    office       amazed->amazed   
+394.07  2.3s number          studio       amazed->excited  100.0 MILLION 
+396.40  2.8s walk            office       amazed->amazed   
+399.17  2.8s talk    close   office       amazed->amazed   presenting@1.204
+401.93  1.3s talk    low     office          sad->sad      
+403.25  2.3s make            office          sad->neutral  console
+405.56  2.5s clock           office          sad->sad      
+408.03  3.0s ask             studio          sad->thinking 
+411.07  1.3s card            studio        happy->excited  The Box in the Closet
+412.37  1.8s group           money      thinking->thinking shrug@0.1
+414.20  1.8s talk    close   money      thinking->thinking 
+416.04  1.8s stamp           studio     thinking->neutral  GONE
+417.87  2.6s group           money      thinking->thinking presenting@1.791
+420.50  2.6s give            money      thinking->excited  box
+423.14  2.1s group           money      thinking->thinking 
+425.25  2.1s walk            money      thinking->thinking 
+427.35  2.5s thing   hold    money      thinking->shocked  console
+429.83  3.4s year            studio      excited->excited  2015 
+433.19  1.8s talk    high    tech        excited->excited  
+434.95  2.6s talk    wide    tech        excited->excited  
+437.53  1.5s talk    high    tech        excited->excited  
+439.05  2.9s make            tech        excited->happy    console
+441.93  2.7s group           home        shocked->shocked  
+444.63  2.1s money           home        shocked->amazed   $15000.0 
+446.74  1.2s walk            home        shocked->shocked  
+447.99  2.7s trend           studio      shocked->excited  up
+450.67  3.1s money           home        shocked->amazed   $360000.0 
+453.81  2.1s group           home        shocked->shocked  shrug@0.03
+455.88  2.2s hero            studio      shocked->shocked  globe
+458.08  1.5s group           home        shocked->shocked  
+459.53  2.2s year            studio        happy->happy    2025 
+461.73  1.8s walk            home          happy->happy    
+463.50  2.5s talk    medium  home          happy->happy    
+466.00  2.2s think           stage      thinking->thinking magnifier
+468.20  2.8s two             stage      thinking->thinking 
+470.98  2.5s talk    high    stage      thinking->thinking 
+473.45  2.4s talk    wide    stage      thinking->thinking 
+475.90  2.4s talk    low     stage      thinking->thinking thumbs_up@1.976
+478.35  2.2s two     fight   stage      thinking->angry    
+480.55  1.8s walk            stage      thinking->thinking 
+482.33  1.4s talk    high    stage         happy->happy    point_you@0.369
+483.75  2.8s talk    close   stage         happy->happy    point_you@0.245
+486.60  1.8s talk    wide    stage         happy->happy    point_you@0.138
+488.43  2.9s talk    close   stage         happy->happy    wave@1.912
+491.36  1.9s talk    low     stage         happy->happy    
+493.28  1.9s talk    medium  stage         happy->happy    thumbs_up@0.26
+495.20  1.0s cover           studio       amazed->         console
+495.20  1.0s cover           studio      shocked->         disc
+LLM tokens this run: gemini-3.6-flash 11398, gpt-oss-120b 7181, gpt-oss-20b 3807, qwen3.8-27b 2366

@@ -1,28 +1,229 @@
-  0.00  1.9s loop            street       amazed->amazed   bucket
-  1.90  2.1s talk    wide    street       amazed->amazed   presenting@0.516
-  3.98  2.7s talk    medium  street       amazed->amazed   point_you@1.109
-  6.69  1.4s talk    close   street       amazed->amazed   point_you@0.03
-  8.13  2.2s number          studio      excited->excited  3.6 MILLION FAMILIES
- 10.33  1.5s group           restaurant  excited->excited  
- 11.86  2.4s trend           studio      excited->excited  up
- 14.27  3.0s group           home       thinking->thinking head_scratch@0.468
- 17.28  2.3s giant           home       thinking->neutral  
- 19.59  1.6s desk            home       thinking->sad      calendar
- 21.17  2.5s clock           restaurant    happy->thinking 
- 23.64  2.7s make            restaurant    happy->happy    store
- 26.35  2.1s hero            studio        happy->excited  store
- 28.40  2.2s give            restaurant  excited->amazed   lightbulb
- 30.60  1.7s walk            restaurant  excited->excited  
- 32.33  1.7s talk    wide    restaurant  excited->excited  presenting@0.239
- 34.06  2.2s give            restaurant  excited->happy    bucket
- 36.27  2.1s year            studio        happy->happy    1974 
- 38.35  2.2s thing   hold    store         happy->excited  tv
- 40.55  1.4s group           store         happy->happy    no@0.671
- 41.94  1.9s smash           store         happy->smug     board
- 43.81  1.3s make            store         happy->happy    calendar
- 45.07  1.9s two             store        amazed->thinking 
- 46.95  2.3s giant           store        amazed->smug     
- 49.30  2.1s walk            store         happy->neutral  
- 51.43  1.3s eat             store         happy->happy    bucket
- 52.75  2.0s loop            street       amazed->amazed   bucket
- 54.80  1.0s cover           studio       amazed->         bucket
+  0.00  3.1s open            stage        amazed->amazed   console
+  3.10  2.3s walk            stage        amazed->excited  
+  5.38  2.2s hero            studio       amazed->amazed   console
+  7.58  1.3s talk    wide    stage        amazed->amazed   
+  8.86  2.4s make            stage        amazed->happy    console
+ 11.24  3.0s talk    high    stage        amazed->amazed   wide@0.151
+ 14.19  1.9s two     deal    stage        amazed->happy    
+ 16.09  1.2s clock           stage        amazed->shocked  
+ 17.27  3.1s talk    wide    stage       shocked->neutral  
+ 20.35  2.1s walk            stage       shocked->shocked  
+ 22.41  2.2s think           stage       shocked->happy    handshake
+ 24.63  2.3s talk    wide    stage       shocked->shocked  
+ 26.97  2.2s give            stage       shocked->shocked  console
+ 29.17  1.3s talk    high    stage       shocked->shocked  point_up@0.687
+ 30.50  1.5s two     fight   stage       shocked->angry    
+ 32.00  2.6s talk    medium  restaurant     smug->smug     presenting@0.664
+ 34.57  2.7s two             restaurant     smug->smug     
+ 37.28  2.1s thing   drop    restaurant     smug->shocked  ring
+ 39.41  2.2s trend           studio         smug->sad      down
+ 41.60  1.6s walk            restaurant     smug->smug     
+ 43.20  3.1s talk    low     stage      thinking->thinking thinking@2.183
+ 46.27  1.9s thing   hold    stage      thinking->smug     tag
+ 48.19  1.2s talk    close   stage      thinking->thinking 
+ 49.44  2.1s trend           studio     thinking->excited  up
+ 51.50  2.4s talk    medium  stage      thinking->thinking facepalm@1.911
+ 53.90  3.1s ask             studio     thinking->thinking 
+ 57.00  1.3s card            studio        happy->excited  The Engineer With a Secret
+ 58.30  3.4s group           lab        thinking->neutral  
+ 61.73  1.9s walk            lab        thinking->thinking 
+ 63.60  1.7s talk    close   lab        thinking->thinking 
+ 65.26  3.0s desk            lab        thinking->thinking laptop
+ 68.24  1.5s talk    low     lab        thinking->thinking 
+ 69.70  2.4s give            lab        thinking->happy    chip
+ 72.06  1.6s talk    close   lab        thinking->thinking 
+ 73.67  2.4s group           office      worried->worried  
+ 76.03  2.2s two             office      worried->angry    
+ 78.25  1.8s hero            studio      worried->neutral  tv
+ 80.09  2.3s hero            studio      worried->neutral  camera
+ 82.42  1.4s group           office      worried->worried  thinking@0.903
+ 83.83  2.9s think           office      worried->neutral  console
+ 86.77  2.3s two             office      worried->worried  
+ 89.02  1.5s stamp           studio      worried->angry    FIRST
+ 90.47  3.0s giant           office        happy->smug     
+ 93.43  2.9s walk            office        happy->happy    
+ 96.33  2.8s stamp           studio        happy->happy    TROUBLE
+ 99.14  2.0s talk    wide    office        happy->happy    point_you@0.232
+101.15  3.0s thing   drop    office        happy->amazed   headphones
+104.10  2.3s talk    high    garage      excited->excited  thinking@1.229
+106.43  2.5s talk    close   garage      excited->excited  presenting@1.145
+108.94  2.2s give            garage      excited->excited  disc
+111.14  1.9s walk            garage      excited->excited  
+113.07  1.5s talk    wide    garage      excited->excited  tiny@0.809
+114.60  2.2s hero            studio      excited->amazed   disc
+116.80  1.8s talk    close   garage      excited->excited  
+118.57  2.2s talk    low     garage        happy->happy    
+120.79  1.9s desk            garage        happy->thinking contract
+122.65  2.3s give            garage        happy->happy    disc
+124.94  1.4s walk            garage        happy->happy    
+126.30  2.2s make            garage        happy->excited  console
+128.50  2.5s talk    high    garage        happy->happy    
+131.03  3.1s ask             studio        happy->thinking 
+134.13  1.3s card            studio        happy->excited  The Small Print
+135.43  1.8s talk    wide    city           smug->smug     shrug@0.853
+137.21  3.0s talk    high    city           smug->smug     point_you@0.03
+140.18  2.3s give            city           smug->sad      cash
+142.44  2.2s talk    close   city           smug->smug     presenting@1.038
+144.68  2.1s rain            city           smug->excited  
+146.78  1.2s walk            city           smug->smug     
+148.03  2.4s giant           city           smug->smug     
+150.42  1.3s travel          city           smug->smug     van
+151.73  3.3s hero            studio      worried->smug     cartridge
+154.99  1.7s talk    high    city        worried->worried  stop@0.03
+156.71  2.2s stamp           studio      worried->angry    CONTROL
+158.91  2.7s talk    medium  city        worried->worried  
+161.60  2.2s two     fight   city        worried->smug     
+163.80  2.0s walk            city        worried->worried  
+165.80  2.9s two             office        angry->angry    
+168.72  3.0s talk    low     office        angry->angry    
+171.73  2.0s talk    high    office        angry->angry    
+173.74  2.3s talk    low     office        angry->angry    no@0.393
+176.05  1.8s talk    medium  office        angry->angry    
+177.88  1.9s think           office        angry->worried  flag_finish
+179.80  1.9s walk            office     thinking->thinking 
+181.74  2.4s talk    high    office     thinking->thinking thinking@0.232
+184.13  2.2s hero            studio     thinking->amazed   house
+186.33  1.5s talk    wide    office     thinking->thinking 
+187.83  2.0s smash           office     thinking->angry    door
+189.85  2.9s make            office     thinking->excited  key
+192.72  3.6s ask             studio     thinking->thinking 
+196.37  1.3s card            studio        happy->excited  Switching Partners
+197.67  2.8s talk    high    office         smug->smug     
+200.43  2.8s walk            office         smug->smug     
+203.22  2.0s two     deal    office         smug->happy    
+205.20  2.0s talk    low     office         smug->smug     presenting@0.891
+207.22  1.9s desk            office         smug->amazed   disc
+209.16  1.6s talk    medium  office         smug->smug     
+210.80  2.2s give            office         smug->excited  globe
+212.97  2.8s news            studio      shocked->shocked  Nintendo Picks Philips
+215.77  2.5s group           street      shocked->shocked  
+218.29  2.3s walk            street      shocked->shocked  
+220.57  2.6s group           street      shocked->shocked  point_up@0.03
+223.17  3.0s talk    wide    street      shocked->shocked  
+226.15  2.2s group           street      shocked->shocked  
+228.37  2.0s two             stage      thinking->thinking 
+230.32  3.3s talk    close   stage      thinking->thinking no@0.365
+233.63  2.1s two             stage      thinking->thinking 
+235.76  2.2s make            stage      thinking->excited  calendar
+237.96  2.3s two             stage      thinking->thinking 
+240.27  2.0s walk            stage      thinking->thinking 
+242.25  1.2s give            stage      thinking->happy    money_bag
+243.47  2.9s talk    low     factory       angry->angry    presenting@0.1
+246.36  2.4s talk    close   factory       angry->thinking thumbs_up@0.528
+248.76  2.0s talk    low     factory       angry->angry    
+250.76  1.9s smash           factory       angry->angry    bridge
+252.67  3.1s ask             studio        angry->thinking 
+255.73  1.3s card            studio        happy->excited  Three Hundred Ghosts
+257.03  1.5s talk    high    store       worried->worried  
+258.49  2.9s hero            studio      worried->amazed   rocket
+261.37  2.2s giant           store       worried->shocked  
+263.57  1.6s walk            store       worried->worried  
+265.14  2.2s hero            studio      worried->worried  cartridge
+267.34  2.3s talk    medium  store       worried->worried  presenting@1.036
+269.60  2.4s group           city       thinking->thinking 
+272.00  1.7s talk    low     city       thinking->thinking 
+273.68  3.2s group           city       thinking->thinking no@1.724
+276.88  2.3s talk    high    city       thinking->thinking 
+279.16  2.1s group           city       thinking->thinking 
+281.29  2.2s walk            city       thinking->thinking 
+283.50  2.1s talk    wide    city        excited->excited  
+285.56  2.1s think           city        excited->thinking chip
+287.71  1.2s talk    medium  city        excited->excited  
+288.96  2.6s two     fight   city        excited->angry    
+291.59  2.2s make            city        excited->excited  console
+293.83  2.2s talk    high    city        excited->excited  no@0.205 wide@1.294
+296.00  2.0s walk            garage         smug->smug     
+297.97  2.6s talk    close   garage         smug->smug     
+300.58  2.2s talk    high    garage         smug->smug     
+302.73  1.8s talk    low     garage         smug->smug     
+304.56  2.2s stamp           studio         smug->shocked  CANCELLED
+306.76  1.5s talk    wide    garage         smug->smug     no@0.808
+308.24  1.7s giant           garage         smug->sad      
+309.97  2.1s walk            home          happy->happy    
+312.11  2.4s talk    high    home          happy->happy    
+314.51  2.4s talk    close   home          happy->happy    
+316.90  1.3s group           home          happy->neutral  
+318.19  3.5s ask             studio        happy->thinking 
+321.73  1.3s card            studio        happy->excited  The Wider Bridge
+323.03  2.8s walk            street      excited->excited  
+325.86  1.7s thing   drop    street      excited->neutral  console
+327.57  2.2s group           street      excited->excited  
+329.75  2.0s travel          street      excited->happy    jet
+331.71  2.0s group           street      excited->excited  
+333.70  1.8s thing   hold    street      excited->neutral  disc
+335.50  1.8s group           store        amazed->amazed   
+337.34  2.8s hero            studio       amazed->worried  cartridge
+340.12  2.2s make            store        amazed->excited  disc
+342.32  1.9s group           store        amazed->amazed   
+344.19  2.2s walk            store        amazed->amazed   
+346.35  1.6s group           store        amazed->amazed   presenting@0.917
+347.92  1.6s talk    low     store        amazed->amazed   point_up@0.054
+349.48  1.5s trash           store        amazed->sad      suitcase
+350.93  1.4s talk    close   store      thinking->thinking point_you@0.1
+352.29  2.1s giant           store      thinking->neutral  
+354.37  2.0s clock           store      thinking->worried  
+356.38  1.2s two     deal    store      thinking->thinking 
+357.63  2.6s thing   drop    store      thinking->amazed   box
+360.19  2.0s walk            store      thinking->thinking 
+362.23  1.4s talk    wide    store      thinking->thinking 
+363.65  3.0s make            store      thinking->excited  disc
+366.67  1.6s talk    high    store      thinking->thinking presenting@0.03
+368.27  1.6s talk    medium  store      thinking->thinking 
+369.87  2.0s talk    wide    tech          happy->happy    point_up@0.933
+371.87  2.0s talk    low     tech          happy->happy    
+373.82  2.2s clock           tech          happy->neutral  
+376.02  2.3s walk            tech          happy->happy    
+378.33  1.6s give            tech          happy->happy    console
+379.97  1.8s talk    high    city           smug->smug     point_you@0.1
+381.79  1.9s thing   hold    city           smug->neutral  bridge
+383.73  2.2s make            city           smug->excited  bridge
+385.91  2.4s travel          city           smug->neutral  car
+388.33  3.6s bars            studio       amazed->amazed   
+391.93  2.1s two     deal    office       amazed->amazed   
+394.07  2.3s number          studio       amazed->excited  100.0 MILLION 
+396.40  2.8s walk            office       amazed->amazed   
+399.17  2.8s talk    close   office       amazed->amazed   presenting@1.204
+401.93  1.3s talk    low     office          sad->sad      
+403.25  2.3s make            office          sad->neutral  console
+405.56  2.5s clock           office          sad->sad      
+408.03  3.0s ask             studio          sad->thinking 
+411.07  1.3s card            studio        happy->excited  The Box in the Closet
+412.37  1.8s group           money      thinking->thinking shrug@0.1
+414.20  1.8s talk    close   money      thinking->thinking 
+416.04  1.8s stamp           studio     thinking->neutral  GONE
+417.87  2.6s group           money      thinking->thinking presenting@1.791
+420.50  2.6s give            money      thinking->excited  box
+423.14  2.1s group           money      thinking->thinking 
+425.25  2.1s walk            money      thinking->thinking 
+427.35  2.5s thing   hold    money      thinking->shocked  console
+429.83  3.4s year            studio      excited->excited  2015 
+433.19  1.8s talk    high    tech        excited->excited  
+434.95  2.6s talk    wide    tech        excited->excited  
+437.53  1.5s talk    high    tech        excited->excited  
+439.05  2.9s make            tech        excited->happy    console
+441.93  2.7s group           home        shocked->shocked  
+444.63  2.1s money           home        shocked->amazed   $15000.0 
+446.74  1.2s walk            home        shocked->shocked  
+447.99  2.7s trend           studio      shocked->excited  up
+450.67  3.1s money           home        shocked->amazed   $360000.0 
+453.81  2.1s group           home        shocked->shocked  shrug@0.03
+455.88  2.2s hero            studio      shocked->shocked  globe
+458.08  1.5s group           home        shocked->shocked  
+459.53  2.2s year            studio        happy->happy    2025 
+461.73  1.8s walk            home          happy->happy    
+463.50  2.5s talk    medium  home          happy->happy    
+466.00  2.2s think           stage      thinking->thinking magnifier
+468.20  2.8s two             stage      thinking->thinking 
+470.98  2.5s talk    high    stage      thinking->thinking 
+473.45  2.4s talk    wide    stage      thinking->thinking 
+475.90  2.4s talk    low     stage      thinking->thinking thumbs_up@1.976
+478.35  2.2s two     fight   stage      thinking->angry    
+480.55  1.8s walk            stage      thinking->thinking 
+482.33  1.4s talk    high    stage         happy->happy    point_you@0.369
+483.75  2.8s talk    close   stage         happy->happy    point_you@0.245
+486.60  1.8s talk    wide    stage         happy->happy    point_you@0.138
+488.43  2.9s talk    close   stage         happy->happy    wave@1.912
+491.36  1.9s talk    low     stage         happy->happy    
+493.28  1.9s talk    medium  stage         happy->happy    thumbs_up@0.26
+495.20  1.0s cover           studio       amazed->         console
+495.20  1.0s cover           studio      shocked->         disc
