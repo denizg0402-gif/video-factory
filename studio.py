@@ -268,6 +268,8 @@ def inspect_pacing(kind, path, seconds):
     the longest stretch where nothing changes - the moments viewers swipe away. Returns (warns, metrics)."""
     if not seconds or not path or not os.path.exists(path):
         return [], {}
+    import fx  # noqa: PLC0415
+    path = fx.light(path)
     times = change_times(path)
     if times is None:
         return [], {}
@@ -293,10 +295,11 @@ def inspect_frames(path, seconds, samples=24):
     if not seconds or not path or not os.path.exists(path):
         return [], None
     import tempfile
+    import fx  # noqa: PLC0415
     tmp = tempfile.mkdtemp()
     step = max(0.5, seconds / samples)
     try:
-        subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps=1/{step:.2f},scale=160:-2",
+        subprocess.run(["ffmpeg", "-v", "error", "-i", fx.light(path), "-vf", f"fps=1/{step:.2f},scale=160:-2",
                         "-frames:v", str(samples + 1), os.path.join(tmp, "f%03d.png")],
                        capture_output=True, timeout=240)
     except (OSError, subprocess.SubprocessError):

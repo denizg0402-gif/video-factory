@@ -174,7 +174,7 @@ jobs:
     needs: make
     if: needs.make.outputs.parts != '' && needs.make.outputs.parts != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     continue-on-error: true
     strategy:
       fail-fast: false
@@ -186,18 +186,26 @@ jobs:
         with: {name: made}
       - uses: actions/cache@v4
         with: {path: ~/blender.tar.xz, key: "blender-${{ env.BLENDER }}"}
-      - run: tar xzf state.tgz work3d && bash toy/get_blender.sh
-      - name: Draw
-        run: ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- work3d/plan.json frames ${{ matrix.part[0] }} ${{ matrix.part[1] }} 2>&1 | grep -E "SHOT|DRAWN|rror" | cut -c1-1500
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: tar xzf state.tgz work3d && bash toy/get_blender.sh && bash toy/get_ffmpeg.sh && pip install -q -r requirements.txt
+      - name: Draw, cut and encode this part of the film
+        run: |
+          A=${{ matrix.part[0] }}; B=${{ matrix.part[1] }}
+          for i in 1 2; do     # (a crash costs only the shot it happened in: finished shots are kept)
+            ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- work3d/plan.json frames $A $B 2>&1 | grep -E "SHOT|DRAWN|FLOW|rror" | cut -c1-1500 || true
+            if python toyfilm.py piece frames $A $B; then exit 0; fi
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "frames-${{ matrix.part[0] }}", path: frames, retention-days: 1, compression-level: 0}
+        with: {name: "frames-${{ matrix.part[0] }}", path: "frames/*.*", retention-days: 1, compression-level: 0}
 
   finish:
     needs: [guard, make, draw]
     if: always() && needs.make.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 170
+    timeout-minutes: 240
     env:
       GH_TOKEN: ${{ github.token }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -226,11 +234,15 @@ jobs:
       - name: Draw what is missing
         if: needs.draw.result != 'skipped'
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 100
         run: |
           python toyfilm.py missing frames > gone.txt; if [ ! -s gone.txt ]; then exit 0; fi
           cat gone.txt; bash toy/get_blender.sh
-          while read -r A B; do ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- work3d/plan.json frames "$A" "$B" 2>&1 | grep -E "SHOT|DRAWN|rror" | cut -c1-900; done < gone.txt
+          while read -r A B; do
+            ~/blender/blender -b --python-exit-code 1 --python toy/film.py -- work3d/plan.json frames "$A" "$B" 2>&1 < /dev/null | grep -E "SHOT|DRAWN|rror" | cut -c1-900 || true
+            python toyfilm.py piece frames "$A" "$B" < /dev/null
+          done < gone.txt
+
       - name: Put the 3D film together (the 2D video stays when anything is wrong)
         if: needs.draw.result != 'skipped'
         continue-on-error: true
@@ -243,7 +255,7 @@ jobs:
 
       - name: Studio CEO decision (inspectors + publish or hold)
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 15
         run: python studio.py decide auto
 
       - name: Pack into one file

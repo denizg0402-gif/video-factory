@@ -2,7 +2,9 @@
 
     main.py  -> prepare(): everything the 3D film needs goes to work3d/ (plan, captions, voice, music, sounds)
     python toyfilm.py parts [n]          which pictures each drawing machine makes (for the workflow matrix)
-    python toyfilm.py assemble FRAMES    pictures + sound + captions -> output/short.mp4; exit code 1 = the 2D video stays
+    python toyfilm.py piece FRAMES A B   on a drawing machine, after toy/film.py: its pictures get cuts, captions, plate and colours
+                                         and become a finished piece of the film in full size (4K, 60 pictures a second)
+    python toyfilm.py assemble FRAMES    pieces + sound -> output/short.mp4; exit code 1 = the 2D video stays
 
 The 2D video is always finished first and is what goes out when anything here fails: the channel never misses a day because
 of the 3D studio. toy/settings.json switches it on and off per kind of video.
@@ -11,6 +13,7 @@ import glob
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +23,7 @@ from PIL import Image
 
 import badge
 import covers
+import cuts
 import fx
 import rig
 import storyboard
@@ -28,8 +32,7 @@ import toyplan
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = pathlib.Path("work3d")
 GRADE = "unsharp=5:5:0.35:5:5:0,eq=saturation=1.28:contrast=1.06:gamma=1.02,vignette=PI/10"
-LONG = (24, 0.6667)     # long videos: drawn at 720p, and the figures move on every second picture like stop-motion toys (toyplan.STEP)
-HOLES = 0.02          # share of missing pictures that may be bridged by the picture before
+ENCODE = {"short": ("medium", "19", "90M"), "long": ("veryfast", "21", "26M")}      # x264: speed, quality, upper limit (a long film must stay under 2 GB)
 
 
 def on(kind):
@@ -44,11 +47,12 @@ def on(kind):
 
 
 def loudness(wav, frames, fps=toyplan.FPS):
-    """How far the mouth is open in every picture (0..1), from the voice itself."""
+    """How far the mouth is open in every picture (0..1), from the voice itself: 60 ms around the moment, so that lips do not tremble."""
     data, sr = fx.read_wav(str(wav))
-    x = data[:, 0]
-    hop = sr / fps
-    rms = np.array([float(np.sqrt(np.mean(np.square(x[int(k * hop):int((k + 1) * hop)])) if int((k + 1) * hop) <= len(x) and hop else 0.0)) for k in range(frames)])
+    x = np.concatenate([[0.0], np.cumsum(np.square(data[:, 0], dtype=np.float64))])
+    at = (np.arange(frames) + 0.5) / fps * sr
+    lo, hi = np.clip(at - 0.03 * sr, 0, len(x) - 1).astype(int), np.clip(at + 0.03 * sr, 0, len(x) - 1).astype(int)
+    rms = np.sqrt(np.maximum(0, x[hi] - x[lo]) / np.maximum(1, hi - lo))
     top = float(np.percentile(rms[rms > 0.004], 88)) if (rms > 0.004).any() else 1.0
     lv = np.clip((rms / max(1e-6, top) - 0.10) / 0.90, 0, 1) ** 0.8
     return [round(float(v), 2) for v in lv]
@@ -60,10 +64,9 @@ def prepare(kind, scenes, voiced, cast, data, total, voice_wav, music, captions,
     shutil.rmtree(DIR, ignore_errors=True)
     DIR.mkdir()
     short = kind == "short"
-    fps, scale = (toyplan.FPS, toyplan.SCALE) if short else LONG
-    levels = loudness(voice_wav, round(total * fps), fps)
+    levels = loudness(voice_wav, round(total * toyplan.FPS))
     storyboard.board(scenes, data["title"], vertical=short)
-    r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=short, fps=fps, scale=scale)
+    r = toyplan.build(scenes, voiced, cast, data["title"], data.get("brand", ""), data.get("cover_objects") or (), levels, vertical=short)
     if short:
         plates = [toyplan.plate_time(r["free"], total)]
     else:                                            # after the first fifth, and once more near the end
@@ -81,147 +84,195 @@ def prepare(kind, scenes, voiced, cast, data, total, voice_wav, music, captions,
     (DIR / "plan.json").write_text(json.dumps(r["plan"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     text = toyplan.describe(r["plan"])
     (DIR / "plan.txt").write_text(text + "\n", encoding="utf-8")
-    print(f"3D plan: {len(r['plan']['shots']) - 1} shots, {r['plan']['frames']} pictures, plates at {plates}\n{text}")
+    print(f"3D plan: {len(r['plan']['shots']) - 1} shots, {r['plan']['frames']} pictures, {r['plan']['frames'] // r['plan']['base']} of them drawn, plates at {plates}\n{text}")
     return r["plan"]
+
+
+def _plan():
+    return json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
+
+
+def seams(plan):
+    """Pictures at which a machine may begin: on the grid of drawn pictures, and never while a cut is still being played."""
+    base, out = max(1, plan.get("base", 1)), []
+    for s in plan.get("shots") or [{"f0": 0, "n": plan["frames"]}]:
+        if s["f0"] < plan["frames"]:
+            first = -(-max(cuts.LONGEST + 1, base) // base) * base
+            out += list(range(s["f0"] + first, s["f0"] + s["n"], base))
+    return out
 
 
 def parts(n=18):
     """[[from, to], ...] for the drawing machines; [] when there is nothing to draw."""
     try:
-        plan = json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
+        plan = _plan()
     except (OSError, ValueError):
         return []
     total = plan["frames"] + plan.get("covers", 1)   # the last ones are the covers
-    n = max(1, min(n, total // 20 or 1))
-    edges = [round(total * k / n) for k in range(n + 1)]
-    return [[a, b - 1] for a, b in zip(edges, edges[1:]) if b > a]
-
-
-def wanted(plan):
-    """The numbers of all pictures that are drawn (a shot with step 2 shows each of its pictures twice)."""
-    out = set()
-    for s in plan.get("shots") or [{"f0": 0, "n": plan["frames"]}]:
-        if s["f0"] < plan["frames"]:
-            out |= set(range(s["f0"], s["f0"] + s["n"], s.get("step", 1)))
+    n = max(1, min(n, total // 60 or 1))
+    good, edges = seams(plan), [0]
+    for k in range(1, n):
+        want = total * k / n
+        near = min((x for x in good if x > edges[-1]), key=lambda x: abs(x - want), default=None)
+        if near:
+            edges.append(near)
+    edges.append(total)
+    out = [[a, b - 1] for a, b in zip(edges, edges[1:]) if b > a]
+    (DIR / "parts.json").write_text(json.dumps(out), encoding="utf-8")       # (missing() needs the same division)
     return out
 
 
-def found(folder, frames, want=None):
-    """Path per picture; short holes are bridged. None when too much is missing. want: the pictures that are drawn at all."""
-    have = {int(pathlib.Path(p).stem): p for p in glob.glob(os.path.join(folder, "**", "*.*"), recursive=True) if p.endswith((".png", ".jpg")) and pathlib.Path(p).stem.isdigit() and os.path.getsize(p) > 5000}
-    out, holes = [], 0
-    for k in range(frames):
-        if k in have:
-            out.append(have[k])
-            continue
-        if want is not None and k not in want and k - 1 in have:
-            out.append(have[k - 1])
-            continue
-        holes += want is None or k in want
-        near = next((have[j] for d in range(1, 9) for j in (k - d, k + d) if j in have), None)
-        if near is None:
-            print("3D: picture", k, "and its neighbours are missing", file=sys.stderr)
-            return None, have
-        out.append(near)
-    if holes > max(1, frames * HOLES):
-        print(f"3D: {holes} of {frames} pictures are missing")
-        return None, have
-    if holes:
-        print(f"3D: {holes} missing pictures bridged")
-    return out, have
+def _size(plan):
+    """(drawn size, size of the film)"""
+    s = plan.get("scale", 1.0)
+    return (int(plan["w"] * s) // 2 * 2, int(plan["h"] * s) // 2 * 2), tuple(plan.get("out") or (plan["w"], plan["h"]))
+
+
+def _pictures(folder, a, b, w, h):
+    """The drawn pictures a..b, one after the other, from the small films of toy/film.py."""
+    have = sorted((int(m[1]), int(m[2]), p) for p in glob.glob(os.path.join(folder, "raw", "*.mkv")) for m in [re.match(r"(\d+)_(\d+)\.mkv$", os.path.basename(p))] if m)
+    at, size = a, w * h * 3
+    for f0, n, p in have:
+        if f0 != at:
+            raise ValueError(f"picture {at} is missing")
+        proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", p, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        for k in range(n):
+            buf = proc.stdout.read(size)
+            if len(buf) != size:
+                raise ValueError(f"{p} ends after {k} pictures")
+            yield at, np.frombuffer(buf, np.uint8).reshape(h, w, 3)
+            at += 1
+        proc.stdout.close()
+        proc.wait()
+    if at != b + 1:
+        raise ValueError(f"picture {at} is missing")
+
+
+def piece(folder, a, b):
+    """The pictures a..b (all drawn here) become a finished piece of the film: cuts, plate, colours, full size, captions."""
+    plan, fin = _plan(), json.loads((DIR / "finish.json").read_text(encoding="utf-8"))
+    b = min(b, plan["frames"] - 1)
+    if a > b:
+        return 0
+    (w, h), (ow, oh) = _size(plan)
+    fps = plan["fps"]
+    starts = {s["f0"]: s for s in plan["shots"]}
+    plates = fin.get("plates") or []
+    os.makedirs(folder, exist_ok=True)
+    out = os.path.join(os.path.abspath(folder), f"piece_{a:06d}_{b - a + 1}.mp4")
+    speed, crf, top = ENCODE[fin["kind"]]
+    vf = (f"setpts=PTS+{a / fps:.6f}/TB,scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv444p,{GRADE},scale={ow}:{oh}:flags=lanczos,"
+          f"{fx.subtitles_filter()},format=yuv420p,setpts=PTS-STARTPTS")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", vf,
+           "-c:v", "libx264", "-preset", speed, "-tune", "animation", "-crf", crf, "-maxrate", top, "-bufsize", f"{2 * int(top[:-1])}M",
+           "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", str(2 * fps), "-bf", "2", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
+           "-video_track_timescale", "15360", out + ".part.mp4"]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=DIR)
+    old = last = kind = None
+    since = n = 0
+    try:
+        for k, img in _pictures(folder, a, b, w, h):
+            if k in starts and k > 0:
+                kind, old, since = (starts[k].get("cut") or "cut") if last is not None else "cut", last, 0
+            last = img
+            if kind and since < cuts.LENGTH.get(kind, 0):
+                img = cuts.draw(kind, old, img, (since + 0.5) / cuts.LENGTH[kind], [tuple(c) for c in plan.get("bands") or []] or ((255, 255, 255),))
+                since += 1
+            else:
+                old = kind = None
+            plate = next((p for p in plates if 0 <= k / fps - p < badge.SEC), None)
+            if plate is not None:
+                img = np.asarray(badge.draw(Image.fromarray(img).copy(), k / fps - plate))
+            proc.stdin.write(img.tobytes())
+            n += 1
+    finally:
+        proc.stdin.close()
+        bad = proc.wait()
+    if bad or n != b - a + 1:
+        print(f"3D: the piece {a}..{b} could not be finished")
+        return 1
+    os.replace(out + ".part.mp4", out)
+    shutil.rmtree(os.path.join(folder, "raw"), ignore_errors=True)
+    print(f"PIECE {a}..{b}: {n} pictures {ow}x{oh}, {os.path.getsize(out) / 1e6:.0f} MB")
+    return 0
+
+
+def found(folder, frames):
+    """[(first picture, number, path)] without gaps from the first to the last picture; None when a piece is missing. And the covers."""
+    have, stills = [], {}
+    for p in glob.glob(os.path.join(folder, "**", "*.*"), recursive=True):
+        m = re.match(r"piece_(\d+)_(\d+)\.mp4$", os.path.basename(p))
+        if m and os.path.getsize(p) > 5000:
+            have.append((int(m[1]), int(m[2]), p))
+        elif re.match(r"\d+\.(jpg|png)$", os.path.basename(p)) and os.path.getsize(p) > 5000:
+            stills[int(pathlib.Path(p).stem)] = p
+    out, at = [], 0
+    for f0, n, p in sorted(have, key=lambda x: (x[0], -x[1])):
+        if f0 < at:
+            continue                        # the same piece twice
+        if f0 > at:
+            return None, stills
+        out.append((f0, n, p))
+        at += n
+    return (out if at == frames else None), stills
 
 
 def missing(folder):
-    """[(from, to), ...] of the pictures nobody delivered (a machine died): the last job draws a few of them itself."""
-    plan = json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
-    want = wanted(plan)
-    _files, have = found(folder, plan["frames"], want)
-    gone = [k for k in range(plan["frames"] + plan.get("covers", 1)) if k not in have and (k in want or k >= plan["frames"])]
-    out = []
-    for k in gone:
-        if out and k <= out[-1][1] + 2:
-            out[-1][1] = k
-        else:
-            out.append([k, k])
-    return out, len(gone)
-
-
-def glide(img, w, h, zoom, q):
-    """The camera move of a stop-motion shot, done on the finished picture 24 times a second: perfectly smooth while the figures
-    move on twos. zoom: [size at the beginning, at the end, drift to the side]."""
-    q = q * q * (3 - 2 * q)
-    z = zoom[0] + (zoom[1] - zoom[0]) * q
-    cw, ch = img.width / z, img.height / z
-    x = (img.width - cw) * (0.5 + zoom[2] * (q - 0.5))
-    y = (img.height - ch) * 0.42
-    return img.transform((w, h), Image.AFFINE, (cw / w, 0, x, 0, ch / h, y), resample=Image.BICUBIC)
+    """[[from, to], ...] of the parts nobody delivered (a machine died): the last job draws one or two of them itself."""
+    plan, out = _plan(), []
+    _files, stills = found(folder, plan["frames"])
+    names = {int(m[1]): int(m[2]) for p in glob.glob(os.path.join(folder, "**", "piece_*.mp4"), recursive=True) for m in [re.match(r"piece_(\d+)_(\d+)\.mp4$", os.path.basename(p))] if m}
+    asked = json.loads((DIR / "parts.json").read_text(encoding="utf-8")) if (DIR / "parts.json").exists() else parts()
+    for a, b in asked:
+        film = min(b, plan["frames"] - 1)
+        if a <= film and names.get(a) != film - a + 1:
+            out.append([a, b])
+        elif any(k not in stills for k in range(max(a, plan["frames"]), b + 1)):
+            out.append([max(a, plan["frames"]), b])
+    return out
 
 
 def assemble(folder):
-    plan = json.loads((DIR / "plan.json").read_text(encoding="utf-8"))
-    fin = json.loads((DIR / "finish.json").read_text(encoding="utf-8"))
-    files, have = found(folder, plan["frames"], wanted(plan))
+    plan, fin = _plan(), json.loads((DIR / "finish.json").read_text(encoding="utf-8"))
+    files, stills = found(folder, plan["frames"])
     if files is None:
+        print("3D: pieces are missing")
         return 1
-    w, h, fps, total = plan["w"], plan["h"], plan["fps"], fin["total"]
+    fps, total = plan["fps"], fin["total"]
     name = "short.mp4" if fin["kind"] == "short" else "long.mp4"
     out = DIR / name
-    smooth = "" if fps >= 24 else "fps=24,"
-    fc = (f"[0:v]{smooth}{GRADE},{fx.subtitles_filter()}[v];" + fx.final_audio_filter(total, voice_lufs=-14, loop=fin["kind"] == "short"))
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-i", "voice.wav",
-           "-stream_loop", "-1", "-i", "bed.wav", "-i", "sfx.wav", "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
-           *fx.final_encode(fin["kind"]), name]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=DIR)
-    plates = fin.get("plates") or []
-    try:
-        moves = [None] * len(files)
-        for s in plan["shots"]:
-            if s.get("zoom") and s["f0"] < len(files):
-                for q in range(s["n"]):
-                    moves[s["f0"] + q] = (s["zoom"], q / max(1, s["n"] - 1))
-        last, img0 = None, None
-        for k, p in enumerate(files):
-            if p != last:
-                last, img0 = p, Image.open(p).convert("RGB")
-            img = img0
-            if moves[k]:
-                img = glide(img, w, h, *moves[k])
-            elif img.size != (w, h):
-                img = img.resize((w, h), Image.LANCZOS)
-            else:
-                img = img.copy()
-            for plate in plates:
-                if 0 <= k / fps - plate < badge.SEC:
-                    img = badge.draw(img, k / fps - plate)
-            proc.stdin.write(img.tobytes())
-    finally:
-        proc.stdin.close()
-    if proc.wait() != 0:
+    (DIR / "pieces.txt").write_text("".join(f"file '{os.path.abspath(p)}'\n" for _a, _n, p in files), encoding="utf-8")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "pieces.txt", "-i", "voice.wav", "-stream_loop", "-1", "-i", "bed.wav", "-i", "sfx.wav",
+           "-filter_complex", fx.final_audio_filter(total, voice_lufs=-14, loop=fin["kind"] == "short"), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+           "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", name]
+    if subprocess.run(cmd, cwd=DIR).returncode != 0:
         print("3D: the film could not be put together")
         return 1
-    real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip() or 0)
-    if abs(real - total) > 0.4:
-        print(f"3D: the film has the wrong length ({real:.1f} s instead of {total:.1f} s)")
+    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,nb_frames,duration,width,height", "-of", "json", str(out)], capture_output=True, text=True).stdout or "{}")
+    v = next((s for s in info.get("streams", []) if s.get("codec_type") == "video"), {})
+    real, n = float(v.get("duration") or 0), int(v.get("nb_frames") or 0)
+    if n != plan["frames"] or abs(real - total) > 0.4:
+        print(f"3D: the film has the wrong length ({real:.2f} s, {n} pictures instead of {total:.2f} s, {plan['frames']})")
         return 1
     os.makedirs("output", exist_ok=True)
     target = pathlib.Path("output") / name
     if target.exists():
         shutil.move(str(target), str(DIR / ("flat_" + name)))   # the 2D version, in case the 3D one fails the inspection
     shutil.move(str(out), str(target))
-    for n, name in enumerate(["thumbnail_short.jpg"] if fin["kind"] == "short" else ["thumbnail_a.jpg", "thumbnail_b.jpg"]):
-        still, words = have.get(plan["frames"] + n), (fin.get("covers") or [])[n:n + 1] or (fin.get("covers") or [])[:1]
+    for k, jpg in enumerate(["thumbnail_short.jpg"] if fin["kind"] == "short" else ["thumbnail_a.jpg", "thumbnail_b.jpg"]):
+        still, words = stills.get(plan["frames"] + k), (fin.get("covers") or [])[k:k + 1] or (fin.get("covers") or [])[:1]
         if not still or not words:
             continue
         try:
-            flat = pathlib.Path("output") / name
+            flat = pathlib.Path("output") / jpg
             if flat.exists():
-                shutil.copy(flat, DIR / ("flat_" + name))
-            covers.draw_still(flat, Image.open(still).convert("RGB").resize((w, h), Image.LANCZOS), words[0][0], words[0][1], fin["name"], covers.palette_for(shift=2 * n),
+                shutil.copy(flat, DIR / ("flat_" + jpg))
+            covers.draw_still(flat, Image.open(still).convert("RGB").resize((plan["w"], plan["h"]), Image.LANCZOS), words[0][0], words[0][1], fin["name"], covers.palette_for(shift=2 * k),
                               (tuple(fin["badge"][0]), tuple(fin["badge"][1])))
         except Exception as e:  # noqa: BLE001  (the 2D cover stays)
             print("3D cover skipped:", str(e)[:160])
     mark("3d")
-    print(f"3D film ready: {target} ({real:.1f} s, {len(files)} pictures)")
+    print(f"3D film ready: {target} ({real:.1f} s, {n} pictures, {v.get('width')}x{v.get('height')}, {os.path.getsize(target) / 1e6:.0f} MB)")
     return 0
 
 
@@ -260,11 +311,17 @@ if __name__ == "__main__":
             sys.exit(1)
     elif what == "undo":
         undo()
-    elif what == "missing":       # prints "from to" per line, nothing when all is there or far too much is gone
+    elif what == "piece":
         try:
-            rows, n = missing(sys.argv[2] if len(sys.argv) > 2 else "frames")
-            if 0 < n <= 130:
+            sys.exit(piece(sys.argv[2], int(sys.argv[3]), int(sys.argv[4])))
+        except Exception as e:  # noqa: BLE001
+            print("3D piece stopped:", repr(e)[:300])
+            sys.exit(1)
+    elif what == "missing":       # prints "from to" per line, nothing when all is there or too much is gone
+        try:
+            rows = missing(sys.argv[2] if len(sys.argv) > 2 else "frames")
+            if 0 < len(rows) <= 2:
                 print("\n".join(f"{a} {b}" for a, b in rows))
-            print(f"3D: {n} pictures missing", file=sys.stderr)
+            print(f"3D: {len(rows)} parts missing", file=sys.stderr)
         except Exception as e:  # noqa: BLE001
             print("3D:", repr(e)[:200], file=sys.stderr)

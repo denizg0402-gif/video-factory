@@ -4,6 +4,7 @@ import os
 import random
 import re
 import subprocess
+import tempfile
 import wave
 
 import numpy as np
@@ -73,6 +74,25 @@ def final_encode(kind):
     return ["-c:v", "libx264", "-preset", preset, "-tune", "animation", "-crf", crf, "-profile:v", "high",
             "-pix_fmt", "yuv420p", "-g", "60", "-bf", "2",
             "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart"]
+
+
+def light(path):
+    """A small copy (640 px, 15 pictures a second, no sound) of a 4K film for the inspectors, made once: looking at the original several
+    times would take them half an hour. Other files are returned as they are."""
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", str(path)], capture_output=True, text=True, timeout=60)
+        w, h = (int(x) for x in r.stdout.strip().split("x")[:2])
+        if min(w, h) <= 1440:
+            return str(path)
+        small = os.path.join(tempfile.gettempdir(), f"light_{os.path.basename(str(path))}_{os.path.getsize(path)}_{int(os.path.getmtime(path))}.mp4")
+        if not os.path.exists(small):
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-skip_frame", "noref", "-i", str(path), "-an", "-vf", "fps=15,scale=640:-2:flags=fast_bilinear" if w > h else "fps=15,scale=-2:640:flags=fast_bilinear",
+                            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", small + ".part.mp4"], check=True, timeout=2400)
+            os.replace(small + ".part.mp4", small)
+        return small
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        print("small copy skipped:", repr(e)[:160])
+        return str(path)
 
 
 def subtitles_filter(ass_name="captions.ass"):

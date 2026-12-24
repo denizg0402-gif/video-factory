@@ -45,15 +45,14 @@ jobs:
 
   save:
     needs: catalog
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
     steps:
-      - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with: {path: parts, merge-multiple: true}
       - run: |
-          rm -f previews/toy_*; mkdir -p previews; cp parts/toy_* previews/ 2>/dev/null || true
-          git config user.name "video-factory"; git config user.email "bot@users.noreply.github.com"
-          git add -A previews && git commit -qm "Toy studio pictures" || exit 0
-          git pull --rebase -X theirs && git push
+          tar czf toy.tgz -C parts .
+          gh release view lab >/dev/null 2>&1 || gh release create lab --prerelease --title "Workbench" --notes "Test pictures of the toy studio, not a video."
+          gh release upload lab toy.tgz --clobber

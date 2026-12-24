@@ -3,6 +3,7 @@ import ast
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import types
@@ -10,8 +11,11 @@ import types
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.modules.setdefault("edge_tts", types.ModuleType("edge_tts"))
+import cuts  # noqa: E402
 import library  # noqa: E402
+import fx  # noqa: E402
 import main  # noqa: E402
+import numpy as np  # noqa: E402
 import objects  # noqa: E402
 import toyfilm  # noqa: E402
 import toyplan  # noqa: E402
@@ -60,6 +64,8 @@ for path in library.files("short"):
     check(f"{name}: no long shots, no flashes", max(s["sec"] for s in film) <= 3.9 and min(s["sec"] for s in film) >= 0.9, [(s["act"], s["sec"]) for s in film if s["sec"] > 3.9 or s["sec"] < 0.9])
     check(f"{name}: begins and ends with the same picture", film[0]["act"] == film[-1]["act"] == "loop" and film[-1].get("ending") and all(
         film[0].get(k) == film[-1].get(k) for k in ("name", "seed", "set_seed", "place", "mood", "emo", "colors")))
+    check(f"{name}: known cuts, none longer than its shot", all((s.get("cut") or "cut") in cuts.LENGTH and cuts.LENGTH[s.get("cut") or "cut"] < s["n"] for s in film) and len({s.get("cut") for s in film}) >= 4,
+          [s.get("cut") for s in film])
     check(f"{name}: the voice moves the mouth in every shot", all(len(s["voice"] or []) == s["n"] for s in film))
     check(f"{name}: sounds and silence inside the video", all(0 <= t <= total + 1 for t, _ in r["sfx"]) and all(b > a for a, b in r["mute"]))
     check(f"{name}: the plan is plain JSON", json.loads(json.dumps(plan)) == json.loads(json.dumps(plan)) and shots[-1]["act"] == "cover" and shots[-1]["f0"] == plan["frames"])
@@ -73,7 +79,7 @@ check("places are understood", [toyplan.place_for(x) for x in ("a crowded harbou
                                                               "a big toy factory", "the trading floor with many screens")] == ["harbor", "lab", "home", "court", "factory", "tech"])
 check("the plate comes once the story has given something", toyplan.plate_time([(0, 9), (24, 27.6), (30, 31)], 50) == 24.05 and toyplan.plate_time([(0, 9)], 50) is None)
 
-# long videos: chapter cards, open questions, two covers, figures on twos
+# long videos: chapter cards, open questions, two covers
 for path in library.files("long")[:4]:
     o, chapters = library.as_long(library.load(path))
     flat, said = [], []
@@ -85,7 +91,7 @@ for path in library.files("long")[:4]:
             flat.append(dict(sc, narration=main.speakable(sc["narration"]), ask=o["chapters"][ci].get("cliffhanger") if si == len(scenes) - 1 and ci < len(chapters) - 1 else ""))
             said.append((*spoken(flat[-1]["narration"], 2.8), None))
     total = sum(v[1] for v in said)
-    r = toyplan.build(flat, said, main.make_cast(o, 720), o["title"], o.get("brand", ""), o.get("cover_objects") or (), [0.5] * (round(total * 24) + 3), vertical=False, fps=24, scale=0.67)
+    r = toyplan.build(flat, said, main.make_cast(o, 720), o["title"], o.get("brand", ""), o.get("cover_objects") or (), [0.5] * (round(total * toyplan.FPS) + 3), vertical=False)
     plan, name = r["plan"], os.path.basename(path)
     film = plan["shots"][:-2]
     check(f"{name}: no gap, no overlap, two covers", film[0]["f0"] == 0 and all(a["f0"] + a["n"] == b["f0"] for a, b in zip(film, film[1:])) and film[-1]["f0"] + film[-1]["n"] == plan["frames"]
@@ -95,9 +101,7 @@ for path in library.files("long")[:4]:
     check(f"{name}: no shot is long", max(s["sec"] for s in film) <= 4.2, [(s["act"], s["sec"]) for s in film if s["sec"] > 4.2])
     talk = sum(s["act"] == "talk" for s in film) / len(film)
     check(f"{name}: not a talking head", talk < 0.5, round(talk, 2))
-    drawn = len(toyfilm.wanted(plan))
-    check(f"{name}: about half of the pictures are drawn", 0.48 < drawn / plan["frames"] < 0.72, drawn)
-    print(f"   {name}: {len(film)} shots in {total:.0f} s, {drawn} of {plan['frames']} pictures drawn, talk {talk:.0%}")
+    print(f"   {name}: {len(film)} shots in {total:.0f} s, {plan['frames'] // plan['base']} of {plan['frames']} pictures drawn, talk {talk:.0%}")
 
 # the storyboard: what a model answers is checked line by line
 import storyboard  # noqa: E402
@@ -118,22 +122,52 @@ pose = set(re.findall(r'"(\w+)": \(\(|"(\w+)": \(REST', open(os.path.join(ROOT, 
 pose = {x for y in pose for x in y if x}
 check("every gesture exists in the studio", set(storyboard.HANDS) | {q for _r, q in toyplan.SAYS} <= pose, (set(storyboard.HANDS) | {q for _r, q in toyplan.SAYS}) - pose)
 
-# the bridge: ranges, holes, the way back
+# the bridge: ranges, pieces with cuts, holes, the way back
 os.chdir(tempfile.mkdtemp())
 toyfilm.DIR.mkdir()
-(toyfilm.DIR / "plan.json").write_text(json.dumps({"frames": 100, "w": 90, "h": 160, "fps": 24}))
-p = toyfilm.parts(18)
-check("the work is divided without gaps, the cover included", p[0][0] == 0 and p[-1][1] == 100 and all(a[1] + 1 == b[0] for a, b in zip(p, p[1:])), p)
-os.makedirs("frames/x")
-noise = Image.effect_noise((90, 160), 90).convert("RGB")
-for k in range(101):
-    if k not in (40, 41):
-        noise.save(f"frames/x/{k:05d}.png")
-files, _ = toyfilm.found("frames", 100)
-check("a tiny hole is bridged and reported", files and files[40].endswith("00039.png") and toyfilm.missing("frames") == ([[40, 41]], 2), files and files[40])
-for k in range(10, 40):
-    os.remove(f"frames/x/{k:05d}.png")
-check("too much is missing: no film", toyfilm.found("frames", 100)[0] is None)
+names = [k for k in cuts.LENGTH if k != "cut"]
+film = [{"f0": 90 * k, "n": 90, "cut": names[k % len(names)] if k else None} for k in range(len(names) + 1)]
+n_all = 90 * len(film)
+small = {"frames": n_all, "w": 90, "h": 160, "fps": 60, "base": 3, "scale": 4 / 3, "out": [180, 320], "covers": 1, "bands": [[255, 255, 255], [240, 180, 50]],
+         "shots": film + [{"f0": n_all, "n": 1}]}
+(toyfilm.DIR / "plan.json").write_text(json.dumps(small))
+total = n_all / 60
+(toyfilm.DIR / "finish.json").write_text(json.dumps({"kind": "short", "total": total, "plates": [2.0], "covers": [], "name": "T", "badge": [[1, 2, 3], [4, 5, 6]], "title": "T"}))
+(toyfilm.DIR / "captions.ass").write_text("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, Alignment, MarginV\nStyle: D,Arial,90,&H00FFFFFF,2,400\n\n"
+                                          f"[Events]\nFormat: Layer, Start, End, Style, Text\nDialogue: 0,0:00:00.00,0:00:{total:05.2f},D,HELLO\n")
+for wav in ("voice", "bed", "sfx"):
+    fx.write_wav(toyfilm.DIR / f"{wav}.wav", (np.random.default_rng(1).normal(0, 0.05, (int(fx.SR * total), 2))).astype("float32"))
+p = toyfilm.parts(6)
+good = set(toyfilm.seams(small))
+check("the work is divided without gaps, the cover included", len(p) == 6 and p[0][0] == 0 and p[-1][1] == n_all and all(a[1] + 1 == b[0] for a, b in zip(p, p[1:])), p)
+check("no machine begins inside a cut or beside the grid", all(a in good for a, _b in p[1:]) and all((a - s["f0"]) % 3 == 0 and a - s["f0"] > cuts.LONGEST for a, _b in p[1:] for s in film if s["f0"] <= a < s["f0"] + 90), p)
+
+
+def draw_raw(a, b):
+    """What toy/film.py leaves behind."""
+    os.makedirs("frames/raw", exist_ok=True)
+    for s in film:
+        x, y = max(a, s["f0"]), min(b, s["f0"] + s["n"] - 1)
+        if x <= y:
+            px = bytes([40 + 20 * (s["f0"] // 90), 200, 90]) * (120 * 212) * (y - x + 1)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "120x212", "-r", "60", "-i", "-", "-c:v", "libx264rgb", "-preset", "ultrafast", "-crf", "7",
+                            f"frames/raw/{x:06d}_{y - x + 1}.mkv"], input=px, check=True)
+
+
+for a, b in p[:2] + p[3:]:
+    draw_raw(a, b)
+    check(f"piece {a}..{b} is finished", toyfilm.piece("frames", a, b) == 0)
+check("a machine died: nothing is put together, its part is named", toyfilm.assemble("frames") == 1 and toyfilm.missing("frames") == [p[2], [n_all, n_all]], toyfilm.missing("frames"))
+draw_raw(*p[2])
+check("the missing piece is made later", toyfilm.piece("frames", *p[2]) == 0)
+Image.effect_noise((900, 1600), 90).convert("RGB").save(f"frames/{n_all:06d}.jpg")
+check("everything is there", toyfilm.missing("frames") == [])
+check("the film is put together", toyfilm.assemble("frames") == 0)
+info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_streams", "-show_packets", "-select_streams", "v", "-of", "json", "output/short.mp4"], capture_output=True, text=True).stdout)
+v = info["streams"][0]
+pts = sorted(float(x["pts_time"]) for x in info["packets"])
+check("size, number and rhythm of the pictures", (v["width"], v["height"], int(v["nb_read_frames"])) == (180, 320, n_all) and all(abs((y - x) - 1 / 60) < 0.0007 for x, y in zip(pts, pts[1:])),
+      (v["width"], v["height"], v["nb_read_frames"], max(y - x for x, y in zip(pts, pts[1:]))))
 os.environ["TOY3D"] = "0"
 check("a rehearsal can switch it off", not toyfilm.on("short"))
 print(json.dumps({"failed": FAILS}))

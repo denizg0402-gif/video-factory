@@ -1269,7 +1269,8 @@ def eat(s):
     bites = [s.at + 0.42 * k for k in range(3)]
     for x in bites:
         a.mark(max(0.0, x - 0.16), turn=(5, 2, 0), emo="excited", dur=0.14).mark(x, turn=(3, 14, 0), emo="excited", dur=0.10).mark(x + 0.14, turn=(4, 5, 0), emo="happy", dur=0.12)
-    a.voice = [0.9 if any(-0.16 < k / 24 - x < 0.02 for x in bites) else 0.25 * (k % 4 < 2) for k in range(int(s.sec * 24) + 30)]
+    f = s.d["fps"]
+    a.voice = [0.9 if any(-0.16 < k / f - x < 0.02 for x in bites) else 0.25 * (k * 24 // f % 4 < 2) for k in range(int(s.sec * f) + f)]
     j = O.thing(s.d.get("name") or "burger", 0.50)
     crumb = T.mat("#e0a24f", 0.8)
     bits = [(T.ball(0.022, crumb, n=8), -1 + 2 * ((k * 7) % 12) / 11, 0.5 + ((k * 5) % 7) / 7, k % 3) for k in range(18)]

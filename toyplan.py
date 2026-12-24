@@ -14,17 +14,19 @@ import zlib
 
 import acting
 import cutaway
+import cuts as edits
 import objects
 import props
 import rig
 import scene as scene_mod
 import storyboard
 
-FPS = 24
+FPS = 60             # pictures a second in the film
+BASE = {True: 3, False: 4}          # every how manyth is drawn (20 a second in a Short, 15 in a long video); the ones between are computed: toy/flow.py
+SCALE = {True: 4 / 3, False: 1.0}   # drawn size: 1440 x 2560 and 1920 x 1080
+OUT = {True: (2160, 3840), False: (3840, 2160)}         # size of the film: 4K
+SAMPLES = {True: 3, False: 3}
 SHOT_MAX, SHOT_MIN, IDEAL = 3.1, 1.25, 2.3
-RIDE = {"walk", "run", "travel", "year", "cover"}     # the camera travels through the place here: every picture is drawn
-STEP = 2             # long videos: figures move on every second picture, the camera on every one
-SCALE = 0.8          # drawn a little smaller and enlarged: a third less work for the free machines, no visible difference on a phone
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASTEL = ["#e4572e", "#f2b134", "#3f8efc", "#4bb36b", "#9b5de5", "#f15bb5", "#17a2a2", "#ff8c61"]
 STAGES = [("#2f6fd0", "#ffd23e"), ("#d8452e", "#ffe27a"), ("#1f8f86", "#ffd23e"), ("#7a45c4", "#ffd95c"), ("#e08a1e", "#fff1b0"), ("#2a8f4f", "#ffe27a"),
@@ -437,12 +439,12 @@ def sounds(shot):
     return [(round(max(0.0, x), 3), k) for x, k in ev]
 
 
-def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True, fps=FPS, scale=SCALE):
-    """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture (fps a second).
+def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True):
+    """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture (FPS a second).
     A scene {'card': title, 'number': n} without words is the card of a new chapter.
     Returns {'plan', 'sfx', 'mute', 'free'}: the plan for toy/film.py, the sounds, the seconds without captions, the shots in which
     the channel's plate may appear."""
-    seed = zlib.crc32(title.encode()) % 9973
+    fps, seed = FPS, zlib.crc32(title.encode()) % 9973
     rnd = random.Random(seed)
     colors = _hexes(brand, seed)
     text = " ".join(s.get("narration") or "" for s in scenes).lower()
@@ -576,11 +578,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         nxt = round(shots[k + 1]["t0"] * fps) if k + 1 < len(shots) else n_all
         d["n"] = max(1, nxt - d["f0"])
         d["voice"] = [round(float(x), 2) for x in (levels or [])[d["f0"]:d["f0"] + d["n"]]] or None
-        if not vertical and d["act"] not in RIDE:
-            move = d.get("move") or rnd.choice(MOVES)
-            big = 1.025 if d["act"] in ("card", "ask", "news", "year") else 1.05 if d["act"] in ("number", "share", "news", "bars", "stamp", "trend", "card", "ask", "words", "money", "clock") else 1.09
-            d["step"], d["zoom"] = STEP, {"out": [big, 1.0, 0.0], "side": [big, big, 1.0], "orbit": [big, big, -1.0]}.get(move, [1.0, big, 0.0])
         d["peek"] = max(0, min(d["n"] - 1, round((d.get("at", 0.3) + 0.6) * fps)))
+    _cuts(shots, rnd)
     cover = dict(act="cover", peek=0, title="", place="studio", mood="day", colors=[STAGES[seed % len(STAGES)][0], colors[1]], accent=STAGES[seed % len(STAGES)][1], festive=False, emo="shocked" if acting.valence(title) < 0
                  else "amazed", name=thing, seed=seed, f0=n_all, n=1, t0=total, sec=1.0, id=len(shots), at=0.0, voice=None)
     covers = [cover]
@@ -589,7 +588,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         other = [objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n) and objects.ALIAS.get(n, n) != thing]
         covers.append(dict(cover, colors=[c[0], colors[1]], accent=c[1], emo="amazed" if cover["emo"] == "shocked" else "shocked", name=(other or [thing])[0], f0=n_all + 1, id=len(shots) + 1, seed=seed + 1))
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
-    plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": 5 if vertical else 4, "scale": scale, "format": "JPEG", "main": look3d(cast["main"].look),
+    plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": SAMPLES[vertical], "cover_samples": 24, "scale": SCALE[vertical], "base": BASE[vertical], "out": list(OUT[vertical]),
+            "bands": [[255, 255, 255], _rgb(shots[0].get("accent") or "#ffd23e"), _rgb(colors[0])], "main": look3d(cast["main"].look),
             "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "shots": shots + covers, "covers": len(covers)}
     a, b = plan["main"].get("suit"), plan["rival"].get("suit")
     if _near(a, b):                         # two people, two colours: the viewer must know at once who is who
@@ -597,12 +597,46 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     if festive:
         plan["crowd"][0]["hat"] = plan["crowd"][3]["hat"] = "santa_hat"
     ev = [x for d in shots for x in sounds(d)]
-    for k, d in enumerate(shots[1:]):       # a soft sound on the cut when nothing else is heard there
-        if d["act"] not in ("money", "news") and all(abs(d["t0"] - x[0]) > 0.22 for x in ev):
-            ev.append((d["t0"], "swish" if k % 2 == 0 else "tick"))
+    for d in shots[1:]:                     # every cut is heard, unless the shot itself begins with a sound
+        kind = edits.SOUND[d.get("cut") or "cut"]
+        if d["act"] not in ("money", "news", "card") and not any(abs(d["t0"] - x[0]) < 0.12 or (kind == "tick" and abs(d["t0"] - x[0]) < 0.22) for x in ev):
+            ev.append((round(max(0.0, d["t0"] - (0.03 if kind == "swish" else 0.0)), 3), kind))
     mute = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] == "words"]
     free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue", "give", "travel", "make", "run", "eat", "smash", "trash")]
     return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free}
+
+
+def _rgb(c):
+    c = c.lstrip("#")
+    return [int(c[k:k + 2], 16) for k in (0, 2, 4)]
+
+
+def _cuts(shots, rnd):
+    """How every shot begins (cuts.py). A new place: the camera is torn there, or a wipe; a number or a stamp: push, zoom, flash; the
+    same place: mostly the plain cut. A new chapter always comes with the coloured bands. Sad moments get no games."""
+    last = ""
+    for a, b in zip(shots, shots[1:]):
+        sad = b.get("emo2", b.get("emo")) in ("sad",) or b.get("emo") == "sad"
+        if b["act"] == "card":
+            pool = ["bands"]
+        elif b["act"] == "words":
+            pool = ["flash", "cut", "zoom"]
+        elif sad:
+            pool = ["cut", "cut", "whip", "whip_left"]
+        elif b.get("ending"):
+            pool = ["whip", "zoom"]
+        elif b["place"] == "studio" and b["act"] != "talk":
+            pool = ["push", "zoom", "flash", "bands", "whip_up", "iris"]
+        elif a["place"] != b["place"] or a.get("set_seed") != b.get("set_seed"):
+            pool = ["whip", "whip_left", "iris", "zoom", "bands", "push", "whip_up"]
+        else:
+            pool = ["cut", "cut", "cut", "zoom", "whip"]
+        pool = [k for k in pool if k != last or k == "cut"] or pool
+        kind = rnd.choice(pool)
+        if b["n"] < edits.LENGTH[kind] + 30:
+            kind = "cut"
+        b["cut"] = kind
+        last = kind
 
 
 def plate_time(free, total, lo=0.45, hi=0.86, need=3.05, busy=()):
@@ -632,7 +666,7 @@ def describe(plan):
     for d in plan["shots"]:
         more = (d.get("title") if d["act"] == "card" else "") or " ".join(x for x in (d.get("name"), d.get("name2")) if x) or d.get("headline") or d.get("word") or (("up" if d["up"] else "down") if "up" in d else "") or " ".join(f"{q}@{x}" for x, q in d.get("says") or []) or " ".join(w for w, _ in d.get("words", [])) or (
             f"{d.get('prefix', '')}{d['value']}{d.get('suffix', '')} {d.get('label', '')}" if "value" in d else "")
-        out.append(f"{d['t0']:6.2f} {d['sec']:4.1f}s {d['act']:7s} {d.get('way') or d.get('how') or d.get('frame') or '':7s} {d['place']:10s} {d['emo']:>8s}->{d.get('emo2', ''):8s} {more}")
+        out.append(f"{d['t0']:6.2f} {d['sec']:4.1f}s {d['act']:7s} {d.get('way') or d.get('how') or d.get('frame') or '':7s} {d['place']:10s} {d['emo']:>8s}->{d.get('emo2', ''):8s} {d.get('cut') or '-':9s} {more}")
     return "\n".join(out)
 
 

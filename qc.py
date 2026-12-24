@@ -13,6 +13,8 @@ import re
 import subprocess
 import sys
 
+import fx
+
 OUT = "output"
 RULES = {
     # Shorts may run up to 3 minutes; ours aim at ~55 s (the top story Shorts run about a minute), and a
@@ -50,7 +52,7 @@ def check(kind):
     dur = float(info.get("format", {}).get("duration", 0) or 0)
     if not v:
         problems.append("no video stream")
-    elif (int(v.get("width", 0)), int(v.get("height", 0))) != (rule["w"], rule["h"]):
+    elif int(v.get("width", 0)) * rule["h"] != int(v.get("height", 0)) * rule["w"] or int(v.get("width", 0)) < rule["w"]:     # 1080p (2D) or 4K (3D)
         problems.append(f"wrong size {v.get('width')}x{v.get('height')}")
     if not a:
         problems.append("no audio stream")
@@ -69,7 +71,7 @@ def check(kind):
         if m and float(m[-1]) < -24:
             problems.append(f"too quiet ({m[-1]} LUFS)")
     if v:
-        log = ffmpeg_log(["-i", path, "-an", "-vf", "fps=10,scale=320:-2,blackdetect=d=1.0:pix_th=0.06,"
+        log = ffmpeg_log(["-i", fx.light(path), "-an", "-vf", "fps=10,scale=320:-2,blackdetect=d=1.0:pix_th=0.06,"
                           "freezedetect=n=0.002:d=5"])
         blacks = [float(x) for x in re.findall(r"black_duration:([\d.]+)", log)]
         if blacks and max(blacks) > 1.0:
