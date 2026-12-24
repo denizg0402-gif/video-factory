@@ -66,7 +66,7 @@ def domino(s):
     a.mark(-1, pose="hands_on_hips", emo=s.emo, x=x1 + 0.05, y=0.15, face=-34, turn=(-10, 0, 0), size=0.72 if s.v else 0.86)
     speed = 0.085
     hit = s.at + speed * n + 0.05
-    a.mark(s.at + 0.2, pose="stop", emo="shocked", turn=(-16, 4, 0)).mark(hit, pose="hands_on_head", emo=s.emo2, x=x1 + 0.22, roll=12, dur=0.18).mark(hit + 0.45, roll=0, emo=s.emo2)
+    a.mark(s.at + 0.2, pose="stop", emo="shocked", turn=(-16, 4, 0)).mark(hit, pose="hands_on_head", emo=s.emo2, x=x1 + (0.08 if s.v else 0.22), roll=12, dur=0.18).mark(hit + 0.45, roll=0, emo=s.emo2)
     js = []
     for k in range(n):
         q = k / (n - 1)
@@ -490,11 +490,12 @@ def climb(s):
     for k, (x, h) in enumerate(tops):
         a.mark(t0 + dt * k, x=x, z=h, dur=dt * 0.72, emo=s.emo2 if k > 2 else s.emo).hop(t0 + dt * k, 0.16 if up else 0.08, dt * 0.72)
     a.mark(t0 + dt * n + 0.05, pose="arms_up" if up else "facepalm", emo=s.emo2, face=0).hop(t0 + dt * n + 0.1, 0.14 if up else 0.0)
-    cam = C.camera(s, "wide", z=1.30 if s.v else 1.15, up=1.5, d=6.0)
+    cam = C.camera(s, "wide", z=1.30 if s.v else 1.12, up=1.5, d=6.0 if s.v else 6.5)
 
     def update(t):
         a.update(t)
         cam(t)
+        cam.aim.location.z += 0.0 if s.v else 0.34 * a.p.root.location.z
         cam.aim.location.z += 0.10 * min(1.0, t / s.sec) * (1 if up else -1)
         cam.aim.location.x += (0.34 if s.v else 0.20) * a.p.root.location.x      # (the camera goes along)
     return update

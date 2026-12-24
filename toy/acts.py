@@ -222,7 +222,7 @@ def loop(s):
     how = s.d.get("scene", "stand")
     if how in ("giant", "fall", "round", "near", "crowd"):
         return _loop_more(s, a, name, how, end)
-    x = -0.50 if name else 0.0      # (both stay inside the picture)
+    x = -0.45 if name else 0.0      # (both stay inside the picture)
     a.mark(-9, pose="present_both" if name else "arms_up", emo=s.emo, x=x, turn=(10 if name else 0, -2, 0), face=8 if name else 0)
     if not end:
         a.mark(max(0.55, s.at), pose=s.pose(s.emo2), emo=s.emo2, turn=(26 if name else -8, 0, 0), gaze=(0.7 if name else 0, 0))
@@ -250,7 +250,7 @@ def _loop_more(s, a, name, how, end):
         a.mark(-9, pose="down", emo=s.emo, x=-0.42, y=-1.15, size=0.56, turn=(18, -14, 0), face=16, gaze=(0.6, 0.8))
         a.mark(hop, pose="arms_up", emo=s.emo2, turn=(4, 0, 0), face=6, gaze=(0, 0))
         j = O.thing(name, 1.75 if s.v else 1.9, loc=(0.24, 0.55, 0))
-        cam = camera(s, "wide", z=1.38, up=0.95, d=6.2, move="still")
+        cam = camera(s, "wide", z=1.16, up=0.95, d=5.9, move="still")
     elif how == "fall" and name:            # it falls into the picture beside him
         a.mark(-9, pose="thinking", emo="thinking", x=-0.50, turn=(8, -14, 0), gaze=(0.4, 0.9), face=6)
         a.mark(0.42, pose="stop", emo="shocked", turn=(22, 4, 0), gaze=(0.8, -0.2), dur=0.12).mark(1.05, pose=s.pose(s.emo2), emo=s.emo2, turn=(12, 0, 0), gaze=(0.3, 0))
@@ -259,8 +259,8 @@ def _loop_more(s, a, name, how, end):
     elif how == "near":                     # the face first, then the camera goes back
         a.mark(-9, pose="present_both" if name else "down", emo=s.emo, x=0.0, turn=(0, -2, 0))
         a.mark(hop, pose="arms_up" if not name else "present_both", emo=s.emo2, turn=(-6, 0, 0))
-        j = O.thing(name, 0.62, loc=(0.0, -0.75, 0.28)) if name else None
-        cam = camera(s, "wide", z=1.52, up=1.55, d=3.7, move="still")
+        j = O.thing(name, 0.58, loc=(0.0, -0.70, 0.42)) if name else None
+        cam = camera(s, "wide", z=1.42, up=1.55, d=3.9, move="still")
     elif how == "crowd":                    # everybody wants to see it
         a.mark(-9, pose="presenting", emo=s.emo, x=-0.40 if name else 0.0, y=-0.35, turn=(12, -2, 0), face=8)
         a.mark(hop, pose=s.pose(s.emo2), emo=s.emo2, turn=(16 if name else -8, 0, 0))
@@ -534,11 +534,11 @@ def share(s):
     state, arc = {"at": -1}, sector(0, 1.0, 0.54, 1.00, -0.17, 0.12, acc)
     txt = _count(s.d["value"], 1, s.d) + "%"
     num = sign(txt, fit(txt, 0.70, 0.96), "#ffffff", j, (0, -0.16, 0))
-    lab = [sign(r, fit(r, 0.42, 1.34 if s.v else 2.1), "#ffffff", loc=(0.30, 0.3, 0.80 - 0.40 * k) if s.v else (-0.95, 0.5, 2.05 - 0.40 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
+    lab = [sign(r, fit(r, 0.42, 1.34 if s.v else 2.1), "#ffffff", loc=(0.30, 0.3, 0.80 - 0.40 * k) if s.v else (-0.95, 0.5, 1.98 - 0.36 * k)) for k, r in enumerate(_rows(s.d.get("label", "")))]
     a = s.man()
-    a.mark(-1, pose="down", emo=s.emo, x=-0.80 if s.v else -0.95, y=-0.35 if s.v else -0.2, size=0.52 if s.v else 0.80).mark(s.at, pose="point_up", emo=s.emo2, turn=(18, -14, 0), gaze=(0.6, 0.9))
+    a.mark(-1, pose="down", emo=s.emo, x=-0.74 if s.v else -0.95, y=-0.35 if s.v else -0.2, size=0.52 if s.v else 0.72).mark(s.at, pose="point_up", emo=s.emo2, turn=(18, -14, 0), gaze=(0.6, 0.9))
     a.hop(s.at + 0.2, 0.1)
-    cam = camera(s, "wide", z=1.62 if s.v else 1.36, up=1.55, d=5.9)
+    cam = camera(s, "wide", z=1.62 if s.v else 1.36, up=1.55, d=5.9 if s.v else 6.4)
 
     def update(t):
         a.update(t)
@@ -1450,12 +1450,12 @@ def open_(s):
         a.mark(-9, pose="presenting", emo=s.emo, x=0.98, y=-0.45, turn=(-10, -2, 0), face=-8)
         a.mark(act, pose=s.pose(s.emo2), emo=s.emo2, turn=(8, 0, 0)).hop(act, 0.12)
         more = crowd(s, 4, y=0.95, emo="amazed", wide=2.5, seed=31, x0=1.05)
-        j = O.thing(name, 0.62, loc=(1.62, -0.80, 0)) if name else None
+        j = O.thing(name, 0.56, loc=(1.52, -0.90, 0.40)) if name else None
         cam = dict(z=1.36, up=1.50, d=6.0, move="side")
     elif how == "near":
         a.mark(-9, pose="present_both", emo=s.emo, x=0.82, turn=(-8, -2, 0), face=-6)
         a.mark(act, pose=s.pose(s.emo2), emo=s.emo2, turn=(4, 0, 0))
-        j = O.thing(name, 0.58, loc=(1.20, -0.80, 0.42)) if name else None
+        j = O.thing(name, 0.52, loc=(1.08, -0.80, 0.66)) if name else None
         cam = dict(z=1.46, up=1.55, d=4.5, move="out")
     else:                                   # stand, fall, round: the thing on a little table
         a.mark(-9, pose="present_both", emo=s.emo, x=0.55, turn=(-8, -2, 0), face=-6)
@@ -1516,19 +1516,20 @@ def cover(s):
     how, side = s.d.get("layout", "face"), -1 if s.d.get("side") == "left" else 1
     a, name, emo = s.man(), s.d.get("name"), s.emo
     pose = s.d.get("pose") or s.rnd.choice(COVER_POSES.get(emo, ("present_both",)))
-    a.voice, a.blinks = [0.9] * 200 if emo in ("shocked", "amazed", "excited", "angry") else [0.35] * 200, []
+    a.voice, a.blinks = [1.0] * 200 if emo in ("shocked", "amazed", "excited", "angry", "happy", "worried") else [0.35] * 200, []
     X, more, tall = (0.94 * side if not s.v else 0.0), [], s.v          # X: the middle of the figure's half
     look = -10 * side
     cam = [(0.0, -5.0, 1.62), (0.0, 0, 2.08)] if tall else [(0.0, -3.95, 1.46), (0.0, 0, 1.43)]
     if how == "giant" and name:                 # a tiny man in front of a huge thing
-        a.mark(-9, pose=pose, emo=emo, x=X - 0.42 * side, y=-1.15, size=0.50, turn=(look * 0.4, -12, 0), face=look * 0.5, gaze=(0.2 * side, 0.7))
-        j = O.thing(name, 1.95 if not tall else 1.55, loc=(X + (0.30 * side if not tall else 0.22), 0.25, 0.0 if not tall else 0.0))
+        a.mark(-9, pose=pose, emo=emo, x=X - 0.42 * side, y=-1.15, size=0.56, turn=(look * 0.4, -12, 0), face=look * 0.5, gaze=(0.2 * side, 0.7))
+        j = O.thing(name, 1.95 if not tall else 1.55, loc=(X + (0.10 * side if not tall else 0.22), 0.25, 0.0))
         j.rotation_euler = (0, D(4), D(-18 * side))
         cam = [(0.0, -5.6, 1.15), (0.0, 0, 1.12 if not tall else 1.95)]
         if tall:
             cam = [(0.0, -5.8, 1.3), (0.0, 0, 1.85)]
     elif how == "duel":                         # two against each other, the thing between them
         b = A.Actor(s.d.get("rival") or s.d["main"], "rival", s.d.get("seed", 1) + 5, fps=s.d["fps"])
+        X -= 0.10 * side
         a.mark(-9, pose="fists_up" if emo in ("angry", "shocked") else pose, emo=emo, x=X - 0.52, face=40, turn=(6, 0, 0), size=0.86)
         b.mark(-9, pose="hands_on_hips", emo="angry" if emo != "angry" else "smug", x=X + 0.52, face=-40, turn=(-6, 0, 0), size=0.86)
         b.voice, b.blinks = None, []
@@ -1537,27 +1538,28 @@ def cover(s):
             O.thing(name, 0.50, loc=(X, -0.75, 0.62)).rotation_euler = (0, 0, D(-12 * side))
         cam = [(0.0, -4.7, 1.35), (0.0, 0, 1.22 if not tall else 1.80)]
     elif how == "hold" and name:                # he lifts it over his head
-        a.mark(-9, pose="hold_up", emo=emo, x=X, turn=(look, -4, 0), face=look * 0.5, size=0.86)
-        j = O.thing(name, 0.78, loc=(X, -0.02, 1.75))
+        over = {"none": 0.0, "top": 0.36, "crown": 0.22, "chef": 0.40}.get(str((s.d["main"] or {}).get("hat") or "none"), 0.16)        # (on the hat, not in it)
+        a.mark(-9, pose="hold_up", emo=emo, x=X, turn=(look, -4, 0), face=look * 0.5, size=0.80)
+        j = O.thing(name, 0.74, loc=(X, -0.02, 1.62 + 0.8 * over))
         j.rotation_euler = (0, D(6 * side), D(-14 * side))
-        cam = [(0.0, -4.75, 0.85), (0.0, 0, 1.42 if not tall else 1.95)]
+        cam = [(0.0, -5.0, 0.95), (0.0, 0, 1.56 if not tall else 2.02)]
     elif how == "crowd":                        # everybody behind him
-        a.mark(-9, pose=pose, emo=emo, x=X, y=-0.55, turn=(look * 0.6, 0, 0), size=0.95)
-        for k, m in enumerate(crowd(s, 5, y=0.95, emo="shocked" if emo in ("shocked", "worried", "sad") else "excited", wide=2.9, seed=40, x0=X)):
+        a.mark(-9, pose=pose, emo=emo, x=X - 0.16 * side, y=-0.55, turn=(look * 0.6, 0, 0), size=0.95)
+        for k, m in enumerate(crowd(s, 5 if tall else 4, y=0.95, emo="shocked" if emo in ("shocked", "worried", "sad") else "excited", wide=2.9 if tall else 2.1, seed=40, x0=X + (0.0 if tall else 0.34 * side))):
             m.blinks = []
             more.append(m)
         if name:
-            O.thing(name, 0.50, loc=(X - 0.62 * side, -1.25, 0.72)).rotation_euler = (0, 0, D(-16 * side))
+            O.thing(name, 0.46, loc=(X - 0.02 * side, -1.30, 0.60)).rotation_euler = (0, 0, D(-16 * side))
         cam = [(0.0, -4.5, 1.62), (0.0, 0, 1.36 if not tall else 1.98)]
     elif how == "peek" and name:                # he looks out from behind the thing
-        a.mark(-9, pose="cover_eyes" if emo == "worried" else pose, emo=emo, x=X + 0.24 * side, y=0.35, turn=(look * 1.6, 4, 8 * side), face=look, size=1.05)
-        j = O.thing(name, 1.05, loc=(X - 0.30 * side, -0.80, 0.18))
+        a.mark(-9, pose="cover_eyes" if emo == "worried" else pose, emo=emo, x=X + 0.08 * side, y=0.35, turn=(look * 1.6, 4, 8 * side), face=look, size=1.05)
+        j = O.thing(name, 1.05, loc=(X - 0.44 * side, -0.80, 0.18))
         j.rotation_euler = (0, 0, D(20 * side))
         cam = [(0.0, -4.0, 1.30), (0.0, 0, 1.30 if not tall else 1.92)]
     elif how == "point":                        # he shows the words
-        a.mark(-9, pose="presenting" if side > 0 else "present_both", emo=emo, x=X + 0.10 * side, turn=(-22 * side, 0, -4 * side), face=-26 * side, gaze=(-0.8 * side, 0.1), size=1.0)
+        a.mark(-9, pose="presenting" if side > 0 else "present_both", emo=emo, x=X - 0.06 * side, turn=(-22 * side, 0, -4 * side), face=-26 * side, gaze=(-0.8 * side, 0.1), size=1.0)
         if name:
-            O.thing(name, 0.50, loc=(X + 0.02 * side, -1.0, 0.55)).rotation_euler = (0, 0, D(-14 * side))
+            O.thing(name, 0.52, loc=(X - 0.05 * side, -1.0, 0.62)).rotation_euler = (0, 0, D(-14 * side))
         cam = [(0.0, -4.1, 1.50), (0.0, 0, 1.36 if not tall else 1.98)]
     else:                                       # the big face
         a.mark(-9, pose=pose, emo=emo, x=X + (-0.0 if not tall else (-0.27 if name else 0.0)), turn=(8 * side, 2, -3 * side), gaze=(0.35 * side, 0.25))

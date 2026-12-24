@@ -5,7 +5,7 @@ Telefonuna bildirim gelmiyorsa her şey yolunda demektir.
 
 ## Her gün ne olur
 
-- Günde 5 deneme saati var (04:17, 07:43, 10:37, 13:07, 16:23 Türkiye saati). GitHub zamanlanmış işleri bazen saatlerce geç başlatıyor; ilk çalışan videoyu üretir, diğerleri saniyeler içinde atlar (bir gün uzun video, ertesi gün Shorts). Uzun video 22:00'de, Shorts 21:00'de (TR) yayına girer (New York'ta 14:00 / 13:00, Londra'da 19:00 / 18:00 - 2026 zamanlama araştırmalarına göre); geç kalırsa hazır olduktan 30 dakika sonra.
+- Günde 8 deneme saati var (04:17, 05:51, 07:43, 10:37, 13:07, 16:23, 19:29, 22:53 Türkiye saati). GitHub zamanlanmış işleri bazen saatlerce geç başlatıyor; ilk çalışan videoyu üretir, diğerleri saniyeler içinde atlar (bir gün uzun video, ertesi gün Shorts). Uzun video 22:00'de (pazar 18:00), Shorts 21:00'de (TR) yayına girer; geç kalırsa hazır olduktan 30 dakika sonra.
 - Video kalite kontrolünden geçer, sorun varsa baştan üretilir.
 - Video kendiliğinden yüklenir; uzun video 22:00'de, Shorts 21:00'de (TR) yayına girer. YouTube 2 Kasım 2026'dan beri denetimsiz API projelerinin yüklemelerini gizliye kilitlemiyor (API revision history), yani elle yüklemeye gerek yok.
 - Yine de bir gün kilitlenirse (beklenmiyor) zip dosyası gelir, videoyu elle yüklersin.
@@ -49,8 +49,8 @@ Video üretmez, YouTube'a bir şey yüklemez. Sonuç depodaki `probe_result.json
 
 Gerçek servislerle bütün bir video üretip yayınlamadan sonucu görmek için `tests/dryrun_trigger.txt` dosyasına
 `long` ya da `short` yazıp kaydet (GitHub'da dosyayı açıp kalem simgesiyle düzenleyebilirsin). Video üretilir,
-YouTube'a yüklenmez. Kareler, kapak ve rapor `previews/` klasörüne gelir; videonun kendisi 5 gün boyunca
-Actions > Dry run > Artifacts altından indirilebilir.
+YouTube'a yüklenmez. Videonun kendisi 5 gün boyunca Actions > Dry run > Artifacts altından indirilebilir.
+3D provası için `tests/dryrun3d_trigger.txt` (örnek: `story=S02 images=0`); sonuç Releases > **Workbench** altındadır.
 
 ## YouTube bağlantısı koparsa
 
@@ -101,6 +101,23 @@ Otomasyon bir şirket gibi çalışır:
 Bildirimde kısa bir "yönetim raporu" gelir. "Video ON HOLD" bildirimi gelirse video YouTube'da
 liste dışı (unlisted) durur: izle, sorun yoksa YouTube Studio'da "Herkese açık" yap. Bekletme nadirdir:
 sadece başlık yoksa, video çok kısa/uzunsa, yapımcı puanı 5'in altındaysa ya da çok bilgi doğrulanamadıysa.
+
+## Yayın kapısı (prepublish.py)
+Yüklemeden hemen önce son kontrol: kapakta çift para/ölçek kelimesi ("BILLION MILLION"), yazım hatası, taşma, telefonda okunmayacak
+kadar küçük etiket; başlıkta hashtag, yarım kelime, reklam dostu olmayan kelime. Bozuk kapak başka kelimelerle yeniden çizilir, bozuk
+başlık kontrol edilmiş yedek başlıkla değişir. Hiçbiri olmazsa video liste dışı kalır ve bildirim gelir.
+
+## 3D stüdyo (toy/)
+Her video önce 2D yapılır, sonra 18 makine aynı hikâyeyi 3D çizer (4K, saniyede 60 kare). 3D yetişmezse 2D video çıkar: gün boş kalmaz.
+Üst üste iki 3D denemesi olmazsa otomasyon kendiliğinden daha hafif ayara iner (4K 60 → 1080p 60 → 1080p 30). Elle değiştirmek için
+`toy/settings.json`. Kapak düzeni, yüz ifadesi, açılış sahnesi, mekân ve renkler her videoda değişir (variety.py; kayıt: produced.json "style").
+
+## Yükleme yarıda kalırsa
+Bitmiş video çöpe gitmez: sıradaki çalıştırma onu indirme sayfasından alıp tekrar yükler ("again" işi). İş kırmızı görünür ve bildirim gelir.
+
+## Short'tan uzun videoya
+Her Short'un açıklamasında ona en yakın uzun video yazar. Tıklanabilir "İlgili video" bağlantısını YouTube programlara açmadı; istersen
+Studio'dan elle ekle, hangisi olduğu DURUM sayfasında yazar.
 
 ## Yedek senaryo deposu ve "videosuz gün olmasın" kuralı
 - Her pazar akşamı (21:17) otomasyon 2 hazır, doğruluğu kontrol edilmiş Short senaryosu yazıp bank/
