@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
-        with: {python-version: "3.11"}
+        with: {python-version: "${{ (matrix.engine == 'edge' || matrix.engine == 'kokoro') && '3.12' || '3.11' }}"}
       - name: Install
         run: |
           grep -q "${{ matrix.engine }}" tests/voice_trigger.txt || { echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; }
