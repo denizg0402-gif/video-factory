@@ -1,5 +1,4 @@
-SHOT 0 number: 1 pictures, 1.9s each
-SHOT 1 words: 1 pictures, 1.4s each
-SHOT 2 cover: 1 pictures, 1.9s each
-SHOT 3 stamp: 1 pictures, 1.9s each
-DRAWN 4 pictures in 9s
+SHOT 0 talk: 1 pictures, 2.1s each
+SHOT 1 trend: 1 pictures, 1.5s each
+SHOT 2 travel: 1 pictures, 1.5s each
+DRAWN 3 pictures in 6s
