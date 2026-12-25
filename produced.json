@@ -128,5 +128,28 @@
   "views": 0,
   "likes": 0,
   "age_days": 0
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "long",
+  "title": "Inside De Beers's Diamond Vaults That Stayed Locked",
+  "alt_titles": [
+   "How De Beers Diamond Story Began With Four Words"
+  ],
+  "angle": "THE HIDDEN MACHINE: how a company really makes its money",
+  "brand": "De Beers",
+  "niche": "business",
+  "style": {
+   "face": "angry",
+   "cover": [
+    "peek",
+    "hold"
+   ],
+   "ground": "city",
+   "opening": "fall",
+   "place": "city",
+   "palette": "#7a45c4"
+  },
+  "look": "3d"
  }
 ]

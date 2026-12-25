@@ -54,5 +54,13 @@
   "level": "minor",
   "note": "saniyede 3.1 kelime, çok hızlı geçen altyazı %32",
   "repaired": false
+ },
+ {
+  "date": "2026-12-25",
+  "kind": "long",
+  "worker": "Tabela ustası",
+  "level": "ok",
+  "note": "10 resimde yanlış yazılmış yazı bulanıklaştırıldı (is, ug)",
+  "repaired": true
  }
 ]
