@@ -42,7 +42,7 @@ from studio import Studio
 from main import (ANGLES, BEAT_SEC, HIST, OUT, VOICE_RATE, WORK,
                   add_beat, add_headline, ask, ask_light, ass_time, clean_scene, clean_topic, final_desks,
                   history_entry, main_look, narrator_for, speakable, make_cast, norm_text, pick_background,
-                  real_claim, recheck, run,
+                  real_claim, recheck, run, told,
                   sources_line, voice_all, write_meta)
 
 W, H = 1280, 720          # the picture is drawn at this size
@@ -733,7 +733,7 @@ def main():
     WORK.mkdir()
     OUT.mkdir(exist_ok=True)
 
-    used = json.loads(HIST.read_text()) if HIST.exists() else []
+    used = told()
     S = Studio("long")
     # order of the day: a seasonal story of the shelf, the writers' room, the shelf, the older writers
     story, o = library.take("long", used, seasonal=True), None

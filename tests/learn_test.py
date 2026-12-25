@@ -72,6 +72,12 @@ h, vids = stats.snapshot(340, 81000, up, h, vids, today)  # same day twice -> on
 check("one snapshot per day", [x["date"] for x in h].count("2027-01-20") == 1 and len(h) == 4)
 check("per-video daily views kept", vids["a"]["views"] == {"2027-01-19": 1250, "2027-01-20": 2500})
 check("views 2 days after publishing", stats.views_at(vids["a"], 2) == 1250 and stats.views_at(vids["a"], 7) is None)
+_d0 = datetime.date(2026, 1, 1)
+_many = {"o": {"published": "2026-01-01", "views": {str(_d0 + datetime.timedelta(days=k)): k for k in range(300)}},
+         "n": {"published": "2026-10-01", "views": {str(datetime.date(2026, 10, 1) + datetime.timedelta(days=k)): k for k in range(27)}}, "x": {}}
+stats.snapshot(1, 1, [], [], _many, datetime.date(2026, 10, 28))
+check("old videos keep their first month and the newest number only", len(_many["o"]["views"]) == 33 and stats.views_at(_many["o"], 2) == 2
+      and stats.views_at(_many["o"], 7) == 7 and max(_many["o"]["views"].values()) == 299 and len(_many["n"]["views"]) == 27)
 msg = stats.report(340, 81000, up, hist, h, today, vids)
 print(msg)
 check("report has subscribers and change, first step 500", "Abone: 340 (+40 bu hafta)" in msg and "%68" in msg

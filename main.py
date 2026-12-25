@@ -53,6 +53,18 @@ WORK = ROOT / "work"
 OUT = ROOT / "output"
 HIST = ROOT / "topics.json"
 
+
+def told():
+    """Every story of the channel so far. A damaged list must not stop the channel: then the stories we know from the log count."""
+    try:
+        d = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []
+        if isinstance(d, list):
+            return [str(x) for x in d if x]
+        print("::warning title=Memory::topics.json is no list")
+    except (OSError, ValueError) as e:
+        print("::warning title=Memory::topics.json is damaged:", str(e)[:100])
+    return [f"{x.get('brand') or ''} - {x.get('title') or ''}" for x in learn.load() if isinstance(x, dict)]
+
 # one narrator for every video: a recognisable voice builds a channel (and random voices look like a content farm)
 NARRATOR = os.environ.get("NARRATOR_VOICE") or "en-US-AndrewNeural"  # empty GitHub variable = default
 # a woman's story is told by a woman: Ava is the female partner voice of Andrew (same warm, conversational style)
@@ -910,7 +922,7 @@ def main():
     WORK.mkdir()
     OUT.mkdir(exist_ok=True)
 
-    used = json.loads(HIST.read_text()) if HIST.exists() else []
+    used = told()
     S = Studio("short")
     story = library.take("short", used, seasonal=True)  # (only the few weeks a seasonal story has its moment)
     data = None

@@ -333,6 +333,8 @@ def _norm(w):
 def _moment(words, idx, trigger, total):
     """Start time of the trigger word: the voice service may split or join words, so the same word nearest to
     the expected place wins; without one the proportional place is used."""
+    if not words:                 # (nothing is said in this piece: never)
+        return -1.0
     want = idx * len(words) / max(1, total)
     same = [k for k, w in enumerate(words) if trigger and _norm(w[0]) == trigger]
     k = min(same, key=lambda j: abs(j - want)) if same else min(len(words) - 1, int(round(want)))

@@ -245,5 +245,16 @@ check("the room asks the new cast", room.writers()[0] == "gemini:gemini-3.8-flas
 
 _d = {"title": "Inside De Beers' Diamond Vaults", "chapters": [{"scenes": [{"narration": "De Beers locked diamonds in vaults. Diamonds were common.", "pops": [("price", "chart_down", 0), ("x", "door", 0)]}]}]}
 check("the cover shows what the story is about, not a chart or a door", room.cover_objects(_d)[0] == "diamond", room.cover_objects(_d))
+room._dead.clear()
+room._busy.clear()
+_asked = []
+llm.call_id = lambda mid, prompt, **kw: _asked.append(mid) or (_ for _ in ()).throw(RuntimeError("empty answer"))
+for _ in range(4):
+    try:
+        room.talk("x", lambda t: t, order=["openrouter:silent/one:free"])
+    except SystemExit:
+        pass
+check("a writer who says nothing twice is not asked again in this run", len(_asked) == 2, _asked)
+room._dead.clear()
 print("\nroom:", "ALL OK" if not bad else f"{bad} FAILED")
 sys.exit(1 if bad else 0)

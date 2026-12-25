@@ -39,6 +39,7 @@ SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1
                  "facts": 20},
         "short": {"chapters": "1", "scenes": "6", "per": "12-22", "words": (92, 112), "lo": 78, "hi": 124, "facts": 5}}      # (24 Dec 2026: 35-40 seconds, before it was a minute)
 _dead = set()    # used up for today or retired
+_silent = {}     # {model: how often it gave an empty answer in this run}
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
 PASS = {"long": -2.0, "short": -1.5}   # points a script may be behind the channel's best ones (blind, both orders)
 MINUTES = {"long": 32, "short": 20}   # a script takes this long at most; then the best version so far goes to the exam
@@ -79,6 +80,10 @@ def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5, effort="
                 _busy[mid] = time.time() + 420
             elif re.search(r"\b(429|404|400|401|402|403)\b|quota|rate limited", last):
                 _dead.add(mid)   # used up or retired: not asked again in this run
+            elif "empty answer" in last:      # (25 Dec 2026: one model thought for minutes and said nothing, eight times in a row)
+                _silent[mid] = _silent.get(mid, 0) + 1
+                if _silent[mid] >= 2:
+                    _dead.add(mid)
         print("  room:", last)
         LOG.append(last)
     raise SystemExit("the writers' room is empty: " + last)

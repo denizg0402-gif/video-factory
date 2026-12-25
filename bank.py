@@ -243,7 +243,7 @@ def _skipped(add=None):
 def fill(n=2):
     """The evening shift: with time and unused daily limits, the writers' room fills the reserve for the coming days."""
     import main
-    used = json.loads(main.HIST.read_text()) if main.HIST.exists() else []
+    used = main.told()
     for k in ("short", "long"):
         prune(k, used)
     try:
@@ -260,6 +260,9 @@ def fill(n=2):
         return 0
     if _skipped():
         _skipped(False)
+        if not best:      # a writer who is busy at every shift for days is no writer: the second time this happens, a new audition comes
+            import casting
+            casting.miss(by=2)
     while made < n and misses < 2:
         kind = next((k for k in wanted() if len(files(k)) < MAX), None)
         if not kind:

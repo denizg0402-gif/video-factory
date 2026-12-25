@@ -69,7 +69,8 @@ def miss(reset=False, by=1):
     try:
         with open(room.CAST_FILE, encoding="utf-8") as fh:
             d = json.load(fh)
-    except (OSError, ValueError):
+        assert isinstance(d, dict)
+    except (OSError, ValueError, AssertionError):
         return
     n = 0 if reset else int(d.get("misses") or 0) + by
     if n != int(d.get("misses") or 0):

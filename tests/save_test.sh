@@ -14,5 +14,7 @@ cd "$D/b"; git pull -q; printf '{\n "a": 1,\n "b": 2,\n "c": 3\n}\n' > state.jso
 cd "$D/b"; printf '{\n "a": 1,\n "b": 2,\n "c": 3,\n "d": 4\n}\n' > state.json; bash "$S" "b adds" state.json >/dev/null
 cd "$D/a"; printf '{\n "a": 1,\n "b": 2\n}\n' > state.json; bash "$S" "a removes" state.json >/dev/null; ok $? "two different changes of one file"
 git show origin/main:state.json | python3 -c 'import json,sys; json.load(sys.stdin)'; ok $? "what is saved is valid JSON"
+printf '{"n": 1, "cut' > state.json; echo '{"k": 1}' > second.json; bash "$S" "a cut off file" state.json second.json | grep -q "Damaged file"; ok $? "a file that was cut off is noticed"
+git show origin/main:state.json | python3 -c 'import json,sys; json.load(sys.stdin)' && python3 -c 'import json; json.load(open("state.json"))' && [ "$(git show origin/main:second.json)" = '{"k": 1}' ]; ok $? "its last good version stays, the other file is saved"
 rm -rf "$D/hub"; echo '{"n": 9}' > state.json; bash "$S" "no hub" state.json 2>/dev/null | grep -q "::error"; ok $? "a save that is not possible says so"
 rm -rf "$D"; exit $fail

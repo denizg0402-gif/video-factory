@@ -114,5 +114,18 @@ for _ in range(bank.SKIPS):
 check("while the shelf has stories the shift waits for the best writer", not made and bank._skipped() == bank.SKIPS)
 bank.fill(1)
 check("but not for ever", len(made) == 2 and bank._skipped() == 0, )
+check("one busy week is no reason for an audition", not casting.due())
+for _ in range(bank.SKIPS + 1):
+    bank.fill(1)
+check("a best writer who is busy again and again is: the next shift looks for a new one", casting.due())
+import main  # noqa: E402
+import pathlib  # noqa: E402
+main.HIST = pathlib.Path(_t.mkdtemp()) / "topics.json"
+main.learn.load = lambda *a, **k: [{"brand": "Nokia", "title": "How Nokia Lost"}]
+none = main.told()
+main.HIST.write_text('["A - B", "C - D"]')
+good = main.told()
+main.HIST.write_text('["A - B", "C')
+check("a damaged list of told stories does not stop the channel", none == [] and good == ["A - B", "C - D"] and main.told() == ["Nokia - How Nokia Lost"])
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)

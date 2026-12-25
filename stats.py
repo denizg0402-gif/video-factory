@@ -55,7 +55,7 @@ def channel_numbers(tok):
             ch["contentDetails"]["relatedPlaylists"]["uploads"])
 
 
-def recent_uploads(tok, playlist, pages=4):
+def recent_uploads(tok, playlist, pages=8):   # (400 videos: more than a year)
     ids, token = [], None
     for _ in range(pages):
         params = {"part": "contentDetails", "playlistId": playlist, "maxResults": 50}
@@ -105,6 +105,15 @@ def snapshot(subs, total_views, uploads, history, vids, today):
         v.update(title=u["title"], published=u["published"], kind=u["kind"], seconds=u["seconds"],
                  public=u["public"], likes=u["likes"], comments=u["comments"])
         v.setdefault("views", {})[day] = u["views"]
+    old = str(today - datetime.timedelta(days=45))
+    for v in vids.values():       # (kept for years: of an old video only the first month and the newest number stay)
+        seen = v.get("views") or {}
+        if len(seen) > 40 and str(v.get("published") or "9") < old:
+            try:
+                month = str(datetime.date.fromisoformat(v["published"]) + datetime.timedelta(days=31))
+            except ValueError:
+                continue
+            v["views"] = {d: n for d, n in seen.items() if d <= month or d == max(seen)}
     return history[-400:], vids
 
 

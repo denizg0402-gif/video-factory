@@ -128,7 +128,7 @@ def load(today=None, path=None):
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
         day = datetime.date.fromisoformat(data["date"])
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, TypeError):
         return {}
     if ((today or datetime.date.today()) - day).days > FRESH_DAYS:
         return {}
