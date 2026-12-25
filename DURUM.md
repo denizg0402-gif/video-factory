@@ -2,7 +2,7 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 25 Aralık Cuma, 22:03 (Türkiye saati)
+Son güncelleme: 25 Aralık Cuma, 23:05 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
@@ -21,7 +21,7 @@ Son güncelleme: 25 Aralık Cuma, 22:03 (Türkiye saati)
 
 | Video | Tür | İzlenme | Beğeni |
 |---|---|---:|---:|
-| [Four Words That Made the World Buy Diamonds](https://youtu.be/U4np23j8gqs) | Uzun | **0** | 0 |
+| [Four Words That Made the World Buy Diamonds](https://youtu.be/U4np23j8gqs) | Uzun | **1** | 0 |
 | [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.281** | 18 |
 | [How BlackBerry Went From 43 Percent of America to Less Than 1](https://youtu.be/gV4IMbVYvgM) | Uzun | **7** | 1 |
 | [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **436** | 4 |
