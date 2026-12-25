@@ -26,7 +26,7 @@ jobs:
       matrix: {what: [things, people, poses, sets0, sets1, sets2, sets3, sets9, acts0, acts1, acts2, acts3, covers0, covers1, covers2, opens, bench, flow, brand, peek0, peek1, peek2]}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with: {path: ~/blender.tar.xz, key: "blender-${{ env.BLENDER }}"}
       - run: bash toy/get_blender.sh && bash toy/get_ffmpeg.sh
       - name: Pictures
@@ -39,7 +39,7 @@ jobs:
           esac
           ~/blender/blender -b --python-exit-code 1 --python toy/catalog.py -- ${{ matrix.what }} out/ 2>&1 | grep -vE "^(Fra|Info|Saved|Blender|$)" | cut -c1-400 | tail -60 | tee toy_log.txt
           mkdir -p jpg; for f in out/*.png; do [ -e "$f" ] && ffmpeg -loglevel error -y -i "$f" -q:v 3 "jpg/toy_$(basename "${f%.png}").jpg"; done; for f in out/*.jpg; do [ -e "$f" ] && cp "$f" "jpg/toy_$(basename "$f")"; done; cp toy_log.txt jpg/toy_log_${{ matrix.what }}.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: {name: "toy-cat-${{ matrix.what }}", path: jpg, retention-days: 3}
 
@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 10
     env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with: {path: parts, merge-multiple: true}
       - run: |
           tar czf toy.tgz -C parts .

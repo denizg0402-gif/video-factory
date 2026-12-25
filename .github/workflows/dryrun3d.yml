@@ -48,7 +48,7 @@ jobs:
       - id: parts
         run: python toyfilm.py parts 18
       - run: python safe.py run.log && cp run.log work3d/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with: {name: toy-make, path: "work3d\noutput", retention-days: 3}
 
   draw:
@@ -62,9 +62,9 @@ jobs:
         part: ${{ fromJSON(needs.make.outputs.parts) }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with: {name: toy-make, path: made}
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with: {path: ~/blender.tar.xz, key: "blender-${{ env.BLENDER }}"}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
@@ -76,7 +76,7 @@ jobs:
             if python toyfilm.py piece frames $A $B; then exit 0; fi
           done
           exit 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: {name: "toy-frames-${{ matrix.part[0] }}", path: "frames/*.*", retention-days: 1, compression-level: 0}
 
@@ -92,15 +92,15 @@ jobs:
       - run: |
           bash full_ffmpeg.sh
           pip install -q -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with: {name: toy-make, path: .}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with: {pattern: "toy-frames-*", path: frames, merge-multiple: true}
       - name: Film and inspection
         run: |
           python toyfilm.py assemble frames | tee work3d/assemble.txt; echo "assemble: ${PIPESTATUS[0]}" >> work3d/assemble.txt
           rc=0; K=$([ -f output/long.mp4 ] && echo long || echo short); python qc.py $K >> work3d/assemble.txt 2>&1 || rc=$?; echo "QC $rc" >> work3d/assemble.txt; python studio.py decide $K >> work3d/assemble.txt 2>&1 || true; python prepublish.py $K >> work3d/assemble.txt 2>&1 || true; tail -20 work3d/assemble.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with: {name: toy-film, path: output, retention-days: 5}
       - name: Previews
         env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}

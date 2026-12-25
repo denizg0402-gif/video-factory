@@ -1,0 +1,36 @@
+name: Own store
+
+# Keeps the programs the daily films cannot do without in our own release "models", so nobody else's website can stop the channel.
+# Runs when tests/store_trigger.txt changes and on the 5th of every month (it only checks then: what is there stays).
+on:
+  push:
+    paths: ["tests/store_trigger.txt"]
+  schedule:
+    - cron: "12 11 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Blender
+        run: |
+          V=$(grep -oE 'BLENDER:-[0-9.]+' toy/get_blender.sh | cut -d- -f2); N="blender-$V-linux-x64.tar.xz"
+          gh release view models --json assets -q '.assets[].name' | tee have.txt
+          if ! grep -qx "$N" have.txt; then
+            curl -fsSL --retry 4 --max-time 900 -o "$N" "https://download.blender.org/release/Blender${V%.*}/$N"
+            curl -fsSL --retry 4 -o sums.txt "https://download.blender.org/release/Blender${V%.*}/blender-$V.sha256"
+            grep " $N\$\|  $N\$" sums.txt | sha256sum -c -
+            gh release upload models "$N"
+          fi
+      - name: What is in the store, and where the sources are
+        run: |
+          gh release edit models --notes "Programs our films need, unchanged copies. Blender (GPL 3): sources at https://download.blender.org/source/ . Kokoro voice (Apache 2.0) with its Python libraries: sources at https://github.com/hexgrad/kokoro and pypi.org. MiDaS small (MIT)."
+          gh release view models --json assets -q '.assets[]|[.name,.size]|@tsv'
+          for f in voicebox_kokoro_py312.tar.zst; do gh release view models --json assets -q '.assets[].name' | grep -qx "$f" || { echo "::error title=Store::$f is missing"; exit 1; }; done

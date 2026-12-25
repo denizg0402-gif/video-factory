@@ -3,7 +3,10 @@
 set -e
 V=${BLENDER:-4.5.3}
 if [ ! -s ~/blender.tar.xz ]; then
-  curl -fsSL --retry 4 --retry-all-errors --connect-timeout 20 --max-time 500 -o ~/blender.part "https://download.blender.org/release/Blender${V%.*}/blender-${V}-linux-x64.tar.xz"
+  N="blender-${V}-linux-x64.tar.xz"
+  # its makers first; if they are not there (any more), the same file from our own release "models" (store.yml put it there)
+  curl -fsSL --retry 3 --retry-all-errors --connect-timeout 20 --max-time 400 -o ~/blender.part "https://download.blender.org/release/Blender${V%.*}/$N" \
+    || curl -fsSL --retry 3 --retry-all-errors --connect-timeout 20 --max-time 400 -o ~/blender.part "https://github.com/${GITHUB_REPOSITORY:-denizg0402-gif/video-factory}/releases/download/models/$N"
   mv ~/blender.part ~/blender.tar.xz
 fi
 gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC -o ~/between.so "$(dirname "$0")/between.c" -lm || echo "no helper for the pictures between"
