@@ -238,7 +238,31 @@ def _bomb(j, s):
     T.ball(0.055 * s, T.mat("#ff9b2e", 0.5, glow=4.0), j, (0.20 * s, 0, 1.0 * s), n=14)
 
 
-MODELS = {"money_bag": _money_bag, "cash": _cash, "coins": _coins, "phone": _phone, "laptop": _laptop, "coffee": _coffee, "shopping_bag": _shopping_bag,
+def _gem(j, s, z=0.0):
+    """A cut stone: flat faces, so that every one of them catches the light differently."""
+    g = T.lathe([(0.0005, 0.0), (0.30 * s, 0.30 * s), (0.31 * s, 0.33 * s), (0.20 * s, 0.45 * s), (0.0005, 0.45 * s)], T.mat("#8fdcff", 0.06, coat=1.0), j, loc=(0, 0, z), n=8, name="gem")
+    for f in g.data.polygons:
+        f.use_smooth = False
+    return g
+
+
+def _diamond(j, s):
+    _gem(j, 2.1 * s)
+
+
+def _ring(j, s):
+    """A gold band, open in the middle, with a big stone held by four claws."""
+    gold = T.mat("#f2b632", 0.16, metal=0.9, coat=0.5)
+    r, w = 0.27 * s, 0.045 * s
+    T.tube([(r * math.sin(2 * math.pi * k / 48), 0, w + r - r * math.cos(2 * math.pi * k / 48)) for k in range(49)], w, gold, j)
+    top = 2 * r + 2 * w
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        T.tube([(0.03 * s * math.sin(a), 0.03 * s * math.cos(a), top - 0.03 * s), (0.17 * s * math.sin(a), 0.17 * s * math.cos(a), top + 0.13 * s)], 0.018 * s, gold, j)
+    _gem(j, 0.80 * s, top - 0.03 * s)
+
+
+MODELS = {"money_bag": _money_bag,"ring": _ring, "diamond": _diamond,  "cash": _cash, "coins": _coins, "phone": _phone, "laptop": _laptop, "coffee": _coffee, "shopping_bag": _shopping_bag,
           "contract": _contract, "trophy": _trophy, "briefcase": _briefcase, "rocket": _rocket, "lightbulb": _lightbulb, "box": _box, "burger": _burger,
           "sneaker": _sneaker, "car": _car, "crown": _crown, "bomb": _bomb}
 
