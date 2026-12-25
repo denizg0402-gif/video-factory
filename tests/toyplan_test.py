@@ -206,6 +206,12 @@ learn.save([{"kind": "short", "look": "2d", "tried3d": True}, {"kind": "short", 
 check("after two failed 3D films a lighter one is tried", toyfilm.profile("short") == "hd60" and toyfilm.profile("long") == "4k60", (toyfilm.profile("short"), toyfilm.profile("long")))
 
 
+check("nobody is shown who contradicts the sentence", [stagecraft.fits(*x) for x in (
+    ("customer", "The Michelin brothers gave them a free book."), ("customer", "Customers loved what he sold."), ("scientist", "The chemist lost his notes."), ("scientist", "A chemist found it."),
+    ("rich", "She owned the whole street."), ("woman", "He asked his wife."), ("chef", "He cooked for her."), ("", "He left."))] == ["", "customer", "oldman", "scientist", "woman", "woman", "chef", ""],
+      [stagecraft.fits("customer", "The Michelin brothers gave them a free book.")])
+
+
 def years(works, n=100):
     films = []
     for _ in range(n):

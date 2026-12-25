@@ -78,3 +78,4 @@ bilerek bozulan 14 hafıza dosyası ve 2031'e kadar her günün yayın saati den
 - Hep meşgul olan "en iyi yazar" yüzünden akşam vardiyaları boş geçiyordu: artık birkaç gün sürerse yeni yazar seçiliyor. Cevap vermeyen yazara aynı üretimde tekrar tekrar sorulmuyor.
 - Film planlayıcısındaki çok nadir bir çökme (7.700 denemede 2) giderildi.
 - İzlenme kayıtları yıllar içinde gereksiz büyümüyor; istatistik 200 yerine son 400 videoya bakıyor; durum sayfasında eksik kalan "yedek senaryo" satırı geri geldi.
+- Bir cümle "kardeşler (erkek)" derken ekrana kadın gelebiliyordu: ekrandaki kişi artık cümleyle çelişmiyor.

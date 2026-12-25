@@ -662,6 +662,8 @@ TWO = {"two", "give", "giant", "run", "podium"}         # the main person and an
 def _people(d, here, state, rnd, place=""):
     """Who acts: usually the main person, dressed for the place; when the sentence is about somebody else, that person for one shot."""
     who = here[3] or stagecraft.person(here[1])
+    if d["act"] not in TWO:
+        who = stagecraft.fits(who, here[1])
     if d["act"] in TWO:
         if d.get("how") != "fight" and who:
             d["other"] = who

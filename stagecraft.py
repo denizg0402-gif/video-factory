@@ -102,6 +102,23 @@ def person(text):
     return next((w for r, w in WHO if r.search(str(text or ""))), "")
 
 
+MEN = re.compile(r"\b(he|his|him|brothers?|men|man|father|sons?|husband|grandfather|gentlem[ea]n|king|businessm[ea]n|salesm[ea]n)\b", re.I)
+WOMEN = re.compile(r"\b(she|her|hers|wom[ea]n|wife|mother|sisters?|daughters?|girls?|girlfriend|grandmother|queen|actress|lad(?:y|ies)|businesswom[ea]n)\b", re.I)
+
+
+def fits(who, text):
+    """The same person, or one who does not contradict the sentence: 'the Michelin brothers' is not a picture of a woman."""
+    text = str(text or "")
+    men, women = bool(MEN.search(text)), bool(WOMEN.search(text))
+    if who not in ROLES or men == women:
+        return who
+    if men and ROLES[who]["gender"] == "female":
+        return "oldman" if who == "scientist" else who if person(text) == who else ""
+    if women and ROLES[who]["gender"] == "male" and person(text) != who:
+        return "woman"
+    return who
+
+
 def relevance(text):
     """How often a story touches the subject of every place: {place: points}."""
     out = {}
