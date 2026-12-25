@@ -2,18 +2,18 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 25 Aralık Cuma, 03:40 (Türkiye saati)
+Son güncelleme: 25 Aralık Cuma, 15:34 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
-| **1** | **5.625** | 19 |
+| **1** | **6.908** | 19 |
 
-- Son 1 günde: +2 izlenme, +0 abone
-- Son 7 günde: +2386 izlenme, +0 abone
+- Son 1 günde: +1285 izlenme, +0 abone
+- Son 7 günde: +3669 izlenme, +0 abone
 
 ## Sıradaki videolar
 
-- 25 Aralık Cuma, 22:00: uzun video (o gün üretilecek)
+- **25 Aralık Cuma, 22:00**: Inside De Beers's Diamond Vaults That Stayed Locked (hazır, kendi yayınlanacak)
 - 26 Aralık Cumartesi, 21:00: Short (o gün üretilecek)
 - 27 Aralık Pazar, 18:00: uzun video (o gün üretilecek)
 
@@ -21,8 +21,8 @@ Son güncelleme: 25 Aralık Cuma, 03:40 (Türkiye saati)
 
 | Video | Tür | İzlenme | Beğeni |
 |---|---|---:|---:|
-| [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.256** | 18 |
-| [How BlackBerry Went From 43 Percent of America to Less Than 1](https://youtu.be/gV4IMbVYvgM) | Uzun | **6** | 1 |
+| [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.287** | 18 |
+| [How BlackBerry Went From 43 Percent of America to Less Than 1](https://youtu.be/gV4IMbVYvgM) | Uzun | **7** | 1 |
 | [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **436** | 4 |
 | [Why Stores Ran Out of Furbies in 1998](https://youtu.be/gTIyctHjk2c) | Uzun | **1** | 1 |
 | [How Tyco’s Elmo Sold for $18,500 at a Charity Auction](https://youtu.be/QlxFYLFMzmI) | Short | **1.176** | 15 |
@@ -36,7 +36,7 @@ Son güncelleme: 25 Aralık Cuma, 03:40 (Türkiye saati)
 
 | Video | Tür | İzlenme | Beğeni |
 |---|---|---:|---:|
-| [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.256** | 18 |
+| [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.287** | 18 |
 | [How a Hybrid Car Turned Toyota into a Green Giant](https://youtu.be/yGe6i0XlfMk) | Short | **1.200** | 4 |
 | [The company that invented the digital camera and went bankrupt](https://youtu.be/Jpg98Ke9gwY) | Short | **1.198** | 3 |
 | [How Tyco’s Elmo Sold for $18,500 at a Charity Auction](https://youtu.be/QlxFYLFMzmI) | Short | **1.176** | 15 |
