@@ -2,14 +2,14 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 24 Aralık Perşembe, 23:13 (Türkiye saati)
+Son güncelleme: 25 Aralık Cuma, 03:40 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
-| **2** | **5.625** | 19 |
+| **1** | **5.625** | 19 |
 
-- Son 1 günde: +30 izlenme, +1 abone
-- Son 7 günde: +2388 izlenme, +1 abone
+- Son 1 günde: +2 izlenme, +0 abone
+- Son 7 günde: +2386 izlenme, +0 abone
 
 ## Sıradaki videolar
 
@@ -21,9 +21,9 @@ Son güncelleme: 24 Aralık Perşembe, 23:13 (Türkiye saati)
 
 | Video | Tür | İzlenme | Beğeni |
 |---|---|---:|---:|
-| [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **872** | 21 |
-| [How BlackBerry Went From 43 Percent of America to Less Than 1](https://youtu.be/gV4IMbVYvgM) | Uzun | **2** | 1 |
-| [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **435** | 4 |
+| [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.256** | 18 |
+| [How BlackBerry Went From 43 Percent of America to Less Than 1](https://youtu.be/gV4IMbVYvgM) | Uzun | **6** | 1 |
+| [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **436** | 4 |
 | [Why Stores Ran Out of Furbies in 1998](https://youtu.be/gTIyctHjk2c) | Uzun | **1** | 1 |
 | [How Tyco’s Elmo Sold for $18,500 at a Charity Auction](https://youtu.be/QlxFYLFMzmI) | Short | **1.176** | 15 |
 | [How Cabbage Patch Kids Took Over Christmas 1983](https://youtu.be/z9sDyhk604s) | Uzun | **1** | 1 |
@@ -36,8 +36,8 @@ Son güncelleme: 24 Aralık Perşembe, 23:13 (Türkiye saati)
 
 | Video | Tür | İzlenme | Beğeni |
 |---|---|---:|---:|
+| [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.256** | 18 |
 | [How a Hybrid Car Turned Toyota into a Green Giant](https://youtu.be/yGe6i0XlfMk) | Short | **1.200** | 4 |
 | [The company that invented the digital camera and went bankrupt](https://youtu.be/Jpg98Ke9gwY) | Short | **1.198** | 3 |
 | [How Tyco’s Elmo Sold for $18,500 at a Charity Auction](https://youtu.be/QlxFYLFMzmI) | Short | **1.176** | 15 |
-| [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **872** | 21 |
 | [The 33-Year Brushstroke That Turned Santa Into a Red Icon](https://youtu.be/piKpGdapp5M) | Short | **771** | 9 |
