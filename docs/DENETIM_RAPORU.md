@@ -69,3 +69,12 @@ Shorts artık 35-40 sn: çizim yükü yaklaşık %40 azaldı.
 - Gerçek elmas ve yüzük modelleri eklendi. Uzun videoda her bölümde kıyafet değişiyor, yabancı kişiler daha sık çıkıyor. Beyaz parlama geçişi yumuşatıldı.
 - YouTube kapağı ilk seferde almazsa bu sessizce kayboluyordu: artık saklanıyor ve sonraki günlük kontrollerde yeniden deneniyor (en çok 8 kez).
 - Ses motorundan sonra Blender'ın da bir kopyası kendi depomuzda (models). GitHub yapı taşları yeni sürüme geçirildi; 3D prova yeni sürümlerle geçti.
+
+## 9. Son hata taraması (25 Aralık akşamı)
+Yapılan: son üretimlerin bütün kayıtları okundu; 26.900 satır kod ve 15 iş akışı tarandı; 28 test takımı çalıştırıldı; rastgele hazırlanan 7.700 film planı,
+bilerek bozulan 14 hafıza dosyası ve 2031'e kadar her günün yayın saati denendi. Bulunup düzeltilenler (hepsinin testi var):
+- Yarıda kesilmiş bir hafıza dosyası kaydedilirse sonraki her üretim durabilirdi: artık son sağlam hali korunuyor.
+- Görüntü kalitesi iki başarısız 3D filmden sonra düşüyor, ama tek başarıda hemen geri çıkıyordu; makineler kalıcı yavaşlasa üç videodan ikisi 2D olurdu. Artık altı iyi filmden sonra bir kez deniyor.
+- Hep meşgul olan "en iyi yazar" yüzünden akşam vardiyaları boş geçiyordu: artık birkaç gün sürerse yeni yazar seçiliyor. Cevap vermeyen yazara aynı üretimde tekrar tekrar sorulmuyor.
+- Film planlayıcısındaki çok nadir bir çökme (7.700 denemede 2) giderildi.
+- İzlenme kayıtları yıllar içinde gereksiz büyümüyor; istatistik 200 yerine son 400 videoya bakıyor; durum sayfasında eksik kalan "yedek senaryo" satırı geri geldi.

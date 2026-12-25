@@ -204,6 +204,18 @@ for name, how in toyplan.PROFILES.items():            # the lighter profiles are
 import learn  # noqa: E402
 learn.save([{"kind": "short", "look": "2d", "tried3d": True}, {"kind": "short", "look": "2d", "tried3d": True}])
 check("after two failed 3D films a lighter one is tried", toyfilm.profile("short") == "hd60" and toyfilm.profile("long") == "4k60", (toyfilm.profile("short"), toyfilm.profile("long")))
+
+
+def years(works, n=100):
+    films = []
+    for _ in range(n):
+        films.append({"look": "3d"} if works(toyfilm.LADDER[toyfilm.step(films)], len(films)) else {"look": "2d", "tried3d": True})
+    return sum(x["look"] == "2d" for x in films), toyfilm.LADDER[toyfilm.step(films)]
+
+
+check("machines that became too slow for 4K cost few films", years(lambda p, k: p != "4k60")[0] <= 17, years(lambda p, k: p != "4k60"))
+check("the lightest film is found as well", years(lambda p, k: p == "hd30")[0] <= 20, years(lambda p, k: p == "hd30"))
+check("after a bad week the best picture comes back", years(lambda p, k: not 10 <= k < 14)[1] == "4k60", years(lambda p, k: not 10 <= k < 14))
 os.environ["TOY3D"] = "0"
 check("a rehearsal can switch it off", not toyfilm.on("short"))
 print(json.dumps({"failed": FAILS}))

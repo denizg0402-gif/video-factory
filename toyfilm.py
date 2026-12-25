@@ -335,9 +335,32 @@ def failed(drew=True):
     print("noted: 3D failed")
 
 
+LADDER = ("4k60", "hd60", "hd30")
+
+
+def step(films, start=0, trial=6):
+    """Which step of the ladder is next. Two failed 3D films in a row: one step lighter. After `trial` good films the better picture gets
+    one new chance; if that fails, it is the lighter one again at once. (Until 25 Dec 2026 one good film was enough to go back, so with
+    machines that had become too slow two of three videos would have come out in 2D.)"""
+    k, bad, good, chance = start, 0, 0, False
+    for x in films:
+        if x["look"] == "2d":
+            if not x.get("tried3d"):
+                continue
+            bad, good = bad + 1, 0
+            if bad >= (1 if chance else 2) and k < len(LADDER) - 1:
+                k, bad = k + 1, 0
+            chance = False
+        else:
+            bad, good, chance = 0, good + 1, False
+            if k > start and good >= trial:
+                k, good, chance = k - 1, 0, True
+    return k
+
+
 def profile(kind):
-    """How big and how smooth (toyplan.PROFILES): what toy/settings.json says; after two failed 3D films of this kind in a row the
-    lighter one, until one works again. PROFILE3D overrules it (rehearsals)."""
+    """How big and how smooth (toyplan.PROFILES): what toy/settings.json says, lighter when the films fail (step). PROFILE3D overrules
+    it (rehearsals)."""
     want = os.environ.get("PROFILE3D", "")
     if not want:
         try:
@@ -349,9 +372,7 @@ def profile(kind):
     if not os.environ.get("PROFILE3D"):
         try:
             import learn
-            last = [x for x in learn.load() if x.get("kind") == kind and x.get("look")][-2:]
-            if len(last) == 2 and all(x.get("tried3d") and x["look"] == "2d" for x in last):
-                want = "hd60" if want == "4k60" else "hd30"
+            want = LADDER[step([x for x in learn.load() if x.get("kind") == kind and x.get("look")], LADDER.index(want))]
         except Exception as e:  # noqa: BLE001
             print("3D history not readable:", str(e)[:80])
     return want
