@@ -152,6 +152,11 @@ def _fix_one(tok, st, vid, fix, out):
         r = _call("PUT", f"{API}/videos", params={"part": part}, headers={"Authorization": f"Bearer {tok}"},
                   json=body, timeout=30)
         r.raise_for_status()
+        for x in st.get("longs") or []:             # (new Shorts name this video in their text)
+            if x.get("id") == vid:
+                x["title"] = keep["title"]
+        if st.get("last_long") == vid:
+            st["last_long_title"] = keep["title"]
         out.append(f"başlık/çeviri düzeltildi -> \"{keep['title'][:60]}\"")
 
 
