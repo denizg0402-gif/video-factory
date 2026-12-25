@@ -19,6 +19,7 @@ import datetime
 import hashlib
 import json
 import re
+import shutil
 import os
 import sys
 import time
@@ -384,14 +385,34 @@ def set_thumbnail(tok, vid, path):
     except Exception as e:  # noqa: BLE001
         print("thumbnail resize skipped:", e)
     with open(path, "rb") as fh:
-        t = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": vid},
-                          data=fh, headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"},
-                          timeout=120)
+        body = fh.read()
+    t = _call("POST", "https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": vid},
+              data=body, headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, timeout=120)
     if t.ok:
         return "ok"
     if "verif" in t.text.lower() or t.status_code == 403:
         return "not allowed yet (verify the channel with your phone number in YouTube Studio to allow thumbnails)"
     return f"failed {t.status_code}"
+
+
+def put_cover(tok, st, vid, path):
+    """Puts the cover on. If YouTube does not take it now, a copy is kept and the daily check (rescue.py) tries again:
+    a video must not stay for ever with a random frame as its cover."""
+    try:
+        said = set_thumbnail(tok, vid, path)
+    except (Exception, Stop) as e:  # noqa: BLE001
+        said = "failed: " + safe.scrub(e)[:120]
+    if said != "ok":
+        try:
+            os.makedirs("rescue", exist_ok=True)
+            keep = f"rescue/again_{vid}.jpg"
+            if os.path.abspath(path) != os.path.abspath(keep):
+                shutil.copyfile(path, keep)
+            todo = st.setdefault("cover_todo", {})
+            todo[vid] = int(todo.get(vid) or 0) + 1
+        except Exception as e:  # noqa: BLE001
+            print("cover could not be kept for later:", str(e)[:100])
+    return said
 
 
 def schedule_public(tok, vid, body, when):
@@ -585,10 +606,8 @@ def finish(tok, vid, meta, body, st):
     except Exception as e:  # noqa: BLE001
         print("paid-placement declaration skipped:", str(e)[:120])
     if meta.get("thumbnail") and os.path.exists(os.path.join("output", meta["thumbnail"])):
-        try:  # a cover that fails (network, a refused Short cover) never stops the video from going out
-            print("thumbnail:", set_thumbnail(tok, vid, os.path.join("output", meta["thumbnail"])))
-        except Exception as e:  # noqa: BLE001
-            print("thumbnail skipped:", str(e)[:120])
+        # a cover that fails (network, a refused Short cover) never stops the video from going out; it is tried again later
+        print("thumbnail:", put_cover(tok, st, vid, os.path.join("output", meta["thumbnail"])))
     hold = [str(x) for x in meta.get("hold") or [] if x]
     if hold:  # the studio's CEO did not approve it: stays unlisted until you look at it
         try:

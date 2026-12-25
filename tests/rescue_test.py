@@ -7,6 +7,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import rescue  # noqa: E402
+import upload  # noqa: E402
 
 FAILS = []
 
@@ -50,7 +51,8 @@ def fake_call(method, url, **kw):
 
 
 rescue._call = fake_call
-rescue.set_thumbnail = lambda tok, vid, path: thumbs.append((vid, path))
+COVER = {"says": "ok"}
+upload.set_thumbnail = lambda tok, vid, path: thumbs.append((vid, path)) or COVER["says"]
 os.chdir(tempfile.mkdtemp())
 os.makedirs("rescue")
 open("rescue/slow.jpg", "wb").write(b"jpg")
@@ -130,5 +132,19 @@ sf = {}
 got = rescue.apply_fixes("tok", sf, "fx.json")
 check("a hand-written correction is applied once", len(got) == 1 and puts[0]["snippet"]["title"] == "New Title"
       and puts[0]["localizations"]["de"]["title"] == "Neu" and rescue.apply_fixes("tok", sf, "fx.json") == [])
+
+# a cover YouTube refuses today is kept and tried again (once it is taken, the copy is gone)
+os.makedirs("rescue", exist_ok=True)
+open("cov.jpg", "wb").write(b"jpg")
+s, COVER["says"] = {}, "failed 503"
+said = upload.put_cover("t", s, "vidX", "cov.jpg")
+check("a refused cover is kept for later", said != "ok" and s["cover_todo"] == {"vidX": 1} and os.path.exists("rescue/again_vidX.jpg"))
+check("it stays on the list while YouTube refuses", rescue.heal_covers("t", s) == [] and s["cover_todo"] == {"vidX": 2})
+COVER["says"] = "ok"
+check("it is put on at the next check", len(rescue.heal_covers("t", s)) == 1 and s["cover_todo"] == {} and not os.path.exists("rescue/again_vidX.jpg"))
+s, COVER["says"] = {"cover_todo": {"vidY": 9}}, "failed 400"
+open("rescue/again_vidY.jpg", "wb").write(b"jpg")
+check("it is not tried for ever", rescue.heal_covers("t", s) == [] and s["cover_todo"] == {})
+COVER["says"] = "ok"
 
 sys.exit(1 if FAILS else 0)

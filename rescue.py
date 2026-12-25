@@ -13,7 +13,7 @@ import os
 import sys
 
 import prepublish
-from upload import API, _call, access_token, load_state, load_token, save_state, set_thumbnail, strip_channel
+from upload import API, _call, access_token, load_state, load_token, put_cover, save_state, strip_channel
 
 MIN_AGE_DAYS, MAX_AGE_DAYS = 2, 5
 SLOW = {"long": 60, "short": 150}   # fewer views than this after 2 days = it did not take off
@@ -74,8 +74,8 @@ def rescue(tok, st, today=None):
             set_title(tok, e["id"], item["snippet"], new)
             changed.append("başlık")
         if e.get("thumb") and os.path.exists(e["thumb"]):
-            set_thumbnail(tok, e["id"], e["thumb"])
-            changed.append("kapak")
+            if put_cover(tok, st, e["id"], e["thumb"]) == "ok":
+                changed.append("kapak")
         e["done"] = "swapped" if changed else "nothing to swap"
         e["old_title"], e["views_at_swap"] = old, views
         if changed:
@@ -133,7 +133,8 @@ def _fix_one(tok, st, vid, fix, out):
     r.raise_for_status()
     item = (r.json().get("items") or [None])[0]
     if item and fix.get("thumb") and os.path.exists(fix["thumb"]):
-        set_thumbnail(tok, vid, fix["thumb"])
+        said = put_cover(tok, st, vid, fix["thumb"])
+        out.append(f"kapak ({vid}): " + ("değişti" if said == "ok" else "şimdi olmadı, tekrar denenecek - " + said[:60]))
     for e in st.get("rescue") or []:  # corrected by hand: the automatic second chance leaves it alone
         if e.get("id") == vid and not e.get("done"):
             e["done"] = "corrected"
@@ -186,6 +187,22 @@ def apply_fixes(tok, st, path=None):
     return out
 
 
+def heal_covers(tok, st):
+    """Covers YouTube did not take on the first day: tried again at every check, at most 8 times."""
+    out, todo = [], st.get("cover_todo") or {}
+    for vid in list(todo):
+        keep = f"rescue/again_{vid}.jpg"
+        if os.path.exists(keep) and int(todo[vid] or 0) < 9:
+            if put_cover(tok, st, vid, keep) != "ok":
+                continue
+            out.append(f"eksik kalan kapak takıldı ({vid})")
+        todo.pop(vid, None)
+        if os.path.exists(keep):
+            os.remove(keep)
+    st["cover_todo"] = todo
+    return out
+
+
 def heal_titles(tok, st):
     """Our newest uploads (public or still waiting for their hour): a title that starts with the channel's own
     name is cleaned, in English and in the translations. Anything else is left exactly as it is."""
@@ -235,7 +252,7 @@ def main():
             lines.append(healed)
     except Exception as e:  # noqa: BLE001
         print("stuck-video check skipped:", str(e)[:120])
-    for job in (apply_fixes, heal_titles):
+    for job in (heal_covers, apply_fixes, heal_titles):
         try:
             lines += job(tok, st)
         except Exception as e:  # noqa: BLE001

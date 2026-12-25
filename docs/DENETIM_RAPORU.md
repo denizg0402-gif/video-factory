@@ -63,3 +63,9 @@ Shorts artık 35-40 sn: çizim yükü yaklaşık %40 azaldı.
 - Short'a tıklanabilir "İlgili video" ve yorum sabitleme YouTube API'sinde yok: elle yapılır (isteğe bağlı).
 - Yazılım hatasız olamaz: testler bilinen hataları yakalar, bilinmeyeni yakalamayı garanti etmez.
 - İzlenme garantisi yok. Uzun videolar yeni kanalda az gösterilir; kapak ve başlık bunu iyileştirebilir, kesinleştiremez.
+
+## 8. İlk 3D uzun video incelendi (25 Aralık) ve düzeltilenler
+- Kapakta konunun kendisi yoktu (elmas videosunda elmas görünmüyordu): artık kapak, hikâyenin ana nesnesini göstermek zorunda; "yabancı biri konuyu anlar mı" puanı düşükse yeniden yazılıyor.
+- Gerçek elmas ve yüzük modelleri eklendi. Uzun videoda her bölümde kıyafet değişiyor, yabancı kişiler daha sık çıkıyor. Beyaz parlama geçişi yumuşatıldı.
+- YouTube kapağı ilk seferde almazsa bu sessizce kayboluyordu: artık saklanıyor ve sonraki günlük kontrollerde yeniden deneniyor (en çok 8 kez).
+- Ses motorundan sonra Blender'ın da bir kopyası kendi depomuzda (models). GitHub yapı taşları yeni sürüme geçirildi; 3D prova yeni sürümlerle geçti.
