@@ -169,7 +169,7 @@ def _leak(a, b, q):
     x, y = np.arange(0, w, 8, dtype=np.float32)[None, :] / w, np.arange(0, h, 8, dtype=np.float32)[:, None] / h
     d = np.hypot(x - 1.15, y + 0.15)
     s = np.sin(np.pi * q) ** 1.2
-    light = np.clip(np.exp(-d * 1.55) * s * 3.4, 0, 1) + 0.35 * s * np.exp(-np.abs(y - 0.10 - 0.55 * x) * 9)
+    light = np.clip(np.exp(-d * 1.75) * s * 2.3, 0, 1) + 0.35 * s * np.exp(-np.abs(y - 0.10 - 0.55 * x) * 9)
     glow = np.stack([np.clip(light * c, 0, 1) for c in (1.0, 0.80, 0.52)], 2)
     glow = np.asarray(Image.fromarray((glow * 255).astype(np.uint8)).resize((w, h), Image.BILINEAR)).astype(np.uint16)
     m = np.full((h, w), _soft(min(1.0, max(0.0, (q - 0.28) / 0.44))), np.float32)

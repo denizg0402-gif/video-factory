@@ -52,6 +52,8 @@ def studio(shot, less=0):
     """Builds a shot; returns (its acting, the act that is really shown)."""
     roles = plan.get("roles") or {}
     main = roles.get(shot.get("who")) or plan["main"]
+    if shot.get("suit") and not shot.get("who"):
+        main = dict(main, suit=shot["suit"])
     if shot.get("hat") and not shot.get("who"):         # the main person, dressed for the place
         main = dict(main, hat=shot["hat"][0], hat_color=shot["hat"][1])
     d = dict(shot, fps=fps, main=main, rival=roles.get(shot.get("other")) or plan.get("rival"), crowd=plan.get("crowd"))

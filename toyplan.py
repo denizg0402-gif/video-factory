@@ -485,7 +485,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
             c = STAGES[state["stage"] % len(STAGES)]
             shots.append(dict(act="card", title=str(sc["card"]), number=sc.get("number", 2), place="studio", mood="day", set_seed=1, colors=[c[0], colors[1]], accent=c[1], festive=False,
                               emo="happy", emo2="excited", at=0.2, seed=seed + 13 * len(shots), t0=round(offset, 3), sec=round(sec, 3), id=len(shots)))
-            state.update(last="card", frame="")
+            state.update(last="card", frame="", suit=SUITS[(seed + int(sc.get("number", 2))) % len(SUITS)])
             offset += sec
             continue
         emo = rig.clean_emotion(sc.get("emotion"))
@@ -669,16 +669,19 @@ def _people(d, here, state, rnd, place=""):
             d["other"] = rnd.choice([k for k in stagecraft.ROLES if k not in ("king", "police", "cowboy") and k != state["who"]])
         state["others"] += 1
         state["who"] = d.get("other", "")
-    elif who and state["strangers"] >= 3 and d["act"] in ("talk", "walk", "think", "desk", "make", "eat", "call", "search", "thing", "belt", "tv", "buried", "alone") and d.get("way") != "hold" and not d.get("gag"):
-        d["who"] = who                      # (at most every fourth shot: the viewer must not lose the main person)
+    elif who and state["strangers"] >= (1 if here[3] else 2) and d["act"] in ("talk", "walk", "think", "desk", "make", "eat", "call", "search", "thing", "belt", "tv", "buried", "alone") and d.get("way") != "hold" and not d.get("gag"):
+        d["who"] = who                      # (at most every second shot when the storyboard names the person, else every third)
         d["voice"] = None
         state["strangers"] = 0
         return
+    if state.get("suit"):
+        d["suit"] = state["suit"]           # (a new chapter, new clothes)
     state["strangers"] += 1
     if place in stagecraft.HATS and d["act"] not in ("loop", "open"):
         d["hat"] = list(stagecraft.HATS[place])
 
 
+SUITS = ("#7a2f3d", "#2f6b4f", "#5a4a8a", "#8a5a2b", "#1f6f8a", "#3c3f4a", "#b4552d")      # what the main person wears from the second chapter on
 OPENINGS = ("stand", "round", "near", "crowd", "giant", "fall")                 # toy/acts.py loop() and open_()
 LAYOUTS = ("face", "giant", "hold", "duel", "peek", "crowd", "point")         # toy/acts.py cover()
 

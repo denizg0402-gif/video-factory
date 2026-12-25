@@ -1043,15 +1043,23 @@ def ask(prompt, check):
 
 DULL = ("question", "warning", "stamp_no", "stamp_rejected", "star", "chart_up", "chart_down", "calendar", "clock", "contract",
         "note", "globe", "newspaper", "envelope", "lightbulb", "magnifier")
+FAINT = ("cash", "coins", "briefcase", "store", "factory", "bank", "door", "gavel", "lock", "shield", "trophy", "house", "key", "clock", "map", "microphone")      # said in every business story: they count only when the writer marked them
 
 
 def cover_objects(d):
-    """The two things this story is about: the objects the writer let appear most often."""
+    """The two things this story is about. First what the narration and the title keep talking about (25 Dec 2026: a story about diamonds had
+    a chart and a door on its covers, because nobody had marked the word 'diamond'), then the objects the writer let appear most often."""
     count = {}
+    title = str(d.get("title") or d.get("topic") or "") + " " + " ".join(" ".join(c) for c in d.get("covers") or [])
+    for text, worth in [(s.get("narration", ""), 1.0) for s in scenes_of(d)] + [(title, 12.0)]:
+        for w in re.findall(r"[a-z]+", text.lower()):
+            n = objects.KEYWORDS.get(w)
+            if n and n not in DULL and n not in FAINT:
+                count[n] = count.get(n, 0) + worth
     for s in scenes_of(d):
         for m in s.get("pops") or []:
             n = objects.ALIAS.get(m[1], m[1])
-            count[n] = count.get(n, 0) + (1 if n in DULL else 3)
+            count[n] = count.get(n, 0) + (0.5 if n in DULL else 1 if n in FAINT else 3)
     return sorted(count, key=lambda n: -count[n])[:2]
 
 

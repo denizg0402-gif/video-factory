@@ -35,6 +35,8 @@ WRITE = (
     "What fails: a bare number ('75 MILLION'), a label ('FURBY SALES', 'THE RISE'), hype words, office words, "
     "anything a 13-year-old must think about. A number is good only when the cover says what is strange about "
     "it ('$35 TOY / SOLD FOR $300').\n"
+    "The stranger sees only these words, one picture and a small plate with the name. He must know at once WHICH THING it is about: "
+    "'STONES / NEVER RETURNED' fails (what stones?), '4 WORDS / SOLD DIAMONDS' works. Use the everyday word for the thing.\n"
     "Never write a claim the script does not support, never exaggerate ('dead', 'destroyed', 'stole' only when "
     "that really happened). Do not repeat the title's words; add a second surprise.\n")
 
@@ -112,7 +114,7 @@ def judge(ask, covers, name, title, script, sheet=""):
     prompt = ("You are two people. First a sceptical fact checker: for each cover, would the average viewer "
               "understand something that is NOT true according to the script and fact sheet? Then it is false. "
               "Then a tired 30-year-old scrolling YouTube at night in the US: how much does he want to click "
-              "(1-10)? Confusing or boring = low. And say what the cover is about: 'main' = the central event or question of the whole "
+              "(1-10)? Confusing or boring = low; if he cannot tell from the words and the name which thing it is about, at most 4. And say what the cover is about: 'main' = the central event or question of the whole "
               "video, 'side' = a detail that only one or two scenes mention. And is it correct, natural English, a phrase a native speaker would say "
               "out loud ('$12 BILLION MILLION DOLLAR DAY' is not)?\n"
               f"STORY: {name}\nTITLE SHOWN NEXT TO IT: {title}\n{sheet[:3500]}\nSCRIPT:\n{script[:10000]}\nCOVERS:\n{lst}\n"

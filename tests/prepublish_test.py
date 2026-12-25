@@ -36,6 +36,7 @@ own = [(os.path.basename(p), c, P.wording(" ".join(c), P.vocabulary(open(p, enco
 check("every cover of our own library passes", not [x for x in own if x[2]], [x for x in own if x[2]][:4])
 
 check("hashtags leave the title", P.clean_title("The $12\u202fBillion Mystery Behind Spotify\u2019s Rise #business #brandstory #bus...") == "The $12 Billion Mystery Behind Spotify\u2019s Rise")
+check("one s is enough", P.clean_title("Inside De Beers's Vaults") == "Inside De Beers' Vaults" and P.clean_title("McDonald's Lost") == "McDonald's Lost" and P.clean_title("Apple's Boss's Plan") == "Apple's Boss' Plan")
 check("a number sign that means something stays", P.clean_title("How He Became #1 in Sales") == "How He Became #1 in Sales")
 long_ = "How a Tiny Family Bakery in a Village Nobody Knew Became the Biggest Supplier of the Whole Country and Then Lost Everything"
 check("a long title ends with a whole word", len(P.clean_title(long_, 95)) <= 95 and P.clean_title(long_, 95).split()[-1] in long_.split() and P.clean_title(long_, 95).split()[-1].upper() not in P.LOOSE, P.clean_title(long_, 95))

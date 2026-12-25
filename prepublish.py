@@ -133,6 +133,7 @@ def clean_title(text, limit=100):
     t = str(text or "").translate(str.maketrans({"\u00a0": " ", "\u2007": " ", "\u2009": " ", "\u202f": " ", "\u2010": "-", "\u2011": "-", "\u2012": "-"}))
     t = re.sub(r"(?<!\w)#(?!\d+\b)\w[\w-]*(?:\.{3}|\u2026)?", " ", t)           # '#business', '#bus...' ('C#' and '#1' stay)
     t = re.sub(r"\s+([,.!?:;])", r"\1", " ".join(t.split()))
+    t = re.sub(r"(?<=[a-z]s)(['\u2019])s\b", r"\1", t)                         # 'De Beers's vaults' -> 'De Beers' vaults'
     return shorten(t.rstrip(" #|-\u2013\u2014,:;"), limit)
 
 

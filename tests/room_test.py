@@ -243,5 +243,7 @@ cast = json.load(open(room.CAST_FILE))
 check("the audition ranks who can write", cast["ranked"][0] == "gemini:gemini-3.8-flash" and "points" in cast["rows"][cast["ranked"][0]], cast)
 check("the room asks the new cast", room.writers()[0] == "gemini:gemini-3.8-flash")
 
+_d = {"title": "Inside De Beers' Diamond Vaults", "chapters": [{"scenes": [{"narration": "De Beers locked diamonds in vaults. Diamonds were common.", "pops": [("price", "chart_down", 0), ("x", "door", 0)]}]}]}
+check("the cover shows what the story is about, not a chart or a door", room.cover_objects(_d)[0] == "ring", room.cover_objects(_d))
 print("\nroom:", "ALL OK" if not bad else f"{bad} FAILED")
 sys.exit(1 if bad else 0)
