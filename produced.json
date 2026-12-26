@@ -179,5 +179,27 @@
   "views": 0,
   "likes": 0,
   "age_days": 0
+ },
+ {
+  "date": "2026-12-26",
+  "kind": "short",
+  "title": "How Webvan’s $396 Million VC Bet Turned Into a $800 M Disaster",
+  "alt_titles": [
+   "How Webvan Delivered Groceries in 30-Minute Slots, Burning $800 M"
+  ],
+  "angle": "THE COLLAPSE: how a giant fell",
+  "brand": "Webvan",
+  "niche": "business",
+  "style": {
+   "cover": [
+    "duel"
+   ],
+   "face": "amazed",
+   "ground": "office",
+   "opening": "fall",
+   "place": "office",
+   "palette": "#e08a1e"
+  },
+  "look": "3d"
  }
 ]
