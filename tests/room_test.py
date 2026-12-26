@@ -256,5 +256,27 @@ for _ in range(4):
         pass
 check("a writer who says nothing twice is not asked again in this run", len(_asked) == 2, _asked)
 room._dead.clear()
+import main as _main  # noqa: E402
+_seen = []
+_main.room.open_today, _main.choose_short = (lambda: True), (lambda used: (_ for _ in ()).throw(SystemExit("no exam today")))
+_main.told, _main.old_short = (lambda: []), (lambda *a, **k: _seen.append("older team") or {})
+class _S:
+    def log(self, *a, **k):
+        pass
+try:
+    _main.write_short(library.reserved(), _S())
+except SystemExit as e:
+    _seen.append(str(e)[:30])
+check("a finished script of the shelf comes before the older team", _seen and _seen[0].startswith("writers' room"), _seen)
+_d = {"writer": "w", "chapters": [{"scenes": [{"narration": " ".join(["word"] * 20)} for _ in range(6)]}]}       # 120 words
+_long = "\n".join(f"#{k} " + " ".join(["longer"] * 24) for k in range(1, 7))
+room.talk = lambda prompt, ok, **k: (ok(_long), "w")
+room.code_facts, ear.score = (lambda d, p: []), (lambda s: 90)
+_ok = room.rewrite(_d, {"facts": []}, {1: ["x"]}, "short", "n", "w")
+check("a rewrite that makes a Short too long is not taken", not _ok and room.words_of(_d) == 120, room.words_of(_d))
+_d["chapters"][0]["scenes"] = [{"narration": " ".join(["word"] * 25)} for _ in range(6)]                     # 150 words: already too long
+_short = "\n".join(f"#{k} " + " ".join(["brief"] * 16) for k in range(1, 4))
+room.talk = lambda prompt, ok, **k: (ok(_short), "w")
+check("one that shortens it is", room.rewrite(_d, {"facts": []}, {1: ["x"]}, "short", "n", "w") and room.words_of(_d) == 123, room.words_of(_d))
 print("\nroom:", "ALL OK" if not bad else f"{bad} FAILED")
 sys.exit(1 if bad else 0)

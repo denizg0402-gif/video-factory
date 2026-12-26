@@ -52,7 +52,7 @@ main.WORK.mkdir()
 calls = []
 
 
-def fake_read(name, texts, moods=(), out="work", prefix="", woman=False, minutes=None):
+def fake_read(name, texts, moods=(), out="work", prefix="", minutes=None):
     calls.append(name)
     if name == os.environ.get("BROKEN"):
         return None
@@ -86,6 +86,9 @@ except SystemExit as e:
     got = str(e)
 check("when the web voice is gone, our own voices take over", calls == ["kokoro", "chatterbox"] and isinstance(got, list) and len(got) == 2, (calls, got))
 os.environ.pop("VOICE_ENGINE")
+with open(os.path.join(ROOT, "voicebox_worker.py"), encoding="utf-8") as fh:
+    _src = fh.read()
+check("nobody asks for a voice that is not in our package", 'VOICE = "am_michael"' in _src and "voice=VOICE" in _src and "af_" not in _src)
 check("the setting is read", v.engine() in ("edge",) + v.ENGINES and json.load(open(os.path.join(ROOT, "toy", "settings.json"))).get("voice", "edge") in ("edge",) + v.ENGINES)
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)

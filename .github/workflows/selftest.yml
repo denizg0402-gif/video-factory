@@ -123,3 +123,5 @@ jobs:
         run: python tests/gates_test.py
       - name: Strategist test (careful niche drift, no repeated stories)
         run: python tests/strategy_test.py
+      - name: Titles in the languages of Europe
+        run: python tests/languages_test.py

@@ -212,6 +212,20 @@ check("nobody is shown who contradicts the sentence", [stagecraft.fits(*x) for x
       [stagecraft.fits("customer", "The Michelin brothers gave them a free book.")])
 
 
+check("the headline goes before big letters come", [toyplan.hook_end([dict(act=a, t0=t) for a, t in x]) for x in (
+    [("loop", 0), ("talk", 1.9), ("number", 5.0)], [("loop", 0), ("number", 1.9)], [("number", 0.0)], [("loop", 0), ("year", 2.8)])] == [2.9, 1.85, 0.0, 2.75])
+_o = dict(library.as_short(library.load(library.files("short")[0])))
+_s = [dict(s) for s in _o["scenes"]]
+_s[0]["chart"] = {"type": "counter", "points": [["COPIES", 250]]}
+_s[1]["narration"] = "She sold them herself, and she drew every picture. She never asked anybody."
+_c = main.make_cast(dict(_o, cast={"main": {"gender": "female", "gender_checked": True, "hair": "long"}}), 1920, 1080)
+_v = [(*spoken(s["narration"], 2.7), None) for s in _s]
+_r = toyplan.build(_s, _v, _c, _o["title"], _o.get("brand", ""), (), None, vertical=True)
+_f = [x for x in _r["plan"]["shots"] if x["act"] != "cover"]
+check("a Short opens with a person, not with a number under the headline", _f[0]["act"] == "loop" and _r["hook_end"] <= 2.9, (_f[0]["act"], _r["hook_end"]))
+check("'she' is the heroine herself, not another woman", not [x for x in _f if x.get("who") == "woman"], [x.get("who") for x in _f])
+
+
 def years(works, n=100):
     films = []
     for _ in range(n):

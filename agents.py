@@ -1908,19 +1908,24 @@ def headlines(ask, scenes, sheet="", n=2, gap=6, skip=(0,)):
     return done
 
 
-LANGS = {"es": "Spanish", "pt": "Portuguese (Brazil)", "fr": "French", "de": "German"}
+# Titles in the languages of the most populous European countries (owner, 26 Dec 2026; Eurostat, 1 Jan 2026, million people: Germany 83.5,
+# France 69.1, Italy 58.9, Spain 49.6, Poland 36.3, then Ukraine, Romania 19, the Netherlands 18, Portugal 11 - and with it Brazil).
+# The United Kingdom and Ireland read the English title. Russian is left out: YouTube is blocked and pays nothing there.
+LANGS = {"de": "German", "fr": "French", "it": "Italian", "es": "Spanish", "pl": "Polish", "uk": "Ukrainian", "ro": "Romanian", "nl": "Dutch",
+         "pt": "Portuguese (Brazil)"}
 
 
 def delocalize_numbers(text):
-    """Spanish, Portuguese, French and German write 100,000 as 100.000 / 100 000 and 15.50 as 15,50. Turns
+    """Most European languages write 100,000 as 100.000 / 100 000 and 15.50 as 15,50. Turns
     those back into English form so the number check compares like with like (it used to reject 3 of 4
     good translations)."""
     s = str(text or "")
     s = re.sub(r"(?<=\d)[\u00a0\u202f ](?=\d{3}\b)", "", s)            # 100 000 -> 100000
     s = re.sub(r"(?<=\d)\.(?=\d{3}(?:\D|$))", "", s)                   # 100.000 -> 100000
     s = re.sub(r"(?<=\d),(?=\d{1,2}(?:\D|$))", ".", s)                  # 15,50 -> 15.50
-    s = re.sub(r"(\d)\s?(Mrd\.?|mil millones|bilhões|bilhão|milliards?)", r"\1 billion", s, flags=re.I)
-    s = re.sub(r"(\d)\s?(Mio\.?|millones|milhões|milhão|millions?)\b", r"\1 million", s, flags=re.I)
+    s = re.sub(r"(\d)\s?(Mrd\.?|Milliarden?|mil millones|bilhões|bilhão|bilhoes|milliards?|miliard[aioyeów]*|mld\.?|мільярд\w*|млрд\.?|miljard\w*)", r"\1 billion", s, flags=re.I)
+    s = re.sub(r"(\d)\s?(Mio\.?|Millionen|millones|milhões|milhão|millions?|milion[aeiyów]*|milioane|mln\.?|мільйон\w*|млн\.?|miljoen\w*)(?!\w)", r"\1 million", s, flags=re.I)
+    s = re.sub(r"(\d)\s?(mil|mila|mille|mii|Tausend|tys\.?|тис\.?|тисяч\w*|tysi[aęą]c\w*|duizend)(?!\w)", r"\1 thousand", s, flags=re.I)
     return s
 
 
@@ -1928,13 +1933,13 @@ def _proofread(ask, title, description, out):
     """A second pair of eyes for the translations: 'Elf' became 'Elch' (a moose!) in German and Furby's owl a
     crow ('corvo') in Portuguese on 21-22 Dec 2026. A language the proofreader does not confirm is dropped:
     those viewers then simply see the English title."""
-    prompt = ("You are four native proofreaders (Spanish, Brazilian Portuguese, French, German). Compare each "
+    prompt = (f"You are native proofreaders ({', '.join(LANGS[k] for k in out)}). Compare each "
               "translation with the English original. Fix wrong words (a wrong animal or object, a false friend), "
               "wrong gender or grammar, and translated names: brand, product and film names stay in English. Give "
               "the corrected text; ok=false only when you cannot repair it.\n"
               f"ENGLISH TITLE: {title}\nENGLISH DESCRIPTION: {description[:900]}\nTRANSLATIONS: "
               + json.dumps(out, ensure_ascii=False) +
-              "\nReturn ONLY JSON: {\"es\": {\"ok\": true, \"title\": \"...\", \"description\": \"...\"}, ...}")
+              f"\nReturn ONLY JSON, one entry for each of {', '.join(out)}: " + "{\"" + next(iter(out)) + "\": {\"ok\": true, \"title\": \"...\", \"description\": \"...\"}, ...}")
     try:
         data = ask(prompt, lambda d: any(isinstance(d.get(k), dict) for k in out))
     except (Exception, SystemExit) as e:  # noqa: BLE001
@@ -1953,30 +1958,43 @@ def _proofread(ask, title, description, out):
     return good
 
 
-def translate_meta(ask, title, description, keep=()):
+def translate_meta(ask, title, description, keep=(), only=()):
     """Title + description in other languages: YouTube shows them to viewers who use those languages
-    (the video stays English). Returns {lang: {"title", "description"}} or {} - never blocks a video."""
+    (the video stays English). Returns {lang: {"title", "description"}} or {} - never blocks a video.
+    Asked in two groups: a long answer that breaks off then costs half of the languages, not all. only: just these languages."""
     title, description = str(title).strip(), str(description).strip()
-    if not title:
+    want = [k for k in LANGS if not only or k in only]
+    if not title or not want:
         return {}
+    size = 5 if len(want) <= 5 else (len(want) + 1) // 2
+    out = {}
+    for k in range(0, len(want), size):
+        out.update(_translate(ask, title, description, keep, want[k:k + size]))
+    print(f"Agent 'translator': titles in {len(out)} languages ({', '.join(out)})")
+    return out
+
+
+def _translate(ask, title, description, keep, want):
     names = [str(n) for n in dict.fromkeys(keep) if n and str(n).lower() in title.lower()]
     prompt = ("Translate this YouTube title and description of an English animated business-story video into: "
-              + ", ".join(f"{k} = {v}" for k, v in LANGS.items()) + ". Keep brand names, numbers and the curiosity "
+              + ", ".join(f"{k} = {LANGS[k]}" for k in want) + ". Keep brand names, numbers and the curiosity "
               "of the title; natural, catchy wording as a native YouTuber would write it, not word for word. "
               "Titles at most 90 characters. " + (f"Keep these names exactly as they are: {', '.join(names)}. "
                                                   if names else "") + "\nTITLE: " + title + "\nDESCRIPTION: " + description[:900] +
-              "\nReturn ONLY JSON: {\"es\": {\"title\": \"...\", \"description\": \"...\"}, ...}")
+              f"\nReturn ONLY JSON, one entry for each of {', '.join(want)}: " + "{\"" + want[0] + "\": {\"title\": \"...\", \"description\": \"...\"}, ...}")
     try:
-        data = ask(prompt, lambda d: sum(1 for k in LANGS if isinstance(d.get(k), dict)) >= 3)
+        data = ask(prompt, lambda d: sum(1 for k in want if isinstance(d.get(k), dict)) >= max(1, len(want) - 1))
     except (Exception, SystemExit) as e:  # noqa: BLE001
         print("Agent 'translator' skipped:", str(e)[:100])
         return {}
     known = _numbers(title + " " + description)
     first = {k: {"title": str(data[k].get("title", "")), "description": str(data[k].get("description", ""))}
-             for k in LANGS if isinstance(data.get(k), dict)}
+             for k in want if isinstance(data.get(k), dict)}
+    if not first:
+        return {}
     data = _proofread(ask, title, description, first)
     out = {}
-    for k in LANGS:
+    for k in want:
         v = data.get(k)
         if not isinstance(v, dict):
             continue
@@ -1989,7 +2007,6 @@ def translate_meta(ask, title, description, keep=()):
             print(f"Agent 'translator': {k} title rejected: {t[:60]}")
             continue
         out[k] = {"title": t, "description": d[:3000] if _nums_ok(delocalize_numbers(d), known) else ""}
-    print(f"Agent 'translator': titles in {len(out)} languages ({', '.join(out)})")
     return out
 
 

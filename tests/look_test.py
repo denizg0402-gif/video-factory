@@ -139,15 +139,15 @@ check("every emotion has body language", all(e in rig.MOTION for e in rig.EMOTIO
 check("arms are a bit shorter (more natural)", 0.17 <= rig._arm_geom.__defaults__[0] <= 0.19)
 
 import main  # noqa: E402
-check("a woman's story is told by a woman",
+check("a woman's story shows a woman",
       main.story_gender("Sara Blakely cut the feet off her pantyhose. She had $5,000 and her idea.") == "female")
-check("a man's story keeps the male narrator",
+check("a man's story shows a man",
       main.story_gender("Robert May wrote the poem. His boss doubted him, but he kept going.") == "male")
 check("unclear script: the writer's hint decides", main.story_gender("The company grew fast.", "female") == "female")
 d = {"cast": {"main": {"gender": "male"}},
      "scenes": [{"narration": "Estee Lauder mixed creams in her kitchen."}, {"narration": "She sold them herself."}]}
-check("the script beats a wrong guess from the writer", main.narrator_for(d) == main.NARRATOR_FEMALE
-      and main.PIPER["gender"] == "female")
+check("the channel has one narrator, also for a woman's story", main.narrator_for(d) == main.NARRATOR and main.PIPER["gender"] == "male")
+check("the script beats a wrong guess from the writer", d["cast"]["main"]["gender"] == "female")
 check("picture and thumbnail follow the same decision", main.main_look(d)["gender"] == "female")
 d2 = {"cast": {}, "chapters": [{"scenes": [{"narration": "He built Nokia's phones; his team laughed."}]}]}
 check("long videos (chapters) are read too", main.narrator_for(d2) == main.NARRATOR)

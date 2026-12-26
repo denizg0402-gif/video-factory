@@ -422,6 +422,18 @@ def schedule_public(tok, vid, body, when):
     r.raise_for_status()
 
 
+def take_back(tok, vid):
+    """A finished video that must not go public after all: private, without a date. Nothing is deleted. Returns the state YouTube reports."""
+    head = {"Authorization": f"Bearer {tok}"}
+    r = _call("PUT", f"{API}/videos", params={"part": "status"}, headers=head, timeout=30,
+              json={"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
+    r.raise_for_status()
+    r = _call("GET", f"{API}/videos", params={"part": "status", "id": vid}, headers=head, timeout=30)
+    r.raise_for_status()
+    s = ((r.json().get("items") or [{}])[0].get("status")) or {}
+    return f"{s.get('privacyStatus')}, date: {s.get('publishAt') or 'none'}"
+
+
 def set_localizations(tok, vid, loc):
     """Translated title/description for viewers in other languages (the video itself stays English)."""
     loc = {k: {"title": clean_title(v["title"], ""),

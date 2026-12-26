@@ -67,8 +67,6 @@ def told():
 
 # one narrator for every video: a recognisable voice builds a channel (and random voices look like a content farm)
 NARRATOR = os.environ.get("NARRATOR_VOICE") or "en-US-AndrewNeural"  # empty GitHub variable = default
-# a woman's story is told by a woman: Ava is the female partner voice of Andrew (same warm, conversational style)
-NARRATOR_FEMALE = os.environ.get("NARRATOR_VOICE_FEMALE") or "en-US-AvaNeural"
 SHE = re.compile(r"\b(she|her|hers|herself)\b", re.I)
 HE = re.compile(r"\b(he|him|his|himself)\b", re.I)
 
@@ -113,10 +111,10 @@ def settle_gender(data):
 
 
 def narrator_for(data):
-    """Narrator voice that matches the main character (the backup voice follows too)."""
-    g = settle_gender(data)
-    PIPER["gender"] = g
-    return NARRATOR_FEMALE if g == "female" else NARRATOR
+    """One narrator for every video (owner, 24 Dec 2026: voice 3). The main character's gender only decides the picture. Until 26 Dec a
+    woman's story asked for a woman's voice, which our own voice package does not have: the web voice read the video."""
+    settle_gender(data)
+    return NARRATOR
 
 
 FALLBACK_QUERIES = ["city skyline", "business meeting", "stock market screen", "busy street", "office work"]
@@ -524,7 +522,7 @@ def own_voice(texts, name, prefix, tail, moods):
     """The whole script with one of our own voices (voicebox.py), in the form voice_scene() gives. None when it does not work."""
     if os.environ.get("NO_VOICEBOX"):
         return None
-    got = voicebox.read(name, texts, moods, WORK, prefix + "own_", woman=PIPER.get("gender") == "female")
+    got = voicebox.read(name, texts, moods, WORK, prefix + "own_")
     if not got:
         return None
     out = []
@@ -572,7 +570,7 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def write_ass(words, path, hook_text="", skip=(), mute=()):
+def write_ass(words, path, hook_text="", skip=(), mute=(), hook_end=2.9):
     stats = [st for st in fx.find_stats(words, min_gap=5.0, start_after=3.2)
              if not re.fullmatch(r"(?:[A-Z]+ )?(1[89]|20)\d\d", st[1])  # a year alone says nothing
              and not any(a - 0.5 <= st[0] <= b for a, b in skip)]  # no pop-ups on top of charts
@@ -604,9 +602,9 @@ def write_ass(words, path, hook_text="", skip=(), mute=()):
                 parts.append("{\\c&H00FFFF&\\fscx118\\fscy118\\t(0,100,\\fscx110\\fscy110)}" + tok
                              + "{\\c&HFFFFFF&\\fscx100\\fscy100}" if j == k else tok)
             lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{' '.join(parts)}")
-    if hook_text:
+    if hook_text and hook_end >= 0.8:
         hook = fx.ass_safe(hook_text.upper())
-        lines.append(f"Dialogue: 2,{ass_time(0)},{ass_time(2.9)},Hook,,0,0,0,,"
+        lines.append(f"Dialogue: 2,{ass_time(0)},{ass_time(hook_end)},Hook,,0,0,0,,"
                      "{\\fad(0,300)\\fscx80\\fscy80\\t(0,180,\\fscx105\\fscy105)\\t(180,320,\\fscx100\\fscy100)}" + hook)
     for t0, t1, text in fx.stat_events(stats, dur=1.6):
         lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Stat,,0,0,0,,{text}")
@@ -783,7 +781,8 @@ def write_short(used, S, strict=False):
             print("Writers' room:", str(e)[:200])
             S.log("content", "Yazar odası", "warn", f"bugün senaryo çıkmadı: {str(e)[:120]}")
             gates.remember_failed(history_entry(pick.get("brand"), pick.get("topic"), pick) if chosen and chosen[0] else "")
-            if strict or library.shelf("short", used) or bank.files("short"):
+            # (told(), not `used`: there the stories of the shelf are marked as taken. Until 26 Dec 2026 the shelf looked empty here and the older team wrote)
+            if strict or library.shelf("short", told()) or bank.files("short"):
                 raise SystemExit(f"writers' room: {str(e)[:150]}") from None
     if strict:
         raise SystemExit("the writers' room is closed or has no story")
@@ -1110,7 +1109,8 @@ def main():
     if toyfilm.on("short"):   # the toy studio gets its own plan of the same story; without it this 2D video goes out
         try:
             toyfilm.prepare("short", data["scenes"], voiced, cast, data, offset, WORK / "voice.wav", music,
-                            lambda path, mute, _plates: write_ass(all_words, path, data.get("hook_text", ""), [(0.0, 1e9)], mute))
+                            lambda path, mute, _plates: write_ass(all_words, path, data.get("hook_text", ""), [(0.0, 1e9)], mute,
+                                                                  data.get("_hook_end", 2.9)))
         except Exception as e:  # noqa: BLE001
             print("::warning title=No 3D plan::" + repr(e)[:300])
             shutil.rmtree(toyfilm.DIR, ignore_errors=True)

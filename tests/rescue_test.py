@@ -133,6 +133,11 @@ got = rescue.apply_fixes("tok", sf, "fx.json")
 check("a hand-written correction is applied once", len(got) == 1 and puts[0]["snippet"]["title"] == "New Title"
       and puts[0]["localizations"]["de"]["title"] == "Neu" and rescue.apply_fixes("tok", sf, "fx.json") == [])
 
+rescue.take_back = lambda tok, vid: "private, date: none"
+_o, _s = [], {"rescue": [{"id": "B"}]}
+rescue._fix_one("t", _s, "B", {"take_back": True}, _o)
+check("a video can be taken back before its hour, nothing is deleted", _o == ["geri alındı (B): private, date: none"] and _s["rescue"][0]["done"] == "taken back", _o)
+
 # a cover YouTube refuses today is kept and tried again (once it is taken, the copy is gone)
 os.makedirs("rescue", exist_ok=True)
 open("cov.jpg", "wb").write(b"jpg")

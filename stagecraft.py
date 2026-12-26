@@ -106,6 +106,9 @@ MEN = re.compile(r"\b(he|his|him|brothers?|men|man|father|sons?|husband|grandfat
 WOMEN = re.compile(r"\b(she|her|hers|wom[ea]n|wife|mother|sisters?|daughters?|girls?|girlfriend|grandmother|queen|actress|lad(?:y|ies)|businesswom[ea]n)\b", re.I)
 
 
+OTHER_WOMAN = re.compile(r"\b(women|wife|mother|sisters?|daughters?|girls?|girlfriend|grandmother|queen|actress|ladies|another woman|a woman)\b", re.I)
+
+
 def fits(who, text):
     """The same person, or one who does not contradict the sentence: 'the Michelin brothers' is not a picture of a woman."""
     text = str(text or "")

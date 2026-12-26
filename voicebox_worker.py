@@ -20,13 +20,16 @@ def speakable(text):
     return " ".join(str(text).replace("3M", "three M").replace("&", "and").replace("\u2019", "'").split())
 
 
-def speaker(name, woman):
+VOICE = "am_michael"          # the channel's narrator; the only voice in our package, so nothing else may be asked for
+
+
+def speaker(name):
     if name == "kokoro":
         from kokoro import KPipeline
         pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
 
         def say(text, mood, seed):
-            parts = [r.audio.numpy() for r in pipe(text, voice="af_heart" if woman else "am_michael", speed=1.06 + PACE.get(mood, 0.0) + 0.02 * (seed % 10))]
+            parts = [r.audio.numpy() for r in pipe(text, voice=VOICE, speed=1.06 + PACE.get(mood, 0.0) + 0.02 * (seed % 10))]
             return np.concatenate(parts), 24000
         return say
     import torch
@@ -61,7 +64,7 @@ def main():
     with open(sys.argv[1], encoding="utf-8") as fh:
         job = json.load(fh)
     t0 = time.time()
-    say = speaker(job["engine"], job.get("woman"))
+    say = speaker(job["engine"])
     from faster_whisper import WhisperModel
     ears = WhisperModel("small.en", device="cpu", compute_type="int8")
     print(f"VOICE ready after {time.time() - t0:.0f} s", flush=True)

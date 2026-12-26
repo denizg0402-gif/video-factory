@@ -724,7 +724,8 @@ def rewrite(d, pick, by, kind, name, mid, extra=()):
                     taken += 1
         c["scenes"] = out
     bad1, ear1, w1 = len(code_facts(d, pick)), ear.score(scenes_of(d)), words_of(d)
-    worse = bad1 > bad0 or ear1 < ear0 - 6 or not n["lo"] * 0.85 <= w1 <= n["hi"] * 1.08
+    # (26 Dec 2026: 101 -> 129 -> 140 words, and a good script failed the exam only because it had become too long)
+    worse = bad1 > bad0 or ear1 < ear0 - 6 or w1 < n["lo"] * 0.85 or (w1 > n["hi"] and w1 >= w)
     print(f"Room: {taken} scenes rewritten, ear {ear0:.0f} -> {ear1:.0f}, unproven {bad0} -> {bad1}, words {w} -> {w1}"
           + (" - NOT taken" if worse else ""))
     if worse:
@@ -990,6 +991,18 @@ def make(pick, kind, name, S=None, seed=None, want=None):
             break
         if not rewrite(d, pick, again, kind, name, d["writer"], ear.advice(scenes_of(d))):
             break
+    cut = False
+    for _ in range(2):                    # too long for its kind of video: only that is repaired
+        if words_of(d) <= SIZE[kind]["hi"]:
+            break
+        was = words_of(d)
+        long_ones = sorted(range(len(scenes_of(d))), key=lambda i: -len(scenes_of(d)[i]["narration"].split()))[:3 if kind == "short" else 10]
+        cut = rewrite(d, pick, {i + 1: ["Too long. Say the same in two thirds of the words: drop side facts, keep the turn at the end."] for i in long_ones},
+                      kind, name, d["writer"]) or cut
+        log("Uzunluk", "ok" if words_of(d) <= SIZE[kind]["hi"] else "warn", f"{was} -> {words_of(d)} kelime")
+    if cut:                               # what was said anew has to be true as well
+        ok, note, _ = fact_desk(d, pick, kind, name)
+        log("Doğruluk hakemi", "ok" if ok else "fail", "kısaltılan metin yeniden kontrol edildi: " + note)
     full = words_of(d)
     for i, s, _why in code_facts(d, pick):  # nothing unproven leaves the room
         gates._cut(scenes_of(d), i, s)

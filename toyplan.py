@@ -470,7 +470,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     colors = _hexes(brand, seed)
     text = " ".join(s.get("narration") or "" for s in scenes).lower()
     festive = "christmas" in text or "santa" in text
-    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}, "opening": [], "wide": not vertical, "thing": None, "items": 0, "others": 0, "strangers": 2, "who": ""}
+    state = {"objects": {"scene": 0, "last": {}, "count": {}}, "shown": {}, "said": set(), "last": "", "year": None, "deals": 0, "frame": "", "since_walk": 0, "stage": seed, "plays": {}, "opening": [], "wide": not vertical, "thing": None, "items": 0, "others": 0, "strangers": 2, "who": "", "main": cast["main"].look.get("gender", "male")}
     total = sum(v[1] for v in voiced)
     w, h = (1080, 1920) if vertical else (1920, 1080)
     shots, offset = [], 0.0
@@ -499,7 +499,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         base = dict(place=place, mood=mood, set_seed=seed % 97 + sum(ord(c) for c in place), colors=colors, festive=festive, emo=emo)
         pieces = []
         chart = sc.get("chart")
-        if isinstance(chart, dict) and chart.get("points"):
+        opener = i == 0 and vertical        # the headline stands at the top for up to three seconds: no big number or newspaper under it
+        if isinstance(chart, dict) and chart.get("points") and not opener:
             pts = [[str(p[0]), float(p[1])] for p in chart["points"]]
             if len(pts) > 4:                # four towers tell the story: the first, the highest, the last and one between
                 top = max(range(len(pts)), key=lambda k: pts[k][1])
@@ -516,7 +517,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
             else:
                 pieces.append((0.0, split, dict(act="bars", points=pts, title=chart.get("title", ""), prefix=chart.get("prefix", ""), suffix=chart.get("suffix", ""), emo2=emo, at=0.45)))
             head = split
-        elif sc.get("headline"):
+        elif sc.get("headline") and not opener:
             head = next((c for c in scene_mod.cut_points(words, sec) if 2.2 <= c <= 3.4), min(end, 2.8))
             pieces.append((0.0, head, dict(act="news", headline=sc["headline"].get("text") if isinstance(sc["headline"], dict) else str(sc["headline"]), emo2="shocked" if emo in (
                 "sad", "worried", "angry", "shocked") else "amazed", at=0.5)))
@@ -652,10 +653,19 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     mute = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] == "words"]
     free = [(d["t0"], d["t0"] + d["sec"]) for d in shots if d["act"] in ("talk", "walk", "two", "group", "desk", "clock", "queue", "give", "travel", "make", "run", "eat", "smash", "trash")]
     style = {"cover": [c_["layout"] for c_ in covers], "face": covers[0]["emo"], "ground": covers[0]["place"], "opening": shots[0].get("scene", shots[0]["act"]), "place": shots[0]["place"], "palette": covers[0]["colors"][0]}
-    return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free, "style": style}
+    return {"plan": plan, "sfx": sorted(ev), "mute": mute, "free": free, "style": style, "hook_end": hook_end(shots)}
 
 
 STUDIO = {"hero", "number", "share", "words", "year", "bars", "news", "stamp", "trend", "versus", "ask", "scales", "bubble", "podium", "world", "domino", "climb", "door", "alone"}
+HIGH = {"number", "year", "words", "bars", "news", "trend", "money"}      # shots with large letters of their own in the upper half
+
+
+def hook_end(shots, longest=2.9):
+    """The headline of a Short goes when the first shot with its own big letters comes (26 Dec 2026: '250 COPIES' stood under it)."""
+    t = next((d["t0"] for d in shots if d["act"] in HIGH and d["act"] != "cover"), longest)
+    return round(max(0.0 if t < 0.8 else 0.8, min(longest, t - 0.05)), 2)
+
+
 TWO = {"two", "give", "giant", "run", "podium"}         # the main person and another one
 
 
@@ -664,6 +674,8 @@ def _people(d, here, state, rnd, place=""):
     who = here[3] or stagecraft.person(here[1])
     if d["act"] not in TWO:
         who = stagecraft.fits(who, here[1])
+    if who == "woman" and state.get("main") == "female" and not stagecraft.OTHER_WOMAN.search(here[1]):
+        who = ""                            # (26 Dec 2026: half of Beatrix Potter's film showed another woman, because the text said 'she')
     if d["act"] in TWO:
         if d.get("how") != "fight" and who:
             d["other"] = who

@@ -76,6 +76,7 @@ def prepare(kind, scenes, voiced, cast, data, total, voice_wav, music, captions,
     else:                                            # after the first fifth, and once more near the end
         plates = [toyplan.plate_time(r["free"], total, 0.17, 0.45, busy=busy), toyplan.plate_time(r["free"], total, 0.72, 0.95, busy=busy)]
     plates = [p for p in plates if p is not None]
+    data["_hook_end"] = r["hook_end"]
     captions(DIR / "captions.ass", r["mute"], plates)
     fx.sfx_track(r["sfx"] + list(sfx) + [x for p in plates for x in badge.sounds(p)], total, DIR / "sfx.wav")
     shutil.copy(voice_wav, DIR / "voice.wav")

@@ -13,7 +13,7 @@ import os
 import sys
 
 import prepublish
-from upload import API, _call, access_token, load_state, load_token, put_cover, save_state, strip_channel
+from upload import API, _call, access_token, load_state, load_token, put_cover, save_state, strip_channel, take_back
 
 MIN_AGE_DAYS, MAX_AGE_DAYS = 2, 5
 SLOW = {"long": 60, "short": 150}   # fewer views than this after 2 days = it did not take off
@@ -132,6 +132,12 @@ def _fix_one(tok, st, vid, fix, out):
               headers={"Authorization": f"Bearer {tok}"}, timeout=30)
     r.raise_for_status()
     item = (r.json().get("items") or [None])[0]
+    if item and fix.get("take_back"):
+        out.append(f"geri alındı ({vid}): " + take_back(tok, vid))
+        for e in st.get("rescue") or []:
+            if e.get("id") == vid:
+                e["done"] = "taken back"
+        return
     if item and fix.get("thumb") and os.path.exists(fix["thumb"]):
         said = put_cover(tok, st, vid, fix["thumb"])
         out.append(f"kapak ({vid}): " + ("değişti" if said == "ok" else "şimdi olmadı, tekrar denenecek - " + said[:60]))
