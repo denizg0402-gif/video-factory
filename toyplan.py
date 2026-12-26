@@ -625,6 +625,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         line = " ".join(str(x) for x in (list(cover_lines)[k:k + 1] or list(cover_lines)[:1] or [()])[0])
         item = (other or [thing])[0] if k else thing
         layouts = [x for x in LAYOUTS if item or x in ("face", "duel", "crowd", "point")]
+        if vertical:                                    # upright the words stand above the head: a thing held up there cannot be seen
+            layouts = [x for x in layouts if x != "hold"]
         how_ = variety.pick(layouts, "cover", kind_, seed=seed + 3 * k, skip=taken)
         face = variety.pick(cover_faces(line or title), "face", kind_, seed=seed + k)
         ground_ = variety.pick(grounds, "ground", kind_, seed=k, skip=[c_["place"] for c_ in covers])
