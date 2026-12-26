@@ -70,6 +70,12 @@ v.read = fake_read
 os.environ["VOICE_ENGINE"] = "kokoro"
 got = main.voice_all(["one two", "three four"], "x", "t_", moods=["happy", "sad"])
 check("the chosen own voice reads everything", calls == ["kokoro"] and len(got) == 2 and got[0][0][1][0] == "two" and got[0][2].exists() and got[0][1] >= 1.0, (calls, got))
+_paces = []
+v.read = lambda *x, **k: _paces.append(k.get("pace", 1.0)) or fake_read(*x, **k)
+main.voice_all(["one two", "three four"], "x", "t_", most=1.95)
+main.voice_all(["one two", "three four"], "x", "t_", most=42)
+v.read = fake_read
+check("only a Short that is too long is read again, a little faster", len(_paces) == 3 and _paces[0] == 1.0 and 1.0 < _paces[1] <= 1.10, _paces)
 os.environ["VOICE_ENGINE"] = "edge"
 os.environ["BROKEN"] = "kokoro"
 calls.clear()

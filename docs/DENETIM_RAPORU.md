@@ -89,3 +89,7 @@ Peter Rabbit Short'unda bulunan ve düzeltilenler:
 - "She" deyince kahramanın yerine başka bir kadın çıkıyordu; düzeltildi. İki altyazı kelimesi bir an üst üste gelebiliyordu; düzeltildi.
 Başlık ve açıklama dilleri nüfusa göre (Eurostat, 1 Ocak 2026): Almanca, Fransızca, İtalyanca, İspanyolca, Lehçe, Ukraynaca, Rumence, Felemenkçe, Portekizce.
 `languages.py` her gün en yeni videolardan 4 tanesine eksik dillerini ekler; eski videolar da böyle tamamlanır.
+- Seslendirme kusursuz olduğu halde "yirmi bin dolar" ile "$20,000" farklı sayılıp ses çöpe gidiyordu; sayılar artık okundukları gibi karşılaştırılıyor.
+- Short uzunluğu artık söylenen kelimeyle ölçülüyor ("$178 million" altı kelime). Uzun kalırsa bir okuyucu çıkarılacak cümleyi seçiyor, yine uzunsa ses en çok onda bir hızlanıyor.
+- Groq, Gemini ve OpenRouter'ın günlük hakkı biterse dördüncü ücretsiz kaynak (Cloudflare) devreye giriyor. Denendi, 9 dilde çeviri yaptı.
+- Bir gün elle ikinci Short gerekirse: Actions > Shorts > Run workflow > "second". Çalışan bir üretimi iptal etmek 2D sürümü yükletebilir; iptal gerekiyorsa "force cancel" kullanılır.
