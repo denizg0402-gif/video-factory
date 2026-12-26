@@ -86,6 +86,15 @@ except SystemExit as e:
     got = str(e)
 check("when the web voice is gone, our own voices take over", calls == ["kokoro", "chatterbox"] and isinstance(got, list) and len(got) == 2, (calls, got))
 os.environ.pop("VOICE_ENGINE")
+def _heard(s):
+    return [(w, 0.3 * k, 0.3 * k + 0.28) for k, w in enumerate(s.split())]
+
+
+for _said, _written in (("They got twenty thousand dollars from it.", "They got $20 ,000 from it."), ("It burned eight hundred million dollars.", "It burned $800 million."),
+                        ("In nineteen ninety-six he left.", "In 1996 he left."), ("It was five point one billion dollars, up eighty-five percent.", "It was $5.1 billion, up 85%."),
+                        ("one hundred and five men", "105 men"), ("In two thousand one it closed.", "In 2001, it closed.")):
+    check("the same number, written differently: " + _written, voicebox.compare(_said, _heard(_written))[0] == 0)
+check("a wrong number is still a mistake", voicebox.compare("It cost fifteen dollars.", _heard("It cost $50."))[0] > 0.3)
 with open(os.path.join(ROOT, "voicebox_worker.py"), encoding="utf-8") as fh:
     _src = fh.read()
 check("nobody asks for a voice that is not in our package", 'VOICE = "am_michael"' in _src and "voice=VOICE" in _src and "af_" not in _src)

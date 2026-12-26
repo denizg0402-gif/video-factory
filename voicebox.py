@@ -24,8 +24,10 @@ ENGINES = ("kokoro", "chatterbox")
 CHATTERBOX = "git+https://github.com/resemble-ai/chatterbox.git"
 CPU = ["--index-url", "https://download.pytorch.org/whl/cpu"]
 _dead = set()
-NUM = {w: str(k) for k, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
-NUM.update({w: str(k) for w, k in zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10))})
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+BIG = ((10 ** 12, "trillion"), (10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand"), (100, "hundred"))
+NUMBERS = set(ONES) | set(TENS[2:]) | {w for _, w in BIG} | {"point"}
 MONEY = {"dollars", "dollar", "percent", "pounds", "pound", "cents", "euros"}
 
 
@@ -42,14 +44,38 @@ def engine():
 
 
 # ---------------------------------------------------------------- what was said, compared with what should be said
+def aloud(number):
+    """The words of a number as it is said: '20000' -> twenty thousand, '1996' -> nineteen ninety six, '5.1' -> five point one."""
+    whole, _, part = str(number).partition(".")
+    n = int(whole)
+
+    def say(k):
+        if k < 20:
+            return [ONES[k]]
+        if k < 100:
+            return [TENS[k // 10]] + ([ONES[k % 10]] if k % 10 else [])
+        size, name = next(x for x in BIG if k >= x[0])
+        return say(k // size) + [name] + (say(k % size) if k % size else [])
+    if not part and len(whole) == 4 and (1100 <= n < 2000 or 2010 <= n < 2100):      # a year (1500 cars are 'fifteen hundred' as well)
+        out = say(n // 100) + (["hundred"] if n % 100 == 0 else (["oh"] if n % 100 < 10 else []) + say(n % 100))
+    else:
+        out = say(min(n, 10 ** 15 - 1))
+    return out + (["point"] + [ONES[int(c)] for c in part] if part else [])
+
+
 def tokens(text):
-    """[(word as it is compared, index of the script word)]: '15,000 dollars.' -> [('15000', 0)]"""
+    """[(word as it is compared, index of the script word)]: '15,000 dollars.' -> [('fifteen', 0), ('thousand', 0)]. Numbers are compared the
+    way they are said: the script writes 'twenty thousand', the listener writes '$20,000' (26 Dec 2026: a perfect voice was thrown away for that)."""
     out = []
     for k, w in enumerate(str(text).split()):
-        w = re.sub(r"(?<=\d)[,.](?=\d{3})", "", w.lower().replace("\u2019", "'"))
+        w = re.sub(r"(?<=\d),(?=\d{3})", "", w.lower().replace("\u2019", "'"))
         for t in re.findall(r"\d+(?:\.\d+)?|[a-z']+", w):
-            t = NUM.get(t.strip("'"), t.strip("'"))
-            if t and t not in MONEY:
+            t = t.strip("'")
+            if t[:1].isdigit():
+                out += [(x, k) for x in aloud(t)]
+            elif t == "and" and out and out[-1][0] in ("hundred", "thousand", "million"):
+                continue                        # (one hundred and five)
+            elif t and t not in MONEY:
                 out.append((t, k))
     return out
 
@@ -57,7 +83,7 @@ def tokens(text):
 def cost(a, b):
     if a == b:
         return 0.0
-    if a[:1].isdigit() or b[:1].isdigit():
+    if a in NUMBERS or b in NUMBERS:            # fifteen is not fifty
         return 1.0
     return 0.2 if difflib.SequenceMatcher(None, a, b).ratio() >= 0.6 else 1.0      # (a name is written down in many ways)
 
