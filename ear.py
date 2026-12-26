@@ -108,6 +108,35 @@ def report(scenes):
     return out
 
 
+def _said(n):
+    """How many words a whole number is when it is read aloud: 525 -> five hundred twenty five -> 4."""
+    if n < 100:
+        return 1 if n <= 20 or n % 10 == 0 else 2
+    for size in (10 ** 9, 10 ** 6, 1000, 100):
+        if n >= size:
+            return _said(n // size) + 1 + (_said(n % size) if n % size else 0)
+    return 1
+
+
+def spoken(text):
+    """How many words the narrator really says. '$178 million' are two words on paper and six in the ear. (26 Dec 2026: a Short of 122
+    words with many numbers took 50 seconds instead of 40. The narrator needs about 0.345 seconds for one spoken word.)"""
+    total = 0
+    for w in re.sub(r"[-\u2013\u2014/]", " ", str(text or "")).split():
+        m = re.search(r"\d(?:[\d,]*\d)?(?:\.\d+)?", w)
+        if not m:
+            total += 1 if re.search(r"\w|&", w) else 0
+            continue
+        whole, _, part = m.group(0).replace(",", "").partition(".")
+        n = int(whole)
+        if "," not in m.group(0) and not part and len(whole) == 4 and (1100 <= n < 2000 or 2010 <= n < 2100):
+            total += _said(n // 100) + (_said(n % 100) if n % 100 else 1)
+        else:
+            total += _said(min(n, 10 ** 12))
+        total += (1 + len(part) if part else 0) + (1 if re.search(r"[$\u00a3\u20ac%]", w) else 0)
+    return total
+
+
 def score(scenes):
     if not scenes:
         return 0.0

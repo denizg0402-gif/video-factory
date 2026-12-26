@@ -108,6 +108,8 @@ def fake(mid, prompt, temperature=0.9, **kw):
     if "is a script" in prompt:
         return json.dumps({"why": "fine", "weak": [{"scene": 2, "problem": "flat", "idea": "end on the dirt"}]})
     if "table read of your script is over" in prompt:
+        if "Too long" in prompt:
+            return "#2 The smoke of coal made the wallpaper black. This putty took it off.\n"
         return ("#2 People heated with coal, and the smoke made the wallpaper black. You rolled this putty over it. "
                 "The dirt came off, and stayed in your hand.\n")
     if "You are the FACT JUDGE" in prompt:
@@ -268,15 +270,18 @@ try:
 except SystemExit as e:
     _seen.append(str(e)[:30])
 check("a finished script of the shelf comes before the older team", _seen and _seen[0].startswith("writers' room"), _seen)
-_d = {"writer": "w", "chapters": [{"scenes": [{"narration": " ".join(["word"] * 20)} for _ in range(6)]}]}       # 120 words
+_d = {"writer": "w", "chapters": [{"scenes": [{"narration": " ".join(["word"] * 19)} for _ in range(6)]}]}       # 114 words
 _long = "\n".join(f"#{k} " + " ".join(["longer"] * 24) for k in range(1, 7))
 room.talk = lambda prompt, ok, **k: (ok(_long), "w")
 room.code_facts, ear.score = (lambda d, p: []), (lambda s: 90)
 _ok = room.rewrite(_d, {"facts": []}, {1: ["x"]}, "short", "n", "w")
-check("a rewrite that makes a Short too long is not taken", not _ok and room.words_of(_d) == 120, room.words_of(_d))
+check("a rewrite that makes a Short too long is not taken", not _ok and room.words_of(_d) == 114, room.words_of(_d))
 _d["chapters"][0]["scenes"] = [{"narration": " ".join(["word"] * 25)} for _ in range(6)]                     # 150 words: already too long
 _short = "\n".join(f"#{k} " + " ".join(["brief"] * 16) for k in range(1, 4))
 room.talk = lambda prompt, ok, **k: (ok(_short), "w")
 check("one that shortens it is", room.rewrite(_d, {"facts": []}, {1: ["x"]}, "short", "n", "w") and room.words_of(_d) == 123, room.words_of(_d))
+check("numbers count as they are said", [ear.spoken(x) for x in ("one hundred", "$178 million", "In 1900,", "In 1996 he", "$5.1 billion.", "50,000", "85%", "2001")] == [2, 6, 3, 5, 5, 2, 3, 3],
+      [ear.spoken(x) for x in ("one hundred", "$178 million", "In 1900,", "In 1996 he", "$5.1 billion.", "50,000", "85%", "2001")])
+check("a Short that passes takes at most about 40 seconds", room.SIZE["short"]["hi"] * 0.345 <= 41)
 print("\nroom:", "ALL OK" if not bad else f"{bad} FAILED")
 sys.exit(1 if bad else 0)

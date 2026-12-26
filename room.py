@@ -38,7 +38,7 @@ DEFAULT_WRITERS = ["openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.8-flash", "o
 CAST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "writers.json")
 SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1380, 1560), "lo": 1250, "hi": 1850,
                  "facts": 20},
-        "short": {"chapters": "1", "scenes": "6", "per": "12-22", "words": (92, 112), "lo": 78, "hi": 124, "facts": 5}}      # (24 Dec 2026: 35-40 seconds, before it was a minute)
+        "short": {"chapters": "1", "scenes": "6", "per": "12-20", "words": (88, 106), "lo": 80, "hi": 118, "facts": 5}}      # spoken words: 35-40 seconds (owner, 24 Dec 2026)
 _dead = set()    # used up for today or retired
 _silent = {}     # {model: how often it gave an empty answer in this run}
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
@@ -405,7 +405,8 @@ def scenes_of(d):
 
 
 def words_of(d):
-    return sum(len(s["narration"].split()) for s in scenes_of(d))
+    """Words as they are said aloud (ear.spoken): what counts is the time a script takes."""
+    return sum(ear.spoken(s["narration"]) for s in scenes_of(d))
 
 
 def read_words(text, kind):
@@ -728,7 +729,7 @@ def rewrite(d, pick, by, kind, name, mid, extra=()):
         c["scenes"] = out
     bad1, ear1, w1 = len(code_facts(d, pick)), ear.score(scenes_of(d)), words_of(d)
     # (26 Dec 2026: 101 -> 129 -> 140 words, and a good script failed the exam only because it had become too long)
-    worse = bad1 > bad0 or ear1 < ear0 - 6 or w1 < n["lo"] * 0.85 or (w1 > n["hi"] and w1 >= w)
+    worse = bad1 > bad0 or ear1 < ear0 - (10 if w > n["hi"] >= w1 else 6) or w1 < n["lo"] * 0.85 or (w1 > n["hi"] and w1 >= w)
     print(f"Room: {taken} scenes rewritten, ear {ear0:.0f} -> {ear1:.0f}, unproven {bad0} -> {bad1}, words {w} -> {w1}"
           + (" - NOT taken" if worse else ""))
     if worse:
@@ -957,7 +958,7 @@ def make(pick, kind, name, S=None, seed=None, want=None):
         old = json.loads(json.dumps(d["chapters"]))
         if rewrite(d, pick, {}, kind, name, d["writer"], ["Do not touch the scenes that exist. Only ADD scenes (#12a, #12b...) where the story jumps over a moment "
                                                           "a listener would love to hear: how something worked, what somebody did next, an odd true detail."]):
-            if words_of(d) > sum(len(s["narration"].split()) for c in old for s in c["scenes"]):
+            if words_of(d) > sum(ear.spoken(s["narration"]) for c in old for s in c["scenes"]):
                 _, weak, why = table_read([d], kind, d["writer"])
             else:
                 d["chapters"] = old
