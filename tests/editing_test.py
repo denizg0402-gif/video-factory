@@ -147,4 +147,10 @@ check("the last caption ends where the chapter card begins", "0:00:01.20,Default
 check("no caption while the sentence itself fills the screen", not any("laughed" in x for x in rows))
 check("two people in the picture: the question goes above their heads", any("Question," in x and "pos(640,26)" in x and "\\N" not in x for x in rows))
 
+w = [("Kay", 1.0, 1.0), ("had", 1.0, 1.0), ("a", 1.0, 1.3), ("better", 1.3, 1.6), ("name.", 1.6, 2.0)]        # (26 Dec 2026: 'KAY' and 'HAD' for one moment on top of each other)
+for writer, args in ((long_video.write_ass, (w, [], ass, "", (), [])), (__import__("main").write_ass, (w, ass))):
+    writer(*args)
+    times = [x.split(",")[1:3] for x in ass.read_text().splitlines() if x.startswith("Dialogue") and ",Default," in x]
+    check("no word lies on another word", len(times) == 5 and all(a[1] <= b[0] for a, b in zip(times, times[1:])))
+
 sys.exit(1 if FAILS else 0)

@@ -368,15 +368,16 @@ def write_ass(words, chapters, path, opener="", skip=(), extras=(), pops=(), mut
         f"Style: Sub,{fx.big_font_name()},44,&H00FFFFFF,&H000000FF,&H000000E6,&H00000000,{fx.big_bold()},0,0,0,100,100,1,0,3,14,0,9,40,40,40,1\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks = fx.caption_chunks(words, 5)
-    lines = []
+    lines, free = [], 0.0       # free: when the last word went (two words heard at the same moment never lie on top of each other)
     for ci, ch in enumerate(chunks):
         chunk_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ch[-1][2] + 0.25
         chunk_end = min(chunk_end, ch[-1][2] + 0.7)  # stays through short pauses: more time to read
         for k, w in enumerate(ch):
             start = w[1]
             end = ch[k + 1][1] if k + 1 < len(ch) else chunk_end
-            if end <= start:
-                end = start + 0.05
+            start = max(start, free)
+            end = max(end, start + 0.05)
+            free = end
             if any(a - 0.05 <= start < b for a, b in mute):
                 continue
             end = min([end] + [c for c in cards if start < c < end])

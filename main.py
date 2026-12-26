@@ -586,13 +586,15 @@ def write_ass(words, path, hook_text="", skip=(), mute=(), hook_end=2.9):
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     chunks = fx.caption_chunks(words, 2)  # top Shorts swap 1-2 words at a time: eyes stay on the action
     lines = []
+    free = 0.0      # when the last word went: two words that the listener heard at the same moment must not lie on top of each other
     for i, ch in enumerate(chunks):
         chunk_end = chunks[i + 1][0][1] if i + 1 < len(chunks) else ch[-1][2] + 0.2
         for k, w in enumerate(ch):
             start = w[1]
             end = ch[k + 1][1] if k + 1 < len(ch) else chunk_end
-            if end <= start:
-                end = start + 0.05
+            start = max(start, free)
+            end = max(end, start + 0.05)
+            free = end
             if any(a - 0.05 <= start < b for a, b in mute):
                 continue
             parts = []

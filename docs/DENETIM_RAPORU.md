@@ -79,3 +79,13 @@ bilerek bozulan 14 hafıza dosyası ve 2031'e kadar her günün yayın saati den
 - Film planlayıcısındaki çok nadir bir çökme (7.700 denemede 2) giderildi.
 - İzlenme kayıtları yıllar içinde gereksiz büyümüyor; istatistik 200 yerine son 400 videoya bakıyor; durum sayfasında eksik kalan "yedek senaryo" satırı geri geldi.
 - Bir cümle "kardeşler (erkek)" derken ekrana kadın gelebiliyordu: ekrandaki kişi artık cümleyle çelişmiyor.
+
+## 10. 26 Aralık: ilk gerçek Short'un incelenmesi ve Avrupa dilleri
+Peter Rabbit Short'unda bulunan ve düzeltilenler:
+- Kadın kahramanlı hikâyede seçilen anlatıcı yerine internet sesi okudu (pakette kadın sesi yok). Artık her videoda tek anlatıcı var.
+- Yazar odasının senaryosu düzeltilirken 101 kelimeden 140'a uzadı ve sınavdan bu yüzden kaldı. Artık uzatan düzeltme alınmıyor, uzun kalan kısaltılıyor.
+- Sınavdan sonra raftaki hazır senaryo yerine eski ekip yazdı (raf boş görünüyordu). Artık önce raf geliyor.
+- Üstteki başlık yazısı ile büyük "250" üst üste geldi; başlık artık büyük yazı gelmeden kalkıyor ve Short bir kişiyle açılıyor.
+- "She" deyince kahramanın yerine başka bir kadın çıkıyordu; düzeltildi. İki altyazı kelimesi bir an üst üste gelebiliyordu; düzeltildi.
+Başlık ve açıklama dilleri nüfusa göre (Eurostat, 1 Ocak 2026): Almanca, Fransızca, İtalyanca, İspanyolca, Lehçe, Ukraynaca, Rumence, Felemenkçe, Portekizce.
+`languages.py` her gün en yeni videolardan 4 tanesine eksik dillerini ekler; eski videolar da böyle tamamlanır.
