@@ -298,10 +298,9 @@ jobs:
       - name: Upload to YouTube (automatic once connected)
         id: yt
         continue-on-error: true
-        env:
-          YT_ALLOW_SECOND: ${{ inputs.second && '1' || '' }}     # only by hand; the timetable never makes two a day
         run: python upload.py
         env:
+          YT_ALLOW_SECOND: ${{ inputs.second && '1' || '' }}     # only by hand; the timetable never makes two a day
           YT_AUTO_UPLOAD: ${{ secrets.YT_AUTO_UPLOAD }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

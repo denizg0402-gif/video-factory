@@ -125,3 +125,5 @@ jobs:
         run: python tests/strategy_test.py
       - name: Titles in the languages of Europe
         run: python tests/languages_test.py
+      - name: Workflow files
+        run: pip install -q pyyaml && python tests/workflows_test.py
