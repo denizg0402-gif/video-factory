@@ -1129,7 +1129,9 @@ def cover_objects(d):
         for m in s.get("pops") or []:
             n = objects.ALIAS.get(m[1], m[1])
             count[n] = count.get(n, 0) + (0.5 if n in DULL else 1 if n in FAINT else 3)
-    return sorted(count, key=lambda n: -count[n])[:2]
+    best = sorted(count, key=lambda n: -count[n])[:2]
+    # (26 Dec 2026: a story about grocery trucks had a red shoe on its cover, because its last sentence named shoes once)
+    return best[:1] if len(best) == 2 and count[best[1]] <= 1 else best
 
 
 def _ready(d, pick, angle):

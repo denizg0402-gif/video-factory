@@ -134,6 +134,9 @@ def clean_title(text, limit=100):
     t = re.sub(r"(?<!\w)#(?!\d+\b)\w[\w-]*(?:\.{3}|\u2026)?", " ", t)           # '#business', '#bus...' ('C#' and '#1' stay)
     t = re.sub(r"\s+([,.!?:;])", r"\1", " ".join(t.split()))
     t = re.sub(r"(?<=[a-z]s)(['\u2019])s\b", r"\1", t)                         # 'De Beers's vaults' -> 'De Beers' vaults'
+    t = re.sub(r"(?<=\d)\s?M\b(?!\w)", " Million", t) if re.search(r"[$\u00a3\u20ac]\d[\d.,]*\s?M\b", t) else t        # '$800 M' -> '$800 Million'
+    t = re.sub(r"(?<=\d)\s?B\b(?!\w)", " Billion", t) if re.search(r"[$\u00a3\u20ac]\d[\d.,]*\s?B\b", t) else t
+    t = re.sub(r"\b([Aa]) (?=[$\u00a3\u20ac]?(?:8|11\b|18\b))", r"\1n ", t)              # 'a $800' -> 'an $800'
     return shorten(t.rstrip(" #|-\u2013\u2014,:;"), limit)
 
 

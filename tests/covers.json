@@ -1,92 +1,50 @@
 [
  {
-  "id": "U4np23j8gqs_giantd",
-  "name": "De Beers",
+  "name": "Webvan",
   "words": [
-   "4 WORDS",
-   "SOLD DIAMONDS"
+   "BURNED",
+   "$800 MILLION"
   ],
-  "title": "Four Words That Made the World Buy Diamonds",
-  "obj": "diamond",
+  "title": "How Webvan Burned $800 Million Delivering Groceries",
+  "look": 11,
+  "tall": true,
+  "id": "drhjQQALZLw_giant",
   "layout": "giant",
-  "side": "right",
-  "emo": "amazed",
-  "place": "studio",
-  "look": 8
+  "obj": "van",
+  "emo": "shocked",
+  "place": "street",
+  "side": "left"
  },
  {
-  "id": "U4np23j8gqs_holdd",
-  "name": "De Beers",
+  "name": "Webvan",
   "words": [
-   "4 WORDS",
-   "SOLD DIAMONDS"
+   "BURNED",
+   "$800 MILLION"
   ],
-  "title": "Four Words That Made the World Buy Diamonds",
-  "obj": "diamond",
+  "title": "How Webvan Burned $800 Million Delivering Groceries",
+  "look": 11,
+  "tall": true,
+  "id": "drhjQQALZLw_hold",
   "layout": "hold",
-  "side": "left",
-  "emo": "excited",
+  "obj": "van",
+  "emo": "worried",
   "place": "money",
-  "look": 8
+  "side": "right"
  },
  {
-  "id": "U4np23j8gqs_giantr",
-  "name": "De Beers",
+  "name": "Webvan",
   "words": [
-   "4 WORDS",
-   "SOLD DIAMONDS"
+   "BURNED",
+   "$800 MILLION"
   ],
-  "title": "Four Words That Made the World Buy Diamonds",
-  "obj": "ring",
-  "layout": "giant",
-  "side": "left",
-  "emo": "amazed",
-  "place": "office",
-  "look": 8
- },
- {
-  "id": "U4np23j8gqs_peekd",
-  "name": "De Beers",
-  "words": [
-   "4 WORDS",
-   "SOLD DIAMONDS"
-  ],
-  "title": "Four Words That Made the World Buy Diamonds",
-  "obj": "diamond",
-  "layout": "peek",
-  "side": "right",
-  "emo": "excited",
-  "place": "studio",
-  "look": 8
- },
- {
-  "id": "U4np23j8gqs_pointr",
-  "name": "De Beers",
-  "words": [
-   "4 WORDS",
-   "SOLD DIAMONDS"
-  ],
-  "title": "Four Words That Made the World Buy Diamonds",
-  "obj": "ring",
+  "title": "How Webvan Burned $800 Million Delivering Groceries",
+  "look": 11,
+  "tall": true,
+  "id": "drhjQQALZLw_point",
   "layout": "point",
-  "side": "right",
-  "emo": "excited",
-  "place": "money",
-  "look": 8
- },
- {
-  "id": "U4np23j8gqs_crowdd",
-  "name": "De Beers",
-  "words": [
-   "4 WORDS",
-   "SOLD DIAMONDS"
-  ],
-  "title": "Four Words That Made the World Buy Diamonds",
-  "obj": "diamond",
-  "layout": "crowd",
-  "side": "right",
-  "emo": "amazed",
-  "place": "mall",
-  "look": 8
+  "obj": "van",
+  "emo": "shocked",
+  "place": "store",
+  "side": "left"
  }
 ]

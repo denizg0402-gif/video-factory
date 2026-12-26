@@ -237,7 +237,7 @@ KEYWORDS = {
     "bankruptcy": "chart_down", "deadline": "clock", "late": "clock", "award": "trophy", "won": "trophy", "security": "lock", "software": "laptop", "website": "laptop", "internet": "globe",
     "toys": "bear", "toy": "bear", "bread": "sandwich", "restaurant": "burger", "restaurants": "burger", "wine": "bottle", "police": "shield", "protect": "shield",
     "phone": "phone", "phones": "phone", "laptop": "laptop", "computer": "laptop", "coffee": "coffee", "contract": "contract", "trophy": "trophy", "rocket": "rocket", "idea": "lightbulb",
-    "box": "box", "boxes": "box", "burger": "burger", "burgers": "burger", "sneakers": "sneaker", "shoes": "sneaker", "cars": "car", "crown": "crown", "king": "crown",
+    "box": "box", "boxes": "box", "warehouse": "box", "warehouses": "box", "cereal": "box", "grocery": "store", "groceries": "store", "supermarket": "store", "supermarkets": "store", "bookstore": "book", "bookstores": "book", "bookshop": "book", "burger": "burger", "burgers": "burger", "sneakers": "sneaker", "shoes": "sneaker", "cars": "car", "crown": "crown", "king": "crown",
 }
 
 _cache = {}
