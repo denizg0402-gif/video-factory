@@ -518,13 +518,21 @@ def add_headline(clip, scene, length, bg, cast, w, h, brand=""):
         return clip, []
 
 
-def own_voice(texts, name, prefix, tail, moods):
-    """The whole script with one of our own voices (voicebox.py), in the form voice_scene() gives. None when it does not work."""
+def own_voice(texts, name, prefix, tail, moods, most=None):
+    """The whole script with one of our own voices (voicebox.py), in the form voice_scene() gives. None when it does not work.
+    most: the length in seconds a Short should not pass; a longer one is read once more, up to a tenth faster."""
     if os.environ.get("NO_VOICEBOX"):
         return None
     got = voicebox.read(name, texts, moods, WORK, prefix + "own_")
     if not got:
         return None
+    total = sum(x[1] for x in got)
+    if most and total > most and name == "kokoro":
+        pace = round(min(1.10, total / (most - 1)), 3)
+        quick = voicebox.read(name, texts, moods, WORK, prefix + "quick_", pace=pace)
+        if quick:
+            print(f"voice: {total:.0f} s is long for a Short, read a little faster: {sum(x[1] for x in quick):.0f} s (pace {pace})")
+            got = quick
     out = []
     for words, _sec, path in got:
         wav = pathlib.Path(path)
@@ -537,12 +545,12 @@ def own_voice(texts, name, prefix, tail, moods):
     return out
 
 
-def voice_all(texts, voice, prefix="voice_", tail=0.25, moods=()):
+def voice_all(texts, voice, prefix="voice_", tail=0.25, moods=(), most=None):
     """Voices every scene BEFORE the picture is made. If the main voice dies half way, the scenes already done
     are voiced again with the backup voice: one video never switches voices in the middle."""
     own = voicebox.engine()
     if own != "edge":
-        got = own_voice(texts, own, prefix, tail, moods)
+        got = own_voice(texts, own, prefix, tail, moods, most)
         if got:
             return got
         print("::warning title=Own voice failed::the web voice reads today")
@@ -969,7 +977,7 @@ def main():
     first_bg = None
     for s in data["scenes"]:
         s["narration"] = speakable(s["narration"])
-    voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06, moods=[s.get("emotion", "") for s in data["scenes"]])
+    voiced = voice_all([s["narration"] for s in data["scenes"]], voice, "voice_", tail=0.06, moods=[s.get("emotion", "") for s in data["scenes"]], most=42)
     for i, s in enumerate(data["scenes"]):
         if s.get("joke") and i < len(data["scenes"]) - 1:  # (the last scene loops back to the start)
             voiced[i] = add_beat(voiced[i], 0.4)

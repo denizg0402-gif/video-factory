@@ -52,7 +52,7 @@ main.WORK.mkdir()
 calls = []
 
 
-def fake_read(name, texts, moods=(), out="work", prefix="", minutes=None):
+def fake_read(name, texts, moods=(), out="work", prefix="", minutes=None, pace=1.0):
     calls.append(name)
     if name == os.environ.get("BROKEN"):
         return None

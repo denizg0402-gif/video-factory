@@ -38,7 +38,7 @@ DEFAULT_WRITERS = ["openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.8-flash", "o
 CAST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "writers.json")
 SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1380, 1560), "lo": 1250, "hi": 1850,
                  "facts": 20},
-        "short": {"chapters": "1", "scenes": "6", "per": "12-20", "words": (88, 106), "lo": 80, "hi": 118, "facts": 5}}      # spoken words: 35-40 seconds (owner, 24 Dec 2026)
+        "short": {"chapters": "1", "scenes": "6", "per": "12-20", "words": (86, 102), "lo": 78, "hi": 112, "facts": 5}}      # spoken words: 35-40 seconds (owner, 24 Dec 2026)
 _dead = set()    # used up for today or retired
 _silent = {}     # {model: how often it gave an empty answer in this run}
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
@@ -738,6 +738,49 @@ def rewrite(d, pick, by, kind, name, mid, extra=()):
     return True
 
 
+LEANS = re.compile(r"(?i)(it|its|they|their|them|he|his|him|she|her|this|that|these|those|both|then|instead|one|everyone)\b")
+
+
+def trim(d, kind):
+    """The last way to a shorter script: whole sentences go. A reader names the ones the story can do without, code makes sure that nothing
+    leans on them and that it still sounds good. (Asked for a shorter text the writers often flattened all of it.) Returns how many went."""
+    much = words_of(d) - SIZE[kind]["hi"]
+    if much <= 0:
+        return 0
+    scs = scenes_of(d)
+    lines = [re.split(r"(?<=[.!?])\s+", s["narration"].strip()) for s in scs]
+    flat = [(i, j) for i, x in enumerate(lines) for j in range(len(x))]
+    prompt = (f"Below is a finished narration for a {'short' if kind == 'short' else 'long'} video, sentence by sentence. It is about {much} words too long. Which sentences "
+              "can be left out completely? The viewer must still understand who, what, why and the surprise at the end, and no sentence that stays may "
+              "refer to something that is gone. Pick side facts and repetitions, never the turn of the story, never the first or the last sentence.\n\n"
+              + "\n".join(f"{n}. {lines[i][j]}" for n, (i, j) in enumerate(flat, 1))
+              + '\n\nReturn ONLY JSON: {"out": [numbers, the least important first, at most ' + str(4 if kind == "short" else 14) + "]}")
+
+    def ok(text):
+        got = llm.parse_json(text).get("out")
+        return [int(x) for x in got if 1 < int(x) < len(flat)] or None
+    try:
+        out, _ = small(prompt, ok)
+    except SystemExit:
+        return 0
+    gone, before = set(), ear.score(scs)
+    for n in out:
+        if words_of(d) <= SIZE[kind]["hi"]:
+            break
+        i, j = flat[n - 1]
+        left = [x for k, x in enumerate(lines[i]) if (i, k) not in gone and k != j]
+        after = next(((a, b) for a, b in flat[n:] if (a, b) not in gone), None)
+        if (i, j) in gone or len(" ".join(left).split()) < 7 or after is None or LEANS.match(lines[after[0]][after[1]]):
+            continue
+        old, scs[i]["narration"] = scs[i]["narration"], " ".join(left)
+        if ear.score(scs) < before - 8:
+            scs[i]["narration"] = old
+            continue
+        gone.add((i, j))
+        print(f"Room: left out for the length: {lines[i][j][:100]}")
+    return len(gone)
+
+
 FACTS = """You are the FACT JUDGE of a channel for TRUE stories. Below are the research and the script, sentence by sentence.
 Report only sentences that are UNTRUE or INVENTED: a wrong or unproven event, number, date, name, place, quote, cause or reaction of real people; two facts
 mixed up; a legend told as a fact; something that contradicts the research.
@@ -1004,6 +1047,10 @@ def make(pick, kind, name, S=None, seed=None, want=None):
         cut = rewrite(d, pick, {i + 1: ["Too long. Say the same in two thirds of the words: drop side facts, keep the turn at the end."] for i in long_ones},
                       kind, name, d["writer"]) or cut
         log("Uzunluk", "ok" if words_of(d) <= SIZE[kind]["hi"] else "warn", f"{was} -> {words_of(d)} kelime")
+    if words_of(d) > SIZE[kind]["hi"]:
+        was = words_of(d)
+        n_out = trim(d, kind)
+        log("Uzunluk", "ok" if words_of(d) <= SIZE[kind]["hi"] else "warn", f"{was} -> {words_of(d)} kelime, {n_out} cümle çıkarıldı")
     if cut:                               # what was said anew has to be true as well
         ok, note, _ = fact_desk(d, pick, kind, name)
         log("Doğruluk hakemi", "ok" if ok else "fail", "kısaltılan metin yeniden kontrol edildi: " + note)
@@ -1027,7 +1074,7 @@ def make(pick, kind, name, S=None, seed=None, want=None):
                 gates._cut(scenes_of(d), i, s)
             lead2 = exam(d, kind, d["writer"], seed) if ok2 else None
             log("Bitirme sınavı", "ok", f"ikinci sınav: {lead:.1f} -> {lead2}")
-            if lead2 is None or lead2 <= lead or not SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"] * 1.05:
+            if lead2 is None or lead2 <= lead or not SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"] * 1.10:
                 d["chapters"] = json.loads(old)
             else:
                 lead = lead2
@@ -1036,7 +1083,7 @@ def make(pick, kind, name, S=None, seed=None, want=None):
     log("Bitirme sınavı", "ok", f"kulak {pts:.0f}/100, kanalın en iyi videosuna göre fark {d['exam']}, {d['words']} kelime")
     if lead is None and library.files(kind):
         raise SystemExit("no examiner was free: a script without an exam is not made")
-    if not ok or pts < 70 or (lead is not None and lead < PASS[kind]) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"] * 1.05:     # (three seconds too many are no reason to throw a good script away)
+    if not ok or pts < 70 or (lead is not None and lead < PASS[kind]) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"] * 1.10:     # (three seconds too many are no reason to throw a good script away)
         raise SystemExit(f"the script did not pass the exam (ear {pts:.0f}, lead {d['exam']}, words {d['words']}, facts ok: {ok})")
     direct(d, kind)
     refresh(scenes_of(d))
