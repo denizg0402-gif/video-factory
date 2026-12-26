@@ -72,6 +72,7 @@ def run(tok, st, ask, ids, most=4):
             if vid not in items or not missing(items[vid], log.get(vid) or {}):
                 continue
             tries = log.setdefault(vid, {})
+            print("languages:", vid, "has", " ".join(sorted(items[vid].get("localizations") or {})))
             try:
                 n = add(tok, items[vid], ask, tries)
             except Exception as e:  # noqa: BLE001

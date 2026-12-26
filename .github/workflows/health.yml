@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install requests cryptography "edge-tts>=7.4.2,<8"
+      - run: pip install -c requirements.txt requests cryptography pillow numpy edge-tts
       - name: Channel stats (daily snapshot, report on Mondays) + learning + second chances
         continue-on-error: true
         timeout-minutes: 6
