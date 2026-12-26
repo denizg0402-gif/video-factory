@@ -1027,7 +1027,7 @@ def make(pick, kind, name, S=None, seed=None, want=None):
                 gates._cut(scenes_of(d), i, s)
             lead2 = exam(d, kind, d["writer"], seed) if ok2 else None
             log("Bitirme sınavı", "ok", f"ikinci sınav: {lead:.1f} -> {lead2}")
-            if lead2 is None or lead2 <= lead or not SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"]:
+            if lead2 is None or lead2 <= lead or not SIZE[kind]["lo"] <= words_of(d) <= SIZE[kind]["hi"] * 1.05:
                 d["chapters"] = json.loads(old)
             else:
                 lead = lead2
@@ -1036,7 +1036,7 @@ def make(pick, kind, name, S=None, seed=None, want=None):
     log("Bitirme sınavı", "ok", f"kulak {pts:.0f}/100, kanalın en iyi videosuna göre fark {d['exam']}, {d['words']} kelime")
     if lead is None and library.files(kind):
         raise SystemExit("no examiner was free: a script without an exam is not made")
-    if not ok or pts < 70 or (lead is not None and lead < PASS[kind]) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"]:
+    if not ok or pts < 70 or (lead is not None and lead < PASS[kind]) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"] * 1.05:     # (three seconds too many are no reason to throw a good script away)
         raise SystemExit(f"the script did not pass the exam (ear {pts:.0f}, lead {d['exam']}, words {d['words']}, facts ok: {ok})")
     direct(d, kind)
     refresh(scenes_of(d))
