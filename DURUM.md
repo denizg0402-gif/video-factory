@@ -2,14 +2,14 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 26 Aralık Cumartesi, 22:04 (Türkiye saati)
+Son güncelleme: 27 Aralık Pazar, 02:59 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
-| **1** | **6.929** | 21 |
+| **1** | **6.929** | 22 |
 
-- Son 1 günde: +3 izlenme, +0 abone
-- Son 7 günde: +3692 izlenme, +0 abone
+- Son 1 günde: +4 izlenme, +0 abone
+- Son 7 günde: +2924 izlenme, +0 abone
 
 ## Sıradaki videolar
 
@@ -21,8 +21,9 @@ Son güncelleme: 26 Aralık Cumartesi, 22:04 (Türkiye saati)
 
 | Video | Tür | İzlenme | Beğeni |
 |---|---|---:|---:|
-| [How Webvan Burned $800 Million Delivering Groceries](https://youtu.be/drhjQQALZLw) | Short | **32** | 0 |
-| [Four Words That Made the World Buy Diamonds](https://youtu.be/U4np23j8gqs) | Uzun | **6** | 0 |
+| [How Peter Rabbit Turned 250 Copies Into 50,000 Sales](https://youtu.be/cV1K3RCObTI) | Short | **34** | 0 |
+| [How Webvan Burned $800 Million Delivering Groceries](https://youtu.be/drhjQQALZLw) | Short | **71** | 0 |
+| [Four Words That Made the World Buy Diamonds](https://youtu.be/U4np23j8gqs) | Uzun | **9** | 0 |
 | [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.283** | 19 |
 | [How BlackBerry Went From 43 Percent of America to Less Than 1](https://youtu.be/gV4IMbVYvgM) | Uzun | **7** | 1 |
 | [How a Rejected Christmas Book Became The Elf on the Shelf](https://youtu.be/_j52DEOXdFE) | Short | **437** | 4 |
@@ -30,7 +31,6 @@ Son güncelleme: 26 Aralık Cumartesi, 22:04 (Türkiye saati)
 | [How Tyco’s Elmo Sold for $18,500 at a Charity Auction](https://youtu.be/QlxFYLFMzmI) | Short | **1.176** | 15 |
 | [How Cabbage Patch Kids Took Over Christmas 1983](https://youtu.be/z9sDyhk604s) | Uzun | **2** | 1 |
 | [The 33-Year Brushstroke That Turned Santa Into a Red Icon](https://youtu.be/piKpGdapp5M) | Short | **772** | 9 |
-| [Rudolph Was Invented by a Department Store](https://youtu.be/NNnSHo8qo8I) | Uzun | **2** | 1 |
 
 ## En çok izlenenler
 
