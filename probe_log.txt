@@ -1,98 +1,32 @@
-===== Why Millions in Japan Eat KFC at Christmas
-  room: groq:openai/gpt-oss-120b: empty answer
-  room: groq:openai/gpt-oss-20b: empty answer
-  rate limited, waiting 22s
-3D storyboard by groq:qwen/qwen3.8-27b: 14 plays for 21 sentences
-    In Japan, Christmas dinner often looks like this. -> drop bucket @dinner neutral
-    A bucket of fried chicken. -> big bucket @chicken amazed
-    And if you did not order it weeks ago, you may be out of luck. -> -
-    About 3.6 million families do it every year. -> crowd  @million excited
-    Some shops sell ten times more than on a normal day. -> up  @ten happy
-    It is a strange tradition. -> -
-    Very few people in Japan are Christian. -> small  @christian neutral
-    Christmas is not even a day off. -> -
-    It goes back to one man. -> -
-    Takeshi Okawara ran the first KFC in the country. -> hold store @kfc excited
-    It opened in 1970. -> -
-    Then he had an idea. -> think lightbulb @idea excited
-    In one version of the story, he heard foreigners say that they missed their turkey. -> -
-    So he offered them the next best bird. -> give bucket @bird happy
-    In 1974 the whole country heard the message: Kentucky for Christmas. -> drop microphone @christmas excited
-    There was no old tradition in the way. -> stamp NO @tradition shocked
-    So KFC simply made one. -> -
-    And the store manager? -> say point_you @manager 
-    He later became the boss of KFC in Japan. -> boss  @boss happy
-    So what is on your table this Christmas? -> say point_you @table thinking
-    Because in Tokyo, millions of people would say: -> crowd  @tokyo excited
-===== He Sold 10% of Apple for $800
-  room: groq:openai/gpt-oss-120b: empty answer
-  room: groq:openai/gpt-oss-20b: empty answer
-  rate limited, waiting 22s
-  room: groq:qwen/qwen3.8-27b: 429 rate limited (retry in 20s): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m95sysrteq6v6yh7
-  room: openrouter:z-ai/glm-5.3:free: 429 rate limited (retry in 3600s): {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r
-3D storyboard by gemini:gemini-3.8-flash: 25 plays for 26 sentences
-    This man owned ten percent of Apple. -> hold apple @owned happy
-    He sold it after twelve days. -> give apple @sold neutral
-    For 800 dollars. -> get cash @800 neutral
-    His name is Ronald Wayne. -> say presenting @ronald neutral
-    In April 1976 he founded Apple, together with Steve Jobs and Steve Wozniak. -> make apple @founded excited
-    He wrote the contract. -> desk contract @wrote neutral
-    He even drew the first logo. -> big apple @logo smug
-    He was 41. -> drop calendar @41 neutral
-    The other two were in their twenties. -> say shrug @twenties neutral
-    He was there so that somebody could decide when they had an argument. -> argue  @argument worried
-    Then Jobs borrowed 15,000 dollars. -> get money_bag @borrowed shocked
-    If the company failed, the bank could come to every partner. -> chase  @bank worried
-    Jobs and Wozniak owned almost nothing. -> say tiny @nothing neutral
-    Wayne had a house. -> drop house @house worried
-    He had already lost one company in his life. -> -
-    So he got out. -> run  @out worried
-    People ask him if he is sorry. -> crowd  @ask neutral
-    He says no. -> say no @no neutral
-    With those two, he believed, he would have become the richest man in the cemetery. -> rich  @richest thinking
-    One thing does hurt. -> smash heart @hurt sad
-    He sold his copy of the contract for 500 dollars. -> give contract @sold sad
-    Later it was sold again. -> clock  @later neutral
-    For more than two and a half million. -> up  @million amazed
-    So would you have stayed? -> say point_you @stayed thinking
-    Think about it. -> think apple @think thinking
-    Because one morning in 1976, -> walk  @morning neutral
-===== Lamborghini Made Tractors. Then He Met Ferrari
-  room: groq:openai/gpt-oss-120b: empty answer
-  room: groq:openai/gpt-oss-20b: empty answer
-3D storyboard by gemini:gemini-3.8-flash: 16 plays for 16 sentences
-    The man who built the first Lamborghini was a tractor maker with a broken Ferrari. -> smash car @broken angry
-    Ferruccio Lamborghini was the son of farmers. -> drop tree @farmers neutral
-    After the war he took old army vehicles, and turned them into tractors. -> make tractor @tractors happy
-    He became so rich that he had a different car for every day of the week. -> rich  @rich excited
-    One of them was a Ferrari. -> get car @ferrari excited
-    He loved it. -> say heart @loved happy
-    But the clutch kept breaking, and he drove to the factory again and again. -> travel car @drove angry
-    So he complained to the boss himself. -> argue  @complained angry
-    As Lamborghini told it later, Enzo Ferrari said that he could drive a tractor, but not a F -> laugh  @tractor shocked
-    There are different versions of that talk. -> say shrug @versions thinking
-    But we know what he did next. -> clock  @next thinking
-    In 1963 he opened his own car factory. -> make factory @factory excited
-    He put a bull on it. -> hold shield @bull smug
-    And his cars became some of the most famous in the world. -> up  @famous excited
-    So be careful how you talk to your customers. -> say point_you @customers neutral
-    One of them may be -> big crown @be smug
-===== One Joke Cost This Jeweler £500 Million
-  room: groq:openai/gpt-oss-120b: empty answer
-  room: groq:openai/gpt-oss-20b: empty answer
-  room: gemini:gemini-3.8-flash: 503 {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
-  room: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: 429 rate limited (retry in 3600s): {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r
-  room: gemini:gemini-3.6-flash: 503 {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
-  room: gemini:gemini-3.7-flash: 503 {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
-3D storyboard: nobody answered, the rules choose:    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary
-LLM tokens this run: gemini-3.8-flash 10582, gpt-oss-120b 17609, gpt-oss-20b 13513, qwen3.8-27b 1559
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+Agent 'translation proofreader': 5 languages confirmed, 5 corrected
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+off failed: switched off for this test
+Agent 'translation proofreader': 4 languages confirmed, 4 corrected
+Agent 'translator': titles in 9 languages (de, fr, it, es, pl, uk, ro, nl, pt)
+de | Wie Play-Doh vom Tapetenkleber zur Spielzeugkiste wurde | 1955 erkannte eine Kindergärtnerin, was der Reiniger wirklich war. Über 2 Milliarden Dosen
+fr | Comment Play-Doh est passé du nettoyant pour papier peint à la boîte à jouets | En 1955, une enseignante de maternelle a découvert le vrai potentiel du nettoyant. Plus de
+it | Come Play-Doh è passato dal detergente per carta da parati alla scatola dei giocattoli | Nel 1955 un’insegnante d’asilo ha scoperto il vero potenziale del detergente. Oltre 2 mili
+es | Cómo Play-Doh pasó de limpiador de papel pintado a la caja de juguetes | En 1955 una maestra de jardín de infancia descubrió el verdadero potencial del limpiador. 
+pl | Jak Play-Doh przeszedł od środka do czyszczenia tapet do pudełka z zabawkami | W 1955 roku nauczycielka przedszkolna odkryła, czym naprawdę jest ten środek czyszczący. S
+uk | Як Play-Doh перейшов від чистильника обоїв до скрині для іграшок | У 1955 році вихователька зрозуміла, що це був не просто чистильник. Понад 2 мільярди банок
+ro | Cum a trecut Play-Doh de la curățător de tapet la cutia de jucării | În 1955 o educatoare a descoperit adevăratul scop al curățătorului. Peste 2 miliarde de do
+nl | Hoe Play-Doh van behangreiniger veranderde in een speelgoeddoos | In 1955 zag een kleuterleidster de echte functie van de reiniger. Meer dan 2 miljard potje
+pt | Como o Play-Doh passou de limpador de papel de parede a caixa de brinquedos | Em 1955, uma professora de creche percebeu o real uso do limpador. Mais de 2 bilhões de la
+9 languages in 103 s
+cloudflare:@cf/openai/gpt-oss-120b 12 s: In 1955 Kay Zufall noticed an old wallpaper‑cleaner bottle and thought it could become a fun toy. He gave it a bright paint job, added a plastic handle, and turned the cleaned container into a plaything. The simple conversion made the former cleaner a cheap, beloved toy for kids.
+tokens: {'@cf/openai/gpt-oss-120b': 7826}
+LLM tokens this run: gpt-oss-120b 7826
