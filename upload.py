@@ -425,13 +425,19 @@ def schedule_public(tok, vid, body, when):
 def take_back(tok, vid):
     """A finished video that must not go public after all: private, without a date. Nothing is deleted. Returns the state YouTube reports."""
     head = {"Authorization": f"Bearer {tok}"}
-    r = _call("PUT", f"{API}/videos", params={"part": "status"}, headers=head, timeout=30,
-              json={"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
-    r.raise_for_status()
-    r = _call("GET", f"{API}/videos", params={"part": "status", "id": vid}, headers=head, timeout=30)
-    r.raise_for_status()
-    s = ((r.json().get("items") or [{}])[0].get("status")) or {}
-    return f"{s.get('privacyStatus')}, date: {s.get('publishAt') or 'none'}"
+    s = {}
+    for _ in range(3):       # (26 Dec 2026: 'private' alone kept the date. A date belongs to private videos only: unlisted first takes it away)
+        for state in ("unlisted", "private"):
+            r = _call("PUT", f"{API}/videos", params={"part": "status"}, headers=head, timeout=30,
+                      json={"id": vid, "status": {"privacyStatus": state, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
+            r.raise_for_status()
+            time.sleep(4)
+        r = _call("GET", f"{API}/videos", params={"part": "status", "id": vid}, headers=head, timeout=30)
+        r.raise_for_status()
+        s = ((r.json().get("items") or [{}])[0].get("status")) or {}
+        if s.get("privacyStatus") == "private" and not s.get("publishAt"):
+            return "private, date: none"
+    raise RuntimeError(f"still {s.get('privacyStatus')} with the date {s.get('publishAt')}")
 
 
 def set_localizations(tok, vid, loc):
