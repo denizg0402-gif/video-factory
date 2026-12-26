@@ -116,7 +116,7 @@
   }
  },
  "7YG5bfZ-n8Y": {
-  "title": "Amazon's $280 B Surge: How a Bookstore Became a Retail Giant",
+  "title": "Amazon's $280 Billion Surge: How a Bookstore Became a Retail Giant",
   "published": "2026-12-12",
   "kind": "short",
   "seconds": 47,
@@ -356,7 +356,7 @@
    "2026-12-23": 771,
    "2026-12-24": 771,
    "2026-12-25": 771,
-   "2026-12-26": 771
+   "2026-12-26": 772
   }
  },
  "z9sDyhk604s": {
@@ -468,7 +468,7 @@
   "comments": 0,
   "views": {
    "2026-12-25": 0,
-   "2026-12-26": 5
+   "2026-12-26": 6
   }
  },
  "cV1K3RCObTI": {
@@ -476,6 +476,30 @@
   "published": "2026-12-26",
   "kind": "short",
   "seconds": 48,
+  "public": false,
+  "likes": 0,
+  "comments": 0,
+  "views": {
+   "2026-12-26": 0
+  }
+ },
+ "drhjQQALZLw": {
+  "title": "How Webvan Burned $800 Million Delivering Groceries",
+  "published": "2026-12-26",
+  "kind": "short",
+  "seconds": 46,
+  "public": false,
+  "likes": 0,
+  "comments": 0,
+  "views": {
+   "2026-12-26": 0
+  }
+ },
+ "sNAii1PQ4YQ": {
+  "title": "How Webvan Burned $800 Million in 3 Years",
+  "published": "2026-12-26",
+  "kind": "short",
+  "seconds": 51,
   "public": false,
   "likes": 0,
   "comments": 0,
