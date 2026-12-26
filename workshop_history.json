@@ -62,5 +62,13 @@
   "level": "ok",
   "note": "10 resimde yanlış yazılmış yazı bulanıklaştırıldı (is, ug)",
   "repaired": true
+ },
+ {
+  "date": "2026-12-26",
+  "kind": "short",
+  "worker": "Tabela ustası",
+  "level": "ok",
+  "note": "1 resimde yanlış yazılmış yazı bulanıklaştırıldı (iN)",
+  "repaired": true
  }
 ]

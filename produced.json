@@ -151,5 +151,29 @@
    "palette": "#7a45c4"
   },
   "look": "3d"
+ },
+ {
+  "date": "2026-12-26",
+  "kind": "short",
+  "title": "How Peter Rabbit Turned 250 Copies Into 50,000 Sales",
+  "alt_titles": [
+   "Inside Peter Rabbit's Harrods Toy Launch That Beat Rejection",
+   "The Peter Rabbit Deal That Sold 50,000 Books by 1903",
+   "Beatrix Potter Printed Peter Rabbit Herself After Publishers Said No"
+  ],
+  "angle": "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
+  "brand": "Peter Rabbit",
+  "niche": "business",
+  "style": {
+   "cover": [
+    "point"
+   ],
+   "face": "thinking",
+   "ground": "store",
+   "opening": "number",
+   "place": "studio",
+   "palette": "#d8452e"
+  },
+  "look": "3d"
  }
 ]

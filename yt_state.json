@@ -1,6 +1,6 @@
 {
- "last_upload_date": "2026-12-25",
- "last_video": "U4np23j8gqs",
+ "last_upload_date": "2026-12-26",
+ "last_video": "cV1K3RCObTI",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
@@ -105,11 +105,22 @@
    ],
    "thumb": "",
    "done": "corrected"
+  },
+  {
+   "id": "cV1K3RCObTI",
+   "kind": "short",
+   "date": "2026-12-26",
+   "alt_titles": [
+    "Inside Peter Rabbit's Harrods Toy Launch That Beat Rejection",
+    "The Peter Rabbit Deal That Sold 50,000 Books by 1903",
+    "Beatrix Potter Printed Peter Rabbit Herself After Publishers Said No"
+   ],
+   "thumb": ""
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
- "last_short": "tRqkT1qcFBc",
- "last_short_title": "Why Millions in Japan Eat KFC at Christmas",
+ "last_short": "cV1K3RCObTI",
+ "last_short_title": "How Peter Rabbit Turned 250 Copies Into 50,000 Sales",
  "playlist_long": "PLFyK8mSKhfbs",
  "fixed_titles": [
   "_j52DEOXdFE",
@@ -206,5 +217,13 @@
    ]
   }
  ],
- "cover_todo": {}
+ "cover_todo": {},
+ "link_todo": [
+  {
+   "short": "cV1K3RCObTI",
+   "short_title": "How Peter Rabbit Turned 250 Copies Into 50,000 Sales",
+   "long": "U4np23j8gqs",
+   "long_title": "Four Words That Made the World Buy Diamonds"
+  }
+ ]
 }
