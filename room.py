@@ -33,7 +33,8 @@ import props
 # best first; casting.py replaces this list from its monthly audition (writers.json)
 DEFAULT_WRITERS = ["openrouter:z-ai/glm-5.3:free", "gemini:gemini-3.8-flash", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
                    "gemini:gemini-3.6-flash", "gemini:gemini-3.7-flash", "openrouter:prime-intellect/intellect-4:free",
-                   "openrouter:nvidia/nemotron-3.5-super-vl:free", "gemini:gemini-3.5-flash", "gemini:gemini-flash-latest"]
+                   "openrouter:nvidia/nemotron-3.5-super-vl:free", "gemini:gemini-3.5-flash", "gemini:gemini-flash-latest",
+                   llm.RESERVE]
 CAST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "writers.json")
 SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1380, 1560), "lo": 1250, "hi": 1850,
                  "facts": 20},
@@ -76,7 +77,9 @@ def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5, effort="
             last = f"{mid}: unusable answer"
         except Exception as e:  # noqa: BLE001
             last = f"{mid}: {str(e)[:140]}"
-            if re.search(r"temporar|high demand|\b(503|502|500|504)\b|timed out|overloaded", last) and "per-day" not in last and "daily" not in last:
+            if "neurons" in last:                 # (Cloudflare: the free amount of the day is gone)
+                _dead.add(mid)
+            elif re.search(r"temporar|high demand|\b(503|502|500|504)\b|timed out|overloaded", last) and "per-day" not in last and "daily" not in last:
                 _busy[mid] = time.time() + 420
             elif re.search(r"\b(429|404|400|401|402|403)\b|quota|rate limited", last):
                 _dead.add(mid)   # used up or retired: not asked again in this run

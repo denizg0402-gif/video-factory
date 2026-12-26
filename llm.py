@@ -246,10 +246,18 @@ def call_small(prompt):
         _MODELS["small_ok"] = False
 
 
+RESERVE = "cloudflare:@cf/openai/gpt-oss-120b"      # a fourth free source with the key we already have for pictures (10,000 'neurons' a day)
+
+
+def call_cloudflare(prompt):
+    """The last reserve: a day on which Groq, Gemini and OpenRouter are all used up still gets its texts (26 Dec 2026)."""
+    return call_id(RESERVE, prompt, temperature=0.7, timeout=200, max_tokens=8000)
+
+
 def ask(prompt, check):
-    """Asks the LLMs (Groq -> Gemini -> OpenRouter -> small Groq) until one returns JSON that passes `check`."""
+    """Asks the LLMs (Groq -> Gemini -> OpenRouter -> small Groq -> Cloudflare) until one returns JSON that passes `check`."""
     for _ in range(3):
-        for fn in (call_groq, call_gemini, call_openrouter, call_small):
+        for fn in (call_groq, call_gemini, call_openrouter, call_small, call_cloudflare):
             try:
                 data = parse_json(fn(prompt))
                 if check(data):
@@ -302,6 +310,17 @@ def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000, effort=
             parts = (d.get("candidates") or [{}])[0].get("content", {}).get("parts") or []
             text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
             used = int((d.get("usageMetadata") or {}).get("totalTokenCount") or 0)
+        elif maker == "cloudflare":
+            acc, key = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
+            if not (acc and key):
+                raise RuntimeError("cloudflare key missing")
+            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", headers={"Authorization": f"Bearer {key}"}, timeout=timeout,
+                              json={"model": model, "temperature": temperature, "max_tokens": min(max_tokens, 12000), "messages": [{"role": "user", "content": prompt}]})
+            d = check(r).json()
+            if not d.get("choices"):
+                raise RuntimeError(str(d.get("errors") or d.get("error") or d)[:200])
+            text = d["choices"][0].get("message", {}).get("content") or ""
+            used = int((d.get("usage") or {}).get("total_tokens") or 0)
         else:
             groq = maker == "groq"
             key = os.environ.get("GROQ_API_KEY" if groq else "OPENROUTER_API_KEY")
