@@ -45,12 +45,23 @@ def save(items, path=None):
         json.dump(items[-400:], f, indent=1, ensure_ascii=False)
 
 
-def log_produced(kind, title, alt_titles=(), angle="", brand="", path=None, niche="business"):
+def log_produced(kind, title, alt_titles=(), angle="", brand="", path=None, niche="business", begins=""):
     items = load(path)
     items.append({"date": str(datetime.date.today()), "kind": kind, "title": str(title),
                   "alt_titles": [str(t) for t in alt_titles or [] if t][:6], "angle": angle, "brand": brand or "",
-                  "niche": niche or "business"})
+                  "niche": niche or "business", "begins": " ".join(str(begins).split()[:48])})
     save(items, path)
+
+
+def openings(kind, path=None):
+    """What our own viewers did with our own beginnings, for the writers: the two that held them best and the two that lost them.
+    '' until four videos of this kind have a measured curve (insights.py)."""
+    got = sorted((x for x in load(path) if x.get("kind") == kind and x.get("kept15") and x.get("begins")), key=lambda x: -x["kept15"])
+    if len(got) < 4 or got[0]["kept15"] - got[-1]["kept15"] < 8:
+        return ""
+    line = lambda x: f"- {x['kept15']:.0f} of 100 viewers were still there after 15 seconds: \"{x['begins']} ...\""  # noqa: E731
+    return ("MEASURED ON OUR OWN VIEWERS (learn why, never copy the words)\nThese beginnings held them:\n" + "\n".join(line(x) for x in got[:2])
+            + "\nThese lost them:\n" + "\n".join(line(x) for x in got[-2:]) + "\n\n")
 
 
 def note_id(video_id, kind, path=None):

@@ -52,6 +52,9 @@ for name in ("toy.py", "actor.py", "sets.py", "things.py", "acts.py", "acts2.py"
 check("the toy box knows today's objects", json.loads(json.dumps(toyplan.vocab())) == json.load(open(os.path.join(ROOT, "toy", "vocab.json"), encoding="utf-8")),
       "run: python toyplan.py")
 drawable = models | set(objects.O)
+_w, _x = spoken("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty", 2.6)
+_slow, _fast = toyplan._starts(_w, _x, []), toyplan._starts(_w, _x, [], 15.0)
+check("the first seconds of a Short get a new picture sooner", len(_fast) > len(_slow) and max(b - a for a, b, _ in _fast) <= toyplan.EARLY_MAX + 0.01 and min(b - a for a, b, _ in _fast) >= toyplan.SHOT_MIN - 0.01, (_slow, _fast))
 kinds = {}
 for path in library.files("short"):
     d = library.as_short(library.load(path))

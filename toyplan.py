@@ -31,6 +31,7 @@ PROFILES = {"4k60": {"fps": 60, "base": (3, 4), "scale": (4 / 3, 1.0), "out": 2,
             "hd60": {"fps": 60, "base": (3, 4), "scale": (1.0, 0.75), "out": 1, "samples": 3},
             "hd30": {"fps": 30, "base": (2, 2), "scale": (0.85, 0.6667), "out": 1, "samples": 3}}
 SHOT_MAX, SHOT_MIN, IDEAL = 3.1, 1.25, 2.3
+EARLY, EARLY_MAX, EARLY_IDEAL = 15.0, 2.3, 1.7      # the first seconds of a Short decide who stays: a new picture comes sooner there
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASTEL = ["#e4572e", "#f2b134", "#3f8efc", "#4bb36b", "#9b5de5", "#f15bb5", "#17a2a2", "#ff8c61"]
 STAGES = [("#2f6fd0", "#ffd23e"), ("#d8452e", "#ffe27a"), ("#1f8f86", "#ffd23e"), ("#7a45c4", "#ffd95c"), ("#e08a1e", "#fff1b0"), ("#2a8f4f", "#ffe27a"),
@@ -205,9 +206,9 @@ def _hexes(brand, seed):
     return [a if lum > 150 else "#3a4a78", b]
 
 
-def _starts(words, sec, moments):
+def _starts(words, sec, moments, quick=0.0):
     """Shot boundaries of one scene: every chosen moment opens its own shot at a natural cut just before it; what lies between is
-    divided into shots of about IDEAL seconds. Returns [(start, end, moment or None)]."""
+    divided into shots of about IDEAL seconds (shorter ones before the second 'quick'). Returns [(start, end, moment or None)]."""
     cuts = [c for c in scene_mod.cut_points(words, sec) if 0.3 < c < sec - 0.6]
     marks = [(0.0, None)]
     for m in moments:                       # (key second, needs until, item)
@@ -238,10 +239,10 @@ def _starts(words, sec, moments):
         a = stay if m else t
         while end - a > 0.05:
             left = end - a
-            if left <= SHOT_MAX:
+            if left <= (EARLY_MAX if a < quick else SHOT_MAX) or left < 2 * SHOT_MIN:
                 out.append((a, end, None))
                 break
-            n = max(2, round(left / IDEAL))
+            n = min(max(2, round(left / (EARLY_IDEAL if a < quick else IDEAL))), int(left / SHOT_MIN))
             want = a + left / n
             near = [c for c in cuts if a + SHOT_MIN <= c <= end - SHOT_MIN and abs(c - want) < 0.75]
             b = min(near, key=lambda c: abs(c - want)) if near else want
@@ -545,7 +546,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                 gone = sum(1 for x in words if x[1] < head - 0.05)
                 sub["plays"] = [[m[0] - gone, m[1], max(1, m[2] - gone)] + m[3:] for m in sc["plays"] if m[0] >= gone]
             length = end - head
-            for k, (a, b, m) in enumerate(_starts(rest, length, _moments(sub, rest, length, state, i == 0 and head == 0))):
+            for k, (a, b, m) in enumerate(_starts(rest, length, _moments(sub, rest, length, state, i == 0 and head == 0), EARLY - offset - head if vertical else 0.0)):
                 if m:
                     d = _act_for(m[2], sc, emo, rnd, state)
                     d["at"] = round(max(0.12, m[0] - a), 3)

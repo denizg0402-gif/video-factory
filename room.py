@@ -24,6 +24,7 @@ import time
 import agents
 import ear
 import gates
+import learn
 import library
 import llm
 import objects
@@ -332,7 +333,7 @@ def write_prompt(pick, kind, name, plan, seed=0):
     more = "".join(example("short", who, seed + k) for k in ((2, 4, 6) if kind == "short" else ()))
     return ("You are the head writer of 'Boardroom Tales', a YouTube channel that tells true business stories as cartoons. The best way to learn our "
             "voice is to see what we make of a pile of facts.\n\n" + example(kind, who, seed) + more + VOICE + "\n\n" + TRUTH + "\n\n"
-            + (SHAPE_LONG if kind == "long" else SHAPE_SHORT) + "\n\n" + format_rules(kind)
+            + (SHAPE_LONG if kind == "long" else SHAPE_SHORT) + "\n\n" + learn.openings(kind) + format_rules(kind)
             + f"\n\nNOW YOUR STORY: {pick['topic']}\nViewers know it as: {name} (this name is said in the first scene)\n\n" + sheet(pick)
             + ("\nYOUR PLAN\n" + json.dumps(plan, ensure_ascii=False, indent=1) + "\n" if plan else "")
             + "\nWork like this, silently: Decide whom we follow and what they want. Find the moment nobody would believe. Choose the facts that make ONE "
@@ -663,7 +664,7 @@ def table_read(ds, kind, writer=""):
     texts = "\n\n".join(f"SCRIPT {'AB'[i]}\n{spoken(d)}" for i, d in enumerate(ds))
     pick_one = ('"better": "A or B: the one you would watch to the end", ' if len(ds) > 1 else "")
     prompt = (READER + f"Below {'are two scripts' if len(ds) > 1 else 'is a script'} for the same "
-              f"{'8-minute video' if kind == 'long' else '55-second Short'}; every # is one scene.\n\n{texts}\n\n"
+              f"{'8-minute video' if kind == 'long' else '40-second Short'}; every # is one scene.\n\n{texts}\n\n"
               + ("Decide which script is better: the opening, the pull from scene to scene, humour that really is funny, clearness, "
                  "the ending. Ignore small spelling details.\n" if len(ds) > 1 else "")
               + f"Then name the up to {9 if kind == 'long' else 4} weakest scenes{' of the better script' if len(ds) > 1 else ''}: where you would "
@@ -684,6 +685,65 @@ def table_read(ds, kind, writer=""):
     return (1 - best if flip else best), weak, str(data.get("why") or "")[:200]
 
 
+STATS = re.compile(r"\b(per ?cent|percent|%|on average|every year|each year|a year|worldwide|around the world)\b|\b(million|billion|thousand)s?\b", re.I)
+ACTOR = re.compile(r"\b(he|she|they|him|her|his|you)\b|\b(man|woman|men|women|boy|girl|brothers?|sisters?|scientist|founder|owner|boss|manager|student|farmer|baker|inventor|engineer|"
+                   r"couple|family|friend|worker|driver|teacher|doctor|king|queen|lawyer|chef|cook|seller|salesman|mechanic)\b", re.I)
+
+
+def early(d, kind):
+    """Seconds 5 to 15 of a Short, where most viewers leave (measured on 27 Dec 2026): {scene number: [what is wrong]}."""
+    scs = scenes_of(d)
+    if kind != "short" or len(scs) < 3:
+        return {}
+    by, one, two = {}, scs[0]["narration"], scs[1]["narration"]
+    n = ear.spoken(one)
+    if n > 22:
+        by.setdefault(1, []).append(f"{n} spoken words before the story moves on: 18 are the most. Cut what the viewer does not need yet.")
+    names = re.search(r"(?<=[a-z,] )[A-Z][a-z]{2,}", two)
+    if STATS.search(two) and not ACTOR.search(two):
+        by.setdefault(2, []).append("Seconds 5 to 15 give a statistic, and that is where viewers swipe away. Start the story here instead: one person wants something "
+                                    "and does something. The number may come later, as the proof.")
+    elif not ACTOR.search(two) and not names:
+        by.setdefault(2, []).append("Nobody does anything in this scene. Seconds 5 to 15 decide who stays: show one person who wants something and does something.")
+    return by
+
+
+def swipe(d, kind):
+    """The thumb test: a judge hears the first sentences one at a time, as on a phone, and says where he would swipe away.
+    Returns {scene number: [note]} for the two weakest places."""
+    lines, count = [], 0
+    for i, s in ear.sentences(scenes_of(d)):
+        lines.append((i, s))
+        count += len(s.split())
+        if count >= (48 if kind == "short" else 110):
+            break
+    if len(lines) < 3:
+        return {}
+    text = "\n".join(f"{n}. {s}" for n, (_i, s) in enumerate(lines, 1))
+    try:
+        data = judge(READER + f"Your thumb is on the screen. This is how a {'Short' if kind == 'short' else 'long video'} begins, one sentence after the other:\n\n{text}\n\n"
+                     "Hear them one at a time; at every sentence you know only what came before. For EVERY sentence give 'stay' from 0 (I swipe now) to 10 (I must hear the "
+                     "next one). A sentence that only informs, repeats, or answers everything gets 5 or less. For the weak ones say in a few words what was missing.\n"
+                     'Return ONLY JSON: {"s": [{"n": 1, "stay": 7, "why": "..."}]}',
+                     lambda v: isinstance(v.get("s"), list) and len(v["s"]) >= len(lines) - 1, d["writer"])
+    except SystemExit:
+        return {}
+    marks = []
+    for x in data["s"]:
+        try:
+            n, stay = int(x["n"]), float(x["stay"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 1 <= n <= len(lines) and stay <= 6:
+            marks.append((stay, n, str(x.get("why") or "")[:160]))
+    by = {}
+    for stay, n, why in sorted(marks)[:2]:
+        i, s = lines[n - 1]
+        by.setdefault(i + 1, []).append(f"Viewers swipe away at \"{s}\" ({why}). Say something here that opens a question or moves the story, or cut the sentence.")
+    print(f"Room: thumb test: {len(marks)} of {len(lines)} sentences at the beginning are weak" + (f", scenes {sorted(by)}" if by else ""))
+    return by
+
+
 def notes_for(d, pick, weak, kind):
     """Everything the writer has to repair, scene by scene (numbers from 1)."""
     by = {}
@@ -697,6 +757,8 @@ def notes_for(d, pick, weak, kind):
         n = len(s["narration"].split())
         if n > (62 if kind == "long" else 40):
             by.setdefault(i + 1, []).append(f"{n} words are too many for one picture: shorten it or tell only half of it.")
+    for n, notes in early(d, kind).items():
+        by.setdefault(n, []).extend(notes)
     return by
 
 
@@ -906,7 +968,7 @@ def opening(d, pick, kind, name):
     lo, hi = (22, 48) if kind == "long" else (13, 28)
     prompt = ("You write openings for 'Boardroom Tales' (true business stories, told dry and calm). Below is the first scene of a script and what follows. Write 5 "
               "other first scenes. Each starts from a DIFFERENT true moment or detail of the fact sheet. The first sentence has at most 13 words, needs no "
-              "knowledge, and is so strange, concrete and true that nobody scrolls on. The next sentences make it stranger, and the scene ends where scene 2 "
+              "knowledge, and is so strange, concrete and true that nobody scrolls on. The next sentences make it stranger but never answer it: the viewer must want to know how or why. The scene ends where scene 2 "
               f"can begin. {lo}-{hi} words each. Plain words. No question as the first sentence, no date first, no hype. The name '{name}' is said.\n\n"
               "EXAMPLES of our openings\n- This man owned ten percent of Apple. He sold it after twelve days. For 800 dollars.\n- In 1989, an American soft drink company bought "
               "seventeen submarines. It also bought a cruiser, a frigate and a destroyer. Nobody at Pepsi knew how to sail them. Nobody needed to. They were payment.\n"
@@ -1067,7 +1129,10 @@ def _make(pick, kind, name, S=None, seed=None, want=None):
             log("Okuma provası", "warn", "süre doldu, en iyi hali sınava gidiyor")
             break
         old = json.loads(json.dumps(d["chapters"]))
-        changed = rewrite(d, pick, notes_for(d, pick, weak, kind), kind, name, d["writer"], ear.advice(scenes_of(d)))
+        todo = notes_for(d, pick, weak, kind)
+        for n, notes in (swipe(d, kind) if turn == 0 else {}).items():     # the first seconds decide: they get a test of their own
+            todo.setdefault(n, []).extend(notes)
+        changed = rewrite(d, pick, todo, kind, name, d["writer"], ear.advice(scenes_of(d)))
         started = opening(d, pick, kind, name) if turn == 0 else False
         if not changed and not started:
             break

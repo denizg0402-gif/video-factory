@@ -1113,7 +1113,7 @@ def main():
     used.append(history_entry(data.get("brand"), data.get("topic") or data["title"], data.get("pick")))
     HIST.write_text(json.dumps(used, indent=1))
     learn.log_produced("short", prepublish.clean_title(data["title"], 95), data.get("alt_titles"), data.get("angle", ""), data.get("brand", ""),
-                       niche=(data.get("pick") or {}).get("niche", "business"))
+                       niche=(data.get("pick") or {}).get("niche", "business"), begins=" ".join(str(s.get("narration") or "") for s in data["scenes"][:4]))
     variety.note(data.get("_style") or {})
     print(f"DONE: {final} ({offset:.1f}s)")
     if toyfilm.on("short"):   # the toy studio gets its own plan of the same story; without it this 2D video goes out

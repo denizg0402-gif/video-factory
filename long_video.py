@@ -985,7 +985,8 @@ def main():
     used.append(history_entry(o.get("brand"), o["topic"], o.get("_pick")))
     HIST.write_text(json.dumps(used, indent=1))
     learn.log_produced("long", o["title"], o.get("alt_titles"), o.get("angle", ""), o.get("brand", ""),
-                       niche=(o.get("_pick") or {}).get("niche", "business"))
+                       niche=(o.get("_pick") or {}).get("niche", "business"),
+                       begins=" ".join(str(s.get("narration") or "") for s in (chapters[0] if chapters else [])[:3]))
     variety.note(o.get("_style") or {})
     print(f"DONE: {final} ({mmss(offset)})")
     if toyfilm.on("long"):   # the toy studio gets its own plan of the same story; without it this 2D video goes out

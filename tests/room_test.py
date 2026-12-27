@@ -317,6 +317,20 @@ except SystemExit as e:
     _over = str(e)
 check("when the time of the room is over nobody is asked", "time" in _over and len(_asked) == 2, _over)
 _r._clock["end"] = float("inf")
+# 27 Dec 2026: the KFC Short lost half of its viewers between second 4 and 16, while scene 2 gave numbers
+_short = {os.path.basename(p): room.library.load(p) for p in room.library.files("short")}
+_e = {k: room.early(v, "short") for k, v in _short.items()}
+check("the scene of numbers is found, good beginnings are left alone", [k for k, v in _e.items() if v] == ["S01_kfc_japan.story"] and list(_e["S01_kfc_japan.story"]) == [2], _e)
+_d = json.loads(json.dumps(next(v for k, v in _short.items() if k.startswith("S02")))); _d["writer"] = "x"
+_judge = room.judge
+room.judge = lambda prompt, ok, writer="", strict=False: {"s": [{"n": 1, "stay": 9}, {"n": 2, "stay": "3", "why": "dull"}, {"n": 3, "stay": 5}, {"n": 4, "stay": 1, "why": "why care"}, {"n": 99, "stay": 0}, {"n": "x"}]}
+_t = room.swipe(_d, "short")
+check("the thumb test names the two weakest sentences", sum(map(len, _t.values())) == 2 and all(1 <= k <= 6 for k in _t) and "why care" in str(_t), _t)
+def _none(*a, **k):
+    raise SystemExit("nobody")
+room.judge = _none
+check("without a judge the script goes on", room.swipe(_d, "short") == {} and room.early(_d, "long") == {})
+room.judge = _judge
 # 27 Dec 2026: a busy minute is not the end of a writer's day, whatever the length of his name
 def _said(text):
     _r._dead.clear(), _r._busy.clear(), _r._slow.clear()

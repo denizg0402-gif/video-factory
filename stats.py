@@ -243,9 +243,11 @@ def main(argv):
     try:  # how long people watch (only when the YouTube Analytics API is switched on)
         import insights  # noqa: PLC0415
         watched = insights.update(tok, vids, items)
+        if watched is not None:
+            print("retention curves:", insights.curves(tok, items, {u["id"]: u.get("seconds") for u in uploads}))
         if watched is not None and want_report:
             where = insights.sources(tok)
-        print("watch time:", "the YouTube Analytics API is switched off" if watched is None else f"{watched} videos")
+        print("watch time:", "the YouTube Analytics API is switched off: " + " ".join(insights.WHY) if watched is None else f"{watched} videos")
     except Exception as e:  # noqa: BLE001
         print("watch time skipped:", str(e)[:100])
     learn.save(items)

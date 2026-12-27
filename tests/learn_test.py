@@ -127,6 +127,21 @@ check("watched share reaches the snapshot and the log", insights.update("t", vid
       and log[0]["subs_gained"] == 4)
 lines = insights.report_lines(vids, insights.sources("t"))
 check("the report says how long and from where", "%36" in lines[0] and "Shorts akışı %80" in lines[-1])
+# where viewers leave (27 Dec 2026): the curve becomes two numbers, and the writers see our own best and worst beginnings
+_curve = [{"elapsedVideoTimeRatio": k / 100, "audienceWatchRatio": 1.2 if k < 10 else 1.2 - (k - 10) * 0.03 if k < 30 else 0.6 - (k - 30) * 0.004} for k in range(1, 101)]
+_k = insights.kept(_curve, 55)
+check("the curve becomes two numbers", 50 <= _k["kept15"] <= 62 and 5 <= _k["leave_at"] <= 16)
+check("a broken or short curve is no number", insights.kept([], 55) is None and insights.kept(_curve, 0) is None and insights.kept(_curve[:5], 55) is None)
+insights.requests.get = lambda url, params, **k: Answer(200, {"columnHeaders": [{"name": "elapsedVideoTimeRatio"}, {"name": "audienceWatchRatio"}], "rows": [[r["elapsedVideoTimeRatio"], r["audienceWatchRatio"]] for r in _curve]})
+_items = [{"video_id": "a", "age_days": 5, "views": 900}, {"video_id": "b", "age_days": 1, "views": 900}, {"video_id": "c", "age_days": 9, "views": 12}, {"age_days": 9}]
+check("only videos with enough age and viewers are asked, and not every day", insights.curves("t", _items, {"a": 55, "b": 55, "c": 55}) == 1 and _items[0]["kept15"] == _k["kept15"] and insights.curves("t", _items, {"a": 55}) == 0)
+_f = os.path.join(tempfile.mkdtemp(), "p.json")
+learn.save([{"kind": "short", "kept15": v, "begins": f"story{v}"} for v in (40, 70, 55)], _f)
+check("three measured videos are too few to teach from", learn.openings("short", _f) == "")
+learn.save([{"kind": "short", "kept15": v, "begins": f"story{v}"} for v in (40, 70, 55, 62, 30)], _f)
+_o = learn.openings("short", _f)
+check("the writers see what held and what lost viewers", _o.index("story70") < _o.index("story62") < _o.index("story40") < _o.index("story30") and "story55" not in _o and learn.openings("long", _f) == "")
+insights.requests.get = answer
 same = [{"kind": "long", "angle": A[k % 2], "views": 1000, "age_days": 20, "watched_pct": 60 if k % 2 else 25} for k in range(8)]
 w = learn.angle_weights(A, "long", same)
 check("equal views: the stories people finish win", w[A[1]] > 1.2 > 0.8 > w[A[0]])
