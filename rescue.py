@@ -128,7 +128,7 @@ FIXES = "title_fixes.json"
 
 
 def _fix_one(tok, st, vid, fix, out):
-    r = _call("GET", f"{API}/videos", params={"part": "snippet,localizations", "id": vid},
+    r = _call("GET", f"{API}/videos", params={"part": "snippet,localizations,status", "id": vid},
               headers={"Authorization": f"Bearer {tok}"}, timeout=30)
     r.raise_for_status()
     item = (r.json().get("items") or [None])[0]
