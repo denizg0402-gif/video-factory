@@ -25,6 +25,7 @@ import room  # noqa: E402
 
 gates.FAILED = os.path.join(tempfile.mkdtemp(), "failed.json")
 room.CAST_FILE = os.path.join(tempfile.mkdtemp(), "writers.json")
+_SLEEP, room.time.sleep = room.time.sleep, lambda s: None      # (nobody waits in a test)
 bad = 0
 
 
@@ -316,6 +317,39 @@ except SystemExit as e:
     _over = str(e)
 check("when the time of the room is over nobody is asked", "time" in _over and len(_asked) == 2, _over)
 _r._clock["end"] = float("inf")
+# 27 Dec 2026: a busy minute is not the end of a writer's day, whatever the length of his name
+def _said(text):
+    _r._dead.clear(), _r._busy.clear(), _r._slow.clear()
+    llm.call_id = lambda mid, prompt, **kw: (_ for _ in ()).throw(RuntimeError(text))
+    try:
+        _r.talk("x", lambda t: t, order=["openrouter:prime-intellect/intellect-4:free"])
+    except SystemExit:
+        pass
+    return "dead" if _r._dead else "busy" if _r._busy else "-"
+_up = '429 rate limited (retry in 20s): {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please'
+_day = '429 rate limited (retry in 20s): {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day","code":429,"metadata":{"headers":{"X'
+_gem = '429 rate limited (retry in 7200s): {"error": {"code": 429, "message": "You exceeded your current quota, please check your plan and billing details. * Quota exceeded for metric: limit: 500'
+check("busy for a minute, used up for today and retired are told apart", [_said(x) for x in (_up, _day, _gem, "404 not found", '503 {"error": {"message": "high demand"')] == ["busy", "dead", "dead", "dead", "busy"],
+      [_said(x) for x in (_up, _day, _gem, "404 not found", '503 {"error": {"message": "high demand"')])
+_r._dead.clear(), _r._busy.clear()
+_who, _slept = [], []
+_team = [f"openrouter:maker{k}/m{k}:free" for k in range(11)] + [llm.RESERVE]
+_r.writers = lambda: [w for w in _team if w not in _r._dead]
+_r.time.sleep = _slept.append
+_r.draft = lambda pick, kind, name, mid, seed=0: _who.append(mid) or ({"writer": mid, "chapters": []} if mid == llm.RESERVE else None)
+_got = _r._drafts({"topic": "t"}, "short", "n", 0, 3)
+check("when nobody delivers, the last reserve is asked too", [d["writer"] for d in _got] == [llm.RESERVE] and len(_who) == len(set(_who)) == 12 and not _slept, (_who, _slept))
+_who.clear(), _r._busy.clear(), _r._crowd.update(_team)
+_r.draft = lambda pick, kind, name, mid, seed=0: _who.append(mid) or ({"writer": mid, "chapters": []} if len(_who) > 12 else None)
+_got = _r._drafts({"topic": "t"}, "short", "n", 0, 3)
+check("then the busy ones once more after a pause", len(_got) == 1 and len(_who) == 13 and len(_slept) == 1 and 0 < _slept[0] <= 600, (len(_who), _slept))
+_who.clear(), _r._busy.clear(), _slept.clear()
+_r.draft = lambda pick, kind, name, mid, seed=0: _who.append(mid)
+check("nobody waits for writers without a key", _r._crowd.clear() or (_r._drafts({"topic": "t"}, "short", "n", 0, 3) == [] and not _slept), _slept)
+_r._crowd.update(_team)
+_r._clock["end"] = _r.time.time() + 600
+check("but not when the time is nearly over", _r._drafts({"topic": "t"}, "short", "n", 0, 3) == [] and not _slept, _slept)
+_r._clock["end"], _r.time.sleep = float("inf"), _SLEEP
 
 
 class _Slow:

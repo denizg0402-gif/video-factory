@@ -42,6 +42,7 @@ SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1
 _dead = set()    # used up for today or retired
 _slow = {}       # {model: how often its answer did not come in time}
 _clock = {"end": float("inf")}      # when the room has to be finished (make)
+_crowd = set()   # these said 'too many people right now': worth a second visit when nobody delivers
 _silent = {}     # {model: how often it gave an empty answer in this run}
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
 PASS = {"long": -2.0, "short": -1.5}   # points a script may be behind the channel's best ones (blind, both orders)
@@ -81,11 +82,15 @@ def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5, effort="
                 return val, mid
             last = f"{mid}: unusable answer"
         except Exception as e:  # noqa: BLE001
-            last = f"{mid}: {str(e)[:140]}"
-            if "neurons" in last:                 # (Cloudflare: the free amount of the day is gone)
+            last, whole = f"{mid}: {str(e)[:140]}", str(e)
+            today = re.search(r"per-day|per day|PerDay|daily|out of quota", whole)
+            if "neurons" in whole:                # (Cloudflare: the free amount of the day is gone)
                 _dead.add(mid)
-            elif re.search(r"temporar|high demand|\b(503|502|500|504)\b|timed out|overloaded", last) and "per-day" not in last and "daily" not in last:
+            # (27 Dec 2026: read from the whole message. In the shortened one the word 'temporarily' of writers with long names was cut off,
+            # and a writer who was busy for a minute counted as gone for the day)
+            elif not today and (re.search(r"temporar|high demand|overloaded", whole) or re.search(r"\b(503|502|500|504)\b|timed out", last)):
                 _busy[mid] = time.time() + 420
+                _crowd.add(mid)
                 if "timed out" in last:           # a slow thinker may be slow once; the second time the others go on without him
                     _slow[mid] = _slow.get(mid, 0) + 1
                     if _slow[mid] >= 2:
@@ -976,6 +981,27 @@ def _drafts(pick, kind, name, seed, want):
                 out.append(d)
             else:
                 _busy[mid] = time.time() + 600
+    # Nobody delivered: first those who were not asked yet, down to the last reserve, then once more the ones who were only busy
+    # (27 Dec 2026: eight busy writers on a Sunday morning, and the ninth and tenth were never asked)
+    for turn in range(3):
+        if out:
+            break
+        rest = [m for m in writers() if m not in asked]
+        if not rest:
+            rest = sorted((m for m in writers() if m in _crowd), key=lambda m: _busy.get(m, 0))[:4]
+            wait = max(0.0, min((_busy.get(m, 0) for m in rest), default=0) - time.time())
+            if not rest or time.time() + wait + (25 if kind == "long" else 12) * 60 > _clock["end"]:
+                break
+            print(f"Room: every writer is busy, next try in {wait / 60:.0f} minutes")
+            time.sleep(wait)
+        for mid in rest:
+            asked.add(mid)
+            d = draft(pick, kind, name, mid, seed)
+            if d:
+                d.update(name=name, topic=pick["topic"], brand=pick.get("brand", ""))
+                out.append(d)
+                break
+            _busy[mid] = time.time() + 600
     return out
 
 

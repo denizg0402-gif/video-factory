@@ -554,14 +554,19 @@ def choose_long(used, S):
     pick = agents.choose_story(ask, used, angle, "long video (9-10 minutes, needs enough story for 8 chapters)",
                                niche)
     added = agents.deepen(ask_light, pick)
-    if pick and len(pick.get("facts") or []) < THIN_STORY:  # not enough material for nine minutes: another story
-        print(f"Story too thin for a long video ({len(pick['facts'])} facts): {pick.get('topic')}")
-        other = agents.choose_story(ask, used + [history_entry(pick.get("brand"), pick.get("topic"), pick)], angle,
-                                    "long video (9-10 minutes, needs enough story for 8 chapters)", niche)
-        if other:
-            added = agents.deepen(ask_light, other)
-            if len(other.get("facts") or []) > len(pick["facts"]):
-                pick = other
+    seen = []
+    # not enough material for nine minutes: another story (27 Dec 2026: 19 facts were enough here, but the writers' room wants 20)
+    while pick and len(pick.get("facts") or []) < max(THIN_STORY, room.SIZE["long"]["facts"]) and len(seen) < 3:
+        print(f"Story too thin for a long video ({len(pick.get('facts') or [])} facts): {pick.get('topic')}")
+        seen.append(history_entry(pick.get("brand"), pick.get("topic"), pick))
+        other = agents.choose_story(ask, used + seen, angle, "long video (9-10 minutes, needs enough story for 8 chapters)", niche)
+        if not other:
+            break
+        extra = agents.deepen(ask_light, other)
+        if len(other.get("facts") or []) > len(pick.get("facts") or []):
+            pick, added = other, extra
+        else:                                   # (the better one stays, but the search goes on past both)
+            seen.append(history_entry(other.get("brand"), other.get("topic"), other))
     S.log("content", "Arşivci", "ok" if added else "warn", f"makalenin tamamından {added} ek bilgi, toplam "
           f"{len((pick or {}).get('facts') or [])}")
     angle = story_seeds.fit_angle(angle, pick, ANGLES)
