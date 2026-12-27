@@ -138,6 +138,15 @@ def _fix_one(tok, st, vid, fix, out):
             if e.get("id") == vid:
                 e["done"] = "taken back"
         return
+    if item and fix.get("embed"):               # (26 Dec 2026: a video that was taken back had lost its permission to be shown on other pages)
+        state = item.get("status") or {}
+        if state.get("privacyStatus") == "public":
+            r = _call("PUT", f"{API}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"}, timeout=30,
+                      json={"id": vid, "status": {"privacyStatus": "public", "embeddable": True, "publicStatsViewable": True, "license": "youtube",
+                                                  "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
+            r.raise_for_status()
+            out.append(f"izinler düzeltildi ({vid})")
+        return
     if item and fix.get("thumb") and os.path.exists(fix["thumb"]):
         said = put_cover(tok, st, vid, fix["thumb"])
         out.append(f"kapak ({vid}): " + ("değişti" if said == "ok" else "şimdi olmadı, tekrar denenecek - " + said[:60]))

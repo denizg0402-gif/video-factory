@@ -429,7 +429,8 @@ def take_back(tok, vid):
     for _ in range(3):       # (26 Dec 2026: 'private' alone kept the date. A date belongs to private videos only: unlisted first takes it away)
         for state in ("unlisted", "private"):
             r = _call("PUT", f"{API}/videos", params={"part": "status"}, headers=head, timeout=30,
-                      json={"id": vid, "status": {"privacyStatus": state, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
+                      json={"id": vid, "status": {"privacyStatus": state, "embeddable": True, "publicStatsViewable": True, "license": "youtube",
+                                                          "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
             r.raise_for_status()
             time.sleep(4)
         r = _call("GET", f"{API}/videos", params={"part": "status", "id": vid}, headers=head, timeout=30)
