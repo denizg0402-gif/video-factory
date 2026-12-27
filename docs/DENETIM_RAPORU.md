@@ -98,3 +98,8 @@ Başlık ve açıklama dilleri nüfusa göre (Eurostat, 1 Ocak 2026): Almanca, F
 - Ücretsiz yazarlar bazen cevabı 10-15 dakikaya yayıyordu; uzun video işi 200 dakikalık sınıra takıldı. Artık her cevabın, yazar odasının (uzun 85, Short 45 dk) ve 3D film planının (en çok 18 dk) kesin süresi var; iki kez geç kalan yazar o gün bir daha çağrılmıyor.
 - Üretim işine daha çok zaman verildi (uzun 290, Short 170 dk).
 - Short konularında önce herkesin tanıdığı markalar seçiliyor; açılış cümlesi zayıfsa daha güçlüsüyle değişiyor.
+
+## 12. 27 Aralık gecesi: ilk 15 saniye ve uzun video konuları
+- KFC Short'unun grafiği: izleyicinin yarısı 4-16. saniyede (sayıların anlatıldığı 2. sahnede) çıktı, "So why chicken?" sorusundan sonra kaldı. Artık 2. sahnede hikâye başlıyor; "parmak testi" (room.swipe) zayıf cümleleri buluyor; ilk 15 saniyede görüntü daha sık değişiyor.
+- YouTube Analytics API açılırsa kanal bu grafikleri kendisi okur (insights.curves) ve yazarlara kendi en iyi/en kötü açılışlarını gösterir (learn.openings).
+- Uzun videoların yaklaşık üçte biri "gündelik soru" (THE EVERYDAY QUESTION) türünde: 24 konu, hepsinin Vikipedi makalesi kontrol edildi. Sonrasına kendi izlenme sayıları karar verir.

@@ -34,7 +34,7 @@ check("mostly core, sometimes the neighbour", 0.7 < days.count("business") / 200
 check("niches without a share are never picked", not ({"money", "tech", "marketing"} & set(days)))
 
 # stock running low: one careful step to the next neighbour, never a jump
-used_all = [f"{b} - {t} [wiki:{w}]" for _a, b, t, w in story_seeds.SEEDS[:196]]
+used_all = [f"{b} - {t} [wiki:{w}]" for _a, b, t, w in story_seeds.SEEDS[:194]]
 new, why = strategy.weekly(used_all, agents.is_repeat, [], state={"weights": dict(strategy.DEFAULT), "log": []},
                            today=d)
 check("a niche running out hands over a small step", 0.0 < st["weights"]["business"] - new["weights"]["business"]

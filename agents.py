@@ -52,7 +52,7 @@ TITLE_FRAMES = (
     "uses. Say the thing people KNOW (the toy, the app, the drink), not an unknown parent company. The title may "
     "sound impossible, but the video must prove every word of it.\n"
     "When the story explains an everyday thing instead of one brand, the thing takes the place of the brand, and the title asks what everybody "
-    "has wondered for a second, as a statement: 'Why Casinos Have No Clocks', 'Why Airlines Sell More Tickets Than Seats', 'The Real Reason "
+    "has wondered for a second, as a statement: 'Why Movie Theaters Need You to Buy Popcorn', 'Why Airlines Sell More Tickets Than Seats', 'The Real Reason "
     "Shopping Carts Got So Big'.\n"
 )
 

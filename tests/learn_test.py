@@ -56,7 +56,7 @@ hist[-1]["angle"] = A[5]
 picks = [learn.pick_angle(A[:10], "long", hist, rng, quiet=True) for _ in range(600)]
 share = picks.count(A[2]) / len(picks)
 check(f"winning angle picked more often ({share:.2f})", share > 0.15)
-check("every other angle still tried", len(set(picks)) == len(A) - 2)
+check("every other angle still tried", len(set(picks)) == 10 - 2)
 
 # weekly report text + daily snapshots
 import stats  # noqa: E402
