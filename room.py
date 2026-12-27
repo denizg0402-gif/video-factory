@@ -181,7 +181,11 @@ SHAPE_SHORT = """THE SHAPE (YouTube Short, 35 to 40 seconds, 6 scenes)
   but "people stood in line around the block". Not "they had doubts", but "they sent it back".
 - Use only 4 or 5 facts: the ones that make ONE story. Everything else stays on the sheet, also when it is interesting.
 - Scene 1: the most unbelievable true thing, in a first sentence of at most 13 words that anybody understands without knowing the story.
-- Scene 2: who wanted what, and why it made perfect sense to them. Scenes 3-4: what happened instead, step by step. Scene 5: how it
+- Scene 1 must leave the viewer with a question he wants answered; if it already tells everything, he swipes on.
+- Scene 2 (seconds 5 to 15) is where most viewers leave, so the story starts there at once: one person wants something and does something.
+  Never a statistic, never background, never "millions of people do this every year": a number that proves the story comes later.
+  (Measured on our KFC Short: half of the viewers left while scene 2 gave numbers; the rest stayed from the moment "So why chicken?" was asked.)
+- Scene 2 also shows why it made perfect sense to them. Scenes 3-4: what happened instead, step by step. Scene 5: how it
   ended, with the best number or the best joke. Scene 6: one short thought or question, and a last unfinished half-sentence that runs
   straight into the first sentence of scene 1, because the Short plays in a loop."""
 
@@ -293,6 +297,8 @@ def example(kind, avoid="", seed=0):
     """A finished script of the channel: the strongest teacher there is. Never one about the same brand."""
     pool = []
     for p in library.files(kind):
+        if "S01_" in p:             # (its second scene is made of numbers, and that is where its viewers left: no model for writers)
+            continue
         try:
             d = library.load(p)
         except Exception:  # noqa: BLE001
