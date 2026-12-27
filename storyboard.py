@@ -189,6 +189,15 @@ def board(scenes, title, vertical=True, wait=2, most=48):
             cur, n = [], 0
         cur.append(s)
         n += k
+    import room
+    room._clock["end"] = time.time() + (18 if len(parts) else 9) * 60       # (27 Dec 2026: slow writers took 45 minutes here, and the job ended half a minute too early)
+    try:
+        return _boards(parts, cur, title, vertical, wait)
+    finally:
+        room._clock["end"] = float("inf")
+
+
+def _boards(parts, cur, title, vertical, wait):
     return sum(_board(p, title + (f" (part {k} of {len(parts) + 1})" if parts else ""), vertical, wait if k == 1 else 1) for k, p in enumerate(parts + [cur], 1) if p)
 
 

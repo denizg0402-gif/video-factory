@@ -102,8 +102,9 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 110
+    timeout-minutes: 170
     env:
+      PYTHONUNBUFFERED: "1"          # (the log shows the real times)
       GH_TOKEN: ${{ github.token }}
       NARRATOR_VOICE: ${{ vars.NARRATOR_VOICE }}            # optional override (GitHub > Settings > Variables)
       NARRATOR_VOICE_FEMALE: ${{ vars.NARRATOR_VOICE_FEMALE }}
