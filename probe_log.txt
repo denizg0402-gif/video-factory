@@ -1,32 +1,26 @@
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-Agent 'translation proofreader': 5 languages confirmed, 5 corrected
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-off failed: switched off for this test
-Agent 'translation proofreader': 4 languages confirmed, 4 corrected
-Agent 'translator': titles in 9 languages (de, fr, it, es, pl, uk, ro, nl, pt)
-de | Wie Play-Doh vom Tapetenkleber zur Spielzeugkiste wurde | 1955 erkannte eine Kindergärtnerin, was der Reiniger wirklich war. Über 2 Milliarden Dosen
-fr | Comment Play-Doh est passé du nettoyant pour papier peint à la boîte à jouets | En 1955, une enseignante de maternelle a découvert le vrai potentiel du nettoyant. Plus de
-it | Come Play-Doh è passato dal detergente per carta da parati alla scatola dei giocattoli | Nel 1955 un’insegnante d’asilo ha scoperto il vero potenziale del detergente. Oltre 2 mili
-es | Cómo Play-Doh pasó de limpiador de papel pintado a la caja de juguetes | En 1955 una maestra de jardín de infancia descubrió el verdadero potencial del limpiador. 
-pl | Jak Play-Doh przeszedł od środka do czyszczenia tapet do pudełka z zabawkami | W 1955 roku nauczycielka przedszkolna odkryła, czym naprawdę jest ten środek czyszczący. S
-uk | Як Play-Doh перейшов від чистильника обоїв до скрині для іграшок | У 1955 році вихователька зрозуміла, що це був не просто чистильник. Понад 2 мільярди банок
-ro | Cum a trecut Play-Doh de la curățător de tapet la cutia de jucării | În 1955 o educatoare a descoperit adevăratul scop al curățătorului. Peste 2 miliarde de do
-nl | Hoe Play-Doh van behangreiniger veranderde in een speelgoeddoos | In 1955 zag een kleuterleidster de echte functie van de reiniger. Meer dan 2 miljard potje
-pt | Como o Play-Doh passou de limpador de papel de parede a caixa de brinquedos | Em 1955, uma professora de creche percebeu o real uso do limpador. Mais de 2 bilhões de la
-9 languages in 103 s
-cloudflare:@cf/openai/gpt-oss-120b 12 s: In 1955 Kay Zufall noticed an old wallpaper‑cleaner bottle and thought it could become a fun toy. He gave it a bright paint job, added a plastic handle, and turned the cleaned container into a plaything. The simple conversion made the former cleaner a cheap, beloved toy for kids.
-tokens: {'@cf/openai/gpt-oss-120b': 7826}
-LLM tokens this run: gpt-oss-120b 7826
+ 16072 Overselling | Airlines | Why Airlines Sell More Tickets Than Seats | Overselling or overbooking is sale of a volatile good or service in excess of actual supply. Overselling is a common practice in the travel and hospit
+     0 MISSING | Casinos | Why Casinos Are Built So You Forget the Time | 
+ 24219 Loyalty program | Loyalty cards | Why Shops Pay You to Carry Their Loyalty Card | A loyalty program or rewards program is a marketing strategy designed to encourage customers to continue to shop at or use the services of one or more
+ 15488 Shopping cart | Shopping carts | Why Shoppers Refused the First Shopping Carts | A shopping cart (North American English) or trolley (British English, Australian English; also known by a variety of other names) is a wheeled cart su
+  6589 Phoebus cartel | Light bulbs | Why Light Bulb Makers Agreed on Bulbs That Die Sooner | The Phoebus cartel was an international cartel that controlled the manufacture and sale of incandescent light bulbs in much of Europe and North Americ
+ 14081 Self-checkout | Self-checkout | Why Stores Let You Do the Cashier's Job | Self-checkouts (SCOs), also known as assisted checkouts (ACOs) or self-service checkouts, are machines that allow customers to complete their own tran
+  4405 Outlet store | Outlet stores | Why Outlet Stores Are Always So Far Away | An outlet store, factory outlet or factory store is a brick and mortar or online store where manufacturers sell their merchandise directly to the publ
+  8127 Victor Gruen | Shopping malls | Why the Man Who Invented the Mall Ended Up Hating It | Victor David Gruen, born Viktor David Grünbaum (July 18, 1903 – February 14, 1980), was an Austrian-American architect best known as a pioneer in the
+ 15628 Drive-through | Drive-throughs | Why Fast Food Chains Would Rather Sell Through a Window | A drive-through or drive-thru (a sensational spelling of the word through) is a type of take-out service provided by a business that allows customers
+ 15514 Self storage | Self storage | Why Empty Storage Rooms Became Big Business | Self storage (a shorthand for "self-service storage") is an industry that rents storage space (such as rooms, lockers, shipping containers, and/or out
+ 23581 Vending machine | Vending machines | Why Vending Machines Never Went Away | A vending machine is an automated machine that dispenses items such as snacks, beverages, cigarettes, and lottery tickets to consumers after cash, a c
+ 45199 Bottled water | Bottled water | Why People Pay for Water That Is Almost Free | Bottled water is drinking water (e.g., well water, distilled water, reverse osmosis water, mineral water, or spring water) packaged in plastic or glas
+ 16732 Gift card | Gift cards | Why Stores Love Gift Cards Nobody Uses | A gift card, also known as a gift certificate in North America, or gift voucher or gift token in the UK, is a prepaid stored-value money card, usually
+ 12244 Parking meter | Parking meters | Why You Have to Pay to Park on the Street | A parking meter is a device used to collect money in exchange for the right to park a vehicle in a particular place for a limited amount of time. Park
+ 16150 Duty-free shop | Duty-free shops | Why Airports Make You Walk Through a Shop | A duty-free shop or store is a retail outlet whose goods are exempt from the payment of certain local or national taxes and duties, on the requirement
+ 10649 Luxottica | Glasses | Why So Many Glasses Come From One Company | Luxottica Group S.p.A. was an Italian eyewear multinational corporation headquartered in Milan. A merger with Essilor happened in January 2017 which m
+ 13053 Muzak | Elevator music | Why Shops Play Music You Never Notice | Muzak was an American brand and company which provided background music played in retail stores and other public establishments. The name Muzak, a por
+  7139 Coupon | Coupons | Why Companies Print Coupons Most People Throw Away | In marketing, a coupon is a ticket or document that can be redeemed for a financial discount or rebate when purchasing a product. Customarily, coupons
+ 15251 Psychological pricing | Price tags | Why Prices End in 99 Cents | Psychological pricing (also price ending or charm pricing) is a pricing and marketing strategy based on the theory that certain prices have a psycholo
+ 24747 Airline meal | Airline food | Why Airline Food Got Smaller and Smaller | An airline meal, airline food, or in-flight meal is a meal served to passengers on board a commercial airliner. These meals are prepared by specialist
+ 12210 Gratuity | Tipping | Why Americans Tip and Other Countries Do Not | A gratuity (often called a tip) is a sum of money customarily given by a customer to certain service sector workers such as hospitality for the servic
+ 21525 Barcode | Barcodes | Why Every Product Has Black Stripes | A barcode or bar code is a method of representing data in a visual, machine-readable symbolic form. Initially, barcodes represented data by varying th
+ 33726 Supermarket | Supermarkets | Why Supermarkets Let You Take the Food Yourself | A supermarket is a self-service shop offering a wide variety of food, beverages and household products, organized into sections under one roof. The su
+ 16167 Popcorn | Movie popcorn | Why Movie Theaters Really Sell Popcorn | Popcorn (also called popped corn, popcorns, or pop-corn) is a variety of corn kernel which expands and puffs up when heated. The term also refers to t
+ 14332 Buffet | Buffets | Why All-You-Can-Eat Buffets Do Not Go Broke | A buffet is a system of serving meals in which food is placed in a public area where the diners serve themselves. A form of service à la française, bu
+ 76332 Credit card | Credit cards | Why Credit Card Companies Give You Money Back | A credit card (or charge card) is a payment card, usually issued by a bank, allowing the card's users to purchase goods and services, or withdraw cash
