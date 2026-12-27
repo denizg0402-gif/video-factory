@@ -93,3 +93,8 @@ Başlık ve açıklama dilleri nüfusa göre (Eurostat, 1 Ocak 2026): Almanca, F
 - Short uzunluğu artık söylenen kelimeyle ölçülüyor ("$178 million" altı kelime). Uzun kalırsa bir okuyucu çıkarılacak cümleyi seçiyor, yine uzunsa ses en çok onda bir hızlanıyor.
 - Groq, Gemini ve OpenRouter'ın günlük hakkı biterse dördüncü ücretsiz kaynak (Cloudflare) devreye giriyor. Denendi, 9 dilde çeviri yaptı.
 - Bir gün elle ikinci Short gerekirse: Actions > Shorts > Run workflow > "second". Çalışan bir üretimi iptal etmek 2D sürümü yükletebilir; iptal gerekiyorsa "force cancel" kullanılır.
+
+## 11. 27 Aralık: üretim zamanı yetmedi, sebebi ve çözümü
+- Ücretsiz yazarlar bazen cevabı 10-15 dakikaya yayıyordu; uzun video işi 200 dakikalık sınıra takıldı. Artık her cevabın, yazar odasının (uzun 85, Short 45 dk) ve 3D film planının (en çok 18 dk) kesin süresi var; iki kez geç kalan yazar o gün bir daha çağrılmıyor.
+- Üretim işine daha çok zaman verildi (uzun 290, Short 170 dk).
+- Short konularında önce herkesin tanıdığı markalar seçiliyor; açılış cümlesi zayıfsa daha güçlüsüyle değişiyor.
