@@ -51,6 +51,9 @@ TITLE_FRAMES = (
     "Lamborghini Started With Tractors', 'Yahoo Said No to Buying Google for $1 Million'. Words a 13-year-old "
     "uses. Say the thing people KNOW (the toy, the app, the drink), not an unknown parent company. The title may "
     "sound impossible, but the video must prove every word of it.\n"
+    "When the story explains an everyday thing instead of one brand, the thing takes the place of the brand, and the title asks what everybody "
+    "has wondered for a second, as a statement: 'Why Casinos Have No Clocks', 'Why Airlines Sell More Tickets Than Seats', 'The Real Reason "
+    "Shopping Carts Got So Big'.\n"
 )
 
 # An invented story, only to show the rhythm: one object, one want, one obstacle, dry jokes that come out of the
@@ -1672,7 +1675,8 @@ ANGLE_TAGS = {"THE COLLAPSE": ["business failure", "how a company failed"], "THE
               "THE NUMBERS": ["business facts", "surprising numbers"],
               "THE HIDDEN MACHINE": ["how it works", "business model explained"],
               "WENT HILARIOUSLY WRONG": ["marketing fails", "business fails"],
-              "THE ABSURD DETAIL": ["weird business facts", "business trivia"]}
+              "THE ABSURD DETAIL": ["weird business facts", "business trivia"],
+              "THE EVERYDAY QUESTION": ["why things are the way they are", "how it really works"]}
 _STOP = {"the", "a", "an", "of", "and", "how", "why", "what", "that", "this", "to", "in", "on", "for", "with", "its",
          "was", "is", "it", "from", "by", "at", "who", "when", "into", "almost", "nearly"}
 

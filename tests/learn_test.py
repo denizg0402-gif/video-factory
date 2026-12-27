@@ -49,9 +49,11 @@ check("shorts and long kept apart", learn.angle_weights(A, "short", hist)[A[2]] 
 hist.append({"kind": "long", "angle": A[2]})
 rng = random.Random(1)
 picks = [learn.pick_angle(A, "long", hist, rng, quiet=True) for _ in range(300)]
+check("a third or so of the long videos asks an everyday question, Shorts seldom", 0.25 < sum("EVERYDAY" in learn.pick_angle(A, "long", [], random.Random(k), quiet=True) for k in range(900)) / 900 < 0.45
+      and sum("EVERYDAY" in learn.pick_angle(A, "short", [], random.Random(k), quiet=True) for k in range(900)) / 900 < 0.12)
 check("never repeats the last angle", A[2] not in picks)
 hist[-1]["angle"] = A[5]
-picks = [learn.pick_angle(A, "long", hist, rng, quiet=True) for _ in range(600)]
+picks = [learn.pick_angle(A[:10], "long", hist, rng, quiet=True) for _ in range(600)]
 share = picks.count(A[2]) / len(picks)
 check(f"winning angle picked more often ({share:.2f})", share > 0.15)
 check("every other angle still tried", len(set(picks)) == len(A) - 2)

@@ -22,11 +22,18 @@ ANGLES = [
     "THE NUMBERS: one shocking number and the true story behind it",
     "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
     "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
+    "THE EVERYDAY QUESTION: something everybody has seen in a shop, on a plane or at home, why it really works that way and who earns money with it",
 ]
 
 # Until our own numbers speak: the business videos with 10 to 13 million views on the biggest 3D channel are one mistake with a huge
 # consequence; the strange story behind a famous name or logo got 4 to 5 million (docs/RAKIPLER_VE_3D.md, December 2026).
 PRIOR = {"THE BIG MISTAKE": 1.6, "WENT HILARIOUSLY WRONG": 1.5, "THE ABSURD DETAIL": 1.3, "THE COLLAPSE": 1.2, "THE HIDDEN MACHINE": 0.8, "THE NUMBERS": 0.8}
+
+# 27 Dec 2026, seen by the owner: a small channel with drawn still pictures got 394,000, 104,000 and 93,000 views in three weeks for LONG videos about
+# things everybody has met and nobody has thought about, while its Shorts got 40 to 70. Our long brand histories got 0 to 11. A long video is chosen
+# by its question, so about every third one asks such a question; our own numbers decide how it goes on.
+PRIOR_LONG = {"THE EVERYDAY QUESTION": 6.0}
+PRIOR_SHORT = {"THE EVERYDAY QUESTION": 0.7}
 
 MIN_AGE_DAYS = 7  # views are compared after a video has had a week
 
@@ -106,7 +113,8 @@ def angle_weights(angles, kind, items=None):
         if len(v) >= 2 and base > 0:
             w[a] = max(0.4, min(2.5, _median(v) / base))
         else:
-            w[a] = PRIOR.get(a.split(":")[0], 1.0)
+            head = a.split(":")[0]
+            w[a] = (PRIOR_LONG if kind == "long" else PRIOR_SHORT).get(head, PRIOR.get(head, 1.0))
     return w
 
 

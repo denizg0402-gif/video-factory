@@ -229,6 +229,33 @@ SEEDS = [
     (("ABSURD",), "Kleenex", "Kleenex Was Made to Remove Makeup", "Kleenex"),
     (("ABSURD",), "WD-40", "WD-40 Got Its Name From 39 Failures", "WD-40"),
     (("ABSURD",), "Slinky", "The Slinky Was a Ship Spring", "Slinky"),
+    # THE EVERYDAY QUESTION: everybody has met it, nobody knows why (27 Dec 2026)
+    (("EVERYDAY",), "Airlines", "Why Airlines Sell More Tickets Than Seats", "Overselling"),
+    (("EVERYDAY",), "Casinos", "Why Casinos Are Built So You Forget the Time", "Casino design"),
+    (("EVERYDAY",), "Loyalty cards", "Why Shops Pay You to Carry Their Loyalty Card", "Loyalty program"),
+    (("EVERYDAY",), "Shopping carts", "Why Shoppers Refused the First Shopping Carts", "Shopping cart"),
+    (("EVERYDAY",), "Light bulbs", "Why Light Bulb Makers Agreed on Bulbs That Die Sooner", "Phoebus cartel"),
+    (("EVERYDAY",), "Self-checkout", "Why Stores Let You Do the Cashier's Job", "Self-checkout"),
+    (("EVERYDAY",), "Outlet stores", "Why Outlet Stores Are Always So Far Away", "Outlet store"),
+    (("EVERYDAY",), "Shopping malls", "Why the Man Who Invented the Mall Ended Up Hating It", "Victor Gruen"),
+    (("EVERYDAY",), "Drive-throughs", "Why Fast Food Chains Would Rather Sell Through a Window", "Drive-through"),
+    (("EVERYDAY",), "Self storage", "Why Empty Storage Rooms Became Big Business", "Self storage"),
+    (("EVERYDAY",), "Vending machines", "Why Vending Machines Never Went Away", "Vending machine"),
+    (("EVERYDAY",), "Bottled water", "Why People Pay for Water That Is Almost Free", "Bottled water"),
+    (("EVERYDAY",), "Gift cards", "Why Stores Love Gift Cards Nobody Uses", "Gift card"),
+    (("EVERYDAY",), "Parking meters", "Why You Have to Pay to Park on the Street", "Parking meter"),
+    (("EVERYDAY",), "Duty-free shops", "Why Airports Make You Walk Through a Shop", "Duty-free shop"),
+    (("EVERYDAY",), "Glasses", "Why So Many Glasses Come From One Company", "Luxottica"),
+    (("EVERYDAY",), "Elevator music", "Why Shops Play Music You Never Notice", "Muzak"),
+    (("EVERYDAY",), "Coupons", "Why Companies Print Coupons Most People Throw Away", "Coupon"),
+    (("EVERYDAY",), "Price tags", "Why Prices End in 99 Cents", "Psychological pricing"),
+    (("EVERYDAY",), "Airline food", "Why Airline Food Got Smaller and Smaller", "Airline meal"),
+    (("EVERYDAY",), "Tipping", "Why Americans Tip and Other Countries Do Not", "Gratuity"),
+    (("EVERYDAY",), "Barcodes", "Why Every Product Has Black Stripes", "Barcode"),
+    (("EVERYDAY",), "Supermarkets", "Why Supermarkets Let You Take the Food Yourself", "Supermarket"),
+    (("EVERYDAY",), "Movie popcorn", "Why Movie Theaters Really Sell Popcorn", "Popcorn"),
+    (("EVERYDAY",), "Buffets", "Why All-You-Can-Eat Buffets Do Not Go Broke", "Buffet"),
+    (("EVERYDAY",), "Credit cards", "Why Credit Card Companies Give You Money Back", "Credit card"),
 ]
 
 # Christmas stories: from 10 to 31 December they come first, whatever the day's angle (viewers search for them)
@@ -322,7 +349,7 @@ def niche_pool(niche):
 def angle_key(angle):
     """'THE BIG MISTAKE: ...' -> 'MISTAKE'; 'WENT HILARIOUSLY WRONG: ...' -> 'WRONG'."""
     head = str(angle or "").split(":")[0].upper()
-    for key in ("MISTAKE", "WRONG", "COLLAPSE", "COMEBACK", "RIVALRY", "GAMBLE", "RISE", "MACHINE", "NUMBERS",
+    for key in ("EVERYDAY", "MISTAKE", "WRONG", "COLLAPSE", "COMEBACK", "RIVALRY", "GAMBLE", "RISE", "MACHINE", "NUMBERS",
                 "ABSURD"):
         if key in head:
             return key
@@ -368,6 +395,8 @@ def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business", kn
     import datetime
     import random
     key = angle_key(angle)
+    if key == "EVERYDAY":          # (these stories live in the core list, whatever today's shelf is)
+        niche = "business"
     base = niche_pool(niche)
     pool = [s for s in base if key in s[0]] or []
     if niche not in (None, "", "business"):
