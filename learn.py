@@ -67,7 +67,7 @@ def openings(kind, path=None):
     if len(got) < 4 or got[0]["kept15"] - got[-1]["kept15"] < 8:
         return ""
     line = lambda x: f"- {x['kept15']:.0f} of 100 viewers were still there after 15 seconds: \"{x['begins']} ...\""  # noqa: E731
-    return ("MEASURED ON OUR OWN VIEWERS (learn why, never copy the words)\nThese beginnings held them:\n" + "\n".join(line(x) for x in got[:2])
+    return ("MEASURED ON OUR OWN VIEWERS (learn why, never copy the words)\nThese beginnings held them best so far (still too few: 70 of 100 is the goal, so be better than these):\n" + "\n".join(line(x) for x in got[:2])
             + "\nThese lost them:\n" + "\n".join(line(x) for x in got[-2:]) + "\n\n")
 
 
