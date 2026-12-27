@@ -795,7 +795,7 @@ def choose_story(ask, used, angle, kind="Short", niche="business"):
     import datetime
     import story_seeds
     for s in story_seeds.candidates(angle, used, is_repeat, datetime.date.today().toordinal(), limit=5,
-                                    niche=niche):
+                                    niche=niche, known_first=kind.startswith("Short")):
         if wiki_used(s["wiki"], used):
             continue
         WIKI_HINT[s["topic"]] = s["wiki"]

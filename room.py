@@ -884,6 +884,9 @@ def exam(d, kind, writer="", seed=0):
     return sum(leads) / len(leads) if leads else None
 
 
+LEXICON = re.compile(r"(?i)^(?:in \d{4},? )?(?:(?:[\w'&.-]+ ){1,5}(?:was|were|is) (?:started|founded|created|born|established|launched|set up|an? (?:american|british|online|company))\b|(?:[\w'&.-]+ ){1,4}(?:founded|started|established) (?:it|a|an|the|his|her|their)\b)")
+
+
 def opening(d, pick, kind, name):
     """The first scene decides who stays, so it gets its own contest: two writers offer other first scenes, code throws out what is not
     proven, a judge who wrote none of them picks blind (the present one takes part). Returns True when a better one was found."""
@@ -919,6 +922,10 @@ def opening(d, pick, kind, name):
                 continue
             if x not in pool and not code_facts(trial, pick) and not ear.flags([{"narration": x}]) and len(ear.SENT.split(x)[0].split()) <= 15:
                 pool.append(x)
+    # 'Webvan was started by a man who ...' is the first line of a lexicon (26 Dec 2026): it only stays when nothing else was found
+    strong = [x for x in pool if not LEXICON.match(x)]
+    weak_now = bool(strong) and now not in strong
+    pool = [now] + [x for x in (strong or pool) if x != now]
     if len(pool) < 2:
         return False
     rest = " ".join(s["narration"] for s in scs[1:4])
@@ -935,9 +942,10 @@ def opening(d, pick, kind, name):
             votes.append(order[int(x["best"]) - 1])
         except (SystemExit, TypeError, ValueError):
             return False
-        if votes[-1] == 0:
+        if votes[-1] == 0 and not weak_now:
             return False
-    if len(set(votes)) != 1:
+    votes = [v for v in votes if v] if weak_now else votes
+    if not votes or (len(set(votes)) != 1 and not weak_now):
         return False
     print(f"Room: new opening: {pool[votes[0]]}")
     scs[0]["narration"] = pool[votes[0]]

@@ -352,7 +352,16 @@ def trending_now(day=None):
     return str(day) <= TRENDING_UNTIL
 
 
-def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business"):
+# Good stories, but a stranger does not know the name. A long video has time to explain it, a Short has one second (26 Dec 2026: the Short
+# about Webvan was seen 116 times in 15 hours; KFC, Toyota, Kodak and Elmo reached about 1,200 each).
+LITTLE_KNOWN = {x.lower() for x in (
+    "Barings Bank", "Borders", "Bre-X", "CCA and B", "California Milk Processor Board", "Charles Ponzi", "Circuit City", "Coleco", "Commodore", "Compaq",
+    "Continental Airlines", "Decca Records", "Excite", "Friendster", "Hunt brothers", "Iridium", "Juicero", "Long-Term Capital Management", "Lucent",
+    "Montgomery Ward", "Mt. Gox", "Nikola", "Palm", "Pets.com", "Quibi", "Raytheon", "Sinclair", "South Sea Company", "Tiger Electronics", "Tower Records",
+    "Tulip mania", "Tyco", "Webvan", "Wham-O", "Wirecard")}
+
+
+def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business", known_first=False):
     """Unused seeds for this angle (topic and brand not used recently), a different order each day.
     Outside the core niche the angle is only a preference (a neighbour niche has fewer stories).
     Returns [{'topic', 'brand', 'wiki'}]."""
@@ -382,6 +391,8 @@ def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business"):
         pool = [s for s in SEASONAL if "Black Friday" not in s[2]] + pool  # before Christmas the Christmas stories go first
     if day and day.month == 11 and day.day >= 12 and niche in (None, "", "business"):
         pool = [s for s in SEASONAL if "Black Friday" in s[2]] + pool
+    if known_first:       # (the order stays as it is, only the little known names wait at the end)
+        pool = sorted(pool, key=lambda s: s[1].lower() in LITTLE_KNOWN)
     out = []
     for _angles, brand, topic, wiki in pool:
         # a trending search may reuse a brand sooner (a DIFFERENT story: the topic check still applies)

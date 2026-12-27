@@ -297,6 +297,8 @@ _w = room.words_of(_d)
 room.small = lambda prompt, ok, **k: (_ for _ in ()).throw(SystemExit("nobody"))
 check("without a reader nothing is cut", room.trim(_d, "short") == 0 and room.words_of(_d) == _w)
 import importlib  # noqa: E402
+check("the first line of a lexicon is no opening", [bool(room.LEXICON.match(x)) for x in ("Webvan was started by a man who also founded Borders bookstores.", "In 1996 Louis Borders founded a company.",
+      "LEGO is a company from Denmark.", "In 1989, an American soft drink company bought seventeen submarines.", "This man owned ten percent of Apple.")] == [True, True, True, False, False])
 _r = importlib.reload(room)
 _asked = []
 llm.call_id = lambda mid, prompt, **kw: _asked.append((mid, kw["timeout"])) or (_ for _ in ()).throw(RuntimeError("timed out after 200 seconds"))

@@ -24,6 +24,8 @@ check("every seed names brand, topic and article", all(s[1] and s[2] and s[3] fo
 check("no story twice", len({s[2] for s in story_seeds.SEEDS}) == len(story_seeds.SEEDS))
 used = ["Blockbuster - Why Blockbuster Laughed Netflix Out of the Room"]
 c = story_seeds.candidates("THE BIG MISTAKE: x", used, agents.is_repeat, 5, limit=50)
+_k = [x["brand"].lower() in story_seeds.LITTLE_KNOWN for x in story_seeds.candidates("THE COLLAPSE: x", [], agents.is_repeat, 5, limit=80, known_first=True)]
+check("a Short takes the names everybody knows first, no story is lost", _k == sorted(_k) and any(_k) and len(_k) == len(story_seeds.candidates("THE COLLAPSE: x", [], agents.is_repeat, 5, limit=80)))
 check("a told story is not offered again", all("Blockbuster" not in x["topic"] for x in c))
 check("a different order on another day", [x["topic"] for x in story_seeds.candidates(
     "THE COLLAPSE: x", [], agents.is_repeat, 1, 5)] != [x["topic"] for x in story_seeds.candidates(
