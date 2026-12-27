@@ -1,11 +1,11 @@
 {
- "last_upload_date": "2026-12-26",
- "last_video": "drhjQQALZLw",
+ "last_upload_date": "2026-12-27",
+ "last_video": "9FxnRsNIAeA",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
- "last_long": "U4np23j8gqs",
- "last_long_title": "Four Words That Made the World Buy Diamonds",
+ "last_long": "9FxnRsNIAeA",
+ "last_long_title": "How Nintendo Accidentally Created the PlayStation",
  "rescue": [
   {
    "id": "NNnSHo8qo8I",
@@ -128,6 +128,16 @@
    ],
    "thumb": "",
    "done": "corrected"
+  },
+  {
+   "id": "9FxnRsNIAeA",
+   "kind": "long",
+   "date": "2026-12-27",
+   "alt_titles": [
+    "The One-Day Betrayal That Created the PlayStation",
+    "Nintendo Left Sony on Stage and Paid for It for Years"
+   ],
+   "thumb": "rescue/9FxnRsNIAeA.jpg"
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
@@ -232,6 +242,23 @@
     "de beers diamond story",
     "de beers diamond documentary",
     "de beers diamond"
+   ]
+  },
+  {
+   "id": "9FxnRsNIAeA",
+   "title": "How Nintendo Accidentally Created the PlayStation",
+   "name": "PlayStation",
+   "tags": [
+    "PlayStation",
+    "PlayStation history",
+    "PlayStation story",
+    "PlayStation documentary",
+    "playstation history documentary",
+    "playstation history collection",
+    "playstation history commercial",
+    "Nintendo PlayStation",
+    "Sony vs Nintendo",
+    "Ken Kutaragi"
    ]
   }
  ],

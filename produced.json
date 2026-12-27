@@ -201,5 +201,29 @@
    "palette": "#e08a1e"
   },
   "look": "3d"
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "long",
+  "title": "How Nintendo Accidentally Created the PlayStation",
+  "alt_titles": [
+   "The One-Day Betrayal That Created the PlayStation",
+   "Nintendo Left Sony on Stage and Paid for It for Years"
+  ],
+  "angle": "THE BIG MISTAKE: a famous business blunder and what it cost",
+  "brand": "Sony",
+  "niche": "business",
+  "style": {
+   "face": "worried",
+   "cover": [
+    "crowd",
+    "point"
+   ],
+   "ground": "stage",
+   "opening": "near",
+   "place": "stage",
+   "palette": "#7a45c4"
+  },
+  "look": "3d"
  }
 ]

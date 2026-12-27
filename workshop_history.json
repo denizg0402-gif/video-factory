@@ -78,5 +78,21 @@
   "level": "ok",
   "note": "4 resimde yanlış yazılmış yazı bulanıklaştırıldı (ima, SS)",
   "repaired": true
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "long",
+  "worker": "Işık güvenliği",
+  "level": "minor",
+  "note": "2 saniyede hızlı yanıp sönme (ilk: 58. sn) - ışığa duyarlı izleyici riski",
+  "repaired": false
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "long",
+  "worker": "Tabela ustası",
+  "level": "ok",
+  "note": "4 resimde yanlış yazılmış yazı bulanıklaştırıldı (ae, JE))",
+  "repaired": true
  }
 ]
