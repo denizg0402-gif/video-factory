@@ -296,5 +296,42 @@ check("a sentence the story can do without is left out, the first and the last s
 _w = room.words_of(_d)
 room.small = lambda prompt, ok, **k: (_ for _ in ()).throw(SystemExit("nobody"))
 check("without a reader nothing is cut", room.trim(_d, "short") == 0 and room.words_of(_d) == _w)
+import importlib  # noqa: E402
+_r = importlib.reload(room)
+_asked = []
+llm.call_id = lambda mid, prompt, **kw: _asked.append((mid, kw["timeout"])) or (_ for _ in ()).throw(RuntimeError("timed out after 200 seconds"))
+for _ in range(4):
+    try:
+        _r.talk("x", lambda t: t, order=["openrouter:slow/one:free"])
+    except SystemExit:
+        pass
+check("a writer who does not answer in time twice is not asked again", _asked == [("openrouter:slow/one:free", 200)] * 2, _asked)
+_r._clock["end"] = 0
+try:
+    _r.talk("x", lambda t: t, order=["openrouter:fast/one:free"])
+    _over = ""
+except SystemExit as e:
+    _over = str(e)
+check("when the time of the room is over nobody is asked", "time" in _over and len(_asked) == 2, _over)
+_r._clock["end"] = float("inf")
+
+
+class _Slow:
+    status_code = 200
+
+
+_post = llm.requests.post
+llm.requests.post = lambda url, **k: __import__("time").sleep(3) or _Slow()
+import time as _time  # noqa: E402
+_t0 = _time.time()
+try:
+    llm.post("http://x", 0.5)
+    _late = ""
+except llm.requests.Timeout as e:
+    _late = str(e)
+check("an answer that drips in for minutes is cut off", "timed out" in _late and _time.time() - _t0 < 2, _late)
+llm.requests.post = lambda url, **k: _Slow()
+check("a normal answer comes through", llm.post("http://x", 5).status_code == 200)
+llm.requests.post = _post
 print("\nroom:", "ALL OK" if not bad else f"{bad} FAILED")
 sys.exit(1 if bad else 0)

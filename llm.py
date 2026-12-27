@@ -7,6 +7,7 @@ import atexit
 import json
 import os
 import re
+import threading
 import time
 
 import requests
@@ -117,6 +118,26 @@ def groq_model(key):
     return chosen
 
 
+def post(url, limit, **kw):
+    """requests.post that really ends after `limit` seconds. The timeout of requests only counts the silence between two pieces, and some
+    services send a blank every few seconds while the model thinks: on 27 Dec 2026 single answers took 10 to 15 minutes."""
+    box = []
+
+    def go():
+        try:
+            box.append(requests.post(url, timeout=limit, **kw))
+        except Exception as e:  # noqa: BLE001
+            box.append(e)
+    t = threading.Thread(target=go, daemon=True)
+    t.start()
+    t.join(limit)
+    if not box:
+        raise requests.Timeout(f"timed out after {limit} seconds")
+    if isinstance(box[0], Exception):
+        raise box[0]
+    return box[0]
+
+
 def openrouter_models():
     if os.environ.get("OPENROUTER_MODEL"):
         return [os.environ["OPENROUTER_MODEL"]]
@@ -220,12 +241,11 @@ def call_openrouter(prompt):
     last = None
     for model in openrouter_models():
         try:
-            r = requests.post(
-                "https://openrouter.ai/api/v1/chat/completions",
+            r = post(
+                "https://openrouter.ai/api/v1/chat/completions", 150,
                 headers={"Authorization": f"Bearer {key}"},
                 json={"model": model, "temperature": 0.7,
-                      "messages": [{"role": "user", "content": prompt}]},
-                timeout=150)
+                      "messages": [{"role": "user", "content": prompt}]})
             return check(r).json()["choices"][0]["message"]["content"]
         except Exception as e:  # noqa: BLE001
             last = e
@@ -302,8 +322,8 @@ def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000, effort=
             key = os.environ.get("GEMINI_API_KEY")
             if not key:
                 raise RuntimeError("GEMINI_API_KEY missing")
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              headers={"x-goog-api-key": key}, timeout=timeout,
+            r = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", timeout,
+                              headers={"x-goog-api-key": key},
                               json={"contents": [{"parts": [{"text": prompt}]}],
                                     "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}})
             d = check(r).json()
@@ -314,7 +334,7 @@ def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000, effort=
             acc, key = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
             if not (acc and key):
                 raise RuntimeError("cloudflare key missing")
-            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", headers={"Authorization": f"Bearer {key}"}, timeout=timeout,
+            r = post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", timeout, headers={"Authorization": f"Bearer {key}"},
                               json={"model": model, "temperature": temperature, "max_tokens": min(max_tokens, 12000), "messages": [{"role": "user", "content": prompt}]})
             d = check(r).json()
             if not d.get("choices"):
@@ -332,7 +352,7 @@ def call_id(mid, prompt, temperature=0.9, timeout=280, max_tokens=24000, effort=
                 body["reasoning_effort"] = effort
             if not groq:
                 body.update(max_tokens=max_tokens, reasoning={"effort": effort})  # (thinking without end left an empty answer)
-            r = requests.post(url, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=timeout)
+            r = post(url, timeout, headers={"Authorization": f"Bearer {key}"}, json=body)
             d = check(r).json()
             if d.get("error") or not d.get("choices"):
                 raise RuntimeError(str(d.get("error") or d)[:200])

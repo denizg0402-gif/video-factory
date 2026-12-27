@@ -40,9 +40,12 @@ SIZE = {"long": {"chapters": "7", "scenes": "36-40", "per": "33-42", "words": (1
                  "facts": 20},
         "short": {"chapters": "1", "scenes": "6", "per": "12-20", "words": (86, 102), "lo": 78, "hi": 112, "facts": 5}}      # spoken words: 35-40 seconds (owner, 24 Dec 2026)
 _dead = set()    # used up for today or retired
+_slow = {}       # {model: how often its answer did not come in time}
+_clock = {"end": float("inf")}      # when the room has to be finished (make)
 _silent = {}     # {model: how often it gave an empty answer in this run}
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
 PASS = {"long": -2.0, "short": -1.5}   # points a script may be behind the channel's best ones (blind, both orders)
+HARD = {"long": 85, "short": 45}      # and this is the end of the whole room: a finished script of the shelf is better than no video today
 MINUTES = {"long": 32, "short": 20}   # a script takes this long at most; then the best version so far goes to the exam
 LOG = []   # why somebody could not write (for the rehearsal's report)
 
@@ -63,14 +66,16 @@ def family(mid):
                              "mistral", "kimi", "flint", "particle") if f in m), m.split("/")[0])
 
 
-def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5, effort="medium"):
+def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5, effort="medium", limit=200):
     """(answer, model id): the first model in `order` whose answer passes `check` (which may return a cleaned value)."""
     last = "nobody was free"
     todo = list(dict.fromkeys(m for m in (order or writers()) if m not in _dead and family(m) not in avoid))
     todo.sort(key=lambda m: _busy.get(m, 0) > time.time())   # busy ones only when nobody else is free
     for mid in todo[:tries]:
+        if time.time() > _clock["end"]:
+            raise SystemExit("the writers' room has used up its time")
         try:
-            text = llm.call_id(mid, prompt, temperature=temperature, timeout=200, **({} if effort == "medium" else {"effort": effort}))
+            text = llm.call_id(mid, prompt, temperature=temperature, timeout=limit, **({} if effort == "medium" else {"effort": effort}))
             val = check(text)
             if val:
                 return val, mid
@@ -81,6 +86,10 @@ def talk(prompt, check, order=None, temperature=0.9, avoid=(), tries=5, effort="
                 _dead.add(mid)
             elif re.search(r"temporar|high demand|\b(503|502|500|504)\b|timed out|overloaded", last) and "per-day" not in last and "daily" not in last:
                 _busy[mid] = time.time() + 420
+                if "timed out" in last:           # a slow thinker may be slow once; the second time the others go on without him
+                    _slow[mid] = _slow.get(mid, 0) + 1
+                    if _slow[mid] >= 2:
+                        _dead.add(mid)
             elif re.search(r"\b(429|404|400|401|402|403)\b|quota|rate limited", last):
                 _dead.add(mid)   # used up or retired: not asked again in this run
             elif "empty answer" in last:      # (25 Dec 2026: one model thought for minutes and said nothing, eight times in a row)
@@ -558,7 +567,7 @@ def draft(pick, kind, name, mid, seed=0):
         if kind == "long":
             plan, _ = talk(plan_prompt(pick, kind, name), as_json(lambda p: isinstance(p.get("chapters"), list) and len(p["chapters"]) >= 5),
                            order=[mid], temperature=0.8)
-        d, _ = talk(write_prompt(pick, kind, name, plan, seed), usable(kind), order=[mid, mid], temperature=0.95)
+        d, _ = talk(write_prompt(pick, kind, name, plan, seed), usable(kind), order=[mid, mid], temperature=0.95, limit=540 if kind == "long" else 240)
     except SystemExit as e:
         print(f"  room: {mid} has no script ({str(e)[-160:]})")
         return None
@@ -972,7 +981,15 @@ def _with_article(pick):
 
 
 def make(pick, kind, name, S=None, seed=None, want=None):
-    """The whole way from facts to a finished script. Raises SystemExit when the result is not good enough."""
+    """The whole way from facts to a finished script. Raises SystemExit when the result is not good enough or the time is over (HARD)."""
+    _clock["end"] = time.time() + 60 * HARD[kind]
+    try:
+        return _make(pick, kind, name, S, seed, want)
+    finally:
+        _clock["end"] = float("inf")
+
+
+def _make(pick, kind, name, S=None, seed=None, want=None):
     seed = random.randrange(1000) if seed is None else seed
     start, late = time.time(), lambda: time.time() - start > 60 * MINUTES[kind]
     _with_article(pick)
