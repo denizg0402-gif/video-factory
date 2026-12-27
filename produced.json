@@ -150,7 +150,8 @@
    "place": "city",
    "palette": "#7a45c4"
   },
-  "look": "3d"
+  "look": "3d",
+  "video_id": "U4np23j8gqs"
  },
  {
   "date": "2026-12-26",
@@ -200,7 +201,8 @@
    "place": "office",
    "palette": "#e08a1e"
   },
-  "look": "3d"
+  "look": "3d",
+  "video_id": "drhjQQALZLw"
  },
  {
   "date": "2026-12-27",
@@ -224,6 +226,7 @@
    "place": "stage",
    "palette": "#7a45c4"
   },
-  "look": "3d"
+  "look": "3d",
+  "video_id": "9FxnRsNIAeA"
  }
 ]

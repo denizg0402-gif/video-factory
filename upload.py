@@ -671,6 +671,11 @@ def finish(tok, vid, meta, body, st):
             st["link_todo"] = (st.get("link_todo") or [])[-4:] + [{"short": vid, "short_title": body["snippet"]["title"], "long": full["id"], "long_title": full["title"]}]
     remember_for_rescue(st, vid, meta)
     save_state(st)
+    try:
+        import learn
+        learn.note_id(vid, kind)
+    except Exception as e:  # noqa: BLE001
+        print("the learning log did not get the video's number:", str(e)[:80])
     out("youtube", f"https://youtu.be/{vid}")
     tr = (int(when[11:13]) + 3) % 24  # Turkey is UTC+3 all year
     out("ytmsg", f"uploaded, goes public {when[11:16]} UTC ({tr:02d}:{when[14:16]} Turkey)")

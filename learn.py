@@ -53,6 +53,18 @@ def log_produced(kind, title, alt_titles=(), angle="", brand="", path=None, nich
     save(items, path)
 
 
+def note_id(video_id, kind, path=None):
+    """Right after the upload: the newest video of this kind gets its YouTube number, so its views are found even when the title changes
+    later (27 Dec 2026: two videos with repaired titles had lost their numbers, and the channel could not learn from them)."""
+    items = load(path)
+    x = next((x for x in reversed(items) if x.get("kind") == kind), None)
+    if not x or x.get("video_id") or not video_id:
+        return False
+    x["video_id"] = video_id
+    save(items, path)
+    return True
+
+
 def _norm(t):
     return " ".join(re.sub(r"[^a-z0-9 ]+", " ", str(t).lower()).split())
 
@@ -107,10 +119,9 @@ def match_uploads(items, uploads, today=None):
         by_title.setdefault(_norm(u.get("title")), u)
     n = 0
     for x in items:
-        u = next((by_title[t] for t in [_norm(x.get("title"))] + [_norm(a) for a in x.get("alt_titles") or []]
-                  if t in by_title), None)
-        if not u and x.get("video_id"):
-            u = next((v for v in uploads if v.get("id") == x["video_id"]), None)
+        u = next((v for v in uploads if v.get("id") == x["video_id"]), None) if x.get("video_id") else None
+        u = u or next((by_title[t] for t in [_norm(x.get("title"))] + [_norm(a) for a in x.get("alt_titles") or []]
+                       if t in by_title), None)
         if not u:
             continue
         x["video_id"] = u.get("id")

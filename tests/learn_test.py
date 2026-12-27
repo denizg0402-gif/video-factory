@@ -29,6 +29,11 @@ today = datetime.date(2027, 1, 20)
 uploads = [{"id": "v1", "title": "How LEGO Nearly Went Bankrupt", "published": "2027-01-01", "views": 5000},
            {"id": "v2", "title": "zoom's 2020 surprise!", "published": "2027-01-18", "views": 900}]
 check("matched by alt title and loose title", learn.match_uploads(items, uploads, today) == 2)
+_log = os.path.join(tempfile.mkdtemp(), "log.json")
+learn.log_produced("short", "Old Title of the Video", path=_log), learn.log_produced("long", "Another One", path=_log)
+check("the upload writes the video's number down once", learn.note_id("abc", "short", _log) and not learn.note_id("xyz", "short", _log) and [x.get("video_id") for x in learn.load(_log)] == ["abc", None])
+_it = learn.load(_log)
+check("a video with a repaired title keeps its views", learn.match_uploads(_it, [{"id": "abc", "title": "A Completely New Title", "published": str(today), "views": 77}], today) == 1 and _it[0]["views"] == 77)
 check("views and age stored", items[0]["views"] == 5000 and items[0]["age_days"] == 19 and items[1]["age_days"] == 2)
 
 # angle weights: COMEBACK long videos do 3x better than the rest
