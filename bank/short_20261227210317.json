@@ -1,0 +1,367 @@
+{
+ "title": "How Bic Turned a Pink Pen Into a Museum of Failure",
+ "alt_titles": [
+  "The Bic Cristal for Her That Ellen Called a 'Man Pen'",
+  "Why Bic Sold 100 Billion Pens Then Made a Pink Flop"
+ ],
+ "topic": "Bic for Her: The Pens for Women Nobody Asked For",
+ "brand": "Bic",
+ "name": "Bic",
+ "angle": "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
+ "hook_text": "FOR HER MUSEUM OF FAILURE",
+ "covers": [
+  [
+   "FOR HER",
+   "MUSEUM OF FAILURE"
+  ],
+  [
+   "PINK PURPLE",
+   "MUSEUM FAILURE"
+  ],
+  [
+   "BIC'S BEST",
+   "PINK FAILURE"
+  ]
+ ],
+ "description": "What’s the strangest product you think a big company could launch next? 👇",
+ "scenes": [
+  {
+   "background": "a bright corporate office with blue curtains and giant trophy shelves",
+   "image_prompt": "a bright corporate office with blue curtains and giant trophy shelves",
+   "search": "a bright corporate office with blue curtains and giant trophy shelves",
+   "narration": "Bic already sold the world's best-selling pen. Then they launched a women's version. Nobody had asked.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "trophy",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": true,
+   "chart": null,
+   "pops": [
+    [
+     6,
+     "pen",
+     "pen",
+     16
+    ],
+    [
+     15,
+     "question",
+     "asked",
+     16
+    ]
+   ]
+  },
+  {
+   "background": "a pastel stationery store aisle with pink and purple display shelves",
+   "image_prompt": "a pastel stationery store aisle with pink and purple display shelves",
+   "search": "a pastel stationery store aisle with pink and purple display shelves",
+   "narration": "In 2012, they named it Bic Cristal for Her. Picture it. It came in pink and purple.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "walk_in",
+   "prop": null,
+   "effect": "sparkles",
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     1,
+     "calendar",
+     "2012",
+     17
+    ]
+   ]
+  },
+  {
+   "background": "a bright television talk show stage with a velvet sofa and cameras",
+   "image_prompt": "a bright television talk show stage with a velvet sofa and cameras",
+   "search": "a bright television talk show stage with a velvet sofa and cameras",
+   "narration": "Sarcastic reviews hit Amazon. Television host Ellen DeGeneres joked that for years people had used man pens.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": true,
+   "chart": null,
+   "pops": [
+    [
+     4,
+     "tv",
+     "television",
+     17
+    ],
+    [
+     16,
+     "pen",
+     "pens",
+     17
+    ]
+   ]
+  },
+  {
+   "background": "a brick comedy club stage with a wooden stool and warm spotlight",
+   "image_prompt": "a brick comedy club stage with a wooden stool and warm spotlight",
+   "search": "a brick comedy club stage with a wooden stool and warm spotlight",
+   "narration": "People were outraged. In 2013, comedian Bridget Christie named her Edinburgh festival show A Bic For Her.",
+   "emotion": "angry",
+   "show_character": true,
+   "rival": false,
+   "extras": 3,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     2,
+     "warning",
+     "outraged",
+     17
+    ]
+   ]
+  },
+  {
+   "background": "a dim quiet museum hall with empty glass display cases and pedestals",
+   "image_prompt": "a dim quiet museum hall with empty glass display cases and pedestals",
+   "search": "a dim quiet museum hall with empty glass display cases and pedestals",
+   "narration": "After selling over one hundred billion classic pens, Bic's spin-off entered the Museum of Failure.",
+   "emotion": "sad",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": "fall_over",
+   "mood": "cold",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     7,
+     "pen",
+     "pens",
+     15
+    ],
+    [
+     14,
+     "stamp_rejected",
+     "failure",
+     15
+    ]
+   ]
+  },
+  {
+   "background": "a bright corporate office with blue curtains and giant trophy shelves",
+   "image_prompt": "a bright corporate office with blue curtains and giant trophy shelves",
+   "search": "a bright corporate office with blue curtains and giant trophy shelves",
+   "narration": "A pen writes the same in any hand. Why change a winner? Bic still sold you pink and purple.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": true,
+   "chart": null,
+   "pops": [
+    [
+     1,
+     "pen",
+     "pen",
+     19
+    ],
+    [
+     11,
+     "trophy",
+     "winner",
+     19
+    ]
+   ]
+  }
+ ],
+ "cast": {
+  "main": {
+   "mustache": false,
+   "beard": false,
+   "glasses": false,
+   "hat": "none",
+   "suit_color": "#1E3A8A"
+  },
+  "rival": null
+ },
+ "tags": [
+  "Bic",
+  "Bic history",
+  "Bic story",
+  "Bic documentary",
+  "Bic Her Pens Women",
+  "bic pen history",
+  "bic lighter history",
+  "bic company history",
+  "marketing fails",
+  "business fails",
+  "business stories",
+  "animated business story",
+  "Boardroom Tales"
+ ],
+ "localizations": {
+  "de": {
+   "title": "Wie Bic einen pinken Stift in ein Museum des Scheiterns verwandelte",
+   "description": "Welches ist das seltsamste Produkt, das deiner Meinung nach ein großes Unternehmen als Nächstes auf den Markt bringen könnte? 👇"
+  },
+  "fr": {
+   "title": "Comment Bic a transformé un stylo rose en musée de l’échec",
+   "description": "Quel est le produit le plus étrange qu’une grande entreprise pourrait lancer, selon toi ? 👇"
+  },
+  "it": {
+   "title": "Come Bic ha trasformato una penna rosa in un museo del fallimento",
+   "description": "Qual è il prodotto più strano che pensi che una grande azienda possa lanciare prossimamente? 👇"
+  },
+  "es": {
+   "title": "Cómo Bic convirtió un bolígrafo rosa en un museo del fracaso",
+   "description": "¿Cuál es el producto más extraño que crees que una gran empresa lanzará a continuación? 👇"
+  },
+  "pl": {
+   "title": "Jak Bic zamienił różowy długopis w muzeum porażki",
+   "description": "Jaki najdziwniejszy produkt, według Ciebie, duża firma może wypuścić jako kolejny? 👇"
+  },
+  "uk": {
+   "title": "Як Bic перетворив рожеву ручку на музей провалів",
+   "description": "Який найдивніший продукт, на вашу думку, може випустити велика компанія наступного разу? 👇"
+  },
+  "ro": {
+   "title": "Cum a transformat Bic stiloul roz într-un muzeu al eșecurilor",
+   "description": "Care crezi că ar fi cel mai ciudat produs pe care o mare companie l-ar lansa data viitoare? 👇"
+  },
+  "nl": {
+   "title": "Hoe Bic een roze pen in een museum van mislukkingen veranderde",
+   "description": "Wat is volgens jou het vreemdste product dat een groot bedrijf als volgende zou kunnen lanceren? 👇"
+  },
+  "pt": {
+   "title": "Como a Bic transformou uma caneta rosa em um museu de fracassos",
+   "description": "Qual o produto mais estranho que você acha que uma grande empresa poderia lançar a seguir? 👇"
+  }
+ },
+ "sources": [
+  "Wikipedia: Bic",
+  "Wikipedia: Bic Cristal",
+  "Wikipedia: Bic",
+  "Wikipedia: Bic lighter"
+ ],
+ "pick": {
+  "topic": "Bic for Her: The Pens for Women Nobody Asked For",
+  "brand": "Bic",
+  "facts": [
+   "In 2012 Bic marketed a spin-off product named the \"Bic Cristal for Her\" in pink and purple colors.",
+   "The product provoked outrage and ridicule, with television show host Ellen DeGeneres saying \"Can you believe this? We've been using man pens all these years.\"",
+   "Comedian Bridget Christie titled her 2013 Edinburgh festival show A Bic For Her.",
+   "The \"Bic Cristal for Her\" product received many sarcastic Amazon reviews.",
+   "In 2017 it was inducted into the collection of the Museum of Failure.",
+   "As of 2005 the Bic Cristal had sold over one hundred billion units since its launch in 1950.",
+   "On November 20, 1962 BIC launched a range of three luxury ballpoint pens: Chrome, Luxury, and Grand Luxury.",
+   "In 1970 Bic introduced the \"4 Colours\" pen which includes four inks selectable by small spring-loaded levers within a single pen barrel.",
+   "Société Bic S.A. is a French manufacturing corporation based in Clichy, Hauts-de-Seine.",
+   "Marcel Bich and Édouard Buffard founded Bic in 1945 and began production of pen holders and pencil cases in a factory in Clichy.",
+   "Bich bought the patent for the ballpoint pen from László Bíró and used Swiss watchmaking tools to produce stainless-steel balls for the tip.",
+   "The Bic Cristal ballpoint pen became the company's first product under the \"BIC\" name in 1950.",
+   "Bich dropped the letter H when he formed Société Bic in 1953 to avoid problems with sales in English-speaking countries.",
+   "In 1971 Bich took control of the French Flaminaire company and set its technicians to develop a disposable lighter, with the first model introduced in 1973.",
+   "The Conté company was acquired by BIC in 1979, and BIC launched \"BIC Sport\" in 1981, which specializes in windsurfing boards.",
+   "BIC purchased Wite-Out Products in 1992, reintroducing the correction fluid as Bic Wite Out, and later acquired the German Tipp-Ex brand in 1997.",
+   "In December 2015 BIC acquired 100 % ownership in Cello Writing, India, and renamed it \"BIC Cello (India)\".",
+   "BIC launched the Bic Phone in the summer of 2008, marketed primarily in France and Belgium, with a one-hour communication time and an integrated SIM card loaded with 10 minutes of prepaid calls.",
+   "The Bich family owns about 46% of issued shares and controls 63% of its voting power.",
+   "Bic sponsored a professional cycling team in the 1960s, led by Tour de France winners Jacques Anquetil and Luis Ocaña.",
+   "The company began sponsoring the Tour again in 2011 as an \"official supporter\", which they have continued to do to the present day.",
+   "Bic also sponsored the Alain Prost–led Prost Grand Prix team in Formula One from 1997 to 2000."
+  ],
+  "funny": [
+   "The pink and purple \"for Her\" pen was marketed as a solution to a problem no one asked for.",
+   "Ellen DeGeneres joked that people had been using \"man pens\" all these years."
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia: Bic",
+    "uri": "https://en.wikipedia.org/wiki/Bic"
+   },
+   {
+    "title": "Wikipedia: Bic Cristal",
+    "uri": "https://en.wikipedia.org/wiki/Bic_Cristal"
+   },
+   {
+    "title": "Wikipedia: Bic",
+    "uri": "https://en.wikipedia.org/wiki/Bic"
+   },
+   {
+    "title": "Wikipedia: Bic lighter",
+    "uri": "https://en.wikipedia.org/wiki/Bic_lighter"
+   }
+  ],
+  "story": "Bic marketed a pink and purple \"Bic Cristal for Her\" pen in 2012 that sparked outrage and was later added to the Museum of Failure.",
+  "source_text": "### Wikipedia: Bic\nSociété Bic S.A., commonly referred to as Bic (stylized as BiC or BIC), is a French manufacturing corporation based in Clichy, Hauts-de-Seine. Founded in 1945 by Italian aristocrat Marcel Bich and Édouard Buffard, the company produces disposable items, specifically pens, stationery, lighters, and shaving razors.\n\n\n\n[Bic Cristal] == Spin-offs ==\nIn 1970 Bic introduced the \"4 Colours\" pen which includes four inks selectable by small spring-loaded levers within a single pen barrel.\n\nIn 2012, Bic marketed a spin-off product named the \"Bic Cristal for Her\". The pen, similar to the original, was supposedly designed specifically for women, and was sold in pink and purple colors. The product provoked outrage and ridicule, with television show host Ellen DeGeneres saying \"Can you believe this? We've been using man pens all these years,\" and comedian Bridget Christie titling her 2013 Edinburgh festival show A Bic For Her. The product also received many sarcastic Amazon reviews. In 2017 it was inducted into the collection of the Museum of Failure.\nIn 2014 Bic released a new writing instrument based on the Cristal, a modified pen with a rubber tip opposite the ballpoint. This model, called the \"Cristal Stylus\", is for use on touchscreens. Bic funded a website to promote the stylus that crowdsourced a new typeface, named the Universal Typeface Experiment.\n\n\n\n[Bic] === Pens ===\n\nAfter purchasing the rights to a patent from László Bíró, the original developer of ballpoint pens, Bic launched its first product, the Bic Cristal pen, in 1950. Bic has made many attempts to build on its old success and make better ballpoints, but the Cristal remains the most successful.\n\n\n\n[Bic] === Pens ===\n\nAfter purchasing the rights to a patent from László Bíró, the original developer of ballpoint pens, Bic launched its first product, the Bic Cristal pen, in 1950. Bic has made many attempts to build on its old success and make better ballpoints, but the Cristal remains the most successful.\n\n\n\n[Bic] == History ==\nIn 1945, Marcel Bich, former director of an ink factory, and his partner, Édouard Buffard, established a business creating writing instrument parts in a factory in the Paris suburb of Clichy, where they began production of pen holders and pencil cases. Bich bought the patent for the ballpoint pen from Hungarian-Argentine inventor László Bíró and, using Swiss watchmaking tools, devised a manufacturing process that produced stainless-steel balls for the tip of the pen. Bich soon perfected the design of the ballpoint pen, and the Bic Cristal ballpoint pen became the company's first product (under the \"BIC\" name) in 1950. As of 2005, the Bic Cristal had sold over one hundred billion units since its launch.\nIn order to avoid problems with sales in English-speaking countries (although in French, his name is not pronounced bitch but \"beesh\"), Bich dropped the letter H when he formed Société Bic in 1953, and the company was listed on the Paris Stock Exchange in 1972. The design of the pen has remained mostly unchanged since its initial launch, and as of 2021, remains the best-selling pen in the world.\nBetween 1950 and the 1970s, BIC expanded globally into Italy, the Netherlands, Austria, Switzerland, and Spain. In 1956, the company established itself in Brazil, and soon after expanded into the United Kingdom, Australia, New Zealand, and Scandinavia in 1957. In 1958, the takeover of the American Waterman Pen Company allowed BIC to establish itself in the United States. The company also continued its development in Africa and the Middle East. In 1959, BIC acquired the Swedish company Ballograf.\nOn November 20, 1962, BIC launched a range of three luxury ballpoint pens: Chrome, Luxury, and Grand Luxury. In 1969, Bic launched its advertising campaign in the United States. A year later, the four-color Bic was launched. The four-color pen allowed one to change the ink color without changing the pen. Bic's ability to mass produce the manufacturing of their pens resulted in low prices.\nIn 1971, Bich took control of the French Flaminaire company, a manufacturer of butane lighters, and set its technicians to the task of developing a disposable lighter. The first model of the Bic lighter was introduced in 1973.\nThe Conté company was acquired by BIC in 1979.\nIn 1981, BIC launched \"BIC Sport\", which specializes in windsurfing boards. Bic announced the sale of Bic Sport to the Estonian company Tahe Outdoor in 2019.\nIn 1985, the \"BIC Mini lighter\" was launched and, in 1991, the company launched the \"BIC Electronic\" lighter. The group began its expansion into Eastern Europe in 1995, and, in 1996, BIC Graphic Europe was formed.\n\n\n\n[Bic Cristal] == History ==\nIn 1930, László Bíró, a Hungarian-Argentine inventor observed children playing with marbles in a puddle, noticing that the marbles left a trail of water in their wake. Inspired by this observation, he conceived of a mechanism for a pen that used a ball-shaped metal nib to place ink onto a page. He shared his idea with his brother György, a chemist, and together they began researching and experimenting to create such a pen. Eventually, they developed a working prototype that used a viscous ink held in a narrow reservoir, with a tip containing a tiny ball that rotated freely. This design prevented the ink from drying out within the reservoir, and allowed for an even flow onto the page. They presented their invention at the Budapest International Fair in 1931 and patented it in 1938, although they did not market it immediately. With the start of World War II, the brothers migrated to Argentina, where they founded Biro Pens of Argentina. Their new pens were initially unsuccessful due to the high cost of the product, but gained a boost in popularity due to a contract with the British Air Force. In 1943, the Biro brothers licensed their invention to Eberhard Faber in the United States for $2 million. In 1944, entrepreneur Marcel Bich acquired the rights to Biro’s design. Near the end of the Second World War, on the recommendation of an advertising expert, he dropped the \"h\" from his surname and founded the company BICGroup. He bought a factory in Clichy, a suburb north of Paris, and with business partner Edouard Buffard founded Société PPA (later Société Bic) in 1945. \"PPA\" stood for Porte-plume, Porte-mines et Accessoires; pens, mechanical pencils and accessories.  During the war, Bich had seen the ballpoint pen manufactured in Argentina by László Bíró. Between 1949 and 1950, the Bic Cristal was designed by the Décolletage Plastique design team at Société PPA. Bich invested in Swiss technology capable of shaping metal down to 0.01 millimetres (0.00039 in), which could produce a stainless steel one-millimetre (0.039 in) sphere which allowed ink to flow freely. Bich developed an improved ink with a viscosity that neither leaked nor clogged and, under a ballpoint pen patent licensed from Bíró, launched the Cristal in December 1950.\nBich invested heavily in advertising, hiring poster designer Raymond Savignac in 1952, and won the French Oscar de la publicité award for advertising. In 1953, advertising executive Pierre Guichenné advised Bich to shorten his family name to Bic as an easy-to-remember, globally adaptable trade name for the pen, which fit in with product branding trends of the post-war era. Early Bic advertisements in France referred to the Cristal as the \"Atomic pen\". Throughout the 1950s and 1960s, the Bic Cristal's writing tip and ergonomic design helped shift the worldwide market for pens from fountain pens to ballpoints.\nIn 1959 Bich brought the pen to the American market: the Bic pen was soon selling at 29 cents (equivalent to $3.20 in 2025) with the slogan \"writes first time, every time.\" In 1965, the French Ministry of Education approved the Bic Cristal for use in classrooms.\nIn 1961, the Bic Orange was introduced, featuring a fine 0.8 mm (0.031 in) point and an orange barrel instead of a translucent one. Bic manufactures this pen in its own plants in Europe.\nIn September 2006, the Bic Cristal was declared the best selling pen in the world after the 100 billionth was sold.\n\n\n\n[Bic] === Logo ===\nThe corporate logo comprises two parts: a rhomboid with curved corners, left and right sides angled upward and containing the letters \"BiC\" with \"i\" the only one in lower case, and the Bic Boy to its left. The rhomboid, which debuted in 1950 to coincide with the launch of the Bic Cristal, was originally red with white letters. The font of the letters remains unchanged. The Bic Boy is described on the corporation's website as \"a schoolboy, with a head in the shape of a ball, holding a pen behind his back.\" The ball is the tungsten carbide one that was the key feature in Bic's new ballpoint pens in 1960. The schoolboy was designed by Raymond Savignac who also developed the product's \"Nouvelle Bille\" (new ballpoint) advertising campaign, which was intended to attract the attention of children. When the Bic Boy was added to the left of the rhomboid one year later in 1961, both changed to the newly adopted official corporate colour of orange (Pantone 1235C).\n\n\n\n[Bic] === Razors ===\n\nDuring the 1980s, Bic shaving products reached US$52 million in sales and had 22.4% of the market. \nIn 1989, Bic attempted further product diversification with the introduction of pocket-sized perfume spritzers. The perfumes were withdrawn in 1991.\nBic's shaving portfolio expanded throughout the 1990s and 2000s, adding the Soleil, a brand of razors for women, in 2004, and increasing the number of blades until the Flex 5 launched, with five blades, in January 2015 in the United States.\n\n\n\nThe Bich family owns about 46% of issued shares and controls 63% of its voting power.\nBic sponsored a professional cycling team in the 1960s, led by Tour de France winners Jacques Anquetil and Luis Ocaña. The company began sponsoring the Tour again in 2011 as an \"official supporter\", which they have continued to do to the present day.\nBic also sponsored the Alain Prost–led Prost Grand Prix team in Formula One from 1997 to 2000.\n=== Logo ===\nThe corporate logo comprises two parts: a rhomboid with curved corners, left and right sides angled upward and containing the letters \"BiC\" with \"i\" the only one in lower case, and the Bic Boy to its left. The rhomboid, which debuted in 1950 to coincide with the launch of the Bic Cristal, was originally red with white letters. The font of the letters remains unchanged. The Bic Boy is described on the corporation's website as \"a schoolboy, with a head in the shape of a ball, holding a pen behind his back.\" The ball is the tungsten carbide one that was the key feature in Bic's new ballpoint pens in 1960. The schoolboy was designed by Raymond Savignac who also developed the product's \"Nouvelle Bille\" (new ballpoint) advertising campaign, which was intended to attract the attention of children. When the Bic Boy was added to the left of the rhomboid one year later in 1961, both changed to the newly adopted official corporate colour of orange (Pantone 1235C).\n== In popular culture ==\nIn 2018, Centquatre-Paris featured a Bic exhibition, which included 150 works created with the Bic collection. The exhibition included works by Alberto Giacometti, René Magritte and Fernand Léger, Martin Parr and Mamadou Cissé.\nThe Bic Cristal is exhibited at the Museum of Modern Art in New York and the Center Pompidou in Paris.\nIn 2020, the Bic Corporate Foundation was recognized in the Netflix Documentary On Est Ensemble. The film follows French social entrepreneur Stephane de Freitas on his journey to meet social change worldwide, introducing viewers to the organization's work in Brazil to educate and empower women.\nIn July 2021, Bic partnered with iconic French 19th-century department store La Samaritaine to create a limited-edition collection of products inspired by the façade for which it is famous.\nAdditionally, in August 2021, to celebrate more than 70 years of the Cristal Ballpoint Pen, Bic has collaborated with luxury French malletier, Pinel et Pinel, on the launch of a special-edition version of its iconic pen.\nIn 2023, BIC launched a special edition 4-Color Marvel Studios' The Marvels Edition Retractable Ballpoint Pen.\n== Maintaining activities in Russia during the war in Ukraine ==\nBIC has drawn criticism for maintaining its business operations in Russia after the Russian invasion of Ukraine in February 2022. Yale University's Chief Executive Leadership Institute has published lists identifying companies, including BIC, that have continued operations in Russia despite the ongoing conflict.\n",
+  "verified": true,
+  "wiki": "Société Bic",
+  "niche": "business",
+  "angles": [
+   "WRONG"
+  ],
+  "article": "Société Bic S.A., commonly referred to as Bic (stylized as BiC or BIC), is a French manufacturing corporation based in Clichy, Hauts-de-Seine. Founded in 1945 by Italian aristocrat Marcel Bich and Édouard Buffard, the company produces disposable items, specifically pens, stationery, lighters, and shaving razors.\n== History ==\nIn 1945, Marcel Bich, former director of an ink factory, and his partner, Édouard Buffard, established a business creating writing instrument parts in a factory in the Paris suburb of Clichy, where they began production of pen holders and pencil cases. Bich bought the patent for the ballpoint pen from Hungarian-Argentine inventor László Bíró and, using Swiss watchmaking tools, devised a manufacturing process that produced stainless-steel balls for the tip of the pen. Bich soon perfected the design of the ballpoint pen, and the Bic Cristal ballpoint pen became the company's first product (under the \"BIC\" name) in 1950. As of 2005, the Bic Cristal had sold over one hundred billion units since its launch.\nIn order to avoid problems with sales in English-speaking countries (although in French, his name is not pronounced bitch but \"beesh\"), Bich dropped the letter H when he formed Société Bic in 1953, and the company was listed on the Paris Stock Exchange in 1972. The design of the pen has remained mostly unchanged since its initial launch, and as of 2021, remains the best-selling pen in the world.\nBetween 1950 and the 1970s, BIC expanded globally into Italy, the Netherlands, Austria, Switzerland, and Spain. In 1956, the company established itself in Brazil, and soon after expanded into the United Kingdom, Australia, New Zealand, and Scandinavia in 1957. In 1958, the takeover of the American Waterman Pen Company allowed BIC to establish itself in the United States. The company also continued its development in Africa and the Middle East. In 1959, BIC acquired the Swedish company Ballograf.\nOn November 20, 1962, BIC launched a range of three luxury ballpoint pens: Chrome, Luxury, and Grand Luxury. In 1969, Bic launched its advertising campaign in the United States. A year later, the four-color Bic was launched. The four-color pen allowed one to change the ink color without changing the pen. Bic's ability to mass produce the manufacturing of their pens resulted in low prices.\nIn 1971, Bich took control of the French Flaminaire company, a manufacturer of butane lighters, and set its technicians to the task of developing a disposable lighter. The first model of the Bic lighter was introduced in 1973.\nThe Conté company was acquired by BIC in 1979.\nIn 1981, BIC launched \"BIC Sport\", which specializes in windsurfing boards. Bic announced the sale of Bic Sport to the Estonian company Tahe Outdoor in 2019.\nIn 1985, the \"BIC Mini lighter\" was launched and, in 1991, the company launched the \"BIC Electronic\" lighter. The group began its expansion into Eastern Europe in 1995, and, in 1996, BIC Graphic Europe was formed.\n=== 1990s–present ===\nIn 1992, Bic purchased Wite-Out Products, an American brand of correction products, and subsequently reintroduced the correction fluid as Bic Wite Out. In 1997, BIC acquired the German Tipp-Ex correction fluid brand as well as Sheaffer. The company further expanded into Asia.\nIn 2000, the Marne-la-Vallée factory opened. Two years later, the company launched BIC Sport kayaks, and the BIC Comfort 3 & BIC Soleil razors were both released soon after. In 2004, BIC acquired Stypen SA and Kosaido Shoji.\nIn the summer of 2008, Bic launched the Bic Phone, marketed primarily in France and Belgium. It was advertised as a ready-to-use phone with one hour of communication and integrated SIM card and charged battery. The SIM card came loaded with 10 minutes of prepaid calls.\nIn December 2015, BIC acquired 100 percent ownership in Cello Writing, India, and the company was renamed as \"BIC Cello (India)\". Cello was founded in 1995 and, as of December 2015, is India's largest manufacturer and distributor of writing instruments. In 2019 BIC inaugurated a new facility located in Nairobi, Kenya, which serves the East Africa region. As of May 2021, BIC has over 25 factories around the world. BIC's global headquarters remains in Clichy, outside of Paris, France. Its U.S. headquarters are in Shelton, Connecticut.\nIn 2018, BIC introduced a new line of temporary tattoo markers called BodyMark by BIC. Soon after, in 2019, Bic launched the Made For You grooming line, a line of shaving products without gender labels.\nIn 2020, BIC purchased Djeep, a manufacturer of high-end and personalized lighters. The acquisition allowed Bic to expand its customizable lighter range. That same year, Bic acquired Rocketbook, a smart reusable notebook brand in the U.S., in order to bring together analogue and digital writing.\nAmong the eco-friendly products introduced in 2021 as part of the BIC ReVolution product line includes three ballpoint pen products, including one made of 73% recycled ocean plastic, mechanical pencils made of 65% recycled plastic, permanent markers made of 51% recycled plastic, as well as correction tape made of 56% recycled plastic.\nIn May 2021, BIC launched an ad campaign featuring Martha Stewart and Snoop Dogg to promote their new EZ Reach lighter.\nIn January 2022, BIC acquired Inkbox, a Canadian semi-permanent tattoo brand, for $US65 million. Soon after, in August 2022, BIC also acquired Tattly, a company that produces high-quality temporary tattoos designed by artists. In 2023, BIC launched EasyRinse, a razor with the first-of-its-kind reverse blade design and patented anti-clog technology.\nBic's earliest lighters were mentioned in 1972 by Time as test marketed disposable lighters with a lifespan of 3,000 lights. The following year, Bic's lighters were commercially introduced, competing with Gillette's Cricket lighters. These lighters, made using plastic, initially had only five colours, but they were competitively sold at a low price, which ultimately led to Gillette leaving the lighter market. At the time, Bic lighters accounted for around 65% of disposable lighter sales, and they still continue to be cheap and popular as of 2026. Bic operates a factory specifically for manufacturing lighters in Redon, with 400 employees who produce 750 million lighters yearly.\nDuring the 1980s, Bic shaving products reached US$52 million in sales and had 22.4% of the market. \nIn 1989, Bic attempted further product diversification with the introduction of pocket-sized perfume spritzers. The perfumes were withdrawn in 1991.\nBic's shaving portfolio expanded throughout the 1990s and 2000s, adding the Soleil, a brand of razors for women, in 2004, and increasing the number of blades until the Flex 5 launched, with five blades, in January 2015 in the United States.\nAfter purchasing the rights to a patent from László Bíró, the original developer of ballpoint pens, Bic launched its first product, the Bic Cristal pen, in 1950. Bic has made many attempts to build on its old success and make better ballpoints, but the Cristal remains the most successful.\nIn 2021, Bic introduced an eco-friendly stationery product line called Bic ReVolution. Products sold under this line, including ball and stick pens, mechanical pencils, permanent markers and correction tape, were made using at least 50% recycled plastic, as well as the paperboard used in all of the packaging being made of 100% recycled material. In 2022, Bic joined One Percent for the Planet, an environmental organization in which its members contribute at least one percent of their annual revenue to protect the environment. As a part of joining, one percent of annual sales from BIC ReVolution goes towards supporting environmental nonprofits.\nBy 2025, Bic plans on having 100% of its packaging use reusable, recyclable or compostable material. Additionally, Bic's products will contain 50% non-virgin plastic by 2030.\n== Ownership ==\nThe Bich family owns about 46% of issued shares and controls 63% of its voting power.\nBic sponsored a professional cycling team in the 1960s, led by Tour de France winners Jacques Anquetil and Luis Ocaña. The company began sponsoring the Tour again in 2011 as an \"official supporter\", which they have continued to do to the present day.\nBic also sponsored the Alain Prost–led Prost Grand Prix team in Formula One from 1997 to 2000.\n=== Logo ===\nThe corporate logo comprises two parts: a rhomboid with curved corners, left and right sides angled upward and containing the letters \"BiC\" with \"i\" the only one in lower case, and the Bic Boy to its left. The rhomboid, which debuted in 1950 to coincide with the launch of the Bic Cristal, was originally red with white letters. The font of the letters remains unchanged. The Bic Boy is described on the corporation's website as \"a schoolboy, with a head in the shape of a ball, holding a pen behind his back.\" The ball is the tungsten carbide one that was the key feature in Bic's new ballpoint pens in 1960. The schoolboy was designed by Raymond Savignac who also developed the product's \"Nouvelle Bille\" (new ballpoint) advertising campaign, which was intended to attract the attention of children. When the Bic Boy was added to the left of the rhomboid one year later in 1961, both changed to the newly adopted official corporate colour of orange (Pantone 1235C).\n== In popular culture ==\nIn 2018, Centquatre-Paris featured a Bic exhibition, which included 150 works created with the Bic collection. The exhibition included works by Alberto Giacometti, René Magritte and Fernand Léger, Martin Parr and Mamadou Cissé.\nThe Bic Cristal is exhibited at the Museum of Modern Art in New York and the Center Pompidou in Paris.\nIn 2020, the Bic Corporate Foundation was recognized in the Netflix Documentary On Est Ensemble. The film follows French social entrepreneur Stephane de Freitas on his journey to meet social change worldwide, introducing viewers to the organization's work in Brazil to educate and empower women.\nIn July 2021, Bic partnered with iconic French 19th-century department store La Samaritaine to create a limited-edition collection of products inspired by the façade for which it is famous.\nAdditionally, in August 2021, to celebrate more than 70 years of the Cristal Ballpoint Pen, Bic has collaborated with luxury French malletier, Pinel et Pinel, on the launch of a special-edition version of its iconic pen.\nIn 2023, BIC launched a special edition 4-Color Marvel Studios' The Marvels Edition Retractable Ballpoint Pen.\n== Maintaining activities in Russia during the war in Ukraine ==\nBIC has drawn criticism for maintaining its business operations in Russia after the Russian invasion of Ukraine in February 2022. Yale University's Chief Executive Leadership Institute has published lists identifying companies, including BIC, that have continued operations in Russia despite the ongoing conflict."
+ },
+ "verify": [],
+ "agent_notes": [],
+ "producer": {},
+ "library": "yazar odası",
+ "cover_objects": [
+  "pen",
+  "tv"
+ ],
+ "room": {
+  "writer": "gemini:gemini-4-hydrogen",
+  "ear": 98,
+  "exam": 0.2,
+  "words": 105
+ },
+ "research_sources": [
+  "Wikipedia: Bic",
+  "Wikipedia: Bic Cristal",
+  "Wikipedia: Bic",
+  "Wikipedia: Bic lighter"
+ ],
+ "searches": [
+  "bic history",
+  "bic pen history",
+  "bic lighter history",
+  "bic company history",
+  "bic story",
+  "how bicycle gears work",
+  "how bicycles work",
+  "how bicycles are made"
+ ]
+}
