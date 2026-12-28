@@ -7,14 +7,16 @@
   "tech": 0.0
  },
  "stock": {
-  "business": 195,
+  "business": 215,
   "products": 20,
   "marketing": 10,
   "money": 13,
   "tech": 12
  },
- "performance": {},
- "updated": "2026-12-21",
+ "performance": {
+  "business": 1.0
+ },
+ "updated": "2026-12-28",
  "log": [
   {
    "day": "2026-12-20",
@@ -31,6 +33,19 @@
   },
   {
    "day": "2026-12-21",
+   "weights": {
+    "business": 0.85,
+    "products": 0.15,
+    "marketing": 0.0,
+    "money": 0.0,
+    "tech": 0.0
+   },
+   "why": [
+    "değişiklik yok: hikaye stoku yeterli, izlenmeler henüz yön göstermiyor"
+   ]
+  },
+  {
+   "day": "2026-12-28",
    "weights": {
     "business": 0.85,
     "products": 0.15,
