@@ -280,5 +280,30 @@
   "views": 0,
   "likes": 0,
   "age_days": 0
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "short",
+  "title": "How Bic Turned a Pink Pen Into a Museum of Failure",
+  "alt_titles": [
+   "The Bic Cristal for Her That Ellen Called a 'Man Pen'",
+   "Why Bic Sold 100 Billion Pens Then Made a Pink Flop"
+  ],
+  "angle": "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
+  "brand": "Bic",
+  "niche": "business",
+  "begins": "Bic already sold the world's best-selling pen. Then they launched a women's version. Nobody had asked. In 2012, they named it Bic Cristal for Her. Picture it. It came in pink and purple. Sarcastic reviews hit Amazon. Television host Ellen DeGeneres joked that for years people had used",
+  "style": {
+   "cover": [
+    "peek"
+   ],
+   "face": "shocked",
+   "ground": "headquarters",
+   "opening": "near",
+   "place": "headquarters",
+   "palette": "#c2387a"
+  },
+  "look": "3d",
+  "video_id": "3je416rNkiE"
  }
 ]
