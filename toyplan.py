@@ -464,15 +464,16 @@ HUES = {"pink": "#ff6fae", "purple": "#8d5bd6", "violet": "#8d5bd6", "red": "#e5
         "gold": "#f2b632", "golden": "#f2b632", "silver": "#c3c9d4", "brown": "#8a5a34", "turquoise": "#2fb8ac", "teal": "#1f8f8a", "beige": "#e3cfa6", "grey": "#8d929e", "gray": "#8d929e"}
 _HUE = "|".join(HUES)
 _PAINTED = re.compile(rf"\b(?:came|comes?|sold|offered|painted|dyed|made|available|launched|turned|named)\b(?: \w+){{0,3}}? (?:in )?(?:bright |hot |light |dark |shocking )?({_HUE})\b(?! (?:friday|monday|market|flag|carpet|tape|house|card|light|ink|numbers?))", re.I)
-_COLOURED = re.compile(rf"\b({_HUE})\b(?! (?:friday|monday|market|flag|tape))(?:,? (?:and|or) (?:{_HUE}))?(?: (?!and\b|the\b|of\b|in\b|with\b|his\b|her\b|to\b|for\b|on\b|at\b|or\b|from\b|became\b|was\b|is\b)[\w'-]+)? ([a-z]+)\b", re.I)
+_COLOURED = re.compile(rf"\b({_HUE})\b(?! (?:friday|monday|market|flag|tape))(?:,? (?:and|or) (?:{_HUE}))?(?: (?!and\b|the\b|of\b|in\b|with\b|his\b|her\b|to\b|for\b|on\b|at\b|or\b|from\b|became\b|was\b|is\b)[\w'-]+)? (?P<noun>[a-z]+)\b", re.I)
+_DIRECT = re.compile(rf"\b({_HUE})\b(?! (?:friday|monday|market|flag|tape))(?:,? (?:and|or) (?:{_HUE}))? (?P<noun>[a-z]+)\b", re.I)
 
 
 def paints(title, narrations, thing=None):
     """{object: colour} as the story tells it: 'a pink pen' is shown as a pink pen. The first colour said about a thing counts, the title first."""
     out = {}
     for text in [title, *narrations]:
-        for m in _COLOURED.finditer(str(text or "")):
-            noun = m.group(2).lower()
+        for m in [*_DIRECT.finditer(str(text or "")), *_COLOURED.finditer(str(text or ""))]:
+            noun = m.group("noun").lower()
             name = objects.KEYWORDS.get(noun) or objects.KEYWORDS.get(noun.rstrip("s"))
             if name:
                 out.setdefault(objects.ALIAS.get(name, name), HUES[m.group(1).lower()])
