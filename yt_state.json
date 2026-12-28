@@ -1,6 +1,6 @@
 {
- "last_upload_date": "2026-12-27",
- "last_video": "9FxnRsNIAeA",
+ "last_upload_date": "2026-12-28",
+ "last_video": "54L2xc-GHEc",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
@@ -138,11 +138,21 @@
     "Nintendo Left Sony on Stage and Paid for It for Years"
    ],
    "thumb": "rescue/9FxnRsNIAeA.jpg"
+  },
+  {
+   "id": "54L2xc-GHEc",
+   "kind": "short",
+   "date": "2026-12-28",
+   "alt_titles": [
+    "The Bic Cristal for Her That Ellen Called a 'Man Pen'",
+    "Why Bic Sold 100 Billion Pens Then Made a Pink Flop"
+   ],
+   "thumb": ""
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
- "last_short": "drhjQQALZLw",
- "last_short_title": "How Webvan\u2019s $396 Million VC Bet Turned Into a $800 M Disaster",
+ "last_short": "54L2xc-GHEc",
+ "last_short_title": "How Bic Turned a Pink Pen Into a Museum of Failure",
  "playlist_long": "PLFyK8mSKhfbs",
  "fixed_titles": [
   "_j52DEOXdFE",
@@ -275,6 +285,12 @@
    "short_title": "How Webvan\u2019s $396 Million VC Bet Turned Into a $800 M Disaster",
    "long": "U4np23j8gqs",
    "long_title": "Four Words That Made the World Buy Diamonds"
+  },
+  {
+   "short": "54L2xc-GHEc",
+   "short_title": "How Bic Turned a Pink Pen Into a Museum of Failure",
+   "long": "9FxnRsNIAeA",
+   "long_title": "How Nintendo Accidentally Created the PlayStation"
   }
  ],
  "languages": {

@@ -94,5 +94,13 @@
   "level": "ok",
   "note": "4 resimde yanlış yazılmış yazı bulanıklaştırıldı (ae, JE))",
   "repaired": true
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "short",
+  "worker": "Altyazı ustası",
+  "level": "minor",
+  "note": "saniyede 2.6 kelime, çok hızlı geçen altyazı %21",
+  "repaired": false
  }
 ]
