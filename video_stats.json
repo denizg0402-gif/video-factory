@@ -583,7 +583,10 @@
    "2026-12-26": 0,
    "2026-12-27": 72,
    "2026-12-28": 74
-  }
+  },
+  "watched_pct": 35.8,
+  "watched_sec": 17,
+  "subs_gained": 0
  },
  "drhjQQALZLw": {
   "title": "How Webvan Burned $800 Million Delivering Groceries",
@@ -597,7 +600,10 @@
    "2026-12-26": 0,
    "2026-12-27": 137,
    "2026-12-28": 150
-  }
+  },
+  "watched_pct": 45.2,
+  "watched_sec": 20,
+  "subs_gained": 0
  },
  "sNAii1PQ4YQ": {
   "title": "How Webvan Burned $800 Million in 3 Years",
@@ -623,7 +629,7 @@
   "comments": 0,
   "views": {
    "2026-12-27": 0,
-   "2026-12-28": 1
+   "2026-12-28": 2
   }
  },
  "3je416rNkiE": {
@@ -631,11 +637,11 @@
   "published": "2026-12-28",
   "kind": "short",
   "seconds": 39,
-  "public": false,
+  "public": true,
   "likes": 0,
   "comments": 0,
   "views": {
-   "2026-12-28": 0
+   "2026-12-28": 76
   }
  },
  "54L2xc-GHEc": {
