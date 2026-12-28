@@ -460,6 +460,32 @@ def sounds(shot):
     return [(round(max(0.0, x), 3), k) for x, k in ev if x < shot["t0"] + shot["sec"] + 0.05]
 
 
+HUES = {"pink": "#ff6fae", "purple": "#8d5bd6", "violet": "#8d5bd6", "red": "#e5342b", "blue": "#2f7de1", "green": "#35a35a", "yellow": "#ffcf33", "orange": "#ff8a2a", "black": "#26262e", "white": "#f7f5f0",
+        "gold": "#f2b632", "golden": "#f2b632", "silver": "#c3c9d4", "brown": "#8a5a34", "turquoise": "#2fb8ac", "teal": "#1f8f8a", "beige": "#e3cfa6", "grey": "#8d929e", "gray": "#8d929e"}
+_HUE = "|".join(HUES)
+_PAINTED = re.compile(rf"\b(?:came|comes?|sold|offered|painted|dyed|made|available|launched|turned|named)\b(?: \w+){{0,3}}? (?:in )?(?:bright |hot |light |dark |shocking )?({_HUE})\b(?! (?:friday|monday|market|flag|carpet|tape|house|card|light|ink|numbers?))", re.I)
+_COLOURED = re.compile(rf"\b({_HUE})\b(?! (?:friday|monday|market|flag|tape))(?:,? (?:and|or) (?:{_HUE}))?(?: (?!and\b|the\b|of\b|in\b|with\b|his\b|her\b|to\b|for\b|on\b|at\b|or\b|from\b|became\b|was\b|is\b)[\w'-]+)? ([a-z]+)\b", re.I)
+
+
+def paints(title, narrations, thing=None):
+    """{object: colour} as the story tells it: 'a pink pen' is shown as a pink pen. The first colour said about a thing counts, the title first."""
+    out = {}
+    for text in [title, *narrations]:
+        for m in _COLOURED.finditer(str(text or "")):
+            noun = m.group(2).lower()
+            name = objects.KEYWORDS.get(noun) or objects.KEYWORDS.get(noun.rstrip("s"))
+            if name:
+                out.setdefault(objects.ALIAS.get(name, name), HUES[m.group(1).lower()])
+    if thing and thing not in out:
+        m = next((m for t in narrations for m in [_PAINTED.search(str(t or ""))] if m), None)
+        if m:
+            out[thing] = HUES[m.group(1).lower()]
+    return out
+
+
+CARS = re.compile(r"\b(cars?|automobiles?|vehicles?|trucks?|vans?|suvs?|sedans?|dealerships?|drivers?|ferrari|lamborghini|toyota|tesla|volkswagen|chevrolet|cadillac|chrysler|bmw|honda|nissan|porsche|ford motor)\b", re.I)
+
+
 def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True, profile="4k60", cover_lines=()):
     """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture of the film.
     A scene {'card': title, 'number': n} without words is the card of a new chapter.
@@ -642,7 +668,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
     plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": how["samples"], "cover_samples": 24, "scale": how["scale"][k_], "base": how["base"][k_], "out": [w * how["out"], h * how["out"]], "profile": profile,
             "bands": [[255, 255, 255], _rgb(shots[0].get("accent") or "#ffd23e"), _rgb(colors[0])], "main": look3d(cast["main"].look),
-            "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "roles": stagecraft.ROLES, "shots": shots + covers, "covers": len(covers)}
+            "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "roles": stagecraft.ROLES, "shots": shots + covers, "covers": len(covers),
+            "paint": paints(title, [s.get("narration") for s in scenes], thing), "story": {"cars": thing == "car" or bool(CARS.search(title)) or len(CARS.findall(whole)) >= 3, "thing": thing}}
     a, b = plan["main"].get("suit"), plan["rival"].get("suit")
     if _near(a, b):                         # two people, two colours: the viewer must know at once who is who
         plan["rival"]["suit"] = next(c for c in ("#c8452f", "#2f6fbf", "#2f8f5b", "#8a4fbf", "#d08a1e") if not _near(a, c))

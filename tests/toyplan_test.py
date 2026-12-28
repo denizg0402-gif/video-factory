@@ -52,6 +52,11 @@ for name in ("toy.py", "actor.py", "sets.py", "things.py", "acts.py", "acts2.py"
 check("the toy box knows today's objects", json.loads(json.dumps(toyplan.vocab())) == json.load(open(os.path.join(ROOT, "toy", "vocab.json"), encoding="utf-8")),
       "run: python toyplan.py")
 drawable = models | set(objects.O)
+# 28 Dec 2026: a story about a pink pen showed a blue pen, and a car behind it
+check("a thing has the colour of the story", toyplan.paints("How Bic Turned a Pink Pen Into a Flop", ["The blue pen"], "pen") == {"pen": toyplan.HUES["pink"]} and toyplan.paints("x", ["It came in pink and purple."], "pen") == {"pen": toyplan.HUES["pink"]})
+check("sayings are no colours", toyplan.paints("x", ["The year ended in the red.", "He sold black market shoes.", "It was Black Friday."], "sneaker") == {} and toyplan.paints("", [None], None) == {})
+check("cars are only for stories about cars", bool(toyplan.CARS.search("A car dealer")) and not toyplan.CARS.search("The carpet of Oscar cartoons"))
+check("the opening words name the brand", main.hook_words("Bic", ["FOR HER", "MUSEUM OF FAILURE"]) == "Bic FOR HER\nMUSEUM OF FAILURE" and main.hook_words("KFC", ["KFC FOR CHRISTMAS?", ""]) == "KFC FOR CHRISTMAS?" and main.hook_words("", []) == "")
 _w, _x = spoken("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty", 2.6)
 _slow, _fast = toyplan._starts(_w, _x, []), toyplan._starts(_w, _x, [], 15.0)
 check("the first seconds of a Short get a new picture sooner", len(_fast) > len(_slow) and max(b - a for a, b, _ in _fast) <= toyplan.EARLY_MAX + 0.01 and min(b - a for a, b, _ in _fast) >= toyplan.SHOT_MIN - 0.01, (_slow, _fast))

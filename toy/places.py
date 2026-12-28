@@ -7,6 +7,7 @@ import random
 
 import bpy
 import kit
+import things as O
 import toy as T
 from sets import D, MOODS, PASTEL, bricks, floor, lamp_hanging, sky, tiles, town, wall
 
@@ -633,6 +634,9 @@ def cinema(mood, seed, colors):
     ob.location, ob.rotation_euler = (0, -3.0, 5.5), (D(32), 0, 0)
 
 
+STORY = {"cars": True, "thing": None}       # what the film is about (toyplan.build): the showroom shows that, and a car only in stories about cars
+
+
 def showroom(mood, seed, colors):
     rnd = random.Random(seed)
     floor(T.mat("#f1f3f6", 0.12, coat=0.8))
@@ -642,7 +646,10 @@ def showroom(mood, seed, colors):
     turn = T.joint("turn", (0, 3.6, 0))
     T.lathe([(2.0, 0), (2.05, 0.05), (2.05, 0.22), (1.95, 0.27), (0.001, 0.27)], T.mat("#ffffff", 0.3, coat=0.6), turn, n=72)
     T.lathe([(2.07, 0.10), (2.07, 0.16)], T.mat(colors[1], 0.4, glow=3), turn, n=72)
-    kit.put(rnd.choice(["town_car_hatchback", "town_car_sedan", "town_car_stationwagon"]), (0, 0, 0.27), wide=1.55, turn=70, parent=turn)
+    if STORY.get("cars"):
+        kit.put(rnd.choice(["town_car_hatchback", "town_car_sedan", "town_car_stationwagon"]), (0, 0, 0.27), wide=1.55, turn=70, parent=turn)
+    elif STORY.get("thing"):
+        O.thing(STORY["thing"], 1.7, turn, (0, 0, 0.27))
     for x in (-2.2, 0.0, 2.2):
         T.lathe([(0.20, 0), (0.12, 0.28)], T.mat("#2d2a33", 0.5), loc=(x, 2.6, 4.7), n=20)
         T.ball((0.16, 0.16, 0.04), T.mat("#fff8e0", 0.4, glow=8), loc=(x, 2.6, 4.7), n=18)

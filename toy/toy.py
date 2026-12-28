@@ -24,7 +24,11 @@ def lin(c):
     return tuple(f(v) for v in c[:3]) + (1.0,)
 
 
+SWAP = {}        # {colour of a toy as it was built: colour the story gives it}, only while that toy is being built (things.thing)
+
+
 def mat(color, rough=0.45, metal=0.0, glow=0.0, soft=0.0, coat=0.0):
+    color = SWAP.get(color, color)
     key = (str(color), rough, metal, glow, soft, coat)
     if key in _mats:
         return _mats[key]

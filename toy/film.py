@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 import bpy  # noqa: E402
 import acts  # noqa: E402
 import flow  # noqa: E402
+import places  # noqa: E402
 import things  # noqa: E402
 import toy as T  # noqa: E402
 
@@ -31,6 +32,8 @@ peek = len(args) > 5                   # one picture per shot, to look at
 raw, tmp = os.path.join(out, "raw"), tempfile.mkdtemp()
 os.makedirs(raw, exist_ok=True)
 things.load(json.load(open(os.path.join(HERE, "vocab.json"), encoding="utf-8")))
+things.PAINT.update(plan.get("paint") or {})
+places.STORY.update(plan.get("story") or {})
 fps, base = plan["fps"], max(1, int(plan.get("base", 1)))
 W, H = int(plan["w"] * scale) // 2 * 2, int(plan["h"] * scale) // 2 * 2
 FFMPEG = shutil.which("ffmpeg") or os.path.expanduser("~/bin/ffmpeg")

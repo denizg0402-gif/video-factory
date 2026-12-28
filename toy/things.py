@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 import toy as T  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
+PAINT = {}       # {name: "#rrggbb"}: the colour the story gives a thing (28 Dec 2026: a story about a pink pen showed a blue one)
 COLORS, SHAPES, ALIAS = {}, {}, {}     # filled from the plan (objects.py needs Pillow, which Blender does not have)
 INK = "#2d2a33"
 
@@ -49,12 +50,28 @@ def rounded(x0, z0, x1, z1, r, n=6):
     return out
 
 
-def relief(shapes, size, parent):
+def main_colour(shapes):
+    """The letter of the colour that covers most of an object (ink and white are never what a story means)."""
+    area = {}
+    for sh in shapes:
+        if sh[0] in "RE":
+            n, c = abs(sh[3] - sh[1]) * abs(sh[4] - sh[2]), sh[5]
+        elif sh[0] == "P":
+            p, c = sh[1], sh[2]
+            n = abs(sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p)))) / 2
+        else:
+            continue
+        area[c] = area.get(c, 0) + n
+    return max(area, key=lambda c: area[c] * (0.05 if c in "wk" else 1), default="")
+
+
+def relief(shapes, size, parent, paint=None):
     """The plates of one object; its foot stands on z = 0."""
+    main = main_colour(shapes) if paint else ""
     d0, k = 0.17 * size, 0
     px = lambda x: (x - 0.5) * size  # noqa: E731
     pz = lambda y: (1 - y) * size  # noqa: E731
-    col = lambda c: T.mat(COLORS.get(c, (200, 200, 200)), 0.42, coat=0.25)  # noqa: E731
+    col = lambda c: T.mat(paint if main and c == main else T.shade(paint, 0.72) if main and c == main.upper() else COLORS.get(c, (200, 200, 200)), 0.42, coat=0.25)  # noqa: E731
     for sh in shapes:
         depth = d0 * (1 + 0.085 * min(k, 11))
         bevel = 0.014 * size
@@ -262,7 +279,22 @@ def _ring(j, s):
     _gem(j, 0.80 * s, top - 0.03 * s)
 
 
-MODELS = {"money_bag": _money_bag,"ring": _ring, "diamond": _diamond,  "cash": _cash, "coins": _coins, "phone": _phone, "laptop": _laptop, "coffee": _coffee, "shopping_bag": _shopping_bag,
+def _pen(j, s):
+    """A ballpoint: clear barrel with the ink inside, cap with a clip, metal tip. It leans like a pen in a hand."""
+    ink = T.mat("#2f7de1", 0.35, coat=0.6)
+    p = T.joint("pen", (0, 0, 0), j)
+    p.rotation_euler = (0, 0.62, 0)
+    T.lathe([(0.012 * s, 0), (0.030 * s, 0.05 * s), (0.034 * s, 0.09 * s)], T.mat("#d9b45a", 0.2, metal=0.8), p, n=24, name="tip")
+    T.lathe([(0.034 * s, 0.09 * s), (0.085 * s, 0.24 * s), (0.092 * s, 0.26 * s), (0.092 * s, 0.74 * s), (0.0005, 0.74 * s)], ink, p, n=6, name="barrel")
+    T.lathe([(0.094 * s, 0.30 * s), (0.098 * s, 0.30 * s), (0.098 * s, 0.33 * s), (0.094 * s, 0.33 * s)], T.mat("#ffffff", 0.3), p, n=6, name="band")
+    T.lathe([(0.108 * s, 0.70 * s), (0.112 * s, 0.72 * s), (0.100 * s, 1.08 * s), (0.070 * s, 1.14 * s), (0.0005, 1.15 * s)], ink, p, n=28, name="cap")
+    T.block((0.055 * s, 0.035 * s, 0.36 * s), ink, p, (0, -0.135 * s, 0.90 * s), bevel=0.014 * s)
+    T.block((0.055 * s, 0.06 * s, 0.045 * s), ink, p, (0, -0.105 * s, 1.07 * s), bevel=0.012 * s)
+
+
+# the colour that a story means when it names one: the biggest part of each model
+MAIN = {"pen": "#2f7de1", "shopping_bag": "#e4572e", "briefcase": "#7a4a28", "sneaker": "#e33d32", "coffee": "#2f8a57", "phone": "#23232b", "box": "#c8935a", "rocket": "#e2402f", "diamond": "#8fdcff"}
+MODELS = {"pen": _pen, "money_bag": _money_bag,"ring": _ring, "diamond": _diamond,  "cash": _cash, "coins": _coins, "phone": _phone, "laptop": _laptop, "coffee": _coffee, "shopping_bag": _shopping_bag,
           "contract": _contract, "trophy": _trophy, "briefcase": _briefcase, "rocket": _rocket, "lightbulb": _lightbulb, "box": _box, "burger": _burger,
           "sneaker": _sneaker, "car": _car, "crown": _crown, "bomb": _bomb}
 
@@ -271,10 +303,16 @@ def thing(name, size=1.0, parent=None, loc=(0, 0, 0)):
     """The object as a toy, `size` units tall, standing on z = 0 of the returned joint."""
     name = ALIAS.get(name, name)
     j = T.joint("thing_" + name, loc, parent)
+    paint = PAINT.get(name)
     if name in MODELS:
-        MODELS[name](j, size)
+        if paint and name in MAIN:
+            T.SWAP[MAIN[name]] = paint
+        try:
+            MODELS[name](j, size)
+        finally:
+            T.SWAP.clear()
     elif name in SHAPES:
-        relief(SHAPES[name], size, j)
+        relief(SHAPES[name], size, j, paint)
     else:
         MODELS["box"](j, size)
     return ground(j)

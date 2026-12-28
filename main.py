@@ -578,6 +578,17 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
+def hook_words(name, lines):
+    """The words over the first seconds, made of the two lines of the cover. On a cover the name of the brand stands beside them; here it is said
+    first (28 Dec 2026: 'FOR HER MUSEUM OF FAILURE' made no sense without 'BIC')."""
+    lines = [str(x).strip() for x in lines if str(x or "").strip()]
+    if not lines:
+        return ""
+    if name and not any(w.lower() in " ".join(lines).lower() for w in str(name).split() if len(w) > 2) and len(name) + len(lines[0]) <= 19:
+        lines[0] = f"{name} {lines[0]}"
+    return "\n".join(lines[:2])
+
+
 def write_ass(words, path, hook_text="", skip=(), mute=(), hook_end=2.9):
     stats = [st for st in fx.find_stats(words, min_gap=5.0, start_after=3.2)
              if not re.fullmatch(r"(?:[A-Z]+ )?(1[89]|20)\d\d", st[1])  # a year alone says nothing
@@ -613,7 +624,7 @@ def write_ass(words, path, hook_text="", skip=(), mute=(), hook_end=2.9):
                              + "{\\c&HFFFFFF&\\fscx100\\fscy100}" if j == k else tok)
             lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{' '.join(parts)}")
     if hook_text and hook_end >= 0.8:
-        hook = fx.ass_safe(hook_text.upper())
+        hook = r"\N".join(fx.ass_safe(x.upper()) for x in hook_text.split("\n") if x.strip())
         lines.append(f"Dialogue: 2,{ass_time(0)},{ass_time(hook_end)},Hook,,0,0,0,,"
                      "{\\fad(0,300)\\fscx80\\fscy80\\t(0,180,\\fscx105\\fscy105)\\t(180,320,\\fscx100\\fscy100)}" + hook)
     for t0, t1, text in fx.stat_events(stats, dur=1.6):
@@ -916,7 +927,7 @@ def pack_short(S, data, name, ask):  # noqa: F811  (the packaging uses the write
                         agents.fact_sheet(data.get("pick")), ask_light)
     data["covers"] = [list(c) for c in found]
     if found and not data.get("hook_text"):  # the opening words were judged misleading: use the cover's
-        data["hook_text"] = " ".join(found[0]).strip()
+        data["hook_text"] = hook_words(name, found[0])
     S.log("publishing", "Kapak odası", "ok" if found else "warn",
           " | ".join(" / ".join(c) for c in found[:2]) or "yeni kapak sözü çıkmadı")
     data["localizations"] = agents.translate_meta(ask, prepublish.clean_title(data["title"], 95), data.get("description", ""),
