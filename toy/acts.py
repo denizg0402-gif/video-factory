@@ -1553,13 +1553,13 @@ def cover(s):
         cam = [(0.0, -4.5, 1.62), (0.0, 0, 1.36 if not tall else 1.98)]
     elif how == "peek" and name:                # he looks out from behind the thing
         a.mark(-9, pose="cover_eyes" if emo == "worried" else pose, emo=emo, x=X + 0.08 * side, y=0.35, turn=(look * 1.6, 4, 8 * side), face=look, size=1.05)
-        j = O.thing(name, 1.05, loc=(X - 0.44 * side, -0.80, 0.18)) if not tall else O.thing(name, 0.86, loc=(-0.36, -0.72, 0.56))      # (upright it was cut off below)
+        j = O.thing(name, 1.05, loc=(X - 0.44 * side, -0.80, 0.18)) if not tall else O.thing(name, 0.60, loc=(-0.40, -0.72, 0.60))      # (upright it was cut off below; higher it hides the mouth)
         j.rotation_euler = (0, 0, D(20 * side))
         cam = [(0.0, -4.0, 1.30), (0.0, 0, 1.30 if not tall else 1.92)]
     elif how == "point":                        # he shows the words
         a.mark(-9, pose="presenting" if side > 0 else "present_both", emo=emo, x=X - 0.06 * side, turn=(-22 * side, 0, -4 * side), face=-26 * side, gaze=(-0.8 * side, 0.1), size=1.0)
         if name:
-            O.thing(name, 0.50, loc=(X - 0.34 * side, -0.95, 0.80)).rotation_euler = (0, 0, D(-14 * side))
+            O.thing(name, 0.50, loc=(X - 0.34 * side, -0.95, 0.80) if not tall else (-0.42, -0.95, 0.66)).rotation_euler = (0, 0, D(-14 * side))
         cam = [(0.0, -4.1, 1.50), (0.0, 0, 1.36 if not tall else 1.98)]
     else:                                       # the big face
         a.mark(-9, pose=pose, emo=emo, x=X + (-0.0 if not tall else (-0.27 if name else 0.0)), turn=(8 * side, 2, -3 * side), gaze=(0.35 * side, 0.25))
