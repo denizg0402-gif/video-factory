@@ -1,0 +1,336 @@
+{
+ "title": "How Spanx Turned Cut Pantyhose Into $1.2 Billion",
+ "alt_titles": [
+  "Why Spanx Was Pitched in a Restroom",
+  "The Spanx Pitch That Happened in a Restroom"
+ ],
+ "topic": "Spanx: $5,000 and a Pair of Cut Pantyhose",
+ "brand": "Spanx",
+ "name": "Spanx",
+ "angle": "THE RISE: the one move that turned a small start into a giant",
+ "hook_text": "FACTORIES SAID NO\nTHEN OPRAH",
+ "covers": [
+  [
+   "FACTORIES SAID NO",
+   "THEN OPRAH"
+  ],
+  [
+   "NO FEET",
+   "MADE HER RICH"
+  ]
+ ],
+ "description": "Would you have pitched your idea in a restroom if it was the only way to get a meeting? 👇",
+ "scenes": [
+  {
+   "background": "a bright apartment room with white pants and scissors on a table",
+   "image_prompt": "a bright apartment room with white pants and scissors on a table",
+   "search": "a bright apartment room with white pants and scissors on a table",
+   "narration": "Sara Blakely cut the feet off her pantyhose. Under white pants, they rolled up her leg.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": null
+  },
+  {
+   "background": "a bright apartment room with white pants and scissors on a table",
+   "image_prompt": "a bright apartment room with white pants and scissors on a table",
+   "search": "a bright apartment room with white pants and scissors on a table",
+   "narration": "She wanted a smooth look under white pants. So she saved her money and spent two years on it.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "money_bag",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     12,
+     "money_bag",
+     "money",
+     19
+    ]
+   ]
+  },
+  {
+   "background": "a department store restroom with a mirror and shopping bag",
+   "image_prompt": "a department store restroom with a mirror and shopping bag",
+   "search": "a department store restroom with a mirror and shopping bag",
+   "narration": "Factories turned her down, so she took Spanx to Neiman Marcus. She changed in the ladies' restroom.",
+   "emotion": "worried",
+   "show_character": true,
+   "rival": false,
+   "extras": 1,
+   "action": "walk_in",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     0,
+     "factory",
+     "factories",
+     17
+    ]
+   ]
+  },
+  {
+   "background": "a department store restroom with a mirror and shopping bag",
+   "image_prompt": "a department store restroom with a mirror and shopping bag",
+   "search": "a department store restroom with a mirror and shopping bag",
+   "narration": "Then she showed the buyer her white pants, with and without Spanx. The difference convinced the buyer.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     13,
+     "magnifier",
+     "difference",
+     17
+    ]
+   ]
+  },
+  {
+   "background": "a bright department store floor with clothing racks and a TV screen",
+   "image_prompt": "a bright department store floor with clothing racks and a TV screen",
+   "search": "a bright department store floor with clothing racks and a TV screen",
+   "narration": "Neiman Marcus took it into its stores. Then Oprah put Spanx on her Favorite Things list.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": "confetti",
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     6,
+     "store",
+     "stores",
+     16
+    ]
+   ]
+  },
+  {
+   "background": "a corporate boardroom with a glass table and city view",
+   "image_prompt": "a corporate boardroom with a glass table and city view",
+   "search": "a corporate boardroom with a glass table and city view",
+   "narration": "Blackstone valued Spanx at $1.2 billion. Not bad for cut pantyhose. The pitch happened in a restroom.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "gold",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     1,
+     "chart_up",
+     "valued",
+     17
+    ],
+    [
+     12,
+     "microphone",
+     "pitch",
+     17
+    ]
+   ]
+  }
+ ],
+ "cast": {
+  "main": {
+   "mustache": false,
+   "beard": false,
+   "glasses": false,
+   "hat": "none",
+   "suit_color": "#2E7D32"
+  },
+  "rival": null
+ },
+ "tags": [
+  "Spanx",
+  "Spanx history",
+  "Spanx story",
+  "Spanx documentary",
+  "Spanx Pair Cut Pantyhose",
+  "how to wear spanx",
+  "how to wear spanx under dress",
+  "what are spanx",
+  "success story",
+  "startup story",
+  "business stories",
+  "animated business story",
+  "Boardroom Tales"
+ ],
+ "localizations": {
+  "de": {
+   "title": "Wie Spanx aus zugeschnittenen Strumpfhosen 1,2 Mrd. $ machte",
+   "description": "Hättest du deine Idee im WC präsentiert, wenn das der einzige Weg zu einem Meeting gewesen wäre? 👇"
+  },
+  "fr": {
+   "title": "Comment Spanx a transformé des collants découpés en 1,2 milliard de dollars",
+   "description": "Auriez-vous présenté votre idée aux toilettes si c'était la seule façon d'obtenir une réunion ? 👇"
+  },
+  "it": {
+   "title": "Come Spanx ha trasformato i collant ritagliati in 1,2 miliardi di dollari",
+   "description": "Avresti proposto la tua idea nel bagno se fosse stato l'unico modo per ottenere un incontro? 👇"
+  },
+  "es": {
+   "title": "Cómo Spanx convirtió medias recortadas en 1.200 millones de dólares",
+   "description": "¿Habrías presentado tu idea en un baño si fuera la única forma de conseguir una reunión? 👇"
+  },
+  "pl": {
+   "title": "Jak Spanx zamienił wycięte pończochy na 1,2 mld dolarów",
+   "description": "Czy zaprezentowałbyś swój pomysł w toalecie, gdyby to był jedyny sposób na spotkanie? 👇"
+  },
+  "uk": {
+   "title": "Як Spanx перетворив вирізані колготки у 1,2 млрд доларів",
+   "description": "Ти б розкрив свою ідею у туалеті, щоб отримати зустріч? 👇"
+  },
+  "ro": {
+   "title": "Cum Spanx a transformat dresurile tăiate în 1,2 miliarde de dolari",
+   "description": "Ai prezenta ideea ta în toaletă dacă ar fi singura șansă de a obține o întâlnire? 👇"
+  },
+  "nl": {
+   "title": "Hoe Spanx gescheurde panty's omzette in $1,2 miljard",
+   "description": "Zou jij je idee in het toilet pitchen als dat de enige manier was om een vergadering te krijgen? 👇"
+  },
+  "pt": {
+   "title": "Como a Spanx transformou meia-calça cortada em US$ 1,2 bi",
+   "description": "Você apresentaria sua ideia no banheiro se fosse a única chance de conseguir uma reunião? 👇"
+  }
+ },
+ "sources": [
+  "Wikipedia: Spanx",
+  "Wikipedia: Sara Blakely",
+  "Wikipedia: The World's Billionaires",
+  "Wikipedia: Laurie Ann Goldman"
+ ],
+ "pick": {
+  "topic": "Spanx: $5,000 and a Pair of Cut Pantyhose",
+  "brand": "Spanx",
+  "facts": [
+   "Sara Blakely founded Spanx, LLC in 2000 in Atlanta, Georgia.",
+   "Blakely set aside her $5,000 in savings and spent two years creating her product while working at Danka.",
+   "A mill operator based in Asheboro, North Carolina, offered to support Blakely's concept after receiving encouragement from his three daughters.",
+   "Blakely paid a patent attorney a sum of $750 to finalize her application prior to her submission to the USPTO.",
+   "Blakely used her credit card to purchase the Spanx trademark on the USPTO website for $150.",
+   "In November 2000, the brand was featured in Oprah's Favorite Things.",
+   "Spanx achieved $4 million in sales in its first year and $10 million in sales in its second year.",
+   "In 2011, Spanx reported revenue of just under $250 million, and Forbes rated Blakely as the youngest self-made female billionaire.",
+   "In October 2021, The Blackstone Group acquired a majority stake in Spanx, Inc. and valued the company at $1.2 billion.",
+   "To celebrate the company's $1.2 billion deal with Blackstone, employees received two first-class plane tickets and $10,000 each.",
+   "Blakely cut the feet off her control-top pantyhose to achieve a “smooth look” under white pants but did not like that the pantyhose rolled up her leg.",
+   "She chose the name “Spanks” because of the “k” sound in the internationally recognized “Coca-Cola” and “Kodak,” but changed the spelling to “Spanx” at the last minute after reading that made-up names sold better.",
+   "Blakely convinced the Neiman Marcus buying rep by modeling her white pants with and without Spanx in the ladies restroom to prove the benefits of her innovation.",
+   "Blakely launched the Spanx brand from her apartment in 2000, undertaking all initial calls and marketing herself.",
+   "Her boyfriend at the time, a healthcare consultant, later resigned from his job and joined Blakely in the running of the nascent business.",
+   "Laurie Ann Goldman met the Spanx COO at the Saks Fifth Avenue in Atlanta in 2001 while she was on maternity leave from her employer at the time, Coca-Cola.",
+   "Goldman advised her team to focus on product quality over profit margins, stating, “Every time somebody puts on a SPANX product, one of two things can happen: Our brand can get stronger, or our brand can get weaker.”",
+   "Goldman resigned from the company in February 2014, after over 10 years at the head of the Spanx.",
+   "Oprah Winfrey, Reese Witherspoon, and Whitney Wolfe Herd also invested in Spanx when Blackstone bought a majority stake in 2021.",
+   "The company's “OnCore” high-waisted mid-thigh short has been in the MoMA design collection since 2017."
+  ],
+  "funny": [
+   "Sara Blakely changed the spelling of her brand to Spanx at the last minute after reading that made-up names sold better.",
+   "Blakely changed into her product in the ladies restroom in the presence of the Neiman Marcus buyer to prove the benefits of her innovation.",
+   "Blakely contacted friends and acquaintances, asking them to seek out her products at select department stores in exchange for a check that she would send to them by mail as a token of appreciation."
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia: Spanx",
+    "uri": "https://en.wikipedia.org/wiki/Spanx"
+   },
+   {
+    "title": "Wikipedia: Sara Blakely",
+    "uri": "https://en.wikipedia.org/wiki/Sara_Blakely"
+   },
+   {
+    "title": "Wikipedia: The World's Billionaires",
+    "uri": "https://en.wikipedia.org/wiki/The_World's_Billionaires"
+   },
+   {
+    "title": "Wikipedia: Laurie Ann Goldman",
+    "uri": "https://en.wikipedia.org/wiki/Laurie_Ann_Goldman"
+   }
+  ],
+  "story": "Sara Blakely founded Spanx in 2000 in Atlanta, Georgia, using $5,000 in savings and turning a cut-off pantyhose idea into a $1.2 billion shapewear empire.",
+  "source_text": "### Wikipedia: Spanx\nSpanx, LLC  is an American shapewear company founded in 2000 by Sara Blakely in Atlanta, Georgia.  The company offers innerwear and outerwear, including activewear, apparel, denim, shapewear, swimwear, intimates, leggings, and hosiery. As of 2021, the company was valued at $1.2 billion and its products are sold in over 50 countries.\n\n\n\n[Spanx] === Founding ===\nSara Blakely created Spanx in 2000 as a solution to the discomfort she experienced wearing pantyhose in hot weather, and disliking the seamed foot that stuck out of an open-toe shoe. After graduating from Florida State University (FSU) in 1993, Blakely first worked at Walt Disney World Resort, followed by Danka, an office supply company, where she sold fax machines door-to-door. She cut the feet off her control-top pantyhose to achieve a “smooth look” under white pants but did not like that the pantyhose rolled up her leg. Blakely moved to Atlanta, where she continued working for Danka from 9-5, set aside her $5,000 in savings, and spent two years creating her product. Blakely explained that she chose the name “Spanks” because of the “k” sound in the internationally recognized “Coca-Cola” and “Kodak.” She changed the spelling to “Spanx” at the last minute after reading that made-up names sold better. After several hosiery factories turned down her product, Blakely brought her idea to Neiman Marcus, where she convinced the buying rep by modeling her white pants with and without Spanx. She then brought the product to Bloomingdale’s, Saks Fifth Avenue and Bergdorf Goodman.\nOnce the Spanx brand was created, Blakely sent several of her products to The Oprah Winfrey Show. In November 2000, the brand was featured in Oprah's Favorite Things. In 2001, Blakely arranged with QVC to feature her product. In 2011, Spanx reported revenue of just under $250 million, and Forbes rated Blakely as the youngest self-made female billionaire. Spanx opened its first brick-and-mortar store in 2012. In 2013, Jessica Alba, Adele and Jennifer Garner wore Spanx to the Oscars. Gwyneth Paltrow also wears the brand.\nIn 2021, the asset manager firm Blackstone bought a majority stake in Spanx, valuing the company at $1.2 billion. An all-female investment team from Blackstone prepared the deal, and it was announced that the Board of Directors would be all-female, with Blakely serving as executive chairman. At the same time, Oprah Winfrey, Reese Witherspoon, and Whitney Wolfe Herd also invested in Spanx.\n\n\n\n[Sara Blakely] == Spanx ==\nAt age 27, Blakely relocated to Atlanta, Georgia, and while still working at Danka, spent the next two years and $5,000 savings (equivalent to $9,900 in 2025) researching and developing her hosiery idea.\nBlakely then drove to North Carolina, the location of most of America's hosiery mills, to present her idea. She was turned away by every representative; these companies were used to dealing with established companies, and did not see the value of her idea. Two weeks after arriving home from her North Carolina trip, Blakely received a call from a mill operator based in Asheboro, North Carolina, who offered to support Blakely's concept, as he had received strong encouragement from his three daughters. Blakely further explained in 2011 that the experience of developing her idea also revealed to her that the hosiery manufacturing industry was overseen solely by men who were not using the products they were producing.\nThe creation of the initial product prototype was completed over the course of a year.\nBlakely then returned to a patent attorney to finalize her application prior to her submission to the United States Patent and Trademark Office (USPTO) and he agreed to assist her for a sum of $750. Following the submission of the online application, she then worked on the packaging of her product.\nBlakely used her credit card to purchase the \"Spanx\" trademark on the USPTO website for $150.\nShe managed to arrange a meeting with a representative of the Neiman Marcus Group, at which she changed into the product in the ladies restroom in the presence of the Neiman Marcus buyer to prove the benefits of her innovation. Blakely's product was sold in seven Neiman Marcus stores as a result of the meeting; Bloomingdales, Saks, and Bergdorf Goodman soon followed. Around this time, Blakely sent a basket of products to Oprah Winfrey's television program, with a gift card that explained what she was attempting to develop.\nBlakely initially handled all aspects of the business, including marketing, logistics and product positioning, preferring the location of Spanx alongside shoes in retail outlets, rather than in hosiery sections; however, her boyfriend at the time, a healthcare consultant, later resigned from his job and joined in the running of the business. Blakely was contacting friends and acquaintances, including those from her past, and asking them to seek out her products at select department stores in exchange for a check that she would send to them by mail as a token of appreciation.\nIn November 2000, Winfrey named Spanx one of her \"Favorite Things,\" which led to a significant rise in popularity and sales, as well as Blakely's resignation from Danka. Spanx achieved $4 million in sales in its first year and $10 million in sales in its second year. In 2001, Blakely signed a contract with QVC, the home shopping channel.\nIn 2012, Blakely landed on the cover of Forbes magazine for being the youngest self-made female billionaire in the world.\nIn October 2013, Blakely explained that her ambition is to design the world's most comfortable high-heel shoe prior to retirement. She was listed as the 93rd most powerful woman in the world by Forbes.\nIn 2015, Blakely and her husband Jesse Itzler were part of a group led by Tony Ressler that purchased the Atlanta Hawks for $850 million.\nIn October 2021, The Blackstone Group acquired a majority stake in Spanx, Inc. The company was valued at $1.2 billion. Blakely retained her position as Executive Chair\n\n[Spanx] === 2000 Onwards ===\nFollowing the establishment of the company, Blakely's then-boyfriend eventually became Spanx's chief operating officer (COO) and met Laurie Ann Goldman at the Saks Fifth Avenue in Atlanta in 2001, while she was on maternity leave from her employer at the time, Coca-Cola. Goldman was specifically looking for a Spanx product, and the pair exchanged contact details—Goldman became the CEO of Spanx in 2002.\nWriting for Fortune magazine in February 2014, Colleen Leahey identified Goldman as a key aspect of the company's successful growth:\n\nGoldman crafted a business model for the company based on lessons she learned during her 10-year stint at Coke: thinking big, starting small, and scaling fast. She advised her team at SPANX to focus on product quality over profit margins. “Every time somebody puts on a SPANX product, one of two things can happen: Our brand can get stronger, or our brand can get weaker. We gain leverage or we lose leverage.”\nIn the first half of 2014, Blakely worked on building the company's first standalone retail stores in shopping malls along the East Coast of the U.S., and also introduced denim to an expanding Spanx product line for the \"Fall\" range in March.\nGoldman resigned from the company in February 2014, after over 10 years at the head of the Spanx. Gregg Ribatt, who had previously worked as an executive for Bennett Footwear, Stuart Weitzman Holdings and Collective Brands' Performance & Lifestyle Group, was appointed as interim chief executive officer. Ribatt's appointment generated discussions about a potential footwear expansion by Spanx according to a statement Blakely made in October 2013 explaining her ambition to design the world's most comfortable high-heel shoe prior to retirement.\nIn Blakely's June 2014 Forbes profile, the publication claims that the company generates \"over $250 million in annual revenues and net profit margins estimated at 20%\", while Blakely is very strongly committed to maintaining the private status of Spanx. However, speculation arose about a possible IPO following Goldman's resignation.\nSpanx appointed Jan Singer, previously with Nike, as CEO in 2014.\nIt was announced on October 20, 2021, that Blakely had sold a majority stake in the business to Blackstone. The company was valued at $1.2 billion. The deal was prepared by an all-female investment team from Blackstone, and it was announced that the Board of Directors would be all-female, including Blakely as the Executive Chairwoman.\nIn 2025, Spanx and Blakely were included in Pirouette: Turning Points in Design, an exhibition at the Museum of Modern Art (MoMA) featuring \"widely recognized design icons [...] highlighting pivotal moments in design history.\" The company's \"OnCore\" high-waisted mid-thigh short has been in the MoMA design collection since 2017.\n\n\n\n[Spanx] === Ownership ===\nSpanx is a private company and has not released financial information. Forbes estimates its value at $540 million in 2021.\nIn 2002, Laurie Ann Goldman, formerly at Coca-Cola, was appointed CEO of Spanx. She stepped down in 2014 and was replaced by Jan Singer, Nike’s head of apparel. In 2024, Caroline (Cricket) Whitton was appointed as CEO and Jeanne Jackson as executive chair of the board.\nTo celebrate the company's $1.2 billion deal with Blackstone, employees received two first-class plane tickets and $10,000 each.\nBlakely has also expanded beyond Spanx with the launch of her footwear company, Sneex.\n\n\n\n[Spanx] == Products ==\nSpanx has a range of sizes, from XS-3X. The company has expanded from shapewear, intimates and hosiery to apparel, activewear, loungewear, and denim. Their core collections include SPANXshape Booty Boost, SPANX Air Essentials, SPANXsculpt Seamless Power, SPANXsculpt OnCore, and SPANXshape EveryWear SPANXsmooth PerfectFit.\n\n\n\nSpanx, LLC is an American shapewear company founded in 2000 by Sara Blakely in Atlanta, Georgia. The company offers innerwear and outerwear, including activewear, apparel, denim, shapewear, swimwear, intimates, leggings, and hosiery. As of 2021, the company was valued at $1.2 billion and its products are sold in over 50 countries.\n=== Founding ===\nSara Blakely created Spanx in 2000 as a solution to the discomfort she experienced wearing pantyhose in hot weather, and disliking the seamed foot that stuck out of an open-toe shoe. After graduating from Florida State University (FSU) in 1993, Blakely first worked at Walt Disney World Resort, followed by Danka, an office supply company, where she sold fax machines door-to-door. She cut the feet off her control-top pantyhose to achieve a “smooth look” under white pants but did not like that the pantyhose rolled up her leg. Blakely moved to Atlanta, where she continued working for Danka from 9-5, set aside her $5,000 in savings, and spent two years creating her product. Blakely explained that she chose the name “Spanks” because of the “k” sound in the internationally recognized “Coca-Cola” and “Kodak.” She changed the spelling to “Spanx” at the last minute after reading that made-up names sold better. After several hosiery factories turned down her product, Blakely brought her idea to Neiman Marcus, where she convinced the buying rep by modeling her white pants with and without Spanx. She then brought the product to Bloomingdale’s, Saks Fifth Avenue and Bergdorf Goodman.\nOnce the Spanx brand was created, Blakely sent several of her products to The Oprah Winfrey Show. In November 2000, the brand was featured in Oprah's Favorite Things. In 2001, Blakely arranged with QVC to feature her product. In 2011, Spanx reported revenue of just under $250 million, and Forbes rated Blakely as the youngest self-made female billionaire. Spanx opened its first brick-and-mortar store in 2012. In 2013, Jessica Alba, Adele and Jennifer Garner wore Spanx to the Oscars. Gwyneth Paltrow also wears the brand.\nIn 2021, the asset manager firm Blackstone bought a majority stake in Spanx, valuing the company at $1.2 billion. An all-female investment team from Blackstone prepared the deal, and it was announced that the Board of Directors would be all-female, with Blakely serving as executive chairman. At the same time, Oprah Winfrey, Reese Witherspoon, and Whitney Wolfe Herd also invested in Spanx.\n=== Launch ===\nIn 2000, Blakely launched the Spanx brand from her apartment, undertaking all initial calls and marketing herself. Her boyfriend at the time, a healthcare consultant, later resigned from his job and joined Blakely in the running of the nascent business.\nBlakely previously conducted a meeting with a representative of the Neiman Marcus Group, at which she changed into the product in the ladies restroom in the presence of the Neiman Marcus buyer to prove the benefits of her innovation. Blakely's product was sold in seven Neiman Marcus stores as a result of the meeting; Bloomingdales, Saks, and Bergdorf Goodman soon followed.\n=== 2000 Onwards ===\nFollowing the establishment of the company, Blakely's then-boyfriend eventually became Spanx's chief operating officer (COO) and met Laurie Ann Goldman at the Saks Fifth Avenue in Atlanta in 2001, while she was on maternity leave from her employer at the time, Coca-Cola. Goldman was specifically looking for a Spanx product, and the pair exchanged contact details—Goldman became the CEO of Spanx in 2002.\nWriting for Fortune magazine in February 2014, Colleen Leahey identified Goldman as a key aspect of the company's successful growth:\nGoldman crafted a business model for the company based on lessons she learned during her 10-year stint at Coke: thinking big, starting small, and scaling fast. She advised her team at SPANX to focus on product quality over profit margins. “Every time somebody puts on a SPANX product, one of two things can happen: Our brand can get stronger, or our brand can get weaker. We gain leverage or we lose leverage.”\nIn the first half of 2014, Blakely worked on building the company's first standalone retail stores in shopping malls along the East Coast of the U.S., and also introduced denim to an expanding Spanx product line for the \"Fall\" range in March.\nGoldman resigned from the company in February 2014, after over 10 years at the head of the Spanx. Gregg Ribatt, who had previously worked as an executive for Bennett Footwear, Stuart Weitzman Holdings and Collective Brands' Performance & Lifestyle Group, was appointed as interim chief executive officer. Ribatt's appointment generated discussions about a potential footwear expansion by Spanx according to a statement Blakely made in October 2013 explaining her ambition to design the world's most comfortable high-heel shoe prior to retirement.\nIn Blakely's June 2014 Forbes profile, the publication claims that the company generates \"over $250 million in annual revenues and net profit margins estimated at 20%\", while Blakely is very strongly committed to maintaining the private status of Spanx. However, speculation arose about a possible IPO following Goldman's resignation.\nSpanx appointed Jan Singer, previously with Nike, as CEO in 2014.\nIt was announced on October 20, 2021, that Blakely had sold a majority stake in the business to Blackstone. The company was valued at $1.2 billion. The deal was prepared by an all-female investment team from Blackstone, and it was announced that the Board of Directors would be all-female, including Blakely as the Executive Chairwoman.\nIn 2025, Spanx and Blakely were included in Pirouette: Turning Points in Design, an exhibition at the Museum of Modern Art (MoMA) featuring \"widely recognized design icons [...] highlighting pivotal moments in design history.\" The company's \"OnCore\" high-waisted mid-thigh short has been in the MoMA design collection since 2017.\n== Products ==\nSpanx has a range of sizes, from XS-3X. The company has expanded from shapewear, intimates and hosiery to apparel, activewear, loungewear, and denim. Their core collections include SPANXshape Booty Boost, SPANX Air Essentials, SPANXsculpt Seamless Power, SPANXsculpt OnCore, and SPANXshape EveryWear SPANXsmooth PerfectFit.\n=== Ownership ===\nSpanx is a private company and has not released financial information. Forbes estimates its value at $540 million in 2021.\nIn 2002, Laurie Ann Goldman, formerly at Coca-Cola, was appointed CEO of Spanx. She stepped down in 2014 and was replaced by Jan Singer, Nike’s head of apparel. In 2024, Caroline (Cricket) Whitton was appointed as CEO and Jeanne Jackson as executive chair of the board.\nTo celebrate the company's $1.2 billion deal with Blackstone, employees received two first-class plane tickets and $10,000 each.\nBlakely has also expanded beyond Spanx with the launch of her footwear company, Sneex.\n",
+  "verified": true,
+  "wiki": "Spanx",
+  "niche": "business",
+  "angles": [
+   "RISE"
+  ],
+  "article": "Spanx, LLC is an American shapewear company founded in 2000 by Sara Blakely in Atlanta, Georgia. The company offers innerwear and outerwear, including activewear, apparel, denim, shapewear, swimwear, intimates, leggings, and hosiery. As of 2021, the company was valued at $1.2 billion and its products are sold in over 50 countries.\n=== Founding ===\nSara Blakely created Spanx in 2000 as a solution to the discomfort she experienced wearing pantyhose in hot weather, and disliking the seamed foot that stuck out of an open-toe shoe. After graduating from Florida State University (FSU) in 1993, Blakely first worked at Walt Disney World Resort, followed by Danka, an office supply company, where she sold fax machines door-to-door. She cut the feet off her control-top pantyhose to achieve a “smooth look” under white pants but did not like that the pantyhose rolled up her leg. Blakely moved to Atlanta, where she continued working for Danka from 9-5, set aside her $5,000 in savings, and spent two years creating her product. Blakely explained that she chose the name “Spanks” because of the “k” sound in the internationally recognized “Coca-Cola” and “Kodak.” She changed the spelling to “Spanx” at the last minute after reading that made-up names sold better. After several hosiery factories turned down her product, Blakely brought her idea to Neiman Marcus, where she convinced the buying rep by modeling her white pants with and without Spanx. She then brought the product to Bloomingdale’s, Saks Fifth Avenue and Bergdorf Goodman.\nOnce the Spanx brand was created, Blakely sent several of her products to The Oprah Winfrey Show. In November 2000, the brand was featured in Oprah's Favorite Things. In 2001, Blakely arranged with QVC to feature her product. In 2011, Spanx reported revenue of just under $250 million, and Forbes rated Blakely as the youngest self-made female billionaire. Spanx opened its first brick-and-mortar store in 2012. In 2013, Jessica Alba, Adele and Jennifer Garner wore Spanx to the Oscars. Gwyneth Paltrow also wears the brand.\nIn 2021, the asset manager firm Blackstone bought a majority stake in Spanx, valuing the company at $1.2 billion. An all-female investment team from Blackstone prepared the deal, and it was announced that the Board of Directors would be all-female, with Blakely serving as executive chairman. At the same time, Oprah Winfrey, Reese Witherspoon, and Whitney Wolfe Herd also invested in Spanx.\n=== Launch ===\nIn 2000, Blakely launched the Spanx brand from her apartment, undertaking all initial calls and marketing herself. Her boyfriend at the time, a healthcare consultant, later resigned from his job and joined Blakely in the running of the nascent business.\nBlakely previously conducted a meeting with a representative of the Neiman Marcus Group, at which she changed into the product in the ladies restroom in the presence of the Neiman Marcus buyer to prove the benefits of her innovation. Blakely's product was sold in seven Neiman Marcus stores as a result of the meeting; Bloomingdales, Saks, and Bergdorf Goodman soon followed.\n=== 2000 Onwards ===\nFollowing the establishment of the company, Blakely's then-boyfriend eventually became Spanx's chief operating officer (COO) and met Laurie Ann Goldman at the Saks Fifth Avenue in Atlanta in 2001, while she was on maternity leave from her employer at the time, Coca-Cola. Goldman was specifically looking for a Spanx product, and the pair exchanged contact details—Goldman became the CEO of Spanx in 2002.\nWriting for Fortune magazine in February 2014, Colleen Leahey identified Goldman as a key aspect of the company's successful growth:\nGoldman crafted a business model for the company based on lessons she learned during her 10-year stint at Coke: thinking big, starting small, and scaling fast. She advised her team at SPANX to focus on product quality over profit margins. “Every time somebody puts on a SPANX product, one of two things can happen: Our brand can get stronger, or our brand can get weaker. We gain leverage or we lose leverage.”\nIn the first half of 2014, Blakely worked on building the company's first standalone retail stores in shopping malls along the East Coast of the U.S., and also introduced denim to an expanding Spanx product line for the \"Fall\" range in March.\nGoldman resigned from the company in February 2014, after over 10 years at the head of the Spanx. Gregg Ribatt, who had previously worked as an executive for Bennett Footwear, Stuart Weitzman Holdings and Collective Brands' Performance & Lifestyle Group, was appointed as interim chief executive officer. Ribatt's appointment generated discussions about a potential footwear expansion by Spanx according to a statement Blakely made in October 2013 explaining her ambition to design the world's most comfortable high-heel shoe prior to retirement.\nIn Blakely's June 2014 Forbes profile, the publication claims that the company generates \"over $250 million in annual revenues and net profit margins estimated at 20%\", while Blakely is very strongly committed to maintaining the private status of Spanx. However, speculation arose about a possible IPO following Goldman's resignation.\nSpanx appointed Jan Singer, previously with Nike, as CEO in 2014.\nIt was announced on October 20, 2021, that Blakely had sold a majority stake in the business to Blackstone. The company was valued at $1.2 billion. The deal was prepared by an all-female investment team from Blackstone, and it was announced that the Board of Directors would be all-female, including Blakely as the Executive Chairwoman.\nIn 2025, Spanx and Blakely were included in Pirouette: Turning Points in Design, an exhibition at the Museum of Modern Art (MoMA) featuring \"widely recognized design icons [...] highlighting pivotal moments in design history.\" The company's \"OnCore\" high-waisted mid-thigh short has been in the MoMA design collection since 2017.\n== Products ==\nSpanx has a range of sizes, from XS-3X. The company has expanded from shapewear, intimates and hosiery to apparel, activewear, loungewear, and denim. Their core collections include SPANXshape Booty Boost, SPANX Air Essentials, SPANXsculpt Seamless Power, SPANXsculpt OnCore, and SPANXshape EveryWear SPANXsmooth PerfectFit.\n=== Ownership ===\nSpanx is a private company and has not released financial information. Forbes estimates its value at $540 million in 2021.\nIn 2002, Laurie Ann Goldman, formerly at Coca-Cola, was appointed CEO of Spanx. She stepped down in 2014 and was replaced by Jan Singer, Nike’s head of apparel. In 2024, Caroline (Cricket) Whitton was appointed as CEO and Jeanne Jackson as executive chair of the board.\nTo celebrate the company's $1.2 billion deal with Blackstone, employees received two first-class plane tickets and $10,000 each.\nBlakely has also expanded beyond Spanx with the launch of her footwear company, Sneex."
+ },
+ "verify": [],
+ "agent_notes": [],
+ "producer": {},
+ "library": "yazar odası",
+ "cover_objects": [
+  "money_bag"
+ ],
+ "room": {
+  "writer": "openrouter:particle-ai/particle-1:free",
+  "ear": 95,
+  "exam": 0.2,
+  "words": 105
+ },
+ "research_sources": [
+  "Wikipedia: Spanx",
+  "Wikipedia: Sara Blakely",
+  "Wikipedia: The World's Billionaires",
+  "Wikipedia: Laurie Ann Goldman"
+ ],
+ "searches": [
+  "spanx story",
+  "how to wear spanx",
+  "how to wear spanx under dress",
+  "what are spanx",
+  "what is spanx",
+  "spanx owner",
+  "spanx",
+  "spanx shapewear"
+ ]
+}
