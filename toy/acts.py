@@ -1415,8 +1415,8 @@ def ask(s):
         else:
             cur = (cur + " " + w).strip()
     rows, x0 = (rows + [cur])[:5], 0.62 if not s.v else 0.0
-    size = min([0.62, 1.95 / (len(rows) * CAP * 1.24)] + [fit(r, 0.62, 2.45 if not s.v else 2.1) for r in rows])
-    z = (1.22 if not s.v else 2.60) + (len(rows) - 1) * size * CAP * 0.62
+    size = min([0.62, (1.52 if not s.v else 1.95) / (len(rows) * CAP * 1.24)] + [fit(r, 0.62, 2.45 if not s.v else 2.1) for r in rows])
+    z = (1.42 if not s.v else 2.60) + (len(rows) - 1) * size * CAP * 0.62      # (the last line was behind the captions of a long video)
     js = []
     for k, row in enumerate(rows):
         js.append((sign(row, size, s.accent if k == len(rows) - 1 else "#ffffff", loc=(x0, 0.1, z)), k))
