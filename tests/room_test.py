@@ -331,6 +331,22 @@ def _none(*a, **k):
 room.judge = _none
 check("without a judge the script goes on", room.swipe(_d, "short") == {} and room.early(_d, "long") == {})
 room.judge = _judge
+# 28 Dec 2026: names with initials are one sentence, and the bar for the weeks after the shelf is used up
+import ear as _ear
+_cut = [s for _, s in _ear.sentences([{"narration": "In 2019, a man named E. Dean Butler spoke. J. C. Penney met Dr. Smith. The U.S. army paid. No. He left! Why? Nobody knew."}])]
+check("names with initials are not cut in two", _cut == ["In 2019, a man named E. Dean Butler spoke.", "J. C. Penney met Dr. Smith.", "The U.S. army paid.", "No.", "He left!", "Why?", "Nobody knew."], _cut)
+import main as _main
+_told, _shelf = _main.told, room.library.shelf
+_main.told = lambda *a, **k: []
+room.library.shelf = lambda kind, used, day=None: ["one"]
+check("the strict bar holds while the shelf has scripts", room.bar("long") == room.PASS["long"] and room.bar("short") == room.PASS["short"])
+room.library.shelf = lambda kind, used, day=None: []
+check("with an empty shelf a good-sounding script is taken", room.bar("long") == -4.5 and room.bar("short") == -4.0)
+def _broken(*a, **k):
+    raise ValueError("x")
+room.library.shelf = _broken
+check("a broken shelf changes nothing", room.bar("long") == room.PASS["long"])
+_main.told, room.library.shelf = _told, _shelf
 # 27 Dec 2026: a busy minute is not the end of a writer's day, whatever the length of his name
 def _said(text):
     _r._dead.clear(), _r._busy.clear(), _r._slow.clear()

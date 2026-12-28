@@ -7,7 +7,8 @@ sentences that stick out, so a writer can repair exactly those and nothing else.
 import re
 import statistics
 
-SENT = re.compile(r"(?<=[.!?])\s+")
+# (28 Dec 2026: "a man named E. Dean Butler" was cut in two after the "E.", and the fact judge threw the second half away)
+SENT = re.compile(r"(?<=[.!?])(?<!\b[A-Z]\.)(?<!\b(?:Mr|Dr|St|Jr|Sr|vs|Co)\.)(?<!\b(?:Mrs|Inc|Ltd)\.)\s+")
 HYPE = re.compile(
     r"\b(little did (?:they|he|she|anyone) know|fast[- ]forward|game[- ]chang\w+|iconic|revolution(?:ary|ized|ised|ize)|phenomen\w+|"
     r"skyrocket\w*|unprecedented|groundbreaking|legendary|unstoppable|jaw[- ]dropping|mind[- ]blowing|the rest is history|"

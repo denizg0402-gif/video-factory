@@ -28,6 +28,7 @@ import agents
 import covers
 import meeting
 import props
+import ear
 import gates
 import learn
 import library
@@ -889,7 +890,7 @@ def main():
         fact = fact[:1].upper() + fact[1:]
         if fact and any(same_fact(fact, f) for f in shown_facts):
             fact = ""  # the same fact twice looks lazy: show it once
-        said = [x for sc in scenes for x in re.split(r"(?<=[.!?])\s+", sc["narration"]) if x.strip()]
+        said = [x for sc in scenes for x in ear.SENT.split(sc["narration"]) if x.strip()]
         if fact and any(same_fact(fact, x) for x in said):
             fact = ""  # 'did you know' must add something: never what the narrator says in this chapter
         t0 = fact_box_time(ch_start, offset, chart_times + pop_times) if fact else None

@@ -46,6 +46,7 @@ _clock = {"end": float("inf")}      # when the room has to be finished (make)
 _crowd = set()   # these said 'too many people right now': worth a second visit when nobody delivers
 _silent = {}     # {model: how often it gave an empty answer in this run}
 _busy = {}       # {model: when it may be asked again}: 'too many people right now' is no reason to wait in line
+LAST = {"long": -4.5, "short": -4.0}   # the bar when no other good script is left (see bar)
 PASS = {"long": -2.0, "short": -1.5}   # points a script may be behind the channel's best ones (blind, both orders)
 HARD = {"long": 85, "short": 45}      # and this is the end of the whole room: a finished script of the shelf is better than no video today
 MINUTES = {"long": 32, "short": 20}   # a script takes this long at most; then the best version so far goes to the exam
@@ -830,7 +831,7 @@ def trim(d, kind):
     if much <= 0:
         return 0
     scs = scenes_of(d)
-    lines = [re.split(r"(?<=[.!?])\s+", s["narration"].strip()) for s in scs]
+    lines = [ear.SENT.split(s["narration"].strip()) for s in scs]
     flat = [(i, j) for i, x in enumerate(lines) for j in range(len(x))]
     prompt = (f"Below is a finished narration for a {'short' if kind == 'short' else 'long'} video, sentence by sentence. It is about {much} words too long. Which sentences "
               "can be left out completely? The viewer must still understand who, what, why and the surprise at the end, and no sentence that stays may "
@@ -918,6 +919,19 @@ def fact_desk(d, pick, kind, name):
 
 
 EXAM_WHY = []   # what the examiners said last (the writer gets it when the script failed)
+
+
+def bar(kind):
+    """How far behind the channel's best ones a script may be. While hand-checked scripts are on the shelf, the strict bar holds. When the shelf is used
+    up (some weeks from now), a true and well-sounding script that lost the comparison is still better than what comes next: the older team, whose
+    scripts take no exam at all. So the bar goes down then, but only for scripts that sound good (28 Dec 2026)."""
+    try:
+        import main  # noqa: PLC0415
+        if not library.shelf(kind, main.told()):
+            return LAST[kind]
+    except Exception as e:  # noqa: BLE001
+        print("room: the shelf could not be read:", str(e)[:80])
+    return PASS[kind]
 
 
 def exam(d, kind, writer="", seed=0):
@@ -1205,7 +1219,7 @@ def _make(pick, kind, name, S=None, seed=None, want=None):
     log("Bitirme sınavı", "ok", f"kulak {pts:.0f}/100, kanalın en iyi videosuna göre fark {d['exam']}, {d['words']} kelime")
     if lead is None and library.files(kind):
         raise SystemExit("no examiner was free: a script without an exam is not made")
-    if not ok or pts < 70 or (lead is not None and lead < PASS[kind]) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"] * 1.10:     # (three seconds too many are no reason to throw a good script away)
+    if not ok or pts < 70 or (lead is not None and lead < (bar(kind) if pts >= 85 else PASS[kind])) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"] * 1.10:     # (three seconds too many are no reason to throw a good script away)
         raise SystemExit(f"the script did not pass the exam (ear {pts:.0f}, lead {d['exam']}, words {d['words']}, facts ok: {ok})")
     direct(d, kind)
     refresh(scenes_of(d))

@@ -24,13 +24,14 @@ import re
 
 import acting
 import agents
+import ear
 
 
 class GateFailed(SystemExit):
     """A script failed a quality gate even after repairs: it must not be voiced or uploaded."""
 
 
-SENT = re.compile(r"(?<=[.!?])\s+")
+SENT = ear.SENT
 
 # YouTube advertiser-friendly guidelines: strong profanity anywhere limits ads; even mild words in the first
 # seconds can. Slurs are never allowed.

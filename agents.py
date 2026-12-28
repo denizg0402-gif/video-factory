@@ -9,6 +9,7 @@ import re
 import time
 import os
 
+import ear
 import search_desk
 
 EDITOR_RULES = (
@@ -1109,7 +1110,7 @@ def number_problems(scenes, source):
     known = _source_numbers(source)
     out = []
     for i, s in enumerate(scenes):
-        for sent in re.split(r"(?<=[.!?])\s+", str(s.get("narration", "")).strip()):
+        for sent in ear.SENT.split(str(s.get("narration", "")).strip()):
             if sent and not _nums_ok(_audit_view(sent, known), known):
                 out.append((i, sent))
     return out
@@ -1137,7 +1138,7 @@ def audit_numbers(ask, scenes, source, context=""):
     if not bad:
         print("Agent 'numbers desk': every number in the narration is in the research")
         return 0, 0, 0
-    total_sents = sum(len(re.split(r"(?<=[.!?])\s+", str(s.get("narration", "")).strip())) for s in scenes)
+    total_sents = sum(len(ear.SENT.split(str(s.get("narration", "")).strip())) for s in scenes)
     max_remove = max(2, int(total_sents * 0.15))  # more would tear the story apart: then flag, do not cut
     fixes = {}
     if ask is not None:
@@ -1162,7 +1163,7 @@ def audit_numbers(ask, scenes, source, context=""):
             fixed += 1
             print(f"Agent 'numbers desk': fixed '{sent[:70]}' -> '{fixes[k][:70]}'")
             continue
-        parts = re.split(r"(?<=[.!?])\s+", nar.strip())
+        parts = ear.SENT.split(nar.strip())
         if len(parts) > 1 and sent in parts and removed < max_remove:
             parts.remove(sent)
             scenes[i]["narration"] = " ".join(parts)
@@ -1276,7 +1277,7 @@ def verified_text(text, known):
     worked out by the writer - 'a brick every 0.88 seconds' - is wrong more often than not). Keeps the
     order and the hashtags. Returns the text unchanged when nothing is left."""
     import re
-    parts = re.split(r"(?<=[.!?])\s+", str(text or "").strip())
+    parts = ear.SENT.split(str(text or "").strip())
     keep = [s for s in parts if _nums_ok(s, known)]
     if len(keep) == len(parts):
         return text
@@ -1354,7 +1355,7 @@ def clean_package(pk, known_text):
         if ordered != pk.get("titles"):
             pk["titles"], pk["best_title"] = ordered, 0
     if pk.get("description"):
-        sents = re.split(r"(?<=[.!?])\s+", str(pk["description"]))
+        sents = ear.SENT.split(str(pk["description"]))
         keep = [s for s in sents if _nums_ok(s, known)]
         if len(keep) < len(sents):
             print("Packaging: description sentences with unverified numbers removed")
@@ -1829,7 +1830,7 @@ def hook_doctor(ask, scenes, sheet="", kind="video", topic=""):
         ranked.append((sc, t))
     ranked.sort(key=lambda x: -x[0])
     # the new opening must not say what the next lines say anyway ('plunged 30% to $0.79' ... 'sank 30%... $0.79')
-    rest = [x for x in re.split(r"(?<=[.!?])\s+", (first[len(s0):] + " " + " ".join(
+    rest = [x for x in ear.SENT.split((first[len(s0):] + " " + " ".join(
         s["narration"] for s in scenes[1:3])).strip()) if x.strip()][:2]  # only the very next lines: a big
     # number may come back later in the story, but never right after the opening that just said it
     keep = [(sc, t) for sc, t in ranked if not any(_repeats(t, x) for x in rest)]
