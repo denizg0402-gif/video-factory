@@ -28,7 +28,8 @@ SWAP = {}        # {colour of a toy as it was built: colour the story gives it},
 
 
 def mat(color, rough=0.45, metal=0.0, glow=0.0, soft=0.0, coat=0.0):
-    color = SWAP.get(color, color)
+    if SWAP and isinstance(color, str):        # (looks give their colours as lists)
+        color = SWAP.get(color, color)
     key = (str(color), rough, metal, glow, soft, coat)
     if key in _mats:
         return _mats[key]
