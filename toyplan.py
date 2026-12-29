@@ -554,6 +554,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     w, h = (1080, 1920) if vertical else (1920, 1080)
     shots, offset = [], 0.0
     whole = " ".join([title] + [str(s.get("narration") or "") for s in scenes])
+    pairs = re.findall(r"\b[A-Z][a-z]+ [A-Z][a-z]+\b", " ".join(str(s.get("narration") or "") for s in scenes))
+    state["stars"] = {n for n in pairs if pairs.count(n) >= 2 or (vertical and state.get("main") == "female" and pairs.count(n) == 1 and n == pairs[0])}
     tour = stagecraft.Tour(rnd, story=stagecraft.relevance(whole))
     thing = next((objects.ALIAS.get(n, n) for n in cover_objects if objects.exists(n)), None)
     if thing is None:
@@ -761,6 +763,8 @@ def _people(d, here, state, rnd, place=""):
         who = stagecraft.fits(who, here[1])
     if who == "woman" and me == "female" and not stagecraft.OTHER_WOMAN.search(here[1]):
         who = ""                            # (26 Dec 2026: half of Beatrix Potter's film showed another woman, because the text said 'she')
+    if who and stagecraft.PEOPLE.get(who, {}).get("gender") == me and any(n in here[1] for n in state.get("stars") or ()):
+        who = ""                            # ('The real inventor was a woman named Lizzie Magie': that is the main person herself, not some scientist)
     if d["act"] in TWO:
         if d.get("how") != "fight" and who:
             d["other"] = who

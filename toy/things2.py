@@ -86,6 +86,7 @@ def _potato(j, s):
 
 
 def _rat(j, s):
+    s *= 0.90
     fur, pink = T.mat("#8d8f9c", 0.7, soft=0.15), T.mat("#f2a7b0", 0.5)
     T.ball((0.38 * s, 0.25 * s, 0.27 * s), fur, j, (0.10 * s, 0, 0.31 * s))
     T.ball((0.20 * s, 0.17 * s, 0.17 * s), fur, j, (-0.31 * s, -0.02 * s, 0.40 * s))
@@ -129,7 +130,7 @@ def _egg(j, s):
 
 
 def _golden_egg(j, s):
-    gold = T.mat("#f2b632", 0.14, metal=0.85, coat=0.6)
+    gold = T.mat("#ffc02e", 0.22, metal=0.30, coat=0.7)
     T.lathe(T.smooth_profile([(r * s, z * s) for r, z in EGG]), gold, j, (0, 0, 0.17 * s), name="egg")
     T.lathe([(0.20 * s, 0), (0.23 * s, 0.03 * s), (0.08 * s, 0.10 * s), (0.19 * s, 0.25 * s), (0.17 * s, 0.25 * s)], gold, j, name="stand")
     for r, z in ((0.330, 0.52), (0.262, 0.77)):
@@ -153,6 +154,7 @@ def _banana(j, s):
 
 
 def _horse(j, s):
+    s *= 0.86
     coat, mane = T.mat("#9a5a2e", 0.55, coat=0.2), T.mat("#3b2317", 0.7)
     T.ball((0.37 * s, 0.19 * s, 0.21 * s), coat, j, (0.08 * s, 0, 0.56 * s))
     for x, y in ((-0.18, -0.10), (-0.14, 0.10), (0.31, -0.10), (0.35, 0.10)):
@@ -205,9 +207,9 @@ def _pants(j, s):
 
 def _tights(j, s):
     """A pair of stockings, as they hang in a shop."""
-    c = T.mat("#b9835c", 0.35, coat=0.35)
+    c = T.mat("#4b3b52", 0.35, coat=0.35)          # (dark: in the colour of skin they looked like bare legs)
     T.lathe(T.smooth_profile([(0.225 * s, 0.76 * s), (0.215 * s, 0.86 * s), (0.20 * s, 1.0 * s), (0.18 * s, 1.0 * s)]), c, j, flat=0.62, name="waist")
-    T.lathe([(0.200 * s, 0.975 * s), (0.212 * s, 0.98 * s), (0.208 * s, 1.04 * s), (0.190 * s, 1.04 * s)], T.mat("#7a4e34", 0.5), j, flat=0.64, name="band")
+    T.lathe([(0.200 * s, 0.975 * s), (0.212 * s, 0.98 * s), (0.208 * s, 1.04 * s), (0.190 * s, 1.04 * s)], T.mat("#e0567a", 0.5), j, flat=0.64, name="band")
     for x in (-1, 1):
         T.lathe(T.smooth_profile([(0.045 * s, 0.09 * s), (0.055 * s, 0.20 * s), (0.085 * s, 0.38 * s), (0.078 * s, 0.50 * s), (0.115 * s, 0.70 * s), (0.120 * s, 0.82 * s)]), c, j, (x * 0.112 * s, 0, 0), n=36, name="leg")
         T.ball((0.055 * s, 0.13 * s, 0.05 * s), c, j, (x * 0.112 * s, -0.06 * s, 0.06 * s), n=28, name="foot")
@@ -231,7 +233,7 @@ def _milk(j, s):
 
 
 def _gold_bar(j, s):
-    gold = T.mat("#f2b632", 0.16, metal=0.85, coat=0.5)
+    gold = T.mat("#ffc02e", 0.25, metal=0.30, coat=0.6)
     for x, z in ((-0.27, 0.0), (0.27, 0.0), (0.0, 0.225)):
         v = T.lathe([(0.0005, 0), (0.345 * s, 0), (0.275 * s, 0.21 * s), (0.0005, 0.21 * s)], gold, j, (x * s, 0, z * s), n=4, flat=1.0, name="bar")
         v.rotation_euler = (0, 0, math.pi / 4)
@@ -273,6 +275,7 @@ def _paint(j, s):
 
 
 def _sofa(j, s):
+    s *= 0.90
     c, wood = T.mat("#2f8f8b", 0.75), T.mat("#8a5a2b", 0.5)
     T.block((1.20 * s, 0.50 * s, 0.20 * s), c, j, (0, 0, 0.24 * s), bevel=0.05 * s)
     T.block((1.20 * s, 0.16 * s, 0.52 * s), c, j, (0, 0.20 * s, 0.50 * s), bevel=0.06 * s)
@@ -304,7 +307,7 @@ def _fries(j, s):
     T.ball((0.13 * s, 0.02 * s, 0.13 * s), T.mat("#fff3df", 0.5), j, (0, -0.205 * s, 0.27 * s), n=24)
 
 
-MAIN = {"pants": "#3f6fb0", "tights": "#b9835c", "hat": "#7a5230", "paint": "#8a4fbf", "sofa": "#2f8f8b", "horse": "#9a5a2e", "paperclip": "#e33d32", "teacup": "#3b76c4", "barrel": "#a8672f", "egg": "#f4dfc3", "silk": "#c63d7c"}
+MAIN = {"pants": "#3f6fb0", "tights": "#4b3b52", "hat": "#7a5230", "paint": "#8a4fbf", "sofa": "#2f8f8b", "horse": "#9a5a2e", "paperclip": "#e33d32", "teacup": "#3b76c4", "barrel": "#a8672f", "egg": "#f4dfc3", "silk": "#c63d7c"}
 MODELS = {"pudding": _pudding, "tower": _tower, "paperclip": _paperclip, "coal": _coal, "ice": _ice, "barrel": _barrel, "potato": _potato, "rat": _rat, "silk": _silk, "teacup": _teacup, "egg": _egg,
           "golden_egg": _golden_egg, "banana": _banana, "horse": _horse, "chess": _chess, "stone_money": _stone_money, "pants": _pants, "tights": _tights, "hat": _hat, "milk": _milk, "gold_bar": _gold_bar,
           "plant": _plant, "flag": _flag, "paint": _paint, "sofa": _sofa, "sunglasses": _sunglasses, "fries": _fries}

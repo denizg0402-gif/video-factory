@@ -261,6 +261,8 @@ check("a lonely customer is of the narrator's kind", [_who("talk", "One customer
 check("a woman the words name is a woman, with closed lips", (lambda d: (d.get("who"), d.get("hush")))(_who("talk", "He asked his wife about it.")) == ("woman", True))
 check("a man in a man's story may move as he likes", _who("talk", "The workers went home.").get("hush") is False)
 check("'she' in the ladies' room is still the main person", not _who("talk", "She changed in the ladies' restroom.", me="female").get("who"))
+_st["stars"] = {"Lizzie Magie"}
+check("the main person is introduced by herself", not _who("talk", "The real inventor was a woman named Lizzie Magie.", me="female").get("who") and _who("talk", "A scientist named Ann Lee agreed.", me="female").get("who") == "scientist")
 check("soldiers are soldiers, children are children", stagecraft.person("Soldiers ate it.") == "soldier" and stagecraft.person("She gave it to her children.") == "youngman")
 check("nobody signs a contract with a cook", all(stagecraft.PEOPLE[stagecraft.partner(p, "deal", random.Random(k))]["hat"] in ("none", "top") for p in stagecraft.PLACES for k in range(12)))
 check("whoever stands there belongs there", {stagecraft.partner("home", "talk", random.Random(k)) for k in range(30)} == {"woman", "oldman", "youngman"})
