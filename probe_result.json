@@ -1,85 +1,43 @@
 {
- "time": "2026-12-23 20:02:17",
- "models": {
-  "openai/gpt-4.1": {
-   "status": 0,
-   "text": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "openai/gpt-5": {
-   "status": 0,
-   "text": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "openai/gpt-5-mini": {
-   "status": 0,
-   "text": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "deepseek/deepseek-v3-0324": {
-   "status": 0,
-   "text": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "deepseek/deepseek-r1-0528": {
-   "status": 0,
-   "text": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "meta/llama-3.3-70b-instruct": {
-   "status": 0,
-   "text": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "mistral-ai/mistral-medium-2505": {
-   "status": 0,
-   "text": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "xai/grok-3": {
-   "status": 0,
-   "text": "Expecting value: line 1 column 1 (char 0)"
-  }
- },
- "catalog_status": 200,
- "catalog_text": [
-  "https://models.github.ai/catalog/models",
-  "text/plain",
-  "OK\r\n"
+ "time": "2026-12-29 20:50:35",
+ "line": "write make short wiki=David Phillips (entrepreneur) brand=Pudding topic=The Man Who Bought 12,000 Puddings to Fly for Free",
+ "who": {},
+ "facts": [
+  "In May 1999 Phillips received 1,253,000 frequent-flyer miles after mailing the promotion certificates.",
+  "Healthy Choice’s promotion offered 500 miles for each pack of 10 bar codes mailed as proof of purchase, doubling to 1,000 miles for mailings made during May 1999.",
+  "Phillips bought every case of pudding available at ten Sacramento-area Grocery Outlet stores, totaling 12,150 individual servings of pudding, for $3,140.",
+  "He had the Grocery Outlet manager order additional cases of pudding to increase his total purchase.",
+  "Phillips recruited members of a local Salvation Army branch to cut the UPC codes off the cardboard wrapped around the pudding containers in exchange for donating the individual puddings.",
+  "The donation of the puddings allowed him to receive $815 in tax write-offs.",
+  "The promotion valued each frequent-flyer mile at two cents, making each UPC worth $1, roughly half the price of a frozen meal that sold for $2 at the time.",
+  "Phillips applied some of the miles to United, Delta, and Northwest accounts and over one million miles to his AAdvantage account, earning lifetime Gold status.",
+  "David Phillips is an American civil engineer who accumulated frequent-flyer miles by taking advantage of a promotion by Healthy Choice Foods in 1999.",
+  "Valuing each mile at two cents, Phillips calculated the return per UPC ($1) was worth a significant part of the price of a frozen meal (which were selling for $2).",
+  "He later discovered the same promotion also included individual pudding packages at 25 cents each, while shopping at a nearby Grocery Outlet.",
+  "To divert attention, he claimed he was stocking up for Y2K and the clerks started calling him “Pudding Guy.”",
+  "The promotion included an early-bird bonus if the packages were mailed during May 1999, doubling the mileage from 500 to 1,000 miles for every 10 UPCs submitted.",
+  "Phillips submitted proof of mailing the certificates and Healthy Choice Foods awarded him 1,253,000 frequent-flyer miles."
  ],
- "catalog": [
-  [
-   "openai/gpt-4.1",
-   null,
-   {}
-  ],
-  [
-   "openai/gpt-5",
-   null,
-   {}
-  ],
-  [
-   "openai/gpt-5-mini",
-   null,
-   {}
-  ],
-  [
-   "deepseek/deepseek-v3-0324",
-   null,
-   {}
-  ],
-  [
-   "deepseek/deepseek-r1-0528",
-   null,
-   {}
-  ],
-  [
-   "meta/llama-3.3-70b-instruct",
-   null,
-   {}
-  ],
-  [
-   "mistral-ai/mistral-medium-2505",
-   null,
-   {}
-  ],
-  [
-   "xai/grok-3",
-   null,
-   {}
-  ]
- ]
+ "research_seconds": 2,
+ "error": "no examiner was free: a script without an exam is not made\nTraceback (most recent call last):\n  File \"/home/runner/work/video-factory/video-factory/tests/room_probe.py\", line 96, in <module>\n    d = room.make(pick, kind, opt.get(\"name\", opt[\"brand\"]), seed=int(opt.get(\"seed\", 1)))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/video-factory/video-factory/room.py\", line 1105, in make\n    return _make(pick, kind, name, S, seed, want)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/video-factory/video-factory/room.py\", line 1223, in _make\n    raise SystemExit(\"no examiner was free: a script without an exam is not made\")\nSystemExit: no examiner was free: a script without an exam is not made\n",
+ "trouble": [
+  "openrouter:recursive/flint-v1.1:free: 429 rate limited (retry in 3600s): {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r",
+  "openrouter:particle-ai/particle-1:free: 429 rate limited (retry in 3600s): {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r",
+  "openrouter:prime-intellect/intellect-4:free: 429 rate limited (retry in 3600s): {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r",
+  "openrouter:~recursive/flint-latest:free: 429 rate limited (retry in 3600s): {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r",
+  "openrouter:z-ai/glm-5.3:free: 429 rate limited (retry in 3600s): {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: 429 rate limited (retry in 3600s): {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free: 429 rate limited (retry in 3600s): {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model r",
+  "cloudflare:@cf/openai/gpt-oss-120b: 429 rate limited (retry in 20s): {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, ple",
+  "gemini:gemini-4-helium: 429 rate limited (retry in 7200s): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan a",
+  "gemini:gemini-3.7-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary",
+  "gemini:gemini-4-hydrogen: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary"
+ ],
+ "usage": {
+  "openai/gpt-oss-120b": 11455,
+  "openai/gpt-oss-20b": 1237,
+  "gemini-4-helium": 52375,
+  "gemini-3.7-flash": 11169,
+  "gemini-3.8-flash": 12827
+ }
 }
