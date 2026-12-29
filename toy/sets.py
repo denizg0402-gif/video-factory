@@ -23,11 +23,11 @@ MOODS = {"day": ("#fff3df", "#cfe0ff", "#ffffff", "#dcecff", 0.62, ("#d8f1ff", "
 
 # A low warm sun against cool shadows (29 Dec 2026: the measured look of the cartoon Shorts that hold viewers best; ours was evenly lit and flat).
 # key, fill, rim, world colour, world strength, power of key, fill and rim
-SUN = {"day": ("#ffe3bd", "#a9b8ff", "#ffdca6", "#b9c6ff", 0.40, 250, 48, 380),
-       "warm": ("#ffd3a0", "#c39fe6", "#ffa860", "#d8aec6", 0.34, 240, 52, 380),
-       "gold": ("#ffd998", "#cfa6d6", "#ffbe4a", "#e6c2a8", 0.36, 250, 50, 400),
-       "cold": ("#f1f5ff", "#9dbcff", "#a9d0ff", "#a3bbea", 0.40, 300, 66, 340)}
-SUNLIGHT = {"day": ("#ffd9a0", 3.6), "warm": ("#ffb070", 3.4), "gold": ("#ffc45e", 3.8), "cold": ("#e6efff", 2.6)}
+SUN = {"day": ("#ffe3bd", "#a9b8ff", "#ffdca6", "#b9c6ff", 0.52, 90, 55, 300),
+       "warm": ("#ffd3a0", "#c39fe6", "#ffa860", "#d8aec6", 0.44, 90, 58, 300),
+       "gold": ("#ffd998", "#cfa6d6", "#ffbe4a", "#e6c2a8", 0.46, 90, 56, 320),
+       "cold": ("#f1f5ff", "#9dbcff", "#a9d0ff", "#a3bbea", 0.50, 120, 70, 280)}
+SUNLIGHT = {"day": ("#ffdcaa", 6.4), "warm": ("#ffb878", 6.0), "gold": ("#ffca70", 6.4), "cold": ("#e6efff", 4.6)}
 FLAT = False
 INSIDE = False          # inside a room the sun comes through a window: bright panes on the wall and the floor
 
@@ -38,7 +38,7 @@ def sun(color, power):
     la.energy, la.angle, la.color = power, D(1.6), T.lin(color)[:3]
     ob = bpy.data.objects.new("sun", la)
     bpy.context.scene.collection.objects.link(ob)
-    ob.rotation_euler = (D(56), 0, D(-44))
+    ob.rotation_euler = (D(54), 0, D(-56))
     if not INSIDE:
         return
     # the window: a dark sheet with four panes cut out of it (made of bars), square to the light, outside the picture
