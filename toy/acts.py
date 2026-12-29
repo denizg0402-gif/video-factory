@@ -1614,7 +1614,7 @@ def near(s, kind):
 def build(d, vertical=True):
     """Everything of one shot. Returns update(t)."""
     s = Shot(d, vertical)
-    S.FLAT = d.get("light") == "flat"
+    S.FLAT, S.INSIDE = d.get("light") == "flat", bool(d.get("inside"))
     moving = S.build(d.get("place", "studio"), d.get("mood", "day"), d.get("set_seed", 1), s.colors, d.get("festive", False))
     act = ACTS.get(d["act"], talk)(s)
     if d.get("near"):

@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
+from mathutils import Vector  # noqa: E402
 import toy as T  # noqa: E402
 
 D = math.radians
@@ -22,11 +23,35 @@ MOODS = {"day": ("#fff3df", "#cfe0ff", "#ffffff", "#dcecff", 0.62, ("#d8f1ff", "
 
 # A low warm sun against cool shadows (29 Dec 2026: the measured look of the cartoon Shorts that hold viewers best; ours was evenly lit and flat).
 # key, fill, rim, world colour, world strength, power of key, fill and rim
-SUN = {"day": ("#ffdcaa", "#aebcff", "#ffe0b0", "#c3cfff", 0.50, 610, 62, 430),
-       "warm": ("#ffcf96", "#c9a8e8", "#ffa860", "#e2b8c8", 0.42, 590, 66, 420),
-       "gold": ("#ffd489", "#d8b0d0", "#ffbe4a", "#f0cfa8", 0.46, 610, 64, 440),
-       "cold": ("#f1f5ff", "#9dbcff", "#a9d0ff", "#a9c0ea", 0.46, 540, 80, 380)}
+SUN = {"day": ("#ffe3bd", "#a9b8ff", "#ffdca6", "#b9c6ff", 0.40, 250, 48, 380),
+       "warm": ("#ffd3a0", "#c39fe6", "#ffa860", "#d8aec6", 0.34, 240, 52, 380),
+       "gold": ("#ffd998", "#cfa6d6", "#ffbe4a", "#e6c2a8", 0.36, 250, 50, 400),
+       "cold": ("#f1f5ff", "#9dbcff", "#a9d0ff", "#a3bbea", 0.40, 300, 66, 340)}
+SUNLIGHT = {"day": ("#ffd9a0", 3.6), "warm": ("#ffb070", 3.4), "gold": ("#ffc45e", 3.8), "cold": ("#e6efff", 2.6)}
 FLAT = False
+INSIDE = False          # inside a room the sun comes through a window: bright panes on the wall and the floor
+
+
+def sun(color, power):
+    """The sun stands low on the left behind the camera: long soft-edged shadows to the right. In a room it falls through a window beside the picture."""
+    la = bpy.data.lights.new("sun", "SUN")
+    la.energy, la.angle, la.color = power, D(1.6), T.lin(color)[:3]
+    ob = bpy.data.objects.new("sun", la)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.rotation_euler = (D(56), 0, D(-44))
+    if not INSIDE:
+        return
+    # the window: a dark sheet with four panes cut out of it (made of bars), square to the light, outside the picture
+    way = ob.rotation_euler.to_matrix()
+    j = T.joint("window", tuple(way @ Vector((0.25, 0.35, 6.2))))
+    j.rotation_euler = ob.rotation_euler
+    m = T.mat("#101014", 1.0)
+    for x, w in ((-9.0, 14.0), (9.0, 14.0)):
+        T.block((w, 26, 0.02), m, j, (x, 0, 0), bevel=0, name="wall")
+    for y, h in ((-7.9, 12.0), (7.9, 12.0)):
+        T.block((4.2, h, 0.02), m, j, (0, y, 0), bevel=0, name="wall")
+    T.block((0.16, 4.0, 0.03), m, j, (0, 0, 0), bevel=0, name="bar")
+    T.block((4.2, 0.16, 0.03), m, j, (0, 0.2, 0), bevel=0, name="bar")
 
 
 def lights(mood="day", power=1.0):
@@ -34,7 +59,8 @@ def lights(mood="day", power=1.0):
     kp, fp, rp, size = 400, 110, 260, 1.8
     if mood in SUN and not FLAT:
         key, fill, rim, world, strength, kp, fp, rp = SUN[mood]
-        size = 1.0
+        size = 1.2
+        sun(*SUNLIGHT[mood])
 
     def area(loc, rot, size, energy, color):
         la = bpy.data.lights.new("a", "AREA")
