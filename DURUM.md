@@ -2,18 +2,18 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 29 Aralık Salı, 04:16 (Türkiye saati)
+Son güncelleme: 29 Aralık Salı, 16:56 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
-| **1** | **7.174** | 24 |
+| **1** | **7.294** | 24 |
 
-- Son 1 günde: +0 izlenme, +0 abone
-- Son 7 günde: +1992 izlenme, +0 abone
+- Son 1 günde: +120 izlenme, +0 abone
+- Son 7 günde: +2112 izlenme, +0 abone
 
 ## Sıradaki videolar
 
-- 29 Aralık Salı, 22:00: uzun video (o gün üretilecek)
+- **29 Aralık Salı, 22:00**: Why Costco's $1.50 Hot Dog Needs a Membership Card (hazır, kendi yayınlanacak)
 - 30 Aralık Çarşamba, 21:00: Short (o gün üretilecek)
 - 31 Aralık Perşembe, 22:00: uzun video (o gün üretilecek)
 
@@ -21,8 +21,8 @@ Son güncelleme: 29 Aralık Salı, 04:16 (Türkiye saati)
 
 | Video | Tür | İzlenme | Beğeni | İzlenen kısım |
 |---|---|---:|---:|---:|
-| [How Bic Turned a Pink Pen Into a Museum of Failure](https://youtu.be/3je416rNkiE) | Short | **107** | 0 | - |
-| [How Nintendo Accidentally Created the PlayStation](https://youtu.be/9FxnRsNIAeA) | Uzun | **2** | 0 | - |
+| [How Bic Turned a Pink Pen Into a Museum of Failure](https://youtu.be/3je416rNkiE) | Short | **131** | 0 | - |
+| [How Nintendo Accidentally Created the PlayStation](https://youtu.be/9FxnRsNIAeA) | Uzun | **4** | 0 | - |
 | [How Peter Rabbit Turned 250 Copies Into 50,000 Sales](https://youtu.be/cV1K3RCObTI) | Short | **75** | 0 | %36 |
 | [How Webvan Burned $800 Million Delivering Groceries](https://youtu.be/drhjQQALZLw) | Short | **151** | 1 | %45 |
 | [Four Words That Made the World Buy Diamonds](https://youtu.be/U4np23j8gqs) | Uzun | **11** | 0 | %52 |
@@ -45,7 +45,7 @@ Son güncelleme: 29 Aralık Salı, 04:16 (Türkiye saati)
 ## 3D mi, 2D mi?
 
 - Short: 3D: ortanca **151** izlenme (3 video), 2D: ortanca **773** izlenme (3 video)
-- Uzun video: 3D: ortanca **6** izlenme (2 video), 2D: ortanca **2** izlenme (4 video)
+- Uzun video: 3D: ortanca **8** izlenme (2 video), 2D: ortanca **3** izlenme (4 video)
 
 ## Short'tan uzun videoya köprü (istersen, 20 saniye)
 
@@ -57,4 +57,4 @@ YouTube bunu programlara açmadı, sadece elle yapılabiliyor: Studio > İçerik
 
 ## Otomasyon
 
-Yedekte hazır senaryo: 8 uzun, 9 Short. Yeni senaryoları her gün otomasyon kendisi yazar.
+Yedekte hazır senaryo: 7 uzun, 10 Short. Yeni senaryoları her gün otomasyon kendisi yazar.
