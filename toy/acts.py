@@ -33,7 +33,9 @@ class Shot:
         self.accent = d.get("accent", "#ffd23e")
 
     def man(self, seed=0, **kw):
-        return A.Actor(self.d["main"], "main", self.d.get("seed", 1) + seed, voice=self.d.get("voice"), fps=self.d["fps"], **kw)
+        a = A.Actor(self.d["main"], "main", self.d.get("seed", 1) + seed, voice=self.d.get("voice"), fps=self.d["fps"], **kw)
+        a.hush = bool(self.d.get("hush"))
+        return a
 
     def pose(self, emo, not_=()):
         pool = [p for p in LIVELY[emo] if p not in not_] or LIVELY[emo]

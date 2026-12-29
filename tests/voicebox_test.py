@@ -49,11 +49,12 @@ check("a long pause is shortened, a short one stays, the words move along", abs(
 
 main.WORK = __import__("pathlib").Path("work")
 main.WORK.mkdir()
-calls = []
+calls, whos = [], []
 
 
-def fake_read(name, texts, moods=(), out="work", prefix="", minutes=None, pace=1.0):
+def fake_read(name, texts, moods=(), out="work", prefix="", minutes=None, pace=1.0, who="male", voice=None):
     calls.append(name)
+    whos.append(who)
     if name == os.environ.get("BROKEN"):
         return None
     res = []
@@ -66,10 +67,18 @@ def fake_read(name, texts, moods=(), out="work", prefix="", minutes=None, pace=1
     return res
 
 
-v.read = fake_read
+_real_read, v.read = v.read, fake_read
 os.environ["VOICE_ENGINE"] = "kokoro"
 got = main.voice_all(["one two", "three four"], "x", "t_", moods=["happy", "sad"])
 check("the chosen own voice reads everything", calls == ["kokoro"] and len(got) == 2 and got[0][0][1][0] == "two" and got[0][2].exists() and got[0][1] >= 1.0, (calls, got))
+main.PIPER["gender"] = "female"
+main.voice_all(["one two", "three four"], "x", "t_")
+main.PIPER["gender"] = "male"
+check("the voice belongs to the person on the picture", whos == ["male", "female"], whos)
+_keep = v.read
+v.read = _real_read
+check("a man's voice never stands in for a woman", v.read("chatterbox", ["one"], who="female") is None)
+v.read = _keep
 _paces = []
 v.read = lambda *x, **k: _paces.append(k.get("pace", 1.0)) or fake_read(*x, **k)
 main.voice_all(["one two", "three four"], "x", "t_", most=1.95)
@@ -103,7 +112,8 @@ for _said, _written in (("They got twenty thousand dollars from it.", "They got 
 check("a wrong number is still a mistake", v.compare("It cost fifteen dollars.", _heard("It cost $50."))[0] > 0.3)
 with open(os.path.join(ROOT, "voicebox_worker.py"), encoding="utf-8") as fh:
     _src = fh.read()
-check("nobody asks for a voice that is not in our package", 'VOICE = "am_michael"' in _src and "voice=VOICE" in _src and "af_" not in _src)
+check("both narrators are our own: his voice in the package, hers beside the program", '"male": "am_michael"' in _src and '"toy", "voices", "af_heart.pt"' in _src
+      and 400000 < os.path.getsize(os.path.join(ROOT, "toy", "voices", "af_heart.pt")) < 700000)
 check("the setting is read", v.engine() in ("edge",) + v.ENGINES and json.load(open(os.path.join(ROOT, "toy", "settings.json"))).get("voice", "edge") in ("edge",) + v.ENGINES)
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)

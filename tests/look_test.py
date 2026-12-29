@@ -146,11 +146,16 @@ check("a man's story shows a man",
 check("unclear script: the writer's hint decides", main.story_gender("The company grew fast.", "female") == "female")
 d = {"cast": {"main": {"gender": "male"}},
      "scenes": [{"narration": "Estee Lauder mixed creams in her kitchen."}, {"narration": "She sold them herself."}]}
-check("the channel has one narrator, also for a woman's story", main.narrator_for(d) == main.NARRATOR and main.PIPER["gender"] == "male")
+check("a woman's story is read by a woman", main.narrator_for(d) == main.NARRATORS["female"] != main.NARRATOR and main.PIPER["gender"] == "female")
 check("the script beats a wrong guess from the writer", d["cast"]["main"]["gender"] == "female")
 check("picture and thumbnail follow the same decision", main.main_look(d)["gender"] == "female")
 d2 = {"cast": {}, "chapters": [{"scenes": [{"narration": "He built Nokia's phones; his team laughed."}]}]}
-check("long videos (chapters) are read too", main.narrator_for(d2) == main.NARRATOR)
+check("long videos (chapters) are read too, a man's story by a man", main.narrator_for(d2) == main.NARRATOR and main.PIPER["gender"] == "male")
+d3 = {"cast": {"main": {"gender": "male", "gender_checked": True}}, "room": {"writer": "x"}, "chapters": [{"title": "A"}]}
+check("the writers' room may guess wrong: the words decide", main.narrator_for(d3, "She cut the feet off. She sold them. He laughed. She kept her job.") == main.NARRATORS["female"])
+d4 = {"cast": {"main": {"gender": "female", "gender_checked": True}}, "scenes": [{"narration": "He sold it. He ran. His wife stayed."}]}
+check("a story of the library was cast by hand", main.narrator_for(d4) == main.NARRATORS["female"])
+main.narrator_for({"cast": {"main": {"gender": "male", "gender_checked": True}}})
 check("backup voices exist for both", set(main.PIPER_URLS) == {"male", "female"})
 
 # 18 Dec: arms flapped out sideways while walking, talking swung a stiff arm toward the floor, and a pointing

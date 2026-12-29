@@ -91,6 +91,7 @@ class Actor:
         self.marks, self.walks, self.hops = [], [], []
         self.hits, self.fast = [], False        # seconds of hammer blows; running instead of walking
         self.voice, self.fps, self.seed = voice, fps, seed
+        self.hush = False                       # closed lips: this person must not look as if the narrator's voice came out of the mouth
         rnd = random.Random(seed * 7 + 3)
         self.blinks, t = [], rnd.uniform(0.5, 2.2)
         while t < 40:
@@ -239,7 +240,7 @@ class Actor:
             br.location = (bx, by, bz + (mood[1] + (0.5 if odd and s_ > 0 else 0) + 0.25 * loud) * 0.05)
             br.rotation_euler = (0, D(s_ * mood[0]), s_ * 0.38)
         m = max(mood[5] * (0.6 + 0.4 * loud) if not self.voice or loud > 0.05 or b["emo"] in ("shocked", "amazed") else 0.0, loud * 1.05)
-        if m > 0.10:
+        if m > 0.10 and not self.hush:
             p.mouth.scale = (0.80 + 0.25 * min(1.0, m) + (0.10 if mood[4] > 0.8 else 0), 1, max(0.22, m))
             p.smile.scale = (0.001,) * 3
         else:

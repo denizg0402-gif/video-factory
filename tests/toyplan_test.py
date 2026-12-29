@@ -2,6 +2,7 @@
 import ast
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -246,5 +247,28 @@ check("the lightest film is found as well", years(lambda p, k: p == "hd30")[0] <
 check("after a bad week the best picture comes back", years(lambda p, k: not 10 <= k < 14)[1] == "4k60", years(lambda p, k: not 10 <= k < 14))
 os.environ["TOY3D"] = "0"
 check("a rehearsal can switch it off", not toyfilm.on("short"))
+# ---- 30 Dec 2026: "a woman speaks with a man's voice", a cook signs contracts, a teacher becomes a cook in her kitchen
+_st = {"strangers": 5, "others": 1, "who": "", "main": "male"}
+
+
+def _who(act, text, who="", me="male", place="office", **kw):
+    d = dict(act=act, place=place, **kw)
+    toyplan._people(d, (0.0, text, "", who), dict(_st, main=me), random.Random(3), place)
+    return d
+
+
+check("a lonely customer is of the narrator's kind", [_who("talk", "One customer said no.", me=g).get("who") for g in ("male", "female")] == ["customer_m", "customer"])
+check("a woman the words name is a woman, with closed lips", (lambda d: (d.get("who"), d.get("hush")))(_who("talk", "He asked his wife about it.")) == ("woman", True))
+check("a man in a man's story may move as he likes", _who("talk", "The workers went home.").get("hush") is False)
+check("'she' in the ladies' room is still the main person", not _who("talk", "She changed in the ladies' restroom.", me="female").get("who"))
+check("soldiers are soldiers, children are children", stagecraft.person("Soldiers ate it.") == "soldier" and stagecraft.person("She gave it to her children.") == "youngman")
+check("nobody signs a contract with a cook", all(stagecraft.PEOPLE[stagecraft.partner(p, "deal", random.Random(k))]["hat"] in ("none", "top") for p in stagecraft.PLACES for k in range(12)))
+check("whoever stands there belongs there", {stagecraft.partner("home", "talk", random.Random(k)) for k in range(30)} == {"woman", "oldman", "youngman"})
+check("a kitchen makes nobody a cook", stagecraft.hat_for("kitchen", "She stood in her kitchen.") is None and stagecraft.hat_for("kitchen", "He wrote the recipe down.")[0] == "chef" and stagecraft.hat_for("factory", "")[0] == "hardhat")
+check("every person has a twin", all(stagecraft.PEOPLE[stagecraft.like(r, g)]["gender"] == g for r in stagecraft.ROLES for g in ("male", "female")))
+_p = {"main": {"gender": "male"}, "roles": stagecraft.PEOPLE, "shots": [dict(id=0, act="talk", who="woman", voice=[0.5]), dict(id=1, act="two", how="deal", other="chef"), dict(id=2, act="talk", who="nobody")]}
+check("the last look repairs what looks silly", len(toyplan.audit(_p)) == 4 and _p["shots"][0]["voice"] is None and _p["shots"][0]["hush"] and _p["shots"][1]["other"] == "rich" and "who" not in _p["shots"][2]
+      and toyplan.audit(_p) == [])
+check("a picture shows the person of its own sentence", toyplan._here([(0.0, "A", "", ""), (2.0, "B", "", "")], 0.0, 2.7, 5.0)[1] == "A" and toyplan._here([(0.0, "A", "", ""), (2.0, "B", "", "")], 1.5, 4.0, 5.0)[1] == "B")
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)

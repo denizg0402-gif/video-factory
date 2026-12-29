@@ -98,23 +98,30 @@ def story_gender(text, hint=None):
     return "female" if str(hint or "").lower() == "female" else "male"
 
 
-def settle_gender(data):
-    """Fixes the main character's gender once per video (picture, thumbnail and voice all follow it)."""
+def settle_gender(data, said=""):
+    """Fixes the main character's gender once per video (picture, thumbnail and voice all follow it). said: the narration, when it is not in
+    data. The words that are heard decide, then the facts, then the writer's guess. The writers' room only guesses too; a story of the
+    library was cast by hand."""
     cast = data.get("cast") if isinstance(data.get("cast"), dict) else {}
     data["cast"] = cast
     main_ = cast.get("main") if isinstance(cast.get("main"), dict) else {}
     cast["main"] = main_
-    if not main_.get("gender_checked"):
-        facts = " ".join((data.get("_pick") or {}).get("facts") or [])
-        main_["gender"] = story_gender(" ".join(_all_narration(data)) + " " + facts, main_.get("gender"))
-        main_["gender_checked"] = True
+    if not main_.get("gender_checked") or (data.get("room") and not main_.get("gender_settled")):
+        said = said or " ".join(_all_narration(data))
+        s, h = len(SHE.findall(said)), len(HE.findall(said))
+        facts = "" if max(s, h) >= 2 and max(s, h) >= 1.5 * min(s, h) else " ".join((data.get("_pick") or data.get("pick") or {}).get("facts") or [])
+        was = main_.get("gender")
+        main_["gender"] = story_gender(said + " " + facts, was)
+        main_["gender_checked"] = main_["gender_settled"] = True
+        if was and was != main_["gender"]:
+            print(f"cast: the main person is {main_['gender']}, not {was} (she {s}, he {h})")
     return main_["gender"]
 
 
-def narrator_for(data):
+def narrator_for(data, said=""):
     """The person on the picture moves the lips, so the voice is hers or his (owner, 30 Dec 2026: a woman who speaks with a man's voice is
     the silliest thing there is). Men's stories keep voice 3 of 24 Dec 2026. One video never has two voices."""
-    PIPER["gender"] = "female" if settle_gender(data) == "female" else "male"      # (our own voices and the simple backup follow it too)
+    PIPER["gender"] = "female" if settle_gender(data, said) == "female" else "male"      # (our own voices and the simple backup follow it too)
     return NARRATORS[PIPER["gender"]]
 
 

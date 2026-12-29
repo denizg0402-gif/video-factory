@@ -776,7 +776,7 @@ def main():
 
     visuals.avoid(o.get("brand"), name)  # the image model would try to write the brand name (and misspell it)
     thumb_imgs = fetch_thumb_images(o)  # first, while the daily image budget is fresh
-    voice = narrator_for(o)
+    voice = narrator_for(o, script_text)
     print("Voice:", voice, "| main character:", o["cast"]["main"].get("gender"))
 
     cast = make_cast(o, H)

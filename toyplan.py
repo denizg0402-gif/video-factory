@@ -142,6 +142,18 @@ def _spots(sc, words):
     return out
 
 
+def _here(spots, a, b, sec):
+    """The sentence a shot belongs to: the one that is heard longest while it is on the screen (30 Dec 2026: before, the last one that had
+    begun, so the person of the next sentence stood in the picture of this one)."""
+    best, most = (0.0, "", "", ""), -1.0
+    for k, x in enumerate(spots):
+        t1 = spots[k + 1][0] if k + 1 < len(spots) else sec
+        n = min(b, t1) - max(a, x[0])
+        if n > most + 1e-6:
+            best, most = x, n
+    return best
+
+
 def says(words, a, b, emo):
     """Gestures that follow the words of a shot: [(second in the shot, pose)], at most one every 0.8 seconds."""
     out, last = [], ""
@@ -187,6 +199,31 @@ def look3d(look):
     for k, v in (look or {}).items():
         out[k] = [int(x) for x in v[:3]] if isinstance(v, (tuple, list)) else v
     return out
+
+
+def audit(plan):
+    """The last look at a film before it is drawn: things that would look silly, found by code. Returns what it had to repair."""
+    me, said = plan["main"].get("gender") or "male", []
+    people = plan.get("roles") or {}
+    for d in plan["shots"]:
+        who = d.get("who")
+        if who and who not in people:
+            said.append(f"shot {d['id']}: nobody knows '{who}', the main person plays")
+            d.pop("who")
+        elif who:
+            if d.get("voice"):
+                said.append(f"shot {d['id']}: {who} moved the lips to the voice of the main person")
+                d["voice"] = None
+            if people[who].get("gender") != me and not d.get("hush"):
+                said.append(f"shot {d['id']}: {who} beside a {me} voice, lips closed")
+                d["hush"] = True
+        if d.get("other") and d["other"] not in people:
+            said.append(f"shot {d['id']}: nobody knows '{d['other']}'")
+            d.pop("other")
+        if d.get("how") == "deal" and d.get("other") and str(people[d["other"]].get("hat")) in ("chef", "hardhat", "police"):
+            said.append(f"shot {d['id']}: a {d['other']} signs a contract")
+            d["other"] = "rich"
+    return said
 
 
 def _near(a, b, d=150):
@@ -624,8 +661,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                 d = dict(shots[0], ending=True) if shots and shots[0]["act"] == "loop" else dict(act="talk", emo2=emo, at=0.4, **base)
             else:
                 d = dict(base, **d)
-                here = [x for x in spots if x[0] <= b - 0.55] or spots[:1]
-                here = here[-1] if here else (0.0, "", "", "")
+                here = _here(spots, a, b, sec)
                 if d["act"] in STUDIO:
                     state["stage"] += 1
                     c = STAGES[state["stage"] % len(STAGES)]
@@ -676,19 +712,21 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         taken.append(how_)
         covers.append(dict(act="cover", peek=0, title="", layout=how_, side="left" if (seed + k + len(variety.history(kind_))) % 3 == 0 and not vertical else "right", place=ground_, mood="day" if ground_ == "studio" else ("day", "warm", "gold")[(seed + k) % 3],
                            set_seed=seed % 97 + sum(ord(c_) for c_ in ground_), colors=[c[0], colors[1]], accent=c[1], festive=False, emo=face, name=item, seed=seed + k, f0=n_all + k, n=1, t0=total, sec=1.0, id=len(shots) + k, at=0.0, voice=None))
-        if ground_ in stagecraft.HATS and k:
-            covers[-1]["hat"] = list(stagecraft.HATS[ground_])
+        if stagecraft.hat_for(ground_, title) and k:
+            covers[-1]["hat"] = list(stagecraft.hat_for(ground_, title))
         if how_ == "hold":
             covers[-1]["hat"] = ["none", "#000000"]          # (the thing is over his head: a tall hat would push it out of the picture)
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
     depth(shots, covers)
     plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": how["samples"], "cover_samples": 24, "scale": how["scale"][k_], "base": how["base"][k_], "out": [w * how["out"], h * how["out"]], "profile": profile,
             "bands": [[255, 255, 255], _rgb(shots[0].get("accent") or "#ffd23e"), _rgb(colors[0])], "main": look3d(cast["main"].look),
-            "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "roles": stagecraft.ROLES, "shots": shots + covers, "covers": len(covers),
+            "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "roles": stagecraft.PEOPLE, "shots": shots + covers, "covers": len(covers),
             "paint": paints(title, [s.get("narration") for s in scenes], thing), "story": {"cars": thing == "car" or bool(CARS.search(title)) or len(CARS.findall(whole)) >= 3, "thing": thing}}
     a, b = plan["main"].get("suit"), plan["rival"].get("suit")
     if _near(a, b):                         # two people, two colours: the viewer must know at once who is who
         plan["rival"]["suit"] = next(c for c in ("#c8452f", "#2f6fbf", "#2f8f5b", "#8a4fbf", "#d08a1e") if not _near(a, c))
+    for x in audit(plan):
+        print("3D plan repaired:", x)
     if festive:
         plan["crowd"][0]["hat"] = plan["crowd"][3]["hat"] = "santa_hat"
     ev = [x for d in shots for x in sounds(d)]
@@ -716,29 +754,35 @@ TWO = {"two", "give", "giant", "run", "podium"}         # the main person and an
 
 
 def _people(d, here, state, rnd, place=""):
-    """Who acts: usually the main person, dressed for the place; when the sentence is about somebody else, that person for one shot."""
-    who = here[3] or stagecraft.person(here[1])
+    """Who acts: usually the main person, dressed for the place; when the sentence is about somebody else, that person for one shot.
+    Whoever is alone in the picture is of the narrator's kind, because the narrator has the voice of the main person."""
+    who, me = here[3] or stagecraft.person(here[1]), state.get("main") or "male"
     if d["act"] not in TWO:
         who = stagecraft.fits(who, here[1])
-    if who == "woman" and state.get("main") == "female" and not stagecraft.OTHER_WOMAN.search(here[1]):
+    if who == "woman" and me == "female" and not stagecraft.OTHER_WOMAN.search(here[1]):
         who = ""                            # (26 Dec 2026: half of Beatrix Potter's film showed another woman, because the text said 'she')
     if d["act"] in TWO:
         if d.get("how") != "fight" and who:
             d["other"] = who
         elif d.get("how") != "fight" and d["act"] != "podium" and state["others"] % 2:
-            d["other"] = rnd.choice([k for k in stagecraft.ROLES if k not in ("king", "police", "cowboy") and k != state["who"]])
+            d["other"] = stagecraft.partner(d.get("place", ""), d.get("how"), rnd, state["who"])
         state["others"] += 1
         state["who"] = d.get("other", "")
     elif who and state["strangers"] >= (1 if here[3] else 2) and d["act"] in ("talk", "walk", "think", "desk", "make", "eat", "call", "search", "thing", "belt", "tv", "buried", "alone") and d.get("way") != "hold" and not d.get("gag"):
+        named = stagecraft.WOMEN if me == "male" else stagecraft.MEN
+        if stagecraft.ROLES[who]["gender"] != me and not named.search(here[1]):
+            who = stagecraft.like(who, me)
         d["who"] = who                      # (at most every second shot when the storyboard names the person, else every third)
         d["voice"] = None
+        d["hush"] = stagecraft.PEOPLE[who]["gender"] != me      # (somebody the words name: seen with closed lips)
         state["strangers"] = 0
         return
     if state.get("suit"):
         d["suit"] = state["suit"]           # (a new chapter, new clothes)
     state["strangers"] += 1
-    if place in stagecraft.HATS and d["act"] not in ("loop", "open"):
-        d["hat"] = list(stagecraft.HATS[place])
+    hat = stagecraft.hat_for(place, here[1]) if d["act"] not in ("loop", "open") else None
+    if hat:
+        d["hat"] = list(hat)
 
 
 SUITS = ("#7a2f3d", "#2f6b4f", "#5a4a8a", "#8a5a2b", "#1f6f8a", "#3c3f4a", "#b4552d")      # what the main person wears from the second chapter on

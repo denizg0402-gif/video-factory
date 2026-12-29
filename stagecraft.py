@@ -84,12 +84,63 @@ ROLES = {"worker": dict(gender="male", hat="hardhat", hat_color="#f2c430", hair=
          "woman": dict(gender="female", hat="none", hair="long", suit="#b5304a", skin="#e9b591", hair_color="#4a2c1c", lips="#c43c50", blouse="#faf4ec", skirt=True),
          "oldman": dict(gender="male", hat="none", hair="none", beard=True, glasses=True, suit="#6d5a48", tie="#a63a3a", skin="#f3cfae", hair_color="#e6e6ea"),
          "youngman": dict(gender="male", hat="cap", hat_color="#3f8efc", hair="spiky", suit="#2f9e78", tie="#ffffff", skin="#8a5a3c", hair_color="#1c181a"),
+         "soldier": dict(gender="male", hat="hardhat", hat_color="#5c6b3c", hair="short", suit="#66774a", lapel="#55643c", tie="#4a5634", skin="#e2b088", hair_color="#34261e", trousers="#55643c"),
          "customer": dict(gender="female", hat="none", hair="ponytail", suit="#2f8f8f", skin="#8d5a3b", hair_color="#1c181a", lips="#aa4646", blouse="#ffe9b0", tie="#f2b134")}
 WHO = [(re.compile(r"\b(" + w + r")\b", re.I), r) for w, r in (
-    (r"workers?|engineers?|mechanics?|builders?|carpenters?|employees?", "worker"), (r"chefs?|cooks?|bakers?|waiters?", "chef"), (r"police\w*|officers?|detectives?|guards?|soldiers?", "police"),
+    (r"workers?|engineers?|mechanics?|builders?|carpenters?|employees?", "worker"), (r"chefs?|cooks?|bakers?|waiters?", "chef"), (r"soldiers?|troops|the army|marines?|sailors?|generals?", "soldier"), (r"police\w*|officers?|detectives?|guards?", "police"),
     (r"scientists?|chemists?|professors?|doctors?|researchers?|inventors?", "scientist"), (r"kings?|emperors?|princes?|sultans?", "king"), (r"cowboys?|farmers?|ranchers?", "cowboy"),
-    (r"millionaires?|billionaires?|bankers?|investors?|owners?|landlords?", "rich"), (r"wife|woman|women|mother|daughter|sister|girlfriend|queen|actress|she", "woman"), (r"grandfather|old man|grandpa|father", "oldman"),
-    (r"teenagers?|students?|young man|boys?|sons?|kids?", "youngman"), (r"customers?|shoppers?|clients?|buyers?|fans?", "customer"))]
+    (r"millionaires?|billionaires?|bankers?|investors?|owners?|landlords?", "rich"), (r"wife|woman|women|mother|daughter|sister|girlfriend|queen|actress", "woman"), (r"grandfather|old man|grandpa|father", "oldman"),
+    (r"teenagers?|students?|young man|boys?|sons?|kids?|child(?:ren)?|pupils?", "youngman"), (r"customers?|shoppers?|clients?|buyers?|fans?", "customer"), (r"she", "woman"))]
+
+
+def _twin(look):
+    """The same person as a man or as a woman: same work, same clothes. A lonely stranger always is of the narrator's kind, so nobody hears a
+    man's voice while only a woman is seen, or the other way round (owner, 30 Dec 2026)."""
+    x = dict(look)
+    if look["gender"] == "male":
+        x.update(gender="female", hair="bun" if look.get("hair") == "none" or look.get("beard") else "ponytail", lips="#c43c50", mustache=False, beard=False, blouse="#faf4ec")
+        if x.get("hat") == "top":
+            x["hat"] = "none"
+    else:
+        x.update(gender="male", hair="short", tie="#33405a", mustache=look.get("hair") == "bun", skirt=False)
+        for k in ("lips", "blouse"):
+            x.pop(k, None)
+    return x
+
+
+TWINS = {f"{k}_{'f' if v['gender'] == 'male' else 'm'}": _twin(v) for k, v in ROLES.items()}
+PEOPLE = {**ROLES, **TWINS}
+
+
+def like(who, gender):
+    """The role, played by a man or a woman."""
+    if who not in ROLES or gender not in ("male", "female") or ROLES[who]["gender"] == gender:
+        return who
+    return "youngman" if (who, gender) == ("woman", "male") else "woman" if (who, gender) == ("oldman", "female") else f"{who}_{'f' if gender == 'female' else 'm'}"
+
+
+# who stands opposite the main person when the words name nobody: somebody who belongs there (30 Dec 2026: a cook signed a contract in an
+# office, a builder with a helmet quarrelled in a living room, and a teacher gave her clay to a millionaire instead of to children)
+PARTNERS = (({"factory", "plant", "warehouse", "construction", "garage", "sawmill", "quarry", "port", "powerplant", "windfarm"}, ("worker", "rich", "worker_f")),
+            ({"lab", "university", "hospital"}, ("scientist", "scientist_m", "youngman")), ({"restaurant", "kitchen"}, ("chef", "customer")),
+            ({"store", "market", "mall", "showroom", "arcade", "gas"}, ("customer", "woman", "youngman")), ({"classroom", "schoolyard", "library"}, ("youngman", "customer")),
+            ({"home", "bedroom", "suburb", "lawn", "garden", "beach", "village"}, ("woman", "oldman", "youngman")), ({"farm", "desert"}, ("cowboy", "oldman")))
+
+
+def partner(place, how, rnd, last=""):
+    pool = next((who for places, who in PARTNERS if place in places), None) if how != "deal" else None
+    pool = [w for w in pool or ("rich", "oldman", "woman", "rich_f") if w != last]
+    return rnd.choice(pool)
+
+
+FOOD = re.compile(r"\b(cook\w*|chefs?|kitchens?|recipes?|bak(?:e|ed|ery|ers?|ing)|restaurants?|food|chicken|burgers?|pizzas?|cand(?:y|ies)|chocolates?|sauces?|soups?|cakes?|cookies?|bread|sandwich\w*|puddings?|fries|cream|noodles?|sugar)\b", re.I)
+
+
+def hat_for(place, words):
+    """The hat of a place, when the story gives a reason to wear it: nobody turns into a cook because she stands in her own kitchen."""
+    if place == "kitchen" and not FOOD.search(re.sub(r"(?i)\bkitchens?\b", "", str(words or ""))):
+        return None
+    return HATS.get(place)
 
 
 def spoken_place(text):
@@ -106,7 +157,7 @@ MEN = re.compile(r"\b(he|his|him|brothers?|men|man|father|sons?|husband|grandfat
 WOMEN = re.compile(r"\b(she|her|hers|wom[ea]n|wife|mother|sisters?|daughters?|girls?|girlfriend|grandmother|queen|actress|lad(?:y|ies)|businesswom[ea]n)\b", re.I)
 
 
-OTHER_WOMAN = re.compile(r"\b(women|wife|mother|sisters?|daughters?|girls?|girlfriend|grandmother|queen|actress|ladies|another woman|a woman)\b", re.I)
+OTHER_WOMAN = re.compile(r"\b(women|wife|mother|sisters?|daughters?|girls?|girlfriend|grandmother|queen|actress|ladies(?!['\u2019]? ?(?:rest|bath|wash)?(?:room|toilet))|another woman|a woman)\b", re.I)
 
 
 def fits(who, text):
