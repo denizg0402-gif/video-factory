@@ -1292,8 +1292,9 @@ def cover_objects(d):
     count = {}
     title = str(d.get("title") or d.get("topic") or "") + " " + " ".join(" ".join(c) for c in d.get("covers") or [])
     for text, worth in [(s.get("narration", ""), 1.0) for s in scenes_of(d)] + [(title, 12.0)]:
-        for w in re.findall(r"[a-z]+", text.lower()):
-            n = objects.KEYWORDS.get(w)
+        said = re.findall(r"[a-z]+", text.lower())
+        for k, w in enumerate(said):
+            n = objects.named(w, said[k + 1] if k + 1 < len(said) else "")
             if n and n not in DULL and n not in FAINT:
                 count[n] = count.get(n, 0) + worth
     for s in scenes_of(d):

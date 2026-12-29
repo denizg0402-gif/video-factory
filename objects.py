@@ -208,13 +208,47 @@ O = {
     "scissors": [("L", [(.30, .66), (.70, .06)], "s", 6), ("L", [(.70, .66), (.30, .06)], "s", 6), ("E", .12, .62, .40, .92, "r"), ("E", .60, .62, .88, .92, "r"), ("E", .47, .37, .53, .43, "k")],
     "umbrella": [("P", [(.04, .50), (.14, .24), (.5, .06), (.86, .24), (.96, .50), (.80, .44), (.66, .50), (.5, .44), (.34, .50), (.20, .44)], "r"),
                  ("L", [(.5, .44), (.5, .86), (.42, .94), (.34, .88)], "N", 4)],
+    # 30 Dec 2026: what the strange stories are about (toy/things2.py has their 3D models)
+    "pudding": [("P", [(.18, .42), (.82, .42), (.72, .96), (.28, .96)], "e"), ("P", [(.21, .56), (.79, .56), (.75, .80), (.25, .80)], "p"), ("E", .18, .26, .82, .50, "N"), ("E", .32, .12, .68, .36, "w"), ("E", .44, .04, .56, .16, "r")],
+    "tower": [("P", [(.46, .04), (.54, .04), (.60, .52), (.88, .96), (.70, .96), (.5, .74), (.30, .96), (.12, .96), (.40, .52)], "n"), ("R", .28, .62, .72, .70, "N", .01), ("R", .36, .40, .64, .47, "N", .01)],
+    "paperclip": [("L", [(.62, .66), (.62, .28), (.56, .18), (.44, .18), (.38, .28), (.38, .78), (.46, .90), (.62, .90), (.72, .78), (.72, .22), (.62, .08), (.40, .08), (.28, .22), (.28, .68)], "r", 4)],
+    "coal": [("P", [(.06, .94), (.14, .60), (.36, .52), (.48, .94)], "k"), ("P", [(.42, .94), (.52, .56), (.78, .52), (.94, .94)], "k"), ("P", [(.28, .56), (.36, .22), (.62, .16), (.76, .54), (.5, .62)], "S"), ("P", [(.40, .30), (.58, .24), (.54, .38)], "s", 0)],
+    "ice": [("P", [(.10, .36), (.5, .20), (.90, .36), (.90, .80), (.5, .96), (.10, .80)], "c"), ("P", [(.10, .36), (.5, .52), (.90, .36), (.5, .20)], "w"), ("L", [(.20, .52), (.20, .68)], "w", 3), ("L", [(.62, .64), (.76, .56)], "w", 3)],
+    "barrel": [("P", [(.24, .06), (.76, .06), (.86, .34), (.86, .68), (.76, .96), (.24, .96), (.14, .68), (.14, .34)], "n"), ("R", .17, .22, .83, .30, "S", .01), ("R", .17, .72, .83, .80, "S", .01), ("L", [(.40, .08), (.38, .94)], "N", 1), ("L", [(.60, .08), (.62, .94)], "N", 1)],
+    "potato": [("E", .06, .22, .94, .88, "t"), ("E", .28, .40, .36, .46, "n"), ("E", .56, .34, .64, .40, "n"), ("E", .48, .62, .56, .68, "n"), ("E", .72, .56, .79, .62, "n")],
+    "rat": [("L", [(.80, .72), (.96, .60), (.90, .36)], "p", 3), ("E", .26, .38, .88, .88, "s"), ("E", .20, .14, .44, .40, "s"), ("E", .25, .19, .39, .35, "p"), ("P", [(.02, .62), (.22, .36), (.48, .42), (.46, .74), (.20, .76)], "s"), ("E", .0, .57, .09, .66, "p"), ("E", .22, .46, .29, .53, "k")],
+    "silk": [("R", .08, .18, .34, .94, "p", .04), ("R", .37, .06, .63, .94, "y", .04), ("R", .66, .24, .92, .94, "g", .04), ("L", [(.28, .22), (.28, .90)], "R", 1), ("L", [(.57, .10), (.57, .90)], "Y", 1), ("L", [(.86, .28), (.86, .90)], "G", 1)],
+    "teacup": [("E", .02, .78, .98, .96, "w"), ("E", .68, .36, .98, .68, "w"), ("E", .76, .44, .90, .60, "e"), ("P", [(.12, .32), (.82, .32), (.70, .84), (.24, .84)], "w"), ("E", .12, .24, .82, .42, "n"), ("R", .20, .50, .75, .58, "b", .01)],
+    "egg": [("P", [(.24, .72), (.76, .72), (.62, .86), (.74, .97), (.26, .97), (.38, .86)], "b"), ("E", .20, .06, .80, .82, "e")],
+    "golden_egg": [("P", [(.26, .76), (.74, .76), (.60, .87), (.74, .97), (.26, .97), (.40, .87)], "Y"), ("E", .20, .06, .80, .84, "y"), ("E", .28, .40, .36, .48, "r"), ("E", .46, .42, .54, .50, "b"), ("E", .64, .40, .72, .48, "r"), ("E", .46, .14, .54, .22, "b")],
+    "banana": [("P", [(.10, .26), (.20, .20), (.30, .50), (.52, .66), (.78, .62), (.94, .50), (.96, .60), (.80, .82), (.50, .90), (.22, .74)], "y"), ("P", [(.08, .16), (.18, .12), (.20, .24), (.10, .27)], "N")],
+    "horse": [("L", [(.84, .48), (.94, .74)], "N", 5), ("R", .30, .60, .39, .96, "n", .02), ("R", .70, .60, .79, .96, "n", .02), ("E", .24, .38, .88, .74, "n"), ("P", [(.24, .60), (.20, .24), (.36, .14), (.46, .44)], "n"), ("P", [(.02, .34), (.20, .12), (.36, .12), (.32, .32), (.10, .44)], "n"), ("P", [(.30, .06), (.42, .14), (.50, .44), (.42, .42)], "N"), ("E", .20, .19, .26, .25, "k")],
+    "chess": [("R", .44, .02, .56, .20, "w", .02), ("R", .38, .06, .62, .13, "w", .02), ("P", [(.32, .20), (.68, .20), (.60, .42), (.40, .42)], "w"), ("P", [(.42, .42), (.58, .42), (.66, .80), (.34, .80)], "w"), ("R", .24, .80, .76, .95, "w", .04)],
+    "stone_money": [("E", .04, .04, .96, .96, "s"), ("E", .38, .38, .62, .62, "S"), ("E", .20, .22, .28, .28, "S"), ("E", .70, .66, .78, .72, "S"), ("E", .66, .20, .72, .25, "S")],
+    "pants": [("P", [(.22, .10), (.78, .10), (.86, .96), (.58, .96), (.5, .42), (.42, .96), (.14, .96)], "b"), ("R", .21, .06, .79, .16, "N", .01), ("R", .45, .06, .55, .16, "y", .01)],
+    "tights": [("P", [(.28, .08), (.72, .08), (.74, .40), (.66, .86), (.70, .96), (.50, .96), (.54, .84), (.5, .42), (.40, .84), (.36, .96), (.16, .96), (.28, .84), (.26, .40)], "t"), ("R", .27, .04, .73, .12, "N", .02)],
+    "shirt": [("P", [(.32, .10), (.42, .18), (.58, .18), (.68, .10), (.98, .28), (.88, .48), (.76, .42), (.76, .94), (.24, .94), (.24, .42), (.12, .48), (.02, .28)], "b"), ("P", _star(.5, .56, .13), "y")],
+    "hat": [("E", .02, .62, .98, .88, "n"), ("P", [(.24, .74), (.28, .26), (.40, .18), (.5, .24), (.60, .18), (.72, .26), (.76, .74)], "n"), ("R", .24, .60, .76, .72, "k", .01)],
+    "milk": [("P", [(.24, .34), (.36, .12), (.64, .12), (.76, .34)], "w"), ("R", .36, .04, .64, .14, "b", .01), ("R", .24, .34, .76, .96, "w", .01), ("R", .24, .56, .76, .80, "b", .0), ("E", .42, .60, .58, .76, "w")],
+    "gold_bar": [("P", [(.30, .36), (.38, .16), (.62, .16), (.70, .36)], "y"), ("P", [(.02, .84), (.12, .46), (.42, .46), (.50, .84)], "y"), ("P", [(.50, .84), (.58, .46), (.88, .46), (.98, .84)], "y")],
+    "plant": [("L", [(.5, .66), (.5, .22)], "G", 4), ("E", .12, .28, .50, .46, "g"), ("E", .50, .16, .90, .36, "g"), ("E", .34, .02, .62, .20, "g"), ("P", [(.24, .62), (.76, .62), (.68, .96), (.32, .96)], "o"), ("R", .20, .58, .80, .70, "o", .02)],
+    "flag": [("R", .12, .04, .19, .96, "s", .02), ("P", [(.19, .08), (.45, .13), (.70, .06), (.95, .11), (.95, .53), (.70, .48), (.45, .55), (.19, .50)], "v"), ("E", .47, .20, .67, .41, "y")],
+    "paint": [("A", .16, .06, .84, .70, 180, 360, "S", 2), ("R", .14, .36, .86, .96, "s", .04), ("R", .14, .52, .86, .82, "v", .0), ("E", .12, .28, .88, .46, "v"), ("R", .24, .38, .32, .66, "v", .03), ("R", .44, .38, .52, .60, "v", .03)],
+    "sofa": [("R", .10, .24, .90, .64, "g", .08), ("R", .16, .50, .84, .74, "l", .05), ("R", .02, .42, .20, .82, "g", .06), ("R", .80, .42, .98, .82, "g", .06), ("R", .12, .82, .18, .94, "N", .01), ("R", .82, .82, .88, .94, "N", .01)],
+    "sunglasses": [("L", [(.44, .44), (.56, .44)], "k", 5), ("E", .02, .30, .46, .74, "k"), ("E", .54, .30, .98, .74, "k"), ("P", [(.12, .40), (.22, .38), (.14, .54)], "w", 0), ("P", [(.64, .40), (.74, .38), (.66, .54)], "w", 0)],
+    "fries": [("R", .24, .10, .34, .60, "y", .01), ("R", .38, .04, .48, .60, "y", .01), ("R", .52, .08, .62, .60, "y", .01), ("R", .66, .14, .76, .60, "y", .01), ("P", [(.14, .44), (.86, .44), (.76, .96), (.24, .96)], "r"), ("E", .38, .56, .62, .80, "e")],
 }
 
-ALIAS = {"truck": "van", "email": "envelope", "movie": "clapper", "film": "clapper", "music": "headphones", "chocolate": "candy", "smartphone": "phone", "pager": "phone", "piggybank": "piggy_bank", "flame": "fire", "money": "cash", "paper": "contract", "cheque": "check", "shoe": "sneaker", "building": "bank", "letter": "envelope", "cd": "disc", "dvd": "disc",
+ALIAS = {"trousers": "pants", "jeans": "pants", "pantyhose": "tights", "stockings": "tights", "tshirt": "shirt", "tea": "teacup", "oil": "barrel", "gold": "gold_bar", "clip": "paperclip", "furniture": "sofa", "dye": "paint", "seed": "plant", "truck": "van", "email": "envelope", "movie": "clapper", "film": "clapper", "music": "headphones", "chocolate": "candy", "smartphone": "phone", "pager": "phone", "piggybank": "piggy_bank", "flame": "fire", "money": "cash", "paper": "contract", "cheque": "check", "shoe": "sneaker", "building": "bank", "letter": "envelope", "cd": "disc", "dvd": "disc",
          "tape": "vhs", "poem": "note", "prison": "cell", "soda": "can", "rejected": "stamp_rejected", "no": "stamp_no"}
 
 # what the narrator says -> what pops up, for scripts nobody marked by hand. Only concrete, harmless things.
 KEYWORDS = {
+    "pudding": "pudding", "puddings": "pudding", "tower": "tower", "paperclip": "paperclip", "paperclips": "paperclip", "coal": "coal", "ice": "ice", "barrel": "barrel", "barrels": "barrel", "oil": "barrel",
+    "potato": "potato", "potatoes": "potato", "rat": "rat", "rats": "rat", "silk": "silk", "fabric": "silk", "cloth": "silk", "tea": "teacup", "egg": "egg", "eggs": "egg", "banana": "banana", "bananas": "banana",
+    "horse": "horse", "horses": "horse", "chess": "chess", "pants": "pants", "trousers": "pants", "jeans": "pants", "pantyhose": "tights", "stockings": "tights", "tights": "tights", "shirt": "shirt", "shirts": "shirt",
+    "hat": "hat", "hats": "hat", "milk": "milk", "gold": "gold_bar", "seeds": "plant", "plants": "plant", "flag": "flag", "paint": "paint", "dye": "paint", "sofa": "sofa", "furniture": "sofa",
+    "sunglasses": "sunglasses", "glasses": "sunglasses", "fries": "fries", "casino": "dice", "roulette": "dice", "lottery": "ticket",
     "console": "console", "consoles": "console", "controller": "controller", "cartridge": "cartridge", "cartridges": "cartridge", "disc": "disc", "discs": "disc", "cd": "disc",
     "chip": "chip", "chips": "chip", "handshake": "handshake", "partnership": "handshake", "auction": "gavel", "judge": "gavel", "court": "gavel", "lawsuit": "gavel", "sued": "gavel",
     "television": "tv", "tv": "tv", "microphone": "microphone", "speech": "microphone", "dice": "dice", "house": "house", "houses": "house", "hotel": "hotel", "hotels": "hotel",
@@ -330,6 +364,14 @@ def _norm(w):
     return re.sub(r"[^a-z0-9]", "", re.sub(r"['\u2019]s$", "", str(w).lower().strip(".,!?;:\"")))
 
 
+NOT_BEFORE = {"ice": {"cream", "age", "breaker"}, "gold": {"rush", "medal", "standard", "ring", "rings", "watch", "coin", "coins"}, "horse": {"power"}, "hat": {"trick"}, "oil": {"company", "companies", "crisis", "price", "prices"}, "egg": {"mcmuffin"}}
+
+
+def named(word, after=""):
+    """The object a word names, or None: 'ice' is ice, 'ice cream' is not."""
+    return None if after in NOT_BEFORE.get(word, ()) else KEYWORDS.get(word)
+
+
 def _moment(words, idx, trigger, total):
     """Start time of the trigger word: the voice service may split or join words, so the same word nearest to
     the expected place wins; without one the proportional place is used."""
@@ -367,8 +409,8 @@ def pops(words, sec, marks=None, start=0.0, gap=5.0, most=2, memory=None):
         memory["scene"] += 1
         used |= {n for n, k in memory["last"].items() if memory["scene"] - k <= 4}
         used |= {n for n, k in memory["count"].items() if k >= 3}
-    for tok, t, _e in words:
-        name = KEYWORDS.get(_norm(tok))
+    for k, (tok, t, _e) in enumerate(words):
+        name = named(_norm(tok), _norm(words[k + 1][0]) if k + 1 < len(words) else "")
         t = max(0.0, t - 0.05)
         if name and name not in used and start <= t < sec - 1.3 and len(out) < most \
                 and all(abs(t - o[0]) >= gap for o in out):

@@ -212,6 +212,19 @@ def _told(d, used, agents):
             or agents.wiki_used((d.get("pick") or {}).get("wiki"), used))
 
 
+def fresh_things(d):
+    """What the story is about, looked up again: since it was written the toy box may have got the very thing (30 Dec 2026: a story about
+    pantyhose waited here with a bag of money as its thing)."""
+    try:
+        import room
+        o = d.get("o") if isinstance(d.get("o"), dict) else d
+        got = room.cover_objects({"title": d.get("title"), "covers": o.get("covers"), "chapters": [{"scenes": d.get("scenes") or []}]})
+        if got:
+            o["cover_objects"] = got
+    except Exception as e:  # noqa: BLE001
+        print("bank: the things of the cover stay:", str(e)[:120])
+
+
 def take(kind, used, room_only=False):
     """The best banked script whose story was not used meanwhile; it is removed from the bank. room_only: only scripts
     of the writers' room (room.py), never one of the older team."""
@@ -241,6 +254,7 @@ def take(kind, used, room_only=False):
         pick = d.get("pick") or {}
         agents.drop_invented_quotes(d.get("scenes") or [], " ".join(
             [str(pick.get("source_text", "")), " ".join(pick.get("facts") or [])]))  # no quote the research lacks
+        fresh_things(d)
         print("Using a banked script:", d["title"])
         return d
     return None

@@ -297,6 +297,9 @@ MAIN = {"pen": "#2f7de1", "shopping_bag": "#e4572e", "briefcase": "#7a4a28", "sn
 MODELS = {"pen": _pen, "money_bag": _money_bag,"ring": _ring, "diamond": _diamond,  "cash": _cash, "coins": _coins, "phone": _phone, "laptop": _laptop, "coffee": _coffee, "shopping_bag": _shopping_bag,
           "contract": _contract, "trophy": _trophy, "briefcase": _briefcase, "rocket": _rocket, "lightbulb": _lightbulb, "box": _box, "burger": _burger,
           "sneaker": _sneaker, "car": _car, "crown": _crown, "bomb": _bomb}
+import things2 as T2  # noqa: E402
+MODELS.update(T2.MODELS)
+MAIN.update(T2.MAIN)
 
 
 def thing(name, size=1.0, parent=None, loc=(0, 0, 0)):
