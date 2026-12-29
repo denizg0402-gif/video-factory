@@ -1,11 +1,11 @@
 {
- "last_upload_date": "2026-12-28",
- "last_video": "3je416rNkiE",
+ "last_upload_date": "2026-12-29",
+ "last_video": "KD7qNRO8IbM",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
- "last_long": "9FxnRsNIAeA",
- "last_long_title": "How Nintendo Accidentally Created the PlayStation",
+ "last_long": "KD7qNRO8IbM",
+ "last_long_title": "Why Costco's $1.50 Hot Dog Needs a Membership Card",
  "rescue": [
   {
    "id": "NNnSHo8qo8I",
@@ -159,6 +159,16 @@
     "Why Bic Sold 100 Billion Pens Then Made a Pink Flop"
    ],
    "thumb": ""
+  },
+  {
+   "id": "KD7qNRO8IbM",
+   "kind": "long",
+   "date": "2026-12-29",
+   "alt_titles": [
+    "Costco Gets 65.5% of Its Operating Income at the Door",
+    "Costco Makes Its Money on Membership Cards"
+   ],
+   "thumb": "rescue/KD7qNRO8IbM.jpg"
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
@@ -281,6 +291,23 @@
     "Nintendo PlayStation",
     "Sony vs Nintendo",
     "Ken Kutaragi"
+   ]
+  },
+  {
+   "id": "KD7qNRO8IbM",
+   "title": "Why Costco's $1.50 Hot Dog Needs a Membership Card",
+   "name": "Costco",
+   "tags": [
+    "Costco",
+    "Costco history",
+    "Costco story",
+    "Costco documentary",
+    "Costco Makes Money Membership",
+    "costco hot dog history",
+    "costco food court history",
+    "Costco hot dog",
+    "Costco food court",
+    "Costco membership"
    ]
   }
  ],

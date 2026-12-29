@@ -314,5 +314,31 @@
   "views": 76,
   "likes": 0,
   "age_days": 0
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "long",
+  "title": "Why Costco's $1.50 Hot Dog Needs a Membership Card",
+  "alt_titles": [
+   "Costco Gets 65.5% of Its Operating Income at the Door",
+   "Costco Makes Its Money on Membership Cards"
+  ],
+  "angle": "THE HIDDEN MACHINE: how a company really makes its money",
+  "brand": "Costco",
+  "niche": "business",
+  "begins": "A man walks up to the entrance of a Costco warehouse and holds his phone against a scanner. A small beep sounds. The door opens, but only because his card says yes. Without the card, he is just a man at a door. He walked to the food",
+  "style": {
+   "face": "smug",
+   "cover": [
+    "face",
+    "giant"
+   ],
+   "ground": "warehouse",
+   "opening": "crowd",
+   "place": "warehouse",
+   "palette": "#7a45c4"
+  },
+  "look": "3d",
+  "video_id": "KD7qNRO8IbM"
  }
 ]
