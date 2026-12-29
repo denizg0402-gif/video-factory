@@ -15,6 +15,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  woman:       # the second narrator: "woman S02" reads with women's voices and keeps the voice files in toy/voices/
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          grep -q "^woman" tests/voice_trigger.txt || exit 0
+          bash full_ffmpeg.sh && pip install -q -r requirements.txt
+          python -u tests/voice_audition.py 2>&1 | tee audition.txt; grep -q "words a minute" audition.txt
+          tar czf woman.tgz voice audition.txt
+          gh release view lab >/dev/null 2>&1 || gh release create lab --prerelease --title "Workbench" --notes "Test material, not a video."
+          gh release upload lab woman.tgz --clobber
+          bash save.sh "women's voices (Kokoro, Apache 2.0)" toy/voices
   read:
     runs-on: ubuntu-24.04
     timeout-minutes: 90

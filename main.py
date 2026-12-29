@@ -65,8 +65,9 @@ def told():
         print("::warning title=Memory::topics.json is damaged:", str(e)[:100])
     return [f"{x.get('brand') or ''} - {x.get('title') or ''}" for x in learn.load() if isinstance(x, dict)]
 
-# one narrator for every video: a recognisable voice builds a channel (and random voices look like a content farm)
+# one narrator for men, one for women, always the same two: a recognisable voice builds a channel (and random voices look like a content farm)
 NARRATOR = os.environ.get("NARRATOR_VOICE") or "en-US-AndrewNeural"  # empty GitHub variable = default
+NARRATORS = {"male": NARRATOR, "female": os.environ.get("NARRATOR_VOICE_FEMALE") or "en-US-AvaNeural"}      # (the web voices, only when ours fail)
 SHE = re.compile(r"\b(she|her|hers|herself)\b", re.I)
 HE = re.compile(r"\b(he|him|his|himself)\b", re.I)
 
@@ -111,10 +112,10 @@ def settle_gender(data):
 
 
 def narrator_for(data):
-    """One narrator for every video (owner, 24 Dec 2026: voice 3). The main character's gender only decides the picture. Until 26 Dec a
-    woman's story asked for a woman's voice, which our own voice package does not have: the web voice read the video."""
-    settle_gender(data)
-    return NARRATOR
+    """The person on the picture moves the lips, so the voice is hers or his (owner, 30 Dec 2026: a woman who speaks with a man's voice is
+    the silliest thing there is). Men's stories keep voice 3 of 24 Dec 2026. One video never has two voices."""
+    PIPER["gender"] = "female" if settle_gender(data) == "female" else "male"      # (our own voices and the simple backup follow it too)
+    return NARRATORS[PIPER["gender"]]
 
 
 FALLBACK_QUERIES = ["city skyline", "business meeting", "stock market screen", "busy street", "office work"]
@@ -523,13 +524,13 @@ def own_voice(texts, name, prefix, tail, moods, most=None):
     most: the length in seconds a Short should not pass; a longer one is read once more, up to a tenth faster."""
     if os.environ.get("NO_VOICEBOX"):
         return None
-    got = voicebox.read(name, texts, moods, WORK, prefix + "own_")
+    got = voicebox.read(name, texts, moods, WORK, prefix + "own_", who=PIPER["gender"])
     if not got:
         return None
     total = sum(x[1] for x in got)
     if most and total > most and name == "kokoro":
         pace = round(min(1.10, total / (most - 1)), 3)
-        quick = voicebox.read(name, texts, moods, WORK, prefix + "quick_", pace=pace)
+        quick = voicebox.read(name, texts, moods, WORK, prefix + "quick_", pace=pace, who=PIPER["gender"])
         if quick:
             print(f"voice: {total:.0f} s is long for a Short, read a little faster: {sum(x[1] for x in quick):.0f} s (pace {pace})")
             got = quick
@@ -541,7 +542,7 @@ def own_voice(texts, name, prefix, tail, moods, most=None):
         padded = wav.with_name(wav.stem + "_p.wav")
         run(["ffmpeg", "-y", "-i", str(wav), "-af", "apad", "-t", f"{length:.3f}", "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(padded)])
         out.append((words, length, padded))
-    print(f"voice: {name}")
+    print(f"voice: {name}, {PIPER['gender']}")
     return out
 
 

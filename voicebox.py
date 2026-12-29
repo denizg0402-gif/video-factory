@@ -210,14 +210,17 @@ def install(name, minutes=14):
         return False
 
 
-def read(name, texts, moods=(), out="work", prefix="voice_", minutes=None, pace=1.0):
-    """All scenes with one voice: [(words, seconds, wav path)] or None. Never a video with two voices."""
+def read(name, texts, moods=(), out="work", prefix="voice_", minutes=None, pace=1.0, who="male", voice=None):
+    """All scenes with one voice: [(words, seconds, wav path)] or None. Never a video with two voices, never a man's voice for a woman
+    (who): Chatterbox only has one voice, a man's."""
+    if who == "female" and name != "kokoro":
+        return None
     if not install(name):
         return None
     out = pathlib.Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     job = out / f"{prefix}job.json"
-    job.write_text(json.dumps({"engine": name, "texts": list(texts), "moods": list(moods), "out": str(out), "prefix": prefix, "pace": pace}), encoding="utf-8")
+    job.write_text(json.dumps({"engine": name, "texts": list(texts), "moods": list(moods), "out": str(out), "prefix": prefix, "pace": pace, "who": who, "voice": voice}), encoding="utf-8")
     words = sum(len(t.split()) for t in texts)
     limit = 60 * (minutes or max(15, words / 14))       # (measured: 100 words take 3.6 minutes with Chatterbox; twice that is the end)
     try:
