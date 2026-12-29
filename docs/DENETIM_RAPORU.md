@@ -116,3 +116,12 @@ Başlık ve açıklama dilleri nüfusa göre (Eurostat, 1 Ocak 2026): Almanca, F
 - Yeni konu türü "Tuhaf hamle" (THE STRANGE MOVE): birinin parayla yaptığı delice görünen şey, sebebi sonda söyleniyor. 29 gerçek konu, hepsinin Vikipedi makalesi kontrol edildi. Short'ların yaklaşık yarısı bu türden seçiliyor; sonrasına kendi izlenme sayıları karar verir.
 - Işık: sıcak alçak güneş, serin gölgeler, odalarda pencere ışığı; bazı sahnelerde önde bulanık yapraklar; kamera daha canlı süzülüyor.
 - 29 Aralık'ta bitmiş senaryolar "sınavı yapacak yapay zekâ boş değil" diye çöpe gidiyordu. Artık `bank/wait_*.json` olarak bekliyor ve bir sonraki vardiyanın ilk işi onların sınavı oluyor (bank.examine). Sınavsız senaryo yine asla videoya dönüşmez.
+
+## 15. 30 Aralık: ses ile resim birbirine uyuyor, saçma görüntülerin denetçisi
+- Artık iki sabit anlatıcı var: ana kişi erkekse am_michael (3 numaralı ses), kadınsa af_heart (`toy/voices/af_heart.pt`, Kokoro, Apache 2.0, kendi depomuzda). Bir videoda iki ses olmaz. Kadın sesi çalışmazsa yedeği de kadın sesidir.
+- Ana kişinin kadın mı erkek mi olduğuna seslendirilen kelimeler karar verir (she/he), yazarın tahmini değil.
+- Tek başına görünen yabancı kişi anlatıcıyla aynı cinsiyette; hikâye özellikle karşı cinsten birini anıyorsa o kişi ağzı kapalı görünür.
+- Yanındaki kişi yere ve cümleye uyar: ofiste aşçı sözleşme imzalamaz, çocuklara verilen şey silindir şapkalı adama gitmez, askerler asker gibi görünür, kendi mutfağında duran kimse aşçı olmaz.
+- Başka bir şey için söylenen renk ("duvar kâğıdı siyah oldu") hikâyenin eşyasını boyamaz.
+- 29 yeni eşya (puding, kule, ataş, kömür, buz, fıçı, patates, fare, kumaş, çay, yumurta, muz, at, satranç, taş para, pantolon, çorap ...): önceden bunların yerine para torbası çıkıyordu.
+- `toyplan.audit` her filmin planını çizimden önce bu kurallara göre kontrol eder ve düzeltir.

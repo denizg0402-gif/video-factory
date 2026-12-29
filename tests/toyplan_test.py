@@ -55,6 +55,7 @@ check("the toy box knows today's objects", json.loads(json.dumps(toyplan.vocab()
 drawable = models | set(objects.O)
 # 28 Dec 2026: a story about a pink pen showed a blue pen, and a car behind it
 check("a thing has the colour of the story", toyplan.paints("How Bic Turned a Pink Pen Into a Flop", ["The blue pen"], "pen") == {"pen": toyplan.HUES["pink"]} and toyplan.paints("x", ["It came in pink and purple."], "pen") == {"pen": toyplan.HUES["pink"]})
+check("a colour said about something else stays there", toyplan.paints("x", ["The smoke made the wallpaper black. You rolled this putty over it."], "dough") == {} and toyplan.paints("x", ["They made it pink."], "pen") == {"pen": toyplan.HUES["pink"]})
 check("sayings are no colours", toyplan.paints("x", ["The year ended in the red.", "He sold black market shoes.", "It was Black Friday."], "sneaker") == {} and toyplan.paints("", [None], None) == {})
 check("cars are only for stories about cars", bool(toyplan.CARS.search("A car dealer")) and not toyplan.CARS.search("The carpet of Oscar cartoons"))
 check("the opening words name the brand", main.hook_words("Bic", ["FOR HER", "MUSEUM OF FAILURE"]) == "Bic FOR HER\nMUSEUM OF FAILURE" and main.hook_words("KFC", ["KFC FOR CHRISTMAS?", ""]) == "KFC FOR CHRISTMAS?" and main.hook_words("", []) == "")
@@ -261,6 +262,11 @@ check("a lonely customer is of the narrator's kind", [_who("talk", "One customer
 check("a woman the words name is a woman, with closed lips", (lambda d: (d.get("who"), d.get("hush")))(_who("talk", "He asked his wife about it.")) == ("woman", True))
 check("a man in a man's story may move as he likes", _who("talk", "The workers went home.").get("hush") is False)
 check("'she' in the ladies' room is still the main person", not _who("talk", "She changed in the ladies' restroom.", me="female").get("who"))
+check("a teacher gives her clay to children, not to a millionaire", _who("give", "She gave the putty to her children.", me="female").get("other") == "youngman"
+      and _who("give", "She gave the putty to her children.", who="woman", me="female").get("other") == "youngman")
+_st["others"] = 0
+check("without a rival in the story nobody meets the man with the top hat", all(_who("two", "They talked.", place=p).get("other") for p in ("home", "lab", "office")))
+_st["others"] = 1
 _st["stars"] = {"Lizzie Magie"}
 check("the main person is introduced by herself", not _who("talk", "The real inventor was a woman named Lizzie Magie.", me="female").get("who") and _who("talk", "A scientist named Ann Lee agreed.", me="female").get("who") == "scientist")
 check("soldiers are soldiers, children are children", stagecraft.person("Soldiers ate it.") == "soldier" and stagecraft.person("She gave it to her children.") == "youngman")

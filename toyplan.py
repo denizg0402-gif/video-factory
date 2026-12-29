@@ -500,7 +500,7 @@ def sounds(shot):
 HUES = {"pink": "#ff6fae", "purple": "#8d5bd6", "violet": "#8d5bd6", "red": "#e5342b", "blue": "#2f7de1", "green": "#35a35a", "yellow": "#ffcf33", "orange": "#ff8a2a", "black": "#26262e", "white": "#f7f5f0",
         "gold": "#f2b632", "golden": "#f2b632", "silver": "#c3c9d4", "brown": "#8a5a34", "turquoise": "#2fb8ac", "teal": "#1f8f8a", "beige": "#e3cfa6", "grey": "#8d929e", "gray": "#8d929e"}
 _HUE = "|".join(HUES)
-_PAINTED = re.compile(rf"\b(?:came|comes?|sold|offered|painted|dyed|made|available|launched|turned|named)\b(?: \w+){{0,3}}? (?:in )?(?:bright |hot |light |dark |shocking )?({_HUE})\b(?! (?:friday|monday|market|flag|carpet|tape|house|card|light|ink|numbers?))", re.I)
+_PAINTED = re.compile(rf"\b(?:(?:came|comes?|sold|offered|painted|dyed|available|launched)\b(?: \w+){{0,3}}?|(?:made|turned)\b(?: it| them)?) (?:in )?(?:bright |hot |light |dark |shocking )?({_HUE})\b(?! (?:friday|monday|market|flag|carpet|tape|house|card|light|ink|numbers?))", re.I)
 _COLOURED = re.compile(rf"\b({_HUE})\b(?! (?:friday|monday|market|flag|tape))(?:,? (?:and|or) (?:{_HUE}))?(?: (?!and\b|the\b|of\b|in\b|with\b|his\b|her\b|to\b|for\b|on\b|at\b|or\b|from\b|became\b|was\b|is\b)[\w'-]+)? (?P<noun>[a-z]+)\b", re.I)
 _DIRECT = re.compile(rf"\b({_HUE})\b(?! (?:friday|monday|market|flag|tape))(?:,? (?:and|or) (?:{_HUE}))? (?P<noun>[a-z]+)\b", re.I)
 
@@ -554,6 +554,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
     w, h = (1080, 1920) if vertical else (1920, 1080)
     shots, offset = [], 0.0
     whole = " ".join([title] + [str(s.get("narration") or "") for s in scenes])
+    state["rival"] = bool(cast.get("rival"))
     pairs = re.findall(r"\b[A-Z][a-z]+ [A-Z][a-z]+\b", " ".join(str(s.get("narration") or "") for s in scenes))
     state["stars"] = {n for n in pairs if pairs.count(n) >= 2 or (vertical and state.get("main") == "female" and pairs.count(n) == 1 and n == pairs[0])}
     tour = stagecraft.Tour(rnd, story=stagecraft.relevance(whole))
@@ -762,13 +763,14 @@ def _people(d, here, state, rnd, place=""):
     if d["act"] not in TWO:
         who = stagecraft.fits(who, here[1])
     if who == "woman" and me == "female" and not stagecraft.OTHER_WOMAN.search(here[1]):
-        who = ""                            # (26 Dec 2026: half of Beatrix Potter's film showed another woman, because the text said 'she')
+        who = next((w for r, w in stagecraft.WHO if w != "woman" and d["act"] in TWO and r.search(here[1])), "")                           # (26 Dec 2026: half of Beatrix Potter's film showed another woman, because the text said 'she')
     if who and stagecraft.PEOPLE.get(who, {}).get("gender") == me and any(n in here[1] for n in state.get("stars") or ()):
         who = ""                            # ('The real inventor was a woman named Lizzie Magie': that is the main person herself, not some scientist)
     if d["act"] in TWO:
         if d.get("how") != "fight" and who:
             d["other"] = who
-        elif d.get("how") != "fight" and d["act"] != "podium" and state["others"] % 2:
+        elif d.get("how") != "fight" and d["act"] not in ("podium", "giant") and (state["others"] % 2 or not state.get("rival")):
+            # (the stranger with the top hat is only a rival; whoever gets, takes or talks is somebody who belongs there)
             d["other"] = stagecraft.partner(d.get("place", ""), d.get("how"), rnd, state["who"])
         state["others"] += 1
         state["who"] = d.get("other", "")
