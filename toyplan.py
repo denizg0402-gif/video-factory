@@ -201,6 +201,22 @@ def look3d(look):
     return out
 
 
+GOING = re.compile(r"\b(fl(?:y|ew|own|ight|ights|ying)|dr(?:ive|ove|iven|iving)|travel\w*|trips?|journey|sail\w*|ship(?:s|ped|ping)?|rode|ride|riding|mov(?:e|ed|ing)|went|go(?:es|ing)?|came|come|cross\w*|carr(?:y|ied)|deliver\w*|arriv\w*|"
+                   r"left|leave|escap\w*|return\w*|toured?|abroad|overseas|export\w*|import\w*|roads?|sea|ocean|miles|airports?|airlines?)\b", re.I)
+DRINKS = re.compile(r"\b(soda|cola|coke|coca|pepsi|beers?|drinks?|drank|fanta|sprite|red bull|energy drink|lemonade|juice|tuna|soup)\b", re.I)
+
+
+def _sober(d, said, whole, thing):
+    """What the storyboard wishes, checked by common sense (30 Dec 2026: 'people changed to oil and gas' was shown as a ride on a fighter jet,
+    and Play-Doh came in a can of soda)."""
+    for k in ("name", "name2"):
+        if d.get(k) == "can" and thing and thing != "can" and not DRINKS.search(whole):
+            d[k] = thing
+    if d["act"] == "travel" and not GOING.search(said) and str(d.get("name") or "-") not in said.lower() and d.get("name") != thing:
+        d["act"] = "walk"
+        d.pop("name", None)
+
+
 def audit(plan):
     """The last look at a film before it is drawn: things that would look silly, found by code. Returns what it had to repair."""
     me, said = plan["main"].get("gender") or "male", []
@@ -664,7 +680,8 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
                 d = dict(shots[0], ending=True) if shots and shots[0]["act"] == "loop" else dict(act="talk", emo2=emo, at=0.4, **base)
             else:
                 d = dict(base, **d)
-                here = _here(spots, a, b, sec)
+                here = _here(spots, a, b, sec) if d["act"] in ("talk", "walk", "group", "loop", "open") else _here(spots, a + d.get("at", 0.0), min(b, a + d.get("at", 0.0) + 0.4), sec)
+                _sober(d, here[1], whole, thing)
                 if d["act"] in STUDIO:
                     state["stage"] += 1
                     c = STAGES[state["stage"] % len(STAGES)]

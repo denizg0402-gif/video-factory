@@ -274,6 +274,10 @@ check("nobody signs a contract with a cook", all(stagecraft.PEOPLE[stagecraft.pa
 check("whoever stands there belongs there", {stagecraft.partner("home", "talk", random.Random(k)) for k in range(30)} == {"woman", "oldman", "youngman"})
 check("a kitchen makes nobody a cook", stagecraft.hat_for("kitchen", "She stood in her kitchen.") is None and stagecraft.hat_for("kitchen", "He wrote the recipe down.")[0] == "chef" and stagecraft.hat_for("factory", "")[0] == "hardhat")
 check("every person has a twin", all(stagecraft.PEOPLE[stagecraft.like(r, g)]["gender"] == g for r in stagecraft.ROLES for g in ("male", "female")))
+_d = [dict(act="travel", name="jet"), dict(act="travel", name="jet"), dict(act="give", name="can"), dict(act="give", name="can")]
+for _x, _s, _w in zip(_d, ("Then people changed to oil and gas.", "He flew to Japan.", "She gave it away.", "She gave it away."), ("", "", "It was a putty.", "It was a soda.")):
+    toyplan._sober(_x, _s, _w, "dough")
+check("nobody rides a jet because people changed to oil, and putty comes in no soda can", [(x["act"], x.get("name")) for x in _d] == [("walk", None), ("travel", "jet"), ("give", "dough"), ("give", "can")], _d)
 _p = {"main": {"gender": "male"}, "roles": stagecraft.PEOPLE, "shots": [dict(id=0, act="talk", who="woman", voice=[0.5]), dict(id=1, act="two", how="deal", other="chef"), dict(id=2, act="talk", who="nobody")]}
 check("the last look repairs what looks silly", len(toyplan.audit(_p)) == 4 and _p["shots"][0]["voice"] is None and _p["shots"][0]["hush"] and _p["shots"][1]["other"] == "rich" and "who" not in _p["shots"][2]
       and toyplan.audit(_p) == [])
