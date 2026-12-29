@@ -7,7 +7,7 @@ import agents  # noqa: E402
 import story_seeds  # noqa: E402
 
 for angles, brand, topic, wiki in story_seeds.SEEDS:
-    if "EVERYDAY" in angles:
+    if "STRANGE" in angles:
         p = agents._wiki({"action": "query", "prop": "extracts", "explaintext": 1, "titles": wiki, "redirects": 1})["query"]["pages"][0]
         text = p.get("extract") or ""
         print(f"{len(text):6d} {'MISSING' if p.get('missing') else p.get('title')} | {brand} | {topic} | {' '.join(text[:150].split())}")

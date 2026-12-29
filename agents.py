@@ -55,6 +55,8 @@ TITLE_FRAMES = (
     "When the story explains an everyday thing instead of one brand, the thing takes the place of the brand, and the title asks what everybody "
     "has wondered for a second, as a statement: 'Why Movie Theaters Need You to Buy Popcorn', 'Why Airlines Sell More Tickets Than Seats', 'The Real Reason "
     "Shopping Carts Got So Big'.\n"
+    "When the story is about something strange a person did, the title names the strange act and keeps the reason back: 'The Man Who Bought 12,000 "
+    "Puddings', 'Why a Town Paid for Rat Tails', 'He Put Guards Around His Potatoes'.\n"
 )
 
 # An invented story, only to show the rhythm: one object, one want, one obstacle, dry jokes that come out of the
@@ -1677,7 +1679,8 @@ ANGLE_TAGS = {"THE COLLAPSE": ["business failure", "how a company failed"], "THE
               "THE HIDDEN MACHINE": ["how it works", "business model explained"],
               "WENT HILARIOUSLY WRONG": ["marketing fails", "business fails"],
               "THE ABSURD DETAIL": ["weird business facts", "business trivia"],
-              "THE EVERYDAY QUESTION": ["why things are the way they are", "how it really works"]}
+              "THE EVERYDAY QUESTION": ["why things are the way they are", "how it really works"],
+              "THE STRANGE MOVE": ["true story", "strange but true"]}
 _STOP = {"the", "a", "an", "of", "and", "how", "why", "what", "that", "this", "to", "in", "on", "for", "with", "its",
          "was", "is", "it", "from", "by", "at", "who", "when", "into", "almost", "nearly"}
 

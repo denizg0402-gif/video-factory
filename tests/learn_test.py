@@ -49,6 +49,12 @@ check("shorts and long kept apart", learn.angle_weights(A, "short", hist)[A[2]] 
 hist.append({"kind": "long", "angle": A[2]})
 rng = random.Random(1)
 picks = [learn.pick_angle(A, "long", hist, rng, quiet=True) for _ in range(300)]
+_sh = sum("STRANGE" in learn.pick_angle(A, "short", [], random.Random(k), quiet=True) for k in range(900)) / 900
+check("nearly every second Short is about something strange somebody did", 0.36 < _sh < 0.56, _sh)
+_S = next(x for x in A if "STRANGE" in x)
+_h = [{"kind": "short", "angle": A[k % 4], "views": 100, "age_days": 20} for k in range(12)]
+_w = lambda v: learn.angle_weights(A, "short", _h + [{"kind": "short", "angle": _S, "views": v, "age_days": 20}] * 2)[_S]  # noqa: E731
+check("it keeps its share when it is watched, and loses it when it is not", _w(100) > 3 and _w(1000) > 8 and _w(5) < 1.6, (_w(100), _w(1000), _w(5)))
 check("a third or so of the long videos asks an everyday question, Shorts seldom", 0.25 < sum("EVERYDAY" in learn.pick_angle(A, "long", [], random.Random(k), quiet=True) for k in range(900)) / 900 < 0.45
       and sum("EVERYDAY" in learn.pick_angle(A, "short", [], random.Random(k), quiet=True) for k in range(900)) / 900 < 0.12)
 check("never repeats the last angle", A[2] not in picks)

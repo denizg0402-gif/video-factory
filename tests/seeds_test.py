@@ -44,6 +44,8 @@ _c2 = story_seeds.candidates("THE BIG MISTAKE: x", _used, agents.is_repeat, _d.d
 check("after the trend window the normal mix is back", not any("Late-Fee" in c["topic"] for c in _c2))
 
 _e = [story_seeds.candidates("THE EVERYDAY QUESTION: x", [], agents.is_repeat, _d.date(2027, 2, 10).toordinal(), 30, niche=n) for n in ("business", "money", "tech")]
+_s = [story_seeds.candidates("THE STRANGE MOVE: x", [], agents.is_repeat, _d.date(2027, 2, 10).toordinal(), 40, niche=n, known_first=True) for n in ("business", "tech")]
+check("strange moves come on every shelf", all(len(x) >= 25 and all("STRANGE" in c["angles"] for c in x) for x in _s), [len(x) for x in _s])
 check("everyday questions come on every shelf", all(len(x) >= 22 and all("EVERYDAY" in c["angles"] for c in x) for x in _e))
 
 sys.exit(1 if FAILS else 0)

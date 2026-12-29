@@ -182,12 +182,14 @@ SHAPE_SHORT = """THE SHAPE (YouTube Short, 35 to 40 seconds, 6 scenes)
 - Every sentence is something one can SEE: a person does something with a thing (toy figures will act it out). Not "demand increased",
   but "people stood in line around the block". Not "they had doubts", but "they sent it back".
 - Use only 4 or 5 facts: the ones that make ONE story. Everything else stays on the sheet, also when it is interesting.
-- Scene 1: the most unbelievable true thing, in a first sentence of at most 13 words that anybody understands without knowing the story.
-- Scene 1 must leave the viewer with a question he wants answered; if it already tells everything, he swipes on.
+- Scene 1: the strangest true thing somebody DID, in a first sentence of 7 to 13 words that anybody understands without knowing the story.
+- HOLD THE REASON BACK. Scene 1 shows the act and never says why; the viewer stays to find out. The reason comes in scene 4 or 5, not before.
+  If scene 1 already tells everything, he swipes on.
 - Scene 2 (seconds 5 to 15) is where most viewers leave, so the story starts there at once: one person wants something and does something.
   Never a statistic, never background, never "millions of people do this every year": a number that proves the story comes later.
   (Measured on our KFC Short: half of the viewers left while scene 2 gave numbers; the rest stayed from the moment "So why chicken?" was asked.)
-- Scene 2 also shows why it made perfect sense to them. Scenes 3-4: what happened instead, step by step. Scene 5: how it
+- Scenes 2-4 climb: every scene is stranger than the one before (three steps are best). If the facts name somebody who laughed, refused or warned, let
+  him do it on the screen; never invent him. Then the reason, once, so simply that a child gets it. Scene 5: how it
   ended, with the best number or the best joke. Scene 6: one short thought or question, and a last unfinished half-sentence that runs
   straight into the first sentence of scene 1, because the Short plays in a loop."""
 

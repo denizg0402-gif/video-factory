@@ -23,6 +23,7 @@ ANGLES = [
     "WENT HILARIOUSLY WRONG: a real business plan, launch or ad that backfired in a funny way",
     "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
     "THE EVERYDAY QUESTION: something everybody has seen in a shop, on a plane or at home, why it really works that way and who earns money with it",
+    "THE STRANGE MOVE: somebody did something with money that looked insane, and the reason behind it was clever, crooked or both",
 ]
 
 # Until our own numbers speak: the business videos with 10 to 13 million views on the biggest 3D channel are one mistake with a huge
@@ -32,8 +33,10 @@ PRIOR = {"THE BIG MISTAKE": 1.6, "WENT HILARIOUSLY WRONG": 1.5, "THE ABSURD DETA
 # 27 Dec 2026, seen by the owner: a small channel with drawn still pictures got 394,000, 104,000 and 93,000 views in three weeks for LONG videos about
 # things everybody has met and nobody has thought about, while its Shorts got 40 to 70. Our long brand histories got 0 to 11. A long video is chosen
 # by its question, so about every third one asks such a question; our own numbers decide how it goes on.
-PRIOR_LONG = {"THE EVERYDAY QUESTION": 6.0}
-PRIOR_SHORT = {"THE EVERYDAY QUESTION": 0.7}
+PRIOR_LONG = {"THE EVERYDAY QUESTION": 6.0, "THE STRANGE MOVE": 1.2}
+# 29 Dec 2026: the 15 newest Shorts of the most watched cartoon-story channel (497,000 to 33 million views) name no brand at all. Each one is a strange thing
+# somebody did, with the reason held back. Our own best one (KFC at Christmas, 1,290) was such a story too; the brand histories after it got 75 to 150.
+PRIOR_SHORT = {"THE EVERYDAY QUESTION": 0.9, "THE STRANGE MOVE": 9.0}
 
 MIN_AGE_DAYS = 7  # views are compared after a video has had a week
 
@@ -110,11 +113,13 @@ def angle_weights(angles, kind, items=None):
     w = {}
     for a in angles:
         v = [worth(x) for x in done if x.get("angle") == a]
+        head = a.split(":")[0]
+        first = (PRIOR_LONG if kind == "long" else PRIOR_SHORT).get(head, PRIOR.get(head, 1.0))
         if len(v) >= 2 and base > 0:
-            w[a] = max(0.4, min(2.5, _median(v) / base))
+            # (a kind that starts with a big share keeps it when it is watched as much as the others, and loses it when it is not)
+            w[a] = max(0.4, min(2.5, _median(v) / base)) * max(1.0, first / 2.5)
         else:
-            head = a.split(":")[0]
-            w[a] = (PRIOR_LONG if kind == "long" else PRIOR_SHORT).get(head, PRIOR.get(head, 1.0))
+            w[a] = first
     return w
 
 

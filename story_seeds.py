@@ -229,6 +229,37 @@ SEEDS = [
     (("ABSURD",), "Kleenex", "Kleenex Was Made to Remove Makeup", "Kleenex"),
     (("ABSURD",), "WD-40", "WD-40 Got Its Name From 39 Failures", "WD-40"),
     (("ABSURD",), "Slinky", "The Slinky Was a Ship Spring", "Slinky"),
+    # THE STRANGE MOVE: somebody did something with money that looked insane; the reason is held back (29 Dec 2026). The second word is what viewers
+    # recognise, not a brand: it stands on the cover and is said in the first scene
+    (("STRANGE",), "Pudding", "The Man Who Bought 12,000 Puddings to Fly for Free", "David Phillips (entrepreneur)"),
+    (("STRANGE",), "Lottery", "The Retired Couple Who Found a Hole in the Lottery", "Cash WinFall"),
+    (("STRANGE",), "Eiffel Tower", "The Man Who Sold the Eiffel Tower and Came Back to Sell It Again", "Victor Lustig"),
+    (("STRANGE",), "Pixels", "The Student Who Sold a Million Pixels for a Dollar Each", "The Million Dollar Homepage"),
+    (("STRANGE",), "Paperclip", "The Man Who Traded One Red Paperclip for a House", "One red paperclip"),
+    (("STRANGE",), "Airline ticket", "The Airline That Sold Unlimited First-Class Flights for Life", "AAirpass"),
+    (("STRANGE",), "Coal", "The Man Who Shipped Coal to a Coal Town and Got Rich", "Timothy Dexter"),
+    (("STRANGE",), "Fake country", "The Man Who Sold Land in a Country That Did Not Exist", "Gregor MacGregor"),
+    (("STRANGE",), "Ice", "The Man Who Shipped Ice to the Caribbean", "Frederic Tudor"),
+    (("STRANGE",), "Game show", "The Ice Cream Truck Driver Who Memorized a Game Show", "Michael Larson"),
+    (("STRANGE",), "Salad oil", "The Tanks of Salad Oil That Were Full of Water", "Salad oil scandal"),
+    (("STRANGE",), "Brooklyn Bridge", "The Man Who Kept Selling the Brooklyn Bridge", "George C. Parker"),
+    (("STRANGE",), "Potatoes", "Why He Put Guards Around His Potatoes", "Antoine-Augustin Parmentier"),
+    (("STRANGE",), "Rat tails", "The City That Paid for Rat Tails and Got More Rats", "Great Hanoi Rat Massacre"),
+    (("STRANGE",), "Silk", "The Monks Who Hid a Fortune Inside Their Walking Sticks", "Smuggling of silkworm eggs into the Byzantine Empire"),
+    (("STRANGE",), "Tea", "The Man Who Shaved His Head to Steal China's Tea", "Robert Fortune"),
+    (("STRANGE",), "Aluminum", "When Aluminum Was Worth More Than Gold", "History of aluminium"),
+    (("STRANGE",), "Purple", "The Teenager Who Made Purple by Accident", "William Henry Perkin"),
+    (("STRANGE",), "Fake town", "The Fake Town on a Map That Became Real", "Agloe, New York"),
+    (("STRANGE",), "Stone money", "The Island Where Money Is Too Heavy to Move", "Rai stones"),
+    (("STRANGE",), "Golden egg", "The Scrap Dealer Who Almost Melted a Fortune", "Third Imperial Egg"),
+    (("STRANGE",), "Old wine", "The Man Who Made Old Wine in His Kitchen", "Rudy Kurniawan"),
+    (("STRANGE",), "Banana", "Why Somebody Paid Millions for a Banana on a Wall", "Comedian (artwork)"),
+    (("STRANGE",), "Diamond", "Why He Sent the World's Most Famous Diamond by Mail", "Hope Diamond"),
+    (("STRANGE",), "Rubber", "The Man Who Took 70,000 Seeds and Ruined an Empire", "Henry Wickham (explorer)"),
+    (("STRANGE",), "Tiny country", "The Family That Started a Country on a Rusty Sea Fort", "Principality of Sealand"),
+    (("STRANGE",), "Casino", "The Man Who Broke the Bank at Monte Carlo", "Charles Wells (gambler)"),
+    (("STRANGE",), "Horse", "The Horse That Could Do Math and Fooled the Experts", "Clever Hans"),
+    (("STRANGE",), "Chess machine", "The Chess Machine With a Man Inside", "Mechanical Turk"),
     # THE EVERYDAY QUESTION: everybody has met it, nobody knows why (27 Dec 2026)
     (("EVERYDAY",), "Airlines", "Why Airlines Sell More Tickets Than Seats", "Overselling"),
     (("EVERYDAY",), "Casinos", "Why Casinos Are Built So You Forget the Time", "Casino"),
@@ -347,7 +378,7 @@ def niche_pool(niche):
 def angle_key(angle):
     """'THE BIG MISTAKE: ...' -> 'MISTAKE'; 'WENT HILARIOUSLY WRONG: ...' -> 'WRONG'."""
     head = str(angle or "").split(":")[0].upper()
-    for key in ("EVERYDAY", "MISTAKE", "WRONG", "COLLAPSE", "COMEBACK", "RIVALRY", "GAMBLE", "RISE", "MACHINE", "NUMBERS",
+    for key in ("EVERYDAY", "STRANGE", "MISTAKE", "WRONG", "COLLAPSE", "COMEBACK", "RIVALRY", "GAMBLE", "RISE", "MACHINE", "NUMBERS",
                 "ABSURD"):
         if key in head:
             return key
@@ -393,7 +424,7 @@ def candidates(angle, used, is_repeat, day_seed=0, limit=3, niche="business", kn
     import datetime
     import random
     key = angle_key(angle)
-    if key == "EVERYDAY":          # (these stories live in the core list, whatever today's shelf is)
+    if key in ("EVERYDAY", "STRANGE"):          # (these stories live in the core list, whatever today's shelf is)
         niche = "business"
     base = niche_pool(niche)
     pool = [s for s in base if key in s[0]] or []
