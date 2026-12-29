@@ -14,7 +14,7 @@
   "video_id": "NNnSHo8qo8I",
   "views": 2,
   "likes": 1,
-  "age_days": 11,
+  "age_days": 12,
   "watched_pct": 0.0,
   "watched_sec": 0,
   "subs_gained": 0
@@ -28,9 +28,9 @@
   "brand": "Coca-Cola",
   "niche": "business",
   "video_id": "piKpGdapp5M",
-  "views": 772,
+  "views": 773,
   "likes": 9,
-  "age_days": 10,
+  "age_days": 11,
   "watched_pct": 36.8,
   "watched_sec": 19,
   "subs_gained": 1,
@@ -55,7 +55,7 @@
   "video_id": "z9sDyhk604s",
   "views": 2,
   "likes": 1,
-  "age_days": 9,
+  "age_days": 10,
   "watched_pct": 9.0,
   "watched_sec": 48,
   "subs_gained": 0
@@ -74,9 +74,9 @@
   "brand": "Tyco",
   "niche": "business",
   "video_id": "QlxFYLFMzmI",
-  "views": 1179,
+  "views": 1180,
   "likes": 15,
-  "age_days": 8,
+  "age_days": 9,
   "watched_pct": 49.1,
   "watched_sec": 27,
   "subs_gained": 0,
@@ -101,7 +101,7 @@
   "video_id": "gTIyctHjk2c",
   "views": 1,
   "likes": 1,
-  "age_days": 7,
+  "age_days": 8,
   "watched_pct": 0.3,
   "watched_sec": 1,
   "subs_gained": 0
@@ -118,9 +118,9 @@
   "brand": "CCA and B",
   "niche": "business",
   "video_id": "_j52DEOXdFE",
-  "views": 440,
+  "views": 441,
   "likes": 4,
-  "age_days": 6,
+  "age_days": 7,
   "watched_pct": 28.5,
   "watched_sec": 15,
   "subs_gained": 0,
@@ -140,7 +140,7 @@
   "video_id": "gV4IMbVYvgM",
   "views": 7,
   "likes": 1,
-  "age_days": 5,
+  "age_days": 6,
   "watched_pct": 3.3,
   "watched_sec": 19,
   "subs_gained": 1
@@ -158,9 +158,9 @@
   "niche": "business",
   "look": "3d",
   "video_id": "tRqkT1qcFBc",
-  "views": 1289,
+  "views": 1290,
   "likes": 19,
-  "age_days": 4,
+  "age_days": 5,
   "begins": "In Japan, Christmas dinner often looks like this. A bucket of fried chicken. Ordered weeks ago. About 3.6 million families do it every year. But very few people in Japan are Christian. So why chicken? One store manager had an idea. In one version of the story, foreigners",
   "kept15": 50.8,
   "leave_at": 6.6,
@@ -194,7 +194,7 @@
   "video_id": "U4np23j8gqs",
   "views": 11,
   "likes": 0,
-  "age_days": 3,
+  "age_days": 4,
   "watched_pct": 52.3,
   "watched_sec": 293,
   "subs_gained": 0
@@ -223,9 +223,9 @@
   },
   "look": "3d",
   "video_id": "cV1K3RCObTI",
-  "views": 74,
+  "views": 75,
   "likes": 0,
-  "age_days": 2,
+  "age_days": 3,
   "watched_pct": 35.8,
   "watched_sec": 17,
   "subs_gained": 0
@@ -252,12 +252,15 @@
   },
   "look": "3d",
   "video_id": "drhjQQALZLw",
-  "views": 150,
+  "views": 151,
   "likes": 1,
-  "age_days": 2,
+  "age_days": 3,
   "watched_pct": 45.2,
   "watched_sec": 20,
-  "subs_gained": 0
+  "subs_gained": 0,
+  "kept15": 37.5,
+  "leave_at": 6.0,
+  "kept_on": "2026-12-29"
  },
  {
   "date": "2026-12-27",
@@ -283,9 +286,9 @@
   },
   "look": "3d",
   "video_id": "9FxnRsNIAeA",
-  "views": 2,
+  "views": 4,
   "likes": 0,
-  "age_days": 1
+  "age_days": 2
  },
  {
   "date": "2026-12-28",
@@ -311,9 +314,9 @@
   },
   "look": "3d",
   "video_id": "3je416rNkiE",
-  "views": 76,
+  "views": 134,
   "likes": 0,
-  "age_days": 0
+  "age_days": 1
  },
  {
   "date": "2026-12-29",
@@ -339,6 +342,9 @@
    "palette": "#7a45c4"
   },
   "look": "3d",
-  "video_id": "KD7qNRO8IbM"
+  "video_id": "KD7qNRO8IbM",
+  "views": 0,
+  "likes": 0,
+  "age_days": 0
  }
 ]
