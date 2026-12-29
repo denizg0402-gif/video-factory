@@ -487,6 +487,20 @@ def paints(title, narrations, thing=None):
 CARS = re.compile(r"\b(cars?|automobiles?|vehicles?|trucks?|vans?|suvs?|sedans?|dealerships?|drivers?|ferrari|lamborghini|toyota|tesla|volkswagen|chevrolet|cadillac|chrysler|bmw|honda|nissan|porsche|ford motor)\b", re.I)
 
 
+LEAFY = {"street", "suburb", "village", "market", "university", "hotel", "museum", "townhall", "forest", "camp", "farm", "harvest", "home", "restaurant", "cafe", "office", "headquarters", "city", "fair"}
+
+
+def depth(shots, covers=()):
+    """Where the sun comes from (in a room through a window), and in about every third suitable shot leaves right before the lens (29 Dec 2026)."""
+    since = 2
+    for s in [*shots, *covers]:
+        s["inside"] = s.get("place") in stagecraft.INDOOR and s.get("place") != "studio"
+    for s in shots:
+        since += 1
+        if since > 2 and s.get("act") in ("talk", "two", "walk", "crowd", "stroll") and s.get("place") in LEAFY and s.get("frame") in (None, "medium", "wide") and not s.get("zoom"):
+            s["near"], since = "leaves", 0
+
+
 def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, vertical=True, profile="4k60", cover_lines=()):
     """scenes and voiced = [(words, seconds, wav)] of the video in order. levels: loudness 0..1 per picture of the film.
     A scene {'card': title, 'number': n} without words is the card of a new chapter.
@@ -667,6 +681,7 @@ def build(scenes, voiced, cast, title, brand="", cover_objects=(), levels=None, 
         if how_ == "hold":
             covers[-1]["hat"] = ["none", "#000000"]          # (the thing is over his head: a tall hat would push it out of the picture)
     looks = [look3d(rig.clean_look({}, seed * 3 + k, gender="random")) for k in range(6)]
+    depth(shots, covers)
     plan = {"fps": fps, "w": w, "h": h, "frames": n_all, "title": title, "samples": how["samples"], "cover_samples": 24, "scale": how["scale"][k_], "base": how["base"][k_], "out": [w * how["out"], h * how["out"]], "profile": profile,
             "bands": [[255, 255, 255], _rgb(shots[0].get("accent") or "#ffd23e"), _rgb(colors[0])], "main": look3d(cast["main"].look),
             "rival": look3d(cast["rival"].look) if cast.get("rival") else look3d(rig.clean_look({"hat": "top"}, seed + 5)), "crowd": looks, "roles": stagecraft.ROLES, "shots": shots + covers, "covers": len(covers),

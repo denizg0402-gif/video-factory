@@ -130,15 +130,15 @@ def camera(s, frame=None, x=0.0, z=None, move=None, y=0.0, turn=0.0, d=None, up=
         q = min(1.0, max(0.0, t / s.sec))
         k, yaw, dz, dx = 1.0, turn, 0.0, 0.0
         if move == "in":
-            k = 1 - 0.13 * A.ease(q)
+            k = 1 - 0.17 * A.ease(q)
         elif move == "out":
             k = 0.84 + 0.20 * A.out(q)
         elif move == "orbit":
-            yaw += side * (-11 + 22 * q)
+            yaw += side * (-14 + 28 * q)
         elif move == "rise":
             dz = -0.55 + 0.75 * A.ease(q)
         elif move == "side":
-            dx = side * (-0.28 + 0.56 * q)
+            dx = side * (-0.38 + 0.76 * q)
         elif move == "punch":     # quick push at the key moment
             k = 1 - 0.05 * q - 0.17 * A.out((t - s.at) / 0.22) if t > s.at else 1 - 0.05 * q
         shake = 0.0
@@ -1587,8 +1587,8 @@ import acts2  # noqa: E402  (it needs what stands above)
 ACTS.update(acts2.ACTS2)
 
 
-def near(s, kind):
-    """Something out of focus right before the lens, in a lower corner: the eye sees how deep the place is, and it slides past when the camera moves.
+def near(s):
+    """Leaves out of focus right before the lens, in a lower corner: the eye sees how deep the place is, and it slides past when the camera moves.
     It never reaches the middle, where the face and the captions are."""
     cam = bpy.context.scene.camera
     if not cam:
@@ -1600,15 +1600,11 @@ def near(s, kind):
     base = cam.matrix_world @ Vector((side * wide * d * 0.98, -high * d * 1.02, -d))
     j = T.joint("near", tuple(base))
     rnd = random.Random(s.d.get("seed", 1))
-    if kind == "leaves":
-        tones = ["#2f8a4e", "#3fa45c", "#246f44"]
-        for k in range(9):
-            a = math.pi * (0.10 + 0.80 * k / 8) + rnd.uniform(-0.1, 0.1)
-            r = rnd.uniform(0.20, 0.34)
-            T.ball((r * 0.55, 0.03, 0.055), T.mat(tones[k % 3], 0.6), j, (math.cos(a) * r * 0.55, rnd.uniform(-0.06, 0.06), math.sin(a) * r * 0.55), (0, -a, 0), n=16)
-    else:                                                        # a warm lamp
-        T.ball(0.11, T.mat("#ffd58a", 0.5, glow=2.6), j, (0, 0, 0.10), n=20)
-        T.lathe([(0.02, -0.4), (0.02, 0.0), (0.05, 0.02)], T.mat("#5a4632", 0.5), j, n=16)
+    tones = ["#2f8a4e", "#3fa45c", "#246f44"]
+    for k in range(9):
+        a = math.pi * (0.10 + 0.80 * k / 8) + rnd.uniform(-0.1, 0.1)
+        r = rnd.uniform(0.20, 0.34)
+        T.ball((r * 0.55, 0.03, 0.055), T.mat(tones[k % 3], 0.6), j, (math.cos(a) * r * 0.55, rnd.uniform(-0.06, 0.06), math.sin(a) * r * 0.55), (0, -a, 0), n=16)
 
 
 def build(d, vertical=True):
@@ -1618,7 +1614,7 @@ def build(d, vertical=True):
     moving = S.build(d.get("place", "studio"), d.get("mood", "day"), d.get("set_seed", 1), s.colors, d.get("festive", False))
     act = ACTS.get(d["act"], talk)(s)
     if d.get("near"):
-        near(s, d["near"])
+        near(s)
 
     def update(t):
         if moving:
