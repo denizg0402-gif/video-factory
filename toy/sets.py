@@ -20,8 +20,21 @@ MOODS = {"day": ("#fff3df", "#cfe0ff", "#ffffff", "#dcecff", 0.62, ("#d8f1ff", "
          "cold": ("#eaf3ff", "#b8d3ff", "#8fc1ff", "#b9cdea", 0.52, ("#c9dcf2", "#8fb0d8", "#5a7db5"))}
 
 
+# A low warm sun against cool shadows (29 Dec 2026: the measured look of the cartoon Shorts that hold viewers best; ours was evenly lit and flat).
+# key, fill, rim, world colour, world strength, power of key, fill and rim
+SUN = {"day": ("#ffdcaa", "#aebcff", "#ffe0b0", "#c3cfff", 0.50, 610, 62, 430),
+       "warm": ("#ffcf96", "#c9a8e8", "#ffa860", "#e2b8c8", 0.42, 590, 66, 420),
+       "gold": ("#ffd489", "#d8b0d0", "#ffbe4a", "#f0cfa8", 0.46, 610, 64, 440),
+       "cold": ("#f1f5ff", "#9dbcff", "#a9d0ff", "#a9c0ea", 0.46, 540, 80, 380)}
+FLAT = False
+
+
 def lights(mood="day", power=1.0):
     key, fill, rim, world, strength, _sky = MOODS.get(mood, MOODS["day"])
+    kp, fp, rp, size = 400, 110, 260, 1.8
+    if mood in SUN and not FLAT:
+        key, fill, rim, world, strength, kp, fp, rp = SUN[mood]
+        size = 1.0
 
     def area(loc, rot, size, energy, color):
         la = bpy.data.lights.new("a", "AREA")
@@ -30,9 +43,9 @@ def lights(mood="day", power=1.0):
         bpy.context.scene.collection.objects.link(ob)
         ob.location, ob.rotation_euler = loc, tuple(D(v) for v in rot)
         return ob
-    area((-2.6, -3.4, 4.2), (45, 0, -36), 1.8, 400, key)
-    area((3.4, -2.6, 2.6), (62, 0, 54), 3.2, 110, fill)
-    area((1.9, 2.3, 3.5), (-58, 0, -34), 1.2, 260, rim)      # from behind: a bright edge on hair and shoulders
+    area((-2.6, -3.4, 4.2), (45, 0, -36), size, kp, key)
+    area((3.4, -2.6, 2.6), (62, 0, 54), 3.2, fp, fill)
+    area((1.9, 2.3, 3.5), (-58, 0, -34), 1.2, rp, rim)      # from behind: a bright edge on hair and shoulders
     area((-2.1, 2.3, 3.3), (-58, 0, 40), 1.0, 120, rim)
     w = bpy.data.worlds.new("w")
     bpy.context.scene.world = w

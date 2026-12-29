@@ -1587,11 +1587,38 @@ import acts2  # noqa: E402  (it needs what stands above)
 ACTS.update(acts2.ACTS2)
 
 
+def near(s, kind):
+    """Something out of focus right before the lens, in a lower corner: the eye sees how deep the place is, and it slides past when the camera moves.
+    It never reaches the middle, where the face and the captions are."""
+    cam = bpy.context.scene.camera
+    if not cam:
+        return
+    bpy.context.view_layer.update()
+    side = 1 if s.d.get("seed", 1) % 2 else -1
+    d = 1.75
+    wide, high = (0.2025, 0.36) if s.v else (0.36, 0.2025)          # half the picture, one unit before a 50 mm lens
+    base = cam.matrix_world @ Vector((side * wide * d * 0.98, -high * d * 1.02, -d))
+    j = T.joint("near", tuple(base))
+    rnd = random.Random(s.d.get("seed", 1))
+    if kind == "leaves":
+        tones = ["#2f8a4e", "#3fa45c", "#246f44"]
+        for k in range(9):
+            a = math.pi * (0.10 + 0.80 * k / 8) + rnd.uniform(-0.1, 0.1)
+            r = rnd.uniform(0.20, 0.34)
+            T.ball((r * 0.55, 0.03, 0.055), T.mat(tones[k % 3], 0.6), j, (math.cos(a) * r * 0.55, rnd.uniform(-0.06, 0.06), math.sin(a) * r * 0.55), (0, -a, 0), n=16)
+    else:                                                        # a warm lamp
+        T.ball(0.11, T.mat("#ffd58a", 0.5, glow=2.6), j, (0, 0, 0.10), n=20)
+        T.lathe([(0.02, -0.4), (0.02, 0.0), (0.05, 0.02)], T.mat("#5a4632", 0.5), j, n=16)
+
+
 def build(d, vertical=True):
     """Everything of one shot. Returns update(t)."""
     s = Shot(d, vertical)
+    S.FLAT = d.get("light") == "flat"
     moving = S.build(d.get("place", "studio"), d.get("mood", "day"), d.get("set_seed", 1), s.colors, d.get("festive", False))
     act = ACTS.get(d["act"], talk)(s)
+    if d.get("near"):
+        near(s, d["near"])
 
     def update(t):
         if moving:
