@@ -23,10 +23,10 @@ MOODS = {"day": ("#fff3df", "#cfe0ff", "#ffffff", "#dcecff", 0.62, ("#d8f1ff", "
 
 # A low warm sun against cool shadows (29 Dec 2026: the measured look of the cartoon Shorts that hold viewers best; ours was evenly lit and flat).
 # key, fill, rim, world colour, world strength, power of key, fill and rim
-SUN = {"day": ("#ffe3bd", "#a9b8ff", "#ffdca6", "#b9c6ff", 0.52, 90, 55, 300),
+SUN = {"day": ("#ffe3bd", "#a9b8ff", "#ffdca6", "#b9c6ff", 0.52, 90, 78, 300),
        "warm": ("#ffd3a0", "#c39fe6", "#ffa860", "#d8aec6", 0.44, 90, 58, 300),
        "gold": ("#ffd998", "#cfa6d6", "#ffbe4a", "#e6c2a8", 0.46, 90, 56, 320),
-       "cold": ("#f1f5ff", "#9dbcff", "#a9d0ff", "#a3bbea", 0.50, 120, 70, 280)}
+       "cold": ("#f1f5ff", "#9dbcff", "#a9d0ff", "#a3bbea", 0.50, 120, 85, 280)}
 SUNLIGHT = {"day": ("#ffdcaa", 6.4), "warm": ("#ffb878", 6.0), "gold": ("#ffca70", 6.4), "cold": ("#e6efff", 4.6)}
 FLAT = False
 INSIDE = False          # inside a room the sun comes through a window: bright panes on the wall and the floor
