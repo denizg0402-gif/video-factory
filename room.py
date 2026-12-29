@@ -1220,9 +1220,42 @@ def _make(pick, kind, name, S=None, seed=None, want=None):
     d.update(ear=round(pts), exam=None if lead is None else round(lead, 1), words=words_of(d))
     log("Bitirme sınavı", "ok", f"kulak {pts:.0f}/100, kanalın en iyi videosuna göre fark {d['exam']}, {d['words']} kelime")
     if lead is None and library.files(kind):
-        raise SystemExit("no examiner was free: a script without an exam is not made")
-    if not ok or pts < 70 or (lead is not None and lead < (bar(kind) if pts >= 85 else PASS[kind])) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"] * 1.10:     # (three seconds too many are no reason to throw a good script away)
+        if ok and pts >= 70 and SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"] * 1.10:
+            import bank  # noqa: PLC0415
+            bank.park(kind, name, pick, d)     # (29 Dec 2026: six finished long scripts in two days were thrown away here)
+        raise NoExaminer("no examiner was free: a script without an exam is not made")
+    _pass(d, kind, pts, lead, ok)
+    return _staged(d, kind, log)
+
+
+class NoExaminer(SystemExit):
+    """The script is finished, only nobody was free to judge it: it waits in the bank (bank.park) for the next shift."""
+
+
+def _pass(d, kind, pts, lead, ok=True):
+    if not ok or pts < 70 or (lead is not None and lead < (bar(kind) if pts >= 85 else PASS[kind])) or not SIZE[kind]["lo"] <= d["words"] <= SIZE[kind]["hi"] * 1.10:
         raise SystemExit(f"the script did not pass the exam (ear {pts:.0f}, lead {d['exam']}, words {d['words']}, facts ok: {ok})")
+
+
+def examine(d, kind, S=None):
+    """The exam of a script that found no examiner on the day it was written, then its pictures. NoExaminer: still nobody."""
+    def log(role, status, note):
+        print(f"Room: {role}: {note}")
+        if S is not None:
+            S.log("content", role, status, note)
+    lead = d.get("exam")
+    if lead is None:
+        lead = exam(d, kind, d.get("writer", ""), random.randrange(1000))
+        if lead is None:
+            raise NoExaminer("still no examiner")
+    pts = ear.score(scenes_of(d))
+    d.update(ear=round(pts), exam=round(lead, 1), words=words_of(d))
+    log("Bitirme sınavı", "ok", f"bekleyen senaryo sınava girdi: kulak {pts:.0f}/100, fark {d['exam']}, {d['words']} kelime")
+    _pass(d, kind, pts, lead)
+    return _staged(d, kind, log)
+
+
+def _staged(d, kind, log):
     direct(d, kind)
     refresh(scenes_of(d))
     log("Yönetmen", "ok", f"{len({s['background'] for s in scenes_of(d)})} mekân, {sum(len(s.get('pops') or []) for s in scenes_of(d))} nesne")

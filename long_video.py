@@ -583,6 +583,7 @@ def room_long(used, S):
             raise SystemExit("no verified story today")
         name = agents.famous_name(pick, pick.get("brand", "")) or pick.get("brand", "")
         S.log("content", "Hikaye avcısı + araştırmacı", "ok", pick["topic"], topic=pick["topic"], angle=angle)
+        pick["_angle"] = angle
         o, chapters = room.as_long(room.make(pick, "long", name, S), pick, angle)
         return pack_long(S, o, chapters, name, room.ask), chapters
     except (SystemExit, Exception) as e:

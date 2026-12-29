@@ -170,6 +170,55 @@ try:
     check("failed twice: not made", False)
 except SystemExit as e:
     check("failed twice: not made", "did not pass" in str(e), e)
+
+# ---- 29 Dec 2026: finished, but no examiner is free. The script waits in the bank and gets its exam in the next shift
+import bank  # noqa: E402
+import tempfile as _tmp  # noqa: E402
+_bank0, bank.BANK = bank.BANK, os.path.join(_tmp.mkdtemp(), "bank")
+
+
+def no_exam(mid, prompt, temperature=0.9, **kw):
+    if "Two parts of two different videos" in prompt:
+        raise RuntimeError("429 daily limit")
+    return fake(mid, prompt, temperature, **kw)
+
+
+def written():
+    room._dead.clear()
+    llm.call_id = no_exam
+    try:
+        room.make(dict(pick, _angle="THE STRANGE MOVE: x"), "short", "Play-Doh", seed=1)
+        return "made"
+    except room.NoExaminer as e:
+        return str(e)
+
+
+msg = written()
+check("no examiner: the script is not made, it waits", "no examiner" in msg and len(bank.waiting("short")) == 1 and not bank.files("short"), msg)
+check("a waiting story is not written a second time", any("Play-Doh" in t for t in bank._waiting_topics()), bank._waiting_topics())
+import main as _m  # noqa: E402
+_pack = _m.pack_short
+_m.pack_short = lambda S, data, name, ask: dict(data, title="Packed")
+room._dead.clear()
+check("still nobody: it goes on waiting", bank.examine([]) == 0 and len(bank.waiting()) == 1
+      and json.load(open(bank.waiting()[0], encoding="utf-8"))["tries"] == 1)
+room._dead.clear()
+llm.call_id = fake
+bank.MIN_EAR, _ear0 = 0, bank.MIN_EAR
+_prob, bank._problems = bank._problems, lambda d, kind: []
+n = bank.examine([])
+got = [bank.load(f) for f in bank.files("short")]
+check("the next shift gives the exam and banks it", n == 1 and not bank.waiting() and len(got) == 1 and got[0]["title"] == "Packed"
+      and got[0]["room"]["exam"] == 0 and "STRANGE" in got[0]["angle"] and len(got[0]["scenes"]) >= 6, (n, bank.waiting(), got and got[0].get("room")))
+check("a strange story comes first when the exams are alike", bank._worth(got[0]) == bank.quality(got[0]) + 1.5)
+written()
+check("a story told meanwhile is dropped", bank.examine(["Play-Doh - " + pick["topic"]]) == 0 and not bank.waiting())
+written()
+room._dead.clear()
+llm.call_id = lambda mid, prompt, **kw: strict(mid, prompt.replace("lonely soap", ""), **kw)
+check("a waiting script that fails is not kept", bank.examine([]) == 0 and not bank.waiting() and len(bank.files("short")) == 1)
+_m.pack_short, bank._problems, bank.MIN_EAR, bank.BANK = _pack, _prob, _ear0, _bank0
+room._dead.clear()
 room._dead.clear()
 llm.call_id = fake
 

@@ -43,6 +43,111 @@ def save(kind, data):
     return path
 
 
+def waiting(kind="*"):
+    """Finished scripts that only lack their exam: on the evening they were written every examiner had used up the day's limit."""
+    return sorted(glob.glob(os.path.join(BANK, f"wait_{kind}_*.json")))
+
+
+def _write_json(path, x):
+    os.makedirs(BANK, exist_ok=True)
+    with open(path + ".new", "w", encoding="utf-8") as fh:
+        json.dump(x, fh, indent=1, ensure_ascii=False)
+    os.replace(path + ".new", path)
+
+
+def _read_waiting(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            w = json.load(fh)
+        return w if w["d"]["chapters"] and w["pick"]["topic"] and w["kind"] in ("long", "short") else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def park(kind, name, pick, d):
+    """Keeps a finished script without an exam. Never raises: this is only the rescue of work that would be lost."""
+    try:
+        stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S")
+        pick = dict(pick, source_text=str(pick.get("source_text") or "")[:45000], article=str(pick.get("article") or "")[:45000])
+        d = {k: v for k, v in d.items() if k != "pick"}
+        _write_json(os.path.join(BANK, f"wait_{kind}_{stamp}.json"), {"kind": kind, "name": name, "pick": pick, "d": d, "tries": 0})
+        print("bank: finished but without an exam, it waits for the next shift:", pick.get("topic"))
+    except Exception as e:  # noqa: BLE001
+        print("bank: could not keep the script:", str(e)[:160])
+
+
+def _package(w):
+    """The scripts of the waiting drawer take the same last steps as every other one: exam, pictures, titles, covers."""
+    import room
+    from studio import Studio
+    kind, pick, S = w["kind"], w["pick"], Studio(w["kind"], out=os.path.join(BANK, "_log"))
+    d = room.examine(w["d"], kind, S)
+    angle = pick.get("_angle") or ""
+    if kind == "short":
+        import main
+        return main.pack_short(S, room.as_short(d, pick, angle), w["name"], room.ask)
+    import long_video
+    o, chapters = room.as_long(d, pick, angle)
+    o = long_video.pack_long(S, o, chapters, w["name"], room.ask)
+    return _long_data(o, chapters)
+
+
+def examine(used):
+    """First job of a shift, while the day's limits are fresh: the waiting scripts get their exam. Returns how many passed."""
+    import agents
+    import room
+    done = 0
+    for p in waiting():
+        w = _read_waiting(p)
+        if not w or _told({"topic": w["pick"]["topic"], "brand": w["pick"].get("brand", ""), "pick": w["pick"]}, used, agents):
+            print("bank: waiting script dropped (unreadable or told meanwhile):", p)
+            os.remove(p)
+            continue
+        if len(files(w["kind"])) >= MAX:
+            continue
+        try:
+            data = _package(json.loads(json.dumps(w)))
+        except room.NoExaminer as e:
+            print("bank:", str(e), "for", w["pick"]["topic"])
+            w["tries"] = int(w.get("tries") or 0) + 1
+            if w["tries"] >= 20:
+                os.remove(p)
+            else:
+                _write_json(p, w)
+            break                                   # nobody is free: the others wait as well
+        except (SystemExit, Exception) as e:  # noqa: BLE001
+            print("bank: waiting script not taken:", w["pick"]["topic"], "-", str(e)[:200])
+            w["tries"] = int(w.get("tries") or 0) + 1
+            if "did not pass" in str(e) or w["tries"] >= 4:
+                os.remove(p)
+            else:
+                _write_json(p, w)
+            continue
+        if _keep(w["kind"], data):
+            done += 1
+        os.remove(p)
+    return done
+
+
+def _keep(kind, data):
+    """Into the bank, when it passes the gates. Returns True when it was kept."""
+    pick = data.get("pick") or {}
+    for k in ("source_text", "article"):  # enough to check the script against, not a whole library in every file
+        pick[k] = str(pick.get(k) or "")[:45000]
+    if isinstance(data.get("o"), dict):
+        data["o"].pop("_pick", None)
+    bad = _problems(data, kind)
+    if bad:
+        print("bank: not kept:", data["title"], bad)
+        return False
+    print("banked:", save(kind, data), data["title"], data.get("room"))
+    return True
+
+
+def _waiting_topics():
+    return [" - ".join(x for x in (w["pick"].get("brand"), w["pick"]["topic"]) if x) for w in map(_read_waiting, waiting()) if w]
+
+
 def topics(kind="short"):
     out = []
     for p in files(kind):
@@ -97,6 +202,11 @@ def quality(d):
         return 0.0
 
 
+def _worth(d):
+    """Which of the waiting scripts comes first: the exam decides, and a story of the kind strangers watch most starts with a lead."""
+    return quality(d) + (1.5 if "STRANGE" in str((d or {}).get("angle") or "") else 0)
+
+
 def _told(d, used, agents):
     return (agents.is_repeat(d.get("topic") or d.get("title"), d.get("brand", ""), used, brand_window=0)
             or agents.wiki_used((d.get("pick") or {}).get("wiki"), used))
@@ -106,7 +216,7 @@ def take(kind, used, room_only=False):
     """The best banked script whose story was not used meanwhile; it is removed from the bank. room_only: only scripts
     of the writers' room (room.py), never one of the older team."""
     import agents
-    for p in sorted(files(kind), key=lambda p: -quality(load(p))):   # (sorted keeps the older one first when they are equal)
+    for p in sorted(files(kind), key=lambda p: -_worth(load(p))):   # (sorted keeps the older one first when they are equal)
         d = load(p)
         if d and room_only and not d.get("room"):
             continue
@@ -144,6 +254,10 @@ def _write(kind, used):
         return main.write_short(used, Studio("short", out=os.path.join(BANK, "_log")), strict=True)
     import long_video
     o, chapters = long_video.room_long(used, Studio("long", out=os.path.join(BANK, "_log")))
+    return _long_data(o, chapters)
+
+
+def _long_data(o, chapters):
     return {"title": o["title"], "topic": o["topic"], "brand": o.get("brand", ""), "room": o.get("room"), "pick": o.get("_pick"),
             "scenes": [s for c in chapters for s in c], "sizes": [len(c) for c in chapters], "o": o}
 
@@ -251,6 +365,10 @@ def fill(n=2):
     except (SystemExit, Exception) as e:  # noqa: BLE001
         print("bank: no touch-up:", str(e)[:160])
     made, misses = 0, 0
+    try:
+        examine(used + topics("short") + topics("long"))
+    except (SystemExit, Exception) as e:  # noqa: BLE001
+        print("bank: the waiting scripts stay where they are:", str(e)[:160])
     if all(len(files(k)) >= MAX for k in ("short", "long")):
         print("bank: the reserve is full")
         return 0
@@ -268,22 +386,14 @@ def fill(n=2):
         if not kind:
             break
         try:
-            data = _write(kind, used + topics("short") + topics("long") + library.reserved())
+            data = _write(kind, used + topics("short") + topics("long") + _waiting_topics() + library.reserved())
         except (SystemExit, Exception) as e:  # noqa: BLE001
             print(f"bank: no {kind} script:", str(e)[:200])
             misses += 1
             continue
-        pick = data.get("pick") or {}
-        for k in ("source_text", "article"):  # enough to check the script against, not a whole library in every file
-            pick[k] = str(pick.get(k) or "")[:45000]
-        if isinstance(data.get("o"), dict):
-            data["o"].pop("_pick", None)
-        bad = _problems(data, kind)
-        if bad:
-            print("bank: not kept:", data["title"], bad)
+        if not _keep(kind, data):
             misses += 1
             continue
-        print("banked:", save(kind, data), data["title"], data.get("room"))
         made += 1
     if best and (made or misses):   # with the best writer at the table and still nothing good: time to look for better ones
         import casting

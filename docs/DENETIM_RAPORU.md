@@ -111,3 +111,8 @@ Başlık ve açıklama dilleri nüfusa göre (Eurostat, 1 Ocak 2026): Almanca, F
 - "E. Dean Butler", "Dr.", "U.S." gibi kısaltmalar cümleyi artık ikiye bölmüyor (doğruluk hakemi yarım cümleleri atıyordu).
 - Hazır raf bittiğinde sınavın çıtası biraz iner (yalnız iyi okunan, bilgisi doğrulanmış metinler için), yani yedek hiç boş kalmaz.
 - Senaryo deposu, günün videosu yazılırken bekliyor.
+
+## 14. 29 Aralık: daha büyük konular, daha derin görüntü, boşa giden senaryolar
+- Yeni konu türü "Tuhaf hamle" (THE STRANGE MOVE): birinin parayla yaptığı delice görünen şey, sebebi sonda söyleniyor. 29 gerçek konu, hepsinin Vikipedi makalesi kontrol edildi. Short'ların yaklaşık yarısı bu türden seçiliyor; sonrasına kendi izlenme sayıları karar verir.
+- Işık: sıcak alçak güneş, serin gölgeler, odalarda pencere ışığı; bazı sahnelerde önde bulanık yapraklar; kamera daha canlı süzülüyor.
+- 29 Aralık'ta bitmiş senaryolar "sınavı yapacak yapay zekâ boş değil" diye çöpe gidiyordu. Artık `bank/wait_*.json` olarak bekliyor ve bir sonraki vardiyanın ilk işi onların sınavı oluyor (bank.examine). Sınavsız senaryo yine asla videoya dönüşmez.

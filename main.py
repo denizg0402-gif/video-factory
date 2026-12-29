@@ -796,6 +796,7 @@ def write_short(used, S, strict=False):
                 agents.deepen(ask_light, pick, want=22, parts=2)
                 name = agents.famous_name(pick, pick.get("brand", "")) or pick.get("brand", "")
                 S.log("content", "Hikaye avcısı + araştırmacı", "ok", pick["topic"], topic=pick["topic"], angle=angle)
+                pick["_angle"] = angle
                 data = room.as_short(room.make(pick, "short", name, S), pick, angle)
                 return pack_short(S, data, name, room.ask)
         except (SystemExit, Exception) as e:  # noqa: BLE001
