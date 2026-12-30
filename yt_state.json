@@ -1,6 +1,6 @@
 {
- "last_upload_date": "2026-12-29",
- "last_video": "KD7qNRO8IbM",
+ "last_upload_date": "2026-12-30",
+ "last_video": "Bhx6C9_UwrI",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
@@ -172,11 +172,22 @@
     "Costco Makes Its Money on Membership Cards"
    ],
    "thumb": "rescue/KD7qNRO8IbM.jpg"
+  },
+  {
+   "id": "Bhx6C9_UwrI",
+   "kind": "short",
+   "date": "2026-12-30",
+   "alt_titles": [
+    "The U.S. Army Bought Every M&M's Made for the War",
+    "How M&M's Began With a Fifth of Hershey's",
+    "Inside the M&M's Factory That Sold Only to Soldiers"
+   ],
+   "thumb": ""
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
- "last_short": "3je416rNkiE",
- "last_short_title": "How Bic Turned a Pink Pen Into a Museum of Failure",
+ "last_short": "Bhx6C9_UwrI",
+ "last_short_title": "Why the First M&M's Were Only Sold to Soldiers",
  "playlist_long": "PLFyK8mSKhfbs",
  "fixed_titles": [
   "_j52DEOXdFE",
@@ -339,6 +350,12 @@
    "short_title": "How Bic Turned a Pink Pen Into a Museum of Failure",
    "long": "9FxnRsNIAeA",
    "long_title": "How Nintendo Accidentally Created the PlayStation"
+  },
+  {
+   "short": "Bhx6C9_UwrI",
+   "short_title": "Why the First M&M's Were Only Sold to Soldiers",
+   "long": "KD7qNRO8IbM",
+   "long_title": "Why Costco's $1.50 Hot Dog Needs a Membership Card"
   }
  ],
  "languages": {

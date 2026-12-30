@@ -110,5 +110,21 @@
   "level": "minor",
   "note": "saniyede 2.6 kelime, çok hızlı geçen altyazı %21",
   "repaired": false
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "short",
+  "worker": "Tabela ustası",
+  "level": "ok",
+  "note": "3 resimde yanlış yazılmış yazı bulanıklaştırıldı (HH)",
+  "repaired": true
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "short",
+  "worker": "Altyazı ustası",
+  "level": "minor",
+  "note": "saniyede 3.2 kelime, çok hızlı geçen altyazı %32",
+  "repaired": false
  }
 ]

@@ -346,5 +346,32 @@
   "views": 0,
   "likes": 0,
   "age_days": 0
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "short",
+  "title": "Why the First M&M's Were Only Sold to Soldiers",
+  "alt_titles": [
+   "The U.S. Army Bought Every M&M's Made for the War",
+   "How M&M's Began With a Fifth of Hershey's",
+   "Inside the M&M's Factory That Sold Only to Soldiers",
+   "What Soldiers Ate Before M&M's Hit Stores"
+  ],
+  "angle": "THE RISE: the one move that turned a small start into a giant",
+  "brand": "M&M's",
+  "niche": "products",
+  "begins": "The first M and M's factory stood on Badger Avenue. It made candy for one customer. That customer had an army. Forrest Mars, a candy maker, saw soldiers in Spain eating chocolate in a sugar shell. It did not melt. Back home, chocolate was rationed for the war.",
+  "style": {
+   "cover": [
+    "face"
+   ],
+   "face": "excited",
+   "ground": "city",
+   "opening": "stand",
+   "place": "city",
+   "palette": "#1f8f86"
+  },
+  "look": "3d",
+  "video_id": "Bhx6C9_UwrI"
  }
 ]
