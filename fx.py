@@ -694,6 +694,29 @@ def caption_chunks(words, max_words=3):
     return chunks
 
 
+def steady_chunks(words, max_words=2, wide=17, need=0.24):
+    """caption_chunks, but no group only flashes by: 'of the' was gone after a quarter of a second (30 Dec 2026: a third of all groups in the
+    M&M's Short). A group too quick to be read takes the next words in, or joins the group before it, as long as the line stays short."""
+    chunks = [list(c) for c in caption_chunks(words, max_words)]
+
+    def shown(i):
+        return (chunks[i + 1][0][1] if i + 1 < len(chunks) else chunks[i][-1][2] + 0.2) - chunks[i][0][1]
+
+    def fits(a, b):
+        return not str(a[-1][0]).rstrip().endswith((".", "?", "!")) and len(" ".join(str(w[0]) for w in a + b)) <= wide
+
+    i = 0
+    while i < len(chunks):
+        if shown(i) < need * len(chunks[i]):
+            if i + 1 < len(chunks) and fits(chunks[i], chunks[i + 1]):
+                chunks[i:i + 2] = [chunks[i] + chunks[i + 1]]
+                continue
+            if i and fits(chunks[i - 1], chunks[i]):
+                chunks[i - 1:i + 1] = [chunks[i - 1] + chunks[i]]
+        i += 1
+    return chunks
+
+
 REVEAL_PRIORITY = {"counter": 0, "versus": 1, "line": 2, "bar": 3, "donut": 4}
 
 

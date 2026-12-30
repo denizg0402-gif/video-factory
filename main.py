@@ -611,7 +611,7 @@ def write_ass(words, path, hook_text="", skip=(), mute=(), hook_end=2.9):
         f"Style: Hook,{fx.big_font_name()},172,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,{fx.big_bold()},0,0,0,100,100,1,0,1,9,3,8,70,70,150,1\n"
         + fx.stat_style(1080, 1920, 210) + "\n\n"
         "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
-    chunks = fx.caption_chunks(words, 2)  # top Shorts swap 1-2 words at a time: eyes stay on the action
+    chunks = fx.steady_chunks(words, 2)  # top Shorts swap 1-2 words at a time: eyes stay on the action; none flashes by
     lines = []
     free = 0.0      # when the last word went: two words that the listener heard at the same moment must not lie on top of each other
     for i, ch in enumerate(chunks):

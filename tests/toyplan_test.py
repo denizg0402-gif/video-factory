@@ -281,6 +281,8 @@ check("nobody rides a jet because people changed to oil, and putty comes in no s
 _p = {"main": {"gender": "male"}, "roles": stagecraft.PEOPLE, "shots": [dict(id=0, act="talk", who="woman", voice=[0.5]), dict(id=1, act="two", how="deal", other="chef"), dict(id=2, act="talk", who="nobody")]}
 check("the last look repairs what looks silly", len(toyplan.audit(_p)) == 4 and _p["shots"][0]["voice"] is None and _p["shots"][0]["hush"] and _p["shots"][1]["other"] == "rich" and "who" not in _p["shots"][2]
       and toyplan.audit(_p) == [])
+_p = {"main": {"gender": "male"}, "roles": stagecraft.PEOPLE, "shots": [dict(id=1, act="two", how="deal", other="youngman"), dict(id=2, act="two", how="talk", other="youngman")]}
+check("no boy signs a contract", len(toyplan.audit(_p)) == 1 and [d["other"] for d in _p["shots"]] == ["rich", "youngman"])
 check("a picture shows the person of its own sentence", toyplan._here([(0.0, "A", "", ""), (2.0, "B", "", "")], 0.0, 2.7, 5.0)[1] == "A" and toyplan._here([(0.0, "A", "", ""), (2.0, "B", "", "")], 1.5, 4.0, 5.0)[1] == "B")
 print(json.dumps({"failed": FAILS}))
 sys.exit(1 if FAILS else 0)

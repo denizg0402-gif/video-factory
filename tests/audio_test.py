@@ -64,6 +64,14 @@ check("no caption chunk crosses a full stop", not any("revenue." in " ".join(w[0
 
 pd = fx.punctuate([("raise", 1.0, 1.3), ("$30,000", 1.3, 2.0), ("enough", 2.1, 2.4), ("to", 2.4, 2.5),
                    ("buy", 2.5, 2.8)], "They raise $30,000—enough to buy")
+_t, _w = 0.0, []
+for _x in "Forrest Mars, a candy maker, saw soldiers in Spain eating chocolate in a sugar shell. He got a fifth of the business and it was his.".split():
+    _d = 0.09 + 0.045 * len(_x)
+    _w.append((_x, _t, _t + _d))
+    _t += _d
+_quick = lambda cs: sum((cs[i + 1][0][1] if i + 1 < len(cs) else cs[i][-1][2] + 0.2) - cs[i][0][1] < 0.22 * len(cs[i]) for i in range(len(cs)))
+_a, _b = fx.caption_chunks(_w, 2), fx.steady_chunks(_w, 2)
+check("captions do not flash by", _quick(_b) < _quick(_a) and [w for c in _b for w in c] == _w and all(len(" ".join(x[0] for x in c)) <= 17 or c in _a for c in _b))
 check("a dash ends a caption chunk", any(c[-1][0] == "$30,000—" for c in fx.caption_chunks(pd, 2)))
 check("a full date pops up as month and year", [x[1] for x in fx.find_stats(
     [("on", 9.0, 9.2), ("August", 9.2, 9.6), ("11, 2008", 9.6, 10.4)], start_after=3)] == ["AUGUST 2008"])

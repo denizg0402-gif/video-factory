@@ -236,7 +236,7 @@ def audit(plan):
         if d.get("other") and d["other"] not in people:
             said.append(f"shot {d['id']}: nobody knows '{d['other']}'")
             d.pop("other")
-        if d.get("how") == "deal" and d.get("other") and str(people[d["other"]].get("hat")) in ("chef", "hardhat", "police"):
+        if d.get("how") == "deal" and d.get("other") and (str(people[d["other"]].get("hat")) in ("chef", "hardhat", "police", "cap", "crown") or d["other"].startswith("youngman")):
             said.append(f"shot {d['id']}: a {d['other']} signs a contract")
             d["other"] = "rich"
     return said
