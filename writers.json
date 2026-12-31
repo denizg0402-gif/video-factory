@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "misses": 0,
+ "misses": 1,
  "ranked": [
   "gemini:gemini-3.7-flash",
   "gemini:gemini-4-helium",
