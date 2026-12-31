@@ -1,11 +1,11 @@
 {
- "last_upload_date": "2026-12-30",
- "last_video": "Bhx6C9_UwrI",
+ "last_upload_date": "2026-12-31",
+ "last_video": "m_fgRPA7-lQ",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
- "last_long": "KD7qNRO8IbM",
- "last_long_title": "Why Costco's $1.50 Hot Dog Needs a Membership Card",
+ "last_long": "m_fgRPA7-lQ",
+ "last_long_title": "Monopoly Was Invented to Show Why Monopolies Are Bad",
  "rescue": [
   {
    "id": "NNnSHo8qo8I",
@@ -184,6 +184,16 @@
     "Inside the M&M's Factory That Sold Only to Soldiers"
    ],
    "thumb": ""
+  },
+  {
+   "id": "m_fgRPA7-lQ",
+   "kind": "long",
+   "date": "2026-12-31",
+   "alt_titles": [
+    "The Woman Who Invented Monopoly and Got Almost Nothing",
+    "How a Spelling Mistake Exposed the Man Behind Monopoly"
+   ],
+   "thumb": "rescue/m_fgRPA7-lQ.jpg"
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
@@ -323,6 +333,23 @@
     "Costco hot dog",
     "Costco food court",
     "Costco membership"
+   ]
+  },
+  {
+   "id": "m_fgRPA7-lQ",
+   "title": "Monopoly Was Invented to Show Why Monopolies Are Bad",
+   "name": "Monopoly",
+   "tags": [
+    "Monopoly",
+    "Monopoly history",
+    "Monopoly story",
+    "Monopoly documentary",
+    "Monopoly Invented Show Monopolies",
+    "monopoly secret history",
+    "monopoly board game history",
+    "extra history monopoly",
+    "Lizzie Magie",
+    "Charles Darrow"
    ]
   }
  ],

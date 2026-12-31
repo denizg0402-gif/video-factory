@@ -126,5 +126,13 @@
   "level": "minor",
   "note": "saniyede 3.2 kelime, çok hızlı geçen altyazı %32",
   "repaired": false
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "long",
+  "worker": "Işık güvenliği",
+  "level": "minor",
+  "note": "1 saniyede hızlı yanıp sönme (ilk: 196. sn) - ışığa duyarlı izleyici riski",
+  "repaired": false
  }
 ]

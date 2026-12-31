@@ -379,5 +379,31 @@
   "views": 0,
   "likes": 0,
   "age_days": 0
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "long",
+  "title": "Monopoly Was Invented to Show Why Monopolies Are Bad",
+  "alt_titles": [
+   "The Woman Who Invented Monopoly and Got Almost Nothing",
+   "How a Spelling Mistake Exposed the Man Behind Monopoly"
+  ],
+  "angle": "THE ABSURD DETAIL: a true, weird fact behind a famous brand and how it made (or lost) money",
+  "brand": "Monopoly",
+  "niche": "business",
+  "begins": "For decades, everybody knew who had invented Monopoly. It was Charles Darrow, a man who had lost his job in the Great Depression. He drew a board game at home, sold it, and became rich. It is a wonderful story. It has one problem. When Charles Darrow saw",
+  "style": {
+   "face": "sad",
+   "cover": [
+    "duel",
+    "peek"
+   ],
+   "ground": "museum",
+   "opening": "stand",
+   "place": "museum",
+   "palette": "#d8452e"
+  },
+  "look": "3d",
+  "video_id": "m_fgRPA7-lQ"
  }
 ]
