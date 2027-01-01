@@ -134,5 +134,13 @@
   "level": "minor",
   "note": "1 saniyede hızlı yanıp sönme (ilk: 196. sn) - ışığa duyarlı izleyici riski",
   "repaired": false
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "short",
+  "worker": "Tabela ustası",
+  "level": "ok",
+  "note": "4 resimde yanlış yazılmış yazı bulanıklaştırıldı (il)",
+  "repaired": true
  }
 ]

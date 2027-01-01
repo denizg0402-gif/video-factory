@@ -1,6 +1,6 @@
 {
- "last_upload_date": "2026-12-31",
- "last_video": "m_fgRPA7-lQ",
+ "last_upload_date": "2027-01-01",
+ "last_video": "ulOvIV2eJf8",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
@@ -197,11 +197,22 @@
     "How a Spelling Mistake Exposed the Man Behind Monopoly"
    ],
    "thumb": "rescue/m_fgRPA7-lQ.jpg"
+  },
+  {
+   "id": "ulOvIV2eJf8",
+   "kind": "short",
+   "date": "2027-01-01",
+   "alt_titles": [
+    "Why One Man Bought 12,150 Pudding Cups",
+    "The Pudding Guy That Beat the Airlines",
+    "What a 25-Cent Pudding Really Earned"
+   ],
+   "thumb": ""
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
- "last_short": "Bhx6C9_UwrI",
- "last_short_title": "Why the First M&M's Were Only Sold to Soldiers",
+ "last_short": "ulOvIV2eJf8",
+ "last_short_title": "How Pudding Cups Won a Man a Million Miles",
  "playlist_long": "PLFyK8mSKhfbs",
  "fixed_titles": [
   "_j52DEOXdFE",
@@ -359,12 +370,6 @@
  "cover_todo": {},
  "link_todo": [
   {
-   "short": "cV1K3RCObTI",
-   "short_title": "How Peter Rabbit Turned 250 Copies Into 50,000 Sales",
-   "long": "U4np23j8gqs",
-   "long_title": "Four Words That Made the World Buy Diamonds"
-  },
-  {
    "short": "drhjQQALZLw",
    "short_title": "How Webvan\u2019s $396 Million VC Bet Turned Into a $800 M Disaster",
    "long": "U4np23j8gqs",
@@ -387,6 +392,12 @@
    "short_title": "Why the First M&M's Were Only Sold to Soldiers",
    "long": "KD7qNRO8IbM",
    "long_title": "Why Costco's $1.50 Hot Dog Needs a Membership Card"
+  },
+  {
+   "short": "ulOvIV2eJf8",
+   "short_title": "How Pudding Cups Won a Man a Million Miles",
+   "long": "m_fgRPA7-lQ",
+   "long_title": "Monopoly Was Invented to Show Why Monopolies Are Bad"
   }
  ],
  "languages": {

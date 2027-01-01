@@ -414,5 +414,32 @@
   "views": 0,
   "likes": 0,
   "age_days": 0
+ },
+ {
+  "date": "2027-01-01",
+  "kind": "short",
+  "title": "How Pudding Cups Won a Man a Million Miles",
+  "alt_titles": [
+   "Why One Man Bought 12,150 Pudding Cups",
+   "The Pudding Guy That Beat the Airlines",
+   "What a 25-Cent Pudding Really Earned",
+   "Inside the Pudding Guy's Million-Mile Heist"
+  ],
+  "angle": "THE STRANGE MOVE: somebody did something with money that looked insane, and the reason behind it was clever, crooked or both",
+  "brand": "Pudding",
+  "niche": "business",
+  "begins": "In 1999, an engineer named David Phillips bought pudding. He bought twelve thousand cups across ten stores. He found a food brand offering airline miles for every ten barcodes mailed in. A pudding cup cost twenty-five cents. For each one, he got one hundred airline miles. The math",
+  "style": {
+   "cover": [
+    "giant"
+   ],
+   "face": "smug",
+   "ground": "studio",
+   "opening": "round",
+   "place": "store",
+   "palette": "#7a45c4"
+  },
+  "look": "3d",
+  "video_id": "ulOvIV2eJf8"
  }
 ]
