@@ -2,35 +2,35 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 1 Ocak Cuma, 16:55 (Türkiye saati)
+Son güncelleme: 2 Ocak Cumartesi, 00:27 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
-| **2** | **7.702** | 27 |
+| **2** | **7.716** | 28 |
 
-- Son 1 günde: +32 izlenme, +0 abone
-- Son 7 günde: +776 izlenme, +1 abone
+- Son 1 günde: +14 izlenme, +0 abone
+- Son 7 günde: +791 izlenme, +1 abone
 
 ## Sıradaki videolar
 
-- **1 Ocak Cuma, 21:00**: How Pudding Cups Won a Man a Million Miles (hazır, kendi yayınlanacak)
 - 2 Ocak Cumartesi, 22:00: uzun video (o gün üretilecek)
 - 3 Ocak Pazar, 21:00: Short (o gün üretilecek)
+- 4 Ocak Pazartesi, 22:00: uzun video (o gün üretilecek)
 
 ## Son videolar
 
 | Video | Tür | İzlenme | Beğeni | İzlenen kısım |
 |---|---|---:|---:|---:|
+| [How Pudding Cups Won a Man a Million Miles](https://youtu.be/ulOvIV2eJf8) | Short | **11** | 0 | - |
 | [Monopoly Was Invented to Show Why Monopolies Are Bad](https://youtu.be/m_fgRPA7-lQ) | Uzun | **0** | 0 | - |
-| [Why the First M&M's Were Only Sold to Soldiers](https://youtu.be/Bhx6C9_UwrI) | Short | **370** | 4 | - |
-| [Costco Gets 65.5% of Its Operating Income at the Door](https://youtu.be/KD7qNRO8IbM) | Uzun | **7** | 0 | - |
-| [How Bic Turned a Pink Pen Into a Museum of Failure](https://youtu.be/3je416rNkiE) | Short | **154** | 0 | %64 |
+| [Why the First M&M's Were Only Sold to Soldiers](https://youtu.be/Bhx6C9_UwrI) | Short | **385** | 4 | - |
+| [Costco Gets 65.5% of Its Operating Income at the Door](https://youtu.be/KD7qNRO8IbM) | Uzun | **7** | 0 | %29 |
+| [How Bic Turned a Pink Pen Into a Museum of Failure](https://youtu.be/3je416rNkiE) | Short | **154** | 0 | %63 |
 | [The One-Day Betrayal That Created the PlayStation](https://youtu.be/9FxnRsNIAeA) | Uzun | **5** | 0 | %3 |
-| [How Peter Rabbit Turned 250 Copies Into 50,000 Sales](https://youtu.be/cV1K3RCObTI) | Short | **76** | 0 | %35 |
-| [How Webvan Burned $800 Million Delivering Groceries](https://youtu.be/drhjQQALZLw) | Short | **151** | 1 | %38 |
+| [How Peter Rabbit Turned 250 Copies Into 50,000 Sales](https://youtu.be/cV1K3RCObTI) | Short | **76** | 0 | %34 |
+| [How Webvan Burned $800 Million Delivering Groceries](https://youtu.be/drhjQQALZLw) | Short | **151** | 1 | %39 |
 | [Four Words That Made the World Buy Diamonds](https://youtu.be/U4np23j8gqs) | Uzun | **11** | 0 | %52 |
 | [Why Millions in Japan Eat KFC at Christmas](https://youtu.be/tRqkT1qcFBc) | Short | **1.291** | 19 | %54 |
-| [How BlackBerry Went From 43 Percent of America to Less Than 1](https://youtu.be/gV4IMbVYvgM) | Uzun | **7** | 1 | %3 |
 
 ## En çok izlenenler
 
@@ -45,7 +45,7 @@ Son güncelleme: 1 Ocak Cuma, 16:55 (Türkiye saati)
 ## 3D mi, 2D mi?
 
 - Short: 3D: ortanca **154** izlenme (5 video), 2D: ortanca **773** izlenme (3 video)
-- Uzun video: 3D: ortanca **7** izlenme (3 video), 2D: ortanca **2** izlenme (4 video)
+- Uzun video: 3D: ortanca **6** izlenme (4 video), 2D: ortanca **2** izlenme (4 video)
 
 ## Short'tan uzun videoya köprü (istersen, 20 saniye)
 
@@ -57,4 +57,4 @@ YouTube bunu programlara açmadı, sadece elle yapılabiliyor: Studio > İçerik
 
 ## Otomasyon
 
-Yedekte hazır senaryo: 8 uzun, 9 Short. Yeni senaryoları her gün otomasyon kendisi yazar.
+Yedekte hazır senaryo: 8 uzun, 10 Short. Yeni senaryoları her gün otomasyon kendisi yazar.
