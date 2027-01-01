@@ -1,11 +1,13 @@
 {
- "date": "2026-12-30",
- "misses": 3,
+ "date": "2027-01-01",
+ "misses": 0,
  "ranked": [
+  "gemini:gemini-4-hydrogen",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "openrouter:particle-ai/particle-1:free",
   "gemini:gemini-3.7-flash",
   "gemini:gemini-4-helium",
   "openrouter:prime-intellect/intellect-4:free",
-  "gemini:gemini-4-hydrogen",
   "openrouter:recursive/flint-v1.1:free",
   "gemini:gemini-3.8-flash",
   "openrouter:~recursive/flint-latest:free",
@@ -13,50 +15,31 @@
   "gemini:gemini-3.6-flash",
   "openrouter:nvidia/nemotron-3.5-super-vl:free",
   "gemini:gemini-3.5-flash",
-  "gemini:gemini-flash-latest",
-  "cloudflare:@cf/openai/gpt-oss-120b"
+  "gemini:gemini-flash-latest"
  ],
  "rows": {
-  "gemini:gemini-4-helium": {
-   "ear": 80,
-   "unproven": 0,
-   "words": 98,
-   "seconds": 48,
-   "exam": -2.0,
-   "points": 62.0
-  },
   "gemini:gemini-3.7-flash": {
-   "ear": 88,
-   "unproven": 0,
-   "words": 102,
-   "seconds": 206,
-   "exam": -0.25,
-   "points": 85.8
+   "error": "no usable script"
+  },
+  "gemini:gemini-4-helium": {
+   "error": "no usable script"
+  },
+  "openrouter:prime-intellect/intellect-4:free": {
+   "error": "no usable script"
   },
   "gemini:gemini-4-hydrogen": {
-   "error": "no usable script"
+   "ear": 89,
+   "unproven": 0,
+   "words": 101,
+   "seconds": 231,
+   "exam": 0.0,
+   "points": 89.0
   },
   "openrouter:recursive/flint-v1.1:free": {
    "error": "no usable script"
   },
-  "openrouter:particle-ai/particle-1:free": {
-   "ear": 72,
-   "unproven": 0,
-   "words": 93,
-   "seconds": 47,
-   "exam": -3.75,
-   "points": 38.2
-  },
   "gemini:gemini-3.8-flash": {
    "error": "no usable script"
-  },
-  "openrouter:prime-intellect/intellect-4:free": {
-   "ear": 68,
-   "unproven": 0,
-   "words": 124,
-   "seconds": 51,
-   "exam": -1.25,
-   "points": 56.8
   },
   "openrouter:~recursive/flint-latest:free": {
    "error": "no usable script"
@@ -65,12 +48,12 @@
    "error": "no usable script"
   },
   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-   "ear": 48,
+   "ear": 75,
    "unproven": 0,
-   "words": 96,
-   "seconds": 90,
-   "exam": -2.5,
-   "points": 25.5
+   "words": 89,
+   "seconds": 114,
+   "exam": null,
+   "points": 69
   },
   "gemini:gemini-4-argon": {
    "error": "no usable script"
@@ -80,6 +63,14 @@
   },
   "gemini:gemini-4-neon": {
    "error": "no usable script"
+  },
+  "openrouter:particle-ai/particle-1:free": {
+   "ear": 61,
+   "unproven": 0,
+   "words": 102,
+   "seconds": 118,
+   "exam": -1.5,
+   "points": 47.5
   },
   "openrouter:~z-ai/glm-latest:free": {
    "error": "no usable script"
