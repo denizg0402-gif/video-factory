@@ -2,18 +2,18 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 1 Ocak Cuma, 00:01 (Türkiye saati)
+Son güncelleme: 1 Ocak Cuma, 16:55 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
-| **2** | **7.670** | 27 |
+| **2** | **7.702** | 27 |
 
-- Son 1 günde: +0 izlenme, +0 abone
-- Son 7 günde: +744 izlenme, +1 abone
+- Son 1 günde: +32 izlenme, +0 abone
+- Son 7 günde: +776 izlenme, +1 abone
 
 ## Sıradaki videolar
 
-- 1 Ocak Cuma, 21:00: Short (o gün üretilecek)
+- **1 Ocak Cuma, 21:00**: How Pudding Cups Won a Man a Million Miles (hazır, kendi yayınlanacak)
 - 2 Ocak Cumartesi, 22:00: uzun video (o gün üretilecek)
 - 3 Ocak Pazar, 21:00: Short (o gün üretilecek)
 
@@ -22,9 +22,9 @@ Son güncelleme: 1 Ocak Cuma, 00:01 (Türkiye saati)
 | Video | Tür | İzlenme | Beğeni | İzlenen kısım |
 |---|---|---:|---:|---:|
 | [Monopoly Was Invented to Show Why Monopolies Are Bad](https://youtu.be/m_fgRPA7-lQ) | Uzun | **0** | 0 | - |
-| [Why the First M&M's Were Only Sold to Soldiers](https://youtu.be/Bhx6C9_UwrI) | Short | **330** | 4 | - |
+| [Why the First M&M's Were Only Sold to Soldiers](https://youtu.be/Bhx6C9_UwrI) | Short | **370** | 4 | - |
 | [Costco Gets 65.5% of Its Operating Income at the Door](https://youtu.be/KD7qNRO8IbM) | Uzun | **7** | 0 | - |
-| [How Bic Turned a Pink Pen Into a Museum of Failure](https://youtu.be/3je416rNkiE) | Short | **153** | 0 | %64 |
+| [How Bic Turned a Pink Pen Into a Museum of Failure](https://youtu.be/3je416rNkiE) | Short | **154** | 0 | %64 |
 | [The One-Day Betrayal That Created the PlayStation](https://youtu.be/9FxnRsNIAeA) | Uzun | **5** | 0 | %3 |
 | [How Peter Rabbit Turned 250 Copies Into 50,000 Sales](https://youtu.be/cV1K3RCObTI) | Short | **76** | 0 | %35 |
 | [How Webvan Burned $800 Million Delivering Groceries](https://youtu.be/drhjQQALZLw) | Short | **151** | 1 | %38 |
@@ -44,17 +44,17 @@ Son güncelleme: 1 Ocak Cuma, 00:01 (Türkiye saati)
 
 ## 3D mi, 2D mi?
 
-- Short: 3D: ortanca **153** izlenme (5 video), 2D: ortanca **773** izlenme (3 video)
+- Short: 3D: ortanca **154** izlenme (5 video), 2D: ortanca **773** izlenme (3 video)
 - Uzun video: 3D: ortanca **7** izlenme (3 video), 2D: ortanca **2** izlenme (4 video)
 
 ## Short'tan uzun videoya köprü (istersen, 20 saniye)
 
 YouTube bunu programlara açmadı, sadece elle yapılabiliyor: Studio > İçerik > Short > Düzenle > **İlgili video**. Yapmazsan da bir şey bozulmaz.
 
+- Short: [How Pudding Cups Won a Man a Million Miles](https://youtu.be/ulOvIV2eJf8) → uzun video: **Monopoly Was Invented to Show Why Monopolies Are Bad**
 - Short: [Why the First M&M's Were Only Sold to Soldiers](https://youtu.be/Bhx6C9_UwrI) → uzun video: **Why Costco's $1.50 Hot Dog Needs a Membership Card**
 - Short: [How Bic Turned a Pink Pen Into a Museum of Failure](https://youtu.be/3je416rNkiE) → uzun video: **How Nintendo Accidentally Created the PlayStation**
-- Short: [How Bic Turned a Pink Pen Into a Museum of Failure](https://youtu.be/54L2xc-GHEc) → uzun video: **How Nintendo Accidentally Created the PlayStation**
 
 ## Otomasyon
 
-Yedekte hazır senaryo: 7 uzun, 10 Short. Yeni senaryoları her gün otomasyon kendisi yazar.
+Yedekte hazır senaryo: 8 uzun, 9 Short. Yeni senaryoları her gün otomasyon kendisi yazar.
