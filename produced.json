@@ -447,5 +447,33 @@
   "views": 0,
   "likes": 0,
   "age_days": 0
+ },
+ {
+  "date": "2027-01-02",
+  "kind": "long",
+  "title": "Inside the Vending Machine That Sells Ferraris",
+  "alt_titles": [
+   "Why Vending Machines Used to Sell Airport Life Insurance",
+   "Why the UK Banned Cigarette Vending Machines Outright",
+   "How Vending Machines Turned a Coin Slot Into a Shop",
+   "Why Vending Machines Never Went Away"
+  ],
+  "angle": "THE EVERYDAY QUESTION: something everybody has seen in a shop, on a plane or at home, why it really works that way and who earns money with it",
+  "brand": "Vending machines",
+  "niche": "business",
+  "begins": "In Singapore, a car dealership called Autobahn Motors opened a 15-story tower. Inside sat 60 cars, including Ferraris and Lamborghinis. You did not walk into a showroom. You bought a sports car straight from a vending machine. It opened in late 2016, yet it was not the first.",
+  "style": {
+   "face": "thinking",
+   "cover": [
+    "hold",
+    "point"
+   ],
+   "ground": "street",
+   "opening": "giant",
+   "place": "city",
+   "palette": "#7a45c4"
+  },
+  "look": "3d",
+  "video_id": "I5WC2u3_y6I"
  }
 ]

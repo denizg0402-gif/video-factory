@@ -1,11 +1,11 @@
 {
- "last_upload_date": "2027-01-01",
- "last_video": "ulOvIV2eJf8",
+ "last_upload_date": "2027-01-02",
+ "last_video": "I5WC2u3_y6I",
  "locked_until": "",
  "last_result": "uploaded",
  "approved": true,
- "last_long": "m_fgRPA7-lQ",
- "last_long_title": "Monopoly Was Invented to Show Why Monopolies Are Bad",
+ "last_long": "I5WC2u3_y6I",
+ "last_long_title": "Inside the Vending Machine That Sells Ferraris",
  "rescue": [
   {
    "id": "NNnSHo8qo8I",
@@ -209,6 +209,17 @@
     "What a 25-Cent Pudding Really Earned"
    ],
    "thumb": ""
+  },
+  {
+   "id": "I5WC2u3_y6I",
+   "kind": "long",
+   "date": "2027-01-02",
+   "alt_titles": [
+    "Why Vending Machines Used to Sell Airport Life Insurance",
+    "Why the UK Banned Cigarette Vending Machines Outright",
+    "How Vending Machines Turned a Coin Slot Into a Shop"
+   ],
+   "thumb": "rescue/I5WC2u3_y6I.jpg"
   }
  ],
  "playlist_short": "PLZQb7nd0BxtI",
@@ -365,6 +376,23 @@
     "extra history monopoly",
     "Lizzie Magie",
     "Charles Darrow"
+   ]
+  },
+  {
+   "id": "I5WC2u3_y6I",
+   "title": "Inside the Vending Machine That Sells Ferraris",
+   "name": "Vending machines",
+   "tags": [
+    "Vending machines",
+    "Vending machines history",
+    "Vending machines story",
+    "Vending machines documentary",
+    "Vending Machines Never Went",
+    "how vending machines work",
+    "how vending machines detect coins",
+    "how vending machines are made",
+    "how vending machines caught fake coins",
+    "how do vending machines work"
    ]
   }
  ],
