@@ -1,59 +1,77 @@
 {
- "date": "2027-01-01",
- "misses": 3,
+ "date": "2027-01-02",
+ "misses": 1,
  "ranked": [
-  "gemini:gemini-4-hydrogen",
-  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
-  "openrouter:particle-ai/particle-1:free",
+  "gemini:gemini-3.8-flash",
   "gemini:gemini-3.7-flash",
   "gemini:gemini-4-helium",
+  "openrouter:particle-ai/particle-1:free",
+  "gemini:gemini-4-hydrogen",
   "openrouter:prime-intellect/intellect-4:free",
   "openrouter:recursive/flint-v1.1:free",
-  "gemini:gemini-3.8-flash",
   "openrouter:~recursive/flint-latest:free",
   "openrouter:z-ai/glm-5.3:free",
   "gemini:gemini-3.6-flash",
   "openrouter:nvidia/nemotron-3.5-super-vl:free",
   "gemini:gemini-3.5-flash",
-  "gemini:gemini-flash-latest"
+  "gemini:gemini-flash-latest",
+  "cloudflare:@cf/openai/gpt-oss-120b"
  ],
  "rows": {
-  "gemini:gemini-3.7-flash": {
+  "gemini:gemini-4-hydrogen": {
    "error": "no usable script"
   },
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "ear": 63,
+   "unproven": 0,
+   "words": 80,
+   "seconds": 81,
+   "exam": -3.0,
+   "points": 36.0
+  },
+  "openrouter:particle-ai/particle-1:free": {
+   "ear": 91,
+   "unproven": 1,
+   "words": 100,
+   "seconds": 67,
+   "exam": -3.5,
+   "points": 52.5
+  },
+  "gemini:gemini-3.7-flash": {
+   "ear": 85,
+   "unproven": 0,
+   "words": 97,
+   "seconds": 173,
+   "exam": 0.25,
+   "points": 87.2
+  },
   "gemini:gemini-4-helium": {
-   "error": "no usable script"
+   "ear": 96,
+   "unproven": 0,
+   "words": 100,
+   "seconds": 106,
+   "exam": -2.25,
+   "points": 75.8
   },
   "openrouter:prime-intellect/intellect-4:free": {
    "error": "no usable script"
-  },
-  "gemini:gemini-4-hydrogen": {
-   "ear": 89,
-   "unproven": 0,
-   "words": 101,
-   "seconds": 231,
-   "exam": 0.0,
-   "points": 89.0
   },
   "openrouter:recursive/flint-v1.1:free": {
    "error": "no usable script"
   },
   "gemini:gemini-3.8-flash": {
-   "error": "no usable script"
+   "ear": 87,
+   "unproven": 0,
+   "words": 102,
+   "seconds": 121,
+   "exam": 0.5,
+   "points": 91.5
   },
   "openrouter:~recursive/flint-latest:free": {
    "error": "no usable script"
   },
   "openrouter:z-ai/glm-5.3:free": {
    "error": "no usable script"
-  },
-  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-   "ear": 75,
-   "unproven": 0,
-   "words": 89,
-   "seconds": 114,
-   "exam": null,
-   "points": 69
   },
   "gemini:gemini-4-argon": {
    "error": "no usable script"
@@ -63,14 +81,6 @@
   },
   "gemini:gemini-4-neon": {
    "error": "no usable script"
-  },
-  "openrouter:particle-ai/particle-1:free": {
-   "ear": 61,
-   "unproven": 0,
-   "words": 102,
-   "seconds": 118,
-   "exam": -1.5,
-   "points": 47.5
   },
   "openrouter:~z-ai/glm-latest:free": {
    "error": "no usable script"
