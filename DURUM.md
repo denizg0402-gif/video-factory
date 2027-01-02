@@ -2,18 +2,18 @@
 
 Kanal: [@boardroomtales-j9d](https://www.youtube.com/@boardroomtales-j9d) (giriş yapmadan açılır)
 
-Son güncelleme: 2 Ocak Cumartesi, 00:27 (Türkiye saati)
+Son güncelleme: 2 Ocak Cumartesi, 15:37 (Türkiye saati)
 
 | Abone | Toplam izlenme | Yayındaki video |
 |---:|---:|---:|
-| **2** | **7.716** | 28 |
+| **2** | **7.800** | 28 |
 
-- Son 1 günde: +14 izlenme, +0 abone
-- Son 7 günde: +791 izlenme, +1 abone
+- Son 1 günde: +98 izlenme, +0 abone
+- Son 7 günde: +875 izlenme, +1 abone
 
 ## Sıradaki videolar
 
-- 2 Ocak Cumartesi, 22:00: uzun video (o gün üretilecek)
+- **2 Ocak Cumartesi, 22:00**: Inside the Vending Machine That Sells Ferraris (hazır, kendi yayınlanacak)
 - 3 Ocak Pazar, 21:00: Short (o gün üretilecek)
 - 4 Ocak Pazartesi, 22:00: uzun video (o gün üretilecek)
 
@@ -21,7 +21,7 @@ Son güncelleme: 2 Ocak Cumartesi, 00:27 (Türkiye saati)
 
 | Video | Tür | İzlenme | Beğeni | İzlenen kısım |
 |---|---|---:|---:|---:|
-| [How Pudding Cups Won a Man a Million Miles](https://youtu.be/ulOvIV2eJf8) | Short | **11** | 0 | - |
+| [How Pudding Cups Won a Man a Million Miles](https://youtu.be/ulOvIV2eJf8) | Short | **80** | 0 | - |
 | [Monopoly Was Invented to Show Why Monopolies Are Bad](https://youtu.be/m_fgRPA7-lQ) | Uzun | **0** | 0 | - |
 | [Why the First M&M's Were Only Sold to Soldiers](https://youtu.be/Bhx6C9_UwrI) | Short | **385** | 4 | - |
 | [Costco Gets 65.5% of Its Operating Income at the Door](https://youtu.be/KD7qNRO8IbM) | Uzun | **7** | 0 | %29 |
@@ -57,4 +57,4 @@ YouTube bunu programlara açmadı, sadece elle yapılabiliyor: Studio > İçerik
 
 ## Otomasyon
 
-Yedekte hazır senaryo: 8 uzun, 10 Short. Yeni senaryoları her gün otomasyon kendisi yazar.
+Yedekte hazır senaryo: 8 uzun, 11 Short. Yeni senaryoları her gün otomasyon kendisi yazar.
