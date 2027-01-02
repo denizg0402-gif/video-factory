@@ -1,6 +1,13 @@
 {
- "kind": "long",
- "name": "Supermarket",
+ "title": "Why Supermarkets Let You Take the Food Yourself",
+ "topic": "Why Supermarkets Let You Take the Food Yourself",
+ "brand": "Supermarkets",
+ "room": {
+  "writer": "gemini:gemini-4-helium",
+  "ear": 77,
+  "exam": -2.0,
+  "words": 1560
+ },
  "pick": {
   "topic": "Why Supermarkets Let You Take the Food Yourself",
   "brand": "Supermarkets",
@@ -73,962 +80,1314 @@
   "_angle": "THE EVERYDAY QUESTION: something everybody has seen in a shop, on a plane or at home, why it really works that way and who earns money with it",
   "article": "A supermarket is a self-service shop offering a wide variety of food, beverages and household products, organized into sections under one roof. The supermarket retail format first appeared around 1930 in the United States as the culmination of almost two decades of retail innovations to the grocery store, and began to spread to other countries after extensive worldwide publicity in 1956. In everyday American English usage, \"grocery store\" is often used interchangeably with \"supermarket\", while in other regions a supermarket is larger and has a wider selection, but is smaller and more limited in the range of merchandise than a hypermarket or megastore, which developed decades later.\nThe supermarket typically has places for fresh meat, fresh produce, dairy, deli items, baked goods, and similar foodstuffs. Shelf space is also reserved for canned and packaged goods and for various non-food items such as kitchenware, household cleaners, pharmacy products and pet supplies. Some supermarkets also sell other household products that are consumed regularly, such as alcohol (where permitted), medicine, and clothing, and some sell a much wider range of non-food products: DVDs, art supplies, sporting equipment, board games, and seasonal items (e.g., Christmas wrapping paper, Easter eggs, school uniforms, Valentine's Day themed gifts, Mother's Day gifts, Father's Day gifts and Halloween).\nA larger full-service supermarket combined with a department store is sometimes known as a hypermarket. Other services may include those of banks, cafés, childcare centers/creches, insurance (and other financial services), mobile phone sales, photo processing, video rentals, pharmacies, and filling stations. In the US, if the eatery in a supermarket is substantial enough, the facility may be called a \"grocerant\", a portmanteau of \"grocery\" and \"restaurant\".\nThe traditional supermarket occupies a large amount of floor space, usually on a single level. It is usually situated near a residential area in order to be convenient to consumers. The basic appeal is the availability of a broad selection of goods under a single roof, at relatively low prices. Other advantages include ease of parking and frequently the convenience of shopping hours that extend into the evening or even 24 hours of the day. Supermarkets usually allocate large budgets to advertising, typically through newspapers and television. They also present elaborate in-shop displays of products.\nSupermarkets typically are chain stores, supplied by the distribution centers of their parent companies, thus increasing opportunities for economies of scale. Supermarkets usually offer products at relatively low prices by using their buying power to buy goods from manufacturers at lower prices than smaller stores can. They also minimize financing costs by paying for goods at least 30 days after receipt and some extract credit terms of 90 days or more from vendors. Certain products (typically staple foods such as bread, milk and sugar) are very occasionally sold as loss leaders so as to attract shoppers to their store. Supermarkets make up for their low margins by a high volume of sales, and with sales of higher-margin items bought by the customers. Self-service with shopping carts (trolleys) or baskets reduces labor costs, and many supermarket chains are attempting further reduction by shifting to self-service check-outs.\nHistorically, the earliest retailers were hawkers or peddlers who marketed their wares in the streets. In Britain, branded \"a nation of shopkeepers\" by Scottish economist Adam Smith in his 1776 book The Wealth of Nations, the corner shop, a staple of the British High Street via the consumer revolution that helped to power the Industrial Revolution, became common in the Victorian era. By the 1920s, retail food sales in the United States had mostly shifted to small corner grocery stores. As was the case in the corner shop in Britain where the shopkeeper would get the product requested by the customer, the grocery business model in the US was for a clerk to fetch products from shelves behind the merchant's counter while customers waited in front of the counter, indicating the items they wanted. Customers needed to ask because \"most stores were designed to keep customers (and their children) away from the food\". Most foods and merchandise did not come in individually wrapped consumer-sized packages, so the clerk had to measure out and wrap the precise amount desired. Merchants did not post prices, which forced customers to haggle and bargain with clerks to reach fair prices for their purchases. Haggling was further complicated by other factors such as the clerk's awareness of the customer's social status and ability to pay. This business model had already been established in Europe for millennia, with examples of primitive retail stores found as far back as ancient Rome. It offered extensive opportunities for social interaction: many regarded this style of shopping as \"a social occasion\" and would often \"pause for conversations with the staff or other customers\".\nThese practices were by nature slow, had high labor intensity, and were quite expensive. The number of customers who could be attended to at one time was limited by the number of staff employed in the store. Early grocery stores were \"austere\" and tiny by modern standards, with as few as 450 items. Shopping for groceries often involved trips to multiple specialty shops, such as a greengrocer, butcher, bakery, fishmonger and dry goods store, in addition to a general store. Milk and other items of short shelf life were delivered by a milkman. These small retailers were the final links in a \"long and tortuous food chain,\" as most of them were far too small to deal directly with most of the persons who actually harvested, processed, and distributed all that food. During the 1920s, the highly inefficient nature of the American food distribution system meant that the \"average urban family spent fully one-third of its budget on food\".\nOne of the most important defining features of the modern supermarket is cheap food. The vast abundance of cheap, wholesome food which modern consumers take for granted today was simply unimaginable before the middle of the 20th century, to the point that the first American supermarket customers in the 1930s were overcome with emotion at the sight of so much cheap food.\nBefore the 20th century, food was neither cheap, nor wholesome, nor abundant. For example, in 1812, almost 90 percent of Americans worked in food production, and they struggled to stay alive on food which was often scarce, of poor quality, and riddled with diseases which could and did often kill them.\n=== Early experiments in building large stores and chain stores ===\nThe concept of an inexpensive food market relying on economies of scale was developed by Vincent Astor, but he was ahead of his time. He founded the Astor Market in 1915, investing US$750,000 (equivalent to $24,000,000 in 2025) of his fortune into a 165′ by 125′ (50×38-metre) corner of 95th and Broadway, Manhattan, creating, in effect, an open-air mini-mall that sold meat, fruit, produce and flowers. The expectation was that customers would come from great distances (\"miles around\"), but in the end, even attracting people from ten blocks away was difficult, and the market folded in 1917.\nThe Great Atlantic & Pacific Tea Company (A&P), which was established in 1859, was an early grocery store chain in Canada and the United States. It became common in North American cities in the 1920s. Early chains such as A&P did not sell fresh meats or produce. During the 1920s, to reduce the hassle of visiting multiple stores, U.S. grocery store chains such as A&P introduced the combination store. This was a grocery store which combined several departments under one roof, but generally maintained the traditional system of clerks pulling products from shelves on request. By 1929, only one in three U.S. grocery stores was a combination store.\nThe concept of a self-service grocery store predates the supermarket; it was developed by entrepreneur Clarence Saunders at his Piggly Wiggly stores, the first of which opened in 1916. Saunders was awarded several patents for the ideas he incorporated into his stores. The stores were a financial success and Saunders began to offer franchises.\nThe general trend since then has been to stock shelves at night so that customers, the following day, can obtain their own goods and bring them to the front of the store to pay for them. Although there is a higher risk of shoplifting, the costs of appropriate security measures ideally will be outweighed by reduced labor costs.\n=== Birth of the supermarket ===\nHistorically, there has been much debate about the origin of the supermarket. For example, Southern California grocery store chains Alpha Beta and Ralphs both have strong claims to being the first supermarket. By 1930, both chains were already operating multiple 12,000-square-foot (1,100 m2) self-service grocery stores. However, as of 1930, both chains were not yet true supermarkets in the modern sense because their prices remained quite high; as noted above, one of the most important defining features of the supermarket is cheap food. Their main selling point was free parking. Other strong contenders in Texas included Weingarten's and Henke & Pillot.\nTo end the debate, the Food Marketing Institute in conjunction with the Smithsonian Institution and with funding from H.J. Heinz, researched the issue. They defined the attributes of a supermarket as \"self-service, separate product departments, discount pricing, marketing and volume selling\". They determined that the first true supermarket in the United States was opened by a former Kroger employee, Michael J. Cullen, on 4 August 1930, inside a 6,000-square-foot (560 m2) former garage in Jamaica, Queens in New York City. The store King Kullen, operated under the logic of \"pile it high and sell it cheap\". The store layout was designed by Joseph Unger, who originated the concept of customers using baskets to collect groceries before checking out at a counter. Everything displayed for sale in the store \"had prices clearly marked\", meaning that consumers would no longer need to haggle over prices. Cullen described his store as \"the world's greatest price wrecker\". At the time of his death in 1936, there were seventeen King Kullen stores in operation. Although Saunders had brought the world self-service, uniform stores, and nationwide marketing, Cullen built on this idea by adding separate food departments, selling large volumes of food at discount prices and adding a parking lot. Moreover, the supermarket format as pioneered by King Kullen was not only cheap, but convenient, in how it combined so many different departments under one roof which had formerly required trips to separate stores.\nEarly supermarkets like King Kullen were called \"cheapy markets\" by industry experts at the time because they were literally so cheap, thanks to their rock-bottom prices; this was soon replaced by the less derogatory and more positive phrase \"super market\". The compound phrase was then closed up to become the modern term \"supermarket\".\nOther established American grocery chains in the 1930s, such as Kroger, Wegmans and Safeway Inc. at first resisted Cullen's ideas, but were eventually forced to build their own supermarkets as the economy sank into the Great Depression. American consumers became extraordinarily price-sensitive at a level never experienced before. Kroger took the new retail format one step further and pioneered the first supermarket surrounded on all four sides by a parking lot.\nFor A&P, the largest grocery store chain of that era, the conversion from traditional grocery stores to supermarkets disrupted the lives and careers of thousands of retail employees. The armies of retail clerks who were the public face of the traditionally slow and social retail experience were replaced with repetitive, specialized jobs necessary to operate a modern supermarket. Stock clerks, usually male, moved boxes and kept the shelves full of goods, while checkout clerks (cashiers), usually female, assisted shoppers. One of King Kullen's earliest imitators, Big Bear, opened its first supermarket in 1933 in New Jersey and collected more revenue in one year than over a hundred A&P stores. By 1937, 44 percent of A&P stores were losing money. By 1938, A&P had already opened over 1,100 supermarkets. By February 1940, A&P had closed 5,950 grocery stores and cut its percentage of money-losing stores to 18 percent. In A&P's traditional grocery stores, \"wages and overhead expenses\" had consumed 18 percent of sales, while in A&P's newly opened supermarkets in those same neighborhoods, those same numbers were less than 12 percent of sales.\nOnce the large chains joined the supermarket trend, the new retail format exploded across the country like a wildfire. The number of American supermarkets almost tripled from 1,200 in 32 states in 1936 to over 3,000 in 47 states in 1937. It was well over 15,000 by 1950. One sign of the supermarket format's success in slashing labor costs, overhead, and food prices was that the percentage of disposable income spent by American consumers on food plunged \"from 21 percent in 1930 to 16 percent in 1940\". The modern era of \"cheap food\" had begun.\nAs large chain stores began to dominate the American grocery landscape with their low overhead and low prices (while crushing numerous independent small stores along the way), a backlash to this radical alteration of food distribution infrastructure appeared in the form of numerous anti-chain campaigns. The idea of \"monopsony\", proposed by Cambridge economist Joan Robinson in 1933, that a single buyer could outmaneuver a market of multiple sellers, became a strong anti-chain rhetorical device. With public backlash came political pressure to even the playing field for smaller vendors lacking the luxury of economies of scale. In 1936, the Robinson-Patman Act was implemented as a way of preventing such large chains from using their buying power to reap advantages over small stores, although the act was not well enforced and did not have much impact on such chains.\nSupermarkets rapidly proliferated across both Canada and the United States with the growth of automobile ownership and suburban development after World War II. Most North American supermarkets are located in suburban strip shopping centers as an anchor store along with other smaller retailers. They are generally regional rather than national in their company branding. Kroger is the most nationally oriented supermarket chain in the United States, but it has preserved most of its regional brands, including Ralphs, City Market, King Soopers, Fry's, Smith's, and QFC.\n=== International expansion ===\nCanada had implemented the new retail format at the same time during the 1930s. Québec's first supermarket opened in 1934 in Montréal, under the banner Steinberg's. In Canada, the largest supermarket chain is Loblaw, which operates stores under a variety of banners targeted to different segments and regions, including Fortinos, Zehrs, No Frills, the Real Canadian Superstore, and Loblaws. Sobeys is Canada's second largest supermarket with locations across the country, operating under many banners (Sobeys IGA in Quebec).\nIn the United Kingdom, self-service shopping took longer to become established. In 1947, there were just ten self-service shops in the country. The Co-op opened Britain's first permanent self-service store in Manor Park, East London, in January 1948, with rivals such as Tesco (in 1948) and Sainsbury's (in 1950) soon following. In 1951, ex-US Navy sailor Patrick Galvani, son-in-law of Express Dairies chairman, made a pitch to the board to open a chain of supermarkets across the country, and the UK's first supermarket under the new Premier Supermarkets brand opened in Streatham, South London. The number of British supermarkets exploded from roughly 50 in 1950 to 572 by 1961, and finally to over 3,400 by 1969. In 1956, Soviet leader Nikita Khrushchev and his son Sergei travelled to London, with The Telegraph writing that Sergei \"recalled being astonished to see how full the shops were, and how the people on the streets had food\". After Galvani lost out to Tesco's founder Jack Cohen in 1960 to buy 212 stores of the Irwin's chain, the sector underwent significant consolidation, resulting in the longstanding \"big four\" dominant UK supermarket chains: Tesco, Asda, Sainsbury's and Morrisons.\nThe development of the supermarket in other parts of the world began to change after 1956 when the U.S. Department of Agriculture presented an \"American Way exhibit\" at the International Food Congress in Rome, Italy. The exhibit was a rather \"modest staging\" with only about 2,500 items, not a truly comprehensive duplicate of a typical full-size U.S. supermarket, but still left local Italian visitors and news media astonished by the \"mountains of food\". In 1957, the U.S. Department of Commerce and the National Association of Food Chains orchestrated an even grander presentation, Supermarket USA, at the Zagreb International Trade Fair in what was then part of Yugoslavia. It featured 4,000 consumer items in a 10,000 square-foot (929 m²) exhibit, \"the first fully operational American-style supermarket in a communist country\". The American Way supermercato the year before and Supermarket USA were among the first of several instances in which American supermarkets were deployed internationally at the height of the Cold War as shock and awe instruments of American propaganda to demonstrate the supposed superiority of Western Bloc capitalism over Eastern Bloc communism.\nIn the 1950s, supermarkets frequently issued trading stamps as incentives to customers. Today, most chains issue store-specific \"membership cards\", \"club cards\", or \"loyalty cards\". These typically enable the cardholder to receive special members-only discounts on certain items when the credit card-like device is scanned at the checkout. Sales of selected data generated by club cards is becoming a significant revenue stream for some supermarkets.\n=== In the 21st century ===\nA report published by the international organization ActionAid in 2007, Who pays? estimated that 32 million people shopped in British supermarkets every week. As of 2018, there were approximately 38,000 supermarkets in the US; Americans spent $701 billion at supermarkets that year. The average American adult \"will spend 2 percent of their life inside\" supermarkets.\nIn the 21st century, traditional supermarkets in many countries face intense competition from discounters such as Wal-Mart, Aldi and Lidl, which typically is non-union and operates with better buying power. Other competition exists from warehouse clubs such as Costco that offer savings to customers buying in bulk quantities. Superstores, such as those operated by Wal-Mart and Asda, often offer a wide range of goods and services in addition to foods. In Australia, Aldi, Woolworths and Coles are the major players running the industry with fierce competition among all the three. The rising market share of Aldi has forced the other two to cut prices and increase their private label product ranges. The proliferation of such warehouse and superstores has contributed to the continuing disappearance of smaller, local grocery stores, the increased dependence on the automobile, and suburban sprawl because of the necessity for large floor space and increased vehicular traffic. For example, in 2009 51% of Wal-Mart's $251 billion domestic sales were recorded from grocery goods. Some critics consider the chains' common practice of selling loss leaders to be anti-competitive. They are also wary of the negotiating power that large, often multinationals have with suppliers around the world.\nDuring the dot-com boom, Webvan, an online-only supermarket, was formed and went bankrupt after three years and was acquired by Amazon. The British online supermarket Ocado, which uses a high degree of automation in its warehouses, was the first successful online-only supermarket. Ocado expanded into providing services to other supermarket firms such as Waitrose and Morrisons. Grocery stores such as Walmart employ food delivery services offered by third parties such as DoorDash. Other online food delivery services, such as Deliveroo in the United Kingdom, have begun to pay specific attention to supermarket delivery.\nMicro-fulfillment centers (MFC) are relatively small warehouses with sophisticated automated rack-and-tote systems which prepare orders for pickup and delivery. Once the order is complete, the customer will pick it up (i.e. \"click-and-collect\") or have it fulfilled via home delivery. Supermarkets are investing in micro-fulfillment centers with the hope that automation can help reduce the costs of online commerce and e-commerce by shortening the distances from store to home and speeding up deliveries. MFCs are said by many to be the key to profitably fulfilling online orders.\n=== U.S. categorization ===\nThe U.S. FMI food industry association, drawing on research by Willard Bishop, defines the following formats (store types) that sell groceries:\n=== Organic and environmentally-friendly supermarkets ===\nSome supermarkets are focusing on selling more (or even exclusively) organically certified produce. Others are trying to differentiate themselves by selling fewer (or no) products containing palm oil. This as the demand of palm oil is a main driver for the destruction of rainforests. As a response to the growing concern on the heavy use of petroleum-based plastics for food packaging, so-called \"zero waste\" and \"plastic-free\" supermarkets and groceries are on the rise.\nBeginning in the 1990s, the food sector in developing countries has rapidly transformed, particularly in Latin America, South-East Asia, India, China and South Africa. With growth has come considerable competition and some amount of consolidation. The growth has been driven by: increasing affluence and the rise of a middle class; the entry of women into the workforce; a consequent incentive to seek out easy-to-prepare foods; the growth in the use of refrigerators, making it possible to shop weekly instead of daily; and the growth in car ownership, facilitating journeys to distant stores and purchases of large quantities of goods. The opportunities presented by this potential have encouraged several European companies to invest in these markets (mainly in Asia) and American companies to invest in Latin America and China. Local companies also entered the market. Initial development of supermarkets has now been followed by hypermarket growth. In addition there were investments by companies such as Makro and Metro Cash and Carry in large-scale Cash-and-Carry operations.\nWhile the growth in sales of processed foods in these countries has been much more rapid than the growth in fresh food sales, the imperative nature of supermarkets to achieve economies of scale in purchasing means that the expansion of supermarkets in these countries has important repercussions for small farmers, particularly those growing perishable crops. New supply chains have developed involving cluster formation; development of specialized wholesalers; leading farmers organizing supply, and farmer associations or cooperatives. In some cases supermarkets have organized their own procurement from small farmers; in others wholesale markets have adapted to meet supermarket needs.\nLarger supermarkets in North America and in Europe typically sell many items among many brands, sizes and varieties. U.S. publisher Supermarket News lists the following categories, for example: Hypermarkets have a larger range of non-food categories such as clothing, electronics, household decoration and appliances.\nBakery (packaged and sometimes a service bakery and/or onsite bakery)\nBeverages (non-alcoholic packaged, sometimes also alcoholic if laws permit)\nNonfood & Pharmacy (e.g. cigarettes, lottery tickets and over-the-counter medications (as laws permit), DVD rentals, books and magazines, including supermarket tabloids, greeting cards, toys, small selection of home goods like light bulbs, housewares (typically limited)\nPersonal care e.g. cosmetics, soap, shampoo\nProduce (fresh fruits and vegetables)\nFloral (flowers and plants)\nDeli (sliced meats, cheeses, etc.)\nPrepared Foods (packaged and frozen foods)\nMeat (fresh packaged, frozen, sometimes with a butcher service counter)\nSeafood (fresh packaged, frozen, sometimes with a butcher service counter)\nDairy (milk products and eggs)\nCenter store (e.g. detergent, paper products, household cleaning supplies)\nMulticultural (ethnic foods)\nBulk dried foods\nAnimal foods, toys and products\nMost merchandise is already packaged when it arrives at the supermarket. Packages are placed on shelves, arranged in aisles and sections according to type of item. Some items, such as fresh produce, are stored in bins. Those requiring an intact cold chain are in temperature-controlled display cases.\nWhile branding and store advertising will differ from company to company, the layout of a supermarket remains virtually unchanged. Although big companies spend time giving consumers a pleasant shopping experience, the design of a supermarket is directly connected to the in-store marketing that supermarkets must conduct to get shoppers to spend more money while there.\nEvery aspect of the store is mapped out and attention is paid to color, wording and surface texture. The overall layout of a supermarket is a visual merchandising project that plays a major role. Stores can creatively use a layout to alter customers' perceptions of the atmosphere. Alternatively, they can enhance the store's atmospherics through visual communications (signs and graphics), lighting, colors, and scents. For example, to give a sense of the supermarket being healthy, fresh produce is deliberately located at the front of the store. In terms of bakery items, supermarkets usually dedicate 30 to 40 feet of store space to the bread aisle.\nSupermarkets are designed to \"give each product section a sense of individual difference and this is evident in the design of what is called the anchor departments; fresh produce, dairy, delicatessen, meat and the bakery\". Each section has different floor coverings, style, lighting and sometimes even individual services counters to allow shoppers to feel as if there are a number of markets within this one supermarket.\nMarketers use well-researched techniques to try to control purchasing behavior. The layout of a supermarket is considered by some to consist of a few rules of thumb and three layout principles. The high-draw products are placed in separate areas of the store to keep drawing the consumer through the store. High impulse and high margin products are placed in the most predominant areas to grab attention. Power products are placed on both sides of the aisle to create increased product awareness, and end caps are used to receive a high exposure of a certain product whether on special, promotion or in a campaign, or a new line.\nThe first principle of the layout is circulation. Circulation is created by arranging product so the supermarket can control the traffic flow of the consumer. Along with this path, there will be high-draw, high-impulse items that will influence the consumer to make purchases which they did not originally intend. Service areas such as restrooms are placed in a location which draws the consumer past certain products to create extra buys. Necessity items such as bread and milk are found at the rear of the store to increase the start of circulation. Cashiers' desks are placed in a position to promote circulation. In most supermarkets, the entrance will be on the right-hand side because some research suggests that consumers who travel in a counter-clockwise direction spend more. However, other researchers have argued that consumers moving in a clockwise direction can form better mental maps of the store leading to higher sales in turn.\nThe second principle of the layout is coordination. Coordination is the organized arrangement of product that promotes sales. Products such as fast-selling and slow-selling lines are placed in strategic positions in aid of the overall sales plan. Managers sometimes place different items in fast-selling places to increase turnover or to promote a new line.\nThe third principle is consumer convenience. The layout of a supermarket is designed to create a high degree of convenience to the consumer to make the shopping experience pleasant and increase customer spending. This is done through the character of merchandising and product placement. There are many different ideas and theories in relation to layout and how product layout can influence the purchases made. One theory suggests that certain products are placed together or near one another that are of a similar or complementary nature to increase the average customer spend. This strategy is used to create cross-category sales similarity. In other words, the toothpaste is next to or adjacent the toothbrushes and the tea and coffee are down the same aisle as the sweet biscuits. These products complement one another and placing them near is one-way marketers try to increase purchases.\nFor vertical placement, cheap generic brands tend to be on the lowest shelves, products appealing to children are placed at the mid-thigh level, and the most profitable brands are placed at eye level.\nThe fourth principle is the use of color psychology, and the locations of the food, similar to its use in fast food branding.\nConsumer psychologists suggest that most buyers tend to enter the store and shop to their right first. Some supermarkets, therefore, choose to place the entrance to the left-hand side as the consumer will likely turn right upon entry, and this allows the consumer to do a full counter-clockwise circle around the store before returning to the checkouts. This suggests that supermarket marketers should use this theory to their advantage by placing their temporary displays of products on the right-hand side to entice you to make an unplanned purchase. Furthermore, aisle ends are extremely popular with product manufacturers, who pay top dollar to have their products located there. These aisle ends are used to lure customers into making a snap purchase and to also entice them to shop down the aisle. The most obvious place supermarket layout influences consumers are at the checkout. Small displays of candy, magazines, and drinks are located at each checkout to tempt shoppers while they wait to be served.\n== Criticisms ==\nThe large scale of supermarkets, while often improving cost and efficiency for customers, can place significant economic pressure on suppliers and smaller shopkeepers. Supermarkets often generate considerable food waste, although modern technologies such as biomethanation units may be able to process the waste into an economical source of energy. Also, purchases tracking may help as supermarkets then become better able to size their stock (of perishable goods), reducing food spoilage.\nIn 1997, the Reverend John Papworth attracted international attention with his criticism of giant supermarkets. For him, they are \"places of evil and temptation\", destroyers of local communities, and shoplifting in them would be illegal but not sinful."
  },
- "d": {
-  "alt": [],
-  "covers": [],
-  "facts": [
-   "The supermarket retail format first appeared around 1930 in the United States.",
-   "The format began to spread to other countries after extensive worldwide publicity in 1956.",
-   "Early grocery stores were as small as 450 items.",
-   "During the 1920s the average urban family spent fully one-third of its budget on food.",
-   "In the 1930s American consumers became extraordinarily price-sensitive.",
-   "Kroger pioneered the first supermarket surrounded on all four sides by a parking lot in the 1930s.",
-   "Big Bear opened its first supermarket in 1933 in New Jersey and collected more revenue in one year than over a hundred A&P stores.",
-   "By 1937, 44 percent of A&P stores were losing money.",
-   "By 1938, A&P had already opened over 1,100 supermarkets.",
-   "By February 1940, A&P had closed 5,950 grocery stores and cut its percentage of money-losing stores to 18 percent.",
-   "The number of American supermarkets almost tripled from 1,200 in 32 states in 1936 to over 3,000 in 47 states in 1937.",
-   "There were well over 15,000 supermarkets by 1950.",
-   "The percentage of disposable income spent by American consumers on food fell from 21 percent in 1930 to 16 percent in 1940.",
-   "The Robinson-Patman Act was implemented in 1936 to curb large chains’ buying power.",
-   "Webvan was formed during the dot-com boom and went bankrupt after three years, later being acquired by Amazon.",
-   "Ocado, a British online supermarket, was the first successful online-only supermarket and later expanded services to Waitrose and Morrisons.",
-   "Supermarkets such as Walmart employ third-party food delivery services like DoorDash.",
-   "Micro-fulfillment centers (MFCs) are relatively small warehouses that prepare orders for click-and-collect or home delivery.",
-   "In everyday American English usage, \"grocery store\" is often used interchangeably with \"supermarket\".",
-   "A supermarket typically has places for fresh meat, fresh produce, dairy, deli items, baked goods, and similar foodstuffs.",
-   "Shelf space is also reserved for canned and packaged goods and for various non-food items such as kitchenware, household cleaners, pharmacy products and pet supplies.",
-   "Some supermarkets also sell other household products that are consumed regularly, such as alcohol (where permitted), medicine, and clothing.",
-   "A larger full-service supermarket combined with a department store is sometimes known as a hypermarket.",
-   "In the US, if the eatery in a supermarket is substantial enough, the facility may be called a \"grocerant\", a portmanteau of \"grocery\" and \"restaurant\".",
-   "The traditional supermarket occupies a large amount of floor space, usually on a single level.",
-   "Supermarkets usually allocate large budgets to advertising, typically through newspapers and television.",
-   "Supermarkets typically are chain stores, supplied by the distribution centers of their parent companies, thus increasing opportunities for economies of scale.",
-   "The Great Atlantic & Pacific Tea Company (A&P), established in 1859, was an early grocery store chain in Canada and the United States.",
-   "During the 1920s, U.S. grocery store chains such as A&P introduced the combination store to reduce the hassle of visiting multiple stores.",
-   "Clarence Saunders opened the first Piggly Wiggly store in 1916, developing the concept of a self-service grocery store.",
-   "In 1930, Michael J. Cullen opened the first true supermarket, King Kullen, on 4 August 1930 in a 6,000-square-foot former garage in Jamaica, Queens, New York City.",
-   "King Kullen’s layout was designed by Joseph Unger, who introduced baskets for customers to collect groceries before checking out at a counter.",
-   "Cullen described his store as “the world’s greatest price wrecker” and operated under the logic of “pile it high and sell it cheap.”",
-   "By 1936, there were seventeen King Kullen stores in operation, and the format was called “cheapy markets” by industry experts before becoming “supermarket.”"
+ "scenes": [
+  {
+   "background": "an old brick garage in Queens with wide open double doors",
+   "image_prompt": "an old brick garage in Queens with wide open double doors",
+   "search": "an old brick garage in Queens with wide open double doors",
+   "narration": "In August 1930, Michael J. Cullen unlocked the doors of an old garage in Jamaica, Queens. He called his shop King Kullen, the world's greatest price wrecker. It was America's first true supermarket. And he let strangers walk right in.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "walk_in",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "gold",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     6,
+     "key",
+     "unlocked",
+     40
+    ]
+   ]
+  },
+  {
+   "background": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "image_prompt": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "search": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "narration": "Inside, crates of food stood piled high toward the ceiling. Shoppers picked up cans and jars with their bare hands. Nobody stopped them. Some of those first American customers were even overcome with emotion at so much cheap food.",
+   "emotion": "amazed",
+   "show_character": true,
+   "rival": false,
+   "extras": 3,
+   "action": "stand",
+   "prop": null,
+   "effect": "sparkles",
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     1,
+     "box",
+     "crates",
+     39
+    ],
+    [
+     13,
+     "can",
+     "cans",
+     39
+    ]
+   ]
+  },
+  {
+   "background": "a retro 1930s diner kitchen with swinging doors and steel counters",
+   "image_prompt": "a retro 1930s diner kitchen with swinging doors and steel counters",
+   "search": "a retro 1930s diner kitchen with swinging doors and steel counters",
+   "narration": "Imagine a diner where every waiter drops his apron and leaves. The owner hands you a bucket and points at the kitchen. You grab your own dinner. Yet somehow the food gets cheaper, and the owner gets richer.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "burger",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": true,
+   "chart": null,
+   "pops": [
+    [
+     16,
+     "bucket",
+     "bucket",
+     38
+    ],
+    [
+     37,
+     "money_bag",
+     "richer",
+     38
+    ]
+   ]
+  },
+  {
+   "background": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "image_prompt": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "search": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "narration": "By the end of this story, you will know why shops locked food behind wood for centuries. You will also see what quiet trade you made the day they opened the door. It still happens every time you shop.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "walk_across",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     11,
+     "lock",
+     "locked",
+     39
+    ],
+    [
+     31,
+     "door",
+     "door",
+     39
+    ]
+   ],
+   "_pop_to": 3.3
+  },
+  {
+   "background": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "image_prompt": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "search": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "narration": "Picture a tiny corner grocery store in the nineteen twenties. Shelves held as few as 450 items. A tall wooden counter cut straight across the room. It was built to keep customers, and their children, far away from the food.",
+   "emotion": "neutral",
+   "show_character": true,
+   "rival": true,
+   "extras": 2,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     5,
+     "store",
+     "store",
+     40
+    ]
+   ]
+  },
+  {
+   "background": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "image_prompt": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "search": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "narration": "Almost nothing came in individual packages back then. So you stood waiting in front of the counter and pointed. The clerk fetched every product from shelves behind him. Then he measured out the exact amount, wrapped it, and priced it.",
+   "emotion": "worried",
+   "show_character": true,
+   "rival": true,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": "shiver",
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     5,
+     "box",
+     "packages",
+     40
+    ],
+    [
+     38,
+     "tag",
+     "priced",
+     40
+    ]
+   ]
+  },
+  {
+   "background": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "image_prompt": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "search": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "narration": "Worst of all, merchants did not post prices anywhere. You had to haggle over every single item. The clerk knew your social status and what you could afford. That made buying dinner slow and awkward.",
+   "emotion": "angry",
+   "show_character": true,
+   "rival": true,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "cold",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     27,
+     "coins",
+     "afford",
+     35
+    ]
+   ]
+  },
+  {
+   "background": "a cobblestone city street with small butcher and bakery storefronts",
+   "image_prompt": "a cobblestone city street with small butcher and bakery storefronts",
+   "search": "a cobblestone city street with small butcher and bakery storefronts",
+   "narration": "One dinner meant walking to the butcher, the baker, and the greengrocer. Then you stopped at the fishmonger, while a milkman brought your milk. All that slow work cost money. An average urban family spent one third of its budget on food.",
+   "emotion": "sad",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "walk_across",
+   "prop": "shopping_bag",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     23,
+     "milk",
+     "milk",
+     42
+    ],
+    [
+     29,
+     "cash",
+     "money",
+     42
+    ]
+   ]
+  },
+  {
+   "background": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "image_prompt": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "search": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "narration": "The Great Atlantic and Pacific Tea Company, known as A&P, started in 1859. In the twenties it tried combination stores, putting several departments under one roof. That saved a few stops. Still, every clerk stood frozen behind that slow wooden counter.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": true,
+   "extras": 1,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     25,
+     "house",
+     "roof",
+     41
+    ],
+    [
+     35,
+     "ice",
+     "frozen",
+     41
+    ]
+   ],
+   "_pop_to": 3.3
+  },
+  {
+   "background": "a grand empty open-air market hall in Manhattan with stone arches",
+   "image_prompt": "a grand empty open-air market hall in Manhattan with stone arches",
+   "search": "a grand empty open-air market hall in Manhattan with stone arches",
+   "narration": "One rich man tried going big too early. In 1915, Vincent Astor built an open air food market in Manhattan. He spent 750,000 dollars of his fortune hoping crowds would travel miles. Few even walked nearby, and the market soon closed.",
+   "emotion": "sad",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": "fall_over",
+   "mood": "cold",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     26,
+     "money_bag",
+     "fortune",
+     41
+    ],
+    [
+     40,
+     "stamp_no",
+     "closed",
+     41
+    ]
+   ],
+   "headline": {
+    "text": "ASTOR'S MARKET FAILS, 750,000 Lost",
+    "date": "1915"
+   }
+  },
+  {
+   "background": "a bright early self-service store with wooden turnstile lanes",
+   "image_prompt": "a bright early self-service store with wooden turnstile lanes",
+   "search": "a bright early self-service store with wooden turnstile lanes",
+   "narration": "A year later, Clarence Saunders cracked the first half of the puzzle. He opened Piggly Wiggly in 1916 and patented self service shopping lanes. Customers walked through and grabbed their own food. His stores made money, but the prices were still normal.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "stand",
+   "prop": "lightbulb",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     19,
+     "patent",
+     "patented",
+     42
+    ],
+    [
+     35,
+     "cash",
+     "money",
+     42
+    ]
+   ]
+  },
+  {
+   "background": "a grey 1930s city street with shuttered shops and rainy puddles",
+   "image_prompt": "a grey 1930s city street with shuttered shops and rainy puddles",
+   "search": "a grey 1930s city street with shuttered shops and rainy puddles",
+   "narration": "Then the Great Depression hit America. Families began watching every penny they spent. During the thirties, shoppers cared about low prices above everything else. Suddenly, paying extra for a clerk waiting behind wood made no sense.",
+   "emotion": "shocked",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "crisis",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     10,
+     "coins",
+     "penny",
+     36
+    ],
+    [
+     19,
+     "chart_down",
+     "low",
+     36
+    ]
+   ]
+  },
+  {
+   "background": "an old brick garage in Queens with wide open double doors",
+   "image_prompt": "an old brick garage in Queens with wide open double doors",
+   "search": "an old brick garage in Queens with wide open double doors",
+   "narration": "Michael J. Cullen had worked for the grocery chain Kroger. Inside his Queens garage, he combined every good idea at once. He offered self service and separate departments under one roof. He marked clear prices on everything, so haggling died overnight.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "lightbulb",
+   "effect": null,
+   "gag": null,
+   "mood": "warm",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     34,
+     "tag",
+     "prices",
+     41
+    ]
+   ]
+  },
+  {
+   "background": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "image_prompt": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "search": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "narration": "Cullen brought in Joseph Unger to design the floor layout. Unger had a simple thought that looks obvious today. He handed shoppers empty baskets to collect their groceries as they walked. When a basket was full, you paid once at the front counter.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "stand",
+   "prop": "shopping_bag",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     23,
+     "shopping_bag",
+     "baskets",
+     43
+    ]
+   ]
+  },
+  {
+   "background": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "image_prompt": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "search": "a giant warehouse supermarket piled high with wooden crates and cans",
+   "narration": "Leaving food in the open invited shoplifters, of course. Still, missing tins cost less than armies of clerks. Cullen followed one rule. Pile it high and sell it cheap. Industry experts called them cheapy markets before the term supermarket took over, and by 1936 Cullen had seventeen stores.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": "money_rain",
+   "gag": null,
+   "mood": "gold",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     11,
+     "can",
+     "tins",
+     48
+    ],
+    [
+     47,
+     "store",
+     "stores",
+     48
+    ]
+   ],
+   "_pop_to": 3.3
+  },
+  {
+   "background": "a bustling discount market in New Jersey packed with towering displays",
+   "image_prompt": "a bustling discount market in New Jersey packed with towering displays",
+   "search": "a bustling discount market in New Jersey packed with towering displays",
+   "narration": "At first, big chains tried to ignore a garage in Queens. Then came Big Bear. It opened in New Jersey in 1933. In its first year, it outearned more than a hundred A&P stores.",
+   "emotion": "amazed",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": "confetti",
+   "gag": "jump",
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     14,
+     "bear",
+     "bear",
+     34
+    ],
+    [
+     33,
+     "store",
+     "stores",
+     34
+    ]
+   ]
+  },
+  {
+   "background": "a dark wooden corporate boardroom with a long table and tall windows",
+   "image_prompt": "a dark wooden corporate boardroom with a long table and tall windows",
+   "search": "a dark wooden corporate boardroom with a long table and tall windows",
+   "narration": "That news woke up the boardroom at A&P. Shoppers were walking straight past its small wooden counters. By 1937, trouble hit the biggest grocer in America. About 44 percent of all A&P stores were losing money.",
+   "emotion": "shocked",
+   "show_character": true,
+   "rival": true,
+   "extras": 2,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "crisis",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     19,
+     "warning",
+     "trouble",
+     36
+    ],
+    [
+     34,
+     "chart_down",
+     "losing",
+     36
+    ]
+   ]
+  },
+  {
+   "background": "a dark wooden corporate boardroom with a long table and tall windows",
+   "image_prompt": "a dark wooden corporate boardroom with a long table and tall windows",
+   "search": "a dark wooden corporate boardroom with a long table and tall windows",
+   "narration": "So A&P smashed its own old model. It split clerks into separate jobs. Men mostly moved boxes, and women mostly ran the cash registers. By 1938, the giant moved fast. It had already opened over 1,100 supermarkets.",
+   "emotion": "worried",
+   "show_character": true,
+   "rival": true,
+   "extras": 2,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     16,
+     "box",
+     "boxes",
+     37
+    ],
+    [
+     22,
+     "cash",
+     "cash",
+     37
+    ]
+   ]
+  },
+  {
+   "background": "a quiet street of shuttered corner grocery shops with padlocked doors",
+   "image_prompt": "a quiet street of shuttered corner grocery shops with padlocked doors",
+   "search": "a quiet street of shuttered corner grocery shops with padlocked doors",
+   "narration": "The old corner shops paid the price. By February 1940, A&P had shut thousands of them. It had closed down 5,950 tiny stores. Labor costs dropped steeply, and far fewer shops lost money anymore.",
+   "emotion": "sad",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": "smoke",
+   "gag": null,
+   "mood": "cold",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     18,
+     "lock",
+     "closed",
+     34
+    ],
+    [
+     25,
+     "chart_down",
+     "dropped",
+     34
+    ]
+   ],
+   "headline": {
+    "text": "A&P SHUTS 5,950 Stores, Cuts Losses",
+    "date": "February 1940"
+   }
+  },
+  {
+   "background": "a wide suburban parking lot surrounding a big modern grocery store",
+   "image_prompt": "a wide suburban parking lot surrounding a big modern grocery store",
+   "search": "a wide suburban parking lot surrounding a big modern grocery store",
+   "narration": "Other chains rushed to copy the garage idea. Kroger built a supermarket wrapped on every side by a parking lot. That welcomed drivers from the suburbs. Nationwide, American supermarkets soon jumped past 3,000 stores across nearly every state.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "stand",
+   "prop": "car",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     22,
+     "car",
+     "drivers",
+     38
+    ],
+    [
+     30,
+     "chart_up",
+     "jumped",
+     38
+    ]
+   ]
+  },
+  {
+   "background": "a cozy midcentury family kitchen with a bright table and pantry",
+   "image_prompt": "a cozy midcentury family kitchen with a bright table and pantry",
+   "search": "a cozy midcentury family kitchen with a bright table and pantry",
+   "narration": "Family budgets felt the shift right away. The share of income spent on food dropped down to 16 percent. Congress passed the Robinson-Patman Act in 1936, yet nobody really enforced it.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "warm",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     14,
+     "chart_down",
+     "dropped",
+     31
+    ]
+   ],
+   "_pop_to": 3.3
+  },
+  {
+   "background": "a wide suburban parking lot surrounding a big modern grocery store",
+   "image_prompt": "a wide suburban parking lot surrounding a big modern grocery store",
+   "search": "a wide suburban parking lot surrounding a big modern grocery store",
+   "narration": "The garage experiment now owned the whole country. By 1950, these single level buildings sat next to parking lots everywhere. Well over 15,000 supermarkets served American towns. Chains poured huge budgets into newspaper and television ads to pull families inside.",
+   "emotion": "amazed",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": "sparkles",
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     32,
+     "newspaper",
+     "newspaper",
+     40
+    ]
+   ]
+  },
+  {
+   "background": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "image_prompt": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "search": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "narration": "Big parent companies supplied them from giant distribution centers. That buying power pushed prices even lower. Inside, shoppers walked between fresh meat, produce, dairy, and baked goods. They also found deli counters, cleaners, pet food, medicine, and even clothes under one roof.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 3,
+   "action": "walk_across",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     22,
+     "apple",
+     "produce",
+     42
+    ],
+    [
+     38,
+     "shirt",
+     "clothes",
+     42
+    ]
+   ]
+  },
+  {
+   "background": "a narrow British street with a small grocery shopfront under grey clouds",
+   "image_prompt": "a narrow British street with a small grocery shopfront under grey clouds",
+   "search": "a narrow British street with a small grocery shopfront under grey clouds",
+   "narration": "Britain took much longer to drop the counter. Back in 1947, only a handful of self service shops existed there. Years later, that number grew past 3,400. When Nikita Khrushchev visited London, his son Sergei stood astonished at how full the shops were.",
+   "emotion": "amazed",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": "jump",
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     0,
+     "flag",
+     "britain",
+     43
+    ],
+    [
+     31,
+     "map",
+     "london",
+     43
+    ]
+   ]
+  },
+  {
+   "background": "a bright exhibition hall in Europe filled with stacked food shelves",
+   "image_prompt": "a bright exhibition hall in Europe filled with stacked food shelves",
+   "search": "a bright exhibition hall in Europe filled with stacked food shelves",
+   "narration": "Then America turned its grocery store into a billboard. In 1956, the United States sent an American Way market exhibit to Rome. It held only a modest selection of food. Still, local Italian visitors stood staring at what newspapers called mountains of food.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 3,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "gold",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     38,
+     "newspaper",
+     "newspapers",
+     43
+    ]
+   ]
+  },
+  {
+   "background": "a bright exhibition hall in Europe filled with stacked food shelves",
+   "image_prompt": "a bright exhibition hall in Europe filled with stacked food shelves",
+   "search": "a bright exhibition hall in Europe filled with stacked food shelves",
+   "narration": "The next year, American officials went even further. They opened Supermarket USA inside communist Yugoslavia, packed with 4,000 items. It was a flashy piece of Cold War propaganda. On the surface, the story looked finished, with cheap food and happy shoppers winning forever.",
+   "emotion": "excited",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "stand",
+   "prop": null,
+   "effect": "confetti",
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     34,
+     "flag_finish",
+     "finished",
+     43
+    ],
+    [
+     41,
+     "trophy",
+     "winning",
+     43
+    ]
+   ],
+   "_pop_to": 3.3
+  },
+  {
+   "background": "a colorful modern supermarket checkout lane with scanners and racks",
+   "image_prompt": "a colorful modern supermarket checkout lane with scanners and racks",
+   "search": "a colorful modern supermarket checkout lane with scanners and racks",
+   "narration": "Then supermarkets hit a quiet problem. When they removed the clerk behind the counter, they also lost a human salesman. Nobody stood there suggesting an extra tin or sweet. So clever designers stepped in, and built the whole room to talk to you.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "lightbulb",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     26,
+     "can",
+     "tin",
+     43
+    ]
+   ]
+  },
+  {
+   "background": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "image_prompt": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "search": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "narration": "Every step you take through the doors is planned. Fresh fruits and vegetables sit right at the front, so the store feels healthy. Everyday basics like bread and milk hide against the back wall. To reach them, you have to walk past everything else.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "walk_across",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     10,
+     "apple",
+     "fruits",
+     44
+    ],
+    [
+     28,
+     "milk",
+     "milk",
+     44
+    ]
+   ]
+  },
+  {
+   "background": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "image_prompt": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "search": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "narration": "Research showed most shoppers look and turn to their right first. So temporary displays wait right along that opening path to catch your eye. Even the ends of each aisle turn into prime space. Food makers pay top dollar to park special items there.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "coins",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     38,
+     "cash",
+     "dollar",
+     44
+    ]
+   ]
+  },
+  {
+   "background": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "image_prompt": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "search": "a massive bright supermarket with colorful produce, meat, and dairy",
+   "narration": "Shelf height works on your wallet too. Cheap store brands sit low near your ankles. Kids products sit down at their height. Profitable brands sit straight at eye level. At checkout, candy, drinks, and magazines tempt you while you wait.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": "shrink",
+   "mood": "day",
+   "sign_text": "",
+   "joke": true,
+   "chart": null,
+   "pops": [
+    [
+     31,
+     "candy",
+     "candy",
+     40
+    ]
+   ]
+  },
+  {
+   "background": "a colorful modern supermarket checkout lane with scanners and racks",
+   "image_prompt": "a colorful modern supermarket checkout lane with scanners and racks",
+   "search": "a colorful modern supermarket checkout lane with scanners and racks",
+   "narration": "In the fifties, stores gave out paper trading stamps to reward loyal shoppers. Today, many chains use plastic club cards instead. Scan one, and some stores sell that shopping data. Meanwhile, chains often pay their suppliers months after the food arrives.",
+   "emotion": "worried",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "coins",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     8,
+     "note",
+     "stamps",
+     41
+    ],
+    [
+     36,
+     "calendar",
+     "months",
+     41
+    ]
+   ]
+  },
+  {
+   "background": "a vast automated warehouse with conveyor belts and sorting machines",
+   "image_prompt": "a vast automated warehouse with conveyor belts and sorting machines",
+   "search": "a vast automated warehouse with conveyor belts and sorting machines",
+   "narration": "Then the internet tried to skip the maze entirely. During the dot com boom, an online grocer called Webvan promised easy home delivery. It went bankrupt in three years and Amazon bought it. Britain's Ocado finally succeeded using highly automated warehouses instead.",
+   "emotion": "shocked",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": "smoke",
+   "gag": "fall_over",
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     2,
+     "laptop",
+     "internet",
+     42
+    ],
+    [
+     39,
+     "robot",
+     "automated",
+     42
+    ]
+   ],
+   "headline": {
+    "text": "Webvan Bankrupts, Ocado Rises",
+    "date": ""
+   }
+  },
+  {
+   "background": "a vast automated warehouse with conveyor belts and sorting machines",
+   "image_prompt": "a vast automated warehouse with conveyor belts and sorting machines",
+   "search": "a vast automated warehouse with conveyor belts and sorting machines",
+   "narration": "Now the circle is starting to turn back. Big stores like Walmart use delivery apps such as DoorDash. Others build small automated micro fulfillment centers to pack online orders fast. Once again, workers and machines fetch your food while you stay outside the room.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 2,
+   "action": "stand",
+   "prop": "phone",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     14,
+     "phone",
+     "apps",
+     44
+    ],
+    [
+     26,
+     "box",
+     "pack",
+     44
+    ]
+   ],
+   "_pop_to": 3.3
+  },
+  {
+   "background": "an old brick garage in Queens with wide open double doors",
+   "image_prompt": "an old brick garage in Queens with wide open double doors",
+   "search": "an old brick garage in Queens with wide open double doors",
+   "narration": "Think back to August inside that old garage in Queens. Michael Cullen unlocked the doors and pointed at piles of cheap cans. Strangers grabbed baskets and walked straight in. Back then, it looked like pure freedom from the wooden counter.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "walk_in",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "warm",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     12,
+     "key",
+     "unlocked",
+     40
+    ],
+    [
+     21,
+     "can",
+     "cans",
+     40
+    ]
+   ]
+  },
+  {
+   "background": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "image_prompt": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "search": "a narrow 1920s corner grocery store with a tall wooden counter",
+   "narration": "No clerk stood guard behind a wall of wood. Nobody had to haggle over every single item before dinner. Families could see every box, read every price, and carry food home themselves. The old corner shop felt gone for good.",
+   "emotion": "neutral",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     23,
+     "box",
+     "box",
+     40
+    ],
+    [
+     30,
+     "house",
+     "home",
+     40
+    ]
+   ]
+  },
+  {
+   "background": "a retro 1930s diner kitchen with swinging doors and steel counters",
+   "image_prompt": "a retro 1930s diner kitchen with swinging doors and steel counters",
+   "search": "a retro 1930s diner kitchen with swinging doors and steel counters",
+   "narration": "Remember that diner where the waiters left and handed you a bucket. You did get a cheaper dinner by raiding the kitchen yourself. You also became the waiter. Cullen started a quiet deal where you do the walking, and the room does the selling.",
+   "emotion": "smug",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": "spin",
+   "mood": "day",
+   "sign_text": "",
+   "joke": true,
+   "chart": null,
+   "pops": [
+    [
+     11,
+     "bucket",
+     "bucket",
+     44
+    ],
+    [
+     32,
+     "handshake",
+     "deal",
+     44
+    ]
+   ]
+  },
+  {
+   "background": "a colorful modern supermarket checkout lane with scanners and racks",
+   "image_prompt": "a colorful modern supermarket checkout lane with scanners and racks",
+   "search": "a colorful modern supermarket checkout lane with scanners and racks",
+   "narration": "Today, the average American adult spends about two percent of life inside supermarkets. At many checkouts, you even scan the items yourself. Next time you walk out carrying extra snacks, remember who built the path past the milk.",
+   "emotion": "thinking",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": "shopping_bag",
+   "effect": null,
+   "gag": null,
+   "mood": "day",
+   "sign_text": "",
+   "joke": false,
+   "chart": null,
+   "pops": [
+    [
+     29,
+     "popcorn",
+     "snacks",
+     38
+    ],
+    [
+     37,
+     "milk",
+     "milk",
+     38
+    ]
+   ]
+  },
+  {
+   "background": "a colorful modern supermarket checkout lane with scanners and racks",
+   "image_prompt": "a colorful modern supermarket checkout lane with scanners and racks",
+   "search": "a colorful modern supermarket checkout lane with scanners and racks",
+   "narration": "Tell us in five words or fewer. What snack always sneaks into your basket? Please subscribe. We will not haggle over the price. And we will never hide the button behind the milk.",
+   "emotion": "happy",
+   "show_character": true,
+   "rival": false,
+   "extras": 0,
+   "action": "stand",
+   "prop": null,
+   "effect": null,
+   "gag": "jump",
+   "mood": "day",
+   "sign_text": "",
+   "joke": true,
+   "chart": null,
+   "pops": [
+    [
+     32,
+     "milk",
+     "milk",
+     33
+    ]
+   ]
+  }
+ ],
+ "sizes": [
+  4,
+  5,
+  6,
+  6,
+  5,
+  7,
+  5
+ ],
+ "o": {
+  "topic": "Why Supermarkets Let You Take the Food Yourself",
+  "brand": "Supermarkets",
+  "name": "Supermarket",
+  "title": "Why Supermarkets Let You Take the Food Yourself",
+  "alt_titles": [],
+  "angle": "THE EVERYDAY QUESTION: something everybody has seen in a shop, on a plane or at home, why it really works that way and who earns money with it",
+  "covers": [
+   [
+    "IT STARTED",
+    "IN A GARAGE"
+   ],
+   [
+    "YOU BECAME",
+    "THE WAITER"
+   ]
   ],
+  "description": "Michael J. Cullen opened America's first supermarket in a 6,000-square-foot garage and let strangers grab food with bare hands. The old grocery model with clerks behind wooden counters employed thousands and kept prices high. You'll see how self-service shifted the work from clerks to shoppers and rewired how the world buys food. What's the one item you always grab that isn't on your list?",
+  "tags": [
+   "supermarket history",
+   "king kullen",
+   "michael cullen",
+   "a&p stores",
+   "self service shopping",
+   "great depression",
+   "grocery store design",
+   "webvan",
+   "ocado",
+   "micro fulfillment"
+  ],
+  "cast": {
+   "main": {
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "hat": "none",
+    "suit_color": "#5c4033"
+   },
+   "rival": {
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "hat": "none",
+    "suit_color": "#2b3a4a"
+   }
+  },
+  "thumb_number": "5,950 STORES CLOSED",
+  "thumb_texts": [
+   "A GARAGE",
+   "EMPTY BASKETS"
+  ],
+  "thumb_badge": "TRUE STORY",
+  "thumb_prompt": "an old brick garage in Queens with wide open double doors",
+  "thumb_prompt_b": "a bustling discount market in New Jersey packed with towering displays",
+  "thumb_query": "an old brick garage in Queens with wide open double doors",
+  "thumb_emotion": "shocked",
+  "pinned_comment": "If you had to shop like it's 1920 — clerk behind a counter, no prices posted, haggling for every item — what would you buy first?",
   "chapters": [
    {
     "title": "The Garage Full of Food",
     "cliffhanger": "Why did stores guard the food?",
     "fact_box": "",
-    "scenes": [
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "In August 1930, Michael J. Cullen unlocked the doors of an old garage in Jamaica, Queens. He called his shop King Kullen, the world's greatest price wrecker. It was America's first true supermarket. And he let strangers walk right in.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Inside, crates of food stood piled high toward the ceiling. Shoppers picked up cans and jars with their bare hands. Nobody stopped them. Some of those first American customers were even overcome with emotion at so much cheap food.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Imagine a diner where every waiter drops his apron and leaves. The owner hands you a bucket and points at the kitchen. You grab your own dinner. Yet somehow the food gets cheaper, and the owner gets richer.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "By the end of this story, you will know why shops locked food behind wood for centuries. You will also see what quiet trade you made the day they opened the door. It still happens every time you shop.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     }
-    ]
+    "key_points": []
    },
    {
     "title": "Behind the Wooden Wall",
     "cliffhanger": "Who would tear it down?",
     "fact_box": "",
-    "scenes": [
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Picture a tiny corner grocery store in the nineteen twenties. Shelves held as few as 450 items. A tall wooden counter cut straight across the room. It was built to keep customers, and their children, far away from the food.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Almost nothing came in individual packages back then. So you stood waiting in front of the counter and pointed. The clerk fetched every product from shelves behind him. Then he measured out the exact amount, wrapped it, and priced it.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Worst of all, merchants did not post prices anywhere. You had to haggle over every single item. The clerk knew your social status and what you could afford. That made buying dinner slow and awkward.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "One dinner meant walking to the butcher, the baker, and the greengrocer. Then you stopped at the fishmonger, while a milkman brought your milk. All that slow work cost money. An average urban family spent one third of its budget on food.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "The Great Atlantic and Pacific Tea Company, known as A&P, started in 1859. In the twenties it tried combination stores, putting several departments under one roof. That saved a few stops. Still, every clerk stood frozen behind that slow wooden counter.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     }
-    ]
+    "key_points": []
    },
    {
     "title": "Breaking the Wall",
     "cliffhanger": "How would big chains react?",
     "fact_box": "",
-    "scenes": [
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "One rich man tried going big too early. In 1915, Vincent Astor built an open air food market in Manhattan. He spent 750,000 dollars of his fortune hoping crowds would travel miles. Few even walked nearby, and the market soon closed.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "A year later, Clarence Saunders cracked the first half of the puzzle. He opened Piggly Wiggly in 1916 and patented self service shopping lanes. Customers walked through and grabbed their own food. His stores made money, but the prices were still normal.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Then the Great Depression hit America. Families began watching every penny they spent. During the thirties, shoppers cared about low prices above everything else. Suddenly, paying extra for a clerk waiting behind wood made no sense.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Michael J. Cullen had worked for the grocery chain Kroger. Inside his Queens garage, he combined every good idea at once. He offered self service and separate departments under one roof. He marked clear prices on everything, so haggling died overnight.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Cullen brought in Joseph Unger to design the floor layout. Unger had a simple thought that looks obvious today. He handed shoppers empty baskets to collect their groceries as they walked. When a basket was full, you paid once at the front counter.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Leaving food in the open invited shoplifters, of course. Still, missing tins cost less than armies of clerks. Cullen followed one rule. Pile it high and sell it cheap. Industry experts called them cheapy markets before the term supermarket took over, and by 1936 Cullen had seventeen stores.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     }
-    ]
+    "key_points": []
    },
    {
     "title": "The Giant Panics",
     "cliffhanger": "How far would it spread?",
     "fact_box": "",
-    "scenes": [
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "At first, big chains tried to ignore a garage in Queens. Then came Big Bear. It opened in New Jersey in 1933. In its first year, it outearned more than a hundred A&P stores.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "That news woke up the boardroom at A&P. Shoppers were walking straight past its small wooden counters. By 1937, trouble hit the biggest grocer in America. About 44 percent of all A&P stores were losing money.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "So A&P smashed its own old model. It split clerks into separate jobs. Men mostly moved boxes, and women mostly ran the cash registers. By 1938, the giant moved fast. It had already opened over 1,100 supermarkets.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "The old corner shops paid the price. By February 1940, A&P had shut thousands of them. It had closed down 5,950 tiny stores. Labor costs dropped steeply, and far fewer shops lost money anymore.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Other chains rushed to copy the garage idea. Kroger built a supermarket wrapped on every side by a parking lot. That welcomed drivers from the suburbs. Nationwide, American supermarkets soon jumped past 3,000 stores across nearly every state.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Family budgets felt the shift right away. The share of income spent on food dropped down to 16 percent. Congress passed the Robinson-Patman Act in 1936, yet nobody really enforced it.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     }
-    ]
+    "key_points": []
    },
    {
     "title": "Mountains of Food",
     "cliffhanger": "Who ran the store now?",
     "fact_box": "",
-    "scenes": [
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "The garage experiment now owned the whole country. By 1950, these single level buildings sat next to parking lots everywhere. Well over 15,000 supermarkets served American towns. Chains poured huge budgets into newspaper and television ads to pull families inside.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Big parent companies supplied them from giant distribution centers. That buying power pushed prices even lower. Inside, shoppers walked between fresh meat, produce, dairy, and baked goods. They also found deli counters, cleaners, pet food, medicine, and even clothes under one roof.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Britain took much longer to drop the counter. Back in 1947, only a handful of self service shops existed there. Years later, that number grew past 3,400. When Nikita Khrushchev visited London, his son Sergei stood astonished at how full the shops were.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Then America turned its grocery store into a billboard. In 1956, the United States sent an American Way market exhibit to Rome. It held only a modest selection of food. Still, local Italian visitors stood staring at what newspapers called mountains of food.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "The next year, American officials went even further. They opened Supermarket USA inside communist Yugoslavia, packed with 4,000 items. It was a flashy piece of Cold War propaganda. On the surface, the story looked finished, with cheap food and happy shoppers winning forever.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     }
-    ]
+    "key_points": []
    },
    {
     "title": "The Store Talks Back",
     "cliffhanger": "What did we really trade?",
     "fact_box": "",
-    "scenes": [
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Then supermarkets hit a quiet problem. When they removed the clerk behind the counter, they also lost a human salesman. Nobody stood there suggesting an extra tin or sweet. So clever designers stepped in, and built the whole room to talk to you.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Every step you take through the doors is planned. Fresh fruits and vegetables sit right at the front, so the store feels healthy. Everyday basics like bread and milk hide against the back wall. To reach them, you have to walk past everything else.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Research showed most shoppers look and turn to their right first. So temporary displays wait right along that opening path to catch your eye. Even the ends of each aisle turn into prime space. Food makers pay top dollar to park special items there.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Shelf height works on your wallet too. Cheap store brands sit low near your ankles. Kids products sit down at their height. Profitable brands sit straight at eye level. At checkout, candy, drinks, and magazines tempt you while you wait.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "In the fifties, stores gave out paper trading stamps to reward loyal shoppers. Today, many chains use plastic club cards instead. Scan one, and some stores sell that shopping data. Meanwhile, chains often pay their suppliers months after the food arrives.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Then the internet tried to skip the maze entirely. During the dot com boom, an online grocer called Webvan promised easy home delivery. It went bankrupt in three years and Amazon bought it. Britain's Ocado finally succeeded using highly automated warehouses instead.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Now the circle is starting to turn back. Big stores like Walmart use delivery apps such as DoorDash. Others build small automated micro fulfillment centers to pack online orders fast. Once again, workers and machines fetch your food while you stay outside the room.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     }
-    ]
+    "key_points": []
    },
    {
     "title": "Back to the Garage",
     "cliffhanger": "",
     "fact_box": "",
-    "scenes": [
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Think back to August inside that old garage in Queens. Michael Cullen unlocked the doors and pointed at piles of cheap cans. Strangers grabbed baskets and walked straight in. Back then, it looked like pure freedom from the wooden counter.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "No clerk stood guard behind a wall of wood. Nobody had to haggle over every single item before dinner. Families could see every box, read every price, and carry food home themselves. The old corner shop felt gone for good.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Remember that diner where the waiters left and handed you a bucket. You did get a cheaper dinner by raiding the kitchen yourself. You also became the waiter. Cullen started a quiet deal where you do the walking, and the room does the selling.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Today, the average American adult spends about two percent of life inside supermarkets. At many checkouts, you even scan the items yourself. Next time you walk out carrying extra snacks, remember who built the path past the milk.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     },
-     {
-      "background": "",
-      "image_prompt": "",
-      "search": "",
-      "narration": "Tell us in five words or fewer. What snack always sneaks into your basket? Please subscribe. We will not haggle over the price. And we will never hide the button behind the milk.",
-      "emotion": "neutral",
-      "show_character": true,
-      "rival": false,
-      "extras": 0,
-      "action": "stand",
-      "prop": null,
-      "effect": null,
-      "gag": null,
-      "mood": "day",
-      "sign_text": "",
-      "joke": false,
-      "chart": null,
-      "pops": null
-     }
-    ]
+    "key_points": []
    }
   ],
-  "loc": {},
-  "src": [],
-  "cast": "male",
-  "writer": "gemini:gemini-4-helium",
-  "plan": {
-   "follow": "Michael J. Cullen, a former grocery worker who wanted to tear down the wooden counter and pile cheap food high enough for every family to afford—and the giant chains forced to chase his crazy idea.",
-   "moment": "August 4, 1930, in Jamaica, Queens: Cullen unlocks the doors of an empty 6,000-square-foot former garage stuffed with stacked crates of cheap food, hands strangers empty baskets, and tells them to just walk in and take what they want.",
-   "question": "Why did store owners spend hundreds of years guarding food behind a counter—and what quiet trade did we actually make the day they finally let us grab it ourselves?",
-   "trick": "If you let shoppers fetch, carry, and bag their own food, you cut out armies of expensive clerks—and then you design the whole room to quietly steer what lands in their cart.",
-   "picture": "Picture a tiny toy diner where one grumpy waiter stands behind a wall, hides the menu prices, weighs every single french fry, and argues with you over the bill—versus a diner that kicks down the wall, hands you a bucket, tells you to raid the kitchen yourself, and somehow makes dinner half the price while lining up shiny desserts right by the door.",
-   "turn": "Once America won the war for cheap, abundant food and started showing off supermarkets as Cold War trophies, it looked settled—until stores realized that with no clerk suggesting extras, the building itself had to become a silent salesman, placing milk in the back, candy at checkout, and profit-makers at eye level.",
-   "ending": "We step right back inside Michael Cullen's 1930 Queens garage and see the open door differently: he didn't just free shoppers from the counter—he started a deal where we do the clerk's walking in exchange for cheap food, a deal still playing out at self-checkout and robot delivery warehouses today.",
-   "chapters": [
-    {
-     "title": "The Garage Full of Food",
-     "facts": [
-      31,
-      33,
-      34
-     ],
-     "beats": [
-      "On August 4, 1930, toy figure Michael J. Cullen wheels open the doors of a converted 6,000-square-foot former garage in Jamaica, Queens, hangs up a sign calling his King Kullen store 'the world's greatest price wrecker,' and piles boxes of food straight to the ceiling.",
-      "Shoppers walk right in, grab cans and jars with their bare hands, and actually stare in disbelief—some overcome with emotion at seeing mountains of cheap food they could finally afford.",
-      "Suit-wearing grocery experts scoff from across the street and nickname these loud garage shops 'cheapy markets,' sure the gimmick will flop—yet by 1936 Cullen has seventeen King Kullen stores open and the mocking nickname turns into a brand-new word: supermarket.",
-      "Imagine walking into a restaurant where every waiter throws off their apron, hands you a bucket, and tells you to raid the kitchen yourself—and somehow the food gets much cheaper while the owner gets wildly rich.",
-      "Before that morning in Queens, nobody even dreamed a store would let strangers touch the groceries—so why did they suddenly unlock the pantry, and what clever catch waited waiting down the aisles?"
-     ],
-     "ends_with": "Why were grocery stores built to keep shoppers away from the food in the first place?"
-    },
-    {
-     "title": "Guarded Behind the Counter",
-     "facts": [
-      3,
-      4,
-      28,
-      29
-     ],
-     "beats": [
-      "Flash back to the tiny 1920s corner grocery store: squeezed shelves hold as few as 450 items, and a tall wooden counter cuts straight across the room like a castle wall to keep customers—and their grabby kids—far away from the food.",
-      "A shopper stands in line pointing at jars behind the clerk's back, because almost nothing comes in a neat, wrapped package; the clerk has to scoop flour, slice cheese, weigh it on a scale, wrap it in paper, and scribble the cost by hand.",
-      "Worse, nobody posts price tags on the shelf, so every single shopping trip turns into a tug-of-war haggle—with the clerk squinting at a customer's coat to guess how rich they are and how much he can squeeze out of them.",
-      "Even a trip for one dinner means trudging from butcher to baker to greengrocer to milkman, watching a whole one-third of an average city family's paycheck disappear into paper bags.",
-      "Early chain giant A&P—born back in 1859—tries putting a few departments under one roof in 1920s 'combination stores' to save shoppers extra stops, yet the clerks still stand frozen behind that slow, costly wooden wall."
-     ],
-     "ends_with": "If putting everything in one store still left long lines behind a counter, who was bold enough to tear the wall down?"
-    },
-    {
-     "title": "Who Broke the Wall?",
-     "facts": [
-      1,
-      5,
-      30,
-      32
-     ],
-     "beats": [
-      "In 1915, wealthy Vincent Astor dumps $750,000 into a sprawling Manhattan open-air market betting crowds will trek miles for bargains—nobody even walks ten blocks, and the empty market shuts down two years later.",
-      "In 1916, Clarence Saunders swings open his first Piggly Wiggly door and patents a wild new floor plan: wooden lanes that let customers pick up their own groceries straight off the shelves—though his prices are still regular, not rock-bottom.",
-      "Then the Great Depression smacks shoppers in the wallet, making 1930s American families watch every single penny like hawks and hunt relentlessly for cheap food.",
-      "Michael J. Cullen puts the puzzle pieces together inside his cheap Queens garage: he borrows self-service, splits the floor into separate departments, stamps bold price tags on every box so haggling dies overnight, and brings in Joseph Unger's layout handing shoppers baskets to carry groceries straight to a front checkout.",
-      "Even though leaving food out in the open invites the odd shoplifter sneaking a tin into a coat pocket, Cullen drops piles of food so cheap and fires so many waiting clerks behind the counter that the first true supermarket format is born around 1930."
-     ],
-     "ends_with": "What happened when America's biggest grocery empire tried to laugh off a former garage?"
-    },
-    {
-     "title": "The Giant Panics",
-     "facts": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      13,
-      14
-     ],
-     "beats": [
-      "At first, powerhouse chains shrug off the noisy garage stores—until 1933, when an imitator named Big Bear opens one warehouse-sized supermarket in New Jersey and hauls in more cash in a single year than over a hundred A&P stores put together.",
-      "Panic hits A&P's boardroom as red ink floods the ledger: by 1937, 44 percent of its tiny counter stores are losing money.",
-      "A&P smashes the old model overnight—yanking out counters, turning general clerks into specialized men stacking boxes at night and women ringing cash registers—and furiously opens over 1,100 supermarkets by 1938.",
-      "By February 1940, A&P bolts the doors on 5,950 small corner stores, slashing its money-losing shops down to 18 percent as wages and overhead sink from 18 cents on the dollar to under 12.",
-      "Rival Kroger pushes the car-friendly layout further by wrapping an entire supermarket on all four sides with a giant parking lot; nationwide, supermarkets nearly triple from 1,200 in 1936 to over 3,000 in 1937, while families' food bills drop from 21 percent of disposable income in 1930 to just 16 percent in 1940.",
-      "Crushed little corner grocers march to Washington roaring about unfair giant buying power, winning the 1936 Robinson-Patman Act on paper—except nobody enforces it, and the supermarket juggernaut keeps rolling straight ahead."
-     ],
-     "ends_with": "Once supermarkets swallowed America, how did a Queens grocery garage become a Cold War showpiece?"
-    },
-    {
-     "title": "Mountains of Food",
-     "facts": [
-      2,
-      12,
-      20,
-      21,
-      22,
-      25,
-      26,
-      27
-     ],
-     "beats": [
-      "By 1950, America holds well over 15,000 sprawling, single-level supermarkets anchored next to suburban parking lots—big boxes buzzing with newspaper and TV ads.",
-      "Giant parent-company distribution centers wheel in pallet after pallet to pack dedicated zones for fresh meat, produce, dairy, deli, and baked goods right alongside cans, cleaners, pet food, medicine, and even clothes.",
-      "Across the ocean, Britain starts slowly with just ten self-service shops in 1947 before jumping from roughly fifty supermarkets in 1950 to over 3,400 by 1969—leaving even visiting Soviet leader Nikita Khrushchev's son stunned in London at shops bursting with food.",
-      "Then in 1956, the U.S. government unleashes extensive worldwide publicity with an 'American Way' mini-supermarket exhibit in Rome, leaving Italian crowds gaping at 'mountains of food.'",
-      "A year later, Uncle Sam ships 4,000 stacked items to Communist Yugoslavia for 'Supermarket USA' as flashy Cold War propaganda—and on the surface, the story looks totally settled: cheap food, free parking, and total shopper freedom forever."
-     ],
-     "ends_with": "Wait—if nobody stands behind a counter anymore telling you what to buy, who is quietly steering what drops into your basket?"
-    },
-    {
-     "title": "The Store Talks Back",
-     "facts": [
-      15,
-      16,
-      17,
-      18
-     ],
-     "beats": [
-      "Here is the turn: the day stores fired the clerk behind the counter, they lost the person who nudged you to add one extra item—so marketers rebuilt the supermarket floor itself into a silent salesman.",
-      "They put shiny fresh produce right by the entrance so you feel healthy, shove everyday basics like bread and milk all the way to the back wall so you trek past every aisle, and line the right-hand loop and end-of-aisle corners with high-profit impulse displays companies pay top dollar to rent.",
-      "Even shelf height picks your pocket: cheap store brands squat down near your ankles, sugary boxes sit at a child's mid-thigh eye level, pricey winners stare straight into yours—and tiny racks of candy, cold drinks, and magazines ambush you while you stand trapped in the checkout line.",
-      "Meanwhile, 1950s paper trading stamps quietly morph into swipeable club cards that track and sell data on your every snack—while behind the loading dock, chains pay suppliers 30 to 90-plus days after delivery and sometimes sell milk at a loss just to pull your rolling cart inside.",
-      "Then the internet tries to skip the store maze completely: dot-com darling Webvan burns out and goes bankrupt in three years before Amazon snaps it up, though Britain's Ocado cracks online groceries with automated robot warehouses.",
-      "Today, giants like Walmart dispatch DoorDash drivers and pack orders inside compact automated micro-fulfillment warehouses for pickup or delivery—ironically bringing back workers and machines to fetch your food for you, minus the long tempting walk past the candy rack."
-     ],
-     "ends_with": "So if clerks and robots are packing our bags again, what did Michael Cullen's open garage door really mean all along?"
-    },
-    {
-     "title": "Back to the Garage",
-     "facts": [],
-     "beats": [
-      "Step back inside that August 1930 Queens garage where Michael Cullen unlocked the doors and tossed baskets to cheering, broke shoppers staring at piles of cheap cans.",
-      "Back then, letting people grab the food themselves looked like pure magic charity—smashing down the wooden wall, killing the haggling clerk, and gifting ordinary families mountains of food they could finally afford.",
-      "Today, we can see the real bargain hiding inside Cullen's garage: we traded a human clerk who guarded our food for a carefully built room that quietly sells to us—a deal we still sign every time we scan our own barcodes at self-checkout during the roughly two percent of our whole lives we spend inside supermarkets.",
-      "Think of it like a friend pulling you aside before you push a cart: next time you walk in just for milk and leave holding cookies, flowers, and giant cheese puffs, don't beat yourself up—the floor plan was built from scratch to make you forget a counter ever kept you out.",
-      "Answer this in five words or fewer: what's one impulse snack that always sneaks into your cart? And hit subscribe—no haggling behind the counter, promise, and we won't hide the button behind the milk at the back of the store."
-     ],
-     "ends_with": "What's one impulse snack that always sneaks into your cart? Subscribe—no haggling behind the counter, and we won't hide the button behind the milk."
-    }
-   ]
+  "sources": [
+   "Wikipedia: Supermarket",
+   "Wikipedia: Coles Supermarkets",
+   "Wikipedia: IGA Supermarkets",
+   "Wikipedia: United Supermarkets"
+  ],
+  "agent_notes": [],
+  "producer": {},
+  "localizations": null,
+  "verify": [],
+  "library": "yazar odası",
+  "cover_objects": [
+   "box",
+   "milk"
+  ],
+  "titles": [
+   "Why Supermarkets Let You Take the Food Yourself"
+  ],
+  "best_title": 0,
+  "room": {
+   "writer": "gemini:gemini-4-helium",
+   "ear": 77,
+   "exam": -2.0,
+   "words": 1560
   },
-  "name": "Supermarket",
-  "topic": "Why Supermarkets Let You Take the Food Yourself",
-  "brand": "Supermarkets",
-  "ear": 77,
-  "exam": null,
-  "words": 1560
- },
- "tries": 1
+  "searches": [
+   "supermarket history",
+   "mexia supermarket history",
+   "abandoned supermarket history",
+   "how supermarkets make money",
+   "how supermarkets control attention",
+   "how supermarkets rewired the planet",
+   "how supermarkets took over",
+   "how supermarket works"
+  ]
+ }
 }
